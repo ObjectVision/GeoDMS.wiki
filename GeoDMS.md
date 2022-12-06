@@ -6,8 +6,6 @@ The GeoDMS is a software framework for (spatial) modelling, used for:
 -   [Visualisation and projection of target
     groups](TargetGroup "wikilink")
 
-<file:GeoDMS_w600.png>
-
 ## features
 
 The GeoDMS has added value in:
