@@ -2,4 +2,3 @@ The Geo Data and Model Software (GeoDMS) is a modelling framework to process wit
 
 See https://www.geodms.nl/GeoDMS for more information
 
-formula: $\sqrt{3x-1}+(1+x)^2$ 
