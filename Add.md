@@ -42,8 +42,8 @@ add_list is a synonym for add.*
 
 ## example
 
-1. [attribute](attribute "wikilink")&lt;float32&gt; addABC (ADomain) := **add(**A, B, C**)**;
-1. [attribute](attribute "wikilink")&lt;float32&gt; addABC (ADomain) := A **+** B **+** C;
+_1. [attribute](attribute "wikilink")&lt;float32&gt; addABC (ADomain) := **add(**A, B, C**)**;_
+_1. [attribute](attribute "wikilink")&lt;float32&gt; addABC (ADomain) := A **+** B **+** C;_
 
 | A   | B    | C   | **addABC**|
 |-----|------|-----|-----------|
