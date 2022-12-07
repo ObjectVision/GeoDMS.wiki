@@ -49,5 +49,5 @@ left(A, 3) is synonym for [substr](/substr "wikilink")(A, 0, 3).
 
 ## see also
 
--   [right]
--   [substr]
+-   [[right]]
+-   [[substr]]
