@@ -18,6 +18,8 @@ The GeoDMS is a software framework for (spatial) modelling, used for:
 The GeoDMS has added value in:
 
 -   Fast calculations and calculations with large datasets
+![GeoDMS_w400](https://user-images.githubusercontent.com/24246911/206241634-287f1f80-10c8-4c9f-b596-362201cacefd.png)
+
     ([grid](https://en.wikipedia.org/wiki/Grid_(spatial_index)),
     [vector](https://en.wikipedia.org/wiki/Euclidean_vector#In_Cartesian_space)
     and [attribute](/attribute "wikilink") data)
