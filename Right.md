@@ -1,9 +1,4 @@
----
-title: Right
-permalink: /Right/
----
-
-*[String functions](/String_functions "wikilink") right*
+*[[String functions]] right*
 
 ## syntax
 
