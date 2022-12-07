@@ -1,9 +1,6 @@
----
-title: Add
-permalink: /Add/
----
-
 *[Arithmetic functions](/Arithmetic_functions "wikilink") addition (+)*
+
+***
 
 ## syntax
 
