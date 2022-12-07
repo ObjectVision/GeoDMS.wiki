@@ -34,18 +34,18 @@ parameters and attributes.
 <th><sup>Size</sup></th>
 <th><sup>MinValue</sup></th>
 <th><sup>MaxValue</sup></th>
-<th><sup>MissingValue</sup></th>
-<th><sup>CanBeDomainUnit</sup></th>
-<th><sup>NumericGroup</sup></th>
-<th><sup>SignedGroup</sup></th>
-<th><sup>PointGroup</sup></th>
+<th><sup>Missing<br>Value</sup></th>
+<th><sup>CanBe<br>DomainUnit</sup></th>
+<th><sup>Numeric<br>Group</sup></th>
+<th><sup>Signed<br>Group</sup></th>
+<th><sup>Point<br>Group</sup></th>
 <th><sup>Suffix</sup></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><sup><a href="/bool" title="wikilink">bool</a></sup></td>
-<td><sup><sup>boolean</sup></sup></td>
+<td><sup>boolean</sup></td>
 <td><sup>1 bit</sup></td>
 <td><sup>false</sup></td>
 <td><sup>true</sup></td>
