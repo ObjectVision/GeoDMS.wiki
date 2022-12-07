@@ -26,7 +26,7 @@ parameters and attributes.
 [`parameter`](/parameter "wikilink")<meter>`   ScaledWagonLength := MarklinHO `[`*`](/mul "wikilink")` RealWagonLength;`
 
 ### Available value types
-<sub>
+<span style="font-size: .5rem">
 <table>
 <thead>
 <tr class="header">
@@ -307,4 +307,4 @@ parameters and attributes.
 </tr>
 </tbody>
 </table>
-</sub>
+</span>
