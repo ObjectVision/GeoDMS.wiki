@@ -26,284 +26,283 @@ parameters and attributes.
 [`parameter`](/parameter "wikilink")<meter>`   ScaledWagonLength := MarklinHO `[`*`](/mul "wikilink")` RealWagonLength;`
 
 ### Available value types
-<span style="font-size: .5rem">
 <table>
 <thead>
 <tr class="header">
-<th>Name</th>
-<th>Description</th>
-<th>Size</th>
-<th>MinValue</th>
-<th>MaxValue</th>
-<th>MissingValue</th>
-<th>CanBeDomainUnit</th>
-<th>NumericGroup</th>
-<th>SignedGroup</th>
-<th>PointGroup</th>
-<th>Suffix</th>
+<th><sup>Name</sup></th>
+<th><sup>Description</sup></th>
+<th><sup>Size</sup></th>
+<th><sup>MinValue</sup></th>
+<th><sup>MaxValue</sup></th>
+<th><sup>MissingValue</sup></th>
+<th><sup>CanBeDomainUnit</sup></th>
+<th><sup>NumericGroup</sup></th>
+<th><sup>SignedGroup</sup></th>
+<th><sup>PointGroup</sup></th>
+<th><sup>Suffix</sup></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="/bool" title="wikilink">bool</a></td>
-<td>boolean</td>
-<td>1 bit</td>
-<td>false</td>
-<td>true</td>
-<td>n/a</td>
-<td>X</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
+<td><sup><a href="/bool" title="wikilink">bool</a></sup></td>
+<td><sup><sup>boolean</sup></sup></td>
+<td><sup>1 bit</sup></td>
+<td><sup>false</sup></td>
+<td><sup>true</sup></td>
+<td><sup>n/a</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
 </tr>
 <tr class="even">
-<td><a href="/uint2" title="wikilink">uint2</a></td>
-<td>unsigned integer</td>
-<td>2 bits</td>
-<td>0</td>
-<td>3</td>
-<td>n/a</td>
-<td>X</td>
-<td></td>
-<td></td>
-<td></td>
-<td>u2</td>
+<td><sup><a href="/uint2" title="wikilink">uint2</a></sup></td>
+<td><sup><sup>unsigned integer</sup></sup></td>
+<td><sup>2 bits</sup></td>
+<td><sup>0</sup></td>
+<td><sup>3</sup></td>
+<td><sup>n/a</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup>u2</sup></td>
 </tr>
 <tr class="odd">
-<td><a href="/uint4" title="wikilink">uint4</a></td>
-<td>unsigned integer</td>
-<td>4 bits</td>
-<td>0</td>
-<td>15</td>
-<td>n/a</td>
-<td>X</td>
-<td></td>
-<td></td>
-<td></td>
-<td>u4</td>
+<td><sup><a href="/uint4" title="wikilink">uint4</a></sup></td>
+<td><sup>unsigned integer</sup></td>
+<td><sup>4 bits</sup></td>
+<td><sup>0</sup></td>
+<td><sup>15</sup></td>
+<td><sup>n/a</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup>u4</sup></td>
 </tr>
 <tr class="even">
-<td><a href="/uint8" title="wikilink">uint8</a></td>
-<td>unsigned integer</td>
-<td>1 byte</td>
-<td>0</td>
-<td>0xFE ( 254 )</td>
-<td>0xFF ( 255 )</td>
-<td>X</td>
-<td>X</td>
-<td></td>
-<td></td>
-<td>b</td>
+<td><sup><a href="/uint8" title="wikilink">uint8</a></sup></td>
+<td><sup>unsigned integer</sup></td>
+<td><sup>1 byte</sup></td>
+<td><sup>0</sup></td>
+<td><sup>0xFE ( 254 )</sup></td>
+<td><sup>0xFF ( 255 )</sup></td>
+<td><sup>X</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup>b</sup></td>
 </tr>
 <tr class="odd">
-<td><a href="/uint16" title="wikilink">uint16</a></td>
-<td>unsigned integer</td>
-<td>2 bytes</td>
-<td>0</td>
-<td>0xFFFE ( 65534 )</td>
-<td>0xFFFF ( 65535 )</td>
-<td>X</td>
-<td>X</td>
-<td></td>
-<td></td>
-<td>w</td>
+<td><sup><a href="/uint16" title="wikilink">uint16</a></sup></td>
+<td><sup>unsigned integer</sup></td>
+<td><sup>2 bytes</sup></td>
+<td><sup>0</sup></td>
+<td><sup>0xFFFE ( 65534 )</sup></td>
+<td><sup>0xFFFF ( 65535 )</sup></td>
+<td><sup>X</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup>w</sup></td>
 </tr>
 <tr class="even">
-<td><a href="/uint32" title="wikilink">uint32</a></td>
-<td>unsigned integer</td>
-<td>4 bytes</td>
-<td>0</td>
-<td>0xFFFFFFFE ( 4294967294 )</td>
-<td>0xFFFFFFFF ( 4294967295 )</td>
-<td>X</td>
-<td>X</td>
-<td></td>
-<td></td>
-<td>u</td>
+<td><sup><a href="/uint32" title="wikilink">uint32</a></sup></td>
+<td><sup>unsigned integer</sup></td>
+<td><sup>4 bytes</sup></td>
+<td><sup>0</sup></td>
+<td><sup>0xFFFFFFFE ( 4294967294 )</sup></td>
+<td><sup>0xFFFFFFFF ( 4294967295 )</sup></td>
+<td><sup>X</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup>u</sup></td>
 </tr>
 <tr class="odd">
-<td><a href="/uint64" title="wikilink">uint64</a></td>
-<td>unsigned long integer</td>
-<td>8 bytes</td>
-<td>0x0000000000000000</td>
-<td>0xFFFFFFFFFFFFFFFE</td>
-<td>0xFFFFFFFFFFFFFFFF</td>
-<td>X</td>
-<td>X</td>
-<td>X</td>
-<td></td>
-<td>u64</td>
+<td><sup><a href="/uint64" title="wikilink">uint64</a></sup></td>
+<td><sup>unsigned long integer</sup></td>
+<td><sup>8 bytes</sup></td>
+<td><sup>0x0000000000000000</sup></td>
+<td><sup>0xFFFFFFFFFFFFFFFE</sup></td>
+<td><sup>0xFFFFFFFFFFFFFFFF</sup></td>
+<td><sup>X</sup></td>
+<td><sup>X</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup>u64</sup></td>
 </tr>
 <tr class="even">
-<td><a href="/int8" title="wikilink">int8</a></td>
-<td>signed integer</td>
-<td>1 byte</td>
-<td>0x81 ( -127 )</td>
-<td>0x7F ( 127 )</td>
-<td>0x80 ( -128 )</td>
-<td>X</td>
-<td>X</td>
-<td>X</td>
-<td></td>
-<td>c</td>
+<td><sup><a href="/int8" title="wikilink">int8</a></sup></td>
+<td><sup>signed integer</sup></td>
+<td><sup>1 byte</sup></td>
+<td><sup>0x81 ( -127 )</sup></td>
+<td><sup>0x7F ( 127 )</sup></td>
+<td><sup>0x80 ( -128 )</sup></td>
+<td><sup>X</sup></td>
+<td><sup>X</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup>c</sup></td>
 </tr>
 <tr class="odd">
-<td><a href="/int16" title="wikilink">int16</a></td>
-<td>signed integer</td>
-<td>2 bytes</td>
-<td>0x8001 ( -32767 )</td>
-<td>0x7FFF ( 32767 )</td>
-<td>0x8000 ( -32768 )</td>
-<td>X</td>
-<td>X</td>
-<td>X</td>
-<td></td>
-<td>s</td>
+<td><sup><a href="/int16" title="wikilink">int16</a></sup></td>
+<td><sup>signed integer</sup></td>
+<td><sup>2 bytes</sup></td>
+<td><sup>0x8001 ( -32767 )</sup></td>
+<td><sup>0x7FFF ( 32767 )</sup></td>
+<td><sup>0x8000 ( -32768 )</sup></td>
+<td><sup>X</sup></td>
+<td><sup>X</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup>s</sup></td>
 </tr>
 <tr class="even">
-<td><a href="/int32" title="wikilink">int32</a></td>
-<td>signed integer</td>
-<td>4 bytes</td>
-<td>-2147483647 (0x80000001)</td>
-<td>2147483647 (0x7FFFFFFF)</td>
-<td>-2147483648 (0x80000000)<br />
-(-9999 before version 7.126)</td>
-<td>X</td>
-<td>X</td>
-<td>X</td>
-<td></td>
-<td>i</td>
+<td><sup><a href="/int32" title="wikilink">int32</a></sup></td>
+<td><sup>signed integer</sup></td>
+<td><sup>4 bytes</sup></td>
+<td><sup>-2147483647 (0x80000001)</sup></td>
+<td><sup>2147483647 (0x7FFFFFFF)</sup></td>
+<td><sup>-2147483648 (0x80000000)<br />
+(-9999 before version 7.126)</sup></td>
+<td><sup>X</sup></td>
+<td><sup>X</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup>i</sup></td>
 </tr>
 <tr class="odd">
-<td><a href="/int64" title="wikilink">int64</a></td>
-<td>signed long integer</td>
-<td>8 bytes</td>
-<td>0x8000000000000001</td>
-<td>0x7FFFFFFFFFFFFFFF</td>
-<td>0x8000000000000000</td>
-<td>X</td>
-<td>X</td>
-<td>X</td>
-<td></td>
-<td>i64</td>
+<td><sup><a href="/int64" title="wikilink">int64</a></sup></td>
+<td><sup>signed long integer</sup></td>
+<td><sup>8 bytes</sup></td>
+<td><sup>0x8000000000000001</sup></td>
+<td><sup>0x7FFFFFFFFFFFFFFF</sup></td>
+<td><sup>0x8000000000000000</sup></td>
+<td><sup>X</sup></td>
+<td><sup>X</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup>i64</sup></td>
 </tr>
 <tr class="even">
-<td><a href="/float32" title="wikilink">float32</a></td>
-<td>floating point</td>
-<td>4 bytes</td>
-<td>-3.4E+38 (7 digits)</td>
-<td>3.4E+38 (7 digits)</td>
-<td><a href="https://en.wikipedia.org/wiki/NaN#Quiet_NaN">QNaN</a> (-9999.0f before version 7.126)</td>
-<td></td>
-<td>X</td>
-<td>X</td>
-<td></td>
-<td>f</td>
+<td><sup><a href="/float32" title="wikilink">float32</a></sup></td>
+<td><sup>floating point</sup></td>
+<td><sup>4 bytes</sup></td>
+<td><sup>-3.4E+38 (7 digits)</sup></td>
+<td><sup>3.4E+38 (7 digits)</sup></td>
+<td><sup><a href="https://en.wikipedia.org/wiki/NaN#Quiet_NaN">QNaN</a> (-9999.0f before version 7.126)</sup></td>
+<td><sup></sup></td>
+<td><sup>X</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup>f</sup></td>
 </tr>
 <tr class="odd">
-<td><a href="/float64" title="wikilink">float64</a></td>
-<td>floating point</td>
-<td>8 bytes</td>
-<td>-1.7E+308 (15 digits)</td>
-<td>1.7E+308 (15 digits)</td>
-<td><a href="https://en.wikipedia.org/wiki/NaN#Quiet_NaN">QNaN</a> (-9999.0 before version 7.126)</td>
-<td></td>
-<td>X</td>
-<td>X</td>
-<td></td>
-<td>d</td>
+<td><sup><a href="/float64" title="wikilink">float64</a></sup></td>
+<td><sup>floating point</sup></td>
+<td><sup>8 bytes</sup></td>
+<td><sup>-1.7E+308 (15 digits)</sup></td>
+<td><sup>1.7E+308 (15 digits)</sup></td>
+<td><sup><a href="https://en.wikipedia.org/wiki/NaN#Quiet_NaN">QNaN</a> (-9999.0 before version 7.126)</sup></td>
+<td><sup></sup></td>
+<td><sup>X</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup>d</sup></td>
 </tr>
 <tr class="even">
-<td><a href="/spoint" title="wikilink">spoint</a></td>
-<td>two int16 coördinates (row, col)</td>
-<td>4 bytes</td>
-<td>(MinValue of int16)^2</td>
-<td>(MaxValue of int16)^2</td>
-<td>(MissingValue of int16)^2</td>
-<td>X</td>
-<td></td>
-<td></td>
-<td>X</td>
-<td></td>
+<td><sup><a href="/spoint" title="wikilink">spoint</a></sup></td>
+<td><sup>two int16 coördinates (row, col)</sup></td>
+<td><sup>4 bytes</sup></td>
+<td><sup>(MinValue of int16)^2</sup></td>
+<td><sup>(MaxValue of int16)^2</sup></td>
+<td><sup>(MissingValue of int16)^2</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
 </tr>
 <tr class="odd">
-<td><a href="/wpoint" title="wikilink">wpoint</a></td>
-<td>two uint16 coördinates (row, col)</td>
-<td>8 bytes</td>
-<td>(MinValue of uint16)^2</td>
-<td>(MaxValue of uint16)^2</td>
-<td>(MissingValue of uint16)^2</td>
-<td>X</td>
-<td></td>
-<td></td>
-<td>X</td>
-<td></td>
+<td><sup><a href="/wpoint" title="wikilink">wpoint</a></sup></td>
+<td><sup>two uint16 coördinates (row, col)</sup></td>
+<td><sup>8 bytes</sup></td>
+<td><sup>(MinValue of uint16)^2</sup></td>
+<td><sup>(MaxValue of uint16)^2</sup></td>
+<td><sup>(MissingValue of uint16)^2</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
 </tr>
 <tr class="even">
-<td><a href="/ipoint" title="wikilink">ipoint</a></td>
-<td>two int32 coördinates (row, col)</td>
-<td>8 bytes</td>
-<td>(MinValue of int32)^2</td>
-<td>(MaxValue of int32)^2</td>
-<td>(MissingValue of int32)^2</td>
-<td>X</td>
-<td></td>
-<td></td>
-<td>X</td>
-<td></td>
+<td><sup><a href="/ipoint" title="wikilink">ipoint</a></sup></td>
+<td><sup>two int32 coördinates (row, col)</sup></td>
+<td><sup>8 bytes</sup></td>
+<td><sup>(MinValue of int32)^2</sup></td>
+<td><sup>(MaxValue of int32)^2</sup></td>
+<td><sup>(MissingValue of int32)^2</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
 </tr>
 <tr class="odd">
-<td><a href="/upoint" title="wikilink">upoint</a></td>
-<td>two uint32 coördinates (row, col)</td>
-<td>8 bytes</td>
-<td>(MinValue of uint32)^2</td>
-<td>(MaxValue of uint32)^2</td>
-<td>(MissingValue of uint32)^2</td>
-<td>X</td>
-<td></td>
-<td></td>
-<td>X</td>
-<td></td>
+<td><sup><a href="/upoint" title="wikilink">upoint</a></sup></td>
+<td><sup>two uint32 coördinates (row, col)</sup></td>
+<td><sup>8 bytes</sup></td>
+<td><sup>(MinValue of uint32)^2</sup></td>
+<td><sup>(MaxValue of uint32)^2</sup></td>
+<td><sup>(MissingValue of uint32)^2</sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
 </tr>
 <tr class="even">
-<td><a href="/fpoint" title="wikilink">fpoint</a></td>
-<td>two float32 coördinates (x, y)</td>
-<td>8 bytes</td>
-<td>(MinValue of Float32)^2</td>
-<td>(MaxValue of Float32)^2</td>
-<td>(MissingValue of Float32)^2</td>
-<td></td>
-<td></td>
-<td></td>
-<td>X</td>
-<td></td>
+<td><sup><a href="/fpoint" title="wikilink">fpoint</a></sup></td>
+<td><sup>two float32 coördinates (x, y)</sup></td>
+<td><sup>8 bytes</sup></td>
+<td><sup>(MinValue of Float32)^2</sup></td>
+<td><sup>(MaxValue of Float32)^2</sup></td>
+<td><sup>(MissingValue of Float32)^2</sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
 </tr>
 <tr class="odd">
-<td><a href="/dpoint" title="wikilink">dpoint</a></td>
-<td>two float64 coördinates (x, y)</td>
-<td>16 bytes</td>
-<td>(MinValue of Float64)^2</td>
-<td>(MaxValue of Float64)^2</td>
-<td>(MissingValue of Float64)^2</td>
-<td></td>
-<td></td>
-<td></td>
-<td>X</td>
-<td></td>
+<td><sup><a href="/dpoint" title="wikilink">dpoint</a></sup></td>
+<td><sup>two float64 coördinates (x, y)</sup></td>
+<td><sup>16 bytes</sup></td>
+<td><sup>(MinValue of Float64)^2</sup></td>
+<td><sup>(MaxValue of Float64)^2</sup></td>
+<td><sup>(MissingValue of Float64)^2</sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup>X</sup></td>
+<td><sup></sup></td>
 </tr>
 <tr class="even">
-<td><a href="/string" title="wikilink">string</a></td>
-<td>sequence of chars</td>
-<td>2*sizeof(UInt32)<br>+n*sizeof(uint8)</td>
-<td></td>
-<td>0x255 0x255 0x255 0x255</td>
-<td>'null'</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
+<td><sup><a href="/string" title="wikilink">string</a></sup></td>
+<td><sup>sequence of chars</sup></td>
+<td><sup>2*sizeof(UInt32)<br>+n*sizeof(uint8)</sup></td>
+<td><sup></sup></td>
+<td><sup>0x255 0x255 0x255 0x255</sup></td>
+<td><sup>'null'</sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
+<td><sup></sup></td>
 </tr>
 </tbody>
 </table>
