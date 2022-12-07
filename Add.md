@@ -18,7 +18,7 @@ add_list is a synonym for add.*
 ## applies to
 
 [Data items](/data_item "wikilink") with Numeric, Point, or String
-[value type](/Value_Type "wikilink")
+[value type](Value_Type "wikilink")
 
 ## conditions
 
