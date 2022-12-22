@@ -1,6 +1,5 @@
 ---
 title: PostgreSQL PostGIS
-permalink: /PostgreSQL/PostGIS/
 ---
 
 Data can be read from [PostgreSQL
