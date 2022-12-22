@@ -1,6 +1,5 @@
 ---
 title: WindowsSystem Error: CreateFileHandleForRwView, Errorcode 32...
-permalink: /WindowsSystem_Error:_CreateFileHandleForRwView,_Errorcode_32.../
 ---
 
 If another instance of the GeoDMS (GUI or batch) for the same project is
