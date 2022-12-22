@@ -1,6 +1,5 @@
 ---
 title: PostgreSQL_PostGIS
-permalink: /PostgreSQL_PostGIS/
 ---
 
 ## Database: PostgreSQL_PostGIS
