@@ -38,7 +38,7 @@ The GeoDMS also contains other StorageManagers to:
     files.
 -   Read data from and write to [FSS](/FSS "wikilink") files.
 
-# grid domain
+## grid domain
 
 Attributes of [grid domains](/Grid_Domain "wikilink") are usually stored
 in source files with [grid data](/Grid_data "wikilink") formats and read
