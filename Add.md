@@ -11,7 +11,7 @@
 
 add(*a, b, ...*) or *a* + *b* + ... results in the element-by-element
 [**addition**](http://en.wikipedia.org/wiki/Addition) of corresponding
-values of the [data items](/data_item "wikilink"): *a*, *b*, ... ..
+values of the [data items](data_item "wikilink"): *a*, *b*, ... ..
 add_list is a synonym for add.*
 *
 
