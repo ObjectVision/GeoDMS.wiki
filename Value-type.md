@@ -8,7 +8,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 
 ## examples of the usage of the [value type](value_type "wikilink") [float32](float32 "wikilink")
 
-1. _[[unit]]&lt;float32&gt; meter := **[[baseunit]](**'m', &lt;float32&gt**)**;_
+1. _[[unit]]&lt;float32&gt; meter := [[baseunit]](**'m', &lt;float32&gt**);_
 1. _[attribute](attribute "wikilink")&lt;float32&gt; addABC (ADomain) := A **+** B **+** C;_
 
 
