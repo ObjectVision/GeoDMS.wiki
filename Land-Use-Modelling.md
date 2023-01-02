@@ -1,4 +1,4 @@
-[alt=\|border](File:LanduseModelling.png "wikilink")
+(File:LanduseModelling.png "wikilink")
 
 Land Use Modelling is the process of modelling the transformation of
 [Land Use](Land_Use "wikilink") and [Land
