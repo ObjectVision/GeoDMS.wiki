@@ -8,9 +8,9 @@ The GeoDMS software consists of three components:
 
 ## install and use
 
--   [Setup](GeoDms_Setups "wikilink"): downloads for installing the software
--   [Licence](Licence "wikilink"): copyright notice, licence conditions and disclaimer
--   [Installation Instructions](Installation_Instructions "wikilink"): how to install the [GeoDMS](GeoDMS "wikilink") software, configurations and (meta) data
+-   **[Setup]]: releases for installing the software
+-   **[Licence]]: copyright notice, licence conditions and disclaimer
+-   **[Installation Instructions]]: how to install the GeoDMS software, configurations and (meta) data
 -   [Folders and Placeholders](Folders_and_Placeholders "wikilink") : how to work with placeholders and folders
 -   [System Requirements](System_Requirements "wikilink"): hard- and software requirements for running the software
 -   [Configuration File Editor](Configuration_File_Editor "wikilink"): editors for reading and writing configurations
