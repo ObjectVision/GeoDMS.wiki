@@ -2,7 +2,7 @@
 
 [[Home]]
 
-- <font size=”1”>[[Software|Software]]</font>
+- <font size=”4”>[[Software|Software]]</font>
 - [[User Guide|User Guide]]
 - [[How To Model|How To Model]]
 - [[Value Type|Value Types]]
