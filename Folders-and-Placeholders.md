@@ -28,25 +28,25 @@ The last column in the next table presents the expanded values for a project fol
 <td><strong><sup>%currentDir%</strong></td>
 <td><sup>The folder of the root configuration file that is opened by the GUI. For shipped configurations this is usually the cfg subfolder of the projDir.</td>
 <td><strong></strong></td>
-<td><sup>C:\prj\nl_later\cfg</td>
+<td><sup>C:/prj/nl_later\cfg</td>
 </tr>
 <tr class="odd">
 <td><sup><strong>%exeDir%</strong></sup></td>
 <td><sup>The folder in which the software is installed.</sup></td>
 <td><sup>non-overridable</sup></td>
-<td><sup>C:\Program Files\ObjectVision\GeoDMS<versionnr></sup></td>
+<td><sup>C:/Program Files/ObjectVision/GeoDMS<versionnr></sup></td>
 </tr>
 <tr class="even">
 <td><sup><strong>%programFiles32%</strong></sup></td>
 <td><sup>The folder that contains the (32 bit) programs, known as the value of %env:Program Files (x86)% or if that is empty (such as on 32 bit platforms): the value of %env:Program Files% (see %env:xxx% below).</sup></td>
 <td><sup>non-overridable</sup></td>
-<td><sup>c:\Program Files</sup></td>
+<td><sup>c:/Program Files</sup></td>
 </tr>
 <tr class="odd">
 <td><sup><strong>%projDir%</strong></sup></td>
 <td><sup>The full name of the project specific folder containing the (original) configuration, data and documentation folders. non-overridable</sup></td>
 <td><sup>%currentDir%\..</sup></td>
-<td><sup>C:\prj\nl_later</sup></td>
+<td><sup>C:/prj/nl_later</sup></td>
 </tr>
 <tr class="even">
 <td><sup><strong>%projBase%</strong></sup></td>
@@ -64,13 +64,13 @@ The last column in the next table presents the expanded values for a project fol
 <td><sup><strong>%dataDir%</strong></sup></td>
 <td><sup>The base folder containing the project specific primary data files, often also organised in subfolders.</sup></td>
 <td><sup>%sourceDataProjDir%\data</sup></td>
-<td><sup>C:\prj\nl_later\data</sup></td>
+<td><sup>C:/prj/nl_later/data</sup></td>
 </tr>
 <tr class="odd">
 <td><sup><strong>%<a href="/LocalDataDir" title="wikilink">LocalDataDir</a>%</strong></sup></td>
 <td><sup>The default base folder used for the project specific localDataProjDirs. The local data folder is written to the Windows Registry (HKE_CURRENT_USER/Software/ObjectVision/DMS).</sup></td>
-<td><sup>C:\LocalData</sup></td>
-<td><sup>C:\LocalData</sup></td>
+<td><sup>C:/LocalData</sup></td>
+<td><sup>C:/LocalData</sup></td>
 </tr>
 <tr class="even">
 <td><sup><strong>%LocalDataProjDir%</strong></sup></td>
