@@ -17,8 +17,8 @@ Regression tests are maintained at Github, see <https://github.com/ObjectVision/
 
 ## C++ code
 
--   Code and .vcproj files for the various GeoDMS dlls, GeoDmsRun.exe and GeoDmsCaller.exe in various subfolders. See also [[Compiling the
-    GeoDMS c++ code]]
+-   Code and .vcproj files for the various GeoDMS dlls, GeoDmsRun.exe and GeoDmsCaller.exe in various subfolders. See also 
+    [[Compiling the GeoDMS c++ code]]
 ## Delphi code
 
 -   Code and .dpr for the GeoDmsGUI.exe in the XE2 folder, compiled with [Delphi](https://en.wikipedia.org/wiki/Delphi_(software)) XE2
