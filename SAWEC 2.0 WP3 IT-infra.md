@@ -1,8 +1,3 @@
----
-title: SAWEC 2.0 WP3 IT-infra
-permalink: /SAWEC_2.0_WP3_IT-infra/
----
-
 Note: This is a Final draft document and for discussion purposes. Stated
 proposals and guidelines are not binding to the SAWEC team nor PBL.
 

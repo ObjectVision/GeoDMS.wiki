@@ -1,8 +1,3 @@
----
-title: Mapping count
-permalink: /Mapping_count/
----
-
 *[Aggregation functions](Aggregation_functions "wikilink")
 mapping_count*
 

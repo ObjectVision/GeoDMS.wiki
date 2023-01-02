@@ -1,8 +1,3 @@
----
-title: BRK Extract
-permalink: /BRK_Extract/
----
-
 *[Tools/Downloads](Tools_and_Downloads "wikilink") BRK Extract*
 
 ## introduction

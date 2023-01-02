@@ -1,8 +1,3 @@
----
-title: Relational attribute example
-permalink: /Relational_attribute_example/
----
-
 *[Configuration examples](Configuration_examples "wikilink"):
 Relational attribute*
 

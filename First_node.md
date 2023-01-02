@@ -1,8 +1,3 @@
----
-title: First node
-permalink: /First_node/
----
-
 *[Network functions](Network_functions "wikilink") first node*
 
 ## syntax

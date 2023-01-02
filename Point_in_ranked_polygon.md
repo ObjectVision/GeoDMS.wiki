@@ -1,8 +1,3 @@
----
-title: Point in ranked polygon
-permalink: /Point_in_ranked_polygon/
----
-
 *[Geometric functions](Geometric_functions "wikilink")
 point_in_ranked_polygon*
 

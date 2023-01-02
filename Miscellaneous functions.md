@@ -1,8 +1,3 @@
----
-title: Miscellaneous functions
-permalink: /Miscellaneous_functions/
----
-
 Miscellaneous [functions](Operators_and_functions "wikilink") are
 functions not categorized in the other function groups.
 

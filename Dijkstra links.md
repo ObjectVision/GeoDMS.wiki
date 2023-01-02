@@ -1,8 +1,3 @@
----
-title: Dijkstra links
-permalink: /Dijkstra_links/
----
-
 *[Network functions](Network_functions "wikilink") dijkstra links*
 
 # links

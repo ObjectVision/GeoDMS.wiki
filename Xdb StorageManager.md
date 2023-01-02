@@ -1,8 +1,3 @@
----
-title: Xdb StorageManager
-permalink: /Xdb_StorageManager/
----
-
 Note !!! : The Xdb StorageManager is not supported at the moment, as
 .txt files in Unix format are not correctly interpreted.
 

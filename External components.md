@@ -1,8 +1,3 @@
----
-title: External components
-permalink: /External_components/
----
-
 ## external components
 
 The [GeoDMS](GeoDMS "wikilink") can execute external executables (with

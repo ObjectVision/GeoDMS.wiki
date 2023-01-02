@@ -1,8 +1,3 @@
----
-title: Predicates functions
-permalink: /Predicates_functions/
----
-
 Predicate [functions](Operators_and_functions "wikilink") are used to
 check certain conditions, like [IsDefined](IsDefined "wikilink") of
 [IsNull](IsNull "wikilink").

@@ -1,8 +1,3 @@
----
-title: Rth element
-permalink: /Rth_element/
----
-
 *[Aggregation functions](Aggregation_functions "wikilink") rth_element*
 
 ## syntax

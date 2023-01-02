@@ -1,8 +1,3 @@
----
-title: Max index
-permalink: /Max_index/
----
-
 *[Aggregation functions](Aggregation_functions "wikilink") max_index*
 
 ## syntax

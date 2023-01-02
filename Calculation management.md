@@ -1,8 +1,3 @@
----
-title: Calculation management
-permalink: /Calculation_management/
----
-
 *[Expression](Expression "wikilink") fast calculations: Calculation
 Management*
 

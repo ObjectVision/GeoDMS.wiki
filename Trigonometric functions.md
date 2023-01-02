@@ -1,8 +1,3 @@
----
-title: Trigonometric functions
-permalink: /Trigonometric_functions/
----
-
 Trigonometric [functions](Operators_and_functions "wikilink") (also
 called circular functions) are functions of an angle;
 

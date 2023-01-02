@@ -1,8 +1,3 @@
----
-title: Spatial Overlap
-permalink: /Spatial_Overlap/
----
-
 *[Configuration examples](Configuration_examples "wikilink"): Spatial
 Overlap*
 

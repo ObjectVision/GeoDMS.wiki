@@ -1,8 +1,3 @@
----
-title: Index numbers
-permalink: /Index_numbers/
----
-
 [GeoDMS](GeoDMS "wikilink") operations work on
 [arrays](https://en.wikipedia.org/wiki/Array_data_structure) that
 contain the values of an attribute for each element of the domain of

@@ -1,8 +1,3 @@
----
-title: Simplify geometry
-permalink: /Simplify_geometry/
----
-
 *[Configuration examples](Configuration_examples "wikilink") Simplify
 geometry*
 

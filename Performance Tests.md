@@ -1,8 +1,3 @@
----
-title: Performance Tests
-permalink: /Performance_Tests/
----
-
 *[Recent Developments](Recent_Developments "wikilink"): Performance
 Tests*
 

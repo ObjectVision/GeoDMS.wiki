@@ -1,8 +1,3 @@
----
-title: TableChopper Versus ODBC
-permalink: /TableChopper_Versus_ODBC/
----
-
 A third (except from [gdal.vect](csv "wikilink") and the
 [TableChopper](TableChopper_(read_ascii_file) "wikilink")) alternative
 for reading ASCII files is the

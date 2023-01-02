@@ -1,8 +1,3 @@
----
-title: Ramp rgb
-permalink: /Ramp_rgb/
----
-
 *[Rescale functions](Rescale_functions "wikilink") ramp_rgb*
 
 ## syntax

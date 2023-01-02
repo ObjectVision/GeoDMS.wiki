@@ -1,8 +1,3 @@
----
-title: From utf
-permalink: /From_utf/
----
-
 *[String functions](String_functions "wikilink") from_utf*
 
 ## syntax

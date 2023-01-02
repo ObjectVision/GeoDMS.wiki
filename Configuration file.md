@@ -1,8 +1,3 @@
----
-title: Configuration file
-permalink: /Configuration_file/
----
-
 A configuration file is an [ASCII file](https://nl.wikipedia.org/wiki/ASCII_(tekenset)), used in the
 [GeoDMS](GeoDMS "wikilink") to store logical parts of the modelling
 logic.

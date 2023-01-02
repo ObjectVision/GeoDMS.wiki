@@ -1,8 +1,3 @@
----
-title: Exogenous Land Use Types
-permalink: /Exogenous_Land_Use_Types/
----
-
 Exogenous [land use types](Land_Use_Types "wikilink") are types of
 [land use](Land_Use "wikilink") that are not allocated by the an
 [allocation model](Allocation "wikilink") in contrast to [Endogenous

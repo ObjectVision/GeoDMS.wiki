@@ -1,8 +1,3 @@
----
-title: Notepad++ command line parameters not working
-permalink: /Notepad++_command_line_parameters_not_working/
----
-
 We encountered an issue with the command line parameters to jump to the
 correct [configuration file](Configuration_File "wikilink") and or line
 in the file.

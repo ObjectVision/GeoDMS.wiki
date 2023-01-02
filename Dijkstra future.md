@@ -1,8 +1,3 @@
----
-title: Dijkstra future
-permalink: /Dijkstra_future/
----
-
 *[Network functions](Network_functions "wikilink") dijkstra future*
 
 ## possible extensions

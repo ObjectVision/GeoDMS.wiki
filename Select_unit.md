@@ -1,8 +1,3 @@
----
-title: Select unit
-permalink: /Select_unit/
----
-
 *[Relational functions](Relational_functions "wikilink") select_unit*
 
 ## syntax

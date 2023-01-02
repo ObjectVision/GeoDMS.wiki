@@ -1,8 +1,3 @@
----
-title: Allocation functions
-permalink: /Allocation_functions/
----
-
 *Allocation [functions](Operators_and_functions "wikilink")
 discrete_alloc*
 

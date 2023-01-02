@@ -1,8 +1,3 @@
----
-title: Sort str
-permalink: /Sort_str/
----
-
 *[String functions](String_functions "wikilink") sort_str(ing)*
 
 ## syntax

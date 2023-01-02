@@ -1,8 +1,3 @@
----
-title: String functions
-permalink: /String_functions/
----
-
 String [functions](Operators_and_functions "wikilink") operate on [data
 items](data_item "wikilink") with string [value
 types](value_type "wikilink") like [left](left "wikilink") or

@@ -1,8 +1,3 @@
----
-title: Iterative proportional fitting
-permalink: /Iterative_proportional_fitting/
----
-
 Iterative Proportional Fitting (IPF) are
 [disaggregation](disaggregation "wikilink") methods to obtain doubly
 constrained matrix cell values *X*<sub>*i**j*</sub> proportional to a

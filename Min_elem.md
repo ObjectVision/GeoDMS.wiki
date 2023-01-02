@@ -1,8 +1,3 @@
----
-title: Min elem
-permalink: /Min_elem/
----
-
 *[Ordering functions](Ordering_functions "wikilink") minimum element*
 
 ## syntax

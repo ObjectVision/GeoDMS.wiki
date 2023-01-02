@@ -1,8 +1,3 @@
----
-title: (Registry) Settings
-permalink: /(Registry)_Settings/
----
-
 The [GeoDMS](GeoDMS "wikilink") stores settings, in use for multiple
 projects, in the Window Registry. In earlier versions of the
 [GeoDMS](GeoDMS "wikilink") these settings were also partly stored in a

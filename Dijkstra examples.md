@@ -1,8 +1,3 @@
----
-title: Dijkstra examples
-permalink: /Dijkstra_examples/
----
-
 `unit`<uint64>` Dijkstra_cut := `
 `   dijkstra_m64('bidirectional(link_flag);startPoint(Node_rel);endPoint(Node_rel);cut(OrgZone_max_imp);od:OrgZone_rel,DstZone_rel'`
 `       , NetworkSpec/OrgToDest/impedance`

@@ -1,8 +1,3 @@
----
-title: Explicit Tiling
-permalink: /Explicit_Tiling/
----
-
 ## introduction
 
 For some time/memory intensive operations, like determining the dwelling

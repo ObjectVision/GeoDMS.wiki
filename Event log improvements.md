@@ -1,8 +1,3 @@
----
-title: Event log improvements
-permalink: /Event_log_improvements/
----
-
 *[Under Study](Under_Study "wikilink") Event log improvements*
 
 ## Introduction

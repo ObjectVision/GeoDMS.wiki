@@ -1,8 +1,3 @@
----
-title: Point order in polygons
-permalink: /Point_order_in_polygons/
----
-
 For some [functions](Operators_and_functions "wikilink") (like
 [union_polygon](Union_polygon_(dissolve) "wikilink")) the sequence
 order of points in a [polygon](polygon "wikilink") matters.

@@ -1,8 +1,3 @@
----
-title: Union polygon (dissolve)
-permalink: /Union_polygon_(dissolve)/
----
-
 *[Geometric functions](Geometric_functions "wikilink") union_polygon
 (dissolve)*
 

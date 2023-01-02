@@ -1,8 +1,3 @@
----
-title: How to use the BAG Snapshot script
-permalink: /How_to_use_the_BAG_Snapshot_script/
----
-
 *[BAG20_MakeSnapshot](BAG20_MakeSnapshot "wikilink")* How to use the
 script
 

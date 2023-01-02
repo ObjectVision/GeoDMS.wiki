@@ -1,8 +1,3 @@
----
-title: Tree item
-permalink: /Tree_item/
----
-
 ## definition
 
 All elements that occur in a configuration are called tree items. Four

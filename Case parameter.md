@@ -1,8 +1,3 @@
----
-title: Case parameter
-permalink: /Case_parameter/
----
-
 Each [template](template "wikilink") has at least one case parameter.
 
 Case parameters are the [arguments](argument "wikilink") of a

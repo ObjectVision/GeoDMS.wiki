@@ -1,8 +1,3 @@
----
-title: SubTree PropValues
-permalink: /SubTree_PropValues/
----
-
 *[MetaScript functions](MetaScript_functions "wikilink")
 SubTree_PropValues*
 

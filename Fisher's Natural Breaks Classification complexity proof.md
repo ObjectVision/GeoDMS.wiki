@@ -1,8 +1,3 @@
----
-title: Fisher's Natural Breaks Classification complexity proof
-permalink: /Fisher's_Natural_Breaks_Classification_complexity_proof/
----
-
 An *O*(*k*×*n*×log(*n*)) algorithm is presented here, with proof of its
 validity and complexity, for the
 [classification](classification "wikilink") of an array of *n* numeric

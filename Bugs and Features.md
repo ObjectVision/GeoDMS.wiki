@@ -1,8 +1,3 @@
----
-title: Bugs and Features
-permalink: /Bugs_and_Features/
----
-
 ## introduction
 
 We welcome (regular) users of the [GeoDMS](GeoDMS "wikilink") to help

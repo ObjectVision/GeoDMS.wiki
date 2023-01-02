@@ -1,8 +1,3 @@
----
-title: GNU-GPL version 2 license conditions
-permalink: /GNU-GPL_version_2_license_conditions/
----
-
 ## GNU GENERAL PUBLIC LICENSE
 
 *Version 2, June 1991*

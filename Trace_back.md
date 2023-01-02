@@ -1,8 +1,3 @@
----
-title: Trace back
-permalink: /Trace_back/
----
-
 *[Network functions](Network_functions "wikilink") traceback*
 
 ## syntax

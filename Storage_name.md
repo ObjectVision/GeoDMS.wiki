@@ -1,8 +1,3 @@
----
-title: Storage name
-permalink: /Storage_name/
----
-
 *[File, Folder and Read
 functions](File,_Folder_and_Read_functions "wikilink") storage_name*
 

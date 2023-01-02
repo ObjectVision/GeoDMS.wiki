@@ -1,8 +1,3 @@
----
-title: Dyna segment
-permalink: /Dyna_segment/
----
-
 *[Geometric functions](Geometric_functions "wikilink") dyna_segment*
 
 [left](File:Dyna_point_320w.png "wikilink")

@@ -1,8 +1,3 @@
----
-title: Dyna point
-permalink: /Dyna_point/
----
-
 *[Geometric functions](Geometric_functions "wikilink") dyna_point*
 
 [left](File:Dyna_point_320w.png "wikilink")

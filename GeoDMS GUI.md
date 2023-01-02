@@ -1,8 +1,3 @@
----
-title: GeoDMS GUI
-permalink: /GeoDMS_GUI/
----
-
 [<File:GeoDMS> w700.png](File:GeoDMS_w700.png "wikilink")
 
 The [GeoDMS](GeoDMS "wikilink") GUI is used to visualise source data,

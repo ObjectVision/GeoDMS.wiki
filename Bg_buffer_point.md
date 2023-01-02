@@ -1,8 +1,3 @@
----
-title: Bg buffer point
-permalink: /Bg_buffer_point/
----
-
 *[Geometric functions](Geometric_functions "wikilink") bg_buffer_point*
 
 [left](File:Bg_buffer_point.png "wikilink")

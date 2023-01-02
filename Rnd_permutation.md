@@ -1,8 +1,3 @@
----
-title: Rnd permutation
-permalink: /Rnd_permutation/
----
-
 *[Miscellaneous functions](Miscellaneous_functions "wikilink")
 rnd_permutation*
 

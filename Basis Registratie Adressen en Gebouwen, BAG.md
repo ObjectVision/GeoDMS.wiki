@@ -1,8 +1,3 @@
----
-title: Basis Registratie Adressen en Gebouwen, BAG
-permalink: /Basis_Registratie_Adressen_en_Gebouwen,_BAG/
----
-
 *[Open Data](Open_Data "wikilink") BAG*
 
 [<File:BAG_pand_vbo_w500.png>](File:BAG_pand_vbo_w500.png "wikilink")

@@ -1,8 +1,3 @@
----
-title: Parse xml
-permalink: /Parse_xml/
----
-
 *[File, Folder and Read
 functions](File,_Folder_and_Read_functions "wikilink") parse_xml*
 

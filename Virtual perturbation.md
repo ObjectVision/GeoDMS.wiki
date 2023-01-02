@@ -1,8 +1,3 @@
----
-title: Virtual perturbation
-permalink: /Virtual_perturbation/
----
-
 # virtual perturbations of suitability maps
 
 In order to make exact allocation possible, equal suitabilities are

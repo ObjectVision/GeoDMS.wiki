@@ -1,8 +1,3 @@
----
-title: Connect neighbour
-permalink: /Connect_neighbour/
----
-
 *[Network functions](Network_functions "wikilink") connect_neighbour*
 
 ## syntax

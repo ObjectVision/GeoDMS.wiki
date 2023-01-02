@@ -1,8 +1,3 @@
----
-title: ESRI Shapefile
-permalink: /ESRI_Shapefile/
----
-
 ## file format
 
 ESRI Shapefile contain [vector data](vector_data "wikilink") and

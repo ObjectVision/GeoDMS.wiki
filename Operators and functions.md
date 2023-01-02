@@ -1,8 +1,3 @@
----
-title: Operators and functions
-permalink: /Operators_and_functions/
----
-
 [Operators](https://en.wikipedia.org/wiki/Operator_(mathematics)) and
 [functions](https://en.wikipedia.org/wiki/Function_(mathematics)) are
 used in expressions to calculate with [data

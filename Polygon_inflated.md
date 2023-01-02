@@ -1,8 +1,3 @@
----
-title: Polygon inflated
-permalink: /Polygon_inflated/
----
-
 *[Geometric functions](Geometric_functions "wikilink") polygon
 inflated*
 

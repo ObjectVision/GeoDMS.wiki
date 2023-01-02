@@ -1,8 +1,3 @@
----
-title: Programming architecture
-permalink: /Programming_architecture/
----
-
 *[Expression](Expression "wikilink") fast calculations: Programming
 Architecture*
 

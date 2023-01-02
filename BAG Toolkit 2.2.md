@@ -1,8 +1,3 @@
----
-title: BAG Toolkit 2.2
-permalink: /BAG_Toolkit_2.2/
----
-
 *[Tools/Downloads](Tools_and_Downloads "wikilink") BAG Toolkit 2.2*
 
 ## introduction

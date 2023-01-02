@@ -1,8 +1,3 @@
----
-title: Raster merge
-permalink: /Raster_merge/
----
-
 *[Grid functions](Grid_functions "wikilink") raster_merge*
 
 ## syntax

@@ -1,8 +1,3 @@
----
-title: Compress Files
-permalink: /Compress_Files/
----
-
 *[CalcCache](CalcCache "wikilink") [Managing
 Files](CalcCache_Managing_Files "wikilink")*
 

@@ -1,8 +1,3 @@
----
-title: BAG20 Xml2FSS
-permalink: /BAG20_Xml2FSS/
----
-
 *[BAG Toolkit](BAG_Toolkit_2.2 "wikilink") BAG20_Xml2FSS*
 
 ## introduction

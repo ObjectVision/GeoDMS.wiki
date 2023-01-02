@@ -1,8 +1,3 @@
----
-title: Red items when opening a configuration
-permalink: /Red_items_when_opening_a_configuration/
----
-
 [File:
 geodms_know_issue_missing_data.png](File:_geodms_know_issue_missing_data.png "wikilink")
 

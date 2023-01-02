@@ -1,8 +1,3 @@
----
-title: Installation Instructions
-permalink: /Installation_Instructions/
----
-
 ## introduction
 
 Before Installing, make sure your system meets the [System

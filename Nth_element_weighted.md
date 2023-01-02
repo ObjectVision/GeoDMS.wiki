@@ -1,8 +1,3 @@
----
-title: Nth element weighted
-permalink: /Nth_element_weighted/
----
-
 *[Aggregation functions](Aggregation_functions "wikilink")
 nth_element_weighted*
 

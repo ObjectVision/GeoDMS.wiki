@@ -1,8 +1,3 @@
----
-title: Aggregation functions
-permalink: /Aggregation_functions/
----
-
 Aggregation [functions](Operators_and_functions "wikilink") are used to
 aggregate [data items](data_item "wikilink") between different [domain
 units](domain_unit "wikilink")

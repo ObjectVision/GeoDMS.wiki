@@ -1,8 +1,3 @@
----
-title: Land Use Modelling
-permalink: /Land_Use_Modelling/
----
-
 [alt=\|border](File:LanduseModelling.png "wikilink")
 
 Land Use Modelling is the process of modelling the transformation of

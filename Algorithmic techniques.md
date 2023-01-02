@@ -1,8 +1,3 @@
----
-title: Algorithmic techniques
-permalink: /Algorithmic_techniques/
----
-
 *[Expression](Expression "wikilink") fast calculations: Algorithmic
 techniques*
 

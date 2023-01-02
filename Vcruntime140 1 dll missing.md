@@ -1,8 +1,3 @@
----
-title: Vcruntime140 1 dll missing
-permalink: /Vcruntime140_1_dll_missing/
----
-
 If a dll from the Microsoft Runtime libraries is missing on your system,
 an error such as these may occur:
 

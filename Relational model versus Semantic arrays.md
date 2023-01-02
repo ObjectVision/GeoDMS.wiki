@@ -1,8 +1,3 @@
----
-title: Relational model versus Semantic arrays
-permalink: /Relational_model_versus_Semantic_arrays/
----
-
 ## introduction
 
 To structure data, different [data

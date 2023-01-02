@@ -1,8 +1,3 @@
----
-title: Base Grid
-permalink: /Base_Grid/
----
-
 A [grid](Grid "wikilink") defines a two-dimensional structure in which
 each cell has a value. But for some
 [functions](Operators_and_functions "wikilink") many cells might be

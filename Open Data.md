@@ -1,8 +1,3 @@
----
-title: Open Data
-permalink: /Open_Data/
----
-
 ## introductie
 
 De afgelopen jaren zijn steeds meer ruimtelijke bestanden beschikbaar

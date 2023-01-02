@@ -1,8 +1,3 @@
----
-title: Data item
-permalink: /Data_item/
----
-
 The [GeoDMS](GeoDMS "wikilink") calculates and visualises data.
 Therefore [tree items](tree_item "wikilink") can to be configured,
 referring to source data or calculation results. These items are called

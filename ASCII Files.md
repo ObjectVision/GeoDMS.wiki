@@ -1,8 +1,3 @@
----
-title: ASCII Files
-permalink: /ASCII_Files/
----
-
 ASCII files are often used as (exchange) formats for tabular data. The
 [GeoDMS](GeoDMS "wikilink") uses the gdal.vect
 [StorageManager](StorageManager "wikilink") to read and some

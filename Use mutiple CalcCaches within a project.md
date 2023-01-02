@@ -1,8 +1,3 @@
----
-title: Use mutiple CalcCaches within a project
-permalink: /Use_mutiple_CalcCaches_within_a_project/
----
-
 *[CalcCache](CalcCache "wikilink") [Managing
 Files](CalcCache_Managing_Files "wikilink")*
 

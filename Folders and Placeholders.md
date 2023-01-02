@@ -1,8 +1,3 @@
----
-title: Folders and Placeholders
-permalink: /Folders_and_Placeholders/
----
-
 ## folders
 
 For a [GeoDMS](GeoDMS "wikilink") project folders (and subfolders) with

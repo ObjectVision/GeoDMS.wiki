@@ -1,8 +1,3 @@
----
-title: CalcCache Folder and Filenames
-permalink: /CalcCache_Folder_and_Filenames/
----
-
 *[CalcCache](CalcCache "wikilink") Folder and Filenames*
 
 ## introduction

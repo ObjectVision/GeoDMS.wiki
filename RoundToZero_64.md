@@ -1,8 +1,3 @@
----
-title: RoundToZero 64
-permalink: /RoundToZero_64/
----
-
 *[Conversion functions](Conversion_functions "wikilink")
 roundToZero_64*
 

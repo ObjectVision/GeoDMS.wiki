@@ -1,8 +1,3 @@
----
-title: Select ... From ...
-permalink: /Select_..._From_.../
----
-
 The basic *Select ... From ...* [DML](DML "wikilink") statement is used
 to select one or more attributes from a table. Assume the following SQL
 Statement:

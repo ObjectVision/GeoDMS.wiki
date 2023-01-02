@@ -1,8 +1,3 @@
----
-title: Center bound
-permalink: /Center_bound/
----
-
 *[Geometric functions](Geometric_functions "wikilink") center_bound*
 
 ## syntax

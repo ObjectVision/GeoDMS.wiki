@@ -1,8 +1,3 @@
----
-title: Standard deviance(sd)
-permalink: /Standard_deviance(sd)/
----
-
 *[Aggregation functions](Aggregation_functions "wikilink") standard
 deviance*
 

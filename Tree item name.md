@@ -1,8 +1,3 @@
----
-title: Tree item name
-permalink: /Tree_item_name/
----
-
 ## Syntax
 
 [tree item](tree_item "wikilink") names

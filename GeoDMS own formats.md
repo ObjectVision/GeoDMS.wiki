@@ -1,8 +1,3 @@
----
-title: GeoDMS own formats
-permalink: /GeoDMS_own_formats/
----
-
 The [GeoDMS](GeoDMS "wikilink") itself also offers own formats to store
 primary data:
 

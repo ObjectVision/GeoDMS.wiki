@@ -1,8 +1,3 @@
----
-title: 8 serie issues
-permalink: /8_serie_issues/
----
-
 ## FIXED in 8.007: crash RSLight2021_ontwikkel_2
 
 *GeoDMS version: 8.006*

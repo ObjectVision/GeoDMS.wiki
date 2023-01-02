@@ -1,8 +1,3 @@
----
-title: BAG relate attributes and make grids example
-permalink: /BAG_relate_attributes_and_make_grids_example/
----
-
 *[Configuration examples](Configuration_examples "wikilink") BAG relate
 attributes and make grids*
 

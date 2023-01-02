@@ -1,8 +1,3 @@
----
-title: Tile By Tile Heuristic
-permalink: /Tile_By_Tile_Heuristic/
----
-
 # introduction
 
 The Tile by Tile Heuristic is a heuristic for the [Discrete

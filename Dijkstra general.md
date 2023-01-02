@@ -1,8 +1,3 @@
----
-title: Dijkstra general
-permalink: /Dijkstra_general/
----
-
 *[Network functions](Network_functions "wikilink") dijkstra general*
 
 ## dijkstra algorithm

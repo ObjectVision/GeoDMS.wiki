@@ -1,8 +1,3 @@
----
-title: Dijkstra interaction potential
-permalink: /Dijkstra_interaction_potential/
----
-
 *[Network functions](Network_functions "wikilink") dijkstra interaction
 potential*
 

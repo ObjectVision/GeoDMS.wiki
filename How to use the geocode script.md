@@ -1,8 +1,3 @@
----
-title: How to use the geocode script
-permalink: /How_to_use_the_geocode_script/
----
-
 *[GeoCode](GeoCode "wikilink") How to use the script*
 
 ## steps

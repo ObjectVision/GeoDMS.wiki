@@ -1,8 +1,3 @@
----
-title: PC4 travel time matrix for Nederland van Boven
-permalink: /PC4_travel_time_matrix_for_Nederland_van_Boven/
----
-
 ## introductie
 
 Voor het [VPRO multimedia project: Nederland van

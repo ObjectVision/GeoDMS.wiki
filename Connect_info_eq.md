@@ -1,8 +1,3 @@
----
-title: Connect info eq
-permalink: /Connect_info_eq/
----
-
 *[Network functions](Network_functions "wikilink") connect_info_eq*
 
 ## syntax

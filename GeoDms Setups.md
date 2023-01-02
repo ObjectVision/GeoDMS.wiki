@@ -1,8 +1,3 @@
----
-title: GeoDms Setups
-permalink: /GeoDms_Setups/
----
-
 ## 2022: 8.0 Series
 
 The first half 2022 we've worked on a significant renovation of the

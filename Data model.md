@@ -1,8 +1,3 @@
----
-title: Data model
-permalink: /Data_model/
----
-
 *[Expression](Expression "wikilink") fast calculations: Data model*
 
 ## datamodel

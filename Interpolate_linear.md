@@ -1,8 +1,3 @@
----
-title: Interpolate linear
-permalink: /Interpolate_linear/
----
-
 *[Rescale functions](Rescale_functions "wikilink") interpolate_linear*
 
 ## syntax

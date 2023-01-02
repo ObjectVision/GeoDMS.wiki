@@ -1,8 +1,3 @@
----
-title: Regex search
-permalink: /Regex_search/
----
-
 *[Miscellaneous functions](Miscellaneous_functions "wikilink")
 regex_search*
 

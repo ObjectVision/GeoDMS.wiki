@@ -1,8 +1,3 @@
----
-title: Estimate a cross table from a series of row- and columntotals
-permalink: /Estimate_a_cross_table_from_a_series_of_row-_and_columntotals/
----
-
 Consider the following problem:
 
 Known:

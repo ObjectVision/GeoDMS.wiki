@@ -1,8 +1,3 @@
----
-title: TableChopper Results
-permalink: /TableChopper_Results/
----
-
 ## results
 
 An [\| ASCII file](https://en.wikipedia.org/wiki/ASCII) with the

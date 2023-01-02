@@ -1,8 +1,3 @@
----
-title: Converting MONDAINE Vesta output into ESDL
-permalink: /Converting_MONDAINE_Vesta_output_into_ESDL/
----
-
 If you have generated Vesta output files, you can now convert those into
 ESDL-files using a python script.
 

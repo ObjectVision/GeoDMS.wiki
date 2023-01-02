@@ -1,8 +1,3 @@
----
-title: Last node
-permalink: /Last_node/
----
-
 *[Network functions](Network_functions "wikilink") last node*
 
 ## syntax

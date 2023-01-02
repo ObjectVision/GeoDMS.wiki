@@ -1,8 +1,3 @@
----
-title: Arc length
-permalink: /Arc_length/
----
-
 *[Geometric functions](Geometric_functions "wikilink") arc_length*
 
 ## syntax

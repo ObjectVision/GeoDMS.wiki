@@ -1,8 +1,3 @@
----
-title: Point in polygon
-permalink: /Point_in_polygon/
----
-
 *[Geometric functions](Geometric_functions "wikilink")
 point_in_polygon*
 

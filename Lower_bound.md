@@ -1,8 +1,3 @@
----
-title: Lower bound
-permalink: /Lower_bound/
----
-
 *[Geometric functions](Geometric_functions "wikilink") lower_bound*
 
 ## syntax

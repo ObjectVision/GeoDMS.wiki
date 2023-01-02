@@ -1,8 +1,3 @@
----
-title: Export viewports
-permalink: /Export_viewports/
----
-
 ## viewports
 
 The main Viewports of MapViews (the part of a MapView that contains the

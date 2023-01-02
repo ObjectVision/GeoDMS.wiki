@@ -1,8 +1,3 @@
----
-title: PP 2
-permalink: /PP_2/
----
-
 *[Recent Developments](Recent_Developments "wikilink"): Editing PP2*
 
 Multiple improvements, including solving potential dead-locks, have been

@@ -1,8 +1,3 @@
----
-title: Setup GeoDMS language file in Notepad++
-permalink: /Setup_GeoDMS_language_file_in_Notepad++/
----
-
 ### download GeoDMS language file
 
 Follow this link:

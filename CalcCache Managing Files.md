@@ -1,8 +1,3 @@
----
-title: CalcCache Managing Files
-permalink: /CalcCache_Managing_Files/
----
-
 *[CalcCache](CalcCache "wikilink") Managing Files*
 
 ## introduction

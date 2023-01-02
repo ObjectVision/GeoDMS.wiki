@@ -1,8 +1,3 @@
----
-title: Bg buffer multi point
-permalink: /Bg_buffer_multi_point/
----
-
 *[Geometric functions](Geometric_functions "wikilink")
 bg_buffer_multi_point*
 

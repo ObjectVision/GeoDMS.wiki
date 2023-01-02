@@ -1,8 +1,3 @@
----
-title: Composite function
-permalink: /Composite_function/
----
-
 ## definition
 
 Composite functions are functions generating one or more subitems (e.g.

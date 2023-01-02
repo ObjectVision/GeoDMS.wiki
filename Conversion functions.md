@@ -1,8 +1,3 @@
----
-title: Conversion functions
-permalink: /Conversion_functions/
----
-
 Conversion [functions](Operators_and_functions "wikilink") are used to
 convert [value types](value_type "wikilink"), round [data
 items](data_item "wikilink") or use different notations (examples how

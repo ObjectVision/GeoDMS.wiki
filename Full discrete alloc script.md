@@ -1,8 +1,3 @@
----
-title: Full discrete alloc script
-permalink: /Full_discrete_alloc_script/
----
-
 *[Allocation functions](Allocation_functions "wikilink") full script
 example*
 

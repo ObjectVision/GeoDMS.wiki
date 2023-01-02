@@ -1,8 +1,3 @@
----
-title: Sub (difference)
-permalink: /Sub_(difference)/
----
-
 *[Geometric functions](Geometric_functions "wikilink") sub
 (difference)*
 

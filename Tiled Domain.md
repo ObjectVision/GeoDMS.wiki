@@ -1,8 +1,3 @@
----
-title: Tiled Domain
-permalink: /Tiled_Domain/
----
-
 A tiled domain is a [domain](domain_unit "wikilink") with a additional
 [tiling](https://en.wikipedia.org/wiki/Tiled_rendering).
 

@@ -1,8 +1,3 @@
----
-title: MapView GUI Toolbar Changes
-permalink: /MapView_GUI_Toolbar_Changes/
----
-
 *[Recent Developments](Recent_Developments "wikilink"): MapView GUI
 Toolbar Changes*
 

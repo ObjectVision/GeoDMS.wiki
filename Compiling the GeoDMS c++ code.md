@@ -1,8 +1,3 @@
----
-title: Compiling the GeoDMS c++ code
-permalink: /Compiling_the_GeoDMS_c++_code/
----
-
 ## introduction
 
 This page describes how to compile GeoDmsRun.exe from source on Windows.

@@ -1,8 +1,3 @@
----
-title: Grid 2 polygon example
-permalink: /Grid_2_polygon_example/
----
-
 *[Configuration examples](Configuration_examples "wikilink") Grid 2
 polygon*
 

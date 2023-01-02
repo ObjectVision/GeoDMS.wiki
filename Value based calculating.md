@@ -1,8 +1,3 @@
----
-title: Value based calculating
-permalink: /Value_based_calculating/
----
-
 *[Under Study](Under_Study "wikilink") Value based calculating*
 
 The [GeoDMS](GeoDMS "wikilink") is controlled by a declarative

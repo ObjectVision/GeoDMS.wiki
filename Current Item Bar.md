@@ -1,8 +1,3 @@
----
-title: Current Item Bar
-permalink: /Current_Item_Bar/
----
-
 *[Recent Developments](Recent_Developments "wikilink"): Editing Current
 Item Bar*
 

@@ -1,8 +1,3 @@
----
-title: Exec ec
-permalink: /Exec_ec/
----
-
 ''[File, Folder and Read
 functions](File,_Folder_and_Read_functions "wikilink")
 exec(ute)_ec(errorcode)

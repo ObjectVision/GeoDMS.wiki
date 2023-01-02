@@ -1,8 +1,3 @@
----
-title: Clean polygon geometry
-permalink: /Clean_polygon_geometry/
----
-
 Cleaning a [polygon](polygon "wikilink")
 [geometry](geometry "wikilink") has two purposes:
 

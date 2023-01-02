@@ -1,8 +1,3 @@
----
-title: Unit functions
-permalink: /Unit_functions/
----
-
 Unit [functions](Operators_and_functions "wikilink") are used to define
 and get information of [units](unit "wikilink"), like
 [range](range "wikilink") and [lowerbound](lowerbound "wikilink")

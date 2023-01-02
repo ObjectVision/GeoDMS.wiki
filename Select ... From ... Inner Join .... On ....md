@@ -1,8 +1,3 @@
----
-title: Select ... From ... Inner Join .... On ...
-permalink: /Select_..._From_..._Inner_Join_...._On_.../
----
-
 Joins relate tables/views to combine data from multiple tables/views in
 a new view, based on a [JOIN](https://en.wikipedia.org/wiki/Join_(SQL))
 condition. A typical [inner

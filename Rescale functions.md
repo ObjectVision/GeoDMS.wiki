@@ -1,8 +1,3 @@
----
-title: Rescale functions
-permalink: /Rescale_functions/
----
-
 Rescale [functions](Operators_and_functions "wikilink") are used to
 scale [data items](data_item "wikilink") to new distributions.
 

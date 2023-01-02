@@ -1,8 +1,3 @@
----
-title: Parallel Processing and GPU Acceleration
-permalink: /Parallel_Processing_and_GPU_Acceleration/
----
-
 Investigate, describe and compare:
 
 # MultiThreading libraries

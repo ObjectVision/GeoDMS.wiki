@@ -1,8 +1,3 @@
----
-title: Polygon processing example
-permalink: /Polygon_processing_example/
----
-
 *[Configuration examples](Configuration_examples "wikilink") Polygon
 processing*
 

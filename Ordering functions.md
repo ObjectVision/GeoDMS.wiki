@@ -1,8 +1,3 @@
----
-title: Ordering functions
-permalink: /Ordering_functions/
----
-
 Ordering [functions](Operators_and_functions "wikilink") are used to
 compare or order [data items](data_item "wikilink"):
 

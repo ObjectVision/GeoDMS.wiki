@@ -1,8 +1,3 @@
----
-title: Logit regression of rehousing
-permalink: /Logit_regression_of_rehousing/
----
-
 This topic discusses the estimation of the rehousing behaviour and
 relocation decisions of households in layer 3 of the [Ruimtescanner
 XL](Ontwikkelingen_in_de_bebouwde_omgeving#Conceptueel_model "wikilink")

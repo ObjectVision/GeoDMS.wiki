@@ -1,8 +1,3 @@
----
-title: Land Use
-permalink: /Land_Use/
----
-
 Land Use describes the [functional use of
 land](http://en.wikipedia.org/wiki/Land_use). It can be differentiated
 from [Land Cover](wikipedia:Land_cover "wikilink"), that describes the

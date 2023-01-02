@@ -1,8 +1,3 @@
----
-title: Point visualisation
-permalink: /Point_visualisation/
----
-
 ## available [visualisation style](Visualisation_Style "wikilink") [subitems](subitem "wikilink") for [point](point "wikilink") data
 
 [`parameter`](parameter "wikilink")<uint32>`  SymbolColor      := rgb(255,0,0)  ,  `[`DialogType`](DialogType "wikilink")` = "`**`SymbolColor`**`";`

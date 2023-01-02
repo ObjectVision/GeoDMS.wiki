@@ -1,8 +1,3 @@
----
-title: Transformation Potential II
-permalink: /Transformation_Potential_II/
----
-
 Transformatie Potentie II is een PBL project waarin de potentie van
 binnenstedelijke transformaties, met name tbv meer woningen, zullen
 worden verkend. Op deze pagina wordt verkend in hoeverre de modelopzet

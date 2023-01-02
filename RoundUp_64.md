@@ -1,8 +1,3 @@
----
-title: RoundUp 64
-permalink: /RoundUp_64/
----
-
 *[Conversion functions](Conversion_functions "wikilink") roundUp_64*
 
 ## syntax

@@ -1,8 +1,3 @@
----
-title: Data source
-permalink: /Data_source/
----
-
 The [GeoDMS](GeoDMS "wikilink") calculates with [memory
 arrays](https://en.wikipedia.org/wiki/Array_data_structure). To:
 

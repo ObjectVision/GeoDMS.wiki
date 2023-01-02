@@ -1,8 +1,3 @@
----
-title: Ruimtescanner XL
-permalink: /Ruimtescanner_XL/
----
-
 Dit werkdocument is een beschrijving van een model in ontwikkeling. Het
 eindproduct waar naartoe wordt gewerkt is een operationeel computermodel
 met de werktitel "RuimteScanner XL Beta". Het beoogde model is een

@@ -1,8 +1,3 @@
----
-title: Polygon to grid
-permalink: /Polygon_to_grid/
----
-
 *[Configuration examples](Configuration_examples "wikilink") Polygon to
 grid*
 

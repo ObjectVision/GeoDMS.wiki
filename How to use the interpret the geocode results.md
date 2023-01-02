@@ -1,8 +1,3 @@
----
-title: How to use the interpret the geocode results
-permalink: /How_to_use_the_interpret_the_geocode_results/
----
-
 [GeoCode](GeoCode "wikilink") How to interpret the results
 
 ## results

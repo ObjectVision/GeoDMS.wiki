@@ -1,8 +1,3 @@
----
-title: Cut out polygon from other polygon
-permalink: /Cut_out_polygon_from_other_polygon/
----
-
 *[ Configuration examples](_Configuration_examples "wikilink") Cut out
 polygon from other polygon*
 

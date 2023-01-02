@@ -1,8 +1,3 @@
----
-title: Background layer
-permalink: /Background_layer/
----
-
 One or a set of [data items](data_item "wikilink") can be configured as
 background layer. A background layer is automatically presented in each
 new map view.

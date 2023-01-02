@@ -1,8 +1,3 @@
----
-title: Overlay versus Combine data
-permalink: /Overlay_versus_Combine_data/
----
-
 *[Configuration examples](Configuration_examples "wikilink") Overlay
 versus Combine_data*
 

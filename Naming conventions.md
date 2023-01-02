@@ -1,8 +1,3 @@
----
-title: Naming conventions
-permalink: /Naming_conventions/
----
-
 To make configurations clear (also for non-developers), maintainable and
 transferable, it is strongly recommended to follow the conventions for
 naming your [tree items](tree_item "wikilink"). Clear, meaningful and

@@ -1,8 +1,3 @@
----
-title: Geodetic Templates
-permalink: /Geodetic_Templates/
----
-
 This page provides a list of GeoDMS [Template](Template "wikilink")
 implementations with common geodetic operations, such as conversion
 between geodetic coordinate and datum systems (ie: spherical

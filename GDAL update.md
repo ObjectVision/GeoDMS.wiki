@@ -1,8 +1,3 @@
----
-title: GDAL update
-permalink: /GDAL_update/
----
-
 Since version 7.400, GeoDMS uses the latest GDAL version shipped with
 Microsoft's vcpkg package manager, see
 [Here](https://vcpkg.io/en/packages.html) for version details. This

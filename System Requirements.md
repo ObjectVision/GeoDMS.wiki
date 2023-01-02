@@ -1,8 +1,3 @@
----
-title: System Requirements
-permalink: /System_Requirements/
----
-
 On this page we document the minimal requirements for working with the
 [GeoDMS](GeoDMS "wikilink") software.
 

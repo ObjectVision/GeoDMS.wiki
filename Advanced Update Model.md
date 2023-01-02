@@ -1,8 +1,3 @@
----
-title: Advanced Update Model
-permalink: /Advanced_Update_Model/
----
-
 ## introduction
 
 The [current update model](GeoDMS::UpdateModel "wikilink") is limited

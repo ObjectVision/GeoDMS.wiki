@@ -1,8 +1,3 @@
----
-title: One-dimensional domain
-permalink: /One-dimensional_domain/
----
-
 ## table
 
 The one-dimensional [domain unit](domain_unit "wikilink") corresponds

@@ -1,8 +1,3 @@
----
-title: Reg count
-permalink: /Reg_count/
----
-
 *[Aggregation functions](Aggregation_functions "wikilink") reg_count*
 
 ## syntax

@@ -1,8 +1,3 @@
----
-title: Hoe worden afstanden berekend over een wegennetwerk
-permalink: /Hoe_worden_afstanden_berekend_over_een_wegennetwerk/
----
-
 ## maak een verbonden netwerk
 
 Om afstanden te berekenen over een netwerk, moet dit verbonden zijn. Met

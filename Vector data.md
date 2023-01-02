@@ -1,8 +1,3 @@
----
-title: Vector data
-permalink: /Vector_data/
----
-
 Vector data is data with a one-dimensional [domain
 units](domain_unit "wikilink"), with at least one [feature
 attribute](feature_attribute "wikilink") and one or more other

@@ -1,8 +1,3 @@
----
-title: Upper bound
-permalink: /Upper_bound/
----
-
 *[Geometric functions](Geometric_functions "wikilink") upper_bound*
 
 ## syntax

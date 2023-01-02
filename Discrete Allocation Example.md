@@ -1,8 +1,3 @@
----
-title: Discrete Allocation Example
-permalink: /Discrete_Allocation_Example/
----
-
 [Configuration examples](Configuration_examples "wikilink") Discrete
 Allocation
 

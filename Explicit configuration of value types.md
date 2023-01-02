@@ -1,8 +1,3 @@
----
-title: Explicit configuration of value types
-permalink: /Explicit_configuration_of_value_types/
----
-
 The [GeoDMS](GeoDMS "wikilink") offers [operators &
 functions](Operators_and_functions "wikilink") with efficient
 algorithms for fast calculations of (large) data sets.

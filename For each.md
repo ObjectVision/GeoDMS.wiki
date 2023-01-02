@@ -1,8 +1,3 @@
----
-title: For each
-permalink: /For_each/
----
-
 *[MetaScript functions](MetaScript_functions "wikilink") for_each*
 
 ## syntax

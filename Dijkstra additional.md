@@ -1,8 +1,3 @@
----
-title: Dijkstra additional
-permalink: /Dijkstra_additional/
----
-
 *[Network functions](Network_functions "wikilink") dijkstra additional*
 
 ## additional notes

@@ -1,8 +1,3 @@
----
-title: Partitioned union polygon (dissolve by attribute)
-permalink: /Partitioned_union_polygon_(dissolve_by_attribute)/
----
-
 *[Geometric functions](Geometric_functions "wikilink")
 partitioned_union_polygon (dissolve by attribute)*
 

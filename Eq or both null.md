@@ -1,8 +1,3 @@
----
-title: Eq or both null
-permalink: /Eq_or_both_null/
----
-
 [Ordering functions](Ordering_functions "wikilink") equals or both
 values null
 

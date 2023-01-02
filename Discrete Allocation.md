@@ -1,8 +1,3 @@
----
-title: Discrete Allocation
-permalink: /Discrete_Allocation/
----
-
 Discrete Allocation is the [Allocation](Allocation "wikilink") of
 resources to a set of categories.
 

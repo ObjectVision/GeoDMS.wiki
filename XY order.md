@@ -1,8 +1,3 @@
----
-title: XY order
-permalink: /XY_order/
----
-
 ## default
 
 By default the orientation in [point

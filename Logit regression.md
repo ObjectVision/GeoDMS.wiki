@@ -1,8 +1,3 @@
----
-title: Logit regression
-permalink: /Logit_regression/
----
-
 If one assumes that the probability *P*(*i*→*j*) that actor *i* = 1..*n*
 chooses alternative *j* = 1..*k* is proportional (within the set of
 alternative choices) to the exponent of a linear combination of

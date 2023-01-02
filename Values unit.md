@@ -1,8 +1,3 @@
----
-title: Values unit
-permalink: /Values_unit/
----
-
 A values units describes how values of a data item need to be
 interpreted. A values unit consists of:
 

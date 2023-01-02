@@ -1,8 +1,3 @@
----
-title: Dijkstra warning
-permalink: /Dijkstra_warning/
----
-
 *[Network functions](Network_functions "wikilink") dijkstra warning*
 
 ## memory and disk issues

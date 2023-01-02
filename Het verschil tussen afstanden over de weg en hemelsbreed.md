@@ -1,8 +1,3 @@
----
-title: Het verschil tussen afstanden over de weg en hemelsbreed
-permalink: /Het_verschil_tussen_afstanden_over_de_weg_en_hemelsbreed/
----
-
 De af te leggen weg van een woning naar een voorziening gaat meestal
 niet in een rechte lijn.
 

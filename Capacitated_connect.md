@@ -1,8 +1,3 @@
----
-title: Capacitated connect
-permalink: /Capacitated_connect/
----
-
 *[Network functions](Network_functions "wikilink") capacitated_connect*
 
 ## syntax

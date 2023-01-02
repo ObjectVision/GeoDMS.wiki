@@ -1,8 +1,3 @@
----
-title: Inherited PropValues
-permalink: /Inherited_PropValues/
----
-
 *[MetaScript functions](MetaScript_functions "wikilink")
 Inherited_PropValues*
 

@@ -1,8 +1,3 @@
----
-title: Multi Tasking
-permalink: /Multi_Tasking/
----
-
 *[Recent Developments](Recent_Developments "wikilink"): Multi Tasking
 (also known as Parallel Processing, PP1/PP2)*
 

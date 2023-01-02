@@ -1,8 +1,3 @@
----
-title: Recent Developments
-permalink: /Recent_Developments/
----
-
 The following development have been recently implemented in the
 [GeoDMS](GeoDMS "wikilink")
 

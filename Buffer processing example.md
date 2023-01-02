@@ -1,8 +1,3 @@
----
-title: Buffer processing example
-permalink: /Buffer_processing_example/
----
-
 *[Configuration examples](Configuration_examples "wikilink") Buffer
 processing*
 

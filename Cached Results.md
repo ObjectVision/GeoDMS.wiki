@@ -1,8 +1,3 @@
----
-title: Cached Results
-permalink: /Cached_Results/
----
-
 *[CalcCache](CalcCache "wikilink") Cached Results*
 
 ## storing calculation results

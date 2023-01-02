@@ -1,8 +1,3 @@
----
-title: Select ... From ... Where ... Order By...
-permalink: /Select_..._From_..._Where_..._Order_By.../
----
-
 The *Select ... From ... Where ... Order By* [DML](DML "wikilink")
 statement is used to select one or more
 [attributes](attribute "wikilink") from a table with a [Where

@@ -1,8 +1,3 @@
----
-title: Modus weighted
-permalink: /Modus_weighted/
----
-
 *[Aggregation functions](Aggregation_functions "wikilink")
 modus_weighted*
 

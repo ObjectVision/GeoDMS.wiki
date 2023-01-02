@@ -1,8 +1,3 @@
----
-title: Ruimtescanner XL in formules
-permalink: /Ruimtescanner_XL_in_formules/
----
-
 Mathematical description of the [Ruimtescanner
 XL](Ruimtescanner_XL "wikilink").
 

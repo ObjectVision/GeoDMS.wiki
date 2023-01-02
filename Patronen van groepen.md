@@ -1,8 +1,3 @@
----
-title: Patronen van groepen
-permalink: /Patronen_van_groepen/
----
-
 ## introductie
 
 Kaarten zijn een nuttig instrument om inzicht te krijgen in de

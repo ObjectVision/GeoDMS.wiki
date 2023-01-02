@@ -1,8 +1,3 @@
----
-title: Relational functions
-permalink: /Relational_functions/
----
-
 Relational [functions](Operators_and_functions "wikilink") are used to
 relate [data items](data_item "wikilink") of different [domain
 units](domain_unit "wikilink") like [lookup](lookup "wikilink") or

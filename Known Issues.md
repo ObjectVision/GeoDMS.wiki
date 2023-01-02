@@ -1,8 +1,3 @@
----
-title: Known Issues
-permalink: /Known_Issues/
----
-
 ## clear the CalcCache
 
 In general, if an error occurs with a running a

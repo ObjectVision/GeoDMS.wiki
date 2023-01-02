@@ -1,8 +1,3 @@
----
-title: Vector to Grid processing example
-permalink: /Vector_to_Grid_processing_example/
----
-
 *[Configuration examples](Configuration_examples "wikilink") Vector to
 Grid processing*
 

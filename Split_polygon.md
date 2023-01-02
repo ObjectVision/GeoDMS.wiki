@@ -1,8 +1,3 @@
----
-title: Split polygon
-permalink: /Split_polygon/
----
-
 *[Geometric functions](Geometric_functions "wikilink") split_polygon*
 
 [left](File:Split_w320.png "wikilink")

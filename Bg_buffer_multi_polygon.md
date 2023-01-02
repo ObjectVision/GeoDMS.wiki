@@ -1,8 +1,3 @@
----
-title: Bg buffer multi polygon
-permalink: /Bg_buffer_multi_polygon/
----
-
 *[Geometric functions](Geometric_functions "wikilink")
 bg_buffer_multi_polygon*
 

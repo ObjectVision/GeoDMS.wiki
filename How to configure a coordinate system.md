@@ -1,8 +1,3 @@
----
-title: How to configure a coordinate system
-permalink: /How_to_configure_a_coordinate_system/
----
-
 [Geographic](Geography "wikilink") [coordinate
 systems](coordinate_system "wikilink") are configured with a set of
 related [units](unit "wikilink").

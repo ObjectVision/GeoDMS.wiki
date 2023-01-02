@@ -1,8 +1,3 @@
----
-title: Arc visualisation
-permalink: /Arc_visualisation/
----
-
 Available [visualisation style](Visualisation_Style "wikilink")
 [subitems](subitem "wikilink") for [arc](arc "wikilink") data:
 

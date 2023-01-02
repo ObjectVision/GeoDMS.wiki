@@ -1,8 +1,3 @@
----
-title: Main Page
-permalink: /Main_Page/
----
-
 <strong>MediaWiki has been installed.</strong>
 
 Consult the [User's

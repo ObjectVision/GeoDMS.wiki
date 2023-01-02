@@ -1,8 +1,3 @@
----
-title: TableChopper (read ascii file)
-permalink: /TableChopper_(read_ascii_file)/
----
-
 *[Configuration examples](Configuration_examples "wikilink"):
 TableChopper*
 

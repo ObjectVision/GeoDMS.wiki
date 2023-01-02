@@ -1,8 +1,3 @@
----
-title: Grid data
-permalink: /Grid_data/
----
-
 Grid data are numeric or boolean one-dimensional attributes for a
 two-dimensional [domain unit](domain_unit "wikilink"). In
 [GeoDMS](GeoDMS "wikilink") applications, grid data is often spatial,

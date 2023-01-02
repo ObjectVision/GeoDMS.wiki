@@ -1,8 +1,3 @@
----
-title: GDAL update issues
-permalink: /GDAL_update_issues/
----
-
 ## Introduction
 
 Since [GeoDMS](GeoDMS "wikilink") version 7.400 we use GDAL 3.

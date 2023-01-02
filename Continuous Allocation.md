@@ -1,8 +1,3 @@
----
-title: Continuous Allocation
-permalink: /Continuous_Allocation/
----
-
 # specification
 
 Continuous [Allocation](Allocation "wikilink") in the context of the

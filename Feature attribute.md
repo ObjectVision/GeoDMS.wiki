@@ -1,8 +1,3 @@
----
-title: Feature attribute
-permalink: /Feature_attribute/
----
-
 A feature [attribute](attribute "wikilink") is a an
 [attribute](attribute "wikilink") referring to a
 [geographic](geography "wikilink") location. It refers to one or a

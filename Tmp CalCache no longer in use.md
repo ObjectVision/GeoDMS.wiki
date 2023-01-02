@@ -1,8 +1,3 @@
----
-title: Tmp CalCache no longer in use
-permalink: /Tmp_CalCache_no_longer_in_use/
----
-
 *[Recent Developments](Recent_Developments "wikilink"): Tmp CalCache no
 longer in use*
 

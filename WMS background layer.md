@@ -1,8 +1,3 @@
----
-title: WMS background layer
-permalink: /WMS_background_layer/
----
-
 [Configuration examples](Configuration_examples "wikilink") WMS
 background layer
 

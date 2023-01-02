@@ -1,8 +1,3 @@
----
-title: Round 64
-permalink: /Round_64/
----
-
 *[Conversion functions](Conversion_functions "wikilink") round_64*
 
 ## syntax

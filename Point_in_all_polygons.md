@@ -1,8 +1,3 @@
----
-title: Point in all polygons
-permalink: /Point_in_all_polygons/
----
-
 *[Geometric functions](Geometric_functions "wikilink")
 point_in_all_polygons*
 

@@ -1,8 +1,3 @@
----
-title: Connect eq
-permalink: /Connect_eq/
----
-
 *[Network functions](Network_functions "wikilink") connect_eq*
 
 [left](File:Connect_eq.png "wikilink")

@@ -1,8 +1,3 @@
----
-title: Constant state of data items
-permalink: /Constant_state_of_data_items/
----
-
 To make the calculation steps of a model transparent, it is important
 that all intermediate results can be visualized.
 

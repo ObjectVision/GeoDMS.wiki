@@ -1,8 +1,3 @@
----
-title: Ramp open
-permalink: /Ramp_open/
----
-
 *[Rescale functions](Rescale_functions "wikilink") ramp_open*
 
 ## syntax

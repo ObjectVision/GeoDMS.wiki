@@ -1,8 +1,3 @@
----
-title: Geometric functions
-permalink: /Geometric_functions/
----
-
 Geometric [functions](Operators_and_functions "wikilink") calculate
 with geometries (coordinates) of [points](point "wikilink"),
 [arcs](arc "wikilink") or [polygons](polygon "wikilink")

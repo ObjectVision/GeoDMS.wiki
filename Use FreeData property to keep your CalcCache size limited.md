@@ -1,8 +1,3 @@
----
-title: Use FreeData property to keep your CalcCache size limited
-permalink: /Use_FreeData_property_to_keep_your_CalcCache_size_limited/
----
-
 *[CalcCache](CalcCache "wikilink") [Managing
 Files](CalcCache_Managing_Files "wikilink")*
 

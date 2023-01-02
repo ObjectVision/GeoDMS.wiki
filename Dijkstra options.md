@@ -1,8 +1,3 @@
----
-title: Dijkstra options
-permalink: /Dijkstra_options/
----
-
 `This page reflects the dijkstra functions since GeoDMS version 7.212.`
 
 *[Network functions](Network_functions "wikilink") dijkstra options*

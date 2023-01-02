@@ -1,8 +1,3 @@
----
-title: Vesta Model
-permalink: /Vesta_Model/
----
-
 __NOTOC__ [<File:Vestafull.jpg>](File:Vestafull.jpg "wikilink")
 
 ## introduction

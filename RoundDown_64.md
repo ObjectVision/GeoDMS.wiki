@@ -1,8 +1,3 @@
----
-title: RoundDown 64
-permalink: /RoundDown_64/
----
-
 *[Conversion functions](Conversion_functions "wikilink") roundDown_64*
 
 ## syntax

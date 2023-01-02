@@ -1,8 +1,3 @@
----
-title: Aggregation example
-permalink: /Aggregation_example/
----
-
 *[Configuration examples](Configuration_examples "wikilink"):
 Aggregation*
 

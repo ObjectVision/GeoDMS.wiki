@@ -1,8 +1,3 @@
----
-title: Scale dependent visualisation
-permalink: /Scale_dependent_visualisation/
----
-
 Layers in the map view can be made
 [visible](Visualisation_Style "wikilink") within a defined scale range.
 Detailed information can be shown if the user zooms in to a small area

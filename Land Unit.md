@@ -1,8 +1,3 @@
----
-title: Land Unit
-permalink: /Land_Unit/
----
-
 A Land Unit is an atomic geographic element that is used as a smallest
 geographic element in a [Land Use
 Model](Land_Use_Modelling "wikilink").

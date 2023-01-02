@@ -1,8 +1,3 @@
----
-title: WMS Support
-permalink: /WMS_Support/
----
-
 *[Recent Developments](Recent_Developments "wikilink"): WMS Support*
 
 Since version 7.163 the [GeoDMS](GeoDMS "wikilink") supports [web

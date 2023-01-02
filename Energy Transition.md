@@ -1,8 +1,3 @@
----
-title: Energy Transition
-permalink: /Energy_Transition/
----
-
 [<File:Landuse.jpg>](File:Landuse.jpg "wikilink")
 
 The current transition to renewable/sustainable energy has impact on

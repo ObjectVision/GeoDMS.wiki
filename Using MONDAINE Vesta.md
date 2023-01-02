@@ -1,8 +1,3 @@
----
-title: Using MONDAINE Vesta
-permalink: /Using_MONDAINE_Vesta/
----
-
 When you have downloaded in installed GeoDMS and downloaded and prepared
 the Vesta configuration and sourcedata you can begin.
 

@@ -1,8 +1,3 @@
----
-title: User Guide
-permalink: /User_Guide/
----
-
 User's Guides are available in assisting users how to work with the
 [GeoDMS GUI](GeoDMS_GUI "wikilink") and
 [GeoDMSRun](GeoDMSRun "wikilink") for available projects.

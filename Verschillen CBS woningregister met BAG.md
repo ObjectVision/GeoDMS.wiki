@@ -1,8 +1,3 @@
----
-title: Verschillen CBS woningregister met BAG
-permalink: /Verschillen_CBS_woningregister_met_BAG/
----
-
 Volgens het CBS is volgens het Woningregister de woningvoorraad op 1
 januari 2012 7,266 miljoen woningen, volgens de BAG is dit op 1 januari
 2012 7,387 miljoen woningen. Een verschil van 121 duizend woningen. In

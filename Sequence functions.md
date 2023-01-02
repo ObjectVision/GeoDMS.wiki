@@ -1,8 +1,3 @@
----
-title: Sequence functions
-permalink: /Sequence_functions/
----
-
 Sequence [functions](Operators_and_functions "wikilink") are used to
 process [data items](data_item "wikilink") with one-dimensional
 [sequences](https://en.wikipedia.org/wiki/Sequence)

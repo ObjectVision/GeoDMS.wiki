@@ -1,8 +1,3 @@
----
-title: Domain unit
-permalink: /Domain_unit/
----
-
 A domain unit defines the
 [entity](https://en.wiktionary.org/wiki/entity) to which an
 [attribute](attribute "wikilink") belongs.

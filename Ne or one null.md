@@ -1,8 +1,3 @@
----
-title: Ne or one null
-permalink: /Ne_or_one_null/
----
-
 *[Ordering functions](Ordering_functions "wikilink") not equals or one
 side has null values*
 

@@ -1,8 +1,3 @@
----
-title: Polygon visualisation
-permalink: /Polygon_visualisation/
----
-
 Available [visualisation style](Visualisation_Style "wikilink")
 subitems for [polygon](polygon "wikilink") data: For the outline of the
 polygon the same styles can be configured as for

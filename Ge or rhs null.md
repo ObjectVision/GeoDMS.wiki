@@ -1,8 +1,3 @@
----
-title: Ge or rhs null
-permalink: /Ge_or_rhs_null/
----
-
 *[Ordering functions](Ordering_functions "wikilink") greater than or
 equal to or right side has null values*
 

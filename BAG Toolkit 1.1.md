@@ -1,8 +1,3 @@
----
-title: BAG Toolkit 1.1
-permalink: /BAG_Toolkit_1.1/
----
-
 *[Tools/Downloads](Tools_and_Downloads "wikilink") BAG Toolkit 1.1*
 
 ## introduction

@@ -1,8 +1,3 @@
----
-title: SubItem PropValues
-permalink: /SubItem_PropValues/
----
-
 *[MetaScript functions](MetaScript_functions "wikilink")
 Subitem_PropValues*
 

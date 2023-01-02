@@ -1,8 +1,3 @@
----
-title: GUI update
-permalink: /GUI_update/
----
-
 ### Completed
 
 -   Add GeoDMSGui icons, symbols and font?

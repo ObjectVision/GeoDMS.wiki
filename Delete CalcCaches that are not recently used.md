@@ -1,8 +1,3 @@
----
-title: Delete CalcCaches that are not recently used
-permalink: /Delete_CalcCaches_that_are_not_recently_used/
----
-
 *[CalcCache](CalcCache "wikilink") [Managing
 Files](CalcCache_Managing_Files "wikilink")*
 

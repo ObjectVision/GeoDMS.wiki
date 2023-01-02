@@ -1,8 +1,3 @@
----
-title: Label visualisation
-permalink: /Label_visualisation/
----
-
 [Visualisation styles](Visualisation_Style "wikilink") for labels For
 [point](point "wikilink") and [polygon](polygon "wikilink") data,
 labels can be visualised in the map view. Available visualisation style

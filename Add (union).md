@@ -1,8 +1,3 @@
----
-title: Add (union)
-permalink: /Add_(union)/
----
-
 *[Geometric functions](Geometric_functions "wikilink") add (union)*
 
 ## syntax

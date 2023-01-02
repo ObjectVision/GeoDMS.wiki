@@ -1,8 +1,3 @@
----
-title: Under Study
-permalink: /Under_Study/
----
-
 The following topics are under study and results might be implemented in
 future versions of the [GeoDMS](GeoDMS "wikilink")
 

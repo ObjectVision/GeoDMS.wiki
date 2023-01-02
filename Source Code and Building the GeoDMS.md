@@ -1,8 +1,3 @@
----
-title: Source Code and Building the GeoDMS
-permalink: /Source_Code_and_Building_the_GeoDMS/
----
-
 ## introduction
 
 Most components (dynamic link libraries) and the

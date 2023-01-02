@@ -1,8 +1,3 @@
----
-title: Aggregaion example
-permalink: /Aggregaion_example/
----
-
 *\[Configuration examples\]: aggregation*
 
 Introduction In multiple modelling applications data need to be

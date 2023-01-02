@@ -1,8 +1,3 @@
----
-title: Metadata (url property) in external browser
-permalink: /Metadata_(url_property)_in_external_browser/
----
-
 *[Planned Developments](Planned_Developments "wikilink"): Metadata (url
 property) in external browser*
 

@@ -1,8 +1,3 @@
----
-title: Float isNearby
-permalink: /Float_isNearby/
----
-
 [Ordering functions](Ordering_functions "wikilink") float_isNearby
 
 ## syntax

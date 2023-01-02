@@ -1,8 +1,3 @@
----
-title: Neighbourhood Potential
-permalink: /Neighbourhood_Potential/
----
-
 A Neighbourhood Potential is the combination of a raster with a kernel.
 
 *r* := *P**o**t**e**n**t**i**a**l*(*d*,*K*) implies that

@@ -1,8 +1,3 @@
----
-title: Nested Allocation
-permalink: /Nested_Allocation/
----
-
 (work in progress)
 
 Nested Allocation is comparable to Nested Discrete Choice modelling.

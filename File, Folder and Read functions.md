@@ -1,8 +1,3 @@
----
-title: File, Folder and Read functions
-permalink: /File,_Folder_and_Read_functions/
----
-
 File, Folder and Read [functions](Operators_and_functions "wikilink")
 operate on files and folders, like [MakeDir](MakeDir "wikilink") or
 [storage_name](storage_name "wikilink") or read data in specific

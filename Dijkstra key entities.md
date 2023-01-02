@@ -1,8 +1,3 @@
----
-title: Dijkstra key entities
-permalink: /Dijkstra_key_entities/
----
-
 `This page reflects the dijkstra functions of GeoDMS 7.212.`
 `See `[`GeoDms`` ``Setups`](GeoDms_Setups "wikilink")` for installing GeoDMS 7.212 or later.`
 

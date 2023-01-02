@@ -1,8 +1,3 @@
----
-title: Expression syntax
-permalink: /Expression_syntax/
----
-
 ## how to configure
 
 [Expressions](expression "wikilink") can be configured in two ways.

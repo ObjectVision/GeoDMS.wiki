@@ -1,8 +1,3 @@
----
-title: Potential with kernel
-permalink: /Potential_with_kernel/
----
-
 *[Configuration examples](Configuration_examples "wikilink") Potential
 with Kernel*
 

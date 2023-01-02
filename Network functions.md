@@ -1,8 +1,3 @@
----
-title: Network functions
-permalink: /Network_functions/
----
-
 Network [functions](Operators_and_functions "wikilink") are used to
 build and calculate with [network
 topologies](https://en.wikipedia.org/wiki/Network_topology) like

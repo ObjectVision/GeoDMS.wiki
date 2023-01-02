@@ -1,8 +1,3 @@
----
-title: Tools and Downloads
-permalink: /Tools_and_Downloads/
----
-
 ## data & tools
 
 We offer data data products and tools, freely available under [GNU-GPL

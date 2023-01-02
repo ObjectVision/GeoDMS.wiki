@@ -1,8 +1,3 @@
----
-title: Coordinate conversions
-permalink: /Coordinate_conversions/
----
-
 ## introduction
 
 Coordinates in the [GeoDMS](GeoDMS "wikilink") can be converted between

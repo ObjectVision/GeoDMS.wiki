@@ -1,8 +1,3 @@
----
-title: Derived unit
-permalink: /Derived_unit/
----
-
 Derived units are units expressed in [base](base_unit "wikilink")
 and/or other derived units. The [expressions](expression "wikilink") of
 derived units contain multiplications and/or divisions with :

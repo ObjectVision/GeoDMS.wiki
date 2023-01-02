@@ -1,8 +1,3 @@
----
-title: TableComposer (write ascii file)
-permalink: /TableComposer_(write_ascii_file)/
----
-
 *[Configuration examples](Configuration_examples "wikilink"):
 TableComposer*
 

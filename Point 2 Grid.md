@@ -1,8 +1,3 @@
----
-title: Point 2 Grid
-permalink: /Point_2_Grid/
----
-
 *[Configuration examples](Configuration_examples "wikilink") Point 2
 Grid*
 

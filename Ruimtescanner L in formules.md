@@ -1,8 +1,3 @@
----
-title: Ruimtescanner L in formules
-permalink: /Ruimtescanner_L_in_formules/
----
-
 Mathematical description of the Ruimtescanner L, which is a
 simplicifation of [Ruimtescanner XL](Ruimtescanner_XL "wikilink")
 

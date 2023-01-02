@@ -1,8 +1,3 @@
----
-title: Case instantiation
-permalink: /Case_instantiation/
----
-
 A case or [template](template "wikilink") instantion is defined as
 using a template in an expression and setting the values for all [case
 parameters](case_parameter "wikilink").

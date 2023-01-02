@@ -1,8 +1,3 @@
----
-title: 1 + n timestamps with internal damage region list
-permalink: /1_+_n_timestamps_with_internal_damage_region_list/
----
-
 ## Description
 
 The major difference between this design and the current design is that

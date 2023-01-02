@@ -1,8 +1,3 @@
----
-title: Subversion server access
-permalink: /Subversion_server_access/
----
-
 ## server
 
 Several [GeoDMS](GeoDMS "wikilink") projects are maintained at

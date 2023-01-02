@@ -1,8 +1,3 @@
----
-title: Coordinate system
-permalink: /Coordinate_system/
----
-
 ## Introduction
 
 [Geographic](wikipedia:Geography "wikilink") data describes

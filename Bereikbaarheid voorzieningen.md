@@ -1,8 +1,3 @@
----
-title: Bereikbaarheid voorzieningen
-permalink: /Bereikbaarheid_voorzieningen/
----
-
 [<File:AfstandSuper.png>](File:AfstandSuper.png "wikilink")
 
 *figuur 1, afstanden van alle woningen naar de dichtsbijzijnde

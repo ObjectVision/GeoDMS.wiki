@@ -1,8 +1,3 @@
----
-title: Concatenation (+)
-permalink: /Concatenation_(+)/
----
-
 *[String functions](String_functions "wikilink") concatenation (+)*
 
 ## syntax

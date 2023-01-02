@@ -1,8 +1,3 @@
----
-title: Gt or rhs null
-permalink: /Gt_or_rhs_null/
----
-
 *[Ordering functions](Ordering_functions "wikilink") greater than or
 right side has null values*
 

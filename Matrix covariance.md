@@ -1,8 +1,3 @@
----
-title: Matrix covariance
-permalink: /Matrix_covariance/
----
-
 *[Matrix functions](Matrix_functions "wikilink")
 matr(ix)_(co)var(iance)*
 

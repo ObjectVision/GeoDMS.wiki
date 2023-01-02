@@ -1,8 +1,3 @@
----
-title: Checking consistency of values and domains
-permalink: /Checking_consistency_of_values_and_domains/
----
-
 ## Introduction
 
 The GeoDMS calculates with data items, which are arrays of values that

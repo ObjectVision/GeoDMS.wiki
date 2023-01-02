@@ -1,8 +1,3 @@
----
-title: Combine data
-permalink: /Combine_data/
----
-
 *[Relational functions](Relational_functions "wikilink") combine_data*
 
 ## syntax

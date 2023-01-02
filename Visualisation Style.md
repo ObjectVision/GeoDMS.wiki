@@ -1,8 +1,3 @@
----
-title: Visualisation Style
-permalink: /Visualisation_Style/
----
-
 ## introduction
 
 The [GeoDMS GUI](GeoDMS_GUI "wikilink") contains an interactive map

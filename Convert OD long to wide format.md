@@ -1,8 +1,3 @@
----
-title: Convert OD long to wide format
-permalink: /Convert_OD_long_to_wide_format/
----
-
 If you would create a full OD with a Dijkstra algorithm, you will get
 the result in a long data format. This is often not convenient when
 exporting to other applications. The following piece of code can be

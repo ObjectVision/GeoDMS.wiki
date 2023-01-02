@@ -1,8 +1,3 @@
----
-title: Join equal values
-permalink: /Join_equal_values/
----
-
 *[Relational functions](Relational_functions "wikilink")
 join_equal_values*
 

@@ -1,8 +1,3 @@
----
-title: Vesta Mondaine
-permalink: /Vesta_Mondaine/
----
-
 Deze manual is specifiek bedoeld voor het kunnen draaien van Vesta ten
 behoeve van MONDAINE voor de Havenstad use case.
 

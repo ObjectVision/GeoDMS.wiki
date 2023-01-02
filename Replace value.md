@@ -1,8 +1,3 @@
----
-title: Replace value
-permalink: /Replace_value/
----
-
 *[String functions](String_functions "wikilink") replace_value*
 
 ## syntax

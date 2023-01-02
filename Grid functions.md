@@ -1,8 +1,3 @@
----
-title: Grid functions
-permalink: /Grid_functions/
----
-
 Grid [Operators and functions](Operators_and_functions "wikilink")
 functions are used to calculate with [data items](data_item "wikilink")
 of [grid (two-dimensional) domains](Grid_Domain "wikilink"), explicitly

@@ -1,8 +1,3 @@
----
-title: District 8
-permalink: /District_8/
----
-
 *[Grid functions](Grid_functions "wikilink") district_8*
 
 ## syntax

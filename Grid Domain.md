@@ -1,8 +1,3 @@
----
-title: Grid Domain
-permalink: /Grid_Domain/
----
-
 ## definition
 
 A [grid](Grid "wikilink") domain is a two-dimensional domain, each cell

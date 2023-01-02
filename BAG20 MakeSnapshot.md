@@ -1,8 +1,3 @@
----
-title: BAG20 MakeSnapshot
-permalink: /BAG20_MakeSnapshot/
----
-
 *[BAG Toolkit](BAG_Toolkit_2.2 "wikilink") BAG20 MakeSnapshot*
 
 ## introduction

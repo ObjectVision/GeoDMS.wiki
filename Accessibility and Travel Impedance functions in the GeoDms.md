@@ -1,8 +1,3 @@
----
-title: Accessibility and Travel Impedance functions in the GeoDms
-permalink: /Accessibility_and_Travel_Impedance_functions_in_the_GeoDms/
----
-
 The following GeoDMS functions/accessibility calculation techniques can
 be used in [Accessibility](Accessibility "wikilink") calculations:
 

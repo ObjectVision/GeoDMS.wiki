@@ -1,8 +1,3 @@
----
-title: Grid processing example
-permalink: /Grid_processing_example/
----
-
 *[Configuration examples](Configuration_examples "wikilink") Grid
 processing*
 

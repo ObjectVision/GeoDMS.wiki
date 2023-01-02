@@ -1,8 +1,3 @@
----
-title: Str StorageManager
-permalink: /Str_StorageManager/
----
-
 The values of a string data item can be read from and written to a (set
 of) ASCII file(s) with the str/strfiles
 [StorageManager](StorageManager "wikilink").

@@ -1,8 +1,3 @@
----
-title: Select data
-permalink: /Select_data/
----
-
 *[Relational functions](Relational_functions "wikilink") select_data*
 
 ## syntax

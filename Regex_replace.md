@@ -1,8 +1,3 @@
----
-title: Regex replace
-permalink: /Regex_replace/
----
-
 *[Miscellaneous functions](Miscellaneous_functions "wikilink")
 regex_replace*
 

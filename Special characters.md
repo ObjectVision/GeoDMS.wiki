@@ -1,8 +1,3 @@
----
-title: Special characters
-permalink: /Special_characters/
----
-
 *[Configuration examples](Configuration_examples "wikilink") Special
 characters*
 

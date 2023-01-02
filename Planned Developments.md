@@ -1,8 +1,3 @@
----
-title: Planned Developments
-permalink: /Planned_Developments/
----
-
 This section describes the planned developments in the
 [GeoDMS](GeoDMS "wikilink") software. See the current topics:
 

@@ -1,8 +1,3 @@
----
-title: MetaScript functions
-permalink: /MetaScript_functions/
----
-
 Metascript [functions](Operators_and_functions "wikilink") are used to
 generate script (like [for_each](for_each "wikilink")) or request
 information on [tree items](tree_item "wikilink") like

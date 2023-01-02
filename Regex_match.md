@@ -1,8 +1,3 @@
----
-title: Regex match
-permalink: /Regex_match/
----
-
 *[Miscellaneous functions](Miscellaneous_functions "wikilink")
 regex_match*
 

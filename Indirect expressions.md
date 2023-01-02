@@ -1,8 +1,3 @@
----
-title: Indirect expressions
-permalink: /Indirect_expressions/
----
-
 ## introduction
 
 In modelling the same modelling logic is often applied to different

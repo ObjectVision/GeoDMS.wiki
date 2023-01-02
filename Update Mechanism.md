@@ -1,8 +1,3 @@
----
-title: Update Mechanism
-permalink: /Update_Mechanism/
----
-
 *[CalcCache](CalcCache "wikilink") Update Mechanism*
 
 ## status of calculated results

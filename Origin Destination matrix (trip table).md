@@ -1,8 +1,3 @@
----
-title: Origin Destination matrix (trip table)
-permalink: /Origin_Destination_matrix_(trip_table)/
----
-
 ## introduction
 
 An [origin/destination matrix (trip

@@ -1,8 +1,3 @@
----
-title: Session Specific
-permalink: /Session_Specific/
----
-
 *[CalcCache](CalcCache "wikilink") Session Specific*
 
 ## session-specific versus Persistent

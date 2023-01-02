@@ -1,8 +1,3 @@
----
-title: Group by in Table
-permalink: /Group_by_in_Table/
----
-
 *[Recent Developments](Recent_Developments "wikilink"): Group by in
 Table*
 

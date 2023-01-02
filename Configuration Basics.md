@@ -1,8 +1,3 @@
----
-title: Configuration Basics
-permalink: /Configuration_Basics/
----
-
 ## getting acquainted
 
 A part of a [GeoDMS](GeoDMS "wikilink") configuration:

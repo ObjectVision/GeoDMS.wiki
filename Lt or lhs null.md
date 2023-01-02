@@ -1,8 +1,3 @@
----
-title: Lt or lhs null
-permalink: /Lt_or_lhs_null/
----
-
 *[Ordering functions](Ordering_functions "wikilink") less than or left
 side has null values*
 

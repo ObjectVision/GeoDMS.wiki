@@ -1,8 +1,3 @@
----
-title: System architecture
-permalink: /System_architecture/
----
-
 *[Expression](Expression "wikilink") fast calculations: System
 Architecture*
 

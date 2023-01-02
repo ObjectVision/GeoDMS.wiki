@@ -1,8 +1,3 @@
----
-title: European Geoportals
-permalink: /European_Geoportals/
----
-
 This is a list of Inspire implementing Geoportals of some EU members.
 
 See also: [<http://inspire.ec.europa.eu/index.cfm/pageid/182> EU

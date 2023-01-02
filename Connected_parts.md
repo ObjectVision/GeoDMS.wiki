@@ -1,8 +1,3 @@
----
-title: Connected parts
-permalink: /Connected_parts/
----
-
 *[Network functions](Network_functions "wikilink") connected_parts*
 
 ## syntax

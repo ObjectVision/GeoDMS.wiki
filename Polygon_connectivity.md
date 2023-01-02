@@ -1,8 +1,3 @@
----
-title: Polygon connectivity
-permalink: /Polygon_connectivity/
----
-
 *[Geometric functions](Geometric_functions "wikilink")
 polygon_connectivity*
 

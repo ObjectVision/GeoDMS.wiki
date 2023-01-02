@@ -1,8 +1,3 @@
----
-title: Land Use and Transport Interaction
-permalink: /Land_Use_and_Transport_Interaction/
----
-
 In LUTI models, these are followed by (some of) the canonical 4 layers
 of Transport Modelling:
 

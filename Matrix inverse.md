@@ -1,8 +1,3 @@
----
-title: Matrix inverse
-permalink: /Matrix_inverse/
----
-
 *[Matrix functions](Matrix_functions "wikilink") matr(ix)_inv(erse)*
 
 ## syntax

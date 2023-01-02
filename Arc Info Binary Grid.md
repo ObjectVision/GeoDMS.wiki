@@ -1,8 +1,3 @@
----
-title: Arc Info Binary Grid
-permalink: /Arc_Info_Binary_Grid/
----
-
 [Arc Info Binary Grid](https://en.wikipedia.org/wiki/Esri_grid) Files
 can be read with the GDAL [StorageManager](StorageManager "wikilink").
 

@@ -1,8 +1,3 @@
----
-title: Api-ms-win-crt-runtime-I1-1-0.dll is missing
-permalink: /Api-ms-win-crt-runtime-I1-1-0.dll_is_missing/
----
-
 After installing and starting the [GeoDMS](GeoDMS "wikilink"), the
 following error may occur:
 

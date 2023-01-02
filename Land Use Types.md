@@ -1,8 +1,3 @@
----
-title: Land Use Types
-permalink: /Land_Use_Types/
----
-
 [Land use](Land_Use "wikilink") of each [land
 unit](Land_Unit "wikilink") is usually classified into a limited set of
 Land Use Types.

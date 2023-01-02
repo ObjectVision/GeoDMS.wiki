@@ -1,8 +1,3 @@
----
-title: Select ... From ... Where ...
-permalink: /Select_..._From_..._Where_.../
----
-
 The *Select ... From ... Where ...* [DML](DML "wikilink") statement is
 used to select records from a table/view that meet the condition defined
 in the Where Clause.

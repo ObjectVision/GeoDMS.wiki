@@ -1,8 +1,3 @@
----
-title: Networks processing example
-permalink: /Networks_processing_example/
----
-
 *[Configuration examples](Configuration_examples "wikilink") Network
 processing*
 

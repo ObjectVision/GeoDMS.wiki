@@ -1,8 +1,3 @@
----
-title: Social Domain
-permalink: /Social_Domain/
----
-
 [left](File:Socialsmall.png "wikilink")
 
 

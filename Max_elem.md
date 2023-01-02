@@ -1,8 +1,3 @@
----
-title: Max elem
-permalink: /Max_elem/
----
-
 *[Ordering functions](Ordering_functions "wikilink") maximum element*
 
 ## syntax

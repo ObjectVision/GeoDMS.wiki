@@ -1,8 +1,3 @@
----
-title: Older GeoDMS versions
-permalink: /Older_GeoDMS_versions/
----
-
 ## Versions of 2019
 
 ### 2019-12-04: [GeoDms Version 7.206 for x64](https://www.geodms.nl/downloads/Setup/GeoDms7206-Setup-x64.exe)

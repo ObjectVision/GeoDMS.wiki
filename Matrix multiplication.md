@@ -1,8 +1,3 @@
----
-title: Matrix multiplication
-permalink: /Matrix_multiplication/
----
-
 *[Matrix functions](Matrix_functions "wikilink")
 matr(ix)_mul(tiplication)*
 

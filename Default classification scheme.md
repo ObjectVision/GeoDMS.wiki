@@ -1,8 +1,3 @@
----
-title: Default classification scheme
-permalink: /Default_classification_scheme/
----
-
 The **[cdf](cdf "wikilink")** [property](property "wikilink") is used
 to configure a default [classification
 scheme](Classification "wikilink") for a [values

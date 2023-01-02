@@ -1,8 +1,3 @@
----
-title: Polygon and Arcs
-permalink: /Polygon_and_Arcs/
----
-
 *[Planned Developments](Planned_Developments "wikilink"): Polygon and
 Arcs*
 

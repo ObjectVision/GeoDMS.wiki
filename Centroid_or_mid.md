@@ -1,8 +1,3 @@
----
-title: Centroid or mid
-permalink: /Centroid_or_mid/
----
-
 *[Geometric functions](Geometric_functions "wikilink") centroid_or_mid*
 
 ## syntax

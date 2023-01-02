@@ -1,8 +1,3 @@
----
-title: Overlay polygon (intersect)
-permalink: /Overlay_polygon_(intersect)/
----
-
 *[Geometric functions](Geometric_functions "wikilink") overlay_polygon*
 
 [left](File:Intersect_w320.png "wikilink")

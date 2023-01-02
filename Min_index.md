@@ -1,8 +1,3 @@
----
-title: Min index
-permalink: /Min_index/
----
-
 *[Aggregation functions](Aggregation_functions "wikilink") min_index*
 
 ## syntax

@@ -1,8 +1,3 @@
----
-title: Bg simplify polygon
-permalink: /Bg_simplify_polygon/
----
-
 *[Geometric functions](Geometric_functions "wikilink")
 bg_simplify_polygon*
 

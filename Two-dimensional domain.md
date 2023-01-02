@@ -1,8 +1,3 @@
----
-title: Two-dimensional domain
-permalink: /Two-dimensional_domain/
----
-
 In a two-dimensional [domain unit](domain_unit "wikilink") each element
 represents the value of a cell in a two-dimensional structure.
 

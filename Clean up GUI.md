@@ -1,8 +1,3 @@
----
-title: Clean up GUI
-permalink: /Clean_up_GUI/
----
-
 *[Recent Developments](Recent_Developments "wikilink"): Clean up GUI*
 
 The [GeoDMS](GeoDMS "wikilink") [GUI](GeoDMS_GUI "wikilink") was

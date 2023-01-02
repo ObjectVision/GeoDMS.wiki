@@ -1,8 +1,3 @@
----
-title: Classify functions
-permalink: /Classify_functions/
----
-
 Classify [functions](Operators_and_functions "wikilink") are used to
 classify the [values units](values_unit "wikilink") of [data
 items](data_item "wikilink") to [class

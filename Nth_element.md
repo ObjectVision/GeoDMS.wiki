@@ -1,8 +1,3 @@
----
-title: Nth element
-permalink: /Nth_element/
----
-
 *[Aggregation functions](Aggregation_functions "wikilink") nth_element*
 
 ## syntax

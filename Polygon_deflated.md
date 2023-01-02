@@ -1,8 +1,3 @@
----
-title: Polygon deflated
-permalink: /Polygon_deflated/
----
-
 *[Geometric functions](Geometric_functions "wikilink") polygon
 deflated*
 

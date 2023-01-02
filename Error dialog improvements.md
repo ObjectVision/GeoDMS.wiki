@@ -1,8 +1,3 @@
----
-title: Error dialog improvements
-permalink: /Error_dialog_improvements/
----
-
 *[Under Study](Under_Study "wikilink") Error dialog improvements*
 
 ## Introduction

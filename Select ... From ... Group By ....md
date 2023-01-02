@@ -1,8 +1,3 @@
----
-title: Select ... From ... Group By ...
-permalink: /Select_..._From_..._Group_By_.../
----
-
 The *Select ... From ... Group By* [DML](DML "wikilink") statement is
 used to aggregate fields to a new [domain
 unit](domain_unit "wikilink").

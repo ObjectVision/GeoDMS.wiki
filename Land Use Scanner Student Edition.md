@@ -1,8 +1,3 @@
----
-title: Land Use Scanner Student Edition
-permalink: /Land_Use_Scanner_Student_Edition/
----
-
 The Land Use Scanner Student Edition is an application of the [land Use
 Scanner](land_Use_Scanner "wikilink") that simulates the Netherlands in
 a 500m grid using the [Continuous

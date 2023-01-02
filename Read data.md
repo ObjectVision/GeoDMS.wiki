@@ -1,8 +1,3 @@
----
-title: Read data
-permalink: /Read_data/
----
-
 Data is read from a file or database with a
 [StorageManager](StorageManager "wikilink"), if:
 

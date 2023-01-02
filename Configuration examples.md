@@ -1,8 +1,3 @@
----
-title: Configuration examples
-permalink: /Configuration_examples/
----
-
 __NOTOC__
 
 ## small configuration blocks

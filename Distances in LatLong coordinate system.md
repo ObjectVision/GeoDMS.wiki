@@ -1,8 +1,3 @@
----
-title: Distances in LatLong coordinate system
-permalink: /Distances_in_LatLong_coordinate_system/
----
-
 ## introduction
 
 [Great-circle distances](wikipedia:Great-circle_distance "wikilink")

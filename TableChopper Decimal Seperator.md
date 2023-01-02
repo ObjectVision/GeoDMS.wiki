@@ -1,8 +1,3 @@
----
-title: TableChopper Decimal Seperator
-permalink: /TableChopper_Decimal_Seperator/
----
-
 The [TableChopper](TableChopper_(read_ascii_file) "wikilink") can be
 used to read ASCII files, both with a **point** (default) and a
 **comma** as decimal separator.

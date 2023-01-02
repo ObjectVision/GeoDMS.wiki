@@ -1,8 +1,3 @@
----
-title: Bg buffer linestring
-permalink: /Bg_buffer_linestring/
----
-
 *[Geometric functions](Geometric_functions "wikilink")
 bg_buffer_linestring*
 

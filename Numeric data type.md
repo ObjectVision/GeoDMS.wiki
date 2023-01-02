@@ -1,8 +1,3 @@
----
-title: Numeric data type
-permalink: /Numeric_data_type/
----
-
 ## introduction
 
 Numeric data can be categorised as:

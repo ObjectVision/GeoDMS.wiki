@@ -1,8 +1,3 @@
----
-title: Unique Values
-permalink: /Unique_Values/
----
-
 *[Configuration examples](Configuration_examples "wikilink") Unique
 Values*
 

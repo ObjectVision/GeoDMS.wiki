@@ -1,8 +1,3 @@
----
-title: CalcCache Purpose
-permalink: /CalcCache_Purpose/
----
-
 *[CalcCache](CalcCache "wikilink") Purpose*
 
 The [GeoDMS](GeoDMS "wikilink") [CalcCache](CalcCache "wikilink") is

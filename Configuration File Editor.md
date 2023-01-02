@@ -1,8 +1,3 @@
----
-title: Configuration File Editor
-permalink: /Configuration_File_Editor/
----
-
 ## introduction
 
 [GeoDMS](GeoDMS "wikilink") [configuration

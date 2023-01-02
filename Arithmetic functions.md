@@ -1,8 +1,3 @@
----
-title: Arithmetic functions
-permalink: /Arithmetic_functions/
----
-
 Arithmetic [functions](Operators_and_functions "wikilink") are basic
 [mathematical](https://en.wikipedia.org/wiki/Mathematics) functions:
 

@@ -1,8 +1,3 @@
----
-title: Index attribute
-permalink: /Index_attribute/
----
-
 An index attribute, a.k.a. relation or relational attribute, is an
 [attribute](attribute "wikilink") containing as values the [ordinal
 numbers](wikipedia:Ordinal_number "wikilink") of the elements of

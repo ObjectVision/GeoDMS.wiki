@@ -1,8 +1,3 @@
----
-title: Logical functions
-permalink: /Logical_functions/
----
-
 Logical [functions](Operators_and_functions "wikilink") are used to
 provide basic comparisons, returning in boolean [data
 items](data_item "wikilink") like [iif](iif "wikilink") or

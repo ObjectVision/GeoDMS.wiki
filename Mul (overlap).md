@@ -1,8 +1,3 @@
----
-title: Mul (overlap)
-permalink: /Mul_(overlap)/
----
-
 *[Geometric functions](Geometric_functions "wikilink") mul (overlap)*
 
 [left](File:Polygon_multiply_w440.png "wikilink")

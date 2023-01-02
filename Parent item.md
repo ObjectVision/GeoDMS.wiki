@@ -1,8 +1,3 @@
----
-title: Parent item
-permalink: /Parent_item/
----
-
 The [GeoDMS](GeoDMS "wikilink") uses a hierachical structure for
 [naming](tree_item_name "wikilink") [tree items](tree_item "wikilink")
 in a configuration.

@@ -1,8 +1,3 @@
----
-title: Write data
-permalink: /Write_data/
----
-
 Data is written to a file with a
 [StorageManager](StorageManager "wikilink") if:
 

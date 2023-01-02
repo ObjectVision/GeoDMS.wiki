@@ -1,8 +1,3 @@
----
-title: GeoDMS Engine
-permalink: /GeoDMS_Engine/
----
-
 The [GeoDMS](GeoDMS "wikilink") Engine is the core of the
 [GeoDMS](GeoDMS "wikilink") software.
 

@@ -1,8 +1,3 @@
----
-title: Dissolve (merge geometries)
-permalink: /Dissolve_(merge_geometries)/
----
-
 *[Configuration examples](Configuration_examples "wikilink") Dissolve*
 
 ## introduction

@@ -1,8 +1,3 @@
----
-title: Regex flags
-permalink: /Regex_flags/
----
-
 [argument](argument "wikilink") of
 [regex_match](regex_match "wikilink"),
 [regex_search](regex_search "wikilink") and

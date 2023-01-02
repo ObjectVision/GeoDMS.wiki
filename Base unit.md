@@ -1,8 +1,3 @@
----
-title: Base unit
-permalink: /Base_unit/
----
-
 Base Units are root [units](unit "wikilink") from which other
 [units](unit "wikilink") can be derived. In
 [Physics](https://en.wikipedia.org/wiki/Physics) usually [SI

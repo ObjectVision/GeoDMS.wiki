@@ -1,8 +1,3 @@
----
-title: Accessibility Modelling
-permalink: /Accessibility_Modelling/
----
-
 [<file:Accessibility> w400.png](file:Accessibility_w400.png "wikilink")
 
 [Accessibility](Accessibility "wikilink") is an important driving

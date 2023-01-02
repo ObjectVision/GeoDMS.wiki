@@ -1,8 +1,3 @@
----
-title: How To Model
-permalink: /How_To_Model/
----
-
 __NOTOC__
 
 ## introduction

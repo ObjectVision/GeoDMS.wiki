@@ -1,8 +1,3 @@
----
-title: Service area
-permalink: /Service_area/
----
-
 *[Network functions](Network_functions "wikilink") service_area*
 
 ## syntax

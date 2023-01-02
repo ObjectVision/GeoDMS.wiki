@@ -1,8 +1,3 @@
----
-title: Connect ne
-permalink: /Connect_ne/
----
-
 *[Network functions](Network_functions "wikilink") connect_ne*
 
 [left](File:Connect_ne.png "wikilink")

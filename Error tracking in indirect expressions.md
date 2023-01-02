@@ -1,8 +1,3 @@
----
-title: Error tracking in indirect expressions
-permalink: /Error_tracking_in_indirect_expressions/
----
-
 If there is an error in evaluating an indirect expression, it is
 difficult to find what the error is, especially in complex long
 expressions.

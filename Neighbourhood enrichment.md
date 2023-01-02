@@ -1,8 +1,3 @@
----
-title: Neighbourhood enrichment
-permalink: /Neighbourhood_enrichment/
----
-
 Neighbourhood Enrichment (aka NE) of *x* in *R* using kernel *K* is
 defined (in the context of the
 [EuClueScanner](EuClueScanner "wikilink"), or more generic in the

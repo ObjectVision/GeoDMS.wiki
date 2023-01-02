@@ -1,8 +1,3 @@
----
-title: Bg simplify linestring
-permalink: /Bg_simplify_linestring/
----
-
 *[Geometric functions](Geometric_functions "wikilink")
 bg_simplify_linestring*
 

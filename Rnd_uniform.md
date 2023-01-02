@@ -1,8 +1,3 @@
----
-title: Rnd uniform
-permalink: /Rnd_uniform/
----
-
 *[Miscellaneous functions](Miscellaneous_functions "wikilink")
 rnd_uniform*
 

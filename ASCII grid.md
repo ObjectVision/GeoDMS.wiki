@@ -1,8 +1,3 @@
----
-title: ASCII grid
-permalink: /ASCII_grid/
----
-
 ## introduction
 
 With the ASCII grid storage manager the [GeoDMS](GeoDMS "wikilink") can

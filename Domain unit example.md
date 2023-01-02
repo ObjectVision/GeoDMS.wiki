@@ -1,8 +1,3 @@
----
-title: Domain unit example
-permalink: /Domain_unit_example/
----
-
 [Configuration examples](Configuration_examples "wikilink") Domain
 unit/Table
 
