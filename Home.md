@@ -19,7 +19,7 @@ The GeoDMS has added value in:
 
 ## sections
 
-The sidebar (at the right) indicates the relevant sections.
+The sidebar (at the right) indicates the relevant sections of the documentation.
 
 Tools to process the BAG can be downloaded and are documented [[here|https://github.com/ObjectVision/BAG-Tools/wiki]].
 
