@@ -28,7 +28,7 @@ The project specific files can be obtained from an archive file, e.g. zip or rar
 download a specific version of these project files.
 
 After extracting and or downloading, the project directory consists of subdirectories with the configuration, the data and the documentation files. Temporary calculation results and export are stored in subdirectoires of the localDataProjDir. For more information on the these directories, see
-\[../modellers-guide/directories-and-placeholders.html Directories and Placeholders\].
+[[Folders and Placeholders]].
 
 ## Performance Configuration
 
