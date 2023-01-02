@@ -67,13 +67,13 @@ Since GeoDMS version 7.315, valid setup execurtables are EV code-signed with Ver
 
 When executing setups for GeoDms versions prior to 7.315, Windows may prompt you with the following warning:
 
-[<File:WindowsProtect1.png>](File:WindowsProtect1.png "wikilink")
+[[images/WindowsProtect1.png]]
 
 First, check that the setup was downloaded directly from the https://github.com/ObjectVision/GeoDMS domain which provides a htpps protection that downloads originate from Object Vision's server.
 
 Then, click the "More info" link. For versions prior to 7.314, you should see:
 
-[<File:WindowsProtect2.png>](File:WindowsProtect2.png "wikilink")
+[[images/WindowsProtect2.png]]
 
 For 7.314, you should see: Verified Publisher: Open Source Developer, Martinus Hilferink
 
