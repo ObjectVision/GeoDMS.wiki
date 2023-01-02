@@ -12,7 +12,7 @@ In GeoDMS configurations placeholders with logical names like [[SourceDataDir]] 
 
 They make configurations clear and easily transferable to other locations/machines. It is advised to use these placeholders, although physical path names are also allowed.
 
-All placeholders used in a storageName or as second argument of the [[expand]] function, starting and ending with a % character will be expanded, e.g. [[StorageName]] = "'%SourceDataDir%/brondata.csv'".
+All placeholders used in a storageName or as second argument of the [[expand]] function, starting and ending with a % character will be expanded, e.g. [[StorageName]] = "%SourceDataDir%/brondata.csv".
 
 The last column in the next table presents the expanded values for a project folder: _C:/prj/nl_later_.
 
