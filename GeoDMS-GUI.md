@@ -1,4 +1,4 @@
-[<File:GeoDMS> w700.png](File:GeoDMS_w700.png "wikilink")
+[[images/GeoDMS_w600.png]]
 
 The GeoDMS GUI is used to visualise source data, calculation results and model logic.
 
