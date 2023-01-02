@@ -1,6 +1,6 @@
 The GeoDMS Engine is the core of the GeoDMS software.
 
-[<File:GeoDMSEngine> w400.png](File:GeoDMSEngine_w400.png "wikilink")
+[[images/GeoDMSEngine_w400.png]]
 
 The Engine parses GeoDMS [configuration files](Configuration_file "wikilink") and controls an efficient calculation process.
 
