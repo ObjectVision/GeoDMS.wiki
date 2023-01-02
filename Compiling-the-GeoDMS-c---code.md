@@ -10,7 +10,7 @@ Clone GeoDMS from the [Github repository](https://github.com/ObjectVision/GeoDMS
 
 ###### **vcpkg: openssl, gdal and boost**
 
-Dependencies are easily installed using the [https://vcpkg.io/en/index.html open-source package manager vcpkg]. Open a Developer Command Prompt, cd to the desired location for vcpkg and use the following commands to install and integrate vcpkg into Microsoft Visual Studio (2022):
+Dependencies are easily installed using the [[https://vcpkg.io/en/index.html[open-source package manager vcpkg]]. Open a Developer Command Prompt, cd to the desired location for vcpkg and use the following commands to install and integrate vcpkg into Microsoft Visual Studio (2022):
 
 <pre>
 git clone https://github.com/Microsoft/vcpkg
