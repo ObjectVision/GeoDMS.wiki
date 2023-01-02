@@ -1,26 +1,17 @@
+# Starting from [GeoDMS](GeoDMS "wikilink") Version 8.042, Setups can be found at: <https://github.com/ObjectVision/GeoDMS/releases>
+
 ## 2022: 8.0 Series
 
-The first half 2022 we've worked on a significant renovation of the
-GeoDMS, resulting in the 8.0 series. Management of intermediate results
-has become more functional, regular tiling is used by default to
-facilitate memory management by re-using fixed sized blocks as tile
-storages. Element-by-element operations are now pipelined (when S3 is
-set). The CalcCache is no longer used for intermediate storage. The
-GeoDms 8 should process almost all GeoDms 7 model configurations with
-the following issues:
+The first half 2022 we've worked on a significant renovation of the GeoDMS, resulting in the 8.0 series. Management of intermediate results
+has become more functional, regular tiling is used by default to facilitate memory management by re-using fixed sized blocks as tile
+storages. Element-by-element operations are now pipelined (when S3 is set). The CalcCache is no longer used for intermediate storage. The
+GeoDms 8 should process almost all GeoDms 7 model configurations with the following issues:
 
--   formal domain and values units are checked for items that are
-    replaced by their calculation rules in other calculation rules,
+-   formal domain and values units are checked for items that are replaced by their calculation rules in other calculation rules,
     resulting in new but relevant diagnostics.
 -   Differences in the regular tiling of domains may result in:
-    -   different results for poly2grid and point_in_polygon, although
-        now the results have become independent of the actual tiling,
-        they did depend of the active tiling in the GeoDMS 7 series.
-    -   .ffs storages produced with GeoDMS 7 that store tiled attributes
-        without their domain may result in corrupted data when read with
-        GeoDMS 8.
-
-### Starting from [GeoDMS](GeoDMS "wikilink") Version 8.042, Setups can be found at: <https://github.com/ObjectVision/GeoDMS/releases>
+    -   different results for poly2grid and point_in_polygon, although now the results have become independent of the actual tiling, they did depend of the active tiling in the GeoDMS 7 series.
+    -   .ffs storages produced with GeoDMS 7 that store tiled attributes without their domain may result in corrupted data when read with GeoDMS 8.
 
 ## Older versions
 
