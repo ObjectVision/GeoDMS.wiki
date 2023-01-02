@@ -4,9 +4,9 @@
 
 The [GeoDMS](GeoDMS "wikilink") software consists of three components:
 
-1.  [[GeoDMS Engine]]: component to control and calculate results of models, modelruns and/or scenarios
-2.  [[GeoDMS GUI]]: component to view data/metadata in different views
-3.  [[GeoDMSRun]]: An executable used to update tree items from a command line or batch file
+1.  [[GeoDMS Engine|Engine]]: component to control and calculate results of models, modelruns and/or scenarios
+2.  [[GeoDMS GUI|GUI]]: component to view data/metadata in different views
+3.  [[GeoDMSRun|Run]]: An executable used to update tree items from a command line or batch file
 
 ## install and use
 
