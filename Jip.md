@@ -1,4 +1,4 @@
-__NOTOC__
+
 
 ## **Progress report week 37 (13 - 19 sep 2021)**
 

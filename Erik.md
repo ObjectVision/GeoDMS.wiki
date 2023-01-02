@@ -1,4 +1,4 @@
-__NOTOC__
+
 
 ## **Progress report week 38**
 

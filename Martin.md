@@ -1,4 +1,4 @@
-__NOTOC__
+
 
 `           unit`<uint32>` afstand :=`
 `               dijkstra_m('bidirectional;startPoint(Node_rel);endPoint(Node_rel);cut(OrgZone_max_imp);od:impedance,OrgZone_rel,DstZone_rel'`

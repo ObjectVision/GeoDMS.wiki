@@ -1,4 +1,4 @@
-__NOTOC__ [<File:Vestafull.jpg>](File:Vestafull.jpg "wikilink")
+ [<File:Vestafull.jpg>](File:Vestafull.jpg "wikilink")
 
 ## introduction
 
