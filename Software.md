@@ -1,6 +1,6 @@
 ## components
 
-The [GeoDMS](GeoDMS "wikilink") software consists of three components:
+The GeoDMS software consists of three components:
 
 1.  **[[Engine|GeoDMS Engine]]**: component to control and calculate results of models, modelruns and/or scenarios
 2.  **[[GUI|GeoDMS GUI]]**: component to view data/metadata in different views
