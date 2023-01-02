@@ -1,8 +1,3 @@
----
-title: Any
-permalink: /Any/
----
-
 [Aggregation functions](/Aggregation_functions "wikilink") any
 
 ## syntax
@@ -37,10 +32,6 @@ permalink: /Any/
 
 The [domain](/domain_unit "wikilink") of
 [arguments](/argument "wikilink") *a* and *relation* must match.
-
-## since version
-
-5.15
 
 ## example
 
