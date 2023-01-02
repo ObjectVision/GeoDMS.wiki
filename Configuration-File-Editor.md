@@ -15,10 +15,9 @@ The language definition file can be found in the same folder as the installed [G
 In Notepad ++ activate the menu option language \> user defined language \> define your language and in this dialog the import button to import
 this language definition file: GeoDMS_npp_def.xml.
 
-For working with this editor, the [GeoDMS GUI](GeoDMS_GUI "wikilink") setting for Tools \> Options \> Advanced \> DMS <span><u>E</u></span>ditor should be:
-<code>
-C:\Program Files\Notepad++\Notepad++.exe "%F" -n%L
-</code>
+For working with this editor, the [GeoDMS GUI](GeoDMS_GUI "wikilink") setting for Tools > Options > Advanced > DMS <span><u>E</u></span>ditor should be:
+
+<code>C:\Program Files\Notepad++\Notepad++.exe "%F" -n%L</code>
 
 (default setting after installing the GeoDMS).
 
@@ -35,8 +34,6 @@ Copy the contents of the zip file in the indicated folders in the Crimson Editor
 
 In the [GeoDMS GUI](GeoDMS_GUI "wikilink") the setting for Tools > Options > Advanced > DMS <span><u>E</u></span>ditor should be:
 
-<code>
-    %ProgramFiles32%\Crimson Editor\cedt.exe /L:%L "%F"
-</code>
+<code>%ProgramFiles32%\Crimson Editor\cedt.exe /L:%L "%F"</code>
 
 If you installed Crimson Editor in a different folder as the folder Crimson Editor suggested, adjust the reference to the folder.
