@@ -113,9 +113,9 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup><a href="/uint64" title="wikilink">uint64</a></sup></td>
 <td><sup>unsigned long integer</sup></td>
 <td><sup>8 bytes</sup></td>
-<td><sup>0x0000000000000000</sup></td>
-<td><sup>0xFFFFFFFFFFFFFFFE</sup></td>
-<td><sup>0xFFFFFFFFFFFFFFFF</sup></td>
+<td><sup>0x000000<BR>0000000000</sup></td>
+<td><sup>0xFFFFFFF<BR>FFFFFFFFE</sup></td>
+<td><sup>0xFFFFFFFF<BR>FFFFFFFF</sup></td>
 <td><sup>X</sup></td>
 <td><sup>X</sup></td>
 <td><sup>X</sup></td>
