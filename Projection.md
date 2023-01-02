@@ -1,8 +1,3 @@
----
-title: Projection
-permalink: /Projection/
----
-
 ## definition
 
 Projection information is a set of parameters, defining the relation

@@ -1,8 +1,3 @@
----
-title: Aka
-permalink: /Aka/
----
-
 [Aka](http://en.wikipedia.org/wiki/Aka) is a common acronym for Also
 Known As.
 

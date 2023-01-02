@@ -1,8 +1,3 @@
----
-title: True
-permalink: /True/
----
-
 *[Constant functions](/Constant_functions "wikilink") true*
 
 ## syntax
@@ -18,10 +13,6 @@ items](/data_item "wikilink").
 
 [data item](/data_item "wikilink") with bool [value
 type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

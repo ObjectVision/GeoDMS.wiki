@@ -42,10 +42,6 @@ type](/value_type "wikilink")
     -   [value type](/value_type "wikilink")
     -   [metric](/metric "wikilink")
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")<bool>` AltB (CDomain) := `**`le_or_lhs_null`**`(A, B);    `

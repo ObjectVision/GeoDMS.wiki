@@ -1,8 +1,3 @@
----
-title: FeasibilityTest
-permalink: /FeasibilityTest/
----
-
 The Feasibility Test is a test within the DiscreteAlloc function that
 tests whether the claims are compatible with the amount of grid cells
 per region. It does not take into account that some cells may have a

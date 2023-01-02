@@ -1,8 +1,3 @@
----
-title: GetMetricFactor
-permalink: /GetMetricFactor/
----
-
 *[Unit functions](/Unit_functions "wikilink") GetMetricFactor*
 
 ## syntax

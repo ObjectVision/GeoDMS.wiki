@@ -1,8 +1,3 @@
----
-title: Uint16Seq
-permalink: /Uint16Seq/
----
-
 *[Sequence functions](/Sequence_functions "wikilink") uint16Seq*
 
 ## syntax

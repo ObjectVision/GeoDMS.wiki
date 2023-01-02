@@ -1,8 +1,3 @@
----
-title: Unique
-permalink: /Unique/
----
-
 *[Relational functions](/Relational_functions "wikilink") unique*
 
 ## syntax
@@ -31,10 +26,6 @@ unit](/domain_unit "wikilink"), see the example.
 
 -   [attribute](/attribute "wikilink") *a* with Numeric, Point, uint2,
     uint4, bool or string value type
-
-## since version
-
-5.15
 
 ## example
 

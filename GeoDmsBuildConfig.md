@@ -1,8 +1,3 @@
----
-title: GeoDmsBuildConfig
-permalink: /GeoDmsBuildConfig/
----
-
 *[Miscellaneous functions](/Miscellaneous_functions "wikilink")
 GeoDmsBuildConfig*
 

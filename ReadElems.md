@@ -1,8 +1,3 @@
----
-title: ReadElems
-permalink: /ReadElems/
----
-
 *[File, Folder and Read
 functions](/File,_Folder_and_Read_functions "wikilink") ReadElems*
 

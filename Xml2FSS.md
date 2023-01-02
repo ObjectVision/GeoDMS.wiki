@@ -1,8 +1,3 @@
----
-title: Xml2FSS
-permalink: /Xml2FSS/
----
-
 *[BAG Toolkit](/BAG_Toolkit_1.1 "wikilink") Xml2FSS*
 
 ## introduction

@@ -1,8 +1,3 @@
----
-title: Poly2grid
-permalink: /Poly2grid/
----
-
 *[Geometric functions](/Geometric_functions "wikilink") poly2grid*
 
 [left](/File:Poly2grid_w400.png "wikilink")

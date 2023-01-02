@@ -1,8 +1,3 @@
----
-title: Template
-permalink: /Template/
----
-
 ## introduction
 
 In modelling with data, it is often useful to apply the same model logic

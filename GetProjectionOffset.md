@@ -1,8 +1,3 @@
----
-title: GetProjectionOffset
-permalink: /GetProjectionOffset/
----
-
 *[Unit functions](/Unit_functions "wikilink") GetProjectionOffset*
 
 ## syntax

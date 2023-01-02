@@ -1,8 +1,3 @@
----
-title: Diversity
-permalink: /Diversity/
----
-
 *[Grid functions](/Grid_functions "wikilink") diversity*
 
 ## syntax
@@ -43,10 +38,6 @@ type](/value_type "wikilink") of the *grid_data_item*).
 The [domain unit](/domain_unit "wikilink") of the *grid_data_item*
 [argument](/argument "wikilink") must be a Point value type of the group
 CanBeDomainUnit.
-
-## since version
-
-5.15
 
 ## example
 

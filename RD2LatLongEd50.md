@@ -1,8 +1,3 @@
----
-title: RD2LatLongEd50
-permalink: /RD2LatLongEd50/
----
-
 *[Geometric functions](/Geometric_functions "wikilink") RD2LatLongEd50*
 
 ## syntax

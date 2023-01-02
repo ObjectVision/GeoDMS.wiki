@@ -1,8 +1,3 @@
----
-title: Arc
-permalink: /Arc/
----
-
 *[vector data](/vector_data "wikilink") Arc*
 
 ## introduction

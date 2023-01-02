@@ -1,8 +1,3 @@
----
-title: ClassifyEqualInterval
-permalink: /ClassifyEqualInterval/
----
-
 *[Classify functions](/Classify_functions "wikilink")
 ClassifyEqualInterval*
 

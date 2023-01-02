@@ -1,8 +1,3 @@
----
-title: LocalDataDir
-permalink: /LocalDataDir/
----
-
 The LocalDataDir is the root folder for (temporary) results and the
 [CalcCache](/CalcCache "wikilink").
 

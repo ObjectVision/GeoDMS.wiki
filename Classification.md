@@ -1,8 +1,3 @@
----
-title: Classification
-permalink: /Classification/
----
-
 ## introduction
 
 Numeric data items (see [value types](/Value_Type "wikilink") Numerical)

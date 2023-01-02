@@ -1,8 +1,3 @@
----
-title: ValuesUnit
-permalink: /ValuesUnit/
----
-
 *[Unit functions](/Unit_functions "wikilink") ValuesUnit*
 
 ## concept
@@ -25,10 +20,6 @@ The next topics on this page describe the ValuesUnit() function.
 ValuesUnit(*a*) results in a [unit](/unit "wikilink") with a reference
 to the **[values unit](/values_unit "wikilink")** of
 [attribute](/attribute "wikilink") *a*.
-
-## since version
-
-5.15
 
 ## example
 

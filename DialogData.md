@@ -1,8 +1,3 @@
----
-title: DialogData
-permalink: /DialogData/
----
-
 Used in combination with the [DialogType](/DialogType "wikilink")
 [property](/property "wikilink") to configure information on how to
 present [data items](/data_item "wikilink").

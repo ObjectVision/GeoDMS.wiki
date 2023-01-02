@@ -1,8 +1,3 @@
----
-title: Reverse
-permalink: /Reverse/
----
-
 *[Ordering functions](/Ordering_functions "wikilink") reverse*
 
 ## syntax
@@ -23,10 +18,6 @@ reversed order.
 
 [attributes](/attribute "wikilink") with Numeric, Point or bool [value
 type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

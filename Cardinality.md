@@ -1,8 +1,3 @@
----
-title: Cardinality
-permalink: /Cardinality/
----
-
 the cardinality of a [domain unit](/domain_unit "wikilink") is defined
 as:
 

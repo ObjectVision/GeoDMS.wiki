@@ -46,10 +46,6 @@ part of the calculated arc_lenght).
     dpoint [value type](/value_type "wikilink") and
     [composition](/composition "wikilink") type arc or polygon.
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")<meter>` road_length (Road) := `**`arc_length`**`(road/geometry, meter);`

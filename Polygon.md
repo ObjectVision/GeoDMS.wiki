@@ -1,8 +1,3 @@
----
-title: Polygon
-permalink: /Polygon/
----
-
 *[vector data](/vector_data "wikilink") Polygon*
 
 ## introduction

@@ -1,8 +1,3 @@
----
-title: Geschiktheid
-permalink: /Geschiktheid/
----
-
 Definitie geschiktheid:
 
 ...

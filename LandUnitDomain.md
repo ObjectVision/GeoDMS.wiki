@@ -1,8 +1,3 @@
----
-title: LandUnitDomain
-permalink: /LandUnitDomain/
----
-
 *[discrete_alloc function](/Allocation_functions "wikilink"), argument
 2: LandUnitDomain*
 
@@ -45,10 +40,6 @@ unit](/domain_unit "wikilink").
 
 The AtomicRegionMap need to have the LandUnitDomain as [domain
 unit](/domain_unit "wikilink").
-
-## since version
-
-5.15
 
 ## example
 

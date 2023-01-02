@@ -48,10 +48,6 @@ unit](/domain_unit "wikilink").
 -   The [values unit](/values_unit "wikilink") of [data
     items](/data_item "wikilink") *a*, *b*, ... *n* must match.
 
-## since version
-
-5.15
-
 ## example
 
 [`unit`](/unit "wikilink")<uint32>` HollandCity := union_unit(NHCity, ZHCity)`

@@ -1,8 +1,3 @@
----
-title: Tests
-permalink: /Tests/
----
-
 The [GeoDMS](/GeoDMS "wikilink") software is tested on multiple aspects
 (partly planned in the future):
 

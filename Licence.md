@@ -1,8 +1,3 @@
----
-title: Licence
-permalink: /Licence/
----
-
 ## copyright notice and license conditions
 
 Object Vision BV provides you with a non-exclusive license to use, copy,

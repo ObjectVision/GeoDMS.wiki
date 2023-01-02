@@ -1,8 +1,3 @@
----
-title: Boundcenter
-permalink: /Boundcenter/
----
-
 *[Unit functions](/Unit_functions "wikilink") boundcenter*
 
 ## syntax
@@ -24,10 +19,6 @@ If not, the boundcenter results in the default minimum value for the
 
 -   [unit](/unit "wikilink") *unit* with Numeric or Point [value
     type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

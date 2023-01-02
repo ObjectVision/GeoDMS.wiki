@@ -1,8 +1,3 @@
----
-title: Uint2
-permalink: /Uint2/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") Uint2*
 
 ## concept

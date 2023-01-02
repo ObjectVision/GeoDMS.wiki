@@ -1,8 +1,3 @@
----
-title: Lowerbound
-permalink: /Lowerbound/
----
-
 *[Unit functions](/Unit_functions "wikilink") lowerbound*
 
 ## syntax
@@ -24,10 +19,6 @@ If not, the lowerbound results in the default minimum value for the
 
 -   [unit](/unit "wikilink") *unit* with Numeric or Point [value
     type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

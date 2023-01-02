@@ -1,8 +1,3 @@
----
-title: DisableStorage
-permalink: /DisableStorage/
----
-
 The DisableStorage [property](/property "wikilink") can be configured to
 **True**, indicating a [data item](/data_item "wikilink") will not be
 read from or written to the configured storage.

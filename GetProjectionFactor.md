@@ -1,8 +1,3 @@
----
-title: GetProjectionFactor
-permalink: /GetProjectionFactor/
----
-
 *[Unit functions](/Unit_functions "wikilink") GetProjectionFactor*
 
 ## syntax

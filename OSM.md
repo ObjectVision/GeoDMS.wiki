@@ -1,8 +1,3 @@
----
-title: OSM
-permalink: /OSM/
----
-
 *[Open Data](/Open_Data "wikilink")
 OSM*[left](/File:OSM_wegtypes_small.png "wikilink")
 

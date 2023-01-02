@@ -1,8 +1,3 @@
----
-title: ModelTraits
-permalink: /ModelTraits/
----
-
 ModelTraits are used inside a calculation template to adjust the default
 implementation of a calculation step.
 

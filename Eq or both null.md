@@ -41,10 +41,6 @@ value True.
     -   [value type](/value_type "wikilink")
     -   [metric](/metric "wikilink")
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")<bool>` AisB (CDomain) := `**`eq_or_both_null`**`(A, B);`

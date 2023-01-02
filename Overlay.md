@@ -1,8 +1,3 @@
----
-title: Overlay
-permalink: /Overlay/
----
-
 *[Relational functions](/Relational_functions "wikilink") overlay*
 
 ## syntax

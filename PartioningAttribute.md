@@ -1,8 +1,3 @@
----
-title: PartioningAttribute
-permalink: /PartioningAttribute/
----
-
 *[discrete_alloc function](/Allocation_functions "wikilink"), argument
 4: PartioningAttribute*
 
@@ -21,10 +16,6 @@ The [domain unit](/domain_unit "wikilink") of this
 
 -   [attribute](/attribute "wikilink") *PartioningAttribute* with [value
     type](/value_type "wikilink"): uint8
-
-## since version
-
-5.15
 
 ## example
 

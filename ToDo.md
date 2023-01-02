@@ -1,8 +1,3 @@
----
-title: ToDo
-permalink: /ToDo/
----
-
 The following lemma's require initial discussion.
 
 -   [Tiled Domain](/Tiled_Domain "wikilink")

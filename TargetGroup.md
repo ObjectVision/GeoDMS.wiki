@@ -1,8 +1,3 @@
----
-title: TargetGroup
-permalink: /TargetGroup/
----
-
 ## introduction
 
 In many policy areas the awareness increases that effective policy

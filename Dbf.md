@@ -1,8 +1,3 @@
----
-title: Dbf
-permalink: /Dbf/
----
-
 DBF files can be read with the gdal.vect
 [StorageManager](/StorageManager "wikilink") and read and writen to with
 the DBF [StorageManager](/StorageManager "wikilink").

@@ -1,8 +1,3 @@
----
-title: StorageType
-permalink: /StorageType/
----
-
 The StorageType property determines which
 [StorageManager](/StorageManager "wikilink") is used.
 

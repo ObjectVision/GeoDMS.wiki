@@ -1,8 +1,3 @@
----
-title: Container
-permalink: /Container/
----
-
 ## structure
 
 A container is a structuring [tree item](/tree_item "wikilink"), not

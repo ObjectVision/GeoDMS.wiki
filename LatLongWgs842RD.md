@@ -1,8 +1,3 @@
----
-title: LatLongWgs842RD
-permalink: /LatLongWgs842RD/
----
-
 *[Geometric functions](/Geometric_functions "wikilink") LatLongWgs842RD*
 
 ## syntax

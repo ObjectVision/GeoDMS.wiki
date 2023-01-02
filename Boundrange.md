@@ -1,8 +1,3 @@
----
-title: Boundrange
-permalink: /Boundrange/
----
-
 *[Unit functions](/Unit_functions "wikilink") boundrange*
 
 ## syntax
@@ -21,10 +16,6 @@ the *unit* [argument](/argument "wikilink")
 
 -   [unit](/unit "wikilink") *unit* with Numeric or Point [value
     type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

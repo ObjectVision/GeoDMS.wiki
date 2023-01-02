@@ -1,8 +1,3 @@
----
-title: Gdal.vect
-permalink: /Gdal.vect/
----
-
 gdal.vect is the part of the [gdal](https://gdal.org) library used to
 **read** [vector data](/vector_data "wikilink").
 

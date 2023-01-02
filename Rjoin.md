@@ -1,8 +1,3 @@
----
-title: Rjoin
-permalink: /Rjoin/
----
-
 *[Relational functions](/Relational_functions "wikilink") rjoin*
 
 ## syntax
@@ -66,10 +61,6 @@ based on the first [index number](/index_numbers "wikilink") found.
 2.  The [domain](/domain_unit "wikilink") of
     [arguments](/argument "wikilink") *primary_key* and *values* must
     match.
-
-## since version
-
-5.15
 
 ## example
 

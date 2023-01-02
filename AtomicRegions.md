@@ -1,8 +1,3 @@
----
-title: AtomicRegions
-permalink: /AtomicRegions/
----
-
 *[discrete_alloc function](/Allocation_functions "wikilink"), argument
 6: AtomicRegions*
 
@@ -41,10 +36,6 @@ The names of the regions ([subitems](/subitem "wikilink") of the third
 function) need to match with the values of the
 [PartioningName](/PartioningName "wikilink")
 [argument](/argument "wikilink").
-
-## since version
-
-5.15
 
 ## example
 

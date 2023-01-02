@@ -1,8 +1,3 @@
----
-title: Welcome
-permalink: /Welcome/
----
-
 Welcome to [our](https://www.objectvision.nl) Wiki, which has two
 purposes:
 

@@ -1,8 +1,3 @@
----
-title: InitFile
-permalink: /InitFile/
----
-
 *[File, Folder and Read
 functions](/File,_Folder_and_Read_functions "wikilink") InitFile*
 
@@ -37,10 +32,6 @@ The *source_filename* must exist, if not an error is generated.
 
 The folder of the *target_filename* to which the file is copied will be
 created, if it did not already exists.
-
-## since version
-
-5.15
 
 ## example
 

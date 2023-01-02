@@ -1,8 +1,3 @@
----
-title: IsNull
-permalink: /IsNull/
----
-
 *[Predicates functions](/Predicates_functions "wikilink") IsNull*
 
 ## syntax
@@ -19,10 +14,6 @@ values** of [data item](/data_item "wikilink") *a*.
 
 -   [data item](/data_item "wikilink") with Numeric, Point or string
     [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

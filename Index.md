@@ -1,8 +1,3 @@
----
-title: Index
-permalink: /Index/
----
-
 *[Relational functions](/Relational_functions "wikilink") index*
 
 ## syntax
@@ -23,10 +18,6 @@ number](/index_numbers "wikilink").
 
 -   [attribute](/attribute "wikilink") *a* with Numeric, Point, uint2,
     uint4, bool or string [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

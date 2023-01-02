@@ -1,8 +1,3 @@
----
-title: Certificate
-permalink: /Certificate/
----
-
 *[Recent Developments](/Recent_Developments "wikilink"): Cerificate*
 
 Virus Scanners become more and more strict on downloading/installing

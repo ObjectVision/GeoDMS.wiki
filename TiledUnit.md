@@ -1,8 +1,3 @@
----
-title: TiledUnit
-permalink: /TiledUnit/
----
-
 *[Unit functions](/Unit_functions "wikilink") TiledUnit*
 
 ## syntax

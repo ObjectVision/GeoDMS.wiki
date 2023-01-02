@@ -1,8 +1,3 @@
----
-title: ClassifyEqualCount
-permalink: /ClassifyEqualCount/
----
-
 *[Classify functions](/Classify_functions "wikilink")
 ClassifyEqualCount*
 

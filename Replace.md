@@ -1,8 +1,3 @@
----
-title: Replace
-permalink: /Replace/
----
-
 *[String functions](/String_functions "wikilink") replace*
 
 ## syntax
@@ -45,10 +40,6 @@ be [void](/void "wikilink")
 ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming))
 or [parameters](/parameter "wikilink") can be compared to [data
 items](/data_item "wikilink") of any [domain](/domain_unit "wikilink"))
-
-## since version
-
-5.15
 
 ## example
 

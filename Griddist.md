@@ -1,8 +1,3 @@
----
-title: Griddist
-permalink: /Griddist/
----
-
 *[Grid functions](/Grid_functions "wikilink") griddist*
 
 ## syntax

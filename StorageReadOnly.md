@@ -1,8 +1,3 @@
----
-title: StorageReadOnly
-permalink: /StorageReadOnly/
----
-
 The StorageReadOnly [property](/property "wikilink") can be configured
 to **True**, indicating the storage is used to read data from, but not
 to write data to.

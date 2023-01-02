@@ -1,8 +1,3 @@
----
-title: Invert
-permalink: /Invert/
----
-
 *[Relational functions](/Relational_functions "wikilink") invert*
 
 ## syntax
@@ -25,10 +20,6 @@ unit](/domain_unit "wikilink")** of the *relation*
 
 -   [attribute](/attribute "wikilink") *relation* with [value
     type](/value_type "wikilink") of the group CanBeDomainUnit
-
-## since version
-
-5.15
 
 ## example
 

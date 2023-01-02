@@ -1,8 +1,3 @@
----
-title: RD2LatLongWgs84
-permalink: /RD2LatLongWgs84/
----
-
 *[Geometric functions](/Geometric_functions "wikilink") RD2LatLongWgs84*
 
 ## syntax

@@ -1,8 +1,3 @@
----
-title: CalcNaturalBreaks
-permalink: /CalcNaturalBreaks/
----
-
 This page contains C++ code of a *O*(*k*×*n*×*l**o**g*(*n*)) method for
 the classification of an array of numeric values such that the variance
 per class is minimal, known as a [Fisher's Natural Breaks

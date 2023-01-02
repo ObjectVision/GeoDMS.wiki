@@ -1,8 +1,3 @@
----
-title: Debugging
-permalink: /Debugging/
----
-
 From here it is assumed you are able to fully compile the GeoDMSRun.exe
 executable for batch file processing by following the steps at
 [Compilation](/Compilation "wikilink"). Debugging is an essential part

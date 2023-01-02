@@ -1,8 +1,3 @@
----
-title: Kernel
-permalink: /Kernel/
----
-
 ## introduction
 
 Kernels are used to define the size and weight of the neighborhood used

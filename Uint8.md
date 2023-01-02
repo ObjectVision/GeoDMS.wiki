@@ -1,8 +1,3 @@
----
-title: Uint8
-permalink: /Uint8/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") uint8*
 
 ## concept

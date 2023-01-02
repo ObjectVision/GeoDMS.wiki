@@ -1,8 +1,3 @@
----
-title: FullPathName
-permalink: /FullPathName/
----
-
 *[File, Folder and Read
 functions](/File,_Folder_and_Read_functions "wikilink") FullPathName*
 
@@ -33,10 +28,6 @@ item](/tree_item "wikilink").
 [data item](/data_item "wikilink") or
 [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))
 *folder_or_filename* with string [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

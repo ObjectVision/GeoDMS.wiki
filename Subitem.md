@@ -1,8 +1,3 @@
----
-title: Subitem
-permalink: /Subitem/
----
-
 The [GeoDMS](/GeoDMS "wikilink") uses a hierarchical structure for
 [naming](/tree_item_name "wikilink") [tree items](/tree_item "wikilink")
 in a configuration.

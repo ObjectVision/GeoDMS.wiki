@@ -1,8 +1,3 @@
----
-title: Value
-permalink: /Value/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") value*
 
 ## syntax

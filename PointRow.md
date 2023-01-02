@@ -1,8 +1,3 @@
----
-title: PointRow
-permalink: /PointRow/
----
-
 *[Geometric functions](/Geometric_functions "wikilink") PointRow*
 
 ## syntax
@@ -20,10 +15,6 @@ item](/data_item "wikilink").
 
 [point](/point "wikilink") [data item](/data_item "wikilink")
 *point_dataitem* with a Point [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

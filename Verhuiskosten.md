@@ -1,8 +1,3 @@
----
-title: Verhuiskosten
-permalink: /Verhuiskosten/
----
-
 Verhuiskosten zijn mede afhankelijk van onderscheid tussen
 eigendom/huur. In het geval van huur zijn de verhuiskosten lager. Er
 moet immers zowel een woning verkocht worden als gekocht. In het geval

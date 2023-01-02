@@ -1,8 +1,3 @@
----
-title: Neg
-permalink: /Neg/
----
-
 *[Arithmetic functions](/Arithmetic_functions "wikilink") negative (-)*
 
 ## syntax
@@ -19,10 +14,6 @@ item](/data_item "wikilink") *a*.
 
 [Data item](/data_item "wikilink") or [unit](/unit "wikilink") with
 Numeric [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

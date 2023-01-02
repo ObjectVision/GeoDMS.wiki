@@ -1,8 +1,3 @@
----
-title: Scalesum
-permalink: /Scalesum/
----
-
 *[Rescale functions](/Rescale_functions "wikilink") scalesum*
 
 ## syntax
@@ -48,10 +43,6 @@ the total proxy value is positive (unless the quantity is zero).
     [arguments](/argument "wikilink") *proxy* and *relation* must match.
 2.  The [value type](/value_type "wikilink") of
     [arguments](/argument "wikilink") *proxy* and *a* must match.
-
-## since version
-
-5.15
 
 ## example
 

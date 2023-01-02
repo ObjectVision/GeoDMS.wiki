@@ -38,10 +38,6 @@ The [domain units](/domain_unit "wikilink") of all
 and [parameters](/parameter "wikilink") can be concatenated with any
 string [data item](/data_item "wikilink")).
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")<string>` AandB (ADomain) := A `**`+`**` B;`

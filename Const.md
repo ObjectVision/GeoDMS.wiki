@@ -1,8 +1,3 @@
----
-title: Const
-permalink: /Const/
----
-
 *[Constant functions](/Constant_functions "wikilink") const*
 
 ## syntax
@@ -46,10 +41,6 @@ The [value type](/value_type "wikilink") of
 [argument](/argument "wikilink") *value* needs to match with the [value
 type](/value_type "wikilink") of the *valuesunit*
 [argument](/argument "wikilink").
-
-## since version
-
-5.15
 
 ## example
 

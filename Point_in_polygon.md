@@ -47,10 +47,6 @@ function for this purpose.
     [composition](/composition "wikilink") type polygon and Point [value
     type](/value_type "wikilink")
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")<district>` district_rel (ADomain) := `**`point_in_polygon`**`(Adomain/point, district/geometry);`

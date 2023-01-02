@@ -1,8 +1,3 @@
----
-title: Float64Seq
-permalink: /Float64Seq/
----
-
 *[Sequence functions](/Sequence_functions "wikilink") float64Seq*
 
 ## syntax

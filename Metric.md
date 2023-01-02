@@ -1,8 +1,3 @@
----
-title: Metric
-permalink: /Metric/
----
-
 Metric in the [GeoDMS](/GeoDMS "wikilink") relates to the units of
 [measurement known from
 Physics](https://en.wikipedia.org/wiki/Unit_of_measurement). The

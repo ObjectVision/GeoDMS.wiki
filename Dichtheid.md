@@ -1,8 +1,3 @@
----
-title: Dichtheid
-permalink: /Dichtheid/
----
-
 Een plangebied bestaat uit: uitgeefbare kavels en openbare ruimte.
 
 Openbare ruimte bestaat uit: verharding, openbaar groen, water.

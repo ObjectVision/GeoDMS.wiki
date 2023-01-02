@@ -1,8 +1,3 @@
----
-title: RoundDown
-permalink: /RoundDown/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") roundDown*
 
 ## syntax

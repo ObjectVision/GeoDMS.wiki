@@ -41,10 +41,6 @@ The trace_back function requests four arguments:
 The [domain unit](/domain_unit "wikilink") of
 [attributes](/attribute "wikilink") *F1* and *F2* must match.
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")<meter>`   dist (NodeSet) := dijkstra(dist, F1, F2, nr_DestNode);`

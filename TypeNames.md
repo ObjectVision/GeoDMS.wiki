@@ -1,8 +1,3 @@
----
-title: TypeNames
-permalink: /TypeNames/
----
-
 *[discrete_alloc function](/Allocation_functions "wikilink"), argument
 1: TypeNames*
 
@@ -31,10 +26,6 @@ The names of the land use types need to match with the name of the
 -   *[SuitabilityMaps](/SuitabilityMaps "wikilink")*
 -   *[MinClaims](/MinClaims "wikilink")*
 -   *[MaxClaims](/MaxClaims "wikilink")*
-
-## since version
-
-5.15
 
 ## example
 

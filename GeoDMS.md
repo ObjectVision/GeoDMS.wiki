@@ -1,8 +1,3 @@
----
-title: GeoDMS
-permalink: /GeoDMS/
----
-
 The GeoDMS is a software framework for (spatial) modelling, used for:
 
 -   [Land Use modelling](/LandUseModelling "wikilink")

@@ -1,8 +1,3 @@
----
-title: Erik
-permalink: /Erik/
----
-
 __NOTOC__
 
 ## **Progress report week 38**

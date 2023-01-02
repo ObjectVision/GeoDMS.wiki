@@ -1,8 +1,3 @@
----
-title: GeoDmsTypeModel
-permalink: /GeoDmsTypeModel/
----
-
 *[Miscellaneous functions](/Miscellaneous_functions "wikilink")
 GeoDmsTypeModel*
 

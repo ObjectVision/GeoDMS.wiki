@@ -1,8 +1,3 @@
----
-title: District
-permalink: /District/
----
-
 *[Grid functions](/Grid_functions "wikilink") district*
 
 ## syntax
@@ -43,10 +38,6 @@ diagonal directions. .
 The domain unit of the *grid_data_item* [argument](/argument "wikilink")
 must be a Point [value type](/value_type "wikilink") of the group
 CanBeDomainUnit.
-
-## since version
-
-5.15
 
 ## example
 

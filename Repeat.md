@@ -1,8 +1,3 @@
----
-title: Repeat
-permalink: /Repeat/
----
-
 *[String functions](/String_functions "wikilink") repeat*
 
 ## syntax

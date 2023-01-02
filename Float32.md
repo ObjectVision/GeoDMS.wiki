@@ -1,8 +1,3 @@
----
-title: Float32
-permalink: /Float32/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") float32*
 
 ## concept

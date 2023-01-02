@@ -21,10 +21,6 @@ Point [data item](/data_item "wikilink") *polygon_data_item* with fpoint
 or dpoint [value type](/value_type "wikilink") and
 [composition](/composition "wikilink") type polygon
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")<point_rd>` cb (district) := `**`center_bound`**`(district/geometry);`

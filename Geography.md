@@ -1,8 +1,3 @@
----
-title: Geography
-permalink: /Geography/
----
-
 ## introduction
 
 The [GeoDMS](/GeoDMS "wikilink") is developed for [geographic

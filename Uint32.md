@@ -1,8 +1,3 @@
----
-title: Uint32
-permalink: /Uint32/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") uint32*
 
 ## concept

@@ -1,8 +1,3 @@
----
-title: Uint64
-permalink: /Uint64/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") uint64*
 
 ## concept

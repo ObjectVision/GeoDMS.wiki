@@ -1,8 +1,3 @@
----
-title: MakeDefined
-permalink: /MakeDefined/
----
-
 *[Predicates functions](/Predicates_functions "wikilink") MakeDefined*
 
 ## syntax
@@ -31,10 +26,6 @@ MakeDefined(*a*, *value*) defines the [argument](/argument "wikilink")
     or [parameters](/parameter "wikilink") can be calculated with [data
     items](/data_item "wikilink") of any
     [domain](/domain_unit "wikilink")).
-
-## since version
-
-5.15
 
 ## example
 

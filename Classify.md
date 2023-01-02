@@ -1,8 +1,3 @@
----
-title: Classify
-permalink: /Classify/
----
-
 *[Classify functions](/Classify_functions "wikilink") classify*
 
 ## syntax
@@ -32,10 +27,6 @@ item](/data_item "wikilink") a.
 
 The [values units](/values_unit "wikilink") of
 [arguments](/argument "wikilink") *a* and *ClassBreak* must match.
-
-## since version
-
-5.15
 
 ## example
 

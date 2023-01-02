@@ -1,8 +1,3 @@
----
-title: Split100
-permalink: /Split100/
----
-
 The transition potential calculation variant Split100 differs from
 [Mnl100](/Mnl100 "wikilink") by the replacement of the Multi Nomimal
 Logit transformation of *S*<sub>*i*</sub>*j* and *N*<sub>*i*</sub>*j**t*

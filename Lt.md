@@ -1,8 +1,3 @@
----
-title: Lt
-permalink: /Lt/
----
-
 [Ordering functions](/Ordering_functions "wikilink") less than (\<)
 
 ## syntax
@@ -38,10 +33,6 @@ type](/value_type "wikilink")
 2.  [Arguments](/argument "wikilink") must have matching:
     -   [value type](/value_type "wikilink")
     -   [metric](/metric "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

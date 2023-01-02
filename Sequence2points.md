@@ -1,8 +1,3 @@
----
-title: Sequence2points
-permalink: /Sequence2points/
----
-
 *[Geometric functions](/Geometric_functions "wikilink") sequence2points*
 
 ## syntax
@@ -29,10 +24,6 @@ The function generates three [subitems](/subitem "wikilink"):
 [data item](/data_item "wikilink") *arc_polygon_data_item* with fpoint
 or dpoint [value type](/value_type "wikilink") and composition type arc
 or polygon.
-
-## since version
-
-5.15
 
 ## example
 

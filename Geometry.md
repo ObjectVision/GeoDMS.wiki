@@ -1,8 +1,3 @@
----
-title: Geometry
-permalink: /Geometry/
----
-
 The [data item](/data_item "wikilink") name: **geometry** is used as
 [naming convention](/Naming_conventions "wikilink") for [feature
 attributes](/feature_attribute "wikilink") of [vector

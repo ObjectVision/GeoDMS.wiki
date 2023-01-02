@@ -1,8 +1,3 @@
----
-title: Bool
-permalink: /Bool/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") bool*
 
 ## concept
@@ -39,10 +34,6 @@ bool(*a*) results in a **boolean (True or False)**
 
 -   [data item](/data_item "wikilink") or [unit](/unit "wikilink") with
     Numeric, uint2, uint4 or string [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

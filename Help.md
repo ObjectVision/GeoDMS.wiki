@@ -1,8 +1,3 @@
----
-title: Help
-permalink: /Help/
----
-
 ## purpose
 
 Our Wiki is intended to support dicussions on spatial modelling topics

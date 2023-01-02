@@ -1,8 +1,3 @@
----
-title: Gridset
-permalink: /Gridset/
----
-
 *[Unit functions](/Unit_functions "wikilink") gridset*
 
 ## syntax
@@ -46,10 +41,6 @@ The gridset function has the following arguments:
 
 The [values unit](/values_unit "wikilink") of the *baseunit*, *size* and
 *offset* [arguments](/argument "wikilink") must match.
-
-## since version
-
-5.15
 
 ## example
 

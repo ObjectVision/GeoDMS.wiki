@@ -34,10 +34,6 @@ type](/value_type "wikilink") [unit](/unit "wikilink") *domainunit* with
 The [values unit](/values_unit "wikilink") of the resulting [data
 item](/data_item "wikilink") and of the *valuesrange* must match.
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")` `<float32>` rand (ADomain) := `**`rnd_uniform`**`(0, ADomain, range(float32, 0f, 1f));`

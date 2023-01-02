@@ -1,8 +1,3 @@
----
-title: Source
-permalink: /Source/
----
-
 The Source property is optional and can be used for descriptive
 information on the source, e.g. about copyrights.
 

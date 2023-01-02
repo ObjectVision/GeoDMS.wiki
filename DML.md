@@ -1,8 +1,3 @@
----
-title: DML
-permalink: /DML/
----
-
 *[Relational model versus Semantic
 arrays](/Relational_model_versus_Semantic_arrays "wikilink") DML*
 

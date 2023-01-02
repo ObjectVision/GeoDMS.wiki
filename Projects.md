@@ -1,8 +1,3 @@
----
-title: Projects
-permalink: /Projects/
----
-
 ## List of actual projects
 
 -   [MONDAINE](/MONDAINE "wikilink")

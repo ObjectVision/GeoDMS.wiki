@@ -59,10 +59,6 @@ unit](/domain_unit "wikilink") with unique geometries.
 The [values type](/value_type "wikilink") of *arcs* and *points* must
 match.
 
-## since version
-
-5.15
-
 ## example
 
 [`container`](/container "wikilink")` location2road := `**`connect_info`**`(road/geometry, location/geometry);`

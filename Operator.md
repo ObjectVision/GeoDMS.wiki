@@ -1,8 +1,3 @@
----
-title: Operator
-permalink: /Operator/
----
-
 An Operator is a symbolic representation of a function to be applied on
 [operands](https://en.wikipedia.org/wiki/Operand). This application is
 called an operation. [Operands](https://en.wikipedia.org/wiki/Operand)

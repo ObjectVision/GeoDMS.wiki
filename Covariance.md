@@ -1,8 +1,3 @@
----
-title: Covariance
-permalink: /Covariance/
----
-
 *[Aggregation functions](/Aggregation_functions "wikilink") co-variance*
 
 ## syntax
@@ -41,10 +36,6 @@ item](/data_item "wikilink") is float32 or float64.
 2.  The [domain](/domain_unit "wikilink") of
     [arguments](/argument "wikilink") *a*, *b* and *relation* must
     match.
-
-## since version
-
-5.15
 
 ## example
 

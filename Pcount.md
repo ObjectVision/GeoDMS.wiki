@@ -1,8 +1,3 @@
----
-title: Pcount
-permalink: /Pcount/
----
-
 *[Aggregation functions](/Aggregation_functions "wikilink") pcount*
 
 ## syntax
@@ -22,10 +17,6 @@ permalink: /Pcount/
 -   [attribute](/attribute "wikilink") *a* with uint2, uint4, uint8,
     uint16, uint32, spoint, ipoint or bool [value
     type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

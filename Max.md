@@ -1,8 +1,3 @@
----
-title: Max
-permalink: /Max/
----
-
 *[Aggregation functions](/Aggregation_functions "wikilink") max(imum)*
 
 ## syntax
@@ -52,10 +47,6 @@ minimum value for the value type: uint32) *.*
     [attribute](/attribute "wikilink") *a*.
 2.  The [domain](/domain_unit "wikilink") of
     [argument](/argument "wikilink") *a* and relation must match.
-
-## since version
-
-5.15
 
 ## example
 

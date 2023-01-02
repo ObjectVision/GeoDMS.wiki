@@ -1,8 +1,3 @@
----
-title: RD2LatLongGE
-permalink: /RD2LatLongGE/
----
-
 *[Geometric functions](/Geometric_functions "wikilink") RD2LatLongGE*
 
 ## syntax

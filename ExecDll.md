@@ -1,8 +1,3 @@
----
-title: ExecDll
-permalink: /ExecDll/
----
-
 *[File, Folder and Read
 functions](/File,_Folder_and_Read_functions "wikilink") exec(ute)Dll*
 
@@ -17,10 +12,6 @@ execDll(*dll*, *function*) **executes the *function* in the *dll***.
 ## applies to
 
 -   dll and function with string [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

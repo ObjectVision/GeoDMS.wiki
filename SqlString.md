@@ -1,8 +1,3 @@
----
-title: SqlString
-permalink: /SqlString/
----
-
 The SqlString property is used to specify which data and in which order
 will be selected from the database. The SqlString property requests a
 valid [SQL](https://nl.wikipedia.org/wiki/SQL) statement. It is used to:

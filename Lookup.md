@@ -1,8 +1,3 @@
----
-title: Lookup
-permalink: /Lookup/
----
-
 *[Relational functions](/Relational_functions "wikilink") lookup*
 
 ## syntax
@@ -47,10 +42,6 @@ unit](/domain_unit "wikilink") of [argument](/argument "wikilink")
 The [rjoin](/rjoin "wikilink") function can be used to relate on foreign
 key [attributes](/attribute "wikilink"), without the explicit use of
 [index numbers](/index_numbers "wikilink").
-
-## since version
-
-5.15
 
 ## example
 

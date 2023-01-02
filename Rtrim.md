@@ -1,8 +1,3 @@
----
-title: Rtrim
-permalink: /Rtrim/
----
-
 *[String functions](/String_functions "wikilink") rtrim*
 
 ## syntax
@@ -18,10 +13,6 @@ space character in *string_dataitem*.
 
 [data item](/data_item "wikilink") *string_dataitem* with string [value
 type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

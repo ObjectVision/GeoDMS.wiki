@@ -1,8 +1,3 @@
----
-title: SuitabilityMaps
-permalink: /SuitabilityMaps/
----
-
 *[discrete_alloc function](/Allocation_functions "wikilink"), argument
 3: SuitabilityMaps*
 
@@ -34,10 +29,6 @@ with [value type](/value_type "wikilink"):int32
 The names of the SuitabilityMap [attributes](/attribute "wikilink") need
 to match with the values of the TypeNames
 [argument](/argument "wikilink").
-
-## since version
-
-5.15
 
 ## example
 

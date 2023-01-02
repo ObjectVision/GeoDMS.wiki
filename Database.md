@@ -1,8 +1,3 @@
----
-title: Database
-permalink: /Database/
----
-
 Spatial ([vector](/vector_data "wikilink")) and non spatial data can be
 read from different databases with the ODBC and
 [gdal.vect](/gdal.vect "wikilink")

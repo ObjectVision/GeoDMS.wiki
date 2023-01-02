@@ -1,8 +1,3 @@
----
-title: MsExcel
-permalink: /MsExcel/
----
-
 ## MsExcel Range
 
 Example:

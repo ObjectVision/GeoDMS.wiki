@@ -44,10 +44,6 @@ with uint32 [value type](/value_type "wikilink")
 The [domain units](/domain_unit "wikilink") of
 [attributes](/attribute "wikilink") *F1* and *F2* must match.
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")<meter>`       dist           (nodeset) := dijkstra(dist, F1, F2, nr_DestNode); `

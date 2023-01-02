@@ -1,8 +1,3 @@
----
-title: Uint8Seq
-permalink: /Uint8Seq/
----
-
 *[Sequence functions](/Sequence_functions "wikilink") Uint8Seq*
 
 ## syntax

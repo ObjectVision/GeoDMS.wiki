@@ -1,8 +1,3 @@
----
-title: String
-permalink: /String/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") String*
 
 ## concept
@@ -29,10 +24,6 @@ The next topics on this page describe the string() function.
 
 -   [data item](/data_item "wikilink") or [unit](/unit "wikilink") with
     Numeric, uint2, uint4, or bool [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

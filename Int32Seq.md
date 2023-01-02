@@ -1,8 +1,3 @@
----
-title: Int32Seq
-permalink: /Int32Seq/
----
-
 *[Sequence functions](/Sequence_functions "wikilink") int32Seq*
 
 ## syntax

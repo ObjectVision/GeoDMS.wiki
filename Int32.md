@@ -1,8 +1,3 @@
----
-title: Int32
-permalink: /Int32/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") int32*
 
 ## concept

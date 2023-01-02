@@ -1,8 +1,3 @@
----
-title: Float64
-permalink: /Float64/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") float64*
 
 ## concept

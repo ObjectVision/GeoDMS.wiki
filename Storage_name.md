@@ -26,10 +26,6 @@ result.
 -   [tree item](/tree_item "wikilink") *item_with_storage* with a
     configured storage.
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")<uint8>`  grid_with_testdata (units/grid_testUnit): StorageName = "%projdir%/data/testgrid.asc";  `

@@ -1,8 +1,3 @@
----
-title: AsList
-permalink: /AsList/
----
-
 *[String functions](/String_functions "wikilink") AsList*
 
 ## syntax
@@ -39,10 +34,6 @@ permalink: /AsList/
 The [domain units](/domain_unit "wikilink") of
 [arguments](/argument "wikilink") *string_dataitem* and *relation* must
 match.
-
-## since version
-
-5.15
 
 ## example
 

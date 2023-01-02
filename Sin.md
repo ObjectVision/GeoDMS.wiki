@@ -1,8 +1,3 @@
----
-title: Sin
-permalink: /Sin/
----
-
 *[Trigonometric functions](/Trigonometric_functions "wikilink") sin(e)*
 
 ## syntax

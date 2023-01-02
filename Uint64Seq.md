@@ -1,8 +1,3 @@
----
-title: Uint64Seq
-permalink: /Uint64Seq/
----
-
 *[Sequence functions](/Sequence_functions "wikilink") uint64Seq*
 
 ## syntax

@@ -1,8 +1,3 @@
----
-title: Subexpressions
-permalink: /Subexpressions/
----
-
 The [GeoDMS](/GeoDMS "wikilink") splits
 [expressions](/expression "wikilink") into atomic steps, called
 subexpressions.

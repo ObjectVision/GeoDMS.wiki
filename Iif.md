@@ -1,8 +1,3 @@
----
-title: Iif
-permalink: /Iif/
----
-
 *[Logical functions](/Logical_functions "wikilink") iif ( ? : )*
 
 ## syntax
@@ -51,10 +46,6 @@ is time consuming or illogical.
 2.  The [values unit](/values_unit "wikilink") of
     [subexpressions](/subexpressions "wikilink") *then* and *else* and
     the resulting [data item](/data_item "wikilink") must match.
-
-## since version
-
-5.15
 
 ## example
 

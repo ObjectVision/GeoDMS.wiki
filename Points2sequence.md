@@ -1,8 +1,3 @@
----
-title: Points2sequence
-permalink: /Points2sequence/
----
-
 *[Geometric functions](/Geometric_functions "wikilink") points2sequence*
 
 ## syntax

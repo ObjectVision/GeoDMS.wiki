@@ -51,10 +51,6 @@ n -1.
 2.  The [domain](/domain_unit "wikilink") of
     [arguments](/argument "wikilink") *a* and *relation* must match.
 
-## since version
-
-5.15
-
 ## example
 
 [`parameter`](/parameter "wikilink")<float32>` sdNrInh                := `**`sd`**`(float32(City/NrInhabitants));result = 155.46`

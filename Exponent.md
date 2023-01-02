@@ -1,8 +1,3 @@
----
-title: Exponent
-permalink: /Exponent/
----
-
 *[Transcendental functions](/Transcendental_functions "wikilink")
 exp(onent)*
 
@@ -25,10 +20,6 @@ type](/value_type "wikilink") float32).
 
 -   [data item](/data_item "wikilink") with float32 or float64 [value
     type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

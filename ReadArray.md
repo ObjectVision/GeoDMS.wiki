@@ -1,8 +1,3 @@
----
-title: ReadArray
-permalink: /ReadArray/
----
-
 *[File, Folder and Read
 functions](/File,_Folder_and_Read_functions "wikilink") ReadArray*
 

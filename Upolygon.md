@@ -1,8 +1,3 @@
----
-title: Upolygon
-permalink: /Upolygon/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") upolygon*
 
 ## syntax
@@ -22,10 +17,6 @@ upolygon(*a*) converts the coordinates of a point
     type](/value_type "wikilink") and [composition
     type](/composition "wikilink") [arc](/arc "wikilink") or
     [polygon](/polygon "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

@@ -109,10 +109,6 @@ substituted by the [for_each_ind](/for_each_ind "wikilink") function,
 more variants of the for_each function group will become obsolete with
 the new [GeoDMS](/GeoDMS "wikilink") versions
 
-## since version
-
-5.15
-
 ## examples
 
 1:

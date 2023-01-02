@@ -1,8 +1,3 @@
----
-title: PartioningName
-permalink: /PartioningName/
----
-
 *[discrete_alloc function](/Allocation_functions "wikilink"), argument
 5: PartioningName*
 
@@ -21,10 +16,6 @@ The [domain unit](/domain_unit "wikilink") of this
 
 -   [attribute](/attribute "wikilink") *PartioningName* with [value
     type](/value_type "wikilink"): string.
-
-## since version
-
-5.15
 
 ## example
 

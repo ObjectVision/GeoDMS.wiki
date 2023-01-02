@@ -1,8 +1,3 @@
----
-title: Energy
-permalink: /Energy/
----
-
 The Energy transition is an important topic with long term effects.
 
 To understand the process and to support policy, models are developed.

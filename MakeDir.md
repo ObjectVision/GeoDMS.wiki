@@ -1,8 +1,3 @@
----
-title: MakeDir
-permalink: /MakeDir/
----
-
 *[File, Folder and Read
 functions](/File,_Folder_and_Read_functions "wikilink") MakeDir(ectory)*
 
@@ -25,10 +20,6 @@ in stead of backward slashes.
 [data item](/data_item "wikilink") or
 [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))
 *target_foldername* with string [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

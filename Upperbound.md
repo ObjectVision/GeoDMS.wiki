@@ -1,8 +1,3 @@
----
-title: Upperbound
-permalink: /Upperbound/
----
-
 *[Unit functions](/Unit_functions "wikilink") upperbound*
 
 ## syntax
@@ -24,10 +19,6 @@ If not, the upperbound results in the default maximum value for the
 
 -   [unit](/unit "wikilink") *unit* with Numeric or Point [value
     type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

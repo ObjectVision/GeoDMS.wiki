@@ -27,10 +27,6 @@ sort in descending order (see example).
 -   [data items](/data_item "wikilink") *string_dataitem* with string
     [value type](/value_type "wikilink")
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")<string>` sortA_asc  (ADomain) := `**`sort_str`**`(A); `

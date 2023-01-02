@@ -1,8 +1,3 @@
----
-title: IsPositive
-permalink: /IsPositive/
----
-
 *[Predicates functions](/Predicates_functions "wikilink") IsPositive*
 
 ## syntax
@@ -19,10 +14,6 @@ of [data item](/data_item "wikilink") *a*.
 
 -   [data item](/data_item "wikilink") with Numeric [value
     type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

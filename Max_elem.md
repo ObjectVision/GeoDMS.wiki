@@ -36,10 +36,6 @@ type](/value_type "wikilink")
     -   [value type](/value_type "wikilink")
     -   [metric](/metric "wikilink")
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")<uint32>` max_elemABC (ADomain) := `**`max_elem`**`(A, B, C);`

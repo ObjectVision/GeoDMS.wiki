@@ -1,8 +1,3 @@
----
-title: Unit
-permalink: /Unit/
----
-
 ## data items and units
 
 The [GeoDMS](/GeoDMS "wikilink") calculates with [data

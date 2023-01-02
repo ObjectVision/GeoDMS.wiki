@@ -1,8 +1,3 @@
----
-title: ClassifyUniqueValues
-permalink: /ClassifyUniqueValues/
----
-
 *[Classify functions](/Classify_functions "wikilink")
 ClassifyUniqueValues*
 

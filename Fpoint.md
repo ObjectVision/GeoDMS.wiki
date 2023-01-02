@@ -1,8 +1,3 @@
----
-title: Fpoint
-permalink: /Fpoint/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") fpoint*
 
 ## concept
@@ -30,10 +25,6 @@ coordinates)** [value type](/value_type "wikilink").
 
 -   [data item](/data_item "wikilink") or [unit](/unit "wikilink") with
     PointGroup [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

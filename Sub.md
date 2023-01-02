@@ -1,8 +1,3 @@
----
-title: Sub
-permalink: /Sub/
----
-
 *[Arithmetic functions](/Arithmetic_functions "wikilink") subtract(-)*
 
 ## syntax
@@ -33,10 +28,6 @@ type](/Value_Type "wikilink")
 2.  [Arguments](/argument "wikilink") must have matching:
     -   [value type](/Value_Type "wikilink")
     -   [metric](/metric "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

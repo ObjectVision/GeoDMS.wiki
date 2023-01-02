@@ -1,8 +1,3 @@
----
-title: FileGeoDatabase
-permalink: /FileGeoDatabase/
----
-
 ## database: File Geodatabase
 
 The file Geodatabase is a database format from

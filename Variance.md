@@ -1,8 +1,3 @@
----
-title: Variance
-permalink: /Variance/
----
-
 *[Aggregation functions](/Aggregation_functions "wikilink") variance*
 
 ## syntax
@@ -47,10 +42,6 @@ VAR function, which divides the sum of the differences by n-1.
     [argument](/argument "wikilink") a and the resulting [data
     item](/data_item "wikilink") must match.
 2.  The domain of arguments a and relation must match.
-
-## since version
-
-5.15
 
 ## example
 

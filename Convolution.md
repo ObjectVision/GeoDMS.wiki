@@ -1,8 +1,3 @@
----
-title: Convolution
-permalink: /Convolution/
----
-
 Disambiguation: see also [Polygon
 Convolution](/Polygon_Convolution "wikilink").
 

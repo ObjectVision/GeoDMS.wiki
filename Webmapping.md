@@ -1,8 +1,3 @@
----
-title: Webmapping
-permalink: /Webmapping/
----
-
 The [GeoDMS](/GeoDMS "wikilink") is used to calculate information
 products.
 

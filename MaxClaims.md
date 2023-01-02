@@ -1,8 +1,3 @@
----
-title: MaxClaims
-permalink: /MaxClaims/
----
-
 *[discrete_alloc function](/Allocation_functions "wikilink"), argument
 9: MaxClaims*
 
@@ -36,10 +31,6 @@ type](/value_type "wikilink"): uint32
 
 The names of the MaxClaims [attributes](/attribute "wikilink") need to
 match with the values of the TypeNames argument.
-
-## since version
-
-5.15
 
 ## example
 

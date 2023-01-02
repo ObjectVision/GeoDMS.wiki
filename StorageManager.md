@@ -1,8 +1,3 @@
----
-title: StorageManager
-permalink: /StorageManager/
----
-
 If a StorageManager is configured, data is
 
 -   [read from](/read_data "wikilink") the storage when requested in a

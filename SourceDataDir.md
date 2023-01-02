@@ -1,8 +1,3 @@
----
-title: SourceDataDir
-permalink: /SourceDataDir/
----
-
 The SourceDataDir is the root folder for (temporary) source
 files/databases used in your project. The data in this folder (and
 subfolders) is usually read-only.

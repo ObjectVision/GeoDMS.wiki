@@ -1,8 +1,3 @@
----
-title: Merge
-permalink: /Merge/
----
-
 *[Relational functions](/Relational_functions "wikilink") merge*
 
 ## syntax

@@ -1,8 +1,3 @@
----
-title: ReadValue
-permalink: /ReadValue/
----
-
 *[File, Folder and Read
 functions](/File,_Folder_and_Read_functions "wikilink") ReadValue*
 

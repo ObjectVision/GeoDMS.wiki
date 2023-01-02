@@ -1,8 +1,3 @@
----
-title: Modus
-permalink: /Modus/
----
-
 *[Aggregation functions](/Aggregation_functions "wikilink") modus*
 
 ## syntax
@@ -48,10 +43,6 @@ of the values in the attribute, see also example 2.
 2.  The [domain](/domain_unit "wikilink") of
     [argument](/argument "wikilink") *a* and
     *[relation](/relation "wikilink")* must match.
-
-## since version
-
-5.15
 
 ## example 1
 

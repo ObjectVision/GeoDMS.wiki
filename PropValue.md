@@ -1,8 +1,3 @@
----
-title: PropValue
-permalink: /PropValue/
----
-
 *[Miscellaneous functions](/Miscellaneous_functions "wikilink")
 PropValue*
 
@@ -25,10 +20,6 @@ or one of it's [subitems](/subitem "wikilink") (an invalid recursion
 error is generated)
 
 There is a list of all [properties](/property "wikilink").
-
-## since version
-
-5.15
 
 ## example
 

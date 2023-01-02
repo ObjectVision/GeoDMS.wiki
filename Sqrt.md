@@ -1,8 +1,3 @@
----
-title: Sqrt
-permalink: /Sqrt/
----
-
 *[Arithmetic functions](/Arithmetic_functions "wikilink") square root
 (√a)*
 
@@ -25,10 +20,6 @@ The sqrt function results in null values for negative values in the
 
 [data item](/data_item "wikilink") or [unit](/unit "wikilink") with
 Numeric [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

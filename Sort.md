@@ -1,8 +1,3 @@
----
-title: Sort
-permalink: /Sort/
----
-
 *[Ordering functions](/Ordering_functions "wikilink") Sort*
 
 ## syntax
@@ -28,10 +23,6 @@ The [sort_str](/sort_str "wikilink") function sort string
 
 [attribute](/attribute "wikilink") with Numeric, Point or bool [value
 type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

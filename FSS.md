@@ -1,8 +1,3 @@
----
-title: FSS
-permalink: /FSS/
----
-
 The [GeoDMS](/GeoDMS "wikilink") can read and write data from an own
 primary data format, called FSS, with the FSS
 [StorageManager](/StorageManager "wikilink"). This format has the

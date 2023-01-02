@@ -1,8 +1,3 @@
----
-title: ClassifyJenksFisher
-permalink: /ClassifyJenksFisher/
----
-
 *[Classify functions](/Classify_functions "wikilink")
 ClassifyJenksFisher*
 

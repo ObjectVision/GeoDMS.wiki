@@ -146,10 +146,6 @@ consistent market equilibrium.
 More information on the discrete allocation function can alse be found
 at our wiki.
 
-## since version
-
-5.15
-
 ## example
 
 [`container`](/container "wikilink")` allocate_discrete := `

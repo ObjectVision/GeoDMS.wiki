@@ -36,10 +36,6 @@ type](/value_type "wikilink")
     -   [value type](/value_type "wikilink")
     -   [metric](/metric "wikilink")
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")<uint32>` min_elemABC (ADomain) := `**`min_elem`**`(A, B, C);`

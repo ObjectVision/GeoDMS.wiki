@@ -1,8 +1,3 @@
----
-title: UpperCase
-permalink: /UpperCase/
----
-
 *[String functions](/String_functions "wikilink") UpperCase*
 
 ## syntax

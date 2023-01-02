@@ -1,8 +1,3 @@
----
-title: Int16
-permalink: /Int16/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") int16*
 
 ## concept

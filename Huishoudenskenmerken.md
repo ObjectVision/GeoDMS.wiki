@@ -1,8 +1,3 @@
----
-title: Huishoudenskenmerken
-permalink: /Huishoudenskenmerken/
----
-
 Definitie huishouden: ...
 
 Relevante huishoudenskenmerken:

@@ -1,8 +1,3 @@
----
-title: Cos
-permalink: /Cos/
----
-
 *[Trigonometric functions](/Trigonometric_functions "wikilink")
 cos(ine)*
 

@@ -1,8 +1,3 @@
----
-title: Transpose
-permalink: /Transpose/
----
-
 *[Configuration examples](/Configuration_examples "wikilink") Transpose*
 
 ## introduction

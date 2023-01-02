@@ -1,8 +1,3 @@
----
-title: Le
-permalink: /Le/
----
-
 [Ordering functions](/Ordering_functions "wikilink") less than or equals
 (\<=)
 
@@ -39,10 +34,6 @@ type](/value_type "wikilink")
 2.  [Arguments](/argument "wikilink") must have matching:
     -   [value type](/value_type "wikilink")
     -   [metric](/metric "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

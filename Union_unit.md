@@ -35,10 +35,6 @@ type](/value_type "wikilink").
 Units *a*, *b*, .., *n* with [value types](/value_type "wikilink") from
 the group CanBeDomainUnit
 
-## since version
-
-5.15
-
 ## example
 
 [`unit`](/unit "wikilink")<uint32>` HollandCity := `**`union_unit`**`(NHCity, ZHCity);  Result = domain unit with 8 rows`

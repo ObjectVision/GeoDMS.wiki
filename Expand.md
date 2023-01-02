@@ -1,8 +1,3 @@
----
-title: Expand
-permalink: /Expand/
----
-
 *[String functions](/String_functions "wikilink") expand*
 
 ## syntax

@@ -1,8 +1,3 @@
----
-title: Martin
-permalink: /Martin/
----
-
 __NOTOC__
 
 `           unit`<uint32>` afstand :=`

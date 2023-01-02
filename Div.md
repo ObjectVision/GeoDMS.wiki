@@ -1,8 +1,3 @@
----
-title: Div
-permalink: /Div/
----
-
 *[Arithmetic functions](/Arithmetic_functions "wikilink") divide (/)*
 
 ## syntax
@@ -45,10 +40,6 @@ type](/value_type "wikilink")
     [domain](/domain_unit "wikilink")).</span>
 2.  [Arguments](/argument "wikilink") must have matching:
     -   [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

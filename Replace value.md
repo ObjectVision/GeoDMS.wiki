@@ -38,10 +38,6 @@ be [void](/void "wikilink")
 or [parameters](/parameter "wikilink") can be compared to [data
 items](/data_item "wikilink") of any [domain](/domain_unit "wikilink"))
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")<string>` replace_valueA (ADomain) := `**`replace_value`**`(A, 'Tes', 'Taart');`

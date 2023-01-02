@@ -1,8 +1,3 @@
----
-title: AsExprList
-permalink: /AsExprList/
----
-
 *[String functions](/String_functions "wikilink") AsExpr(ession)List*
 
 ## syntax
@@ -38,10 +33,6 @@ permalink: /AsExprList/
 The [domain units](/domain_unit "wikilink") of
 [arguments](/argument "wikilink") *string_dataitem* and *relation* must
 match.
-
-## since version
-
-5.15
 
 ## example
 

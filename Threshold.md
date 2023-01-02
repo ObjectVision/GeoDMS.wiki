@@ -1,8 +1,3 @@
----
-title: Threshold
-permalink: /Threshold/
----
-
 *[discrete_alloc function](/Allocation_functions "wikilink"), argument
 10: Threshold*
 
@@ -29,10 +24,6 @@ will be the value [Null](/Null "wikilink").
 
 [parameter](/parameter "wikilink") *Treshold* with [value
 type](/value_type "wikilink"): int32
-
-## since version
-
-5.15
 
 ## example
 

@@ -1,8 +1,3 @@
----
-title: RoundToZero
-permalink: /RoundToZero/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") roundToZero*
 
 ## syntax

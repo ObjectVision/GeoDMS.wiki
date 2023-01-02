@@ -1,8 +1,3 @@
----
-title: Union
-permalink: /Union/
----
-
 *[Relational functions](/Relational_functions "wikilink") union*
 
 ## syntax

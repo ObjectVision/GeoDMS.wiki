@@ -1,8 +1,3 @@
----
-title: Ruimtescanner
-permalink: /Ruimtescanner/
----
-
 [left](/File:RuimteScanner.jpg "wikilink")
 
 ## introduction

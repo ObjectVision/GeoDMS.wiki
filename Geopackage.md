@@ -1,8 +1,3 @@
----
-title: Geopackage
-permalink: /Geopackage/
----
-
 ## Introduction
 
 A [**GeoPackage** (**GPKG**)](/wikipedia:GeoPackage "wikilink") is an

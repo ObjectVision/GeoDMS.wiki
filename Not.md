@@ -1,8 +1,3 @@
----
-title: Not
-permalink: /Not/
----
-
 *[Logical functions](/Logical_functions "wikilink") not (!)*
 
 ## syntax
@@ -19,10 +14,6 @@ is false and vice versa**.
 
 -   condition [data item](/data_item "wikilink") with bool [value
     type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

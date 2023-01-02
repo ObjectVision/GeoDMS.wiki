@@ -1,8 +1,3 @@
----
-title: AsItemName
-permalink: /AsItemName/
----
-
 *[String functions](/String_functions "wikilink") AsItemName*
 
 ## syntax

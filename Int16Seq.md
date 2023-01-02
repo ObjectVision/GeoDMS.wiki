@@ -1,8 +1,3 @@
----
-title: Int16Seq
-permalink: /Int16Seq/
----
-
 *[Sequence functions](/Sequence_functions "wikilink") int16Seq*
 
 ## syntax

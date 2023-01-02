@@ -1,8 +1,3 @@
----
-title: GeoCode
-permalink: /GeoCode/
----
-
 [*BAG Toolkit*](/BAG_Toolkit_2.2 "wikilink") GeoCode
 
 ## introduction

@@ -1,8 +1,3 @@
----
-title: NWB
-permalink: /NWB/
----
-
 *[Open Data](/Open_Data "wikilink") NWB*
 
 ## introductie

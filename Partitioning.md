@@ -1,8 +1,3 @@
----
-title: Partitioning
-permalink: /Partitioning/
----
-
 A partioning is defined as an [attribute](/attribute "wikilink") with
 the [index numbers](/index_numbers "wikilink") of another
 [domain](/domain_unit "wikilink").

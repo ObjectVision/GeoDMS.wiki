@@ -1,8 +1,3 @@
----
-title: Atan
-permalink: /Atan/
----
-
 *[Trigonometric functions](/Trigonometric_functions "wikilink")
 a(rc)tan(gent)*
 

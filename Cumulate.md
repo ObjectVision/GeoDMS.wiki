@@ -1,8 +1,3 @@
----
-title: Cumulate
-permalink: /Cumulate/
----
-
 *[Arithmetic functions](/Arithmetic_functions "wikilink") cumulate*
 
 ## syntax

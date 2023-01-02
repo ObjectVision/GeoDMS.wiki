@@ -1,8 +1,3 @@
----
-title: Mapping
-permalink: /Mapping/
----
-
 *[Relational functions](/Relational_functions "wikilink") mapping*
 
 ## syntax

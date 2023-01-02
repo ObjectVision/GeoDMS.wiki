@@ -1,8 +1,3 @@
----
-title: Grid
-permalink: /Grid/
----
-
 ## introduction
 
 A grid is a two-dimensional data structure. A grid contains cells,

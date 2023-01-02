@@ -1,8 +1,3 @@
----
-title: Vesta
-permalink: /Vesta/
----
-
 Vesta Begrippen
 
 Het ruimtelijk energiemodel Vesta berekent het energiegebruik en de

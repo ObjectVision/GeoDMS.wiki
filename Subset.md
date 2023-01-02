@@ -1,8 +1,3 @@
----
-title: Subset
-permalink: /Subset/
----
-
 *[Relational functions](/Relational_functions "wikilink") subset*
 
 ## syntax
@@ -53,10 +48,6 @@ The *Nr_OrgEntity* [data item](/data_item "wikilink") can be used in a
 -   *condition* must be a boolean [attribute](/attribute "wikilink") or
     [subexpression](/Subexpressions "wikilink") resulting in boolean
     values.
-
-## since version
-
-5.15
 
 ## selecting all attributes of a table
 

@@ -1,8 +1,3 @@
----
-title: Exec
-permalink: /Exec/
----
-
 ''[File, Folder and Read
 functions](/File,_Folder_and_Read_functions "wikilink") exec(ute)
 
@@ -23,10 +18,6 @@ or an error code is generated.
 ## applies to
 
 -   *command* with string [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

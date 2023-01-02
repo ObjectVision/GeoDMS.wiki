@@ -1,8 +1,3 @@
----
-title: Spolygon
-permalink: /Spolygon/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") spolygon*
 
 ## syntax
@@ -22,10 +17,6 @@ spolygon(*a*) converts the coordinates of a point
     type](/value_type "wikilink") and [composition
     type](/composition "wikilink") [arc](/arc "wikilink") or
     [polygon](/polygon "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

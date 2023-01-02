@@ -1,8 +1,3 @@
----
-title: Tile
-permalink: /Tile/
----
-
 ## Tiled/segmented data
 
 The [GeoDMS](/GeoDMS "wikilink") calculates with memory arrays. These

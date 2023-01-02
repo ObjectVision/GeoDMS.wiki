@@ -1,8 +1,3 @@
----
-title: StorageName
-permalink: /StorageName/
----
-
 The StorageName [property](/property "wikilink") needs to refer to the
 name of a primary data source (a file or database).
 

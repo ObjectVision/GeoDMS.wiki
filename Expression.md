@@ -1,8 +1,3 @@
----
-title: Expression
-permalink: /Expression/
----
-
 ## introduction
 
 The [GeoDMS](/GeoDMS "wikilink") is intended to configure calculations,

@@ -1,8 +1,3 @@
----
-title: Transitiekosten
-permalink: /Transitiekosten/
----
-
 Transitiekosten bestaan uit alle kosten die gemoeid gaan met een
 conversie binnen een (portentieel) ontwikkelobject (cel) van
 bebouwingskenmerk A naar bebouwingskenmerk B. Het gaat hier om kosten

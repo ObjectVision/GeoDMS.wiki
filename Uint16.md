@@ -1,8 +1,3 @@
----
-title: Uint16
-permalink: /Uint16/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") uint16*
 
 ## concept

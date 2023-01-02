@@ -1,8 +1,3 @@
----
-title: Rescale
-permalink: /Rescale/
----
-
 *[Rescale functions](/Rescale_functions "wikilink") rescale*
 
 ## syntax
@@ -43,10 +38,6 @@ The [value type](/value_type "wikilink") of
 [attribute](/attribute "wikilink") *a* and
 [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))/[parameter](/parameter "wikilink")
 *min* and *max* must match.
-
-## since version
-
-5.15
 
 ## example
 

@@ -1,8 +1,3 @@
----
-title: Skinning
-permalink: /Skinning/
----
-
 Some Elements of the GeoDmsGUI can easily be customized to provide a
 visual appearance for specific projects.
 

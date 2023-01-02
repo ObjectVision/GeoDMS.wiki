@@ -1,8 +1,3 @@
----
-title: Dist2
-permalink: /Dist2/
----
-
 *[Grid functions](/Grid_functions "wikilink") dist2*
 
 ## syntax
@@ -32,10 +27,6 @@ The dist2 function is mainly used in the configuration of a
     [parameter](/parameter "wikilink"), *point_data_item* with Point
     [value type](/value_type "wikilink")
 -   [unit](/unit "wikilink") *valuesunit* with numeric value type
-
-## since version
-
-5.15
 
 ## example
 

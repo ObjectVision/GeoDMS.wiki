@@ -1,8 +1,3 @@
----
-title: Centroid
-permalink: /Centroid/
----
-
 *[Geometric functions](/Geometric_functions "wikilink") centroid*
 
 ## syntax
@@ -27,10 +22,6 @@ always located within the polygon.
 -   point [data item](/data_item "wikilink") polygon_dataitem with
     fpoint or dpoint [value type](/value_type "wikilink") and
     [composition](/composition "wikilink") type polygon
-
-## since version
-
-5.15
 
 ## example
 

@@ -1,8 +1,3 @@
----
-title: Linear100
-permalink: /Linear100/
----
-
 Linear100 is a [ModelTraits](/ModelTraits "wikilink") for the
 [EUCS](/EUCS "wikilink") model which is similar to
 [Mnl100](/Mnl100 "wikilink") and [Split100](/Split100 "wikilink") with

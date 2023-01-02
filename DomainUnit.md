@@ -1,8 +1,3 @@
----
-title: DomainUnit
-permalink: /DomainUnit/
----
-
 *[Unit functions](/Unit_functions "wikilink") DomainUnit*
 
 ## concept
@@ -23,10 +18,6 @@ The next topics on this page describe the DomainUnit() function.
 DomainUnit(*a*) results in a [unit](/unit "wikilink") with a reference
 to the **[domain unit](/domain_unit "wikilink")** of
 [attribute](/attribute "wikilink") *a*.
-
-## since version
-
-5.15
 
 ## example
 

@@ -1,8 +1,3 @@
----
-title: Select_From_Left_Right_Join_On
-permalink: /Select_From_Left_Right_Join_On/
----
-
 Joins relate tables/views to combine data from multiple tables/views in
 a new view, based on a [JOIN
 condition](https://en.wikipedia.org/wiki/Join_(SQL)).

@@ -1,8 +1,3 @@
----
-title: DialogType
-permalink: /DialogType/
----
-
 Together with the [DialogData](/DialogData "wikilink") property, this
 property defines how data is visualised. The following options are
 available:

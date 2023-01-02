@@ -1,8 +1,3 @@
----
-title: ClassifyLogInterval
-permalink: /ClassifyLogInterval/
----
-
 [Classify functions](/Classify_functions "wikilink") ClassifyLogInterval
 
 ## syntax

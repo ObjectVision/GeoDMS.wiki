@@ -1,8 +1,3 @@
----
-title: Impedance
-permalink: /Impedance/
----
-
 ## definition
 
 The impedance is a resistance measure for travelling a network and/or

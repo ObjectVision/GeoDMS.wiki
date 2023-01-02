@@ -1,8 +1,3 @@
----
-title: Id
-permalink: /Id/
----
-
 *[Relational functions](/Relational_functions "wikilink") id*
 
 ## syntax
@@ -31,10 +26,6 @@ calculate [index numbers](/index_numbers "wikilink") per
 
 -   [unit](/unit "wikilink") with [value type](/value_type "wikilink")
     of the group CanBeDomainUnit
-
-## since version
-
-5.15
 
 ## example
 

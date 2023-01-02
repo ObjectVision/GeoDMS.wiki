@@ -1,8 +1,3 @@
----
-title: Connect
-permalink: /Connect/
----
-
 *[Network functions](/Network_functions "wikilink") connect*
 
 [left](/File:Connect_w240.png "wikilink")
@@ -89,10 +84,6 @@ connected arc/polygon.
 
 The [value type](/value_type "wikilink") of all
 [arguments](/argument "wikilink") must match.
-
-## since version
-
-5.15
 
 ## example
 

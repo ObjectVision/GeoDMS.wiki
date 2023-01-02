@@ -1,8 +1,3 @@
----
-title: Point
-permalink: /Point/
----
-
 ## concept
 
 -   point [data items](/data_item "wikilink") are [data

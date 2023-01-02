@@ -1,8 +1,3 @@
----
-title: Sum
-permalink: /Sum/
----
-
 *[Aggregation functions](/Aggregation_functions "wikilink") sum*
 
 ## syntax
@@ -42,10 +37,6 @@ permalink: /Sum/
 2.  The [domain](/domain_unit "wikilink") of
     [argument](/argument "wikilink") *a* and
     *[relation](/relation "wikilink")* must match.
-
-## since version
-
-5.15
 
 ## example
 

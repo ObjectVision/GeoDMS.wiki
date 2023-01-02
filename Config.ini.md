@@ -1,8 +1,3 @@
----
-title: Config.ini
-permalink: /Config.ini/
----
-
 The **config.ini** file is placed in the
 [ConfigDir](http://www.objectvision.nl/geodms/directories.htm)
 

@@ -1,8 +1,3 @@
----
-title: Median
-permalink: /Median/
----
-
 *[Ordering functions](/Ordering_functions "wikilink") median*
 
 ## definition

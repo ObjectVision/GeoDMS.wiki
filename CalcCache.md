@@ -1,8 +1,3 @@
----
-title: CalcCache
-permalink: /CalcCache/
----
-
 ## introduction
 
 !!! Since the [GeoDMS](/GeoDMS "wikilink") 8 series, the CalcCache is no

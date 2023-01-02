@@ -1,8 +1,3 @@
----
-title: GetProjectionBase
-permalink: /GetProjectionBase/
----
-
 *[Unit functions](/Unit_functions "wikilink") GetProjectionBase*
 
 ## syntax

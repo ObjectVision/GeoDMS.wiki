@@ -1,8 +1,3 @@
----
-title: GeoTiff
-permalink: /GeoTiff/
----
-
 The [(Geo)Tiff](https://en.wikipedia.org/wiki/GeoTIFF) format is our
 advised format for [grid data](/Grid_Data "wikilink"), as it:
 

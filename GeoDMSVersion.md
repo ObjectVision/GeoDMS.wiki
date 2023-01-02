@@ -1,8 +1,3 @@
----
-title: GeoDMSVersion
-permalink: /GeoDMSVersion/
----
-
 *[Miscellaneous functions](/Miscellaneous_functions "wikilink")
 GeoDMSVersion*
 

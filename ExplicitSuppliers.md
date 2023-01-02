@@ -1,8 +1,3 @@
----
-title: ExplicitSuppliers
-permalink: /ExplicitSuppliers/
----
-
 The ExplicitSuppliers [property](/property "wikilink") is used to
 configure items that need to be updated before the item for which the
 [property](/property "wikilink") is configured is updated.

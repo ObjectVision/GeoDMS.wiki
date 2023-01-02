@@ -1,8 +1,3 @@
----
-title: GeoDMSOnLinux
-permalink: /GeoDMSOnLinux/
----
-
 ## install Wine
 
 In order to run GeoDMS on Linux systems, you need the WINE-environment.

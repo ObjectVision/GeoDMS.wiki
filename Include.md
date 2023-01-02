@@ -1,8 +1,3 @@
----
-title: Include
-permalink: /Include/
----
-
 To structure a [GeoDMS](/GeoDMS "wikilink") configuration, we advise to
 organise [configuration files](/Configuration_File "wikilink")
 thematically.

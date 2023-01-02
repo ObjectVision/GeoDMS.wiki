@@ -1,8 +1,3 @@
----
-title: Tan
-permalink: /Tan/
----
-
 *[Trigonometric functions](/Trigonometric_functions "wikilink")
 tan(gent)*
 

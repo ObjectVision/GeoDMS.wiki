@@ -1,8 +1,3 @@
----
-title: Int8
-permalink: /Int8/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") int8*
 
 ## concept

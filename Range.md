@@ -1,8 +1,3 @@
----
-title: Range
-permalink: /Range/
----
-
 *[Unit functions](/Unit_functions "wikilink") range*
 
 ## syntax
@@ -56,10 +51,6 @@ supported.
 -   [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))s
     or [parameters](/parameter "wikilink") *startvalue* and *endvalue*
     of the configured *valuetype* [argument](/argument "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

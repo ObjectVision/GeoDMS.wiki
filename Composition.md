@@ -1,8 +1,3 @@
----
-title: Composition
-permalink: /Composition/
----
-
 The composition type indicates how a sequence of coordinates need to be
 interpreted.
 

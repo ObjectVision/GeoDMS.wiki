@@ -1,8 +1,3 @@
----
-title: Strlen64
-permalink: /Strlen64/
----
-
 *[String functions](/String_functions "wikilink") strlen(gth)64*
 
 ## syntax

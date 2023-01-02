@@ -1,8 +1,3 @@
----
-title: Crosstab
-permalink: /Crosstab/
----
-
 *[Configuration examples](/Configuration_examples "wikilink") Crosstab*
 
 ## introduction

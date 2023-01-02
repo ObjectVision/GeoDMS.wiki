@@ -1,8 +1,3 @@
----
-title: Void
-permalink: /Void/
----
-
 The keyword void is used to name the [domain
 unit](/domain_unit "wikilink") of a [parameter](/parameter "wikilink").
 

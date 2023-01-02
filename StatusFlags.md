@@ -1,8 +1,3 @@
----
-title: StatusFlags
-permalink: /StatusFlags/
----
-
 The [GeoDMS GUI](/GeoDMS_GUI "wikilink") and
 [GeoDMSRun](/GeoDMSRun "wikilink") maintain a status word with binary
 flags, which is read from registry key @@@ and saved to that key by the

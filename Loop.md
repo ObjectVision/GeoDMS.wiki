@@ -1,8 +1,3 @@
----
-title: Loop
-permalink: /Loop/
----
-
 *[MetaScript functions](/MetaScript_functions "wikilink") loop*
 
 ## syntax
@@ -30,10 +25,6 @@ and an [expression](/expression "wikilink") with a boolean condition.
 If the condition becomes true, the loop will not continue.
 
 The loop function is used for dynamic modelling.
-
-## since version
-
-5.15
 
 ## example
 

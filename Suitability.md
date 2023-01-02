@@ -1,8 +1,3 @@
----
-title: Suitability
-permalink: /Suitability/
----
-
 Suitability ([aka](/aka "wikilink") Transition Potential, Utility, or
 [Land Use](/Land_Use "wikilink") Value) is a combination of factors that
 express the added value of [allocating](/Allocation "wikilink") a

@@ -1,8 +1,3 @@
----
-title: AsHex
-permalink: /AsHex/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") AsHex*
 
 ## syntax

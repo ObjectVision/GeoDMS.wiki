@@ -1,8 +1,3 @@
----
-title: Gdalwrite.vect
-permalink: /Gdalwrite.vect/
----
-
 gdalwrite.vect is the part of the [gdal](https://gdal.org) library used
 to write [vector data](/vector_data "wikilink").
 

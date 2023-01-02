@@ -1,8 +1,3 @@
----
-title: Nrofrows
-permalink: /Nrofrows/
----
-
 *[Unit functions](/Unit_functions "wikilink") nrofrows*
 
 ## concept
@@ -30,10 +25,6 @@ nrofrows(*domainunit*) or \#*domainunit* results in a uint32
 
 -   [domain unit](/domain_unit "wikilink") *domainunit* with [value
     type](/value_type "wikilink") of the group CanBeDomainUnit
-
-## since version
-
-5.15
 
 ## example
 

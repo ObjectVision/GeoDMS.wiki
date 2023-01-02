@@ -1,8 +1,3 @@
----
-title: Looproutes
-permalink: /Looproutes/
----
-
 Met een [dijkstra functie](/Dijkstra_functions "wikilink") kan voor
 iedere herkomstlocatie de reisweerstand (afstand, reistijd, ook wel
 [Impedance](/Impedance "wikilink") genoemd) hier naar de

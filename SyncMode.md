@@ -1,8 +1,3 @@
----
-title: SyncMode
-permalink: /SyncMode/
----
-
 The SyncMode [property](/property "wikilink") is used to indicate which
 tables, views/queries and which [attributes](/attribute "wikilink") of
 these tables, views/queries or files need to be read from a database or

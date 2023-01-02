@@ -42,10 +42,6 @@ items](/data_item "wikilink") of any [domain](/domain_unit "wikilink")).
 -   [value type](/value_type "wikilink")
 -   [metric](/metric "wikilink")
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")<bool>` gtAB(CDomain) := `**`gt_or_rhs_null`**`(A, B);`

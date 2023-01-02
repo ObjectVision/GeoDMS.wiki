@@ -1,8 +1,3 @@
----
-title: RSLight2021
-permalink: /RSLight2021/
----
-
 RSLight2021 is een vereenvoudiging van [Ruimtescanner L in
 formules](/Ruimtescanner_L_in_formules "wikilink").
 

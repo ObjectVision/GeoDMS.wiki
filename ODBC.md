@@ -1,8 +1,3 @@
----
-title: ODBC
-permalink: /ODBC/
----
-
 ## database: ODBC
 
 The [GeoDMS](/GeoDMS "wikilink") can read data from a configured ODBC

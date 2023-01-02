@@ -1,8 +1,3 @@
----
-title: RoundUp
-permalink: /RoundUp/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") roundUp*
 
 ## syntax

@@ -1,8 +1,3 @@
----
-title: Rgb
-permalink: /Rgb/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") rgb*
 
 ## syntax
@@ -28,10 +23,6 @@ to match with regard to their [domain unit](/domain_unit "wikilink")
 or [parameters](/parameter "wikilink") can be used with [data
 items](/data_item "wikilink") of any [domain
 unit](/domain_unit "wikilink")).
-
-## since version
-
-5.15
 
 ## example
 

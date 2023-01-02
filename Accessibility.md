@@ -1,8 +1,3 @@
----
-title: Accessibility
-permalink: /Accessibility/
----
-
 [Accessibility](http://en.wikipedia.org/wiki/Accessibility#Transportation)
 is a key factor for [Land Use Change](/Land_Use_Modelling "wikilink")
 and the attractiveness of locations. A highly accessible location is

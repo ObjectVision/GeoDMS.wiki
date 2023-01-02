@@ -1,8 +1,3 @@
----
-title: Distinct
-permalink: /Distinct/
----
-
 The *Select Distinct ... From ...* [DML](/DML "wikilink") statement is
 used to select unique occurrences of one or more
 [attributes](/attribute "wikilink") from a table.

@@ -1,8 +1,3 @@
----
-title: Using
-permalink: /Using/
----
-
 As described on the [NameSpace](/NameSpace "wikilink") page, the
 [GeoDMS](/GeoDMS "wikilink") uses a search path to find referred [tree
 items](/tree_item "wikilink"). [parent item](/Parent_item "wikilink")

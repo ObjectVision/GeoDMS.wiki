@@ -1,8 +1,3 @@
----
-title: Cdf
-permalink: /Cdf/
----
-
 A cdf [property](/property "wikilink") is used to configure a
 [classification scheme](/classification "wikilink") for a [values
 unit](/values_unit "wikilink") or [data item](/data_item "wikilink").

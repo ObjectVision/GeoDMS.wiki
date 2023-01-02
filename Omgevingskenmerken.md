@@ -1,8 +1,3 @@
----
-title: Omgevingskenmerken
-permalink: /Omgevingskenmerken/
----
-
 Definitie omgevingskenmerk:
 
 Relevante omgevingskenmerken:

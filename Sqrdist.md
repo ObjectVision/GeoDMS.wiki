@@ -1,8 +1,3 @@
----
-title: Sqrdist
-permalink: /Sqrdist/
----
-
 *[Geometric functions](/Geometric_functions "wikilink")
 sq(ua)r(e)dist(ance)*
 
@@ -36,10 +31,6 @@ and can be used if only the distance order is relevant.
 The [values unit](/values_unit "wikilink") and [domain
 unit](/domain_unit "wikilink") of the *destination* and *origin*
 [arguments](/argument "wikilink") must match.
-
-## since version
-
-5.15
 
 ## example
 

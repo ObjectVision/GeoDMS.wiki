@@ -1,8 +1,3 @@
----
-title: Persistent
-permalink: /Persistent/
----
-
 ## definition
 
 Persistent means calculation results, stored as files in the

@@ -1,8 +1,3 @@
----
-title: Mul
-permalink: /Mul/
----
-
 *[Arithmetic functions](/Arithmetic_functions "wikilink") multiplication
 (\*)*
 
@@ -37,10 +32,6 @@ type](/Value_Type "wikilink")
     [domain](/domain_unit "wikilink")).
 2.  [Arguments](/argument "wikilink") must have matching:
     -   [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

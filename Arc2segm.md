@@ -1,8 +1,3 @@
----
-title: Arc2segm
-permalink: /Arc2segm/
----
-
 *[Geometric functions](/Geometric_functions "wikilink") arc2segm(ent)*
 
 ## syntax
@@ -35,10 +30,6 @@ intermediates need to become nodes in a network.
 [data item](/data_item "wikilink") *arc_polygon_dataitem* with fpoint or
 dpoint [value type](/value_type "wikilink") and
 [composition](/composition "wikilink") type arc or polygon.
-
-## since version
-
-5.15
 
 ## example
 

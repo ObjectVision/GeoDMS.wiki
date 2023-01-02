@@ -1,8 +1,3 @@
----
-title: Disaggregation
-permalink: /Disaggregation/
----
-
 Disaggegation is the process of estimating a quantity *z*<sub>*i*</sub>
 for a finer grained domain *i*, given quantity *Z*<sub>*r*</sub> for a
 coarser domain *r* and an incidence relation

@@ -1,8 +1,3 @@
----
-title: Unquote
-permalink: /Unquote/
----
-
 *[String functions](/String_functions "wikilink") unquote*
 
 ## syntax
@@ -18,10 +13,6 @@ unquote(*string_dataitem*) **removes single quotes** from the values of
 
 [data item](/data_item "wikilink") *string_dataitem* with string [value
 type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

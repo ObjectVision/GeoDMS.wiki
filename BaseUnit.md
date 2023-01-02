@@ -1,8 +1,3 @@
----
-title: BaseUnit
-permalink: /BaseUnit/
----
-
 *[Unit functions](/Unit_functions "wikilink") BaseUnit*
 
 ## concept
@@ -40,10 +35,6 @@ The [value type](/value_type "wikilink") of the new
 -   *valuetype* with any [value type](/value_type "wikilink"), although
     usually only [value types](/value_type "wikilink") of the
     NumericGroup are used in base units.
-
-## since version
-
-5.15
 
 ## example
 

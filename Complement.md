@@ -1,8 +1,3 @@
----
-title: Complement
-permalink: /Complement/
----
-
 *[Logical functions](/Logical_functions "wikilink") complement*
 
 ## syntax

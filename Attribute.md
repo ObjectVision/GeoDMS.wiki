@@ -1,8 +1,3 @@
----
-title: Attribute
-permalink: /Attribute/
----
-
 Attributes are [data items](/data_item "wikilink") referring to [arrays
 of data values](https://en.wikipedia.org/wiki/Array_data_structure).
 Conceptually attributes are characteristics of an

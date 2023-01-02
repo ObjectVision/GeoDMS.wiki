@@ -1,8 +1,3 @@
----
-title: NameSpace
-permalink: /NameSpace/
----
-
 ## NameSpace
 
 [Tree items](/Tree_item "wikilink") often refer to other [tree

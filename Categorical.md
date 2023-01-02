@@ -1,8 +1,3 @@
----
-title: Categorical
-permalink: /Categorical/
----
-
 ## introduction
 
 Categorical data represent characteristics such as a person's gender,

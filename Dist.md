@@ -1,8 +1,3 @@
----
-title: Dist
-permalink: /Dist/
----
-
 *[Geometric functions](/Geometric_functions "wikilink") dist(ance)*
 
 ## syntax
@@ -36,10 +31,6 @@ faster.
 The [values unit](/values_unit "wikilink") and [domain
 unit](/domain_unit "wikilink") of the *destination* and *origin*
 [arguments](/argument "wikilink") must match.
-
-## since version
-
-5.15
 
 ## example
 

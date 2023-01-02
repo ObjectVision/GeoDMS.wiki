@@ -1,8 +1,3 @@
----
-title: Strcount
-permalink: /Strcount/
----
-
 *[String functions](/String_functions "wikilink") strcount*
 
 ## syntax
@@ -33,10 +28,6 @@ The [domain unit](/domain_unit "wikilink") of both
 ([literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))s
 or [parameters](/parameter "wikilink") can be compared to [data
 items](/data_item "wikilink") of any [domain](/domain_unit "wikilink")).
-
-## since version
-
-5.15
 
 ## example
 

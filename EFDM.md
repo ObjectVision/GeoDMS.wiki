@@ -1,8 +1,3 @@
----
-title: EFDM
-permalink: /EFDM/
----
-
 # intro
 
 Model description of proposed

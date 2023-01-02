@@ -1,8 +1,3 @@
----
-title: Allocation
-permalink: /Allocation/
----
-
 [Land Use](/Land_Use "wikilink") Allocation is the process of the
 assignment of land resources to various usage purposes.
 

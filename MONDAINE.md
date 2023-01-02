@@ -1,8 +1,3 @@
----
-title: MONDAINE
-permalink: /MONDAINE/
----
-
 ## project goal
 
 To enable Vesta to be used in the Mondaine Suite. Part of the larger

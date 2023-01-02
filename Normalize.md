@@ -1,8 +1,3 @@
----
-title: Normalize
-permalink: /Normalize/
----
-
 *[Rescale functions](/Rescale_functions "wikilink") normalize*
 
 ## syntax
@@ -43,10 +38,6 @@ The [value type](/value_type "wikilink") of
 [attribute](/attribute "wikilink") *a* and
 [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))s
 or [parameters](/parameter "wikilink") *mean* and *sd* must match.
-
-## since version
-
-5.15
 
 ## example
 

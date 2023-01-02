@@ -1,8 +1,3 @@
----
-title: Sqr
-permalink: /Sqr/
----
-
 *[Arithmetic functions](/Arithmetic_functions "wikilink") square number
 (a<sup>2</sup>)*
 
@@ -20,10 +15,6 @@ number**](https://en.wikipedia.org/wiki/Square_number) of the values of
 
 [Data item](/data_item "wikilink") or [unit](/unit "wikilink") with
 Numeric [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

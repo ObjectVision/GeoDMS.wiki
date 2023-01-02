@@ -47,10 +47,6 @@ modus_weighted*
     [arguments](/argument "wikilink") *a*, *weight* and *relation* must
     match.
 
-## since version
-
-5.15
-
 ## example
 
 [`parameter`](/parameter "wikilink")<uint32>` modus_wLifeStyleCode                := `**`modus_weighted`**`(City/LifeStyleCode, City/NrInhabitants); result = 0`

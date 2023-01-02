@@ -38,10 +38,6 @@ type](/value_type "wikilink")
 The [domain units](/domain_unit "wikilink") of
 [arguments](/argument "wikilink") *F1* and *F2* must match.
 
-## since version
-
-5.15
-
 ## example
 
 [`unit`](/unit "wikilink")<uint32>` connected_parts := `**`connected_parts`**`(F1, F2);`

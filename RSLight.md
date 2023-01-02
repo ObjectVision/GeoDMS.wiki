@@ -1,8 +1,3 @@
----
-title: RSLight
-permalink: /RSLight/
----
-
 Back to [projects](/projects "wikilink").
 
 ## project goal

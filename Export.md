@@ -1,8 +1,3 @@
----
-title: Export
-permalink: /Export/
----
-
 ## introduction
 
 With the [GeoDMS](/GeoDMS "wikilink") data can be exported to multiple

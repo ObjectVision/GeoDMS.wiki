@@ -1,8 +1,3 @@
----
-title: Combine
-permalink: /Combine/
----
-
 *[Relational functions](/Relational_functions "wikilink") combine*
 
 ## syntax
@@ -52,10 +47,6 @@ another [value type](/value_type "wikilink").
 The combine functions combines a maximum of six [domain
 units](/domain_unit "wikilink"). Use a combine in a combine if more
 [domain units](/domain_unit "wikilink") need to be combined.
-
-## since version
-
-5.15
 
 ## example
 

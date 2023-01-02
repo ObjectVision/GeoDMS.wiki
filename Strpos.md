@@ -1,8 +1,3 @@
----
-title: Strpos
-permalink: /Strpos/
----
-
 *[String functions](/String_functions "wikilink") strpos(ition)*
 
 ## syntax
@@ -32,10 +27,6 @@ The [domain unit](/domain_unit "wikilink") of both
 ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming))
 or [parameters](/parameter "wikilink") can be combined with [data
 items](/data_item "wikilink") of any [domain](/domain_unit "wikilink")).
-
-## since version
-
-5.15
 
 ## example
 

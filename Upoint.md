@@ -1,8 +1,3 @@
----
-title: Upoint
-permalink: /Upoint/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") upoint*
 
 ## concept
@@ -30,10 +25,6 @@ upoint(*a*) converts the coordinates of a point
 
 -   [data item](/data_item "wikilink") or [unit](/unit "wikilink") with
     PointGroup [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

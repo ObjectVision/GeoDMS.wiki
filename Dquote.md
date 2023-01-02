@@ -1,8 +1,3 @@
----
-title: Dquote
-permalink: /Dquote/
----
-
 *[String functions](/String_functions "wikilink") d(ouble)quote*
 
 ## syntax
@@ -18,10 +13,6 @@ item](/data_item "wikilink") *string_dataitem*.
 
 [data item](/data_item "wikilink") *string_dataitem* with string [value
 type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

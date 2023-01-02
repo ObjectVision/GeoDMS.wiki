@@ -1,8 +1,3 @@
----
-title: 2UP
-permalink: /2UP/
----
-
 The 2Up model is a spatially explicit global urbanisation and population
 growth model.
 

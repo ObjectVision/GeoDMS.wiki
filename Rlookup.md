@@ -1,8 +1,3 @@
----
-title: Rlookup
-permalink: /Rlookup/
----
-
 *[Relational functions](/Relational_functions "wikilink") rlookup*
 
 ## syntax
@@ -51,10 +46,6 @@ will be the first [index number](/index_numbers "wikilink") found.
 The [values unit](/values_unit "wikilink") of the
 [arguments](/argument "wikilink") *foreign_key* and *primary_key* must
 match.
-
-## since version
-
-5.15
 
 ## example
 

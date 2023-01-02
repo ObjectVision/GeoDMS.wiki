@@ -1,8 +1,3 @@
----
-title: Strlen
-permalink: /Strlen/
----
-
 *[String functions](/String_functions "wikilink") strlen(gth)*
 
 ## syntax
@@ -19,10 +14,6 @@ item](/data_item "wikilink") with the **length of each string value** of
 
 [data item](/data_item "wikilink") *string_dataitem* with string [value
 type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

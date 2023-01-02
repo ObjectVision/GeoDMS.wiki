@@ -1,8 +1,3 @@
----
-title: GeoDmsPlatform
-permalink: /GeoDmsPlatform/
----
-
 *[Miscellaneous functions](/Miscellaneous_functions "wikilink")
 GeoDmsPlatform*
 

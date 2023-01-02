@@ -1,8 +1,3 @@
----
-title: Round
-permalink: /Round/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") round*
 
 ## syntax

@@ -1,8 +1,3 @@
----
-title: Parameter
-permalink: /Parameter/
----
-
 Parameters are [data items](/data_item "wikilink") referring to one
 value. No [domain unit](/domain_unit "wikilink") needs to be configured.
 

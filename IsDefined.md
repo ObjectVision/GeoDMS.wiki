@@ -1,8 +1,3 @@
----
-title: IsDefined
-permalink: /IsDefined/
----
-
 *[Predicates functions](/Predicates_functions "wikilink") IsDefined*
 
 ## syntax
@@ -20,10 +15,6 @@ with values **True for non [null](/null "wikilink") and False for
 
 -   [data item](/data_item "wikilink") with Numeric, Point or string
     [value type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

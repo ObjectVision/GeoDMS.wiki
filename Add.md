@@ -33,10 +33,6 @@ add_list is a synonym for add.*
     -   [value type](/Value_Type "wikilink")
     -   [metric](/metric "wikilink")
 
-## since version
-
-5.15
-
 ## example
 
 1. _[attribute](attribute "wikilink")&lt;float32&gt; addABC (ADomain) := **add(**A, B, C**)**;_

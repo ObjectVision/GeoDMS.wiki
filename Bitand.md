@@ -1,8 +1,3 @@
----
-title: Bitand
-permalink: /Bitand/
----
-
 *[Logical functions](/Logical_functions "wikilink") bitand*
 
 ## syntax
@@ -36,10 +31,6 @@ bitand is a bitwise operation.
 The [domain unit](/domain_unit "wikilink") and [values
 unit](/values_unit "wikilink") of [arguments](/argument "wikilink") *a*
 and *b* must match.
-
-## since version
-
-5.15
 
 ## example
 

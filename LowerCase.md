@@ -1,8 +1,3 @@
----
-title: LowerCase
-permalink: /LowerCase/
----
-
 *[String functions](/String_functions "wikilink") LowerCase*
 
 ## syntax

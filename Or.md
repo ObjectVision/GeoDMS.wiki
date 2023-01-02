@@ -1,8 +1,3 @@
----
-title: Or
-permalink: /Or/
----
-
 *[Logical functions](/Logical_functions "wikilink") or (\|\|)*
 
 ## syntax
@@ -28,10 +23,6 @@ unit](/domain_unit "wikilink") or be void
 ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming))
 or [parameters](/parameter "wikilink") can be combined with [data
 items](/data_item "wikilink") of any [domain](/domain_unit "wikilink")).
-
-## since version
-
-5.15
 
 ## example
 

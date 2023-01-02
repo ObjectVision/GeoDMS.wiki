@@ -1,8 +1,3 @@
----
-title: MinClaims
-permalink: /MinClaims/
----
-
 *[discrete_alloc function](/Allocation_functions "wikilink"), argument
 8: MinClaims*
 
@@ -36,10 +31,6 @@ type](/value_type "wikilink"): uint32
 
 The names of the MinClaims [attributes](/attribute "wikilink") need to
 match with the values of the TypeNames argument.
-
-## since version
-
-5.15
 
 ## example
 

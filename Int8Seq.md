@@ -1,8 +1,3 @@
----
-title: Int8Seq
-permalink: /Int8Seq/
----
-
 *[Sequence functions](/Sequence_functions "wikilink") int8Seq*
 
 ## syntax

@@ -1,8 +1,3 @@
----
-title: Luisa
-permalink: /Luisa/
----
-
 [left](/File:EuClueScanner.jpg "wikilink")
 
 

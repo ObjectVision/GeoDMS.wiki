@@ -1,8 +1,3 @@
----
-title: PropertyList
-permalink: /PropertyList/
----
-
 This page contains a complete list of all
 [property](/property "wikilink") definitions.
 

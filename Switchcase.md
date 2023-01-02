@@ -1,8 +1,3 @@
----
-title: Switchcase
-permalink: /Switchcase/
----
-
 *[Logical functions](/Logical_functions "wikilink") switchcase*
 
 ## syntax
@@ -44,10 +39,6 @@ other) is needed.
     [domain](/domain_unit "wikilink")).
 2.  The [values unit](/values_unit "wikilink") of the *values* and the
     resulting [data item](/data_item "wikilink") must match.
-
-## since version
-
-5.15
 
 ## example
 

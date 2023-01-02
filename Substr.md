@@ -1,8 +1,3 @@
----
-title: Substr
-permalink: /Substr/
----
-
 *[String functions](/String_functions "wikilink") substr(ing)*
 
 ## syntax

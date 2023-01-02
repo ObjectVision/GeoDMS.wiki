@@ -1,8 +1,3 @@
----
-title: MsAccess
-permalink: /MsAccess/
----
-
 ## MsAccess Database
 
 Example:

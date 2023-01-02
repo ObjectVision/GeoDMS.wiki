@@ -1,8 +1,3 @@
----
-title: Mode
-permalink: /Mode/
----
-
 The [GeoDMS GUI](/GeoDMS_GUI "wikilink") can run in two modes:
 
 -   **User Mode**: a mode for the less experienced user, presenting on

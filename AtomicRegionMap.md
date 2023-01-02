@@ -1,8 +1,3 @@
----
-title: AtomicRegionMap
-permalink: /AtomicRegionMap/
----
-
 *[discrete_alloc function](/Allocation_functions "wikilink"), argument
 7: AtomicRegionMap*
 
@@ -37,10 +32,6 @@ types](/value_type "wikilink"):
 
 -   uint8 or
 -   uint16
-
-## since version
-
-5.15
 
 ## example
 

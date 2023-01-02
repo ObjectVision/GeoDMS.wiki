@@ -1,8 +1,3 @@
----
-title: First
-permalink: /First/
----
-
 *[Aggregation functions](/Aggregation_functions "wikilink") first*
 
 ## syntax
@@ -41,10 +36,6 @@ permalink: /First/
     [attribute](/attribute "wikilink") *a*.
 2.  The [domain](/domain_unit "wikilink") of
     [argument](/argument "wikilink") *a* and *relation* must match.
-
-## since version
-
-5.15
 
 ## example
 

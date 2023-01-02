@@ -1,8 +1,3 @@
----
-title: Undquote
-permalink: /Undquote/
----
-
 *[String functions](/String_functions "wikilink") und(ouble)quote*
 
 ## syntax
@@ -18,10 +13,6 @@ undquote(*string_dataitem*) **removes double quotes** from the values of
 
 [data item](/data_item "wikilink") *string_dataitem* with string [value
 type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

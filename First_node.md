@@ -27,10 +27,6 @@ Use the [arc2segm](/arc2segm "wikilink") function to split an
 dpoint [value type](/value_type "wikilink") and
 [composition](/composition "wikilink") type arc or polygon.
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")<fpoint>` first_node (Road) := `**`first_node`**`(road/geometry);`

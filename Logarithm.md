@@ -1,8 +1,3 @@
----
-title: Logarithm
-permalink: /Logarithm/
----
-
 *[Transcendental functions](/Transcendental_functions "wikilink")
 logarithm*
 
@@ -22,10 +17,6 @@ values of [data item](/data_item "wikilink") *a*.
 
 -   [data item](/data_item "wikilink") with float32 or float64 [value
     type](/value_type "wikilink")
-
-## since version
-
-5.15
 
 ## example
 

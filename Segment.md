@@ -1,8 +1,3 @@
----
-title: Segment
-permalink: /Segment/
----
-
 A segment is an [arc](/arc "wikilink") with two points (no
 intermediates).
 

@@ -1,8 +1,3 @@
----
-title: Xml
-permalink: /Xml/
----
-
 [1](https://en.wikipedia.org/wiki/XML%7CXML) (Extensible Markup
 Language) is a markup language often used as exchange format for primary
 data. With the [GeoDMS](/GeoDMS "wikilink") data can be read from xml

@@ -1,8 +1,3 @@
----
-title: Potential
-permalink: /Potential/
----
-
 *[Grid functions](/Grid_functions "wikilink") potential*
 
 ## syntax
@@ -50,10 +45,6 @@ information on how to configure different [kernels](/kernel "wikilink").
 
 The [domain unit](/domain_unit "wikilink") of *grid_data_item* must be a
 Point [value type](/value_type "wikilink") of the group CanBeDomainUnit.
-
-## since version
-
-5.15
 
 ## example
 

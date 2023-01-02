@@ -1,8 +1,3 @@
----
-title: Area
-permalink: /Area/
----
-
 *[Geometric functions](/Geometric_functions "wikilink") area*
 
 ## syntax
@@ -40,10 +35,6 @@ The [metric](/metric "wikilink") of the
 [valuesunit](/values_unit "wikilink") [argument](/argument "wikilink")
 must match with the square of the [metric](/metric "wikilink") of the
 coordinates in the coordinate system.
-
-## since version
-
-5.15
 
 ## example
 

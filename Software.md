@@ -1,8 +1,3 @@
----
-title: Software
-permalink: /Software/
----
-
 __NOTOC__
 
 ## components

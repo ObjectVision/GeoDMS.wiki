@@ -1,8 +1,3 @@
----
-title: Numerical
-permalink: /Numerical/
----
-
 ## Introduction
 
 Numerical data has meaning as a

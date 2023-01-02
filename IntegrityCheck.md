@@ -1,8 +1,3 @@
----
-title: IntegrityCheck
-permalink: /IntegrityCheck/
----
-
 ## introduction
 
 In modelling, especially when complexity rises, errors are easily made.

@@ -1,8 +1,3 @@
----
-title: Convert
-permalink: /Convert/
----
-
 *[Conversion functions](/Conversion_functions "wikilink") convert*
 
 ## definition

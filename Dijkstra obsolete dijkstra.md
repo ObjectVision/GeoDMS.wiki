@@ -70,10 +70,6 @@ The [domain units](/domain_unit "wikilink") of
 [attributes](/attribute "wikilink") *impedance*, *F1* and *F2* must
 match.
 
-## since version
-
-5.15
-
 ## example
 
 [`attribute`](/attribute "wikilink")` `<meter>` dist_nodeset (nodeset) := `**`dijkstra`**`(dist ,F1 ,F2, DestNode_rel);`
