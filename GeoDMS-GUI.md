@@ -12,7 +12,7 @@ It also contains viewers for descriptive/meta information and process schemes to
 ## software
 
 The GUI component is an executable called: GeoDmsGui.exe, written in [Delphi](https://nl.wikipedia.org/wiki/Delphi_(software)). The component
-is part of the [GeoDMS](GeoDMS "wikilink") software to be installed from the [GeoDms Setups](GeoDms_Setups "wikilink") section.
+is part of the GeoDMS software to be installed from the [GeoDms Setups](GeoDms_Setups "wikilink") section.
 
 ## how to use
 
