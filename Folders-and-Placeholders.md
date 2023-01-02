@@ -52,13 +52,13 @@ The last column in the next table presents the expanded values for a project fol
 <td><sup><strong>%projBase%</strong></sup></td>
 <td><sup>Parent of the projDir. non-overridable</sup></td>
 <td><sup>%projDir%\..</sup></td>
-<td><sup>C:\prj</sup></td>
+<td><sup>C:/prj</sup></td>
 </tr>
 <tr class="odd">
 <td><sup><strong>%configDir%</strong></sup></td>
 <td><sup>The directory in which the <a href="/config.ini" title="wikilink">config.ini</a> and a set of configuration files are located. By default this is a subfolder of the projDir with as name the project name.</sup></td>
 <td><sup>%currentDir%\%projName%</sup></td>
-<td><sup>C:\prj\nl_later\cfg\nl_later</sup></td>
+<td><sup>C:/prj/nl_later/cfg/nl_later</sup></td>
 </tr>
 <tr class="even">
 <td><sup><strong>%dataDir%</strong></sup></td>
