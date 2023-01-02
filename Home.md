@@ -5,7 +5,7 @@ The GeoDMS is a software framework for (spatial) modelling, used for:
 -   [Energy modelling](Energy "wikilink")
 -   [Visualisation and projection of target groups](TargetGroup "wikilink")
 
-![GeoDMS_w400](https://user-images.githubusercontent.com/24246911/206241634-287f1f80-10c8-4c9f-b596-362201cacefd.png)
+[[images/GeoDMS_w600.png]]
 
 ## features
 
