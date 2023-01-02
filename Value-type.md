@@ -10,10 +10,8 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 
 1. _[[unit]]&lt;float32&gt; meter := [[baseunit]] ('m', &lt;float32&gt;);_
 1. _[[parameter]]&lt;meter&gt; RealWagonLength := 22[meter];_
-
-
-[`parameter`](parameter "wikilink")<float32>` MarklinHO         := `[`float32`](float32 "wikilink")`(1.0 `[`/`](div "wikilink")` 87.0);`
-[`parameter`](parameter "wikilink")<meter>`   ScaledWagonLength := MarklinHO `[`*`](mul "wikilink")` RealWagonLength;`
+1. _[[parameter]]&lt;float32&gt; MarklinHO := [[float32]] (1.0 [[/|div]] 87/0);_          
+1. _[[parameter]]&lt;meter&gt; ScaledWagonLength := MarklinHO [[*|mul]] RealWagonLength;_
 
 ### Available value types
 <table>
