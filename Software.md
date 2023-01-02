@@ -11,14 +11,14 @@ The GeoDMS software consists of three components:
 -   **[[Releases|GeoDms Setups]]**: for installing the software
 -   **[[Licence]]**: copyright notice, licence conditions and disclaimer
 -   **[[Installation Instructions]]**: how to install the GeoDMS software, configurations and (meta) data
--   [Folders and Placeholders](Folders_and_Placeholders "wikilink") : how to work with placeholders and folders
--   [System Requirements](System_Requirements "wikilink"): hard- and software requirements for running the software
--   [Configuration File Editor](Configuration_File_Editor "wikilink"): editors for reading and writing configurations
--   [Bugs and Features](Bugs_and_Features "wikilink"): how to notify bugs and feauture requests
--   [Source Code and Building the GeoDMS](Source_Code_and_Building_the_GeoDMS "wikilink")
--   [Compiling the GeoDMS c++ code](Compiling_the_GeoDMS_c++_code "wikilink")
--   [Subversion server access](Subversion_server_access "wikilink"): how to ... and relevant software tools
--   [(Registry) Settings]((Registry)_Settings "wikilink"): User/Machine specific settings
+-   **[[Folders and Placeholders]]** : how to work with placeholders and folders
+-   **[[System Requirements]]**: hard- and software requirements for running the software
+-   **[[Configuration File Editor]]**: editors for reading and writing configurations
+-   **[[Bugs and Features]]**: how to notify bugs and feauture requests
+-   **[[Source Code and Building the GeoDMS]]**: the source code and how to build the GeoDMS
+-   **[[Compiling the GeoDMS c++ code]]**: how to compile the GeoDMS source code
+-   **[[Subversion server access]]**: how to use subversion/git and relevant software tools
+-   **[[(Registry) Settings]]**: User/Machine specific settings
 
 ## tests
 -   [test results](Tests "wikilink")
