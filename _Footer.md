@@ -1,1 +1,1 @@
-_GeoDMS_<div align="right">&copy; Object Vision BV</div>
+_GeoDMS documentation_<div align="right">&copy; Object Vision BV</div>
