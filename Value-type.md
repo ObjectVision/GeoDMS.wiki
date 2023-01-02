@@ -46,7 +46,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 </tr>
 <tr class="even">
 <td><sup><a href="/uint2" title="wikilink">uint2</a></sup></td>
-<td><sup><sup>unsigned integer</sup></sup></td>
+<td><sup>unsigned integer</sup></td>
 <td><sup>2 bits</sup></td>
 <td><sup>0</sup></td>
 <td><sup>3</sup></td>
