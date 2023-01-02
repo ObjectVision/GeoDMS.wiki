@@ -75,8 +75,8 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup>unsigned integer</sup></td>
 <td><sup>1 byte</sup></td>
 <td><sup>0</sup></td>
-<td><sup>0xFE ( 254 )</sup></td>
-<td><sup>0xFF ( 255 )</sup></td>
+<td><sup>0xFE (254)</sup></td>
+<td><sup>0xFF (255)</sup></td>
 <td><sup>X</sup></td>
 <td><sup>X</sup></td>
 <td><sup></sup></td>
@@ -88,8 +88,8 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup>unsigned integer</sup></td>
 <td><sup>2 bytes</sup></td>
 <td><sup>0</sup></td>
-<td><sup>0xFFFE ( 65534 )</sup></td>
-<td><sup>0xFFFF ( 65535 )</sup></td>
+<td><sup>0xFFFE (65534)</sup></td>
+<td><sup>0xFFFF (65535)</sup></td>
 <td><sup>X</sup></td>
 <td><sup>X</sup></td>
 <td><sup></sup></td>
@@ -101,8 +101,8 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup>unsigned integer</sup></td>
 <td><sup>4 bytes</sup></td>
 <td><sup>0</sup></td>
-<td><sup>0xFFFFFFFE ( 4294967294 )</sup></td>
-<td><sup>0xFFFFFFFF ( 4294967295 )</sup></td>
+<td><sup>0xFFFFFFFE (4294967294)</sup></td>
+<td><sup>0xFFFFFFFF (4294967295)</sup></td>
 <td><sup>X</sup></td>
 <td><sup>X</sup></td>
 <td><sup></sup></td>
@@ -126,9 +126,9 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup><a href="/int8" title="wikilink">int8</a></sup></td>
 <td><sup>signed integer</sup></td>
 <td><sup>1 byte</sup></td>
-<td><sup>0x81 ( -127 )</sup></td>
-<td><sup>0x7F ( 127 )</sup></td>
-<td><sup>0x80 ( -128 )</sup></td>
+<td><sup>0x81 (-127)</sup></td>
+<td><sup>0x7F (127)</sup></td>
+<td><sup>0x80 (-128)</sup></td>
 <td><sup>X</sup></td>
 <td><sup>X</sup></td>
 <td><sup>X</sup></td>
@@ -139,9 +139,9 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup><a href="/int16" title="wikilink">int16</a></sup></td>
 <td><sup>signed integer</sup></td>
 <td><sup>2 bytes</sup></td>
-<td><sup>0x8001 ( -32767 )</sup></td>
-<td><sup>0x7FFF ( 32767 )</sup></td>
-<td><sup>0x8000 ( -32768 )</sup></td>
+<td><sup>0x8001 (-32767)</sup></td>
+<td><sup>0x7FFF (32767)</sup></td>
+<td><sup>0x8000 (-32768)</sup></td>
 <td><sup>X</sup></td>
 <td><sup>X</sup></td>
 <td><sup>X</sup></td>
