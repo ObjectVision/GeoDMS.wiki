@@ -3,6 +3,8 @@
 [[Home]]
 
 - [[Software|Software]]
+  * [Releases](https://github.com/ObjectVision/GeoDMS/releases "wikilink")
+  * [[Licence|Lincence]]
 - [[User Guide|User Guide]]
 - [[How To Model|How To Model]]
 - [[Value Type|Value Types]]
