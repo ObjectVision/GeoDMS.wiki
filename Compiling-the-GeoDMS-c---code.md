@@ -1,31 +1,24 @@
 ## introduction
 
-This page describes how to compile GeoDmsRun.exe from source on Windows.
-The process is bound to change through an ongoing effort to make the
-source code more accessible to the open source community. Compilation is
-performed using Microsoft Visual Studio (2022) which can be downloaded
-[here](https://visualstudio.microsoft.com/vs/community/). Make sure to
-also install the latest versions of additional components: C++ MFC and
-C++ ATL. This document is written as a chronological guide.
+This page describes how to compile GeoDmsRun.exe from source on Windows. The process is bound to change through an ongoing effort to make the source code more accessible to the open source community. Compilation is performed using Microsoft Visual Studio (2022) which can be downloaded [here](https://visualstudio.microsoft.com/vs/community/). Make sure to also install the latest versions of additional components: C++ MFC and C++ ATL. This document is written as a chronological guide.
 
 ## Clone GeoDMS from Github
 
-Clone GeoDMS from the [Github
-repository](https://github.com/MaartenHilferink/GeoDMS).
+Clone GeoDMS from the [Github repository](https://github.com/ObjectVision/GeoDMS).
 
 ## setting up external dependencies
 
 ###### vcpkg: openssl, gdal and boost
 
-Dependencies are easily installed using the [open-source package manager
-vcpkg](https://vcpkg.io/en/index.html). Open a Developer Command Prompt,
-cd to the desired location for vcpkg and use the following commands to
-install and integrate vcpkg into Microsoft Visual Studio (2022):
+Dependencies are easily installed using the [[open-source package manager vcpkg]]. Open a Developer Command Prompt,
+cd to the desired location for vcpkg and use the following commands to install and integrate vcpkg into Microsoft Visual Studio (2022):
 
-`git clone https://github.com/Microsoft/vcpkg`
-`cd vcpkg`
-`bootstrap-vcpkg.bat`
-`vcpkg integrate install`
+<code>
+git clone https://github.com/Microsoft/vcpkg
+cd vcpkg
+bootstrap-vcpkg.bat
+vcpkg integrate install
+</code>
 
 The last command is optional, but recommended for user-wide integration.
 TODO: add vcpkg paths
