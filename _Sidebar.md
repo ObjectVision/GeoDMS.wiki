@@ -1,6 +1,7 @@
 [[images/logo_ov.png]]
 
-- [[Home]]
+[[Home]]
+
 - [[Software|Software]]
 - [[User Guide|User Guide]]
 - [[How To Model|How To Model]]
