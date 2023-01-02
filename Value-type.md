@@ -282,7 +282,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <tr class="even">
 <td><sup><a href="/string" title="wikilink">string</a></sup></td>
 <td><sup>sequence of chars</sup></td>
-<td><sup>2*sizeof(UInt32)<br>+n*sizeof(uint8)</sup></td>
+<td><sup>2*sizeof<br>(UInt32)<br>+n*sizeof<br>(uint8)</sup></td>
 <td><sup></sup></td>
 <td><sup>0x255 0x255 0x255 0x255</sup></td>
 <td><sup>'null'</sup></td>
