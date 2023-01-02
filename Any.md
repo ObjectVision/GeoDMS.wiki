@@ -1,4 +1,4 @@
-[Aggregation functions](/Aggregation_functions "wikilink") any
+[Aggregation functions](Aggregation_functions "wikilink") any
 
 ## syntax
 
