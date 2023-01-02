@@ -9,4 +9,4 @@
 - [[Configuration examples|Configuration examples]]
 - [[Known Issues|Known Issues]]
 - [[Operators and functions|Operators and functions]]
-	- [[Arithmetic](Arithmetic functions]]
+	- [[Arithmetic|Arithmetic functions]]
