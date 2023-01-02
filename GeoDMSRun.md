@@ -5,9 +5,10 @@ file](https://en.wikipedia.org/wiki/Batch_file).
 
 ## software
 
-The GeoDMSRun is an executable called: GeoDMSRun.exe, written in [C++](https://en.wikipedia.org/wiki/C%2B%2B). The component is part of
-the [GeoDMS](GeoDMS "wikilink") software to be installed from the [GeoDms Setups](GeoDms_Setups "wikilink") section.
+The GeoDMSRun is an executable called: GeoDMSRun.exe, written in [C++](https://en.wikipedia.org/wiki/C%2B%2B). 
+
+The component is part of the GeoDMS software to be installed from the [GeoDms Setups](GeoDms_Setups "wikilink") section.
 
 ## how to use
 
-See [User Guide](User_Guide "wikilink") section GeoDMSRun.
+See [[User Guide]] section GeoDMSRun.
