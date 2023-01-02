@@ -1,5 +1,3 @@
-
-
 ## components
 
 The [GeoDMS](GeoDMS "wikilink") software consists of three components:
