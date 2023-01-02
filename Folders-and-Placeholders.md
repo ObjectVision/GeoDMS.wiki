@@ -1,20 +1,20 @@
 ## folders
 
-For a [GeoDMS](GeoDMS "wikilink") project folders (and subfolders) with the following content are relevant:
+For a GeoDMS project folders (and subfolders) with the following content are relevant:
 
--   installed [Software](GeoDms_Setups "wikilink")
+-   installed [[Software]]
 -   project specific configuration, data and documentation files
 -   project specific (intermediate) results and exports.
 
 ## placeholders
 
-In [GeoDMS](GeoDMS "wikilink") configurations placeholders with logical names like [SourceDataDir](SourceDataDir "wikilink") and [LocalDataDir](LocalDataDir "wikilink") are used for folders.
+In GeoDMS configurations placeholders with logical names like [[SourceDataDir]] and [[LocalDataDir]] are used for folders.
 
 They make configurations clear and easily transferable to other locations/machines. It is advised to use these placeholders, although physical path names are also allowed.
 
-All placeholders used in a storageName or as second argument of the [expand](expand "wikilink") function, starting and ending with a % character will be expanded, e.g. [StorageName](StorageName "wikilink") = "'%SourceDataDir%/brondata.csv'".
+All placeholders used in a storageName or as second argument of the [[expand]] function, starting and ending with a % character will be expanded, e.g. [[StorageName]] = "'%SourceDataDir%/brondata.csv'".
 
-The last column in the next table presents the expanded values for a project folder: C:/prj/nl_later.
+The last column in the next table presents the expanded values for a project folder: _C:/prj/nl_later_.
 
 <table>
 <tbody>
@@ -110,7 +110,7 @@ Documentation files are often placed in a doc folder of the project
 folder. There is no placeholder for this folder and can be referred at
 by '/doc'.
 
-When a configuration is opened, the [GeoDMS](GeoDMS "wikilink")
+When a configuration is opened, the GeoDMS
 considers the folder that containing the root configuration file as
 currentDir. The physical paths for the other logical folders in the
 configuration are derived from this path, but can be overruled by
