@@ -5,6 +5,10 @@
 - [[Software|Software]]
   * [Releases](https://github.com/ObjectVision/GeoDMS/releases "wikilink")
   * [[Licence|Licence]]
+  * [[Folders and Placeholders|Folders_and_Placeholders]]
+  * [[Installation Instructions|Installation_Instructions]]
+  * [[System Requirements|System_Requirements]]
+  * [[Configuration File Editor|Configuration_File_Editor]]
 - [[User Guide|User Guide]]
 - [[How To Model|How To Model]]
 - [[Value Type|Value Types]]
