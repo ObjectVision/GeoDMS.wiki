@@ -1,13 +1,10 @@
 ## introduction
 
-Before Installing, make sure your system meets the [System
-Requirements](System_Requirements "wikilink").
+Before Installing, make sure your system meets the [[System Requirements]].
 
-Installing a [GeoDMS](GeoDMS "wikilink") application is performed in
-two steps:
+Installing a GeoDMS application is performed in two steps:
 
-1.  Download and install the generic [GeoDMS](GeoDMS "wikilink")
-    software.
+1.  Download and install the [[software|GeoDMS Setups]].
 2.  Obtain and organise the project specific (original) configuration,
     data and documentation.
 
