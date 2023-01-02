@@ -1,7 +1,5 @@
 *[Arithmetic functions](Arithmetic_functions "wikilink") addition (+)*
 
-***
-
 ## syntax
 
 -   add(*a, b, ...*) or add_list(*a, b, ...*)
