@@ -12,4 +12,4 @@ Efficient algorithms to calculated with these operators and functions are part o
 
 ## software
 
-The engine consists of a set van dll's written in[C++](https://en.wikipedia.org/wiki/C%2B%2B).
+The engine consists of a set van dll's written in [C++](https://en.wikipedia.org/wiki/C%2B%2B).
