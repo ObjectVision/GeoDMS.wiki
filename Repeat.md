@@ -1,4 +1,4 @@
-*[String functions](/String_functions "wikilink") repeat*
+*[String functions](String_functions "wikilink") repeat*
 
 ## syntax
 
@@ -11,18 +11,18 @@ values of *string_dataitem*.
 
 ## applies to
 
--   [data item](/data_item "wikilink") *string_dataitem* with string
-    [value type](/value_type "wikilink")
--   [data item](/data_item "wikilink") *number* with uint32 [value
-    type](/value_type "wikilink")
+-   [data item](data_item "wikilink") *string_dataitem* with string
+    [value type](value_type "wikilink")
+-   [data item](data_item "wikilink") *number* with uint32 [value
+    type](value_type "wikilink")
 
 ## conditions
 
-The [domain unit](/domain_unit "wikilink") of [data
-items](/data_item "wikilink") *string_dataitem* and *number* must match
+The [domain unit](domain_unit "wikilink") of [data
+items](data_item "wikilink") *string_dataitem* and *number* must match
 ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming))
-or [parameters](/parameter "wikilink") can be compared to [data
-items](/data_item "wikilink") of any [domain](/domain_unit "wikilink")).
+or [parameters](parameter "wikilink") can be compared to [data
+items](data_item "wikilink") of any [domain](domain_unit "wikilink")).
 
 ## since version
 
@@ -30,7 +30,7 @@ items](/data_item "wikilink") of any [domain](/domain_unit "wikilink")).
 
 ## example
 
-[`attribute`](/attribute "wikilink")<string>` repeatA (ADomain) := `**`repeat`**`(A, nr);`
+[`attribute`](attribute "wikilink")<string>` repeatA (ADomain) := `**`repeat`**`(A, nr);`
 
 |     |     |            |             |
 |-----|-----|------------|-------------|

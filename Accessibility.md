@@ -1,12 +1,12 @@
 [Accessibility](http://en.wikipedia.org/wiki/Accessibility#Transportation)
-is a key factor for [Land Use Change](/Land_Use_Modelling "wikilink")
+is a key factor for [Land Use Change](Land_Use_Modelling "wikilink")
 and the attractiveness of locations. A highly accessible location is
 well connected to other locations that are relevant for a specified
 purpose or set of purposes.
 
 
 Accessibility of an origin location can be defined as an aggregation of
-[Attraction Potentials](/Attraction_Potential "wikilink") of
+[Attraction Potentials](Attraction_Potential "wikilink") of
 destinations.
 Aggregation can be done by summation (1-norm if all attractions add up),
 or taking the maximum (+inf norm if only the best accessibility counts)
@@ -18,7 +18,7 @@ distance](http://en.wikipedia.org/wiki/Minkowski_distance) and
 
 The attraction potential for an origin-destination relation is defined
 by the combination of the the [#Travel
-Potential](/#Travel_Potential "wikilink") with the attraction of that
+Potential](#Travel_Potential "wikilink") with the attraction of that
 destination.
 
 $$ \\begin{align} p_{ij} &:= f(d_{ij}) \\\\ pot_{ij} &:=
@@ -36,11 +36,11 @@ where:
 # travel potential
 
 A distance decay function defines the relation between [#Travel
-Impedance](/#Travel_Impedance "wikilink") *d*<sub>*i**j*</sub> and
+Impedance](#Travel_Impedance "wikilink") *d*<sub>*i**j*</sub> and
 travel potential *p*<sub>*i**j*</sub>. The distance decay function must
 be decreasing. Travel Potential can be calculated with the
-[GeoDMS](/GeoDMS "wikilink") from [Travel
-Impedance](/Travel_Impedance "wikilink") Tables.
+[GeoDMS](GeoDMS "wikilink") from [Travel
+Impedance](Travel_Impedance "wikilink") Tables.
 
 Examples of used distance decay functions are:
 
@@ -63,7 +63,7 @@ for one travel-mode but can also represent a combination of
 travel-modes.
 
 Travel Impedance can be calculated with the
-[GeoDMS](/GeoDMS "wikilink"):
+[GeoDMS](GeoDMS "wikilink"):
 
 -   as the crow flies (Eucledian distance)
 -   over a road network, using [graph
@@ -77,9 +77,9 @@ Travel Impedance can be calculated with the
 -   over water
 
 Depending on the required accessibility measure (e.g. based on distance,
-time, travel costs), different [GeoDMS](/GeoDMS "wikilink")
+time, travel costs), different [GeoDMS](GeoDMS "wikilink")
 [Accessibility and Travel Impedance functions in the
-GeoDms](/Accessibility_and_Travel_Impedance_functions_in_the_GeoDms "wikilink")
+GeoDms](Accessibility_and_Travel_Impedance_functions_in_the_GeoDms "wikilink")
 can be applied.
 The time of day/year can also be relevant for travel impedance and
 accessibility, examples:
@@ -106,10 +106,10 @@ connected network. This stationary distribution can be considered as a
 measure of centrality for a connected set of nodes.
 
 See also: [<https://en.wikipedia.org/wiki/Markov_chain> Markov chains on
-wikipedia](/https://en.wikipedia.org/wiki/Markov_chain_Markov_chains_on_wikipedia "wikilink")
+wikipedia](https://en.wikipedia.org/wiki/Markov_chain_Markov_chains_on_wikipedia "wikilink")
 [<https://medium.com/analytics-vidhya/google-page-rank-and-markov-chains-d65717b98f9c#>:\~:text=Markov%20Chain%3A,considering%20only%20the%20current%20state.
 Google PageRank Vector
-visual](/https://medium.com/analytics-vidhya/google-page-rank-and-markov-chains-d65717b98f9c#:~:text=Markov%20Chain%3A,considering%20only%20the%20current%20state._Google_PageRank_Vector_visual "wikilink")
+visual](https://medium.com/analytics-vidhya/google-page-rank-and-markov-chains-d65717b98f9c#:~:text=Markov%20Chain%3A,considering%20only%20the%20current%20state._Google_PageRank_Vector_visual "wikilink")
 
 If a network has \\(n\\) nodes with an average of \\(k\\) outgoing
 links, and having distribution \\(\\pi_{it}\\), calculating
@@ -117,7 +117,7 @@ links, and having distribution \\(\\pi_{it}\\), calculating
 can be done easily with a simple array lookup(index), multiplication and
 partitioned summation in \\(O\\left(nk\\right)\\) time.
 
-` attribute`<float64>` link_probability(link) := 1.0 / float64(`[`pcount`](/pcount "wikilink")`(link_F1); // P_ij`
+` attribute`<float64>` link_probability(link) := 1.0 / float64(`[`pcount`](pcount "wikilink")`(link_F1); // P_ij`
 ` attribute`<float64>` node_probability_0(node)):= 1.0 / pcount(node);`
 ` attribute`<float64>` node_probability_1(node)e:= sum(  node_probabilty_0[ link_F1 ] * link_probability, link_F2);`
 

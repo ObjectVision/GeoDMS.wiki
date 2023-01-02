@@ -5,7 +5,7 @@ permalink: /Advanced_Update_Model/
 
 ## introduction
 
-The [current update model](/GeoDMS::UpdateModel "wikilink") is limited
+The [current update model](GeoDMS::UpdateModel "wikilink") is limited
 in its support for GUIs. For example, it does not support postponing
 updates of operations to ensure quick redrawing of all GUI components,
 and it does not support incremental updates (e.g. tiling) for a view. As
@@ -105,7 +105,7 @@ Here is an incomplete list of other model implementations:
 ## proposals
 
 -   [1 + n timestamps with internal damage region
-    list](/1_+_n_timestamps_with_internal_damage_region_list "wikilink")
+    list](1_+_n_timestamps_with_internal_damage_region_list "wikilink")
 
 ## notes
 

@@ -1,4 +1,4 @@
-*[Aggregation functions](/Aggregation_functions "wikilink") mean*
+*[Aggregation functions](Aggregation_functions "wikilink") mean*
 
 ## syntax
 
@@ -7,40 +7,40 @@
 
 ## definition
 
--   mean(*a*) results in a [parameter](/parameter "wikilink") with the
-    **average** of the non [null](/null "wikilink") values of
-    [attribute](/attribute "wikilink") *a*.
+-   mean(*a*) results in a [parameter](parameter "wikilink") with the
+    **average** of the non [null](null "wikilink") values of
+    [attribute](attribute "wikilink") *a*.
 -   mean(*a*, relation) results in a an
-    [attribute](/attribute "wikilink") with the **average** of the non
-    [null](/null "wikilink") values of
-    [attribute](/attribute "wikilink") *a*, grouped by
-    *[relation](/relation "wikilink")*. The [domain
-    unit](/domain_unit "wikilink") of the resulting
-    [attribute](/attribute "wikilink") is the [values
-    unit](/values_unit "wikilink") of the
-    [relation](/relation "wikilink").
+    [attribute](attribute "wikilink") with the **average** of the non
+    [null](null "wikilink") values of
+    [attribute](attribute "wikilink") *a*, grouped by
+    *[relation](relation "wikilink")*. The [domain
+    unit](domain_unit "wikilink") of the resulting
+    [attribute](attribute "wikilink") is the [values
+    unit](values_unit "wikilink") of the
+    [relation](relation "wikilink").
 
 ## applies to
 
--   [attribute](/attribute "wikilink") *a* with Numeric [value
-    type](/value_type "wikilink")
--   *[relation](/relation "wikilink")* with [value
-    type](/value_type "wikilink") of the group CanBeDomainUnit
+-   [attribute](attribute "wikilink") *a* with Numeric [value
+    type](value_type "wikilink")
+-   *[relation](relation "wikilink")* with [value
+    type](value_type "wikilink") of the group CanBeDomainUnit
 
 ## conditions
 
-1.  The [values unit](/values_unit "wikilink") of the resulting [data
-    item](/data_item "wikilink") should match with regard to [value
-    type](/value_type "wikilink") and [metric](/metric "wikilink") with
-    the [values unit](/values_unit "wikilink") of
-    [attribute](/attribute "wikilink") *a*.
-2.  The [domain](/domain_unit "wikilink") of
-    [argument](/argument "wikilink") *a* and *relation* must match.
+1.  The [values unit](values_unit "wikilink") of the resulting [data
+    item](data_item "wikilink") should match with regard to [value
+    type](value_type "wikilink") and [metric](metric "wikilink") with
+    the [values unit](values_unit "wikilink") of
+    [attribute](attribute "wikilink") *a*.
+2.  The [domain](domain_unit "wikilink") of
+    [argument](argument "wikilink") *a* and *relation* must match.
 
 ## example
 
-[`parameter`](/parameter "wikilink")<uint32>` meanNrInh                := `**`mean`**`(City/NrInhabitants); result = 375`
-[`attribute`](/attribute "wikilink")<uint32>` meanNrInhRegion (Region) := `**`mean`**`(City/NrInhabitants, City/Region_rel);`
+[`parameter`](parameter "wikilink")<uint32>` meanNrInh                := `**`mean`**`(City/NrInhabitants); result = 375`
+[`attribute`](attribute "wikilink")<uint32>` meanNrInhRegion (Region) := `**`mean`**`(City/NrInhabitants, City/Region_rel);`
 
 |                    |                 |
 |--------------------|-----------------|

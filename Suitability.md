@@ -1,13 +1,13 @@
-Suitability ([aka](/aka "wikilink") Transition Potential, Utility, or
-[Land Use](/Land_Use "wikilink") Value) is a combination of factors that
-express the added value of [allocating](/Allocation "wikilink") a
+Suitability ([aka](aka "wikilink") Transition Potential, Utility, or
+[Land Use](Land_Use "wikilink") Value) is a combination of factors that
+express the added value of [allocating](Allocation "wikilink") a
 resource to a purpose.
 
-In the context of [Land Use Modelling](/Land_Use_Modelling "wikilink"):
+In the context of [Land Use Modelling](Land_Use_Modelling "wikilink"):
 
--   resources are usually [Land Units](/Land_Unit "wikilink"), often
+-   resources are usually [Land Units](Land_Unit "wikilink"), often
     organised as a grid of raster-cells.
--   purposes are usually [Land Use Types](/Land_Use_Types "wikilink")
+-   purposes are usually [Land Use Types](Land_Use_Types "wikilink")
 -   the added value is expressed as:
 
 1.  ratio (which relates to the use of the pseudonym Transition
@@ -27,15 +27,15 @@ In the context of [Land Use Modelling](/Land_Use_Modelling "wikilink"):
     interaction value, although a more physical interpretation related
     to negative costs of transportation and travel would make sense
     too).
-    -   [accessibility](/accessibility "wikilink") measures
-    -   [neighbourhood enrichment](/Neighbourhood_Enrichment "wikilink")
+    -   [accessibility](accessibility "wikilink") measures
+    -   [neighbourhood enrichment](Neighbourhood_Enrichment "wikilink")
         or n[eighbourhood
-        potential](/Neighbourhood_Potential "wikilink") (AKA
-        [convolution](/convolution "wikilink") ).
+        potential](Neighbourhood_Potential "wikilink") (AKA
+        [convolution](convolution "wikilink") ).
 -   transition costs of destruction and reconstruction (usually
     represted as one time costs, which forces a modeler to think on
-    [annualisation](/annualisation "wikilink") or
-    [capitalisation](/capitalisation "wikilink"))
+    [annualisation](annualisation "wikilink") or
+    [capitalisation](capitalisation "wikilink"))
 -   location specific subsidies and/or taxes
 -   spatial planning restrictions (sometimes taken separately in Allow
     maps).

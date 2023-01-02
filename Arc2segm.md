@@ -1,4 +1,4 @@
-*[Geometric functions](/Geometric_functions "wikilink") arc2segm(ent)*
+*[Geometric functions](Geometric_functions "wikilink") arc2segm(ent)*
 
 ## syntax
 
@@ -6,19 +6,19 @@
 
 ## definition
 
-arc2segm(*arc_polygon_dataitem*) **divides** an [arc](/arc "wikilink")
-or [polygon](/polygon "wikilink") [data item](/data_item "wikilink")
-*arc_polygon_dataitem* **into [segments](/segment "wikilink")**.
+arc2segm(*arc_polygon_dataitem*) **divides** an [arc](arc "wikilink")
+or [polygon](polygon "wikilink") [data item](data_item "wikilink")
+*arc_polygon_dataitem* **into [segments](segment "wikilink")**.
 
-The function results in a new [domain unit](/domain_unit "wikilink")
-with two [subitems](/subitem "wikilink"):
+The function results in a new [domain unit](domain_unit "wikilink")
+with two [subitems](subitem "wikilink"):
 
-1.  point: a [point](/point "wikilink") [data
-    item](/data_item "wikilink") with the first point of each
-    [segment](/segment "wikilink");
-2.  nextpoint: a [point](/point "wikilink") [data
-    item](/data_item "wikilink") with the last point of each
-    [segment](/segment "wikilink").
+1.  point: a [point](point "wikilink") [data
+    item](data_item "wikilink") with the first point of each
+    [segment](segment "wikilink");
+2.  nextpoint: a [point](point "wikilink") [data
+    item](data_item "wikilink") with the last point of each
+    [segment](segment "wikilink").
 
 ## description
 
@@ -27,13 +27,13 @@ intermediates need to become nodes in a network.
 
 ## applies to
 
-[data item](/data_item "wikilink") *arc_polygon_dataitem* with fpoint or
-dpoint [value type](/value_type "wikilink") and
-[composition](/composition "wikilink") type arc or polygon.
+[data item](data_item "wikilink") *arc_polygon_dataitem* with fpoint or
+dpoint [value type](value_type "wikilink") and
+[composition](composition "wikilink") type arc or polygon.
 
 ## example
 
-[`unit`](/unit "wikilink")<uint32>` segments := `**`arc2segm`**`(road/geometry);`
+[`unit`](unit "wikilink")<uint32>` segments := `**`arc2segm`**`(road/geometry);`
 
 |                                                       |
 |-------------------------------------------------------|

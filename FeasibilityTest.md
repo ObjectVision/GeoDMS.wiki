@@ -7,6 +7,6 @@ allocation results exists can be reduced to the same question with all
 suitabilities being zero, which can be simplified by aggregating all
 cells per atomic region. Based on this assumption and reduction, the
 feasibility test attempts to make a [Linear
-Assignment](/wikipedia:Assignment_problem "wikilink") of all land units
+Assignment](wikipedia:Assignment_problem "wikilink") of all land units
 of each atomic region to all claims that include that region such that
 all claimed restrictions are met.

@@ -1,5 +1,5 @@
 *[File, Folder and Read
-functions](/File,_Folder_and_Read_functions "wikilink") InitFile*
+functions](File,_Folder_and_Read_functions "wikilink") InitFile*
 
 ## syntax
 
@@ -11,20 +11,20 @@ InitFile(*source_filename*, *target_filename*) **copies** the
 *source_filename* to the *target_filename*.
 
 If the *target_filename* already exists, **it will not be overwritten**
-(the [CopyFile](/CopyFile "wikilink") function does overwrite an
+(the [CopyFile](CopyFile "wikilink") function does overwrite an
 existing *target_filename*)
 
 ## description
 
-In the [GeoDMS](/GeoDMS "wikilink") use forward slashes(/) in path names
+In the [GeoDMS](GeoDMS "wikilink") use forward slashes(/) in path names
 in stead of backward slashes.
 
 ## applies to
 
-[data items](/data_item "wikilink") or
+[data items](data_item "wikilink") or
 [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))
 *source_filename* and *target_filename* with string [value
-type](/value_type "wikilink")
+type](value_type "wikilink")
 
 ## conditions
 
@@ -35,12 +35,12 @@ created, if it did not already exists.
 
 ## example
 
-[`parameter`](/parameter "wikilink")<string>` InitFile := `**`InitFile`**`('c:/tmp/test.txt', 'd:/tmp/test.txt');      `
+[`parameter`](parameter "wikilink")<string>` InitFile := `**`InitFile`**`('c:/tmp/test.txt', 'd:/tmp/test.txt');      `
 
 *result: updating this item copies the source file c:/tmp/test.txt to
 the target file d:/tmp/test.txt if this targetfile does not yet exists.*
 
 ## see also
 
--   [CreateFile](/CreateFile "wikilink")
--   [CopyFile](/CopyFile "wikilink")
+-   [CreateFile](CreateFile "wikilink")
+-   [CopyFile](CopyFile "wikilink")

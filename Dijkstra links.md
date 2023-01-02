@@ -3,7 +3,7 @@ title: Dijkstra links
 permalink: /Dijkstra_links/
 ---
 
-*[Network functions](/Network_functions "wikilink") dijkstra links*
+*[Network functions](Network_functions "wikilink") dijkstra links*
 
 # links
 
@@ -23,10 +23,10 @@ permalink: /Dijkstra_links/
         MapView.
     -   item /Analyses/PC4_2_PC4/MakeOD/OD_impcut_na/LinkFlow in
         MapView.
-    -   [<file:AmsterdamPC4_NetworkFlow.png>](/file:AmsterdamPC4_NetworkFlow.png "wikilink")
+    -   [<file:AmsterdamPC4_NetworkFlow.png>](file:AmsterdamPC4_NetworkFlow.png "wikilink")
         Screenshot of /Analyses/PC4_2_PC4/MakeOD/OD_impcut_na/LinkFlow
         in MapView
-    -   [<file:AllPC4_AllNodes_NetworkFlow.png>](/file:AllPC4_AllNodes_NetworkFlow.png "wikilink")
+    -   [<file:AllPC4_AllNodes_NetworkFlow.png>](file:AllPC4_AllNodes_NetworkFlow.png "wikilink")
         Screenshot of
         /Analyses/PC4_2_PC4/MakeOD/OD_impcut5min_all_na/UsedLinks/LinkFlow
         in MapView
@@ -37,12 +37,12 @@ permalink: /Dijkstra_links/
 
 ## see also
 
--   [dijkstra general](/dijkstra_general "wikilink")
--   [dijkstra key entities](/dijkstra_key_entities "wikilink")
--   [dijkstra functions](/dijkstra_functions "wikilink")
--   [dijkstra options](/dijkstra_options "wikilink")
--   [dijkstra warning](/dijkstra_warning "wikilink")
+-   [dijkstra general](dijkstra_general "wikilink")
+-   [dijkstra key entities](dijkstra_key_entities "wikilink")
+-   [dijkstra functions](dijkstra_functions "wikilink")
+-   [dijkstra options](dijkstra_options "wikilink")
+-   [dijkstra warning](dijkstra_warning "wikilink")
 -   [dijkstra interaction
-    potential](/dijkstra_interaction_potential "wikilink")
--   [dijkstra additional](/dijkstra_additional "wikilink")
--   [dijkstra future](/dijkstra_future "wikilink")
+    potential](dijkstra_interaction_potential "wikilink")
+-   [dijkstra additional](dijkstra_additional "wikilink")
+-   [dijkstra future](dijkstra_future "wikilink")

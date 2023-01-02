@@ -1,4 +1,4 @@
-*[Grid functions](/Grid_functions "wikilink") district*
+*[Grid functions](Grid_functions "wikilink") district*
 
 ## syntax
 
@@ -10,38 +10,38 @@ The district function is used to find **adjacent** (**horizontal &
 vertical, not diagonal**) grid cell values with the **same values**.
 
 district(*grid_data_item*) results in a new uint32 [domain
-unit](/domain_unit "wikilink"), with a generated
-[subitem](/subitem "wikilink") Districts.
+unit](domain_unit "wikilink"), with a generated
+[subitem](subitem "wikilink") Districts.
 
 If two adjacent cells have the same value in the *grid_data_item*
-[argument](/argument "wikilink"), they will get the same district value.
+[argument](argument "wikilink"), they will get the same district value.
 
-The Districts [attribute](/attribute "wikilink") has the the same
-[domain unit](/domain_unit "wikilink") as the *grid_data_item* and
-contains a [relation](/relation "wikilink") to each district (zero
+The Districts [attribute](attribute "wikilink") has the the same
+[domain unit](domain_unit "wikilink") as the *grid_data_item* and
+contains a [relation](relation "wikilink") to each district (zero
 based).
 
 ## description
 
-In earlier versions of the [GeoDMS](/GeoDMS "wikilink") adjacency was
+In earlier versions of the [GeoDMS](GeoDMS "wikilink") adjacency was
 also defined in diagonal directions, use the
-[district_8](/district_8 "wikilink") function defines adjacent also in
+[district_8](district_8 "wikilink") function defines adjacent also in
 diagonal directions. .
 
 ## applies to
 
--   [attribute](/attribute "wikilink") *grid_data_item* with uin8 or
-    unit32 [value type](/value_type "wikilink")
+-   [attribute](attribute "wikilink") *grid_data_item* with uin8 or
+    unit32 [value type](value_type "wikilink")
 
 ## conditions
 
-The domain unit of the *grid_data_item* [argument](/argument "wikilink")
-must be a Point [value type](/value_type "wikilink") of the group
+The domain unit of the *grid_data_item* [argument](argument "wikilink")
+must be a Point [value type](value_type "wikilink") of the group
 CanBeDomainUnit.
 
 ## example
 
-[`unit`](/unit "wikilink")<uint32>` unit_district := `**`district`**`(sourcegrid);`
+[`unit`](unit "wikilink")<uint32>` unit_district := `**`district`**`(sourcegrid);`
 
 |            |
 |------------|
@@ -67,4 +67,4 @@ CanBeDomainUnit.
 
 ## see also
 
--   [district_8](/district_8 "wikilink")
+-   [district_8](district_8 "wikilink")

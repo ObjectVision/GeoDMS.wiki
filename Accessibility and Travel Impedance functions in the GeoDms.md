@@ -4,7 +4,7 @@ permalink: /Accessibility_and_Travel_Impedance_functions_in_the_GeoDms/
 ---
 
 The following GeoDMS functions/accessibility calculation techniques can
-be used in [Accessibility](/Accessibility "wikilink") calculations:
+be used in [Accessibility](Accessibility "wikilink") calculations:
 
 -   as the crow flies
     -   [dist](http://www.objectvision.nl/geodms/operators-a-functions/point/dist)
@@ -30,13 +30,13 @@ non-negative number indicating travel distance, time, of cost).
 # new variants of dijkstra
 
 Starting from GeoDMS 7.115 a new syntax will be introduced. See
-[dijkstra functions](/dijkstra_functions "wikilink") for a full
+[dijkstra functions](dijkstra_functions "wikilink") for a full
 description in progress.
 
 # obsolete variants of dijkstra in GeoDMS 7.114
 
 `The following information only relates to implementations that use the GeoDMS 7.114 options.`
-[`Install`` ``GeoDMS`` ``7.115`](/GeoDms_Setups "wikilink")` (or later) and continue reading at `[`dijkstra`` ``functions`](/dijkstra_functions "wikilink")` for new implementations.`
+[`Install`` ``GeoDMS`` ``7.115`](GeoDms_Setups "wikilink")` (or later) and continue reading at `[`dijkstra`` ``functions`](dijkstra_functions "wikilink")` for new implementations.`
 `Use the following only to refer to GeoDMS 7.114 code, for instance to consider porting it to the superior possibilities of GeoDMS 7.115.`
 
 Starting from GeoDMS 7.113, a new set of variants of

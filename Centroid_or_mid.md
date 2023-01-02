@@ -3,7 +3,7 @@ title: Centroid or mid
 permalink: /Centroid_or_mid/
 ---
 
-*[Geometric functions](/Geometric_functions "wikilink") centroid_or_mid*
+*[Geometric functions](Geometric_functions "wikilink") centroid_or_mid*
 
 ## syntax
 
@@ -12,28 +12,28 @@ permalink: /Centroid_or_mid/
 ## definition
 
 centroid_or_mid(*polygon_dataitem*) results in a
-[point](/point "wikilink") [data item](/data_item "wikilink") with
+[point](point "wikilink") [data item](data_item "wikilink") with
 
 1.  the **centroid** if it is located in the
-    [polygon](/polygon "wikilink")
+    [polygon](polygon "wikilink")
 2.  or else the **mid**-point of the polygon_dataitem
-    [argument](/argument "wikilink").
+    [argument](argument "wikilink").
 
 ## description
 
 The centroid_or_mid function results in the centroid if it is located
-within the [polygon](/polygon "wikilink") or else in the mid of the
+within the [polygon](polygon "wikilink") or else in the mid of the
 polygon.
 
 ## applies to
 
-Point [data item](/data_item "wikilink") *polygon_dataitem* with fpoint
-or dpoint [value type](/value_type "wikilink") and
-[composition](/composition "wikilink") type polygon
+Point [data item](data_item "wikilink") *polygon_dataitem* with fpoint
+or dpoint [value type](value_type "wikilink") and
+[composition](composition "wikilink") type polygon
 
 ## example
 
-[`attribute`](/attribute "wikilink")<point_rd>` centroid_or_mid (district) := `**`centroid_or_mid`**`(district/geometry);`
+[`attribute`](attribute "wikilink")<point_rd>` centroid_or_mid (district) := `**`centroid_or_mid`**`(district/geometry);`
 
 |                        |                      |                     |
 |------------------------|----------------------|---------------------|
@@ -46,4 +46,4 @@ or dpoint [value type](/value_type "wikilink") and
 
 ## see also
 
--   [centroid](/centroid "wikilink")
+-   [centroid](centroid "wikilink")

@@ -3,7 +3,7 @@ title: Event log improvements
 permalink: /Event_log_improvements/
 ---
 
-*[Under Study](/Under_Study "wikilink") Event log improvements*
+*[Under Study](Under_Study "wikilink") Event log improvements*
 
 ## Introduction
 
@@ -89,8 +89,8 @@ displayed in an Failure Dialog when they blocked a requested operation.
 12. NOT: Resource usage: design which targets to trace, how to trace
     them and how to present a snapshot of linked resources in a separate
     lemma.
-13. Do not [display errors](/Error_dialog_improvements "wikilink") that
+13. Do not [display errors](Error_dialog_improvements "wikilink") that
     came from evaluating the calculation rule of items.
-14. Do not [display errors](/Error_dialog_improvements "wikilink") that
+14. Do not [display errors](Error_dialog_improvements "wikilink") that
     disable the calculation of an item due to item not found, value type
     or domain incompatibility error etc.

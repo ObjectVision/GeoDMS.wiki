@@ -1,4 +1,4 @@
-*[String functions](/String_functions "wikilink") ltrim*
+*[String functions](String_functions "wikilink") ltrim*
 
 ## syntax
 
@@ -11,12 +11,12 @@ non space character in *string_dataitem*.
 
 ## applies to
 
-[data item](/data_item "wikilink") *string_dataitem* with string [value
-type](/value_type "wikilink")
+[data item](data_item "wikilink") *string_dataitem* with string [value
+type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<string>` ltrimA (ADomain) := `**`ltrim`**`(A);`
+[`attribute`](attribute "wikilink")<string>` ltrimA (ADomain) := `**`ltrim`**`(A);`
 
 |                    |                       |            |
 |--------------------|-----------------------|------------|
@@ -31,5 +31,5 @@ type](/value_type "wikilink")
 
 ## see also
 
--   [trim](/trim "wikilink")
--   [rtrim](/rtrim "wikilink")
+-   [trim](trim "wikilink")
+-   [rtrim](rtrim "wikilink")

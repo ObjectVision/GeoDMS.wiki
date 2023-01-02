@@ -3,7 +3,7 @@ title: RoundUp 64
 permalink: /RoundUp_64/
 ---
 
-*[Conversion functions](/Conversion_functions "wikilink") roundUp_64*
+*[Conversion functions](Conversion_functions "wikilink") roundUp_64*
 
 ## syntax
 
@@ -12,14 +12,14 @@ roundUp_64(*a*)
 ## definition
 
 roundUp_64(*a*) results in a **integer data item rounded off upwards**
-from [data item](/data_item "wikilink") *a*. Float32/64 [data
-items](/data_item "wikilink") are rounded off to the int64 [value
-type](/value_type "wikilink").
+from [data item](data_item "wikilink") *a*. Float32/64 [data
+items](data_item "wikilink") are rounded off to the int64 [value
+type](value_type "wikilink").
 
 ## applies to
 
--   [data item](/data_item "wikilink") with float32 or float64 [value
-    type](/value_type "wikilink")
+-   [data item](data_item "wikilink") with float32 or float64 [value
+    type](value_type "wikilink")
 
 ## since version
 
@@ -27,7 +27,7 @@ type](/value_type "wikilink").
 
 ## example
 
-[`attribute`](/attribute "wikilink")<int32>` roundUp_64A (ADomain) := `**`roundUp_64`**`(A);`
+[`attribute`](attribute "wikilink")<int32>` roundUp_64A (ADomain) := `**`roundUp_64`**`(A);`
 
 |       |        |                 |
 |-------|--------|-----------------|
@@ -42,4 +42,4 @@ type](/value_type "wikilink").
 
 ## see also
 
--   [roundUp](/roundUp "wikilink")
+-   [roundUp](roundUp "wikilink")

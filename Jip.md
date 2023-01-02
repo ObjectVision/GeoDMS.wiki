@@ -267,6 +267,6 @@ __NOTOC__
 
 ## **Progress report week 47 (16-22 november 2020)**
 
--   [RSLight](/RSLight "wikilink") project
+-   [RSLight](RSLight "wikilink") project
 
-[thumb](/File:Logo_(235x100).gif "wikilink")
+[thumb](File:Logo_(235x100).gif "wikilink")

@@ -1,4 +1,4 @@
-*[Aggregation functions](/Aggregation_functions "wikilink") all*
+*[Aggregation functions](Aggregation_functions "wikilink") all*
 
 ## syntax
 
@@ -7,37 +7,37 @@
 
 ## definition
 
--   all(*a*) results in a boolean [parameter](/parameter "wikilink"),
+-   all(*a*) results in a boolean [parameter](parameter "wikilink"),
     with the value True if **all** values of boolean [data
-    item](/data_item "wikilink") *a* are True and the value False in all
+    item](data_item "wikilink") *a* are True and the value False in all
     other cases.
 -   all(*a*, *relation*) results in a boolean
-    [attribute](/attribute "wikilink"), with the values True if **all**
-    values of boolean [data item](/data_item "wikilink") *a* are True
+    [attribute](attribute "wikilink"), with the values True if **all**
+    values of boolean [data item](data_item "wikilink") *a* are True
     and the values False in all other cases, grouped by
-    *[relation](/relation "wikilink")*. The [domain
-    unit](/domain_unit "wikilink") of the resulting
-    [attribute](/attribute "wikilink") is the [values
-    unit](/values_unit "wikilink") of the
-    [relation](/relation "wikilink").
+    *[relation](relation "wikilink")*. The [domain
+    unit](domain_unit "wikilink") of the resulting
+    [attribute](attribute "wikilink") is the [values
+    unit](values_unit "wikilink") of the
+    [relation](relation "wikilink").
 
 ## applies to
 
--   [attribute](/attribute "wikilink") a with bool [value
-    type](/value_type "wikilink")
--   *[relation](/relation "wikilink")* with [value
-    type](/value_type "wikilink") of the group CanBeDomainUnit
+-   [attribute](attribute "wikilink") a with bool [value
+    type](value_type "wikilink")
+-   *[relation](relation "wikilink")* with [value
+    type](value_type "wikilink") of the group CanBeDomainUnit
 
 ## conditions
 
-The [domain unit](/domain_unit "wikilink") of
-[arguments](/argument "wikilink") *a* and *relation* must match.
+The [domain unit](domain_unit "wikilink") of
+[arguments](argument "wikilink") *a* and *relation* must match.
 
 ## example
 
-[`parameter`](/parameter "wikilink")<bool>` allA := `**`all`**`(A); result = True`
-[`parameter`](/parameter "wikilink")<bool>` allB := `**`all`**`(B); result = False`
-[`parameter`](/parameter "wikilink")<bool>` allC := `**`all`**`(C); result = False`
+[`parameter`](parameter "wikilink")<bool>` allA := `**`all`**`(A); result = True`
+[`parameter`](parameter "wikilink")<bool>` allB := `**`all`**`(B); result = False`
+[`parameter`](parameter "wikilink")<bool>` allC := `**`all`**`(C); result = False`
 
 |          |           |           |
 |----------|-----------|-----------|
@@ -52,4 +52,4 @@ The [domain unit](/domain_unit "wikilink") of
 
 ## see also
 
--   [any](/any "wikilink")
+-   [any](any "wikilink")

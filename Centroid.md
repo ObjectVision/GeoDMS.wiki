@@ -1,4 +1,4 @@
-*[Geometric functions](/Geometric_functions "wikilink") centroid*
+*[Geometric functions](Geometric_functions "wikilink") centroid*
 
 ## syntax
 
@@ -6,26 +6,26 @@
 
 ## definition
 
-centroid(*polygon_dataitem*) results in a [point](/point "wikilink")
-[data item](/data_item "wikilink") with the **centroid** of the
-*polygon_dataitem* [argument](/argument "wikilink").
+centroid(*polygon_dataitem*) results in a [point](point "wikilink")
+[data item](data_item "wikilink") with the **centroid** of the
+*polygon_dataitem* [argument](argument "wikilink").
 
 ## description
 
-The centroid of a [polygon](/polygon "wikilink") does not have to be
+The centroid of a [polygon](polygon "wikilink") does not have to be
 located within the polygon. Use the
-[centroid_or_mid](/centroid_or_mid "wikilink") function to find a point
+[centroid_or_mid](centroid_or_mid "wikilink") function to find a point
 always located within the polygon.
 
 ## applies to
 
--   point [data item](/data_item "wikilink") polygon_dataitem with
-    fpoint or dpoint [value type](/value_type "wikilink") and
-    [composition](/composition "wikilink") type polygon
+-   point [data item](data_item "wikilink") polygon_dataitem with
+    fpoint or dpoint [value type](value_type "wikilink") and
+    [composition](composition "wikilink") type polygon
 
 ## example
 
-[`attribute`](/attribute "wikilink")<point_rd>` centroid (district) := `**`centroid`**`(district/geometry);`
+[`attribute`](attribute "wikilink")<point_rd>` centroid (district) := `**`centroid`**`(district/geometry);`
 
 |                        |                      |              |
 |------------------------|----------------------|--------------|
@@ -38,4 +38,4 @@ always located within the polygon.
 
 ## see also
 
--   [centroid_or_mid](/centroid_or_mid "wikilink")
+-   [centroid_or_mid](centroid_or_mid "wikilink")

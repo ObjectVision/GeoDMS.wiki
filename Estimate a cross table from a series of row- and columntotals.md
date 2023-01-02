@@ -35,7 +35,7 @@ We assume that:
     such that $\\sum\\limits_{h} Q^r_{gh} = G^r_g$ and
     $\\sum\\limits_{g} Q^r_{gh} = H^r_h$, to be determined by
     [Iterative proportional
-    fitting](/Iterative_proportional_fitting "wikilink")
+    fitting](Iterative_proportional_fitting "wikilink")
 
 Thus:
 

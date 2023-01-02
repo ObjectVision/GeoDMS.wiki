@@ -6,26 +6,26 @@ permalink: /Installation_Instructions/
 ## introduction
 
 Before Installing, make sure your system meets the [System
-Requirements](/System_Requirements "wikilink").
+Requirements](System_Requirements "wikilink").
 
-Installing a [GeoDMS](/GeoDMS "wikilink") application is performed in
+Installing a [GeoDMS](GeoDMS "wikilink") application is performed in
 two steps:
 
-1.  Download and install the generic [GeoDMS](/GeoDMS "wikilink")
+1.  Download and install the generic [GeoDMS](GeoDMS "wikilink")
     software.
 2.  Obtain and organise the project specific (original) configuration,
     data and documentation.
 
-## Download and install the [GeoDMS](/GeoDMS "wikilink") software
+## Download and install the [GeoDMS](GeoDMS "wikilink") software
 
-The [GeoDMS](/GeoDMS "wikilink") (GUI and dll's) is installed with a
-[setup](/GeoDms_Setups "wikilink") program, available for different
+The [GeoDMS](GeoDMS "wikilink") (GUI and dll's) is installed with a
+[setup](GeoDms_Setups "wikilink") program, available for different
 versions. Use guest as User Name and as Password.
 
 *Win32 or X64*
-[GeoDMS](/GeoDMS "wikilink") versions are available for 32 bits and 64
+[GeoDMS](GeoDMS "wikilink") versions are available for 32 bits and 64
 bits platforms. For Windows 32 bits operating systems, always install a
-[GeoDMS](/GeoDMS "wikilink") version for a Win32 platform. For Windows
+[GeoDMS](GeoDMS "wikilink") version for a Win32 platform. For Windows
 64 bits operating systems, both Win32 and X64 bits versions can be
 installed. In general it is advised to use a GeoDMS version for the 64
 bits platform on a 64 bits operating systems, as it can address much
@@ -120,7 +120,7 @@ with Verified Publisher: Object Vision B.V.
 When executing setups for GeoDms versions prior to 7.315, Windows may
 prompt you with the following warning:
 
-[<File:WindowsProtect1.png>](/File:WindowsProtect1.png "wikilink")
+[<File:WindowsProtect1.png>](File:WindowsProtect1.png "wikilink")
 
 First, check that the setup was downloaded directly from the
 htttps://geodms.nl domain which provides a htpps protection that
@@ -129,7 +129,7 @@ downloads originate from Object Vision's server.
 Then, click the "More info" link. For versions prior to 7.314, you
 should see:
 
-[<File:WindowsProtect2.png>](/File:WindowsProtect2.png "wikilink")
+[<File:WindowsProtect2.png>](File:WindowsProtect2.png "wikilink")
 
 For 7.314, you should see: Verified Publisher: Open Source Developer,
 Martinus Hilferink
@@ -142,6 +142,6 @@ yourself, or contact your system administrator.
 
 ### missing dlls
 
-After installing and starting the [GeoDMS](/GeoDMS "wikilink"), errors
+After installing and starting the [GeoDMS](GeoDMS "wikilink"), errors
 relating to missing dlls may occur, see: [Known
-Issues](/Known_Issues "wikilink").
+Issues](Known_Issues "wikilink").

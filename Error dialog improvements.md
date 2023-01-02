@@ -3,7 +3,7 @@ title: Error dialog improvements
 permalink: /Error_dialog_improvements/
 ---
 
-*[Under Study](/Under_Study "wikilink") Error dialog improvements*
+*[Under Study](Under_Study "wikilink") Error dialog improvements*
 
 ## Introduction
 
@@ -42,7 +42,7 @@ result in red items
 -   For indirect expression, more information on the resulting (part of)
     the direct expression that is generated, see also [Error tracking in
     indirect
-    expressions](/Error_tracking_in_indirect_expressions "wikilink")
+    expressions](Error_tracking_in_indirect_expressions "wikilink")
 -   repeat part of the syntax that probably causes the error, where
     possible
 -   context information only visible after clicking on a show-context
@@ -50,4 +50,4 @@ result in red items
 
 ## See also:
 
-[Event log improvements](/Event_log_improvements "wikilink")
+[Event log improvements](Event_log_improvements "wikilink")

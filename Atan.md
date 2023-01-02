@@ -1,4 +1,4 @@
-*[Trigonometric functions](/Trigonometric_functions "wikilink")
+*[Trigonometric functions](Trigonometric_functions "wikilink")
 a(rc)tan(gent)*
 
 ## syntax
@@ -9,12 +9,12 @@ a(rc)tan(gent)*
 
 atan(*a*) results in the [**arc
 tangent**](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions)
-of [data item](/data_item "wikilink") *a*.
+of [data item](data_item "wikilink") *a*.
 
 ## applies to
 
-[data item](/data_item "wikilink") *a* with float32 or float64 [value
-type](/value_type "wikilink")
+[data item](data_item "wikilink") *a* with float32 or float64 [value
+type](value_type "wikilink")
 
 ## since version
 
@@ -22,7 +22,7 @@ type](/value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<float64>` atanAngle_rad (ADomain) := `**`atan`**`(tanAngle_rad);`
+[`attribute`](attribute "wikilink")<float64>` atanAngle_rad (ADomain) := `**`atan`**`(tanAngle_rad);`
 
 |          |                |      |               |                   |
 |----------|----------------|------|---------------|-------------------|
@@ -37,4 +37,4 @@ type](/value_type "wikilink")
 
 ## see also
 
--   [tan](/tan "wikilink")
+-   [tan](tan "wikilink")

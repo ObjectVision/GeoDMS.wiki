@@ -128,4 +128,4 @@ as ${ \\partial v_{ij} \\over \\partial \\beta_p } = X^p_{ij}$ and \\(
 # example
 
 [logit regression of
-rehousing](/logit_regression_of_rehousing "wikilink").
+rehousing](logit_regression_of_rehousing "wikilink").

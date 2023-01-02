@@ -1,4 +1,4 @@
-*[String functions](/String_functions "wikilink") und(ouble)quote*
+*[String functions](String_functions "wikilink") und(ouble)quote*
 
 ## syntax
 
@@ -7,16 +7,16 @@
 ## definition
 
 undquote(*string_dataitem*) **removes double quotes** from the values of
-[data item](/data_item "wikilink") *string_dataitem*.
+[data item](data_item "wikilink") *string_dataitem*.
 
 ## applies to
 
-[data item](/data_item "wikilink") *string_dataitem* with string [value
-type](/value_type "wikilink")
+[data item](data_item "wikilink") *string_dataitem* with string [value
+type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<string>` undquoteA (ADomain) := `**`undquote`**`(A);`
+[`attribute`](attribute "wikilink")<string>` undquoteA (ADomain) := `**`undquote`**`(A);`
 
 |                      |                        |              |
 |----------------------|------------------------|--------------|
@@ -31,5 +31,5 @@ type](/value_type "wikilink")
 
 ## see also
 
--   [dquote](/dquote "wikilink")
--   [unquote](/unquote "wikilink")
+-   [dquote](dquote "wikilink")
+-   [unquote](unquote "wikilink")

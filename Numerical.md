@@ -13,24 +13,24 @@ Two types of numerical data are distinguished:
 Continuous data represent
 [measurements](https://en.wikipedia.org/wiki/Measurement); their
 possible values cannot be counted and can only be described using
-intervals on the real number line. In the [GeoDMS](/GeoDMS "wikilink")
-float32/float64 [value types](/Value_Type "wikilink") are used for this
+intervals on the real number line. In the [GeoDMS](GeoDMS "wikilink")
+float32/float64 [value types](Value_Type "wikilink") are used for this
 type of data.
 
-It is advised to configure [values units](/values_unit "wikilink") with
-[metric](/metric "wikilink") describing this type of data, for
+It is advised to configure [values units](values_unit "wikilink") with
+[metric](metric "wikilink") describing this type of data, for
 interpreting your data and to prevent illogical calculations
 
 ### discrete
 
 Discrete data represent values that can be counted. The data is usually
 represented by positive integer values. In the
-[GeoDMS](/GeoDMS "wikilink") we mainly use uint32/uint64 [value
-types](/Value_Type "wikilink") for this type of data (if the number of
+[GeoDMS](GeoDMS "wikilink") we mainly use uint32/uint64 [value
+types](Value_Type "wikilink") for this type of data (if the number of
 possible values is small, also uint8 and uint16 [value
-types](/Value_Type "wikilink") can be used).
+types](Value_Type "wikilink") can be used).
 
 Usually the name of the item already describes the type of count but
 also for this type of data it is often useful to configure [values
-units](/values_unit "wikilink") with [metric](/metric "wikilink")
+units](values_unit "wikilink") with [metric](metric "wikilink")
 describing this type of data to prevent illogical calculations.

@@ -4,7 +4,7 @@ permalink: /Smooth_Pycnophylactic_Interpolation/
 ---
 
 Smooth Pycnophylactic Interpolation is a
-[disaggregation](/disaggregation "wikilink") where *z*<sub>*i*</sub>
+[disaggregation](disaggregation "wikilink") where *z*<sub>*i*</sub>
 have minimimal quadratic slopes subject to the Pycnophylactic Principle.
 
 Mathematically: minimize

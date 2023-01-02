@@ -12,12 +12,12 @@ therefore explicitly forbidden, as the value of variable A in such a
 construction is dependent on the progress in the calculation process and
 intermediate results can not easily be requested.
 
-In a [GeoDMS](/GeoDMS "wikilink") configuration each new value for
+In a [GeoDMS](GeoDMS "wikilink") configuration each new value for
 variable A requests a new data item.
 
 ## states
 
-In the [GeoDMS](/GeoDMS "wikilink") a [data item](/data_item "wikilink")
+In the [GeoDMS](GeoDMS "wikilink") a [data item](data_item "wikilink")
 can have one of the following states:
 
 -   **Not Calculated** (not yet calculated or a supplier is not anymore

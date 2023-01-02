@@ -3,7 +3,7 @@ title: Point in ranked polygon
 permalink: /Point_in_ranked_polygon/
 ---
 
-*[Geometric functions](/Geometric_functions "wikilink")
+*[Geometric functions](Geometric_functions "wikilink")
 point_in_ranked_polygon*
 
 ## syntax
@@ -15,15 +15,15 @@ point_in_ranked_polygon*
 
 point_in_ranked_polygon(*point_data_item*, *polygon_data_item*,
 *rank_data_item*) results for each point of the *point_data_item* in a
-[relation](/relation "wikilink") towards the
-[domain](/domain_unit "wikilink") of the *polygon_data_item* **in which
+[relation](relation "wikilink") towards the
+[domain](domain_unit "wikilink") of the *polygon_data_item* **in which
 the point is located**.
 
-The resulting [values unit](/values_unit "wikilink") is the [domain
-unit](/domain_unit "wikilink") of the *polygon_data_item*.
+The resulting [values unit](values_unit "wikilink") is the [domain
+unit](domain_unit "wikilink") of the *polygon_data_item*.
 
 If a point is not located in any polygon, the function results in a
-[null](/null "wikilink") value. If a point is located in multiple
+[null](null "wikilink") value. If a point is located in multiple
 polygons, the function results in the polygon with the lowest
 *rank_data_item* value.
 
@@ -33,17 +33,17 @@ The *rank_data_item* argument is used to make an explicit choice for a
 polygon, if a point is located in multiple polygons. Therefore the rank
 values need to distinguish the different polygons. If a constant is used
 as rank value, the point_in_ranked_polygon results in the same values as
-the [point_in_polygon](/point_in_polygon "wikilink") function.
+the [point_in_polygon](point_in_polygon "wikilink") function.
 
 ## applies to
 
--   a [data item](/data_item "wikilink") *point_data_item* with Point
-    [value type](/value_type "wikilink")
--   a [data item](/data_item "wikilink") *polygon_data_item* with
-    [composition](/composition "wikilink") type polygon and Point [value
-    type](/value_type "wikilink")
--   a [data item](/data_item "wikilink") *rank_data_item* with a uint8,
-    (u)int32, flot32 or float64 [value type](/value_type "wikilink")
+-   a [data item](data_item "wikilink") *point_data_item* with Point
+    [value type](value_type "wikilink")
+-   a [data item](data_item "wikilink") *polygon_data_item* with
+    [composition](composition "wikilink") type polygon and Point [value
+    type](value_type "wikilink")
+-   a [data item](data_item "wikilink") *rank_data_item* with a uint8,
+    (u)int32, flot32 or float64 [value type](value_type "wikilink")
 
 ## since version
 
@@ -51,7 +51,7 @@ the [point_in_polygon](/point_in_polygon "wikilink") function.
 
 ## example
 
-[`attribute`](/attribute "wikilink")<district>` district_rel (ADomain) := `**`point_in_ranked_polygon`**`(Adomain/point, district/geometry, district/rank);`
+[`attribute`](attribute "wikilink")<district>` district_rel (ADomain) := `**`point_in_ranked_polygon`**`(Adomain/point, district/geometry, district/rank);`
 
 |                  |          |                  |
 |------------------|----------|------------------|
@@ -79,5 +79,5 @@ the [point_in_polygon](/point_in_polygon "wikilink") function.
 
 ## see also
 
--   [point_in_polygon](/point_in_polygon "wikilink")
--   [point_in_all_polygons](/point_in_all_polygons "wikilink")
+-   [point_in_polygon](point_in_polygon "wikilink")
+-   [point_in_all_polygons](point_in_all_polygons "wikilink")

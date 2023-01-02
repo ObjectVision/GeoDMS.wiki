@@ -3,7 +3,7 @@ title: Connect info
 permalink: /Connect_info/
 ---
 
-*[Network functions](/Network_functions "wikilink") connect_info*
+*[Network functions](Network_functions "wikilink") connect_info*
 
 ## syntax
 
@@ -13,24 +13,24 @@ permalink: /Connect_info/
 ## definition
 
 The connect_info(*arcs*, *points*) function is used to get
-**information** for each entry in the [domain](/domain_unit "wikilink")
-of attribute *points* on how the [connect](/connect "wikilink") function
+**information** for each entry in the [domain](domain_unit "wikilink")
+of attribute *points* on how the [connect](connect "wikilink") function
 (second variant) results in a **connection** to the attribute *arcs*.
 
-The connect_info has the same [arguments](/argument "wikilink") as the
-[connect](/connect "wikilink") function.
+The connect_info has the same [arguments](argument "wikilink") as the
+[connect](connect "wikilink") function.
 
-The connect_info results in a [container](/container "wikilink") with a
-set of [attributes](/attribute "wikilink") for the same [domain
-unit](/domain_unit "wikilink") as the *points*.
+The connect_info results in a [container](container "wikilink") with a
+set of [attributes](attribute "wikilink") for the same [domain
+unit](domain_unit "wikilink") as the *points*.
 
-The result contains the following [attributes](/attribute "wikilink"):
+The result contains the following [attributes](attribute "wikilink"):
 
 -   dist: the distance between the point from the *points* and the
     CutPoint on the arc/polygon outline from the *arcs*;
--   ArcID: the [relation](/relation "wikilink") for each entry of the
-    [domain unit](/domain_unit "wikilink") of the *points* to the
-    connected arc of the *arcs* [domain unit](/domain_unit "wikilink");
+-   ArcID: the [relation](relation "wikilink") for each entry of the
+    [domain unit](domain_unit "wikilink") of the *points* to the
+    connected arc of the *arcs* [domain unit](domain_unit "wikilink");
 -   CutPoint: The coordinate of the connection point on the arcs;
 -   InArc: true if the CutPoint is not the first or last point
 -   InSegm, true if the CutPoint is not an (intermediate or final) point
@@ -41,27 +41,27 @@ The result contains the following [attributes](/attribute "wikilink"):
 ## description
 
 The *arcs* should contain unique geometries. Use the
-[unique](/unique "wikilink") function to make a [domain
-unit](/domain_unit "wikilink") with unique geometries.
+[unique](unique "wikilink") function to make a [domain
+unit](domain_unit "wikilink") with unique geometries.
 
 ## applies to
 
--   [data items](/data_item "wikilink") *arcs* and *points* with fpoint
-    or dpoint [value type](/value_type "wikilink")
--   [data item](/data_item "wikilink") *arcs* with
-    [composition](/composition "wikilink") type arc or polygon. Be ware,
+-   [data items](data_item "wikilink") *arcs* and *points* with fpoint
+    or dpoint [value type](value_type "wikilink")
+-   [data item](data_item "wikilink") *arcs* with
+    [composition](composition "wikilink") type arc or polygon. Be ware,
     if you connect points to polygons, use a [split
-    polygon](/split_polygon "wikilink") to avoid connecting to segments
+    polygon](split_polygon "wikilink") to avoid connecting to segments
     that separate different rings (lakes or islands) in a polygon.
 
 ## conditions
 
-The [values type](/value_type "wikilink") of *arcs* and *points* must
+The [values type](value_type "wikilink") of *arcs* and *points* must
 match.
 
 ## example
 
-[`container`](/container "wikilink")` location2road := `**`connect_info`**`(road/geometry, location/geometry);`
+[`container`](container "wikilink")` location2road := `**`connect_info`**`(road/geometry, location/geometry);`
 
 |                                                       |
 |-------------------------------------------------------|
@@ -102,6 +102,6 @@ match.
 
 ## see also
 
--   [connect](/connect "wikilink")
--   [connect_info_eq](/connect_info_eq "wikilink")
--   [connect_info_ne](/connect_info_ne "wikilink")
+-   [connect](connect "wikilink")
+-   [connect_info_eq](connect_info_eq "wikilink")
+-   [connect_info_ne](connect_info_ne "wikilink")

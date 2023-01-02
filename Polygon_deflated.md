@@ -3,10 +3,10 @@ title: Polygon deflated
 permalink: /Polygon_deflated/
 ---
 
-*[Geometric functions](/Geometric_functions "wikilink") polygon
+*[Geometric functions](Geometric_functions "wikilink") polygon
 deflated*
 
-[left](/File:Deflate_new_w300.png "wikilink")
+[left](File:Deflate_new_w300.png "wikilink")
 
 ## syntax
 
@@ -33,20 +33,20 @@ For these deflations the [Minkowski sum
 method](https://www.boost.org/doc/libs/1_51_0/libs/polygon/doc/gtl_minkowski_tutorial.htm)
 is used.
 
-The *deflatesize* [parameter](/parameter "wikilink") indicates with how
+The *deflatesize* [parameter](parameter "wikilink") indicates with how
 many units in the coordinate system used the original polygon is
 deflated.
 
 ## applies to
 
--   [attribute](/attribute "wikilink") *polygon_data_item* and with an
-    ipoint or spoint [value type](/value_type "wikilink").
--   [parameter](/parameter "wikilink") *deflatesize* with float64 [value
-    type](/value_type "wikilink").
+-   [attribute](attribute "wikilink") *polygon_data_item* and with an
+    ipoint or spoint [value type](value_type "wikilink").
+-   [parameter](parameter "wikilink") *deflatesize* with float64 [value
+    type](value_type "wikilink").
 
 ## conditions
 
-1.  The [composition](/composition "wikilink") type of the
+1.  The [composition](composition "wikilink") type of the
     *polygon_data_item* needs to be polygon.
 2.  The order of the points in the *polygon_data_item* needs to be
     clockwise for exterior bounds and counter clockwise for holes in
@@ -72,26 +72,26 @@ sufficient).
 
 ## examples
 
-[`attribute`](/attribute "wikilink")<ipoint>` building_deflated_4D75 (polygon, source/bld) := `**`polygon_d4D`**`(bld/border, 75);`
+[`attribute`](attribute "wikilink")<ipoint>` building_deflated_4D75 (polygon, source/bld) := `**`polygon_d4D`**`(bld/border, 75);`
 <span style="color:#008800">`// deflates building borders with 75 units in the coordinate system `
 `// angles are rounded off with 4 points per angle`
 `// deflates using a diagonal kernel (diamond shaped).`</span>
 
-[`attribute`](/attribute "wikilink")<ipoint>` building_deflated_i_8D75 (polygon, source/bld) := `**`polygon_d8D`**`(bld/border, 75);`
+[`attribute`](attribute "wikilink")<ipoint>` building_deflated_i_8D75 (polygon, source/bld) := `**`polygon_d8D`**`(bld/border, 75);`
 <span style="color:#008800">`// deflates building borders with 75 units in the coordinate system`
 `// angles are rounded off with 8 points per angle. `
 `// deflates using a diagonal kernel (diamond shaped).`</span>
 
-[`attribute`](/attribute "wikilink")<ipoint>` building_deflated_i_16D75 (polygon, source/bld) := `**`polygon_d16D`**`(bld/border, 75); `
+[`attribute`](attribute "wikilink")<ipoint>` building_deflated_i_16D75 (polygon, source/bld) := `**`polygon_d16D`**`(bld/border, 75); `
 <span style="color:#008800">` // deflates building borders with 75 units in the coordinate system`
 `// angles are rounded off with 16 points per angle.`
 `// deflates using a diagonal kernel (diamond shaped).`</span>
 
-[`attribute`](/attribute "wikilink")<ipoint>` building_deflated_4HV75(polygon, source/bld) := `**`polygon_d4HV`**`(bld/border, 75d); `
+[`attribute`](attribute "wikilink")<ipoint>` building_deflated_4HV75(polygon, source/bld) := `**`polygon_d4HV`**`(bld/border, 75d); `
 <span style="color:#008800">`// deflates building borders with 75 units in the coordinate system`
 `// angles are rounded off with 4 points per angle `
 `// deflates using a horizonal-vertical kernel (square shaped).`</span>
 
 ## see also
 
--   [bg_buffer_multi_polygon](/bg_buffer_multi_polygon "wikilink")
+-   [bg_buffer_multi_polygon](bg_buffer_multi_polygon "wikilink")

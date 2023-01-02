@@ -1,4 +1,4 @@
-The [GeoDMS](/GeoDMS "wikilink") software is tested on multiple aspects
+The [GeoDMS](GeoDMS "wikilink") software is tested on multiple aspects
 (partly planned in the future):
 
 ## performance/expected results

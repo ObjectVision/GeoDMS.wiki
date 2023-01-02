@@ -3,9 +3,9 @@ title: Function:discrete alloc
 permalink: /Function:discrete_alloc/
 ---
 
-The discrete_alloc [function](/Operators_and_functions "wikilink") is
+The discrete_alloc [function](Operators_and_functions "wikilink") is
 used to let the GeoDms to [Discrete
-Allocation](/Discrete_Allocation "wikilink").
+Allocation](Discrete_Allocation "wikilink").
 
 See also: [Discrete_alloc in operators & Functions of the GeoDms
 modellers
@@ -14,7 +14,7 @@ reference](http://www.objectvision.nl/geodms/operators-a-functions/allocation)
 # arguments(S, AR)
 
 1.  typeNames: LUT->String
-2.  LandUnitDomain: [Domain Unit](/Domain_unit "wikilink")
+2.  LandUnitDomain: [Domain Unit](Domain_unit "wikilink")
 3.  suitabilityMaps: container of LandUnitDomain->S for each LUT
 4.  partitionings: LUT->Partitioning
 5.  partitioningNames: Partitioning->String
@@ -25,28 +25,28 @@ reference](http://www.objectvision.nl/geodms/operators-a-functions/allocation)
     LUT
 9.  maxClaims: container of Partitioning\[LUT\] -> claim_type for each
     LUT
-10. [threshold](/threshold "wikilink"): ->S
+10. [threshold](threshold "wikilink"): ->S
 11. feasibleSolution: arbitrary container for possible future use
 
 ## typeNames
 
 The typeNames is an attribute that provides a name for each [Land Use
-Type](/Land_Use_Type "wikilink").
+Type](Land_Use_Type "wikilink").
 
 ## LandUnitDomain
 
 This \[Domain Unit\]\] defines the set of [Land
-Units](/Land_Unit "wikilink"). It can be of any value type but usually
-defines a [Grid Domain](/Grid_Domain "wikilink").
+Units](Land_Unit "wikilink"). It can be of any value type but usually
+defines a [Grid Domain](Grid_Domain "wikilink").
 
 ## suitabilityMaps
 
-The suitabilityMaps must be a [container](/container "wikilink") that
-contains an [attribute](/attribute "wikilink") for each [Land Use
-Type](/Land_Use_Type "wikilink") that provides a
-[Suitability](/Suitability "wikilink") for that [Land Use
-Type](/Land_Use_Type "wikilink") for each [Land
-Unit](/Land_Unit "wikilink"). Suitabilities are denoted as Int32 values.
+The suitabilityMaps must be a [container](container "wikilink") that
+contains an [attribute](attribute "wikilink") for each [Land Use
+Type](Land_Use_Type "wikilink") that provides a
+[Suitability](Suitability "wikilink") for that [Land Use
+Type](Land_Use_Type "wikilink") for each [Land
+Unit](Land_Unit "wikilink"). Suitabilities are denoted as Int32 values.
 
 ## partitionings
 
@@ -57,7 +57,7 @@ an attribute that maps each Partitioning to a partitioning name such as
 
 ## AtomicRegions
 
-The AtomicRegions is a [Domain Unit](/Domain_unit "wikilink") of type AR
+The AtomicRegions is a [Domain Unit](Domain_unit "wikilink") of type AR
 (UInt16 or UInt8) that defined the set of atomic regions. It contains
 attributes that for each Partitioning that define to which region each
 atomic region belongs for that Partitioning.
@@ -80,7 +80,7 @@ The threshold is a Int32 value that defines the minimum suitability
 value that a land use type should have to get allocated. A higher
 threshold allows less land use types to get allocated which can result
 to no feasible solution remains even when the
-[FeasibilityTest](/FeasibilityTest "wikilink") succeeded. A value of
+[FeasibilityTest](FeasibilityTest "wikilink") succeeded. A value of
 <null> allows any Suitability.
 
 # result
@@ -88,7 +88,7 @@ to no feasible solution remains even when the
 The result of the discrete_alloc function is a container with:
 
 -   attribute<LandUseType> landuse(domain) an attribute that give per
-    land unit the resulting [land use type](/Land_Use_Type "wikilink")
+    land unit the resulting [land use type](Land_Use_Type "wikilink")
 -   parameter<Sring> status: a text that
 -   parameter<bool> statusFlag.
 -   container shadow_prices: a container with for each LandUseType an
@@ -125,7 +125,7 @@ generated (without violating any claim or threshold).
 ## total_allocated
 
 The total_allocated container presents a counting of the allocation
-results per [Land Use Type](/Land_Use_Type "wikilink") per corresponding
+results per [Land Use Type](Land_Use_Type "wikilink") per corresponding
 claim region.
 
 This is similar to what can be produced with
@@ -181,7 +181,7 @@ the optimization problem when X_ij are allowed to have any real value
 between 0 and 1.
 
 The discrete_alloc uses [virtual
-perturbation](/virtual_perturbation "wikilink"), also known as
+perturbation](virtual_perturbation "wikilink"), also known as
 [(Simulation of simplicity: a technique to cope with degenerate cases in
 geometric algorithms, Edelsburnner et
 oth)](http://arxiv.org/PS_cache/math/pdf/9410/9410209v1.pdf) to decide
@@ -314,7 +314,7 @@ more fragmentation cancel the advantage of less memory reservation.
 ## support for tiled data
 
 The discrete_alloc function supports the domain of the suitabilityMaps
-and atomicRegionMap to be tiled ([aka](/aka "wikilink") segmented) by
+and atomicRegionMap to be tiled ([aka](aka "wikilink") segmented) by
 processing subsets of subsequent tiles as scaled versions of the total
 allocation where the allocations of the tiles before the current are
 frozen. So the processing of each tile only considers alternatives for
@@ -322,9 +322,9 @@ UpdateSplitterDown within that tile. This starts with only the first
 tile (aka tile 0), then the second tile (aka tile 1) with claims scaled
 to the number of land units of both tiles minus what has already been
 allocated in the first tile, etc. This we call the [Tile By Tile
-Heuristic](/Tile_By_Tile_Heuristic "wikilink").
+Heuristic](Tile_By_Tile_Heuristic "wikilink").
 
 With an unfortunate permutation of the domain, this can result in
 choices in the first tile(s) that are not optimal or even results in an
-[Infeasible Solution](/Infeasible_Solution "wikilink") when taking the
+[Infeasible Solution](Infeasible_Solution "wikilink") when taking the
 alternatives of later tiles into account.

@@ -3,7 +3,7 @@ title: Dijkstra general
 permalink: /Dijkstra_general/
 ---
 
-*[Network functions](/Network_functions "wikilink") dijkstra general*
+*[Network functions](Network_functions "wikilink") dijkstra general*
 
 ## dijkstra algorithm
 
@@ -16,12 +16,12 @@ of [nodes](https://en.wikipedia.org/wiki/Vertex_(graph_theory)) and
 with given link-impedance for each combination of given origins and
 destinations.
 
-[<File:Dijkstra> Animation.gif](/File:Dijkstra_Animation.gif "wikilink")
+[<File:Dijkstra> Animation.gif](File:Dijkstra_Animation.gif "wikilink")
 
 ## dijkstra functions in the GeoDMS
 
-In the [GeoDMS](/GeoDMS "wikilink") a [family of
-functions](/Dijkstra_functions "wikilink") is implemented using this
+In the [GeoDMS](GeoDMS "wikilink") a [family of
+functions](Dijkstra_functions "wikilink") is implemented using this
 algorithm to find the minimum impedance in a
 [network/graph](https://en.wikipedia.org/wiki/Graph_(abstract_data_type)).
 
@@ -54,12 +54,12 @@ some initialization time proportional to the size of the network).
 
 ## see also
 
--   [dijkstra key entities](/dijkstra_key_entities "wikilink")
--   [dijkstra functions](/dijkstra_functions "wikilink")
--   [dijkstra options](/dijkstra_options "wikilink")
--   [dijkstra warning](/dijkstra_warning "wikilink")
+-   [dijkstra key entities](dijkstra_key_entities "wikilink")
+-   [dijkstra functions](dijkstra_functions "wikilink")
+-   [dijkstra options](dijkstra_options "wikilink")
+-   [dijkstra warning](dijkstra_warning "wikilink")
 -   [dijkstra interaction
-    potential](/dijkstra_interaction_potential "wikilink")
--   [dijkstra additional](/dijkstra_additional "wikilink")
--   [dijkstra future](/dijkstra_future "wikilink")
--   [dijkstra links](/dijkstra_links "wikilink")
+    potential](dijkstra_interaction_potential "wikilink")
+-   [dijkstra additional](dijkstra_additional "wikilink")
+-   [dijkstra future](dijkstra_future "wikilink")
+-   [dijkstra links](dijkstra_links "wikilink")

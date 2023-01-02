@@ -3,18 +3,18 @@ title: Land Use Types
 permalink: /Land_Use_Types/
 ---
 
-[Land use](/Land_Use "wikilink") of each [land
-unit](/Land_Unit "wikilink") is usually classified into a limited set of
+[Land use](Land_Use "wikilink") of each [land
+unit](Land_Unit "wikilink") is usually classified into a limited set of
 Land Use Types.
 
-An example of a [land use](/Land_Use "wikilink") Classifications is the
+An example of a [land use](Land_Use "wikilink") Classifications is the
 ggModel classification, as derived from the LUMOS database l[and
-use](/Land_Use "wikilink") class definitions.
+use](Land_Use "wikilink") class definitions.
 
 ## ggModel types
 
 The ggModel Classification has 18 [Endogenous Land Use
-Types](/Endogenous_Land_Use_Types "wikilink"):
+Types](Endogenous_Land_Use_Types "wikilink"):
 
 | Id  | Type                 |
 |-----|----------------------|
@@ -37,7 +37,7 @@ Types](/Endogenous_Land_Use_Types "wikilink"):
 | 16  | agr_boomgaard        |
 | 17  | agr_kwekerij         |
 
-and 10 [Exogenous Land Use Types](/Exogenous_Land_Use_Types "wikilink"):
+and 10 [Exogenous Land Use Types](Exogenous_Land_Use_Types "wikilink"):
 
 | Id  | Type                 |
 |-----|----------------------|

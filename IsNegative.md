@@ -1,4 +1,4 @@
-*[Predicates functions](/Predicates_functions "wikilink") IsNegative*
+*[Predicates functions](Predicates_functions "wikilink") IsNegative*
 
 ## syntax
 
@@ -6,18 +6,18 @@
 
 ## definition
 
-IsNegative(*a*) results in a boolean [data item](/data_item "wikilink")
+IsNegative(*a*) results in a boolean [data item](data_item "wikilink")
 with values **True for negative and False for postive and zero values**
-of [data item](/data_item "wikilink") *a*.
+of [data item](data_item "wikilink") *a*.
 
 ## applies to
 
--   [data item](/data_item "wikilink") with Numeric [value
-    type](/value_type "wikilink")
+-   [data item](data_item "wikilink") with Numeric [value
+    type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<bool>` IsNegative (ADomain) := `**`IsNegative`**`(A);`
+[`attribute`](attribute "wikilink")<bool>` IsNegative (ADomain) := `**`IsNegative`**`(A);`
 
 |            |           |                 |
 |------------|-----------|-----------------|
@@ -32,5 +32,5 @@ of [data item](/data_item "wikilink") *a*.
 
 ## see also
 
--   [IsPositive](/IsPositive "wikilink")
--   [IsZero](/IsZero "wikilink")
+-   [IsPositive](IsPositive "wikilink")
+-   [IsZero](IsZero "wikilink")

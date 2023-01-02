@@ -1,32 +1,32 @@
 ## NameSpace
 
-[Tree items](/Tree_item "wikilink") often refer to other [tree
-items](/Tree_item "wikilink"), in defining [units](/unit "wikilink"),
-[expressions](/expression "wikilink") or other
-[properties](/property "wikilink"). References to other items are
+[Tree items](Tree_item "wikilink") often refer to other [tree
+items](Tree_item "wikilink"), in defining [units](unit "wikilink"),
+[expressions](expression "wikilink") or other
+[properties](property "wikilink"). References to other items are
 configured by name. The referred name means the direct name of the
 configured item and the relevant parent item names. Which [parent items
-names](/parent_item "wikilink") need to be configured in a reference, is
+names](parent_item "wikilink") need to be configured in a reference, is
 depending on the location of the tree item referring to the other items.
 
 If an item is configured in the same context (same [parent
-item](/parent_item "wikilink")) as it's referred items, the reference
+item](parent_item "wikilink")) as it's referred items, the reference
 can be configured with only the direct name (no [parent
-item](/parent_item "wikilink") name has to be configured). This also
-applies to the direct [subitems](/subitem "wikilink") of each of the
+item](parent_item "wikilink") name has to be configured). This also
+applies to the direct [subitems](subitem "wikilink") of each of the
 parents of the item. For items in other branches parent items need to be
 added to your reference.
 
 ## search path
 
-Within the [GeoDMS](/GeoDMS "wikilink") items are found in a their
+Within the [GeoDMS](GeoDMS "wikilink") items are found in a their
 search path. This path starts in the context of the configured item
 containing the reference. If the referred item is not found in this
 context, the parent level of this item is searched, until the root level
 is reached.
 
 Items configured in side branches are not part of this search path. The
-[GeoDMS](/GeoDMS "wikilink") needs to be informed about the side
+[GeoDMS](GeoDMS "wikilink") needs to be informed about the side
 branches in which the requested items occur. This can be done by
 specifying this branche information in the name of the referred items.
 The relevant parent item names need to be added to the name of the
@@ -35,40 +35,40 @@ of the search path.
 
 Another way of indicating that a branche, not being a part of the search
 path, need to be searched for items is by configuring the
-[Using](/Using "wikilink") property,
+[Using](Using "wikilink") property,
 
 ## example
 
 Assume the following configuration:
 
-[`container`](/container "wikilink")` LandUseScanner`
+[`container`](container "wikilink")` LandUseScanner`
 `{`
-`   `[`container`](/container "wikilink")` Units`
+`   `[`container`](container "wikilink")` Units`
 `   {`
-`       `[`unit`](/unit "wikilink")<float32>` m   := BaseUnit('m', float32) , label = "meter";`
-`       `[`unit`](/unit "wikilink")<float32>` km2 := 1000.0 * m             , label = "kilometer";`
-`       `[`unit`](/unit "wikilink")<float32>` s   := BaseUnit('s', float32) , label = "second";  `
-`       `[`container`](/container "wikilink")` speed`
+`       `[`unit`](unit "wikilink")<float32>` m   := BaseUnit('m', float32) , label = "meter";`
+`       `[`unit`](unit "wikilink")<float32>` km2 := 1000.0 * m             , label = "kilometer";`
+`       `[`unit`](unit "wikilink")<float32>` s   := BaseUnit('s', float32) , label = "second";  `
+`       `[`container`](container "wikilink")` speed`
 `       {`
-`           `[`unit`](/unit "wikilink")<float32>` m_per_s := m / s, label = "meter per second";`
+`           `[`unit`](unit "wikilink")<float32>` m_per_s := m / s, label = "meter per second";`
 `       }  `
 `   }`
-`   `[`container`](/container "wikilink")` Calc`
+`   `[`container`](container "wikilink")` Calc`
 `   {`
-`       `[`parameter`](/parameter "wikilink")<Units/m>` dist := 10[Units/m];`
-`       `[`container`](/container "wikilink")` speed`
+`       `[`parameter`](parameter "wikilink")<Units/m>` dist := 10[Units/m];`
+`       `[`container`](container "wikilink")` speed`
 `       {`
-`          `[`parameter`](/parameter "wikilink")<Units/m>`             dist    := 50[Units/m];`
-`          `[`parameter`](/parameter "wikilink")<Units/s>`             period  :=  5[Units/s];`
-`          `[`parameter`](/parameter "wikilink")<Units/speed/m_per_s>` speed50 := dist / Period;`
-`          `[`parameter`](/parameter "wikilink")<Units/speed/m_per_s>` speed10 := Calc/dist / Period;`
+`          `[`parameter`](parameter "wikilink")<Units/m>`             dist    := 50[Units/m];`
+`          `[`parameter`](parameter "wikilink")<Units/s>`             period  :=  5[Units/s];`
+`          `[`parameter`](parameter "wikilink")<Units/speed/m_per_s>` speed50 := dist / Period;`
+`          `[`parameter`](parameter "wikilink")<Units/speed/m_per_s>` speed10 := Calc/dist / Period;`
 `       }`
 `    }`
 `}`
 
 This example contains multiple references. The following examples can be
 derived from this script to illustrate the NameSpace concept of the
-[GeoDMS](/GeoDMS "wikilink"):
+[GeoDMS](GeoDMS "wikilink"):
 
 **1. Same Container** The *km* (Kilometer) unit in the *Units* container
 contains a reference (within the expression) to the *m* (Meter)

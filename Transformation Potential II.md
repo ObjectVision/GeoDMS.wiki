@@ -6,7 +6,7 @@ permalink: /Transformation_Potential_II/
 Transformatie Potentie II is een PBL project waarin de potentie van
 binnenstedelijke transformaties, met name tbv meer woningen, zullen
 worden verkend. Op deze pagina wordt verkend in hoeverre de modelopzet
-en implementatie van [Ruimtescanner L](/Ruimtescanner_L "wikilink") kan
+en implementatie van [Ruimtescanner L](Ruimtescanner_L "wikilink") kan
 worden ingezet en waar er aanpassingen nodig zijn.
 
 Randvoorwaarden zijn: betaalbaarheid op basis van huidige marktprijzen,
@@ -17,7 +17,7 @@ aanbod bij huidige prijzen, zouden de prijzen kunnen zakken.
 Op een aantal specifieke vragen in de agenda mail van Bart dd.
 23-04-2018 zal hier nader worden in gegaan. Voor een definitie van de
 gebruikte symbolen en afkortingen, zie [Ruimtescanner L in
-formules](/Ruimtescanner_L_in_formules "wikilink")
+formules](Ruimtescanner_L_in_formules "wikilink")
 
 # Bouwen buiten de stad
 
@@ -48,7 +48,7 @@ $\\sideset{^{ab}_t}{_i}w$ **NIEUW ELEMENT**; exogene data, af te
 leiden uit WOZ en kennis over actor voorkeuren.
 
 Deze restrictie is additioneel aan de Constraints die bij [Ruimtescanner
-L constraints](/Ruimtescanner_L_in_formules#constraints "wikilink") zijn
+L constraints](Ruimtescanner_L_in_formules#constraints "wikilink") zijn
 vermeld.
 
 ## vergelijking met ClueMondo
@@ -208,7 +208,7 @@ de WOZ waarde ook een rol. Extra schaarste kan zo tot een verlaging van
 de sociale huurvoorraad leiden.
 
 Een lastig probleem is de [<https://nl.wikipedia.org/wiki/Hysterese>
-Hysterese](/https://nl.wikipedia.org/wiki/Hysterese_Hysterese "wikilink")
+Hysterese](https://nl.wikipedia.org/wiki/Hysterese_Hysterese "wikilink")
 of pad-afhankelijkheid van de matching van huishoudens aan woningen.
 Wegens verhuiskosten en huurbescherming zullen bij veranderde
 omstandigheden (schaarste, inkomen, huishoudenssamenstelling) niet

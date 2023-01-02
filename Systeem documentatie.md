@@ -4,4 +4,4 @@ permalink: /Systeem_documentatie/
 ---
 
 1.  REDIRECT [RSLight:Systeem
-    documentatie](/RSLight:Systeem_documentatie "wikilink")
+    documentatie](RSLight:Systeem_documentatie "wikilink")

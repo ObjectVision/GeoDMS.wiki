@@ -1,4 +1,4 @@
-*[Relational functions](/Relational_functions "wikilink") rlookup*
+*[Relational functions](Relational_functions "wikilink") rlookup*
 
 ## syntax
 
@@ -7,49 +7,49 @@
 ## definition
 
 rlookup(*foreign_key*, *primary_key*) results in a
-**[relation](/relation "wikilink") from the
-[domain](/domain_unit "wikilink") of the *foreign_key*
-[argument](/argument "wikilink") towards the
-[domain](/domain_unit "wikilink") of the *primary key*
-[argument](/argument "wikilink")** .
+**[relation](relation "wikilink") from the
+[domain](domain_unit "wikilink") of the *foreign_key*
+[argument](argument "wikilink") towards the
+[domain](domain_unit "wikilink") of the *primary key*
+[argument](argument "wikilink")** .
 
 ## applies to
 
--   *foreign_key*: an [attribute](/attribute "wikilink") which can serve
+-   *foreign_key*: an [attribute](attribute "wikilink") which can serve
     as [primary key](https://en.wikipedia.org/wiki/Primary_key) for the
-    [domain](/domain_unit "wikilink") of the *primary_key*
-    [argument](/argument "wikilink"), e.g. a region code.
--   *primary_key*: an [attribute](/attribute "wikilink") which can serve
+    [domain](domain_unit "wikilink") of the *primary_key*
+    [argument](argument "wikilink"), e.g. a region code.
+-   *primary_key*: an [attribute](attribute "wikilink") which can serve
     as [primary key](https://en.wikipedia.org/wiki/Primary_key) for it's
-    own [domain](/domain_unit "wikilink") and with the the same [values
-    unit](/values_unit "wikilink") as the *foreign_key*
-    [attribute](/attribute "wikilink").
+    own [domain](domain_unit "wikilink") and with the the same [values
+    unit](values_unit "wikilink") as the *foreign_key*
+    [attribute](attribute "wikilink").
 
 ## description
 
-We advise that the second [argument](/argument "wikilink") can be used
+We advise that the second [argument](argument "wikilink") can be used
 as [primary key](https://en.wikipedia.org/wiki/Primary_key) for the
-[domain unit](/domain_unit "wikilink") of this
-[argument](/argument "wikilink").
+[domain unit](domain_unit "wikilink") of this
+[argument](argument "wikilink").
 
 If multiple instances of the second argument occur, the resulting value
-will be the first [index number](/index_numbers "wikilink") found.
+will be the first [index number](index_numbers "wikilink") found.
 
 ## applies to
 
--   [attributes](/attribute "wikilink") *foreign_key* and *primary_key*
+-   [attributes](attribute "wikilink") *foreign_key* and *primary_key*
     with Numeric, Point, uint2, unit4, bool or string [value
-    type](/value_type "wikilink")
+    type](value_type "wikilink")
 
 ## conditions
 
-The [values unit](/values_unit "wikilink") of the
-[arguments](/argument "wikilink") *foreign_key* and *primary_key* must
+The [values unit](values_unit "wikilink") of the
+[arguments](argument "wikilink") *foreign_key* and *primary_key* must
 match.
 
 ## example
 
-[`attribute`](/attribute "wikilink")<Region>` Region_rel (City) := `**`rlookup`**`(City/RegionCode, Region/RegionCode);`
+[`attribute`](attribute "wikilink")<Region>` Region_rel (City) := `**`rlookup`**`(City/RegionCode, Region/RegionCode);`
 
 |                 |          |                |
 |-----------------|----------|----------------|

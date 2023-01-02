@@ -12,18 +12,18 @@ en OpenStreetMap.
 
 Dit biedt veel mogelijkheden voor nieuwe toepassingen tegen lage kosten.
 
-[left](/File:Nl_open_data.png "wikilink")
+[left](File:Nl_open_data.png "wikilink")
 
 Wij hebben ervaring met de volgende open data bronnen:
 
-\- [BAG](/BAG "wikilink"): Basis Registratie Adressen en Gebouwen
+\- [BAG](BAG "wikilink"): Basis Registratie Adressen en Gebouwen
 
-\- [OSM](/OSM "wikilink"): Open Street Map
+\- [OSM](OSM "wikilink"): Open Street Map
 
-\- [NWB](/NWB "wikilink"): Nationaal Wegen Bestand
+\- [NWB](NWB "wikilink"): Nationaal Wegen Bestand
 
-\- [BRT](/BRT "wikilink"): Basis Registratie Topografie
+\- [BRT](BRT "wikilink"): Basis Registratie Topografie
 
-\- [BRK](/BRK "wikilink"): Basis Registratie Kadaster
+\- [BRK](BRK "wikilink"): Basis Registratie Kadaster
 
-\- [AHN](/AHN "wikilink"): Actueel Hoogtebestand Nederland
+\- [AHN](AHN "wikilink"): Actueel Hoogtebestand Nederland

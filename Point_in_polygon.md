@@ -3,7 +3,7 @@ title: Point in polygon
 permalink: /Point_in_polygon/
 ---
 
-*[Geometric functions](/Geometric_functions "wikilink")
+*[Geometric functions](Geometric_functions "wikilink")
 point_in_polygon*
 
 ## syntax
@@ -14,42 +14,42 @@ point_in_polygon*
 
 point_in_polygon(*point_data_item*, *polygon_data_item*) results for
 each point of the *point_data_item* in a
-[relation](/relation "wikilink") towards the
-[domain](/domain_unit "wikilink") of the *polygon_data_item* **in which
+[relation](relation "wikilink") towards the
+[domain](domain_unit "wikilink") of the *polygon_data_item* **in which
 the point is located**.
 
-The resulting [values unit](/values_unit "wikilink") is the [domain
-unit](/domain_unit "wikilink") of the *polygon_data_item*.
+The resulting [values unit](values_unit "wikilink") is the [domain
+unit](domain_unit "wikilink") of the *polygon_data_item*.
 
 If a point is not located in any polygon, the function results in a
-[null](/null "wikilink") value. If a point is located in multiple
+[null](null "wikilink") value. If a point is located in multiple
 polygons, the function results in the 'first'
-[relation](/relation "wikilink") found. As the function uses a tile
+[relation](relation "wikilink") found. As the function uses a tile
 specific spatial index, the concept of what is first is dependent on the
 tile division. With the same tile division, the function is
 deterministic, but if the tile division is changed this can influence
 the results of this point_in_polygon function. If you want to explicitly
 configure the ranking of the polygons in these cases, use the
-[point_in_ranked_polygon](/point_in_ranked_polygon "wikilink") function.
+[point_in_ranked_polygon](point_in_ranked_polygon "wikilink") function.
 
 ## description
 
 The point_in_polygon function was used in earlier versions of the
-[GeoDMS](/GeoDMS "wikilink") to rasterize polygon data. Since version
-6.025, it is advised to use the [poly2grid](/poly2grid "wikilink")
+[GeoDMS](GeoDMS "wikilink") to rasterize polygon data. Since version
+6.025, it is advised to use the [poly2grid](poly2grid "wikilink")
 function for this purpose.
 
 ## applies to
 
--   a [data item](/data_item "wikilink") *point_data_item* with Point
-    [value type](/value_type "wikilink")
--   a [data item](/data_item "wikilink") *polygon_data_item* with
-    [composition](/composition "wikilink") type polygon and Point [value
-    type](/value_type "wikilink")
+-   a [data item](data_item "wikilink") *point_data_item* with Point
+    [value type](value_type "wikilink")
+-   a [data item](data_item "wikilink") *polygon_data_item* with
+    [composition](composition "wikilink") type polygon and Point [value
+    type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<district>` district_rel (ADomain) := `**`point_in_polygon`**`(Adomain/point, district/geometry);`
+[`attribute`](attribute "wikilink")<district>` district_rel (ADomain) := `**`point_in_polygon`**`(Adomain/point, district/geometry);`
 
 |                  |          |                  |
 |------------------|----------|------------------|
@@ -77,5 +77,5 @@ function for this purpose.
 
 ## see also
 
--   [point_in_ranked_polygon](/point_in_ranked_polygon "wikilink")
--   [point_in_all_polygons](/point_in_all_polygons "wikilink")
+-   [point_in_ranked_polygon](point_in_ranked_polygon "wikilink")
+-   [point_in_all_polygons](point_in_all_polygons "wikilink")

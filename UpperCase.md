@@ -1,4 +1,4 @@
-*[String functions](/String_functions "wikilink") UpperCase*
+*[String functions](String_functions "wikilink") UpperCase*
 
 ## syntax
 
@@ -7,12 +7,12 @@
 ## definition
 
 UpperCase(*string_dataitem*) translates all lowercase characters of
-[data item](/data_item "wikilink") *string_dataitem* to **uppercases**.
+[data item](data_item "wikilink") *string_dataitem* to **uppercases**.
 
 ## applies to
 
-[data item](/data_item "wikilink") *string_dataitem* with string [value
-type](/value_type "wikilink")
+[data item](data_item "wikilink") *string_dataitem* with string [value
+type](value_type "wikilink")
 
 ## since version
 
@@ -20,7 +20,7 @@ type](/value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<string>` UpperCaseA (ADomain) := `**`UpperCase`**`(A); `
+[`attribute`](attribute "wikilink")<string>` UpperCaseA (ADomain) := `**`UpperCase`**`(A); `
 
 |                    |                        |                |
 |--------------------|------------------------|----------------|
@@ -35,4 +35,4 @@ type](/value_type "wikilink")
 
 ## see also
 
--   [LowerCase](/LowerCase "wikilink")
+-   [LowerCase](LowerCase "wikilink")

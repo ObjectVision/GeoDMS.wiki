@@ -1,4 +1,4 @@
-*[String functions](/String_functions "wikilink") AsDataString*
+*[String functions](String_functions "wikilink") AsDataString*
 
 ## syntax
 
@@ -7,17 +7,17 @@
 ## definition
 
 -   AsDataString(*string_dataitem*) results in a string
-    [parameter](/parameter "wikilink") with **all values** of
+    [parameter](parameter "wikilink") with **all values** of
     *string_dataitem*, **comma delimited** and **single quoted**.
 
 ## applies to
 
--   [data item](/data_item "wikilink") *string_dataitem* with string
-    [value type](/value_type "wikilink")
+-   [data item](data_item "wikilink") *string_dataitem* with string
+    [value type](value_type "wikilink")
 
 ## example
 
-[`parameter`](/parameter "wikilink")<string>` CityListParam := `**`AsDataString`**`(City/Name);  result = 'Groningen,Delfzijl,Winschoten,Leeuwarden,Dokkum,Bolsward,Emmen,Assen,Hoogeveen' `
+[`parameter`](parameter "wikilink")<string>` CityListParam := `**`AsDataString`**`(City/Name);  result = 'Groningen,Delfzijl,Winschoten,Leeuwarden,Dokkum,Bolsward,Emmen,Assen,Hoogeveen' `
 
 |              |               |
 |--------------|---------------|
@@ -36,6 +36,6 @@
 
 ## see also
 
--   [AsList](/AsList "wikilink")
--   [AsExprList](/AsExprList "wikilink")
--   [AsItemList](/AsItemList "wikilink")
+-   [AsList](AsList "wikilink")
+-   [AsExprList](AsExprList "wikilink")
+-   [AsItemList](AsItemList "wikilink")

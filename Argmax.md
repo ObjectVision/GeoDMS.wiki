@@ -1,4 +1,4 @@
-*[Ordering functions](/Ordering_functions "wikilink") argmax*
+*[Ordering functions](Ordering_functions "wikilink") argmax*
 
 ## syntax
 
@@ -7,17 +7,17 @@ argmax(*a*, *b*, .. , *n*)
 ## definition
 
 argmax(*a*, *b*, .. , *n*) results in a uint32 [data
-item](/data_item "wikilink") with the order number of the
-[argument](/argument "wikilink") with the **highest value** for the
+item](data_item "wikilink") with the order number of the
+[argument](argument "wikilink") with the **highest value** for the
 element-by-element comparison.
 
-The [domain unit](/domain_unit "wikilink") of the resulting item is the
-same as the [domain units](/domain_unit "wikilink") of all
-[arguments](/argument "wikilink") of the function.
+The [domain unit](domain_unit "wikilink") of the resulting item is the
+same as the [domain units](domain_unit "wikilink") of all
+[arguments](argument "wikilink") of the function.
 
-The [values unit](/values_unit "wikilink") of the resulting item is
-[value type](/value_type "wikilink") of the [domain
-unit](/domain_unit "wikilink") of all [arguments](/argument "wikilink")
+The [values unit](values_unit "wikilink") of the resulting item is
+[value type](value_type "wikilink") of the [domain
+unit](domain_unit "wikilink") of all [arguments](argument "wikilink")
 of the function. But is by default a uint32. For other value types use
 for example *argmax_uint8(a, b, .. , n).*
 
@@ -28,20 +28,20 @@ first order number.
 
 ## applies to
 
-[Data items](/data_item "wikilink") with Numeric or string [value
-type](/value_type "wikilink")
+[Data items](data_item "wikilink") with Numeric or string [value
+type](value_type "wikilink")
 
 ## conditions
 
-1.  [Domain](/domain_unit "wikilink") of the arguments must match or be
+1.  [Domain](domain_unit "wikilink") of the arguments must match or be
     void.
-2.  [Arguments](/argument "wikilink") must have matching:
-    -   [value type](/value_type "wikilink")
-    -   [metric](/metric "wikilink")
+2.  [Arguments](argument "wikilink") must have matching:
+    -   [value type](value_type "wikilink")
+    -   [metric](metric "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<uint32>` argmaxABC (DomDomain) := `**`argmax`**`(A, B, C);`
+[`attribute`](attribute "wikilink")<uint32>` argmaxABC (DomDomain) := `**`argmax`**`(A, B, C);`
 
 <table>
 <tbody>
@@ -136,8 +136,8 @@ could result in a null value of the resulting data item.*
 ## see also
 
 -   argmax_uint16, a version of the argmax function resulting in a
-    uint16 [data item](/data_item "wikilink")
+    uint16 [data item](data_item "wikilink")
 -   argmax_uint8, a version of the argmax function resulting in a uint8
-    [data item](/data_item "wikilink")
--   [argmin](/argmin "wikilink")
--   [maximum element](/max_elem "wikilink")
+    [data item](data_item "wikilink")
+-   [argmin](argmin "wikilink")
+-   [maximum element](max_elem "wikilink")

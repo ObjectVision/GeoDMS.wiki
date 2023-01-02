@@ -3,7 +3,7 @@ title: Trace back
 permalink: /Trace_back/
 ---
 
-*[Network functions](/Network_functions "wikilink") traceback*
+*[Network functions](Network_functions "wikilink") traceback*
 
 ## syntax
 
@@ -14,37 +14,37 @@ permalink: /Trace_back/
 trace_back(*F1*, *F2*, *dijkstra/traceback*, *capacity*) calculates
 **flows in a network**.
 
-Based on the results of [dijkstra](/dijkstra_general "wikilink")
+Based on the results of [dijkstra](dijkstra_general "wikilink")
 calculations, the trace_back function results in the amount of flow for
 each link in the network.
 
 The trace_back function requests four arguments:
 
--   *F1*: [relation](/relation "wikilink") to the from node of each
+-   *F1*: [relation](relation "wikilink") to the from node of each
     link;
--   *F2*: [relation](/relation "wikilink") to the to node of each link;
+-   *F2*: [relation](relation "wikilink") to the to node of each link;
 -   *dijkstra/traceback*: the node to node traceback item, a generated
-    [subitem](/subitem "wikilink") by the [dijkstra
-    function](/Dijkstra_functions "wikilink")
+    [subitem](subitem "wikilink") by the [dijkstra
+    function](Dijkstra_functions "wikilink")
 -   *capacity*: capacity indicator for each node.
 
 ## applies to
 
--   [attributes](/attribute "wikilink") *F1*, *F2* and
+-   [attributes](attribute "wikilink") *F1*, *F2* and
     *dijkstra/traceback* with uint32 [value
-    type](/value_type "wikilink")
--   [attribute](/attribute "wikilink") *capacity* with Numeric [value
-    type](/value_type "wikilink")
+    type](value_type "wikilink")
+-   [attribute](attribute "wikilink") *capacity* with Numeric [value
+    type](value_type "wikilink")
 
 ## conditions
 
-The [domain unit](/domain_unit "wikilink") of
-[attributes](/attribute "wikilink") *F1* and *F2* must match.
+The [domain unit](domain_unit "wikilink") of
+[attributes](attribute "wikilink") *F1* and *F2* must match.
 
 ## example
 
-[`attribute`](/attribute "wikilink")<meter>`   dist (NodeSet) := dijkstra(dist, F1, F2, nr_DestNode);`
-[`attribute`](/attribute "wikilink")<nr_pers>` flow (LinkSet) :=`
+[`attribute`](attribute "wikilink")<meter>`   dist (NodeSet) := dijkstra(dist, F1, F2, nr_DestNode);`
+[`attribute`](attribute "wikilink")<nr_pers>` flow (LinkSet) :=`
 `   value(`
 `      `**`trace_back`**`(`
 `           F1`

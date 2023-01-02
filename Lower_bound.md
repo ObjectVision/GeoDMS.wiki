@@ -3,7 +3,7 @@ title: Lower bound
 permalink: /Lower_bound/
 ---
 
-*[Geometric functions](/Geometric_functions "wikilink") lower_bound*
+*[Geometric functions](Geometric_functions "wikilink") lower_bound*
 
 ## syntax
 
@@ -11,8 +11,8 @@ permalink: /Lower_bound/
 
 ## definition
 
-lower_bound(*polygon_data_item*) results in a [point](/point "wikilink")
-[data item](/data_item "wikilink") with the **lowest X and Y value** of
+lower_bound(*polygon_data_item*) results in a [point](point "wikilink")
+[data item](data_item "wikilink") with the **lowest X and Y value** of
 the points in the *polygon_data_item*.
 
 In the Dutch [RD coordinate
@@ -21,13 +21,13 @@ lower_bound is the bottom left coordinate.
 
 ## applies to
 
-Point [data item](/data_item "wikilink") *polygon_data_item* with fpoint
-or dpoint [value type](/value_type "wikilink") and
-[composition](/composition "wikilink") type polygon
+Point [data item](data_item "wikilink") *polygon_data_item* with fpoint
+or dpoint [value type](value_type "wikilink") and
+[composition](composition "wikilink") type polygon
 
 ## example
 
-[attribute](/attribute "wikilink")<point_rd> lb (district) :=
+[attribute](attribute "wikilink")<point_rd> lb (district) :=
 **lower_bound**(district/geometry);
 
 |                        |                      |        |
@@ -41,5 +41,5 @@ or dpoint [value type](/value_type "wikilink") and
 
 ## see also
 
--   [upper_bound](/upper_bound "wikilink")
--   [center_bound](/center_bound "wikilink")
+-   [upper_bound](upper_bound "wikilink")
+-   [center_bound](center_bound "wikilink")

@@ -3,7 +3,7 @@ title: Dijkstra additional
 permalink: /Dijkstra_additional/
 ---
 
-*[Network functions](/Network_functions "wikilink") dijkstra additional*
+*[Network functions](Network_functions "wikilink") dijkstra additional*
 
 ## additional notes
 
@@ -22,7 +22,7 @@ permalink: /Dijkstra_additional/
     Assignment) from the 4000 PC4 origins to all 5.000.000 nodes as
     destinations with a cut of 5 minutes took approximately 1 minute to
     produce. See:
-    [link=Special:FilePath/AllPC4_AllNodes_NetworkFlow.png](/File:AllPC4_AllNodes_NetworkFlow.png "wikilink")
+    [link=Special:FilePath/AllPC4_AllNodes_NetworkFlow.png](File:AllPC4_AllNodes_NetworkFlow.png "wikilink")
 2.  one can model constrained supply by iteratively adjusting wj with
     Cjßj-1 with ßj as supply elasticiy parameter.
 3.  one can model a congested network equilibriumby iterative
@@ -57,12 +57,12 @@ Cj-1;Vi -> vi; Wj -> wj;cij -> dij; γ1 -> γ**
 
 ## see also
 
--   [dijkstra general](/dijkstra_general "wikilink")
--   [dijkstra key entities](/dijkstra_key_entities "wikilink")
--   [dijkstra functions](/dijkstra_functions "wikilink")
--   [dijkstra options](/dijkstra_options "wikilink")
--   [dijkstra warning](/dijkstra_warning "wikilink")
+-   [dijkstra general](dijkstra_general "wikilink")
+-   [dijkstra key entities](dijkstra_key_entities "wikilink")
+-   [dijkstra functions](dijkstra_functions "wikilink")
+-   [dijkstra options](dijkstra_options "wikilink")
+-   [dijkstra warning](dijkstra_warning "wikilink")
 -   [dijkstra interaction
-    potential](/dijkstra_interaction_potential "wikilink")
--   [dijkstra future](/dijkstra_future "wikilink")
--   [dijkstra links](/dijkstra_links "wikilink")
+    potential](dijkstra_interaction_potential "wikilink")
+-   [dijkstra future](dijkstra_future "wikilink")
+-   [dijkstra links](dijkstra_links "wikilink")

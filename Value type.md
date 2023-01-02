@@ -18,12 +18,12 @@ parameters and attributes.
     valid locations and the type of these location elements is
     determined by it's domain unit.
 
-## examples of the usage of the [value type](/value_type "wikilink") [float32](/float32 "wikilink")
+## examples of the usage of the [value type](value_type "wikilink") [float32](float32 "wikilink")
 
-[`unit`](/unit "wikilink")<float32>`      meter             := `[`baseunit`](/BaseUnit "wikilink")` ('m', float32);`
-[`parameter`](/parameter "wikilink")`<meter>   RealWagonLength   := 22[meter];`
-[`parameter`](/parameter "wikilink")<float32>` MarklinHO         := `[`float32`](/float32 "wikilink")`(1.0 `[`/`](/div "wikilink")` 87.0);`
-[`parameter`](/parameter "wikilink")<meter>`   ScaledWagonLength := MarklinHO `[`*`](/mul "wikilink")` RealWagonLength;`
+[`unit`](unit "wikilink")<float32>`      meter             := `[`baseunit`](BaseUnit "wikilink")` ('m', float32);`
+[`parameter`](parameter "wikilink")`<meter>   RealWagonLength   := 22[meter];`
+[`parameter`](parameter "wikilink")<float32>` MarklinHO         := `[`float32`](float32 "wikilink")`(1.0 `[`/`](div "wikilink")` 87.0);`
+[`parameter`](parameter "wikilink")<meter>`   ScaledWagonLength := MarklinHO `[`*`](mul "wikilink")` RealWagonLength;`
 
 ### Available value types
 <table>

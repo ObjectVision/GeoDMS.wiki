@@ -1,4 +1,4 @@
-*[Rescale functions](/Rescale_functions "wikilink") scalesum*
+*[Rescale functions](Rescale_functions "wikilink") scalesum*
 
 ## syntax
 
@@ -8,27 +8,27 @@
 ## definition
 
 -   scalesum(*proxy*, *a*) **disaggregates** the values of
-    [parameter](/parameter "wikilink") *a*, according to the
-    distribution of the *proxy* [attribute](/attribute "wikilink"). The
-    function results in a new [attribute](/attribute "wikilink") with
-    the [values unit](/values_unit "wikilink") of
-    [argument](/argument "wikilink") *a* and the [domain
-    unit](/domain_unit "wikilink") of [argument](/argument "wikilink")
+    [parameter](parameter "wikilink") *a*, according to the
+    distribution of the *proxy* [attribute](attribute "wikilink"). The
+    function results in a new [attribute](attribute "wikilink") with
+    the [values unit](values_unit "wikilink") of
+    [argument](argument "wikilink") *a* and the [domain
+    unit](domain_unit "wikilink") of [argument](argument "wikilink")
     *proxy*.
 -   scalesum(*proxy*, *relation*, *a*) disaggregates the values of
-    [attribute](/attribute "wikilink") *a*, according to the
-    distribution of the *proxy* [attribute](/attribute "wikilink"),
-    grouped by [relation](/relation "wikilink"). The function results in
-    a new [attribute](/attribute "wikilink") with the [values
-    unit](/values_unit "wikilink") of [argument](/argument "wikilink")
-    *a* and the [domain unit](/domain_unit "wikilink") of
-    [arguments](/argument "wikilink") *proxy* and *relation*.
+    [attribute](attribute "wikilink") *a*, according to the
+    distribution of the *proxy* [attribute](attribute "wikilink"),
+    grouped by [relation](relation "wikilink"). The function results in
+    a new [attribute](attribute "wikilink") with the [values
+    unit](values_unit "wikilink") of [argument](argument "wikilink")
+    *a* and the [domain unit](domain_unit "wikilink") of
+    [arguments](argument "wikilink") *proxy* and *relation*.
 
 ## description
 
 To avoid rounding off errors within the scalesum calculation, use a
-float32 of float64 [value type](/value_type "wikilink") for
-[arguments](/argument "wikilink") *proxy* and *a*.
+float32 of float64 [value type](value_type "wikilink") for
+[arguments](argument "wikilink") *proxy* and *a*.
 
 The sum of the result will equal the given quantity *a*, provided that
 the quantity can be related to any element of the disaggregated domain
@@ -39,20 +39,20 @@ the total proxy value is positive (unless the quantity is zero).
 
 ## conditions
 
-1.  The [domain units](/domain_unit "wikilink") of
-    [arguments](/argument "wikilink") *proxy* and *relation* must match.
-2.  The [value type](/value_type "wikilink") of
-    [arguments](/argument "wikilink") *proxy* and *a* must match.
+1.  The [domain units](domain_unit "wikilink") of
+    [arguments](argument "wikilink") *proxy* and *relation* must match.
+2.  The [value type](value_type "wikilink") of
+    [arguments](argument "wikilink") *proxy* and *a* must match.
 
 ## example
 
-[`attribute`](/attribute "wikilink")` `<float32>` ssum_NrInh (CityDomain) := `
+[`attribute`](attribute "wikilink")` `<float32>` ssum_NrInh (CityDomain) := `
 `   `**`scalesum`**`(`
 `      City/Area `<span style="color:#008800">` // proxy variable for distribution `</span>
 `     ,550f       `<span style="color:#008800">`// amount to be distributed `</span>
 `   );  `
 
-[`attribute`](/attribute "wikilink")<uint32>`  ssum_NrInh_per_region (CityDomain) := `
+[`attribute`](attribute "wikilink")<uint32>`  ssum_NrInh_per_region (CityDomain) := `
 `   uint32(`
 `      `**`scalesum`**`(`
 `          City/Area`

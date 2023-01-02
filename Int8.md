@@ -1,13 +1,13 @@
-*[Conversion functions](/Conversion_functions "wikilink") int8*
+*[Conversion functions](Conversion_functions "wikilink") int8*
 
 ## concept
 
 1.  int8 is a 8 bits (1 byte) signed integer [value
-    type](/value_type "wikilink").
-2.  int8() is a function converting [data items](/data_item "wikilink")
-    or [units](/unit "wikilink") of other [value
-    types](/value_type "wikilink") to the int8 [value
-    type](/value_type "wikilink").
+    type](value_type "wikilink").
+2.  int8() is a function converting [data items](data_item "wikilink")
+    or [units](unit "wikilink") of other [value
+    types](value_type "wikilink") to the int8 [value
+    type](value_type "wikilink").
 
 The next topics on this page describe the int8() function.
 
@@ -19,34 +19,34 @@ The next topics on this page describe the int8() function.
 ## definition
 
 int8(*a*) results in a **8 bits(1 byte) signed integer**
-[item](/tree_item "wikilink") converted from
-[item](/tree_item "wikilink") *a*. The function results for:
+[item](tree_item "wikilink") converted from
+[item](tree_item "wikilink") *a*. The function results for:
 
--   *integer* [data items](/data_item "wikilink"): the integer value is
+-   *integer* [data items](data_item "wikilink"): the integer value is
     interpreted as int8 value, if the value exceeds the allowed value
-    range for the int8 [value type](/value_type "wikilink"), the
+    range for the int8 [value type](value_type "wikilink"), the
     resulting value will be null;
--   *float32/64* [data items](/data_item "wikilink"): the value before
+-   *float32/64* [data items](data_item "wikilink"): the value before
     the decimal point (so 1.9 will be rounded off to 1 and 2.0 to 2). If
     the value exceeds the allowed value range for the int8 [value
-    type](/value_type "wikilink"), the resulting value will be null;
--   *boolean* [data items](/data_item "wikilink"): 1 for True values and
+    type](value_type "wikilink"), the resulting value will be null;
+-   *boolean* [data items](data_item "wikilink"): 1 for True values and
     0 for False values;
--   *string* [data items](/data_item "wikilink"), if the value starts
+-   *string* [data items](data_item "wikilink"), if the value starts
     with an allowed numeric value for the [value
-    type](/value_type "wikilink"), this value is converted to a int8
-    [value type](/value_type "wikilink"). Other characters after the
+    type](value_type "wikilink"), this value is converted to a int8
+    [value type](value_type "wikilink"). Other characters after the
     numeric values are ignored. If the string does not start with an
-    allowed numeric value for the [value type](/value_type "wikilink"),
+    allowed numeric value for the [value type](value_type "wikilink"),
     the resulting value will be null;
--   *[units](/unit "wikilink")*, a 8 bits(1 byte) signed integer unit of
+-   *[units](unit "wikilink")*, a 8 bits(1 byte) signed integer unit of
     the converted unit.
 
 ## applies to
 
--   [data item](/data_item "wikilink") or [unit](/unit "wikilink") with
+-   [data item](data_item "wikilink") or [unit](unit "wikilink") with
     Numeric, uint2, uint4, bool or string [value
-    type](/value_type "wikilink")
+    type](value_type "wikilink")
 
 ## since version
 
@@ -55,11 +55,11 @@ int8(*a*) results in a **8 bits(1 byte) signed integer**
 
 ## example
 
-`1. `[`parameter`](/parameter "wikilink")<int8>` int8Numeric1 := `**`int8`**`(1);`
-`2. `[`parameter`](/parameter "wikilink")<int8>` int8Numeric1 := 1`**`b`**`;`
+`1. `[`parameter`](parameter "wikilink")<int8>` int8Numeric1 := `**`int8`**`(1);`
+`2. `[`parameter`](parameter "wikilink")<int8>` int8Numeric1 := 1`**`b`**`;`
 
-`3. `[`attribute`](/attribute "wikilink")<int8>` int8A (ADomain) := `**`int8`**`(A);    `
-`4. `[`attribute`](/attribute "wikilink")<int8>` int8B (ADomain) := `**`int8`**`(B);`
+`3. `[`attribute`](attribute "wikilink")<int8>` int8A (ADomain) := `**`int8`**`(A);    `
+`4. `[`attribute`](attribute "wikilink")<int8>` int8B (ADomain) := `**`int8`**`(B);`
 
 |            |             |          |           |           |
 |------------|-------------|----------|-----------|-----------|

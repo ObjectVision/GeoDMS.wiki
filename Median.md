@@ -1,22 +1,22 @@
-*[Ordering functions](/Ordering_functions "wikilink") median*
+*[Ordering functions](Ordering_functions "wikilink") median*
 
 ## definition
 
 The [median](https://en.wikipedia.org/wiki/Median) of an
-[attribute](/attribute "wikilink") in the [GeoDMS](/GeoDMS "wikilink")
-can be calculated with the [rth_element](/rth_element "wikilink")
-function, with as second [argument](/argument "wikilink") the value 0.5.
+[attribute](attribute "wikilink") in the [GeoDMS](GeoDMS "wikilink")
+can be calculated with the [rth_element](rth_element "wikilink")
+function, with as second [argument](argument "wikilink") the value 0.5.
 
-The median function in the [GeoDMS](/GeoDMS "wikilink") calculates the
+The median function in the [GeoDMS](GeoDMS "wikilink") calculates the
 middle value for each row of three given attributes.
 
 Thus median(a, b, c) := median(a,
-interval([min_elem](/min_elem "wikilink")(b, c),
-[max_elem](/max_elem "wikilink")(b, c))) := a \<
-[min_elem](/min_elem "wikilink")(b, c) ?
-[min_elem](/min_elem "wikilink")(b, c) :
-[max_elem](/max_elem "wikilink")(b, c) \< a ?
-[max_elem](/max_elem "wikilink")(b, c) : a
+interval([min_elem](min_elem "wikilink")(b, c),
+[max_elem](max_elem "wikilink")(b, c))) := a \<
+[min_elem](min_elem "wikilink")(b, c) ?
+[min_elem](min_elem "wikilink")(b, c) :
+[max_elem](max_elem "wikilink")(b, c) \< a ?
+[max_elem](max_elem "wikilink")(b, c) : a
 
 This can be used to bind a to a given range of allowed values.
 
@@ -26,11 +26,11 @@ This can be used to bind a to a given range of allowed values.
 
 ## conditions
 
-1.  the [domain](/domain_unit "wikilink") of
-    [arguments](/argument "wikilink") *a*, *b*, and *c* must match or be
+1.  the [domain](domain_unit "wikilink") of
+    [arguments](argument "wikilink") *a*, *b*, and *c* must match or be
     void.
-2.  the [values unit](/values_unit "wikilink") of
-    [arguments](/argument "wikilink") *a*, *b*, and *c* must match.
+2.  the [values unit](values_unit "wikilink") of
+    [arguments](argument "wikilink") *a*, *b*, and *c* must match.
 3.  *b* is known to be not larger than *c*.
 
 ## since version
@@ -39,7 +39,7 @@ since 2008
 
 ## example
 
-[`attribute`](/attribute "wikilink")<uint32>` medianABC (ADomain) := `**`median`**`(A, B, C);`
+[`attribute`](attribute "wikilink")<uint32>` medianABC (ADomain) := `**`median`**`(A, B, C);`
 
 <table>
 <tbody>
@@ -131,6 +131,6 @@ since 2008
 *In earlier versions (before 7.202) a null value in one of the arguments
 could result in a null value of the resulting data item. This now only
 occurs if all arguments have null values.* *This is a results of the
-implementation of [Min elem](/Min_elem "wikilink") and [Max
-elem](/Max_elem "wikilink") as functions that since then return the
+implementation of [Min elem](Min_elem "wikilink") and [Max
+elem](Max_elem "wikilink") as functions that since then return the
 minimum defined value of each row.*

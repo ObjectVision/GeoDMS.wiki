@@ -3,11 +3,11 @@ title: Regex flags
 permalink: /Regex_flags/
 ---
 
-[argument](/argument "wikilink") of
-[regex_match](/regex_match "wikilink"),
-[regex_search](/regex_search "wikilink") and
-[regex_replace](/regex_replace "wikilink") [Operators and
-functions](/Operators_and_functions "wikilink")
+[argument](argument "wikilink") of
+[regex_match](regex_match "wikilink"),
+[regex_search](regex_search "wikilink") and
+[regex_replace](regex_replace "wikilink") [Operators and
+functions](Operators_and_functions "wikilink")
 
 ## introduction
 

@@ -1,4 +1,4 @@
-*[Logical functions](/Logical_functions "wikilink") not (!)*
+*[Logical functions](Logical_functions "wikilink") not (!)*
 
 ## syntax
 
@@ -12,13 +12,13 @@ is false and vice versa**.
 
 ## applies to
 
--   condition [data item](/data_item "wikilink") with bool [value
-    type](/value_type "wikilink")
+-   condition [data item](data_item "wikilink") with bool [value
+    type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<bool>` notA (LDomain) := `**`not`**`(condA);`
-[`attribute`](/attribute "wikilink")<bool>` notA (LDomain) := `**`!`**`condA;`
+[`attribute`](attribute "wikilink")<bool>` notA (LDomain) := `**`not`**`(condA);`
+[`attribute`](attribute "wikilink")<bool>` notA (LDomain) := `**`!`**`condA;`
 
 |       |           |          |
 |-------|-----------|----------|
@@ -30,5 +30,5 @@ is false and vice versa**.
 
 ## see also
 
--   [and](/and "wikilink") (&&)
--   [or](/or "wikilink") (\|\|)
+-   [and](and "wikilink") (&&)
+-   [or](or "wikilink") (\|\|)

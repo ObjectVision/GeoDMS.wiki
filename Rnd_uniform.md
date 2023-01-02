@@ -3,7 +3,7 @@ title: Rnd uniform
 permalink: /Rnd_uniform/
 ---
 
-*[Miscellaneous functions](/Miscellaneous_functions "wikilink")
+*[Miscellaneous functions](Miscellaneous_functions "wikilink")
 rnd_uniform*
 
 ## syntax
@@ -13,30 +13,30 @@ rnd_uniform*
 ## definition
 
 rnd_uniform(*seed*, *domainunit*, *valuesrange*) results in a [data
-item](/data_item "wikilink") with **pseudo random values** and with the
-following [arguments](/argument "wikilink"):
+item](data_item "wikilink") with **pseudo random values** and with the
+following [arguments](argument "wikilink"):
 
 -   a random *seed* with a unique number; using the same random seed
     results in the same random values;
 -   the *domainunit* of the resulting [data
-    item](/data_item "wikilink");
+    item](data_item "wikilink");
 -   the *valuesrange* determines the range of possible values. Use the
-    [range](/range "wikilink") function to configure this range.
+    [range](range "wikilink") function to configure this range.
 
 ## applies to
 
-[data item](/data_item "wikilink") *seed* with uint32 [value
-type](/value_type "wikilink") [unit](/unit "wikilink") *domainunit* with
-[value type](/value_type "wikilink") from the group CanBeDomainUnit
+[data item](data_item "wikilink") *seed* with uint32 [value
+type](value_type "wikilink") [unit](unit "wikilink") *domainunit* with
+[value type](value_type "wikilink") from the group CanBeDomainUnit
 
 ## conditions
 
-The [values unit](/values_unit "wikilink") of the resulting [data
-item](/data_item "wikilink") and of the *valuesrange* must match.
+The [values unit](values_unit "wikilink") of the resulting [data
+item](data_item "wikilink") and of the *valuesrange* must match.
 
 ## example
 
-[`attribute`](/attribute "wikilink")` `<float32>` rand (ADomain) := `**`rnd_uniform`**`(0, ADomain, range(float32, 0f, 1f));`
+[`attribute`](attribute "wikilink")` `<float32>` rand (ADomain) := `**`rnd_uniform`**`(0, ADomain, range(float32, 0f, 1f));`
 
 |              |
 |--------------|
@@ -51,4 +51,4 @@ item](/data_item "wikilink") and of the *valuesrange* must match.
 
 ## see also
 
--   [rnd_permutation](/rnd_permutation "wikilink")
+-   [rnd_permutation](rnd_permutation "wikilink")

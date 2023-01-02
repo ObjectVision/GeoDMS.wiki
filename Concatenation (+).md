@@ -3,7 +3,7 @@ title: Concatenation (+)
 permalink: /Concatenation_(+)/
 ---
 
-*[String functions](/String_functions "wikilink") concatenation (+)*
+*[String functions](String_functions "wikilink") concatenation (+)*
 
 ## syntax
 
@@ -15,32 +15,32 @@ permalink: /Concatenation_(+)/
 add(*string_dataitem_a*,*string_dataitem_b*) or *string_dataitem_a* +
 *string_dataitem_b* + ... results in the element-by-element
 [**concatenation**](https://en.wikipedia.org/wiki/Concatenation) of
-corresponding string values of [arguments](/argument "wikilink"):
+corresponding string values of [arguments](argument "wikilink"):
 *string_dataitem_a* and *string_dataitem_b*.
 
 ## description
 
-The [+ operator](/add "wikilink") is also in use for numeric additions.
+The [+ operator](add "wikilink") is also in use for numeric additions.
 String concatenations differ from normal additions, they are not
 commutative (a + b is not equal to b + a).
 
 ## applies to
 
--   [data items](/data_item "wikilink") with string [value
-    type](/value_type "wikilink")
+-   [data items](data_item "wikilink") with string [value
+    type](value_type "wikilink")
 
 ## conditions
 
-The [domain units](/domain_unit "wikilink") of all
-[arguments](/argument "wikilink") must match or be
-[void](/void "wikilink") (string
+The [domain units](domain_unit "wikilink") of all
+[arguments](argument "wikilink") must match or be
+[void](void "wikilink") (string
 [literals](https://en.wikipedia.org/wiki/Literal_(computer_programming))
-and [parameters](/parameter "wikilink") can be concatenated with any
-string [data item](/data_item "wikilink")).
+and [parameters](parameter "wikilink") can be concatenated with any
+string [data item](data_item "wikilink")).
 
 ## example
 
-[`attribute`](/attribute "wikilink")<string>` AandB (ADomain) := A `**`+`**` B;`
+[`attribute`](attribute "wikilink")<string>` AandB (ADomain) := A `**`+`**` B;`
 
 |                    |                     |                                     |           |
 |--------------------|---------------------|-------------------------------------|-----------|
@@ -55,4 +55,4 @@ string [data item](/data_item "wikilink")).
 
 ## see also
 
--   [add](/add "wikilink")
+-   [add](add "wikilink")

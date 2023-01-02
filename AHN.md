@@ -1,9 +1,9 @@
-*[Open Data](/Open_Data "wikilink") AHN*
+*[Open Data](Open_Data "wikilink") AHN*
 
-[<File:Ahn> brt bag small.png](/File:Ahn_brt_bag_small.png "wikilink")
+[<File:Ahn> brt bag small.png](File:Ahn_brt_bag_small.png "wikilink")
 
-*AHN reliëf gecombineerd met met [BAG](/BAG "wikilink") en
-[BRT](/BRT "wikilink")*
+*AHN reliëf gecombineerd met met [BAG](BAG "wikilink") en
+[BRT](BRT "wikilink")*
 
 ## inhoud
 
@@ -12,7 +12,7 @@ digitale hoogtekaart voor heel Nederland. Het bevat gedetailleerde en
 precieze hoogtegegevens.
 
 Sinds maart 2014 is het AHN beschikbaar als [Open
-Data](/Open_Data "wikilink").
+Data](Open_Data "wikilink").
 
 ## download
 
@@ -31,7 +31,7 @@ voor het gebruik van deze data.
 
 De AHN data wordt gebruiken we om:
 
--   pandhoogtes te bepalen van [BAG](/BAG "wikilink") panden en daarmee
+-   pandhoogtes te bepalen van [BAG](BAG "wikilink") panden en daarmee
     het aantal verdiepingen te schatten.
 -   de steilheid van wegen te bepalen, zie [voorbeeld in
     Gronsveld](http://maps.objectvision.nl/martin/?layers=OPENBASISKAART,MARGRATEN_GLOOING_WEGSEGMENT_50CM,&zoom=12&lat=313340.1&lon=179191.76&language=nl).

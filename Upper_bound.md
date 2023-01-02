@@ -3,7 +3,7 @@ title: Upper bound
 permalink: /Upper_bound/
 ---
 
-*[Geometric functions](/Geometric_functions "wikilink") upper_bound*
+*[Geometric functions](Geometric_functions "wikilink") upper_bound*
 
 ## syntax
 
@@ -11,8 +11,8 @@ permalink: /Upper_bound/
 
 ## definition
 
-upper_bound(*polygon_data_item*) results in a [point](/point "wikilink")
-[data item](/data_item "wikilink") with the **highest X and Y value** of
+upper_bound(*polygon_data_item*) results in a [point](point "wikilink")
+[data item](data_item "wikilink") with the **highest X and Y value** of
 the points in the *polygon_data_item*.
 
 In the Dutch [RD coordinate
@@ -21,13 +21,13 @@ upper_bound is the top right coordinate.
 
 ## applies to
 
-Point [data item](/data_item "wikilink") *polygon_data_item* with fpoint
-or dpoint [value type](/value_type "wikilink") and
-[composition](/composition "wikilink") type polygon
+Point [data item](data_item "wikilink") *polygon_data_item* with fpoint
+or dpoint [value type](value_type "wikilink") and
+[composition](composition "wikilink") type polygon
 
 ## example
 
-[attribute](/attribute "wikilink")<point_rd> ub (district) :=
+[attribute](attribute "wikilink")<point_rd> ub (district) :=
 **upper_bound**(district/geometry);
 
 |                        |                      |        |
@@ -41,5 +41,5 @@ or dpoint [value type](/value_type "wikilink") and
 
 ## see also
 
--   [lower_bound](/lower_bound "wikilink")
--   [center_bound](/center_bound "wikilink")
+-   [lower_bound](lower_bound "wikilink")
+-   [center_bound](center_bound "wikilink")

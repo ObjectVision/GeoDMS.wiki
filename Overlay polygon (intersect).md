@@ -3,9 +3,9 @@ title: Overlay polygon (intersect)
 permalink: /Overlay_polygon_(intersect)/
 ---
 
-*[Geometric functions](/Geometric_functions "wikilink") overlay_polygon*
+*[Geometric functions](Geometric_functions "wikilink") overlay_polygon*
 
-[left](/File:Intersect_w320.png "wikilink")
+[left](File:Intersect_w320.png "wikilink")
 
 ## syntax
 
@@ -15,25 +15,25 @@ permalink: /Overlay_polygon_(intersect)/
 ## description
 
 overlay_polygon(*first_polygon_data_item*, *second_polygon_data_item*)
-results in a new uint32 [domain unit](/domain_unit "wikilink") with an
+results in a new uint32 [domain unit](domain_unit "wikilink") with an
 entry for each **intersecting** part of the *first_polygon_data_item*
 and the *second_polygon_data_item*.
 
-The function generates three [subitems](/subitem "wikilink") for the new
-[domain unit](/domain_unit "wikilink"):
+The function generates three [subitems](subitem "wikilink") for the new
+[domain unit](domain_unit "wikilink"):
 
--   geometry: the [geometry](/geometry "wikilink") of the resulting
-    [polygons](/polygon "wikilink") (in the figure the yellow polygons).
-    This [attribute](/attribute "wikilink") has the same [values
-    unit](/values_unit "wikilink") as the *first_polygon_data_item* and
-    *second_polygon_data_item* [attributes](/attribute "wikilink").
--   first_rel: a [relation](/relation "wikilink") for the new
-    [domain](/domain_unit "wikilink") towards the
-    [domain](/domain_unit "wikilink") of the first
+-   geometry: the [geometry](geometry "wikilink") of the resulting
+    [polygons](polygon "wikilink") (in the figure the yellow polygons).
+    This [attribute](attribute "wikilink") has the same [values
+    unit](values_unit "wikilink") as the *first_polygon_data_item* and
+    *second_polygon_data_item* [attributes](attribute "wikilink").
+-   first_rel: a [relation](relation "wikilink") for the new
+    [domain](domain_unit "wikilink") towards the
+    [domain](domain_unit "wikilink") of the first
     *first_polygon_data_item*.
--   second_rel: a [relation](/relation "wikilink") for the new
-    [domain](/domain_unit "wikilink") towards the
-    [domain](/domain_unit "wikilink") of the first
+-   second_rel: a [relation](relation "wikilink") for the new
+    [domain](domain_unit "wikilink") towards the
+    [domain](domain_unit "wikilink") of the first
     *second_polygon_data_item*.
 
 In other GIS software the term intersect is often used for this
@@ -41,18 +41,18 @@ operation.
 
 ## applies to
 
-[attribute](/attribute "wikilink") *first_polygon_data_item* and
+[attribute](attribute "wikilink") *first_polygon_data_item* and
 *second_polygon_data_item* with an ipoint or spoint [value
-type](/value_type "wikilink").
+type](value_type "wikilink").
 
 ## conditions
 
-1.  The [composition](/composition "wikilink") type of the
+1.  The [composition](composition "wikilink") type of the
     *first_polygon_data_item* and *second_polygon_data*
-    [arguments](/argument "wikilink") item needs to be polygon.
-2.  The [values unit](/values_unit "wikilink") of the
+    [arguments](argument "wikilink") item needs to be polygon.
+2.  The [values unit](values_unit "wikilink") of the
     *first_polygon_data_item* and *second_polygon_data*
-    [arguments](/argument "wikilink") items must match.
+    [arguments](argument "wikilink") items must match.
 3.  The order of the points in the *first_polygon_data_item* and
     *second_polygon_data* needs to be clockwise for exterior bounds and
     counter clockwise for holes in polygons (right-hand-rule).
@@ -74,4 +74,4 @@ sufficient).
 
 ## example
 
-[`unit`](/unit "wikilink")<uint32>` intersect := `**`overlay_polygon`**`(Building/geometry, District/geometry);`
+[`unit`](unit "wikilink")<uint32>` intersect := `**`overlay_polygon`**`(Building/geometry, District/geometry);`

@@ -4,9 +4,9 @@ permalink: /Dijkstra_functions/
 ---
 
 `This page reflects the dijkstra functions of GeoDMS 7.212.`
-`See `[`GeoDms`` ``Setups`](/GeoDms_Setups "wikilink")` for installing GeoDMS 7.212 or later.`
+`See `[`GeoDms`` ``Setups`](GeoDms_Setups "wikilink")` for installing GeoDMS 7.212 or later.`
 
-*[Network functions](/Network_functions "wikilink") dijkstra functions*
+*[Network functions](Network_functions "wikilink") dijkstra functions*
 
 ## functions
 
@@ -44,12 +44,12 @@ tree.
 
 ## see also
 
--   [dijkstra general](/dijkstra_general "wikilink")
--   [dijkstra key entities](/dijkstra_key_entities "wikilink")
--   [dijkstra options](/dijkstra_options "wikilink")
--   [dijkstra warning](/dijkstra_warning "wikilink")
+-   [dijkstra general](dijkstra_general "wikilink")
+-   [dijkstra key entities](dijkstra_key_entities "wikilink")
+-   [dijkstra options](dijkstra_options "wikilink")
+-   [dijkstra warning](dijkstra_warning "wikilink")
 -   [dijkstra interaction
-    potential](/dijkstra_interaction_potential "wikilink")
--   [dijkstra additional](/dijkstra_additional "wikilink")
--   [dijkstra future](/dijkstra_future "wikilink")
--   [dijkstra links](/dijkstra_links "wikilink")
+    potential](dijkstra_interaction_potential "wikilink")
+-   [dijkstra additional](dijkstra_additional "wikilink")
+-   [dijkstra future](dijkstra_future "wikilink")
+-   [dijkstra links](dijkstra_links "wikilink")

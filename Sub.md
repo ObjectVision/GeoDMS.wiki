@@ -1,4 +1,4 @@
-*[Arithmetic functions](/Arithmetic_functions "wikilink") subtract(-)*
+*[Arithmetic functions](Arithmetic_functions "wikilink") subtract(-)*
 
 ## syntax
 
@@ -9,25 +9,25 @@
 
 sub(*a*, *b*) or a - b results in the element-by-element
 [**subtraction**](http://en.wikipedia.org/wiki/Subtraction) of the
-values of [data item](/data_item "wikilink") *b* from the corresponding
-values of [data item](/data_item "wikilink") *a*.
+values of [data item](data_item "wikilink") *b* from the corresponding
+values of [data item](data_item "wikilink") *a*.
 
 ## applies to
 
-[Data items](/data_item "wikilink") with Numeric or Point [value
-type](/Value_Type "wikilink")
+[Data items](data_item "wikilink") with Numeric or Point [value
+type](Value_Type "wikilink")
 
 ## conditions
 
-1.  [Domain units](/Domain_unit "wikilink") of the
-    [arguments](/argument "wikilink") must match or be void
+1.  [Domain units](Domain_unit "wikilink") of the
+    [arguments](argument "wikilink") must match or be void
     ([literals](http://en.wikipedia.org/wiki/Literal_(computer_programming))
-    or [parameters](/parameter "wikilink") can be subtracted from data
-    [data items](/data_item "wikilink") of any
-    [domain](/domain_unit "wikilink")).
-2.  [Arguments](/argument "wikilink") must have matching:
-    -   [value type](/Value_Type "wikilink")
-    -   [metric](/metric "wikilink")
+    or [parameters](parameter "wikilink") can be subtracted from data
+    [data items](data_item "wikilink") of any
+    [domain](domain_unit "wikilink")).
+2.  [Arguments](argument "wikilink") must have matching:
+    -   [value type](Value_Type "wikilink")
+    -   [metric](metric "wikilink")
 
 ## example
 
@@ -47,4 +47,4 @@ type](/Value_Type "wikilink")
 
 ## See also
 
--   [Sub (polygon difference)](/Sub_(difference) "wikilink")
+-   [Sub (polygon difference)](Sub_(difference) "wikilink")

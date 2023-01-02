@@ -3,12 +3,12 @@ title: Grid processing example
 permalink: /Grid_processing_example/
 ---
 
-*[Configuration examples](/Configuration_examples "wikilink") Grid
+*[Configuration examples](Configuration_examples "wikilink") Grid
 processing*
 
 ## introduction
 
-This script explores different [grid](/Grid "wikilink") processing
+This script explores different [grid](Grid "wikilink") processing
 operations using a case study where for a set of buildings the height is
 determined from a [height grid data
 set](https://en.wikipedia.org/wiki/Digital_elevation_model) (AHN).
@@ -28,9 +28,9 @@ in the Netherlands.
 
 ## functions
 
--   [poly2grid](/poly2grid "wikilink")
--   [rth_element](/rth_element "wikilink")
--   [proximity](/proximity "wikilink")
--   [griddist](/griddist "wikilink")
--   [dist2](/dist2 "wikilink")
--   [centroid_or_mid](/centroid_or_mid "wikilink")
+-   [poly2grid](poly2grid "wikilink")
+-   [rth_element](rth_element "wikilink")
+-   [proximity](proximity "wikilink")
+-   [griddist](griddist "wikilink")
+-   [dist2](dist2 "wikilink")
+-   [centroid_or_mid](centroid_or_mid "wikilink")

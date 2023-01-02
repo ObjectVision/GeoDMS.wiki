@@ -3,7 +3,7 @@ title: Last node
 permalink: /Last_node/
 ---
 
-*[Network functions](/Network_functions "wikilink") last node*
+*[Network functions](Network_functions "wikilink") last node*
 
 ## syntax
 
@@ -12,24 +12,24 @@ permalink: /Last_node/
 ## definition
 
 last_node(*arc_polygon_dataitem*) results in a
-[point](/point "wikilink") [data item](/data_item "wikilink") with the
+[point](point "wikilink") [data item](data_item "wikilink") with the
 coordinates of the **last point of an arc or polygon** of
-[argument](/argument "wikilink") *arc_polygon_dataitem*.
+[argument](argument "wikilink") *arc_polygon_dataitem*.
 
 ## description
 
-Use the [arc2segm](/arc2segm "wikilink") function to split an
-[arc](/arc "wikilink") in [segments](/segment "wikilink").
+Use the [arc2segm](arc2segm "wikilink") function to split an
+[arc](arc "wikilink") in [segments](segment "wikilink").
 
 ## applies to
 
-[data item](/data_item "wikilink") *arc_polygon_dataitem* with fpoint or
-dpoint [value type](/value_type "wikilink") and
-[composition](/composition "wikilink") type arc or polygon.
+[data item](data_item "wikilink") *arc_polygon_dataitem* with fpoint or
+dpoint [value type](value_type "wikilink") and
+[composition](composition "wikilink") type arc or polygon.
 
 ## example
 
-[`attribute`](/attribute "wikilink")<fpoint>` last_node (Road) := `**`last_node`**`(road/geometry);`
+[`attribute`](attribute "wikilink")<fpoint>` last_node (Road) := `**`last_node`**`(road/geometry);`
 
 |                                                       |                      |               |
 |-------------------------------------------------------|----------------------|---------------|
@@ -42,4 +42,4 @@ dpoint [value type](/value_type "wikilink") and
 
 ## see also
 
--   [first_node](/first_node "wikilink")
+-   [first_node](first_node "wikilink")

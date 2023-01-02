@@ -1,6 +1,6 @@
-Met een [dijkstra functie](/Dijkstra_functions "wikilink") kan voor
+Met een [dijkstra functie](Dijkstra_functions "wikilink") kan voor
 iedere herkomstlocatie de reisweerstand (afstand, reistijd, ook wel
-[Impedance](/Impedance "wikilink") genoemd) hier naar de
+[Impedance](Impedance "wikilink") genoemd) hier naar de
 dichtstbijzijnde bestemmingslocatie worden berekend.
 
 Gebruikmakend van deze analyse, kan per wegsegment worden geteld in
@@ -11,7 +11,7 @@ leerlingenadministratie van een gemeente bekend is naar welke scholen
 deze leerlingen feitelijk gaan, kunnen ook de (loop)routes naar de
 feitelijk gekozen scholen in beeld gebracht worden.
 
-[<File:Routes.png>](/File:Routes.png "wikilink")
+[<File:Routes.png>](File:Routes.png "wikilink")
 
 *figuur 1, looproutes van woningen naar scholen*
 

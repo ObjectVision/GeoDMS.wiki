@@ -1,4 +1,4 @@
-*[Geometric functions](/Geometric_functions "wikilink") points2sequence*
+*[Geometric functions](Geometric_functions "wikilink") points2sequence*
 
 ## syntax
 
@@ -23,48 +23,48 @@
 ## definition
 
 -   points2sequence(*point*, *SequenceNr*, *ordinal*) and its variants
-    result in a [point](/point "wikilink")
-    [attribute](/attribute "wikilink") with
-    [composition](/composition "wikilink") type arc or polygon.
+    result in a [point](point "wikilink")
+    [attribute](attribute "wikilink") with
+    [composition](composition "wikilink") type arc or polygon.
 -   points2polygon(*point*, *SequenceNr*, *ordinal*) and its variants
-    result in a new [point](/point "wikilink")
-    [attribute](/attribute "wikilink") with
-    [composition](/composition "wikilink") type polygon:
+    result in a new [point](point "wikilink")
+    [attribute](attribute "wikilink") with
+    [composition](composition "wikilink") type polygon:
 
 Both function groups are used **to make
-[arcs](/arc "wikilink")/[polygons](/polygon "wikilink")**, based on a
-[data item](/data_item "wikilink") with points, a
-[relation](/relation "wikilink") from the point towards the
-[domain](/domain_unit "wikilink") of the resulting arcs/polygons and a
-[data item](/data_item "wikilink") indicating the order of the points in
+[arcs](arc "wikilink")/[polygons](polygon "wikilink")**, based on a
+[data item](data_item "wikilink") with points, a
+[relation](relation "wikilink") from the point towards the
+[domain](domain_unit "wikilink") of the resulting arcs/polygons and a
+[data item](data_item "wikilink") indicating the order of the points in
 the resulting arcs/polygons.
 
-They both have the following [arguments](/argument "wikilink"):
+They both have the following [arguments](argument "wikilink"):
 
--   *point* = a [data item](/data_item "wikilink") with the points for
+-   *point* = a [data item](data_item "wikilink") with the points for
     the resulting arcs/polygons.
--   *SequenceNr* = an optional [relation](/relation "wikilink") towards
-    the [domain](/domain_unit "wikilink") of the resulting
+-   *SequenceNr* = an optional [relation](relation "wikilink") towards
+    the [domain](domain_unit "wikilink") of the resulting
     arcs/polygons. If no *SequenceNr* is configured, the resulting [data
-    item](/data_item "wikilink") with arc/polygons is a
-    [parameter](/parameter "wikilink").
--   *ordinal* = an optional [data item](/data_item "wikilink") with the
+    item](data_item "wikilink") with arc/polygons is a
+    [parameter](parameter "wikilink").
+-   *ordinal* = an optional [data item](data_item "wikilink") with the
     order of each point in the resulting arcs/polygons. If no ordinal is
     specified, the configuration order is used.
 
 ## applies to
 
--   [data item](/data_item "wikilink") *point* with a point [value
-    type](/value_type "wikilink")
--   [data item](/data_item "wikilink") *SequenceNr* with as [values
-    unit](/values_unit "wikilink") the [domain](/domain_unit "wikilink")
+-   [data item](data_item "wikilink") *point* with a point [value
+    type](value_type "wikilink")
+-   [data item](data_item "wikilink") *SequenceNr* with as [values
+    unit](values_unit "wikilink") the [domain](domain_unit "wikilink")
     of the resulting arcs/polygons.
--   [data item](/data_item "wikilink") *ordinal* with uint32 [value
-    type](/value_type "wikilink")
+-   [data item](data_item "wikilink") *ordinal* with uint32 [value
+    type](value_type "wikilink")
 
 ## conditions
 
-The [domain units](/domain_unit "wikilink") of all arguments must match.
+The [domain units](domain_unit "wikilink") of all arguments must match.
 
 ## since version
 
@@ -72,7 +72,7 @@ The [domain units](/domain_unit "wikilink") of all arguments must match.
 
 ## example
 
-[`attribute`](/attribute "wikilink")<fpoint>` roadgeometry (road, arc) := `**`points2sequence`**`(point, SequenceNr, ordinal);`
+[`attribute`](attribute "wikilink")<fpoint>` roadgeometry (road, arc) := `**`points2sequence`**`(point, SequenceNr, ordinal);`
 
 |                  |            |         |
 |------------------|------------|---------|
@@ -98,4 +98,4 @@ The [domain units](/domain_unit "wikilink") of all arguments must match.
 
 ## see also
 
--   [sequence2points](/sequence2points "wikilink")
+-   [sequence2points](sequence2points "wikilink")

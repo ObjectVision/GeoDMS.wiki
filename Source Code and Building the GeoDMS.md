@@ -6,19 +6,19 @@ permalink: /Source_Code_and_Building_the_GeoDMS/
 ## introduction
 
 Most components (dynamic link libraries) and the
-[GeoDmsRun](/GeoDMSRun "wikilink") are written in
+[GeoDmsRun](GeoDMSRun "wikilink") are written in
 [C++](https://en.wikipedia.org/wiki/C%2B%2B). The
-[GeoDmsGUI](/GeoDMS_GUI "wikilink") is written in
+[GeoDmsGUI](GeoDMS_GUI "wikilink") is written in
 [Delphi](https://en.wikipedia.org/wiki/Delphi_(software)).
 
 ## Github
 
-The [GeoDMS](/GeoDMS "wikilink") source code is maintained at github,
+The [GeoDMS](GeoDMS "wikilink") source code is maintained at github,
 see <https://github.com/ObjectVision/GeoDMS>.
 
 ## source code
 
-Within the [GeoDMS](/GeoDMS "wikilink") trunk and each branch and tag
+Within the [GeoDMS](GeoDMS "wikilink") trunk and each branch and tag
 there are folders for building the GeoDMS components, and a
 <span class="caption">readme-dms.txt that contains a short description
 of these components and how to build them.</span>
@@ -32,7 +32,7 @@ Regression tests are maintained at Github, see
 
 -   Code and .vcproj files for the various GeoDMS dlls, GeoDmsRun.exe,
     and GeoDmsCaller.exe in various subfolders. See also [Compiling the
-    GeoDMS c++ code](/Compiling_the_GeoDMS_c++_code "wikilink")
+    GeoDMS c++ code](Compiling_the_GeoDMS_c++_code "wikilink")
 
 ## Delphi code
 

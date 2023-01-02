@@ -1,1 +1,1 @@
-1.  REDIRECT [CalcNaturalBreaks](/CalcNaturalBreaks "wikilink")
+1.  REDIRECT [CalcNaturalBreaks](CalcNaturalBreaks "wikilink")

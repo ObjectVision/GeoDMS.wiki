@@ -1,4 +1,4 @@
-*[String functions](/String_functions "wikilink") replace*
+*[String functions](String_functions "wikilink") replace*
 
 ## syntax
 
@@ -13,7 +13,7 @@ replace(*source_string_dataitem*, *old_substring*, *new_substring*)
 ## description
 
 The replace function replaces full and substrings in
-*source_string_dataitem*. The [replace_value](/replace_value "wikilink")
+*source_string_dataitem*. The [replace_value](replace_value "wikilink")
 replaces only string values that fully matches.
 
 The replace function is [case
@@ -29,21 +29,21 @@ in the example first *old_substring1* by *new_substring2*, then
 
 ## applies to
 
--   [data items](/data_item "wikilink") *source_string_dataitem*,
+-   [data items](data_item "wikilink") *source_string_dataitem*,
     *old_substring*, *new_substring* with string [value
-    type](/value_type "wikilink")
+    type](value_type "wikilink")
 
 ## conditions
 
-The domain unit of all [arguments](/argument "wikilink") must match or
-be [void](/void "wikilink")
+The domain unit of all [arguments](argument "wikilink") must match or
+be [void](void "wikilink")
 ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming))
-or [parameters](/parameter "wikilink") can be compared to [data
-items](/data_item "wikilink") of any [domain](/domain_unit "wikilink"))
+or [parameters](parameter "wikilink") can be compared to [data
+items](data_item "wikilink") of any [domain](domain_unit "wikilink"))
 
 ## example
 
-[`attribute`](/attribute "wikilink")<string>` replaceA (ADomain) := `**`replace`**`(A, 'Tes', 'Taar');`
+[`attribute`](attribute "wikilink")<string>` replaceA (ADomain) := `**`replace`**`(A, 'Tes', 'Taar');`
 
 |                 |                      |              |
 |-----------------|----------------------|--------------|
@@ -58,5 +58,5 @@ items](/data_item "wikilink") of any [domain](/domain_unit "wikilink"))
 
 ## see also
 
--   [replace_value](/replace_value "wikilink")
--   [regex_replace](/regex_replace "wikilink")
+-   [replace_value](replace_value "wikilink")
+-   [regex_replace](regex_replace "wikilink")

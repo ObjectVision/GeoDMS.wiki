@@ -1,4 +1,4 @@
-*[Classify functions](/Classify_functions "wikilink") classify*
+*[Classify functions](Classify_functions "wikilink") classify*
 
 ## syntax
 
@@ -7,30 +7,30 @@
 ## definition
 
 classify(*a*, *ClassBreak*) results in a **classified data item** with
-the [index numbers](/index_numbers "wikilink") of the [domain
-unit](/domain_unit "wikilink") of [data item](/data_item "wikilink")
-ClassBreak. The resulting [data item](/data_item "wikilink") has the
-same [domain unit](/domain_unit "wikilink") as [data
-item](/data_item "wikilink") a.
+the [index numbers](index_numbers "wikilink") of the [domain
+unit](domain_unit "wikilink") of [data item](data_item "wikilink")
+ClassBreak. The resulting [data item](data_item "wikilink") has the
+same [domain unit](domain_unit "wikilink") as [data
+item](data_item "wikilink") a.
 
 ## applies to
 
--   *a*: numeric [data item](/data_item "wikilink") with Numeric [value
-    type](/value_type "wikilink") to be classified.
--   *ClassBreak*: [data item](/data_item "wikilink") with Numeric [value
-    type](/value_type "wikilink"), used to classify the data. The
-    ClassBreak [data item](/data_item "wikilink") contains the start
+-   *a*: numeric [data item](data_item "wikilink") with Numeric [value
+    type](value_type "wikilink") to be classified.
+-   *ClassBreak*: [data item](data_item "wikilink") with Numeric [value
+    type](value_type "wikilink"), used to classify the data. The
+    ClassBreak [data item](data_item "wikilink") contains the start
     value of each class. The end value of is derived from the ClassBreak
     value of the next class. The last class is always open.
 
 ## conditions
 
-The [values units](/values_unit "wikilink") of
-[arguments](/argument "wikilink") *a* and *ClassBreak* must match.
+The [values units](values_unit "wikilink") of
+[arguments](argument "wikilink") *a* and *ClassBreak* must match.
 
 ## example
 
-[`attribute`](/attribute "wikilink")<m_5K>` classifyNrInh (DistrictDomain) := `**`classify`**`(NrInh, inh_4K/ClassBreaks);`
+[`attribute`](attribute "wikilink")<m_5K>` classifyNrInh (DistrictDomain) := `**`classify`**`(NrInh, inh_4K/ClassBreaks);`
 
 <table>
 <tbody>

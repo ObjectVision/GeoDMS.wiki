@@ -3,14 +3,14 @@ title: Polygon and Arcs
 permalink: /Polygon_and_Arcs/
 ---
 
-*[Planned Developments](/Planned_Developments "wikilink"): Polygon and
+*[Planned Developments](Planned_Developments "wikilink"): Polygon and
 Arcs*
 
-More and more the [GeoDMS](/GeoDMS "wikilink") is also used to work with
-[vector data](/vector_data "wikilink"). We are planning to:
+More and more the [GeoDMS](GeoDMS "wikilink") is also used to work with
+[vector data](vector_data "wikilink"). We are planning to:
 
 -   improve the performance of [polygon
-    functions](/Geometric_functions "wikilink"), see [Mantis issue
+    functions](Geometric_functions "wikilink"), see [Mantis issue
     1208](http://mantis.objectvision.nl/view.php?id=1221).
 
 Some preliminary test results:
@@ -36,6 +36,6 @@ links:
 [-
 <http://masc.cs.gmu.edu/wiki/uploads/ReducedConvolution/iros11-mksum2d.pdf>](http://masc.cs.gmu.edu/wiki/uploads/ReducedConvolution/iros11-mksum2d.pdf)
 
--   add more functions to work with [arcs](/arc "wikilink"), for
+-   add more functions to work with [arcs](arc "wikilink"), for
     instance buffering.
--   improve the rendering of [vector data](/vector_data "wikilink").
+-   improve the rendering of [vector data](vector_data "wikilink").

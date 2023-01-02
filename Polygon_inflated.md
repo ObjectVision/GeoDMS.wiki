@@ -3,10 +3,10 @@ title: Polygon inflated
 permalink: /Polygon_inflated/
 ---
 
-*[Geometric functions](/Geometric_functions "wikilink") polygon
+*[Geometric functions](Geometric_functions "wikilink") polygon
 inflated*
 
-[left](/File:Inflate_new_300.png "wikilink")
+[left](File:Inflate_new_300.png "wikilink")
 
 
 
@@ -44,20 +44,20 @@ For these inflations the [Minkowski sum
 method](https://www.boost.org/doc/libs/1_51_0/libs/polygon/doc/gtl_minkowski_tutorial.htm)
 is used.
 
-The *inflatesize* [parameter](/parameter "wikilink") indicates with how
+The *inflatesize* [parameter](parameter "wikilink") indicates with how
 many units in the coordinate system used the original polygon is
 inflated.
 
 ## applies to
 
--   [attribute](/attribute "wikilink") *polygon_data_item* and with an
-    ipoint or spoint [value type](/value_type "wikilink").
--   [parameter](/parameter "wikilink") *inflatesize* with float64 [value
-    type](/value_type "wikilink").
+-   [attribute](attribute "wikilink") *polygon_data_item* and with an
+    ipoint or spoint [value type](value_type "wikilink").
+-   [parameter](parameter "wikilink") *inflatesize* with float64 [value
+    type](value_type "wikilink").
 
 ## conditions
 
-1.  The [composition](/composition "wikilink") type of the
+1.  The [composition](composition "wikilink") type of the
     *polygon_data_item* needs to be polygon.
 2.  The order of the points in the *polygon_data_item* needs to be
     clockwise for exterior bounds and counter clockwise for holes in
@@ -83,26 +83,26 @@ sufficient).
 
 ## examples
 
-[`attribute`](/attribute "wikilink")<ipoint>` building_inflated_4D75 (polygon, source/bld) := `**`polygon_i4D`**`(bld/border, 75);`
+[`attribute`](attribute "wikilink")<ipoint>` building_inflated_4D75 (polygon, source/bld) := `**`polygon_i4D`**`(bld/border, 75);`
 <span style="color:#008800">`// inflates building borders with 75 units in the coordinate system `
 `// angles are rounded off with 4 points per angle`
 `// inflates using a diagonal kernel (diamond shaped).`</span>
 
-[`attribute`](/attribute "wikilink")<ipoint>` building_inflated_i_8D75 (polygon, source/bld) := `**`polygon_i8D`**`(bld/border, 75);`
+[`attribute`](attribute "wikilink")<ipoint>` building_inflated_i_8D75 (polygon, source/bld) := `**`polygon_i8D`**`(bld/border, 75);`
 <span style="color:#008800">`// inflates building borders with 75 units in the coordinate system`
 `// angles are rounded off with 8 points per angle. `
 `// inflates using a diagonal kernel (diamond shaped).`</span>
 
-[`attribute`](/attribute "wikilink")<ipoint>` building_inflated_i_16D75 (polygon, source/bld) := `**`polygon_i16D`**`(bld/border, 75); `
+[`attribute`](attribute "wikilink")<ipoint>` building_inflated_i_16D75 (polygon, source/bld) := `**`polygon_i16D`**`(bld/border, 75); `
 <span style="color:#008800">` // inflates building borders with 75 units in the coordinate system`
 `// angles are rounded off with 16 points per angle.`
 `// inflates using a diagonal kernel (diamond shaped).`</span>
 
-[`attribute`](/attribute "wikilink")<ipoint>` building_inflated_4HV75(polygon, source/bld) := `**`polygon_i4HV`**`(bld/border, 75d); `
+[`attribute`](attribute "wikilink")<ipoint>` building_inflated_4HV75(polygon, source/bld) := `**`polygon_i4HV`**`(bld/border, 75d); `
 <span style="color:#008800">`// inflates building borders with 75 units in the coordinate system`
 `// angles are rounded off with 4 points per angle `
 `// inflates using a horizonal-vertical kernel (square shaped).`</span>
 
 ## see also
 
--   [bg_buffer_multi_polygon](/bg_buffer_multi_polygon "wikilink")
+-   [bg_buffer_multi_polygon](bg_buffer_multi_polygon "wikilink")

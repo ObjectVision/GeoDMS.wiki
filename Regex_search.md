@@ -3,7 +3,7 @@ title: Regex search
 permalink: /Regex_search/
 ---
 
-*[Miscellaneous functions](/Miscellaneous_functions "wikilink")
+*[Miscellaneous functions](Miscellaneous_functions "wikilink")
 regex_search*
 
 ## syntax
@@ -13,14 +13,14 @@ regex_search*
 ## definition
 
 regex_search(*source*, *searchsyntax* , *optionalflag*) results in a
-string [data item](/data_item "wikilink") with a substring of the
-*source* [argument](/argument "wikilink") that meets the searchsyntax
-[argument](/argument "wikilink").
+string [data item](data_item "wikilink") with a substring of the
+*source* [argument](argument "wikilink") that meets the searchsyntax
+[argument](argument "wikilink").
 
-A third optional [argument](/argument "wikilink") *optionalflag* can be
+A third optional [argument](argument "wikilink") *optionalflag* can be
 configured to control how the source string is matched against the
 *searchsyntax* expressed by the *syntax*
-[argument](/argument "wikilink").
+[argument](argument "wikilink").
 
 ## description
 
@@ -30,21 +30,21 @@ function. Click
 [here](https://www.boost.org/doc/libs/1_51_0/libs/regex/doc/html/boost_regex/syntax/perl_syntax.html)
 for valid regex syntax rules and semantics.
 
-The third, *optionalflag* [argument](/argument "wikilink") is optional.
-More information on this [argument](/argument "wikilink") can be found
+The third, *optionalflag* [argument](argument "wikilink") is optional.
+More information on this [argument](argument "wikilink") can be found
 [here](https://www.boost.org/doc/libs/1_51_0/libs/regex/doc/html/boost_regex/ref/match_flag_type.html).
 
-In the [GeoDMS](/GeoDMS "wikilink") this
-[argument](/argument "wikilink") is passed as a uint32
-[parameter](/parameter "wikilink"), see the
+In the [GeoDMS](GeoDMS "wikilink") this
+[argument](argument "wikilink") is passed as a uint32
+[parameter](parameter "wikilink"), see the
 [enumeration](https://en.wikipedia.org/wiki/Enumeration) of [regex
-flags](/regex_flags "wikilink").
+flags](regex_flags "wikilink").
 
 ## applies to
 
--   [data items](/data_item "wikilink") *source* and *searchsyntax* with
-    string [value type](/value_type "wikilink")
--   [parameter](/parameter "wikilink") *optionalflag* with value type
+-   [data items](data_item "wikilink") *source* and *searchsyntax* with
+    string [value type](value_type "wikilink")
+-   [parameter](parameter "wikilink") *optionalflag* with value type
 
 ## since version
 
@@ -52,12 +52,12 @@ flags](/regex_flags "wikilink").
 
 ## example
 
-[`parameter`](/parameter "wikilink")<string>` TextOk := dquote('Corop') + ';' + dquote('CoropLabel');`
+[`parameter`](parameter "wikilink")<string>` TextOk := dquote('Corop') + ';' + dquote('CoropLabel');`
 <span style="color:#008800">` // the following regex_search function searches the TextOk `</span>
 <span style="color:#008800">` // parameter by the configured syntax `</span>
-[`parameter`](/parameter "wikilink")<bool>` FindSubString := `**`regex_search`**`(Regex_match/TextOk,'\"[^\"]*+\"',0); result = "Corop"`
+[`parameter`](parameter "wikilink")<bool>` FindSubString := `**`regex_search`**`(Regex_match/TextOk,'\"[^\"]*+\"',0); result = "Corop"`
 
 ## see also
 
--   [regex_match](/regex_match "wikilink")
--   [regex_replace](/regex_replace "wikilink")
+-   [regex_match](regex_match "wikilink")
+-   [regex_replace](regex_replace "wikilink")

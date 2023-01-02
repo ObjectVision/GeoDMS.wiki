@@ -3,7 +3,7 @@ title: Algorithmic techniques
 permalink: /Algorithmic_techniques/
 ---
 
-*[Expression](/Expression "wikilink") fast calculations: Algorithmic
+*[Expression](Expression "wikilink") fast calculations: Algorithmic
 techniques*
 
 ## algorithmic techniques
@@ -14,7 +14,7 @@ techniques*
 -   [Convolution](http://wiki.objectvision.nl/index.php/Convolution) by
     Fast Fourier Transformation (FFT) for \[potential\] calculations.
     -   A convolution performance comparison between ESRI's ArcGIS
-        (focal sum, 26 hrs) and the [GeoDMS](/GeoDMS "wikilink")
+        (focal sum, 26 hrs) and the [GeoDMS](GeoDMS "wikilink")
         (\[potential\], 2 minutes) is done for the GIS performance
         contest of the [Spatial Analysis dept of the Vrije Universiteit
         of Amsterdam](https://spinlab.vu.nl/). The contest provided a 1

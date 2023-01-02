@@ -4,15 +4,15 @@ permalink: /User_Guide/
 ---
 
 User's Guides are available in assisting users how to work with the
-[GeoDMS GUI](/GeoDMS_GUI "wikilink") and
-[GeoDMSRun](/GeoDMSRun "wikilink") for available projects.
+[GeoDMS GUI](GeoDMS_GUI "wikilink") and
+[GeoDMSRun](GeoDMSRun "wikilink") for available projects.
 
-In the section [How To Model](/How_To_Model "wikilink") information van
+In the section [How To Model](How_To_Model "wikilink") information van
 be found on editing a model configuration or setting up a new project.
 
 ## GeoDMS GUI
 
-User Guides of the [GeoDMS GUI](/GeoDMS_GUI "wikilink") (pdf format) are
+User Guides of the [GeoDMS GUI](GeoDMS_GUI "wikilink") (pdf format) are
 available for the multiple versions. They can also be used for
 intermediate versions, as the changes to the GUI per versions are
 usually limited.
@@ -34,7 +34,7 @@ Guide will be made available.
 
 ## GeoDMS Run
 
-To run the [GeoDMSRun](/GeoDMSRun "wikilink"), activate the Command
+To run the [GeoDMSRun](GeoDMSRun "wikilink"), activate the Command
 Prompt Window. The GeoDMSRun.exe can then be activated from the [command
 line](https://en.wikipedia.org/wiki/Command-line_interface). The
 following parameters can/need to be specified:
@@ -47,7 +47,7 @@ following parameters can/need to be specified:
     the near future, at the moment this setting this parameter has no
     effect.
 -   (Required) *ConfigFileName*
--   zero or more [tree item](/tree_item "wikilink") names (space
+-   zero or more [tree item](tree_item "wikilink") names (space
     separated) to be calculated. Multiple item names can be specified,
     calculated results will be saved in storage's were configured.
 
@@ -72,23 +72,23 @@ information stored in the *C:\\tmp\\log.txt* file.
 
 4: Update the *results/pages* item in the
 *C:\\svn\\GeoDMS\\dev\\webgen\\cfg\\dms.dms* configuration with Multi
-Tasking [StatusFlags](/StatusFlags "wikilink") 1 and 2 set (even if
+Tasking [StatusFlags](StatusFlags "wikilink") 1 and 2 set (even if
 these are not the default settings).
 
 `"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" /S1 /S2 "C:\svn\GeoDMS\dev\webgen\cfg\dms.dms" /Results/pages`
 
 Quotes in the examples are needed for the file names, as spaces may
-occur in these names. In the [tree item](/tree_item "wikilink") names
+occur in these names. In the [tree item](tree_item "wikilink") names
 quotes are not needed, as spaces are not allowed in these names. Note
-that: The value for [LocalDataDir](/LocalDataDir "wikilink") is read
+that: The value for [LocalDataDir](LocalDataDir "wikilink") is read
 from the registry key Software\\ObjectVision\\DMS\\LocalDataDir
 (default: C:\\LocalData) which can be changed in the Tools->Options
-dialog from the [GeoDMS GUI](/GeoDMS_GUI "wikilink") .
+dialog from the [GeoDMS GUI](GeoDMS_GUI "wikilink") .
 %localDataProjDir% is usually defined as
-[LocalDataDir](/LocalDataDir "wikilink")/%projName%.
+[LocalDataDir](LocalDataDir "wikilink")/%projName%.
 
-The [GeoDMS GUI](/GeoDMS_GUI "wikilink") settings about logging as saved
-in the registry is ignored for the [GeoDMSRun](/GeoDMSRun "wikilink"),
+The [GeoDMS GUI](GeoDMS_GUI "wikilink") settings about logging as saved
+in the registry is ignored for the [GeoDMSRun](GeoDMSRun "wikilink"),
 use the /L option to enable logging.
 
 Commands can alse be combined in a [batch
@@ -96,21 +96,21 @@ file](https://en.wikipedia.org/wiki/Batch_file).
 
 ### different CalcCaches
 
-If you want to configure different [CalcCaches](/CalcCache "wikilink")
+If you want to configure different [CalcCaches](CalcCache "wikilink")
 for different instances of GeoDMSRun.exe, use a batch file and set a
-different [CalcCache](/CalcCache "wikilink") folder with the:
+different [CalcCache](CalcCache "wikilink") folder with the:
 
 *SET GEODMS_DIRECTORIES_CALCCACHEDIR=C:\\localdata\\MyNewCalcCache*
 statement before the GeoDMSRun statement.
 
 See also [Use mutiple CalcCaches within a
-project](/Use_mutiple_CalcCaches_within_a_project "wikilink")
+project](Use_mutiple_CalcCaches_within_a_project "wikilink")
 
 ### statistics
 
-With the [GeoDMS](/GeoDMS "wikilink") run it is also possible to get
+With the [GeoDMS](GeoDMS "wikilink") run it is also possible to get
 similar statistics as the Statistics detail page of a [data
-item](/data_item "wikilink"), presented in a command box or written to a
+item](data_item "wikilink"), presented in a command box or written to a
 file.
 
 -   use the command **@statistics** after the name of the configuration

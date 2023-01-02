@@ -11,17 +11,17 @@ behoeve van MONDAINE voor de Havenstad use case.
 ### *Installeer GeoDMS*
 
 1.  Download de meest recente versie van GeoDMS
-    [hier](/GeoDms_Setups "wikilink")
+    [hier](GeoDms_Setups "wikilink")
 2.  Installeer de software
 3.  Vink in Tools > Options alles aan zoals hier:
 
-[<File:Website_InstallatieManual_Settings.png>](/File:Website_InstallatieManual_Settings.png "wikilink")
+[<File:Website_InstallatieManual_Settings.png>](File:Website_InstallatieManual_Settings.png "wikilink")
 
 -   Wil je niet dat GeoDMS de source data op C:/SourceData of local data
     op C:/LocalData zet/zoekt, open dan GeoDMS en ga naar Tools >
     Options en verander de paden onderaan:
 
-[<File:Website_InstallatieManual_Paths.png>](/File:Website_InstallatieManual_Paths.png "wikilink")
+[<File:Website_InstallatieManual_Paths.png>](File:Website_InstallatieManual_Paths.png "wikilink")
 
 ### *Vesta configuratie*
 

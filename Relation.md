@@ -1,1 +1,1 @@
-1.  REDIRECT [Index attribute](/Index_attribute "wikilink")
+1.  REDIRECT [Index attribute](Index_attribute "wikilink")

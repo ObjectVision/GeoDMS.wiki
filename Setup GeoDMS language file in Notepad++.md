@@ -7,7 +7,7 @@ permalink: /Setup_GeoDMS_language_file_in_Notepad++/
 
 Follow this link:
 [<http://svn.objectvision.nl/public/geodms/trunk/res/NotePadPlusPlus/GeoDMS_npp_def.xml>
-GeoDMS/dev/res/NotePadPlusPlus](/http://svn.objectvision.nl/public/geodms/trunk/res/NotePadPlusPlus/GeoDMS_npp_def.xml_GeoDMS/dev/res/NotePadPlusPlus "wikilink")
+GeoDMS/dev/res/NotePadPlusPlus](http://svn.objectvision.nl/public/geodms/trunk/res/NotePadPlusPlus/GeoDMS_npp_def.xml_GeoDMS/dev/res/NotePadPlusPlus "wikilink")
 (username: guest, password: guest, if you see the xml-code, go back and
 save target as).
 
@@ -16,12 +16,12 @@ save target as).
 1\) Open Notepad++2) Go to Language \> User defined Language \> Define
 your language.
 
-[<File:ImportGeoDMSLanguageFile1.png>](/File:ImportGeoDMSLanguageFile1.png "wikilink")
+[<File:ImportGeoDMSLanguageFile1.png>](File:ImportGeoDMSLanguageFile1.png "wikilink")
 
 3\) Click import and select the .xml-file that you just downloaded,
 "Import successful.".
 
-[<File:ImportGeoDMSLanguageFile2.png>](/File:ImportGeoDMSLanguageFile2.png "wikilink")
+[<File:ImportGeoDMSLanguageFile2.png>](File:ImportGeoDMSLanguageFile2.png "wikilink")
 
 4\) Restart Notepad++, this makes sure the language file is accessible.
 
@@ -29,7 +29,7 @@ your language.
 bottom. If you now open a .dms file you should see the syntax
 highlighted appropriately.
 
-[<File:ImportGeoDMSLanguageFile3.png>](/File:ImportGeoDMSLanguageFile3.png "wikilink")
+[<File:ImportGeoDMSLanguageFile3.png>](File:ImportGeoDMSLanguageFile3.png "wikilink")
 
 Note: for non-white background Notepad++ themes the C++ language
 definition is operable.

@@ -1,4 +1,4 @@
-*[Arithmetic functions](/Arithmetic_functions "wikilink") absolute (\|
+*[Arithmetic functions](Arithmetic_functions "wikilink") absolute (\|
 \|)*
 
 ## syntax
@@ -9,17 +9,17 @@
 
 abs(*a*) results in the [**absolute
 values**](https://en.wikipedia.org/wiki/Absolute_value) (\|*a*\|) of
-[data item](/data_item "wikilink") *a*, meaning *a* if *a* \>= 0 and
+[data item](data_item "wikilink") *a*, meaning *a* if *a* \>= 0 and
 -*a* if *a* \< 0.
 
 ## applies to
 
-[Data item](/data_item "wikilink") with int8, int16, int32, float32 or
-float64 [value type](/value_type "wikilink")
+[Data item](data_item "wikilink") with int8, int16, int32, float32 or
+float64 [value type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<float32>` absA (ADomain) := `**`abs`**`(A);`
+[`attribute`](attribute "wikilink")<float32>` absA (ADomain) := `**`abs`**`(A);`
 
 |     |         |          |
 |-----|---------|----------|

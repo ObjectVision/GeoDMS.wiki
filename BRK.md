@@ -1,6 +1,6 @@
-*[Open Data](/Open_Data "wikilink") BRK*
+*[Open Data](Open_Data "wikilink") BRK*
 
-[<File:BRK.png>](/File:BRK.png "wikilink")
+[<File:BRK.png>](File:BRK.png "wikilink")
 
 ## inhoud
 
@@ -22,10 +22,10 @@ daarvan. De geometrie bevat zowel vlakken als punten.
 ## toepassingen
 
 Wij gebruiken de BRK voor o.a. het leggen van een relatie tussen
-[BAG](/BAG "wikilink") panden.
+[BAG](BAG "wikilink") panden.
 
-In de [BAG](/BAG "wikilink") is een losse schuur/stal niet verbonden met
+In de [BAG](BAG "wikilink") is een losse schuur/stal niet verbonden met
 het pand waar via het VBO het adres aan is verbonden. Door de
-[BAG](/BAG "wikilink") te relateren aan de BRK kan via het perceel
+[BAG](BAG "wikilink") te relateren aan de BRK kan via het perceel
 worden bepaald welke panden op een zelfde perceel gelegen zijn en dus
 waarschijnlijk bij hetzelfde adres 'horen'.

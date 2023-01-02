@@ -1,4 +1,4 @@
-*[Geometric functions](/Geometric_functions "wikilink") PointCol*
+*[Geometric functions](Geometric_functions "wikilink") PointCol*
 
 ## syntax
 
@@ -7,18 +7,18 @@
 ## definition
 
 PointCol(*point_dataitem*) results in a [data
-item](/data_item "wikilink") with the **column numbers** of the
-*point_dataitem* [point](/point "wikilink") [data
-item](/data_item "wikilink").
+item](data_item "wikilink") with the **column numbers** of the
+*point_dataitem* [point](point "wikilink") [data
+item](data_item "wikilink").
 
 ## applies to
 
-[point](/point "wikilink") [data item](/data_item "wikilink")
-*point_dataitem* with a Point [value type](/value_type "wikilink")
+[point](point "wikilink") [data item](data_item "wikilink")
+*point_dataitem* with a Point [value type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<float32>` PointColXY (ADomain) := `**`PointCol`**`(pointXY);`
+[`attribute`](attribute "wikilink")<float32>` PointColXY (ADomain) := `**`PointCol`**`(pointXY);`
 
 |                  |            |                |
 |------------------|------------|----------------|
@@ -33,4 +33,4 @@ item](/data_item "wikilink").
 
 ## see also
 
--   [PointRow](/PointRow "wikilink")
+-   [PointRow](PointRow "wikilink")

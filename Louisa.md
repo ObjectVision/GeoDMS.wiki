@@ -1,1 +1,1 @@
-[<File:EuClueScanner.jpg>](/File:EuClueScanner.jpg "wikilink")
+[<File:EuClueScanner.jpg>](File:EuClueScanner.jpg "wikilink")

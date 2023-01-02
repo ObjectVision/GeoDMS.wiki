@@ -1,4 +1,4 @@
-*[Logical functions](/Logical_functions "wikilink") switchcase*
+*[Logical functions](Logical_functions "wikilink") switchcase*
 
 ## syntax
 
@@ -19,26 +19,26 @@ values that do not meet any condition (case other).
 The switch case function is comparable to the select case function in
 Visual Basic.
 
-Use the [iif](/iif "wikilink") function if only one case (and the case
+Use the [iif](iif "wikilink") function if only one case (and the case
 other) is needed.
 
 ## applies to
 
--   *condition* [data item](/data_item "wikilink") with bool [value
-    type](/value_type "wikilink")
--   *value* [subexpressions](/subexpressions "wikilink")
+-   *condition* [data item](data_item "wikilink") with bool [value
+    type](value_type "wikilink")
+-   *value* [subexpressions](subexpressions "wikilink")
 
 ## conditions
 
-1.  The [domain unit](/domain_unit "wikilink") of the *conditions*,
-    *values* and the resulting [data item](/data_item "wikilink") must
+1.  The [domain unit](domain_unit "wikilink") of the *conditions*,
+    *values* and the resulting [data item](data_item "wikilink") must
     match or be void
     ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming))
-    or [parameters](/parameter "wikilink") can be combined with [data
-    items](/data_item "wikilink") of any
-    [domain](/domain_unit "wikilink")).
-2.  The [values unit](/values_unit "wikilink") of the *values* and the
-    resulting [data item](/data_item "wikilink") must match.
+    or [parameters](parameter "wikilink") can be combined with [data
+    items](data_item "wikilink") of any
+    [domain](domain_unit "wikilink")).
+2.  The [values unit](values_unit "wikilink") of the *values* and the
+    resulting [data item](data_item "wikilink") must match.
 
 ## example
 
@@ -63,4 +63,4 @@ other) is needed.
 
 ## see also
 
--   [iif](/iif "wikilink") ( ? : )
+-   [iif](iif "wikilink") ( ? : )

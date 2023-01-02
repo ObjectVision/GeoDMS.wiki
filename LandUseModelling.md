@@ -1,1 +1,1 @@
-1.  REDIRECT [Land Use Modelling](/Land_Use_Modelling "wikilink")
+1.  REDIRECT [Land Use Modelling](Land_Use_Modelling "wikilink")

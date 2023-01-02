@@ -4,7 +4,7 @@ permalink: /Error_in_delayed_loading_a_dll/
 ---
 
 When opening a file with the [GDAL](https://en.wikipedia.org/wiki/GDAL)
-[storageManager](/storageManager "wikilink") or requesting version
+[storageManager](storageManager "wikilink") or requesting version
 information of [GDAL](https://en.wikipedia.org/wiki/GDAL) (Help- \>
 About), an:
 

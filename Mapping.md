@@ -1,4 +1,4 @@
-*[Relational functions](/Relational_functions "wikilink") mapping*
+*[Relational functions](Relational_functions "wikilink") mapping*
 
 ## syntax
 
@@ -7,23 +7,23 @@
 ## definition
 
 mapping(*SrcUnit*, *DstUnit*) results in a [relational
-attribute](/relation "wikilink") with the [index
-numbers](/index_numbers "wikilink") of the [domain
-unit](/domain_unit "wikilink") *DstUnit*. The resulting
-[attribute](/attribute "wikilink") has as [values
-unit](/values_unit "wikilink") *DstUnit* and as [domain
-unit](/domain_unit "wikilink") *SrcUnit*.
+attribute](relation "wikilink") with the [index
+numbers](index_numbers "wikilink") of the [domain
+unit](domain_unit "wikilink") *DstUnit*. The resulting
+[attribute](attribute "wikilink") has as [values
+unit](values_unit "wikilink") *DstUnit* and as [domain
+unit](domain_unit "wikilink") *SrcUnit*.
 
 ## description
 
 mapping(*SrcUnit*, *DstUnit*) is equivalent with
-[convert](/convert "wikilink")([id](/id "wikilink")(*SrcUnit*),
+[convert](convert "wikilink")([id](id "wikilink")(*SrcUnit*),
 *DstUnit*), but requires less memory.
 
 ## applies to
 
--   *SrcUnit*, *DstUnit* [units](/unit "wikilink") with [value
-    types](/value_type "wikilink") of the group CanBeDomainUnit
+-   *SrcUnit*, *DstUnit* [units](unit "wikilink") with [value
+    types](value_type "wikilink") of the group CanBeDomainUnit
 
 ## since version
 
@@ -31,10 +31,10 @@ mapping(*SrcUnit*, *DstUnit*) is equivalent with
 
 ## example
 
-[`unit`](/unit "wikilink")<uint32>` RegionSrc: nrofrows = 5;`
-[`unit`](/unit "wikilink")<uint32>` RegionDst: nrofrows = 5;`
+[`unit`](unit "wikilink")<uint32>` RegionSrc: nrofrows = 5;`
+[`unit`](unit "wikilink")<uint32>` RegionDst: nrofrows = 5;`
 
-[`attribute`](/attribute "wikilink")<Region>` RegionDst_rel (RegionSrc) := `**`mapping`**`(RegionSrc, RegionDst);`
+[`attribute`](attribute "wikilink")<Region>` RegionDst_rel (RegionSrc) := `**`mapping`**`(RegionSrc, RegionDst);`
 
 |                   |
 |-------------------|
@@ -49,4 +49,4 @@ mapping(*SrcUnit*, *DstUnit*) is equivalent with
 
 ## see also
 
--   [mapping_count](/mapping_count "wikilink")
+-   [mapping_count](mapping_count "wikilink")

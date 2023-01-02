@@ -1,4 +1,4 @@
-*[Relational functions](/Relational_functions "wikilink") overlay32*
+*[Relational functions](Relational_functions "wikilink") overlay32*
 
 ## syntax
 
@@ -6,5 +6,5 @@
 
 ## definition
 
-overlay32 works like the [overlay](/overlay "wikilink") function, only
-it results in a uint32 [value type](/value_type "wikilink").
+overlay32 works like the [overlay](overlay "wikilink") function, only
+it results in a uint32 [value type](value_type "wikilink").

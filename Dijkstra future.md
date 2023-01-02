@@ -3,7 +3,7 @@ title: Dijkstra future
 permalink: /Dijkstra_future/
 ---
 
-*[Network functions](/Network_functions "wikilink") dijkstra future*
+*[Network functions](Network_functions "wikilink") dijkstra future*
 
 ## possible extensions
 
@@ -27,12 +27,12 @@ permalink: /Dijkstra_future/
 
 ## see also
 
--   [dijkstra general](/dijkstra_general "wikilink")
--   [dijkstra key entities](/dijkstra_key_entities "wikilink")
--   [dijkstra functions](/dijkstra_functions "wikilink")
--   [dijkstra options](/dijkstra_options "wikilink")
--   [dijkstra warning](/dijkstra_warning "wikilink")
+-   [dijkstra general](dijkstra_general "wikilink")
+-   [dijkstra key entities](dijkstra_key_entities "wikilink")
+-   [dijkstra functions](dijkstra_functions "wikilink")
+-   [dijkstra options](dijkstra_options "wikilink")
+-   [dijkstra warning](dijkstra_warning "wikilink")
 -   [dijkstra interaction
-    potential](/dijkstra_interaction_potential "wikilink")
--   [dijkstra additional](/dijkstra_additional "wikilink")
--   [dijkstra links](/dijkstra_links "wikilink")
+    potential](dijkstra_interaction_potential "wikilink")
+-   [dijkstra additional](dijkstra_additional "wikilink")
+-   [dijkstra links](dijkstra_links "wikilink")

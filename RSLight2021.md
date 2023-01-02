@@ -1,7 +1,7 @@
 RSLight2021 is een vereenvoudiging van [Ruimtescanner L in
-formules](/Ruimtescanner_L_in_formules "wikilink").
+formules](Ruimtescanner_L_in_formules "wikilink").
 
-[Systeem documentatie](/Systeem_documentatie "wikilink")
+[Systeem documentatie](Systeem_documentatie "wikilink")
 
 Hierbij korte beschrijving van de allocatieprocedure. De opzet hier van
 is gestuurd door de wens om een bepaalde volgorde van regio-indelingen

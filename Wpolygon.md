@@ -1,4 +1,4 @@
-*[Conversion functions](/Conversion_functions "wikilink") wpolygon*
+*[Conversion functions](Conversion_functions "wikilink") wpolygon*
 
 ## syntax
 
@@ -7,20 +7,20 @@
 ## definition
 
 wpolygon(*a*) converts the coordinates of a point
-[item](/tree_item "wikilink") *a* with a sequence of points
-([arc](/arc "wikilink") or [polygon](/polygon "wikilink")) to the
-**wpoint (uint16 coordinates)** [value type](/value_type "wikilink").
+[item](tree_item "wikilink") *a* with a sequence of points
+([arc](arc "wikilink") or [polygon](polygon "wikilink")) to the
+**wpoint (uint16 coordinates)** [value type](value_type "wikilink").
 
 ## applies to
 
--   [data item](/data_item "wikilink") with Point [value
-    type](/value_type "wikilink") and [composition
-    type](/composition "wikilink") [arc](/arc "wikilink") or
-    [polygon](/polygon "wikilink")
+-   [data item](data_item "wikilink") with Point [value
+    type](value_type "wikilink") and [composition
+    type](composition "wikilink") [arc](arc "wikilink") or
+    [polygon](polygon "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<spoint>` wpolygonA (SDomain, polygon) := `**`wpolygon`**`(A);`
+[`attribute`](attribute "wikilink")<spoint>` wpolygonA (SDomain, polygon) := `**`wpolygon`**`(A);`
 
 |                                              |                                          |               |
 |----------------------------------------------|------------------------------------------|---------------|

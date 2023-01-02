@@ -3,8 +3,8 @@ title: TableChopper Versus ODBC
 permalink: /TableChopper_Versus_ODBC/
 ---
 
-A third (except from [gdal.vect](/csv "wikilink") and the
-[TableChopper](/TableChopper_(read_ascii_file) "wikilink")) alternative
+A third (except from [gdal.vect](csv "wikilink") and the
+[TableChopper](TableChopper_(read_ascii_file) "wikilink")) alternative
 for reading ASCII files is the
 [ODBC](https://en.wikipedia.org/wiki/Open_Database_Connectivity) text
 driver, but this is not is advised for the following reasons:
@@ -18,8 +18,8 @@ driver, but this is not is advised for the following reasons:
 -   The ODBC text driver locks source files exclusively, which is
     undesirable as it is often useful to view the same data at least in
     a read-only mode in another application.
--   Although the 64 bits versions of the [GeoDMS](/GeoDMS "wikilink")
+-   Although the 64 bits versions of the [GeoDMS](GeoDMS "wikilink")
     can be used to read ODBC sources, this causes problems on systems
     with 32 bits versions of Ms Office installed. To use the 64 bits
-    [GeoDMS](/GeoDMS "wikilink") version, 64 bits ODBC drivers need to
+    [GeoDMS](GeoDMS "wikilink") version, 64 bits ODBC drivers need to
     be installed, conflicting with the 32 bits MsOffice ODBC drivers.

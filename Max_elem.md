@@ -3,7 +3,7 @@ title: Max elem
 permalink: /Max_elem/
 ---
 
-*[Ordering functions](/Ordering_functions "wikilink") maximum element*
+*[Ordering functions](Ordering_functions "wikilink") maximum element*
 
 ## syntax
 
@@ -12,33 +12,33 @@ max_elem(*a*, *b*, .. , *n*)
 ## definition
 
 max_elem(*a*, *b*, .. , *n*) results in a [data
-item](/data_item "wikilink") with the **highest value** of the
-[arguments](/argument "wikilink") in the element-by-element comparison.
+item](data_item "wikilink") with the **highest value** of the
+[arguments](argument "wikilink") in the element-by-element comparison.
 
-The [domain unit](/domain_unit "wikilink") of the resulting item is the
-same as the [domain units](/domain_unit "wikilink") of all
-[arguments](/argument "wikilink") of the function.
+The [domain unit](domain_unit "wikilink") of the resulting item is the
+same as the [domain units](domain_unit "wikilink") of all
+[arguments](argument "wikilink") of the function.
 
-The [values unit](/values_unit "wikilink") of the resulting item is the
-[values unit](/values_unit "wikilink") of the of all
-[arguments](/argument "wikilink") of the function.
+The [values unit](values_unit "wikilink") of the resulting item is the
+[values unit](values_unit "wikilink") of the of all
+[arguments](argument "wikilink") of the function.
 
 ## applies to
 
-[Data items](/data_item "wikilink") with Numeric or string [value
-type](/value_type "wikilink")
+[Data items](data_item "wikilink") with Numeric or string [value
+type](value_type "wikilink")
 
 ## conditions
 
-1.  [Domain](/domain_unit "wikilink") of the arguments must match or be
+1.  [Domain](domain_unit "wikilink") of the arguments must match or be
     void.
-2.  [Arguments](/argument "wikilink") must have matching:
-    -   [value type](/value_type "wikilink")
-    -   [metric](/metric "wikilink")
+2.  [Arguments](argument "wikilink") must have matching:
+    -   [value type](value_type "wikilink")
+    -   [metric](metric "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<uint32>` max_elemABC (ADomain) := `**`max_elem`**`(A, B, C);`
+[`attribute`](attribute "wikilink")<uint32>` max_elemABC (ADomain) := `**`max_elem`**`(A, B, C);`
 
 <table>
 <tbody>
@@ -126,5 +126,5 @@ occurs if all arguments have null values.*
 
 ## see also
 
--   [argmin](/argmin "wikilink")
--   [min_elem](/min_elem "wikilink")
+-   [argmin](argmin "wikilink")
+-   [min_elem](min_elem "wikilink")

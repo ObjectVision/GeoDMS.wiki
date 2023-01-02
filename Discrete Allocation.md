@@ -3,13 +3,13 @@ title: Discrete Allocation
 permalink: /Discrete_Allocation/
 ---
 
-Discrete Allocation is the [Allocation](/Allocation "wikilink") of
+Discrete Allocation is the [Allocation](Allocation "wikilink") of
 resources to a set of categories.
 
 In the context of the GeoDMS and its applications it is defined as
 finding the *X*<sub>*i**j*</sub> \>  = 0 for each land unit *i* and land
 use type *j* that solve the following [Semi Assignment
-Problem](/Semi_Assignment_Problem "wikilink") for given suitabilities
+Problem](Semi_Assignment_Problem "wikilink") for given suitabilities
 *S*<sub>*i**j*</sub>:
 
 \\(\\max \\sum\\limits_{ij}{X_{ij} S_{ij}}\\) subject to
@@ -26,7 +26,7 @@ maximizes total suitability when endogenous interactions are
 disregarded.
 
 Discrete Allocation can also be used to aggregate a discrete map
-([aka](/aka "wikilink")
+([aka](aka "wikilink")
 [Downsampling](http://en.wikipedia.org/wiki/Downsampling)) to a larger
 zones or raster-cells while keeping the total area's constant or within
 bounds by using the amount of each land use type in or near an aggregate
@@ -44,13 +44,13 @@ dependend) yields on the current suitability, one can model a time
 consistent market equilibrium.
 
 In the GeoDms, discrete allocation can be done with the [discrete_alloc
-function](/Allocation_functions "wikilink").
+function](Allocation_functions "wikilink").
 
-In [Luisa](/Luisa "wikilink"), the suitabilities for discrete allocation
-are called [Transition Potentials](/Transition_Potentials "wikilink")
-and there are three [ModelTraits](/ModelTraits "wikilink") for
+In [Luisa](Luisa "wikilink"), the suitabilities for discrete allocation
+are called [Transition Potentials](Transition_Potentials "wikilink")
+and there are three [ModelTraits](ModelTraits "wikilink") for
 calculating them:
 
--   [Mnl100](/Mnl100 "wikilink") (the default and mostly used)
--   [Split100](/Split100 "wikilink")
--   [Linear100](/Linear100 "wikilink")
+-   [Mnl100](Mnl100 "wikilink") (the default and mostly used)
+-   [Split100](Split100 "wikilink")
+-   [Linear100](Linear100 "wikilink")

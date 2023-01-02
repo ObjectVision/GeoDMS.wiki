@@ -1,4 +1,4 @@
-*[Predicates functions](/Predicates_functions "wikilink") IsZero*
+*[Predicates functions](Predicates_functions "wikilink") IsZero*
 
 ## syntax
 
@@ -6,18 +6,18 @@
 
 ## definition
 
-IsZero(*a*) results in a boolean [data item](/data_item "wikilink") with
+IsZero(*a*) results in a boolean [data item](data_item "wikilink") with
 values **True for zero and False for all other values** of [data
-item](/data_item "wikilink") *a*.
+item](data_item "wikilink") *a*.
 
 ## applies to
 
--   [data item](/data_item "wikilink") with Numeric [value
-    type](/value_type "wikilink")
+-   [data item](data_item "wikilink") with Numeric [value
+    type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<bool>` IsZero (ADomain) := `**`IsZero`**`(A);`
+[`attribute`](attribute "wikilink")<bool>` IsZero (ADomain) := `**`IsZero`**`(A);`
 
 |            |           |             |
 |------------|-----------|-------------|
@@ -32,5 +32,5 @@ item](/data_item "wikilink") *a*.
 
 ## see also
 
--   [IsPositive](/IsPositive "wikilink")
--   [IsNegative](/IsNegative "wikilink")
+-   [IsPositive](IsPositive "wikilink")
+-   [IsNegative](IsNegative "wikilink")

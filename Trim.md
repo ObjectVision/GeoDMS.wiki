@@ -1,4 +1,4 @@
-*[String functions](/String_functions "wikilink") trim*
+*[String functions](String_functions "wikilink") trim*
 
 ## syntax
 
@@ -11,12 +11,12 @@ and after the last non space character in *string_dataitem*.
 
 ## applies to
 
-[data item](/data_item "wikilink") *string_dataitem* with string [value
-type](/value_type "wikilink")
+[data item](data_item "wikilink") *string_dataitem* with string [value
+type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<string>` trimA (ADomain) := `**`trim`**`(A);`
+[`attribute`](attribute "wikilink")<string>` trimA (ADomain) := `**`trim`**`(A);`
 
 |                    |                       |           |
 |--------------------|-----------------------|-----------|
@@ -31,5 +31,5 @@ type](/value_type "wikilink")
 
 ## see also
 
--   [ltrim](/ltrim "wikilink")
--   [rtrim](/rtrim "wikilink")
+-   [ltrim](ltrim "wikilink")
+-   [rtrim](rtrim "wikilink")

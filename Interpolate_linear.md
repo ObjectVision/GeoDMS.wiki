@@ -3,7 +3,7 @@ title: Interpolate linear
 permalink: /Interpolate_linear/
 ---
 
-*[Rescale functions](/Rescale_functions "wikilink") interpolate_linear*
+*[Rescale functions](Rescale_functions "wikilink") interpolate_linear*
 
 ## syntax
 
@@ -12,31 +12,31 @@ permalink: /Interpolate_linear/
 ## definition
 
 interpolate_linear(*new*, *org*, *a*) **interpolates** the values of
-attribute *a* towards the [domain unit](/domain_unit "wikilink") of
-[attribute](/attribute "wikilink") *new*.
+attribute *a* towards the [domain unit](domain_unit "wikilink") of
+[attribute](attribute "wikilink") *new*.
 
 Attribute *org* contains a reference to values (often timestamps) for
-which [attribute](/attribute "wikilink") *a* is known.
+which [attribute](attribute "wikilink") *a* is known.
 
 Attribute *new* contains values in the same range as the *org*
-[attribute](/attribute "wikilink"). The
-[attribute](/attribute "wikilink") *a* will be interpolated towards
+[attribute](attribute "wikilink"). The
+[attribute](attribute "wikilink") *a* will be interpolated towards
 these new values.
 
-The resulting [attribute](/attribute "wikilink") has the same [values
-unit](/values_unit "wikilink") as [attribute](/attribute "wikilink") *a*
-and the same [domain unit](/domain_unit "wikilink") as
-[attribute](/attribute "wikilink") *new*.
+The resulting [attribute](attribute "wikilink") has the same [values
+unit](values_unit "wikilink") as [attribute](attribute "wikilink") *a*
+and the same [domain unit](domain_unit "wikilink") as
+[attribute](attribute "wikilink") *new*.
 
 ## applies to
 
-[attributes](/attribute "wikilink") *new*, *org* and *a* with Numeric
-[value type](/value_type "wikilink")
+[attributes](attribute "wikilink") *new*, *org* and *a* with Numeric
+[value type](value_type "wikilink")
 
 ## conditions
 
-The [domain units](/domain_unit "wikilink") of
-[attribute](/attribute "wikilink") *org* and *a* must match.
+The [domain units](domain_unit "wikilink") of
+[attribute](attribute "wikilink") *org* and *a* must match.
 
 ## since version
 
@@ -44,7 +44,7 @@ The [domain units](/domain_unit "wikilink") of
 
 ## example
 
-[`attribute`](/attribute "wikilink")<float32>` Quantity (Output) := `**`interpolate_linear`**`(Output/Yr, Decades/TimeStamp, Decades/Quantity);`
+[`attribute`](attribute "wikilink")<float32>` Quantity (Output) := `**`interpolate_linear`**`(Output/Yr, Decades/TimeStamp, Decades/Quantity);`
 
 |           |             |              |
 |-----------|-------------|--------------|

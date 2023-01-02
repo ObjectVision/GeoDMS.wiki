@@ -158,28 +158,28 @@ OS memory recollection.
 Fixed issues related to these changes:
 
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1192>
-    1192](/http://www.mantis.objectvision.nl/view.php?id=1192_1192 "wikilink"):
+    1192](http://www.mantis.objectvision.nl/view.php?id=1192_1192 "wikilink"):
     lock already taken
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1192>
-    1191](/http://www.mantis.objectvision.nl/view.php?id=1192_1191 "wikilink"):
+    1191](http://www.mantis.objectvision.nl/view.php?id=1192_1191 "wikilink"):
     combine(range(u, xb, xe), range(v, yb, ye)) now works
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1024>
-    1024](/http://www.mantis.objectvision.nl/view.php?id=1024_1024 "wikilink"):
+    1024](http://www.mantis.objectvision.nl/view.php?id=1024_1024 "wikilink"):
     Startup issue on Windows 7.
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1183>
-    1183](/http://www.mantis.objectvision.nl/view.php?id=1183_1183 "wikilink"):
+    1183](http://www.mantis.objectvision.nl/view.php?id=1183_1183 "wikilink"):
     memory allocation errors
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1184>
-    1184](/http://www.mantis.objectvision.nl/view.php?id=1184_1184 "wikilink"):
+    1184](http://www.mantis.objectvision.nl/view.php?id=1184_1184 "wikilink"):
     domain unification error when using ParseXML
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1185>
-    1185](/http://www.mantis.objectvision.nl/view.php?id=1185_1185 "wikilink"):
+    1185](http://www.mantis.objectvision.nl/view.php?id=1185_1185 "wikilink"):
     Layer Control names and unit specs are represented again.
 
 Other Fixed issue:
 
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=11177>
-    1177](/http://www.mantis.objectvision.nl/view.php?id=11177_1177 "wikilink"):
+    1177](http://www.mantis.objectvision.nl/view.php?id=11177_1177 "wikilink"):
     numerical instability in the weight aggregation of
     nth_element_weighted could give undefined results. This could affect
     Fusion, 2UP, RSL and other projects using nth_element_weighted.
@@ -194,7 +194,7 @@ many potential dead-locks.
 New functionality:
 
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1092>
-    1092](/http://www.mantis.objectvision.nl/view.php?id=1092_1092 "wikilink"):
+    1092](http://www.mantis.objectvision.nl/view.php?id=1092_1092 "wikilink"):
     code analysis for clean-up support: now a source can be set, more
     used items are included (such as when used indirectly in
     properties), and representation colors have been improved.
@@ -202,7 +202,7 @@ New functionality:
 Possible breaking change:
 
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1141>
-    1141](/http://www.mantis.objectvision.nl/view.php?id=1141_1141 "wikilink"):
+    1141](http://www.mantis.objectvision.nl/view.php?id=1141_1141 "wikilink"):
     Now two domains are considered different if they refer to different
     items, even if their calculation rule is the same. For example:
     unit<uint32> landuse_class: nrofrow=5; unit<uint32> building_type:
@@ -213,22 +213,22 @@ Possible breaking change:
 Fixes:
 
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1094>
-    1094](/http://www.mantis.objectvision.nl/view.php?id=1094_1094 "wikilink"):
+    1094](http://www.mantis.objectvision.nl/view.php?id=1094_1094 "wikilink"):
     color palettes are now hidden for Layers with more than 32 classes
     and for Wms Layers.
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1152>
-    1152](/http://www.mantis.objectvision.nl/view.php?id=1152_1152 "wikilink"):
+    1152](http://www.mantis.objectvision.nl/view.php?id=1152_1152 "wikilink"):
     Viewing info in a feature layer with an indirect geometry now works.
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1157>
-    1157](/http://www.mantis.objectvision.nl/view.php?id=1157_1157 "wikilink"):
+    1157](http://www.mantis.objectvision.nl/view.php?id=1157_1157 "wikilink"):
     After right-clicking a color in a layer-control, the GUI doesn't
     crash anymore.
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1159>
-    1159](/http://www.mantis.objectvision.nl/view.php?id=1159_1159 "wikilink"):
+    1159](http://www.mantis.objectvision.nl/view.php?id=1159_1159 "wikilink"):
     Diagnostics: Detail pages now also provide info when an script-error
     was found when processing its contents.
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1166>
-    1166](/http://www.mantis.objectvision.nl/view.php?id=1166_1166 "wikilink"):
+    1166](http://www.mantis.objectvision.nl/view.php?id=1166_1166 "wikilink"):
     CalcCache: no more illegal abstract error when opening an persistent
     sequence array from a previous session.
 
@@ -242,34 +242,34 @@ implemented.
 Implemented:
 
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=823>
-    823](/http://www.mantis.objectvision.nl/view.php?id=823_823 "wikilink"):
+    823](http://www.mantis.objectvision.nl/view.php?id=823_823 "wikilink"):
     now all GDAL 1.91 data is installed inside the GeoDMS program
     folder.
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1092>
-    1092](/http://www.mantis.objectvision.nl/view.php?id=1092_1092 "wikilink"):
+    1092](http://www.mantis.objectvision.nl/view.php?id=1092_1092 "wikilink"):
     background of required items are colored in the TreeView when a
     target is set from the Popup menu->Code analysis...
 
 Fixed:
 
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1085>
-    1085](/http://www.mantis.objectvision.nl/view.php?id=1085_1085 "wikilink"):
+    1085](http://www.mantis.objectvision.nl/view.php?id=1085_1085 "wikilink"):
     Group by > sort on attribute now works
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1086>
-    1086](/http://www.mantis.objectvision.nl/view.php?id=1086_1086 "wikilink"):
+    1086](http://www.mantis.objectvision.nl/view.php?id=1086_1086 "wikilink"):
     nth_element_weighted now can process zero weights
 
 <!-- -->
 
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1088>
-    1088](/http://www.mantis.objectvision.nl/view.php?id=1088_1088 "wikilink"):
+    1088](http://www.mantis.objectvision.nl/view.php?id=1088_1088 "wikilink"):
     Crash or not, depending on Order of calculation.
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1090>
-    1090](/http://www.mantis.objectvision.nl/view.php?id=1090_1090 "wikilink"):
+    1090](http://www.mantis.objectvision.nl/view.php?id=1090_1090 "wikilink"):
     Enter when the Current Item Bar has focus, only activates that item;
     F5 has now been disabled.
 -   issue [<http://www.mantis.objectvision.nl/view.php?id=1111>
-    1111](/http://www.mantis.objectvision.nl/view.php?id=1111_1111 "wikilink"):
+    1111](http://www.mantis.objectvision.nl/view.php?id=1111_1111 "wikilink"):
     split_polygon(geometry parameter) now works.
 
 ### 2018-08-29: GeoDms Version 7.180 for [x64](https://www.geodms.nl/downloads/Setup/GeoDms7180-Setup-x64.exe) and [Win32](https://www.geodms.nl/downloads/Setup/GeoDms7180-Setup-Win32.exe)
@@ -443,7 +443,7 @@ Fixes:
 Performance improvement:
 
 -   [1021](http://mantis.objectvision.nl/view.php?id=1021):
-    [Dijkstra_functions](/Dijkstra_functions "wikilink") now run
+    [Dijkstra_functions](Dijkstra_functions "wikilink") now run
     different origin zones in parallel when multiple CPU's are present.
     With 8 CPU's this maked the production of an OD table approximately
     6 times faster.
@@ -636,7 +636,7 @@ Functional and/or Breaking changes:
 
 -   Default code editor is now the default installation path for Notepad
     ++, see [configuration of your preferred code
-    editor](/Configuration_File_Editor "wikilink")
+    editor](Configuration_File_Editor "wikilink")
 
 Now Implemented:
 

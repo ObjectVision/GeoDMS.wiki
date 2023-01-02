@@ -1,4 +1,4 @@
-*[Arithmetic functions](/Arithmetic_functions "wikilink") modulo (%)*
+*[Arithmetic functions](Arithmetic_functions "wikilink") modulo (%)*
 
 ## syntax
 
@@ -10,30 +10,30 @@
 mod(*a*, *b*) or *a* % *b* is defined as *a*
 [**modulo**](https://en.wikipedia.org/wiki/Modulo_operation) *b*. The
 function results in the element-by-element remainder of division of the
-values of [data item](/data_item "wikilink") *a* by the corresponding
-values of [data item](/data_item "wikilink") *b*.
+values of [data item](data_item "wikilink") *a* by the corresponding
+values of [data item](data_item "wikilink") *b*.
 
 ## applies to
 
-[Data items](/data_item "wikilink") with Numeric [value
-type](/value_type "wikilink")
+[Data items](data_item "wikilink") with Numeric [value
+type](value_type "wikilink")
 
 ## conditions
 
-1.  [Domain](/domain_unit "wikilink") of the
-    [arguments](/argument "wikilink") must match or be
-    [void](/void "wikilink")
+1.  [Domain](domain_unit "wikilink") of the
+    [arguments](argument "wikilink") must match or be
+    [void](void "wikilink")
     ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming))
-    or [parameters](/parameter "wikilink") can be calculated with [data
-    items](/data_item "wikilink") of any
-    [domain](/domain_unit "wikilink")).
-2.  [Arguments](/argument "wikilink") must have matching:
-    -   [value type](/value_type "wikilink")
+    or [parameters](parameter "wikilink") can be calculated with [data
+    items](data_item "wikilink") of any
+    [domain](domain_unit "wikilink")).
+2.  [Arguments](argument "wikilink") must have matching:
+    -   [value type](value_type "wikilink")
 
 ## example
 
-`1. `[`attribute`](/attribute "wikilink")<float32>` AmodB (ADomain) := `**`mod`**`(A, B);    `
-`2. `[`attribute`](/attribute "wikilink")<float32>` AmodB (ADomain) := A `**`%`**` B;`
+`1. `[`attribute`](attribute "wikilink")<float32>` AmodB (ADomain) := `**`mod`**`(A, B);    `
+`2. `[`attribute`](attribute "wikilink")<float32>` AmodB (ADomain) := A `**`%`**` B;`
 
 |     |     |        |           |
 |-----|-----|--------|-----------|

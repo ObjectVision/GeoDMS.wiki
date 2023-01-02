@@ -1,4 +1,4 @@
-*[String functions](/String_functions "wikilink") LowerCase*
+*[String functions](String_functions "wikilink") LowerCase*
 
 ## syntax
 
@@ -7,12 +7,12 @@
 ## definition
 
 LowerCase(*string_dataitem*) translates all uppercase characters of
-[data item](/data_item "wikilink") *string_dataitem* to **lowercases**.
+[data item](data_item "wikilink") *string_dataitem* to **lowercases**.
 
 ## applies to
 
-[data item](/data_item "wikilink") *string_dataitem* with string [value
-type](/value_type "wikilink")
+[data item](data_item "wikilink") *string_dataitem* with string [value
+type](value_type "wikilink")
 
 ## since version
 
@@ -20,7 +20,7 @@ type](/value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<string>` LowerCaseA (ADomain) := `**`LowerCase`**`(A); `
+[`attribute`](attribute "wikilink")<string>` LowerCaseA (ADomain) := `**`LowerCase`**`(A); `
 
 |                    |                        |                |
 |--------------------|------------------------|----------------|
@@ -35,4 +35,4 @@ type](/value_type "wikilink")
 
 ## see also
 
--   [UpperCase](/UpperCase "wikilink")
+-   [UpperCase](UpperCase "wikilink")

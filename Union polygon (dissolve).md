@@ -3,10 +3,10 @@ title: Union polygon (dissolve)
 permalink: /Union_polygon_(dissolve)/
 ---
 
-*[Geometric functions](/Geometric_functions "wikilink") union_polygon
+*[Geometric functions](Geometric_functions "wikilink") union_polygon
 (dissolve)*
 
-[left](/File:Union_polygon_w320.png "wikilink")
+[left](File:Union_polygon_w320.png "wikilink")
 
 ## syntax
 
@@ -15,7 +15,7 @@ permalink: /Union_polygon_(dissolve)/
 ## description
 
 union_polygon(*polygon_data_item*) results in a
-[parameter](/parameter "wikilink") with all polygons of the
+[parameter](parameter "wikilink") with all polygons of the
 *polygon_data_item*, in which the lines between adjacent polygons are
 removed.
 
@@ -24,15 +24,15 @@ operation.
 
 ## applies to
 
-[attribute](/attribute "wikilink") *polygon_data_item* with an ipoint or
-spoint [value type](/value_type "wikilink")
+[attribute](attribute "wikilink") *polygon_data_item* with an ipoint or
+spoint [value type](value_type "wikilink")
 
 ## conditions
 
-1.  The [composition](/composition "wikilink") type of the
+1.  The [composition](composition "wikilink") type of the
     *polygon_data_item* item needs to be polygon.
-2.  The [domain](/domain_unit "wikilink") of the *polygon_data_item*
-    item must be of [value type](/value_type "wikilink") uint32.
+2.  The [domain](domain_unit "wikilink") of the *polygon_data_item*
+    item must be of [value type](value_type "wikilink") uint32.
 3.  The order of points in the *polygon_data_item* needs to be clockwise
     for exterior bounds and counter clockwise for holes in polygons
     (right-hand-rule).
@@ -54,10 +54,10 @@ sufficient).
 
 ## example
 
-[`parameter`](/parameter "wikilink")<ipoint>` geometry (polygon) := `**`union_polygon`**`(ipolygon(District/geometry));`
+[`parameter`](parameter "wikilink")<ipoint>` geometry (polygon) := `**`union_polygon`**`(ipolygon(District/geometry));`
 
 ## see also
 
 -   [partitioned union polygon (dissolve by
-    attribute)](/partitioned_union_polygon_(dissolve_by_attribute) "wikilink")
--   [add (union)](/add_(union) "wikilink")
+    attribute)](partitioned_union_polygon_(dissolve_by_attribute) "wikilink")
+-   [add (union)](add_(union) "wikilink")

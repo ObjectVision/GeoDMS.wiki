@@ -1,4 +1,4 @@
-*[String functions](/String_functions "wikilink") quote*
+*[String functions](String_functions "wikilink") quote*
 
 ## syntax
 
@@ -7,16 +7,16 @@
 ## definition
 
 quote(*string_dataitem*) **single quotes** the values of [data
-item](/data_item "wikilink") *string_dataitem*.
+item](data_item "wikilink") *string_dataitem*.
 
 ## applies to
 
-[data item](/data_item "wikilink") *string_dataitem* with string [value
-type](/value_type "wikilink")
+[data item](data_item "wikilink") *string_dataitem* with string [value
+type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<string>` quoteA (ADomain) := `**`quote`**`(A);`
+[`attribute`](attribute "wikilink")<string>` quoteA (ADomain) := `**`quote`**`(A);`
 
 |                    |                             |            |
 |--------------------|-----------------------------|------------|
@@ -31,5 +31,5 @@ type](/value_type "wikilink")
 
 ## see also
 
--   [unquote](/unquote "wikilink")
--   [dquote](/dquote "wikilink")
+-   [unquote](unquote "wikilink")
+-   [dquote](dquote "wikilink")

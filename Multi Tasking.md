@@ -3,18 +3,18 @@ title: Multi Tasking
 permalink: /Multi_Tasking/
 ---
 
-*[Recent Developments](/Recent_Developments "wikilink"): Multi Tasking
+*[Recent Developments](Recent_Developments "wikilink"): Multi Tasking
 (also known as Parallel Processing, PP1/PP2)*
 
 Multiple improvements, including solving potential dead-locks, have been
 made to the [Multi
-Tasking](/wikipedia:Multithreading_(computer_architecture) "wikilink")(MT2)
-functionality. This allows the [GeoDMS](/GeoDMS "wikilink") to perform
+Tasking](wikipedia:Multithreading_(computer_architecture) "wikilink")(MT2)
+functionality. This allows the [GeoDMS](GeoDMS "wikilink") to perform
 multiple calculation steps simultaneously.
 
 Since version 7.174 we advice to enable all Multi Tasking options
 (default setting since 7.196 when installing the
-[GeoDMS](/GeoDMS "wikilink").
+[GeoDMS](GeoDMS "wikilink").
 
 If your local machine encounters memory issues or non reproducible
 errors, try to disable the MT2 option.

@@ -60,7 +60,7 @@ the Notepad application runs.
 ## Installing GeoDMS
 
 Download the desired GeoDMS version from
-[GeoDms_Setups](/GeoDms_Setups "wikilink") and execute the following
+[GeoDms_Setups](GeoDms_Setups "wikilink") and execute the following
 command from the directory where you saved the setup program:
 
 `$ wine GeoDms7182-Setup-x64.exe`

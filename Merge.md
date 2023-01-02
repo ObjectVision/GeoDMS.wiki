@@ -1,4 +1,4 @@
-*[Relational functions](/Relational_functions "wikilink") merge*
+*[Relational functions](Relational_functions "wikilink") merge*
 
 ## syntax
 
@@ -7,41 +7,41 @@
 ## definition
 
 merge(*option*, *valuesunit*, *option1values*, .. , *optionnvalues*)
-results in a [data item](/data_item "wikilink") with the
-[domain](/domain_unit "wikilink") of [data
-items](/data_item "wikilink"):
+results in a [data item](data_item "wikilink") with the
+[domain](domain_unit "wikilink") of [data
+items](data_item "wikilink"):
 
 -   *option*, *option1values*, .. , *optionnvalues* and as
--   *[valuesunit](/values_unit "wikilink")* the second
-    [argument](/argument "wikilink"): *valuesunit*.
+-   *[valuesunit](values_unit "wikilink")* the second
+    [argument](argument "wikilink"): *valuesunit*.
 
 The resulting values are the one of the values of the set:
 *option1values*, .. , *optionnvalues*.
 
-The first [argument](/argument "wikilink") (option) indicates from which
-*optionvalue* [attribute](/attribute "wikilink") the values are
+The first [argument](argument "wikilink") (option) indicates from which
+*optionvalue* [attribute](attribute "wikilink") the values are
 selected. So an option of 0 means the values are selected from the
 option1values attribute and an option of 2 means they are selected from
-the option3values [attribute](/attribute "wikilink").
+the option3values [attribute](attribute "wikilink").
 
 ## applies to
 
--   [data items](/data_item "wikilink") with Numeric or value types
+-   [data items](data_item "wikilink") with Numeric or value types
 
 ## conditions
 
-1.  option [attribute](/attribute "wikilink") with uint8 [value
-    type](/value_type "wikilink")
-2.  [domain units](/domain_unit "wikilink") of all [data
-    items](/data_item "wikilink") must match or be
-    [void](/void "wikilink").
+1.  option [attribute](attribute "wikilink") with uint8 [value
+    type](value_type "wikilink")
+2.  [domain units](domain_unit "wikilink") of all [data
+    items](data_item "wikilink") must match or be
+    [void](void "wikilink").
 3.  all *optionvalues* arguments must have matching:
-    -   [value type](/value_type "wikilink")
-    -   [metric](/metric "wikilink")
+    -   [value type](value_type "wikilink")
+    -   [metric](metric "wikilink")
 
 ## See Also
 
-[Raster merge](/Raster_merge "wikilink")
+[Raster merge](Raster_merge "wikilink")
 
 ## since version
 
@@ -49,8 +49,8 @@ the option3values [attribute](/attribute "wikilink").
 
 ## example
 
-[`unit`](/unit "wikilink")<float32>` eur;`
-[`attribute`](/attribute "wikilink")<eur>` TransportCosts (ADomain) := `**`merge`**`(TransportOption, eur, car, public, bike);`
+[`unit`](unit "wikilink")<float32>` eur;`
+[`attribute`](attribute "wikilink")<eur>` TransportCosts (ADomain) := `**`merge`**`(TransportOption, eur, car, public, bike);`
 
 <table>
 <tbody>

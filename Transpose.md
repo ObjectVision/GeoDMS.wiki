@@ -1,4 +1,4 @@
-*[Configuration examples](/Configuration_examples "wikilink") Transpose*
+*[Configuration examples](Configuration_examples "wikilink") Transpose*
 
 ## introduction
 
@@ -7,14 +7,14 @@ rows.
 
 ## example
 
-[`container`](/container "wikilink")` PerActor := for_each_nedv(`
+[`container`](container "wikilink")` PerActor := for_each_nedv(`
 `   Classifications/Actors/name`
 `  , 'PerActorType/'+Classifications/Actors/name+'/sum'`
 `  , Classifications/WoningType`
 `  , float32`
 ` );`
 ` `
-[`container`](/container "wikilink")` PerWoningType := for_each_nedv( `
+[`container`](container "wikilink")` PerWoningType := for_each_nedv( `
 `    Classifications/WoningType/name`
 `   , 'union_data(Classifications/Actors, '`
 `     + replace(`

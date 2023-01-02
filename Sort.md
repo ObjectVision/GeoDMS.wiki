@@ -1,4 +1,4 @@
-*[Ordering functions](/Ordering_functions "wikilink") Sort*
+*[Ordering functions](Ordering_functions "wikilink") Sort*
 
 ## syntax
 
@@ -7,26 +7,26 @@
 ## definition
 
 The sort(*a*) function sorts a numeric, point or boolean
-[attribute](/attribute "wikilink") in an numeric ascending order.
+[attribute](attribute "wikilink") in an numeric ascending order.
 
--   [Null](/Null "wikilink") values become the first elements in the
+-   [Null](Null "wikilink") values become the first elements in the
     resulting order
 -   in boolean items False values are sorted before True values
--   in [two-dimensional](/Two-dimensional_domain "wikilink") [data
-    item](/data_item "wikilink")s, the sort order is based on the first
+-   in [two-dimensional](Two-dimensional_domain "wikilink") [data
+    item](data_item "wikilink")s, the sort order is based on the first
     coordinate.
 
-The [sort_str](/sort_str "wikilink") function sort string
-[attributes](/attribute "wikilink") in alphabetic order.
+The [sort_str](sort_str "wikilink") function sort string
+[attributes](attribute "wikilink") in alphabetic order.
 
 ## applies to
 
-[attribute](/attribute "wikilink") with Numeric, Point or bool [value
-type](/value_type "wikilink")
+[attribute](attribute "wikilink") with Numeric, Point or bool [value
+type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<float32>` sortA (CDomain) := `**`sort`**`(A);`
+[`attribute`](attribute "wikilink")<float32>` sortA (CDomain) := `**`sort`**`(A);`
 
 |      |          |           |
 |------|----------|-----------|
@@ -46,5 +46,5 @@ type](/value_type "wikilink")
 
 ## see also
 
--   [sort str](/sort_str "wikilink")
--   [reverse](/reverse "wikilink")
+-   [sort str](sort_str "wikilink")
+-   [reverse](reverse "wikilink")

@@ -3,7 +3,7 @@ title: Current Item Bar
 permalink: /Current_Item_Bar/
 ---
 
-*[Recent Developments](/Recent_Developments "wikilink"): Editing Current
+*[Recent Developments](Recent_Developments "wikilink"): Editing Current
 Item Bar*
 
 Version 7.172 introduced an address bar (like in a browser), presenting
@@ -11,7 +11,7 @@ the current item of the configuration. This makes communicating about
 specific issues easier as well as selecting similar items in template
 instantions.
 
-[File: CurrentItemBar.png](/File:_CurrentItemBar.png "wikilink")
+[File: CurrentItemBar.png](File:_CurrentItemBar.png "wikilink")
 
 ## related issues
 

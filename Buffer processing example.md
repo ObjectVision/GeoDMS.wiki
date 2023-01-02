@@ -3,7 +3,7 @@ title: Buffer processing example
 permalink: /Buffer_processing_example/
 ---
 
-*[Configuration examples](/Configuration_examples "wikilink") Buffer
+*[Configuration examples](Configuration_examples "wikilink") Buffer
 processing*
 
 ## introduction
@@ -23,11 +23,11 @@ The available script show examples on how to buffer:
 
 ## functions
 
--   [bg_buffer_point](/bg_buffer_point "wikilink")
--   [bg_buffer_multi_point](/bg_buffer_multi_point "wikilink")
--   [bg_buffer_linestring](/bg_buffer_linestring "wikilink")
--   [bg_buffer_multi_polygon](/bg_buffer_multi_polygon "wikilink")
--   [ipolygon](/ipolygon "wikilink")
--   [sub (difference)](/sub_(difference) "wikilink")
--   [poly2grid](/poly2grid "wikilink")
--   [proximity](/proximity "wikilink")
+-   [bg_buffer_point](bg_buffer_point "wikilink")
+-   [bg_buffer_multi_point](bg_buffer_multi_point "wikilink")
+-   [bg_buffer_linestring](bg_buffer_linestring "wikilink")
+-   [bg_buffer_multi_polygon](bg_buffer_multi_polygon "wikilink")
+-   [ipolygon](ipolygon "wikilink")
+-   [sub (difference)](sub_(difference) "wikilink")
+-   [poly2grid](poly2grid "wikilink")
+-   [proximity](proximity "wikilink")

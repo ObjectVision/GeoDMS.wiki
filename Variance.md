@@ -1,4 +1,4 @@
-*[Aggregation functions](/Aggregation_functions "wikilink") variance*
+*[Aggregation functions](Aggregation_functions "wikilink") variance*
 
 ## syntax
 
@@ -7,18 +7,18 @@
 
 ## definition
 
--   var(*a*) results in a [parameter](/parameter "wikilink") with the
+-   var(*a*) results in a [parameter](parameter "wikilink") with the
     **variance** of the non null values of
-    [attribute](/attribute "wikilink") *a*.
+    [attribute](attribute "wikilink") *a*.
 -   var(*a*, *relation*) results in an
-    [attribute](/attribute "wikilink") with the **variance** of the non
-    [null](/null "wikilink") values of
-    [attribute](/attribute "wikilink") a, grouped by
-    *[relation](/relation "wikilink")*. The [domain
-    unit](/domain_unit "wikilink") of the resulting
-    [attribute](/attribute "wikilink") is the [values
-    unit](/values_unit "wikilink") of the
-    [relation](/relation "wikilink").
+    [attribute](attribute "wikilink") with the **variance** of the non
+    [null](null "wikilink") values of
+    [attribute](attribute "wikilink") a, grouped by
+    *[relation](relation "wikilink")*. The [domain
+    unit](domain_unit "wikilink") of the resulting
+    [attribute](attribute "wikilink") is the [values
+    unit](values_unit "wikilink") of the
+    [relation](relation "wikilink").
 
 ## description
 
@@ -31,22 +31,22 @@ VAR function, which divides the sum of the differences by n-1.
 
 ## applies to
 
--   [attribute](/attribute "wikilink") *a* with Numeric [value
-    type](/value_type "wikilink")
--   *[relation](/relation "wikilink")* with [value
-    type](/value_type "wikilink") of the group CanBeDomainUnit
+-   [attribute](attribute "wikilink") *a* with Numeric [value
+    type](value_type "wikilink")
+-   *[relation](relation "wikilink")* with [value
+    type](value_type "wikilink") of the group CanBeDomainUnit
 
 ## conditions
 
-1.  The [value type](/value_type "wikilink") of
-    [argument](/argument "wikilink") a and the resulting [data
-    item](/data_item "wikilink") must match.
+1.  The [value type](value_type "wikilink") of
+    [argument](argument "wikilink") a and the resulting [data
+    item](data_item "wikilink") must match.
 2.  The domain of arguments a and relation must match.
 
 ## example
 
-[`parameter`](/parameter "wikilink")<float32>` varNrInh                := `**`var`**`(float32(City/NrInhabitants)); result = 24166.67`
-[`attribute`](/attribute "wikilink")<float32>` varNrInhRegion (Region) := `**`var`**`(float32(City/NrInhabitants), City/Region_rel);`
+[`parameter`](parameter "wikilink")<float32>` varNrInh                := `**`var`**`(float32(City/NrInhabitants)); result = 24166.67`
+[`attribute`](attribute "wikilink")<float32>` varNrInhRegion (Region) := `**`var`**`(float32(City/NrInhabitants), City/Region_rel);`
 
 |                    |                 |
 |--------------------|-----------------|
@@ -75,4 +75,4 @@ VAR function, which divides the sum of the differences by n-1.
 
 ## see also
 
-[Standard deviance(sd)](/Standard_deviance(sd) "wikilink")
+[Standard deviance(sd)](Standard_deviance(sd) "wikilink")

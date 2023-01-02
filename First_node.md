@@ -3,7 +3,7 @@ title: First node
 permalink: /First_node/
 ---
 
-*[Network functions](/Network_functions "wikilink") first node*
+*[Network functions](Network_functions "wikilink") first node*
 
 ## syntax
 
@@ -12,24 +12,24 @@ permalink: /First_node/
 ## definition
 
 first_node(*arc_polygon_dataitem*) results in a
-[point](/point "wikilink") [data item](/data_item "wikilink") with the
+[point](point "wikilink") [data item](data_item "wikilink") with the
 coordinates of the **first point of an arc or polygon** of
-[argument](/argument "wikilink") *arc_polygon_dataitem*.
+[argument](argument "wikilink") *arc_polygon_dataitem*.
 
 ## description
 
-Use the [arc2segm](/arc2segm "wikilink") function to split an
-[arc](/arc "wikilink") in [segments](/segment "wikilink").
+Use the [arc2segm](arc2segm "wikilink") function to split an
+[arc](arc "wikilink") in [segments](segment "wikilink").
 
 ## applies to
 
-[data item](/data_item "wikilink") *arc_polygon_dataitem* with fpoint or
-dpoint [value type](/value_type "wikilink") and
-[composition](/composition "wikilink") type arc or polygon.
+[data item](data_item "wikilink") *arc_polygon_dataitem* with fpoint or
+dpoint [value type](value_type "wikilink") and
+[composition](composition "wikilink") type arc or polygon.
 
 ## example
 
-[`attribute`](/attribute "wikilink")<fpoint>` first_node (Road) := `**`first_node`**`(road/geometry);`
+[`attribute`](attribute "wikilink")<fpoint>` first_node (Road) := `**`first_node`**`(road/geometry);`
 
 |                                                      |                      |                |
 |------------------------------------------------------|----------------------|----------------|
@@ -42,4 +42,4 @@ dpoint [value type](/value_type "wikilink") and
 
 ## see also
 
--   [last_node](/last_node "wikilink")
+-   [last_node](last_node "wikilink")

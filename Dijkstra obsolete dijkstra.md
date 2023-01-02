@@ -3,7 +3,7 @@ title: Dijkstra obsolete: dijkstra
 permalink: /Dijkstra_obsolete:_dijkstra/
 ---
 
-*[Network functions](/Network_functions "wikilink") obsolete: dijkstra*
+*[Network functions](Network_functions "wikilink") obsolete: dijkstra*
 
 `Starting from GeoDMS version 7.115, a new set of dijkstra functions replace the ones described below. The documentation of this old versions is still available for backward compatibility, the old function will become obsolete in future versions.`
 
@@ -15,7 +15,7 @@ permalink: /Dijkstra_obsolete:_dijkstra/
 ## definition
 
 The dijkstra(*impedance*, *F1*, *F2*, *startNodes*) function results in
-the minimum [impedance](/impedance "wikilink") for each node with which
+the minimum [impedance](impedance "wikilink") for each node with which
 a route is available from any of the given startNodes through a network
 that is defined by the dual link to node relations: F1 and F2. For this,
 the [dijkstra
@@ -26,28 +26,28 @@ To apply the dijkstra function, first configure a nodeset (based on the
 origin and destination points) and a linkset (usually based on the
 segments in an arc set, usually with roads).
 
-The dijkstra function requires four [arguments](/argument "wikilink"):
+The dijkstra function requires four [arguments](argument "wikilink"):
 
-1.  *impedance*: a [data item](/data_item "wikilink") with the
-    [impedance](/impedance "wikilink") of the links in the linkset;
+1.  *impedance*: a [data item](data_item "wikilink") with the
+    [impedance](impedance "wikilink") of the links in the linkset;
 2.  *F1*: relation to the first node of a link set;
 3.  *F2*: relation to the last node of a link set;
 4.  *nr_destnode*: relation to the destination node in the destination
-    [domain](/domain_unit "wikilink").
+    [domain](domain_unit "wikilink").
 
 ## description
 
-The function results in an [impedance](/impedance "wikilink") for the
+The function results in an [impedance](impedance "wikilink") for the
 nodes in the nodeset.
 
-Use the [lookup](/lookup "wikilink") function to relate these impedances
+Use the [lookup](lookup "wikilink") function to relate these impedances
 to a set of destinations (see example).
 
 The dijkstra function result also contains a
-[subitem](/subitem "wikilink") named traceback which indicates for each
+[subitem](subitem "wikilink") named traceback which indicates for each
 node which link brings it back one step further back towards the nearest
 start-node. This traceback item can be used to calculate a flow. Use the
-[trace_back](/trace_back "wikilink") function for this purpose.
+[trace_back](trace_back "wikilink") function for this purpose.
 
 The dijkstra function is used to apply the [dijkstra
 algorithm](https://en.wikipedia.org/wiki/Dijkstra's_algorithm) in a
@@ -59,27 +59,27 @@ function for directed
 
 ## applies to
 
--   [data item](/data_item "wikilink") *impedance* with float32 or
-    float64 [value type](/value_type "wikilink")
--   [data items](/data_item "wikilink") *F1*, *F2* and *nr_destnode*
-    with unit32 [value type](/value_type "wikilink")
+-   [data item](data_item "wikilink") *impedance* with float32 or
+    float64 [value type](value_type "wikilink")
+-   [data items](data_item "wikilink") *F1*, *F2* and *nr_destnode*
+    with unit32 [value type](value_type "wikilink")
 
 ## conditions
 
-The [domain units](/domain_unit "wikilink") of
-[attributes](/attribute "wikilink") *impedance*, *F1* and *F2* must
+The [domain units](domain_unit "wikilink") of
+[attributes](attribute "wikilink") *impedance*, *F1* and *F2* must
 match.
 
 ## example
 
-[`attribute`](/attribute "wikilink")` `<meter>` dist_nodeset (nodeset) := `**`dijkstra`**`(dist ,F1 ,F2, DestNode_rel);`
+[`attribute`](attribute "wikilink")` `<meter>` dist_nodeset (nodeset) := `**`dijkstra`**`(dist ,F1 ,F2, DestNode_rel);`
 <span style="color:#008800">`// replace this obsolete syntax for the new dijkstra functions to: `</span>
 `   dijkstra_s(`
 `       'bidirectional;startPoint(Node_rel);node:TraceBack'`
 `      , LinkSet/length, Network/F1, Network/F2, destnoder_rel`
 `   )`
 
-[`attribute`](/attribute "wikilink")<meter>` distance (origin) := dist_nodeset[network/OrgNode_rel];`
+[`attribute`](attribute "wikilink")<meter>` distance (origin) := dist_nodeset[network/OrgNode_rel];`
 
 |         |     |     |
 |---------|-----|-----|

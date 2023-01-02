@@ -1,4 +1,4 @@
-*[Predicates functions](/Predicates_functions "wikilink") IsNull*
+*[Predicates functions](Predicates_functions "wikilink") IsNull*
 
 ## syntax
 
@@ -6,18 +6,18 @@
 
 ## definition
 
-IsNull(*a*) results in a boolean [data item](/data_item "wikilink") with
-values **True for null and False for non [null](/null "wikilink")
-values** of [data item](/data_item "wikilink") *a*.
+IsNull(*a*) results in a boolean [data item](data_item "wikilink") with
+values **True for null and False for non [null](null "wikilink")
+values** of [data item](data_item "wikilink") *a*.
 
 ## applies to
 
--   [data item](/data_item "wikilink") with Numeric, Point or string
-    [value type](/value_type "wikilink")
+-   [data item](data_item "wikilink") with Numeric, Point or string
+    [value type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<bool>` IsNull (ADomain) := `**`IsNull`**`(A);`
+[`attribute`](attribute "wikilink")<bool>` IsNull (ADomain) := `**`IsNull`**`(A);`
 
 <table class="wikitable" border="1">
 <tr class="c434">
@@ -103,4 +103,4 @@ null
 
 ## see also
 
--   [IsDefined](/IsDefined "wikilink")
+-   [IsDefined](IsDefined "wikilink")

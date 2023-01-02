@@ -3,7 +3,7 @@ title: Select unit
 permalink: /Select_unit/
 ---
 
-*[Relational functions](/Relational_functions "wikilink") select_unit*
+*[Relational functions](Relational_functions "wikilink") select_unit*
 
 ## syntax
 
@@ -11,30 +11,30 @@ permalink: /Select_unit/
 
 ## definition
 
-Like the [subset](/subset "wikilink") function, the
+Like the [subset](subset "wikilink") function, the
 select_unit(*condition*) function results in a new
-[uint32](/uint32 "wikilink") [domain unit](/domain_unit "wikilink") for
-which the values of the *condition* [argument](/argument "wikilink") are
+[uint32](uint32 "wikilink") [domain unit](domain_unit "wikilink") for
+which the values of the *condition* [argument](argument "wikilink") are
 true.
 
-The difference with the [subset](/subset "wikilink") function is that
+The difference with the [subset](subset "wikilink") function is that
 the select_unit does not result in a generated subitem (*nr_OrgEntity*
-for [subset](/subset "wikilink")).
+for [subset](subset "wikilink")).
 
 This makes the select_unit function useful to apply on large [domain
-units](/Domain_unit "wikilink") for which the *nr_OrgEntity* item could
+units](Domain_unit "wikilink") for which the *nr_OrgEntity* item could
 use a substantial amount of memory.
 
 ## description
 
-Use the [select_data](/select_data "wikilink") function to relate
-[attributes](/attribute "wikilink") to the new
-[domain](/domain_unit "wikilink"), see the example.
+Use the [select_data](select_data "wikilink") function to relate
+[attributes](attribute "wikilink") to the new
+[domain](domain_unit "wikilink"), see the example.
 
 ## applies to
 
--   *condition* must be a boolean [attribute](/attribute "wikilink") or
-    [subexpression](/Subexpressions "wikilink") resulting in boolean
+-   *condition* must be a boolean [attribute](attribute "wikilink") or
+    [subexpression](Subexpressions "wikilink") resulting in boolean
     values.
 
 ## since version
@@ -43,9 +43,9 @@ Use the [select_data](/select_data "wikilink") function to relate
 
 ## example
 
-[`unit`](/unit "wikilink")<uint32>` ZHCities := `**`select_unit`**`(City/RegionCode == 200)`
+[`unit`](unit "wikilink")<uint32>` ZHCities := `**`select_unit`**`(City/RegionCode == 200)`
 `{`
-`    `[`attribute`](/attribute "wikilink")` `<string>` name := `[`select_data`](/select_data "wikilink")`(., City/RegionCode == 200, City/Name);`
+`    `[`attribute`](attribute "wikilink")` `<string>` name := `[`select_data`](select_data "wikilink")`(., City/RegionCode == 200, City/Name);`
 `}`
 
 |                 |           |
@@ -71,5 +71,5 @@ Use the [select_data](/select_data "wikilink") function to relate
 
 ## see also
 
--   [subset](/subset "wikilink")
--   [select_data](/select_data "wikilink")
+-   [subset](subset "wikilink")
+-   [select_data](select_data "wikilink")

@@ -1,4 +1,4 @@
-*[String functions](/String_functions "wikilink") d(ouble)quote*
+*[String functions](String_functions "wikilink") d(ouble)quote*
 
 ## syntax
 
@@ -7,16 +7,16 @@
 ## definition
 
 dquote(*string_dataitem*) **double quotes** the values of [data
-item](/data_item "wikilink") *string_dataitem*.
+item](data_item "wikilink") *string_dataitem*.
 
 ## applies to
 
-[data item](/data_item "wikilink") *string_dataitem* with string [value
-type](/value_type "wikilink")
+[data item](data_item "wikilink") *string_dataitem* with string [value
+type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<string>` dquoteA (ADomain) := `**`dquote`**`(A);`
+[`attribute`](attribute "wikilink")<string>` dquoteA (ADomain) := `**`dquote`**`(A);`
 
 |                    |                          |             |
 |--------------------|--------------------------|-------------|
@@ -31,5 +31,5 @@ type](/value_type "wikilink")
 
 ## see also
 
--   [quote](/quote "wikilink")
--   [undquote](/undquote "wikilink")
+-   [quote](quote "wikilink")
+-   [undquote](undquote "wikilink")

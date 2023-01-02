@@ -1,5 +1,5 @@
-*[Open Data](/Open_Data "wikilink")
-OSM*[left](/File:OSM_wegtypes_small.png "wikilink")
+*[Open Data](Open_Data "wikilink")
+OSM*[left](File:OSM_wegtypes_small.png "wikilink")
 
 ## introductie
 
@@ -15,8 +15,8 @@ op pad te gaan met een GPS apparaat.
 
 De primaire entiteit van OSM is het weg/padsegment. Per segment worden
 gegevens verzameld als wegtype, naam, wel of geen eenrichtingsweg. De
-segmenten in OSM zijn beschikbaar als [arcs](/Arc "wikilink"), geschikt
-voor [netwerk analyses.](/Network_functions "wikilink")
+segmenten in OSM zijn beschikbaar als [arcs](Arc "wikilink"), geschikt
+voor [netwerk analyses.](Network_functions "wikilink")
 
 Naast wegsegmenten onderscheidt OSM ook spoorwegen, natuur en gebouwen.
 
@@ -32,7 +32,7 @@ Naast wegsegmenten onderscheidt OSM ook spoorwegen, natuur en gebouwen.
 ## toepassingen
 
 Wij gebruiken de OSM voor
-[bereikbaarheidsanalyses](/Accessibility "wikilink").
+[bereikbaarheidsanalyses](Accessibility "wikilink").
 
 Per wegtype is in samenwerking met de vakgroep [ruimtelijke economie van
 de VU](https://sbe.vu.nl/nl/index.aspx) een gemiddelde reissnelheid
@@ -44,11 +44,11 @@ voorzieningen.
 
 ## voorbeelden
 
-1.  Met behulp van OSM en de [BAG](/BAG "wikilink") is een
+1.  Met behulp van OSM en de [BAG](BAG "wikilink") is een
     [reisweerstandentabel berekend op pc4
-    niveau](/PC4_travel_time_matrix_for_Nederland_van_Boven "wikilink"),
+    niveau](PC4_travel_time_matrix_for_Nederland_van_Boven "wikilink"),
     die o.a. gebruikt is voor het VPRO programma Nederland van Boven.
-2.  Met behulp van OSM en de [BAG](/BAG "wikilink") zijn de afstanden
+2.  Met behulp van OSM en de [BAG](BAG "wikilink") zijn de afstanden
     berekend over de weg van ieder pand uit de BAG naar de
     dichtstbijzijnde basisschool. De resultaten zijn beschikbaar gesteld
     aan

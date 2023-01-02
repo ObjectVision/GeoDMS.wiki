@@ -1,4 +1,4 @@
-*[Grid functions](/Grid_functions "wikilink") griddist*
+*[Grid functions](Grid_functions "wikilink") griddist*
 
 ## syntax
 
@@ -7,32 +7,32 @@
 ## definition
 
 griddist(*resistance*, *destpoint_grid_rel*, *startvalues*) results in
-an**[impedance](/impedance "wikilink")** value for each cell of a
-[grid](/grid "wikilink") towards the nearest point in a pointset,
+an**[impedance](impedance "wikilink")** value for each cell of a
+[grid](grid "wikilink") towards the nearest point in a pointset,
 summing the *resistance* of each cell part of the shortest path to the
 nearest point.
 
-The function has three [arguments](/argument "wikilink"):
+The function has three [arguments](argument "wikilink"):
 
--   *resistance*, an [attribute](/attribute "wikilink") of a [grid
-    domain](/Grid_Domain "wikilink") with the resistance value for each
+-   *resistance*, an [attribute](attribute "wikilink") of a [grid
+    domain](Grid_Domain "wikilink") with the resistance value for each
     cell (e.g. based on slope or land use type);
--   *destpoint_grid_rel*, a [relation](/relation "wikilink") from the
-    pointset towards the [grid domain](/Grid_Domain "wikilink"). The
+-   *destpoint_grid_rel*, a [relation](relation "wikilink") from the
+    pointset towards the [grid domain](Grid_Domain "wikilink"). The
     pointset contains the destination locations, to which
-    [impedances](/impedance "wikilink") are calculated. See [Point 2
-    Grid](/Point_2_Grid "wikilink") for how to configure such a
+    [impedances](impedance "wikilink") are calculated. See [Point 2
+    Grid](Point_2_Grid "wikilink") for how to configure such a
     relation.
--   *startvalues*, the initial [impedance](/impedance "wikilink") values
+-   *startvalues*, the initial [impedance](impedance "wikilink") values
     for the point set.
 
-The resulting values unit of the [impedance](/impedance "wikilink") item
-has a float32 or float64 [value type](/value_type "wikilink"), based on
-the [value type](/value_type "wikilink") of the *resistance* and
-*startvalues* [arguments](/argument "wikilink").
+The resulting values unit of the [impedance](impedance "wikilink") item
+has a float32 or float64 [value type](value_type "wikilink"), based on
+the [value type](value_type "wikilink") of the *resistance* and
+*startvalues* [arguments](argument "wikilink").
 
-The resulting [domain unit](/domain_unit "wikilink") is the [domain
-unit](/domain_unit "wikilink") of the *resistance* argument.
+The resulting [domain unit](domain_unit "wikilink") is the [domain
+unit](domain_unit "wikilink") of the *resistance* argument.
 
 ## description
 
@@ -42,11 +42,11 @@ important influence on the travel time/costs.
 
 ## conditions
 
--   The [values unit](/values_unit "wikilink") of the
-    [arguments](/argument "wikilink") *resistance* and *startvalues*
+-   The [values unit](values_unit "wikilink") of the
+    [arguments](argument "wikilink") *resistance* and *startvalues*
     must match.
--   The [domain unit](/domain_unit "wikilink") of the
-    [arguments](/argument "wikilink") *destpoint_gridid* and
+-   The [domain unit](domain_unit "wikilink") of the
+    [arguments](argument "wikilink") *destpoint_gridid* and
     *startvalues* must match.
 
 ## since version
@@ -64,8 +64,8 @@ Not Yet Implemented:
 
 ## example
 
-[`attribute`](/attribute "wikilink")<gridDomain>` GridDomain_rel (destination);`
-[`attribute`](/attribute "wikilink")<float64>`    griddist       (GridDomain) := `**`griddist`**`(resistance, GridDomain_rel, const(0.0, destination));`
+[`attribute`](attribute "wikilink")<gridDomain>` GridDomain_rel (destination);`
+[`attribute`](attribute "wikilink")<float64>`    griddist       (GridDomain) := `**`griddist`**`(resistance, GridDomain_rel, const(0.0, destination));`
 
 |            |
 |------------|

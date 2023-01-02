@@ -1,5 +1,5 @@
 *[File, Folder and Read
-functions](/File,_Folder_and_Read_functions "wikilink") ReadLines*
+functions](File,_Folder_and_Read_functions "wikilink") ReadLines*
 
 ## syntax
 
@@ -8,47 +8,47 @@ functions](/File,_Folder_and_Read_functions "wikilink") ReadLines*
 ## definition
 
 ReadLines(*source*, *domainunit*, *startposition*) results in a [data
-item](/data_item "wikilink"), with the **concatenation of the values of
-the rows** of the *source* [argument](/argument "wikilink").
+item](data_item "wikilink"), with the **concatenation of the values of
+the rows** of the *source* [argument](argument "wikilink").
 
-The second [argument](/argument "wikilink") *domainunit* configures the
-[domain unit](/domain_unit "wikilink") of the resulting [data
-item](/data_item "wikilink"), for [parameters](/parameter "wikilink")
-this [argument](/argument "wikilink") is [void](/void "wikilink").
+The second [argument](argument "wikilink") *domainunit* configures the
+[domain unit](domain_unit "wikilink") of the resulting [data
+item](data_item "wikilink"), for [parameters](parameter "wikilink")
+this [argument](argument "wikilink") is [void](void "wikilink").
 
-The third [argument](/argument "wikilink") *startposition* configures
+The third [argument](argument "wikilink") *startposition* configures
 the read position in the *source*.
 
 The number of lines read is defined by the number of elements of the
-[domain unit](/domain_unit "wikilink"). In the resulting [data
-item](/data_item "wikilink") the delimiter between each value is the
+[domain unit](domain_unit "wikilink"). In the resulting [data
+item](data_item "wikilink") the delimiter between each value is the
 string representation of the tab character (\\t).
 
 The ReadLines function also generates a uint32
-[parameter](/parameter "wikilink") [subitem](/subitem "wikilink"),
-called ReadPos. This [parameter](/parameter "wikilink") indicates the
+[parameter](parameter "wikilink") [subitem](subitem "wikilink"),
+called ReadPos. This [parameter](parameter "wikilink") indicates the
 position of the next value after the value being read by the ReadLines
 function, see the example.
 
 ## applies to
 
--   [parameter](/parameter "wikilink") *source* with string [value
-    type](/value_type "wikilink")
--   [unit](/unit "wikilink") *domainunit* with [value
-    type](/value_type "wikilink") from group CanBeDomainUnit
--   [parameter](/parameter "wikilink") *startposition* with uint32
-    [value type](/value_type "wikilink")
+-   [parameter](parameter "wikilink") *source* with string [value
+    type](value_type "wikilink")
+-   [unit](unit "wikilink") *domainunit* with [value
+    type](value_type "wikilink") from group CanBeDomainUnit
+-   [parameter](parameter "wikilink") *startposition* with uint32
+    [value type](value_type "wikilink")
 
 ## example
 
-[`container`](/container "wikilink")` ReadLines`
+[`container`](container "wikilink")` ReadLines`
 `{`
-`   `[`parameter`](/parameter "wikilink")<string>` file: StorageName = "%projDir%/data/text.txt",  StorageType = "str";`
+`   `[`parameter`](parameter "wikilink")<string>` file: StorageName = "%projDir%/data/text.txt",  StorageType = "str";`
 
-`   `[`unit`](/unit "wikilink")<uint32>` BDomain: nrofrows = 6;`
+`   `[`unit`](unit "wikilink")<uint32>` BDomain: nrofrows = 6;`
 
-`   `[`parameter`](/parameter "wikilink")<string>` Header             := `**`ReadLines`**`(file, void, 0); `*`result`` ``=`` ``6`` ``9.02`` ``Test`` ``True`*
-`   `[`attribute`](/attribute "wikilink")<string>` BodyRows (BDomain) := `**`ReadLines`**`(file, BDomain, Header/ReadPos);`
+`   `[`parameter`](parameter "wikilink")<string>` Header             := `**`ReadLines`**`(file, void, 0); `*`result`` ``=`` ``6`` ``9.02`` ``Test`` ``True`*
+`   `[`attribute`](attribute "wikilink")<string>` BodyRows (BDomain) := `**`ReadLines`**`(file, BDomain, Header/ReadPos);`
 `}`
 
 |       |       |       |      |       |     |     |
@@ -77,6 +77,6 @@ function, see the example.
 
 ## see also
 
--   [ReadValue](/ReadValue "wikilink")
--   [ReadElems](/ReadElems "wikilink")
--   [ReadArray](/ReadArray "wikilink")
+-   [ReadValue](ReadValue "wikilink")
+-   [ReadElems](ReadElems "wikilink")
+-   [ReadArray](ReadArray "wikilink")

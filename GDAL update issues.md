@@ -5,7 +5,7 @@ permalink: /GDAL_update_issues/
 
 ## Introduction
 
-Since [GeoDMS](/GeoDMS "wikilink") version 7.400 we use GDAL 3.
+Since [GeoDMS](GeoDMS "wikilink") version 7.400 we use GDAL 3.
 
 GDAL offers a generic interface to reading/writing data sources to a
 number of data formats. In the following paragraph is described which
@@ -17,28 +17,28 @@ Other formats may also work, but are not (yet) supported.
 
 | format                                                     | read | write |
 |------------------------------------------------------------|------|-------|
-| [gdal.vect](/gdal.vect "wikilink")                         |      |       |
-| [csv](/csv "wikilink")                                     | x    | x     |
-| [dbf](/dbf "wikilink")                                     | x    | x     |
-| [file geodatabase](/FileGeoDatabase "wikilink")            | x    |       |
-| [GeoJSON](/GeoJSON "wikilink")                             | x    | x     |
-| [geopackage](/geopackage "wikilink")                       | x    | x     |
-| [gml](/gml "wikilink")                                     | x    | x     |
-| [pbf](/Pbf "wikilink") (OSM)                               | x    |       |
-| [shapefile](/ESRI_Shapefile "wikilink") (point, arc, poly) | x    | x     |
-| [gdal.grid](/gdal.grid "wikilink")                         |      |       |
-| [GeoTiff](/GeoTiff "wikilink")                             | x    | x     |
-| [bmp](/bmp "wikilink")                                     | x    | x     |
-| [png](/png "wikilink")                                     | x    | x     |
+| [gdal.vect](gdal.vect "wikilink")                         |      |       |
+| [csv](csv "wikilink")                                     | x    | x     |
+| [dbf](dbf "wikilink")                                     | x    | x     |
+| [file geodatabase](FileGeoDatabase "wikilink")            | x    |       |
+| [GeoJSON](GeoJSON "wikilink")                             | x    | x     |
+| [geopackage](geopackage "wikilink")                       | x    | x     |
+| [gml](gml "wikilink")                                     | x    | x     |
+| [pbf](Pbf "wikilink") (OSM)                               | x    |       |
+| [shapefile](ESRI_Shapefile "wikilink") (point, arc, poly) | x    | x     |
+| [gdal.grid](gdal.grid "wikilink")                         |      |       |
+| [GeoTiff](GeoTiff "wikilink")                             | x    | x     |
+| [bmp](bmp "wikilink")                                     | x    | x     |
+| [png](png "wikilink")                                     | x    | x     |
 
 We are aware of the following issues related to these formats:
 
-## [gdal.vect](/gdal.vect "wikilink")
+## [gdal.vect](gdal.vect "wikilink")
 
 -   When writing a subitem structure, append subitem name to avoid
     collisions of identical item names.
 
-## [dbf](/dbf "wikilink")
+## [dbf](dbf "wikilink")
 
 -   \[found in 7.408; fixed in 7.411\] Boolean data items seem to be
     written as numeric data items. Reading the written data results in
@@ -47,7 +47,7 @@ We are aware of the following issues related to these formats:
 -   \[found in 7.408; fixed in 7.411\] Attribute field names with more
     than 10 characters result in unclear "invalid index" error
 -   \[found in 7.408; fixed in 7.409\] Attributes with [value
-    type](/value_type "wikilink") uint2/uint4 are not supported, errors:
+    type](value_type "wikilink") uint2/uint4 are not supported, errors:
     *gdal.vect Error: Cannot read attribute data of type 1 into
     attribute of type 12/13*
 -   \[found in 7.408; fixed in 7.409\] written numeric null values are
@@ -59,10 +59,10 @@ We are aware of the following issues related to these formats:
     directory,* which should be something like*: data can not be written
     as resulting file is locked.*
 
-## [ESRI Shapefile](/ESRI_Shapefile "wikilink")
+## [ESRI Shapefile](ESRI_Shapefile "wikilink")
 
 -   How to deal with multiple geometries as subitems of a unit for which
-    a [StorageManager](/StorageManager "wikilink") is configured? What
+    a [StorageManager](StorageManager "wikilink") is configured? What
     is the geometry to be written to the .shp file and how to treat the
     other geometries in the .dbf file?
 -   \[found in 7.408; fixed in 7.411\] Index files are made if the
@@ -71,7 +71,7 @@ We are aware of the following issues related to these formats:
     item is updated, it does not work if the parent of the geometry item
     is requested in map view.
 
-## [Csv](/Csv "wikilink")
+## [Csv](Csv "wikilink")
 
 -   \[found in 7.408; fixed in 7.409\] reading float32 from a .csv file
     with a .csvt file, results in incorrect integer conversion, such as

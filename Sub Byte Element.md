@@ -3,8 +3,8 @@ title: Sub Byte Element
 permalink: /Sub_Byte_Element/
 ---
 
--   Sub Byte Elements are values of type [Bool](/Bool "wikilink"),
-    [UInt2](/Uint2 "wikilink"), or [UInt4](/Uint4 "wikilink"), which
+-   Sub Byte Elements are values of type [Bool](Bool "wikilink"),
+    [UInt2](Uint2 "wikilink"), or [UInt4](Uint4 "wikilink"), which
     require less than a byte for storage.
 -   All Sub Byte Elements are Unsigned (aka non-negative).
 -   Attributes store their values in arrays. Arrays of Sub Byte Elements

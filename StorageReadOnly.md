@@ -1,6 +1,6 @@
-The StorageReadOnly [property](/property "wikilink") can be configured
+The StorageReadOnly [property](property "wikilink") can be configured
 to **True**, indicating the storage is used to read data from, but not
 to write data to.
 
-The default value for this [property](/property "wikilink") is:
+The default value for this [property](property "wikilink") is:
 **False**.

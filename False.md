@@ -1,4 +1,4 @@
-*[Constant functions](/Constant_functions "wikilink") false*
+*[Constant functions](Constant_functions "wikilink") false*
 
 ## syntax
 
@@ -7,17 +7,17 @@
 ## definition
 
 *True:* the logical value **false** defined for boolean [data
-items](/data_item "wikilink").
+items](data_item "wikilink").
 
 ## applies to
 
-[data item](/data_item "wikilink") with bool [value
-type](/value_type "wikilink")
+[data item](data_item "wikilink") with bool [value
+type](value_type "wikilink")
 
 ## example
 
-[`parameter`](/parameter "wikilink")<bool>` paramTrue := `*`True`*`;`
+[`parameter`](parameter "wikilink")<bool>` paramTrue := `*`True`*`;`
 
 ## see also
 
-[true](/true "wikilink")
+[true](true "wikilink")

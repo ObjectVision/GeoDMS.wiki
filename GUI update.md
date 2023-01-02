@@ -24,7 +24,7 @@ permalink: /GUI_update/
 -   EventLog
 -   Options Window
 
-[thumb\|GeoDMSGui preview](/File:GuiOverview.png "wikilink")
+[thumb\|GeoDMSGui preview](File:GuiOverview.png "wikilink")
 
 ### Busy
 

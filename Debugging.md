@@ -1,6 +1,6 @@
 From here it is assumed you are able to fully compile the GeoDMSRun.exe
 executable for batch file processing by following the steps at
-[Compilation](/Compilation "wikilink"). Debugging is an essential part
+[Compilation](Compilation "wikilink"). Debugging is an essential part
 of software development, no different for GeoDMS. There are two ways to
 debug a program, debugging the command line program and debugging the
 GUI.

@@ -4,11 +4,11 @@ permalink: /Ruimtescanner_XL_in_formules/
 ---
 
 Mathematical description of the [Ruimtescanner
-XL](/Ruimtescanner_XL "wikilink").
+XL](Ruimtescanner_XL "wikilink").
 
 # indices
 
--   *c* : grid-cell index, [aka](/aka "wikilink") residence index *w*.
+-   *c* : grid-cell index, [aka](aka "wikilink") residence index *w*.
 -   *t* : time-period. The states related to the time at the start and
     end of such period are indicated by the superscript indices /(i/)
     and /(f/). *S*<sub>*t* = 0</sub><sup>*i*</sup> indicates a state *S*
@@ -55,7 +55,7 @@ statistics on households per neighbourhood *b*.
 
 A specific issue here is to [estimate a cross table from a series of
 row- and
-columntotals](/estimate_a_cross_table_from_a_series_of_row-_and_columntotals "wikilink").
+columntotals](estimate_a_cross_table_from_a_series_of_row-_and_columntotals "wikilink").
 
 Known:
 
@@ -81,7 +81,7 @@ thus: $\\sum\\limits_{h}H_{bh} = \\sum\\limits_{j}W_{bj}$
     such that $\\sum\\limits_{h} Q_{bjh} = W_{bj}$ and
     $\\sum\\limits_{j} Q_{bjh} = H_{bh}$, to be determined by
     [Iterative proportional
-    fitting](/Iterative_proportional_fitting "wikilink")
+    fitting](Iterative_proportional_fitting "wikilink")
 -   thus: $\\sum\\limits_{h} P(h\|bj) = 1$,
     $f_j = W_{bj} / \\sum\\limits_{h} f_h \* P_{jh}$, and
     $f_h = H_{bh} / \\sum\\limits_{j} f_j \* P_{jh}$.
@@ -215,7 +215,7 @@ and
 { N_i \\over N_t } ( m_{f h i} + m_{f i h} ) \] )\\),
 
 which can be solved by [Iterative Quadratic
-Fitting](/Iterative_Quadratic_Fitting "wikilink") on
+Fitting](Iterative_Quadratic_Fitting "wikilink") on
 
 $b_h = { -B \\pm \\sqrt {B^2-4AC} \\over 2A}$.
 
@@ -301,7 +301,7 @@ Note that:
     independent from household type *h*, then
     *p*<sub>*c**t*</sub><sup>*e*<sub>*t*</sub></sup> and
     *p*<sub>*h**t*</sub> can be solved simultaneously by [Iterative
-    proportional fitting](/Iterative_proportional_fitting "wikilink")
+    proportional fitting](Iterative_proportional_fitting "wikilink")
     with exp (*v*<sub>*c**h**s**t*</sub>) as proxy on the following two
     equations that follow from the definitions:
 
@@ -382,7 +382,7 @@ Als v = aj^2 + bj + c met a \< 0 Dan d(v +lambda_Q) / dj =
 
 -   notitie uit mail van 2013-06-25
 -   [Ruimtescanner L in
-    formules](/Ruimtescanner_L_in_formules "wikilink")
+    formules](Ruimtescanner_L_in_formules "wikilink")
 
 # TODO lijst
 

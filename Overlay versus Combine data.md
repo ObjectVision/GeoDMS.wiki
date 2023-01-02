@@ -3,28 +3,28 @@ title: Overlay versus Combine data
 permalink: /Overlay_versus_Combine_data/
 ---
 
-*[Configuration examples](/Configuration_examples "wikilink") Overlay
+*[Configuration examples](Configuration_examples "wikilink") Overlay
 versus Combine_data*
 
 ## introduction
 
 This script explains the difference between the
-[overlay](/overlay "wikilink") and the
-[combine_data](/combine_data "wikilink") operator.
+[overlay](overlay "wikilink") and the
+[combine_data](combine_data "wikilink") operator.
 
-The [overlay](/overlay "wikilink") operator makes values depending on
+The [overlay](overlay "wikilink") operator makes values depending on
 the occurence of a unique combination in multiple [data
-items](/data_item "wikilink"). The [unique](/unique "wikilink") operator
-on the UnionData [subitem](/subitem "wikilink") of the overlay result,
+items](data_item "wikilink"). The [unique](unique "wikilink") operator
+on the UnionData [subitem](subitem "wikilink") of the overlay result,
 results in the set of unique occurences of combinations.
 
-The [combine_data](/combine_data "wikilink") operator combines data
+The [combine_data](combine_data "wikilink") operator combines data
 items and result in index number for the combined unit, the first
-argument of the [combine](/combine "wikilink") function. This combined
+argument of the [combine](combine "wikilink") function. This combined
 unit combines two units and makes entries for each possible combination.
 
-So the [overlay](/overlay "wikilink") function looks at the actual equal
-combinations in the [data items](/data_item "wikilink"), where the
+So the [overlay](overlay "wikilink") function looks at the actual equal
+combinations in the [data items](data_item "wikilink"), where the
 combine_data looks at all possible combinations.
 
 ## how to use
@@ -36,7 +36,7 @@ model).
 
 Use the combine_data function if the number of possible combinations is
 limited and you want to use the same [Visualisation
-Styles](/Visualisation_Style "wikilink") and labels for the same
+Styles](Visualisation_Style "wikilink") and labels for the same
 combinations.
 
 ## download
@@ -45,6 +45,6 @@ combinations.
 
 ## functions
 
--   [overlay](/overlay "wikilink")
--   [combine](/combine "wikilink")
--   [combine_data](/combine_data "wikilink")
+-   [overlay](overlay "wikilink")
+-   [combine](combine "wikilink")
+-   [combine_data](combine_data "wikilink")

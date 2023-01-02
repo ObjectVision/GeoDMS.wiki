@@ -21,4 +21,4 @@ Bron: RIGO, 2013, blz. 17.
 
 # links
 
--   [Ruimtescanner XL](/Ruimtescanner_XL "wikilink")
+-   [Ruimtescanner XL](Ruimtescanner_XL "wikilink")

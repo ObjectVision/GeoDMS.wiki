@@ -3,10 +3,10 @@ title: Partitioned union polygon (dissolve by attribute)
 permalink: /Partitioned_union_polygon_(dissolve_by_attribute)/
 ---
 
-*[Geometric functions](/Geometric_functions "wikilink")
+*[Geometric functions](Geometric_functions "wikilink")
 partitioned_union_polygon (dissolve by attribute)*
 
-[left](/File:Union_polygon_part_w320.png "wikilink")
+[left](File:Union_polygon_part_w320.png "wikilink")
 
 ## syntax
 
@@ -15,35 +15,35 @@ partitioned_union_polygon (dissolve by attribute)*
 ## description
 
 partitioned_union_polygon(*polygon_data_item*, partioning) results in an
-[attribute](/attribute "wikilink") with all polygons from
-*polygon_data_item*, grouped by the [argument](/argument "wikilink")
-*[relation](/relation "wikilink")*.
+[attribute](attribute "wikilink") with all polygons from
+*polygon_data_item*, grouped by the [argument](argument "wikilink")
+*[relation](relation "wikilink")*.
 
 Lines between adjacent polygons within each group are removed.
 
-The [domain unit](/domain_unit "wikilink") of the resulting
-[attribute](/attribute "wikilink") is the [values
-unit](/values_unit "wikilink") of the
-*[relation](/relation "wikilink").*
+The [domain unit](domain_unit "wikilink") of the resulting
+[attribute](attribute "wikilink") is the [values
+unit](values_unit "wikilink") of the
+*[relation](relation "wikilink").*
 
 In other GIS software the term **dissolve** is often used for this
 operation.
 
 ## applies to
 
--   [attribute](/attribute "wikilink") *polygon_data_item* with an
-    ipoint or spoint [value type](/value_type "wikilink")
--   *[relation](/relation "wikilink")* with a [value
-    type](/value_type "wikilink") of the group CanBeDomainUnit
+-   [attribute](attribute "wikilink") *polygon_data_item* with an
+    ipoint or spoint [value type](value_type "wikilink")
+-   *[relation](relation "wikilink")* with a [value
+    type](value_type "wikilink") of the group CanBeDomainUnit
 
 ## conditions
 
-1.  The [composition](/composition "wikilink") type of the
+1.  The [composition](composition "wikilink") type of the
     *polygon_data_item* item needs to be polygon.
-2.  The [domain](/domain_unit "wikilink") of the *polygon_data_item*
-    item must be of [value type](/value_type "wikilink") uint32.
-3.  The [domain](/domain_unit "wikilink") of
-    [arguments](/argument "wikilink") *polygon_data_item* and *relation*
+2.  The [domain](domain_unit "wikilink") of the *polygon_data_item*
+    item must be of [value type](value_type "wikilink") uint32.
+3.  The [domain](domain_unit "wikilink") of
+    [arguments](argument "wikilink") *polygon_data_item* and *relation*
     must match.
 4.  The order of points in the *polygon_data_item* needs to be clockwise
     for exterior bounds and counter clockwise for holes in polygons
@@ -66,8 +66,8 @@ sufficient).
 
 ## example
 
-[`attribute`](/attribute "wikilink")<ipoint>` geometry (polygon, region): = `**`partitioned_union_polygon`**`(ipolygon(district/geometry), region_rel);`
+[`attribute`](attribute "wikilink")<ipoint>` geometry (polygon, region): = `**`partitioned_union_polygon`**`(ipolygon(district/geometry), region_rel);`
 
 ## see also
 
--   [union_polygon (dissolve)](/union_polygon_(dissolve) "wikilink")
+-   [union_polygon (dissolve)](union_polygon_(dissolve) "wikilink")

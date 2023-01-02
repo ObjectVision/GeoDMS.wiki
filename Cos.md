@@ -1,4 +1,4 @@
-*[Trigonometric functions](/Trigonometric_functions "wikilink")
+*[Trigonometric functions](Trigonometric_functions "wikilink")
 cos(ine)*
 
 ## syntax
@@ -9,19 +9,19 @@ cos(ine)*
 
 cos(*angle*) results in the
 [**cosine**](https://en.wikipedia.org/wiki/Cosine) of [data
-item](/data_item "wikilink") *angle*.
+item](data_item "wikilink") *angle*.
 
 ## description
 
-[data item](/data_item "wikilink") *angle* need to be expressed in the
-[unit](/unit "wikilink") radian (radiaal), the [SI
+[data item](data_item "wikilink") *angle* need to be expressed in the
+[unit](unit "wikilink") radian (radiaal), the [SI
 unit](https://en.wikipedia.org/wiki/International_System_of_Units) for
 angles.
 
 ## applies to
 
-[data item](/data_item "wikilink") *angle* with float32 or float64
-[value type](/value_type "wikilink")
+[data item](data_item "wikilink") *angle* with float32 or float64
+[value type](value_type "wikilink")
 
 ## since version
 
@@ -29,8 +29,8 @@ angles.
 
 ## example
 
-[`attribute`](/attribute "wikilink")<float64>` Angle_rad    (ADomain) := Angle * pi() / 180.0;`
-[`attribute`](/attribute "wikilink")<float64>` cosAngle_rad (ADomain) := `**`cos`**`(Angle_rad);`
+[`attribute`](attribute "wikilink")<float64>` Angle_rad    (ADomain) := Angle * pi() / 180.0;`
+[`attribute`](attribute "wikilink")<float64>` cosAngle_rad (ADomain) := `**`cos`**`(Angle_rad);`
 
 |          |                |          |                   |
 |----------|----------------|----------|-------------------|
@@ -45,5 +45,5 @@ angles.
 
 ## see also
 
--   [sin](/sin "wikilink")
--   [tan](/tan "wikilink")
+-   [sin](sin "wikilink")
+-   [tan](tan "wikilink")

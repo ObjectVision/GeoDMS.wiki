@@ -3,7 +3,7 @@ title: Ramp open
 permalink: /Ramp_open/
 ---
 
-*[Rescale functions](/Rescale_functions "wikilink") ramp_open*
+*[Rescale functions](Rescale_functions "wikilink") ramp_open*
 
 ## syntax
 
@@ -12,21 +12,21 @@ permalink: /Ramp_open/
 ## definition
 
 ramp_open(*startvalue*, *uptovalue*, *domainunit*) **ramp values**,
-starting with the *startvalue* [argument](/argument "wikilink") up to
-the *uptovalue* [argument](/argument "wikilink").
+starting with the *startvalue* [argument](argument "wikilink") up to
+the *uptovalue* [argument](argument "wikilink").
 
-The *uptovalue* [argument](/argument "wikilink") itself is not part of
-the resulting [attribute](/attribute "wikilink").
+The *uptovalue* [argument](argument "wikilink") itself is not part of
+the resulting [attribute](attribute "wikilink").
 
 The number of values is defined by the
-[cardinality](/cardinality "wikilink") of the
-[*domainunit*](/domain_unit "wikilink")
-[argument](/argument "wikilink").
+[cardinality](cardinality "wikilink") of the
+[*domainunit*](domain_unit "wikilink")
+[argument](argument "wikilink").
 
 ## applies to
 
-unit [*domainunit*](/domain_unit "wikilink") with [value
-type](/value_type "wikilink") from group CanBeDomainUnit
+unit [*domainunit*](domain_unit "wikilink") with [value
+type](value_type "wikilink") from group CanBeDomainUnit
 
 ## since version
 
@@ -51,4 +51,4 @@ type](/value_type "wikilink") from group CanBeDomainUnit
 
 ## see also
 
--   [ramp](/ramp "wikilink")
+-   [ramp](ramp "wikilink")

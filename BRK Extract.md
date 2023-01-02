@@ -3,12 +3,12 @@ title: BRK Extract
 permalink: /BRK_Extract/
 ---
 
-*[Tools/Downloads](/Tools_and_Downloads "wikilink") BRK Extract*
+*[Tools/Downloads](Tools_and_Downloads "wikilink") BRK Extract*
 
 ## introduction
 
 The BRK extract is used to convert the downloaded .gml files from
-[PDOK](http://www.pdok.nl) to for [GeoDMS](/GeoDMS "wikilink") useable
+[PDOK](http://www.pdok.nl) to for [GeoDMS](GeoDMS "wikilink") useable
 .fss files.
 
 ## components
@@ -20,14 +20,14 @@ The BRK extract consists of simply one tool:
 
 ## requirements
 
--   [GeoDMS](/GeoDMS "wikilink") version 7.130 or later, see
+-   [GeoDMS](GeoDMS "wikilink") version 7.130 or later, see
     [Setup](http://wiki.objectvision.nl/index.php/GeoDms_Setups)
 -   Internal ram: 16 Gb or more (as the BRK is a very large dataset)
 -   Hard disk space: 70 Gbyte or more
 -   Access rights to your LocalDataDir (C:\\LocalData) and SourceDataDir
     (default C:\\SourceData). If not, adjust these
-    [placeholders](/Folders_and_Placeholders "wikilink") within the
-    [GeoDMS GUI](/GeoDMS_GUI "wikilink") > Tools > Options.
+    [placeholders](Folders_and_Placeholders "wikilink") within the
+    [GeoDMS GUI](GeoDMS_GUI "wikilink") > Tools > Options.
 
 ## how to use this script
 
@@ -37,12 +37,12 @@ The BRK extract consists of simply one tool:
 naming convention: %SourceDataDir%/BRK/date:
 
 -   The %SourceDataDir% is a
-    [placeholder](/Folders_and_Placeholders "wikilink") for the
+    [placeholder](Folders_and_Placeholders "wikilink") for the
     SourceData folder on your local disk. By default the path:
     C:/SourceData is used. You can choose another path for your
     SourceData, but then you have to configure this new path in the
     GeoDMSGUI > Tools > Options > SourceDataDir control.
--   Use for the date [placeholder](/Folders_and_Placeholders "wikilink")
+-   Use for the date [placeholder](Folders_and_Placeholders "wikilink")
     the date of your download with as format: yyyymmdd.
 
 3.Open the Gml2FSS.dms file from the script (in the cfg subfolder of
@@ -86,7 +86,7 @@ into:
 gem_2018.shp is present. This file contains the municipal borders and a
 .dbf file with a field called GM_CODE. This file can be downloaded
 [here](https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/wijk-en-buurtkaart-2018).
-7. Now open Gml2FSS.dms using [GeoDMS](/GeoDMS "wikilink") again and
+7. Now open Gml2FSS.dms using [GeoDMS](GeoDMS "wikilink") again and
 double click on *MaakPerceelFSSBestand*, this will generate the perceel
 data in a fss storage including CBS municipal codes. Located in:
 SourceDataDir/BRK/date/perceel_new.fss. This process will take quite
@@ -103,4 +103,4 @@ license](http://www.gnu.org/licenses/gpl-3.0.html)
 The BRK extract scripts can be downloaded
 [here](https://www.geodms.nl/downloads/BRK/BRK_Extract_2018oct.zip).
 Extract the files from the zip file in your GeoDMS project
-[folder](/Folders_and_Placeholders "wikilink").
+[folder](Folders_and_Placeholders "wikilink").

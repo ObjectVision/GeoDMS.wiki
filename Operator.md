@@ -1,10 +1,10 @@
 An Operator is a symbolic representation of a function to be applied on
 [operands](https://en.wikipedia.org/wiki/Operand). This application is
 called an operation. [Operands](https://en.wikipedia.org/wiki/Operand)
-can be [data items](/data_item "wikilink") or
+can be [data items](data_item "wikilink") or
 [literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)).
 
-In [expressions](/expression "wikilink") with multiple operators, the
+In [expressions](expression "wikilink") with multiple operators, the
 precedence of the evaluation is based on the precedence order and the
 associativity within this order. Operators with lower orders are
 evaluated first.
@@ -12,10 +12,10 @@ evaluated first.
 ### **Examples:**
 
 -   -3^2 is evaluated as (-3)^2 or pow(neg(3), 2) due to the higher
-    precedence order of the unary [sub](/Sub "wikilink") operator.
+    precedence order of the unary [sub](Sub "wikilink") operator.
 -   a / b \* c is evaluated as (a / b) \* c or mul(div(a,b), c) due to
     the equal order and left to right associativity of the
-    [multiply](/mul "wikilink") and [divide](/div "wikilink") operator.
+    [multiply](mul "wikilink") and [divide](div "wikilink") operator.
 -   a?b:c?d:e is evaluated as a?b:(c?d:e) due to the right to left
     associativity of the immediate if operators.
 -   a \|\| b && c is evaluated as a \|\| (b && c) or or(a, and(b, c) due

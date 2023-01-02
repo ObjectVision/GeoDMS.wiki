@@ -1,4 +1,4 @@
-*[Sequence functions](/Sequence_functions "wikilink") int16Seq*
+*[Sequence functions](Sequence_functions "wikilink") int16Seq*
 
 ## syntax
 
@@ -7,9 +7,9 @@
 ## definition
 
 int16Seq(*a*) results in a **sequence of 16 bits signed integers**
-derived from string [data item](/data_item "wikilink") *a*.
+derived from string [data item](data_item "wikilink") *a*.
 
-The syntax for string [argument](/argument "wikilink") *a* need to be:
+The syntax for string [argument](argument "wikilink") *a* need to be:
 {10: 41 9999 42 10 600 1 7 116 0 110} .
 
 In this string the curly brackets {..} indicate the start and end of the
@@ -21,8 +21,8 @@ separated by spaces.
 
 ## applies to
 
--   [data item](/data_item "wikilink") *a* with a string [value
-    type](/value_type "wikilink")
+-   [data item](data_item "wikilink") *a* with a string [value
+    type](value_type "wikilink")
 
 ## since version
 
@@ -46,8 +46,8 @@ separated by spaces.
 
 *domain Elements, nr of rows = 10*
 
-[`parameter`](/parameter "wikilink")<string>` param              := '{10: 41 9999 42 10 600 1 7 116 0 110}'; `
-[`parameter`](/parameter "wikilink")<int16>`  param_int16 (poly) := `**`int16Seq`**`(source/param);`
+[`parameter`](parameter "wikilink")<string>` param              := '{10: 41 9999 42 10 600 1 7 116 0 110}'; `
+[`parameter`](parameter "wikilink")<int16>`  param_int16 (poly) := `**`int16Seq`**`(source/param);`
 
-[`unit`](/unit "wikilink")<uint32>` posListUnit := range(uint32, 0, 1); `
-[`unit`](/unit "wikilink")<uint32>` Elements    := sequence2points(union_data(posListUnit, param_uint8));`
+[`unit`](unit "wikilink")<uint32>` posListUnit := range(uint32, 0, 1); `
+[`unit`](unit "wikilink")<uint32>` Elements    := sequence2points(union_data(posListUnit, param_uint8));`

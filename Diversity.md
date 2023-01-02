@@ -1,4 +1,4 @@
-*[Grid functions](/Grid_functions "wikilink") diversity*
+*[Grid functions](Grid_functions "wikilink") diversity*
 
 ## syntax
 
@@ -7,41 +7,41 @@
 ## definition
 
 diversity(*grid_data_item*, *radius*, *square_or_circle*) results in a
-new [attribute](/attribute "wikilink") with the **number of different
+new [attribute](attribute "wikilink") with the **number of different
 occurences** in the neighbourhood of each cell of the *grid_data_item*.
 
-The [argument](/argument "wikilink") *radius* defines the neighbourhood
+The [argument](argument "wikilink") *radius* defines the neighbourhood
 size, in number of cells.
 
-The [argument](/argument "wikilink") *square_or_circle* indicates if a
+The [argument](argument "wikilink") *square_or_circle* indicates if a
 square (value 0) or a circle (value 1) is used to define the shape of
 the neighbourhood.
 
-The resulting item has the same [domain unit](/domain_unit "wikilink")
+The resulting item has the same [domain unit](domain_unit "wikilink")
 as the *grid_data_item* and a uint8 or unit32 [value
-type](/value_type "wikilink") (based on the [value
-type](/value_type "wikilink") of the *grid_data_item*).
+type](value_type "wikilink") (based on the [value
+type](value_type "wikilink") of the *grid_data_item*).
 
 ## applies to
 
--   [attribute](/attribute "wikilink") *grid_data_item* with uint8 or
-    uint32 [value type](/value_type "wikilink")
--   [parameter](/parameter "wikilink") or
+-   [attribute](attribute "wikilink") *grid_data_item* with uint8 or
+    uint32 [value type](value_type "wikilink")
+-   [parameter](parameter "wikilink") or
     [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))
-    *radius* with uint16 [value type](/value_type "wikilink")
--   [parameter](/parameter "wikilink") or
+    *radius* with uint16 [value type](value_type "wikilink")
+-   [parameter](parameter "wikilink") or
     [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))
-    *square_or_circle* with uint16 [value type](/value_type "wikilink")
+    *square_or_circle* with uint16 [value type](value_type "wikilink")
 
 ## conditions
 
-The [domain unit](/domain_unit "wikilink") of the *grid_data_item*
-[argument](/argument "wikilink") must be a Point value type of the group
+The [domain unit](domain_unit "wikilink") of the *grid_data_item*
+[argument](argument "wikilink") must be a Point value type of the group
 CanBeDomainUnit.
 
 ## example
 
-[`attribute`](/attribute "wikilink")<uint32>` diversity (GridDomain) := `**`diversity`**`(sourcegrid, 2w, 1w);`
+[`attribute`](attribute "wikilink")<uint32>` diversity (GridDomain) := `**`diversity`**`(sourcegrid, 2w, 1w);`
 
 |            |
 |------------|

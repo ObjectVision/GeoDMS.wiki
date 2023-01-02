@@ -3,7 +3,7 @@ title: Data model
 permalink: /Data_model/
 ---
 
-*[Expression](/Expression "wikilink") fast calculations: Data model*
+*[Expression](Expression "wikilink") fast calculations: Data model*
 
 ## datamodel
 
@@ -12,7 +12,7 @@ permalink: /Data_model/
     [R](http://en.wikipedia.org/wiki/R_(programming_language)) and
     [IDL](http://en.wikipedia.org/wiki/IDL_(programming_language))).
     Computers are fast in calculating with arrays in internal memory.
-    The [GeoDMS](/GeoDMS "wikilink") uses this strentgh by calculating
+    The [GeoDMS](GeoDMS "wikilink") uses this strentgh by calculating
     in this manner.
 -   [Memory Mapped
     Files](http://msdn.microsoft.com/en-us/library/dd997372.aspx)
@@ -20,7 +20,7 @@ permalink: /Data_model/
     to have data outside the working set standby without occupying
     [Virtual Address
     Space](http://en.wikipedia.org/wiki/Virtual_address_space).
--   SubByte [value types](/Value_Type "wikilink") are supported. This
+-   SubByte [value types](Value_Type "wikilink") are supported. This
     means that in one [DWORD](http://en.wiktionary.org/wiki/dword), 32
     booleans, 16 Uint2 values (of 2 bits each) or 8 Uint4 values (of 4
     bits each) can be stored.

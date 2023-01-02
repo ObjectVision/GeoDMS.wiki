@@ -14,7 +14,7 @@ De eerste stap in het berekenen van afstanden is daarom dat de herkomst
 en bestemmingslocaties worden gekoppeld met het bestaande wegennetwerk,
 geïllustreerd door het volgende voorbeeld :
 
-[<File:Afs> netwerk1.jpg](/File:Afs_netwerk1.jpg "wikilink")
+[<File:Afs> netwerk1.jpg](File:Afs_netwerk1.jpg "wikilink")
 
 *figuur 1: woonlokaties, voorzieningen, wegen en water*
 
@@ -24,9 +24,9 @@ tonen de wegsegmenten.
 
 Voor iedere woning en voorziening wordt een verbinding gemaakt naar het
 dichtstbijzijnde wegsegment, resulterend in het volgend figuur (zie de
-[connect](/connect "wikilink") functie):
+[connect](connect "wikilink") functie):
 
-[<File:Afs> netwerk2.jpg](/File:Afs_netwerk2.jpg "wikilink")
+[<File:Afs> netwerk2.jpg](File:Afs_netwerk2.jpg "wikilink")
 
 *figuur 2: verbonden netwerk van woningen, voorzieningen en
 wegsegmenten*
@@ -39,11 +39,11 @@ punt naar ieder ander punt.
 Afstanden worden berekend door de som van de afstanden van af te leggen
 segmenten bij elkaar op te tellen, zie de volgende figuur:
 
-[<File:Afs> netwerk3.jpg](/File:Afs_netwerk3.jpg "wikilink")
+[<File:Afs> netwerk3.jpg](File:Afs_netwerk3.jpg "wikilink")
 
 *figuur 3: af te leggen segmenten voor de kortste route van bestemming A
 naar voorziening B.*
 
 De afstand van A naar B wordt berekend door de som van het aantal meters
 te nemen van de af te leggen vijf wegsegmenten (zie de
-[dijkstra](/Dijkstra_functions "wikilink") functies)
+[dijkstra](Dijkstra_functions "wikilink") functies)

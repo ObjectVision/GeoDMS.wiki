@@ -1,4 +1,4 @@
-*[String functions](/String_functions "wikilink") AsItemName*
+*[String functions](String_functions "wikilink") AsItemName*
 
 ## syntax
 
@@ -7,8 +7,8 @@
 ## definition
 
 AsItemName(*string_dataitem*) results in the conversion from string
-[argument](/argument "wikilink") *string_dataitem* to a valid [tree item
-name](/tree_item_name "wikilink").
+[argument](argument "wikilink") *string_dataitem* to a valid [tree item
+name](tree_item_name "wikilink").
 
 Invalid characters (including spaces) are replaced by underscores.
 Multiple underscores behind each other are replaced by one underscore.
@@ -18,12 +18,12 @@ first character.
 
 ## applies to
 
-[data items](/data_item "wikilink") with string [value
-type](/value_type "wikilink")
+[data items](data_item "wikilink") with string [value
+type](value_type "wikilink")
 
 ## conditions
 
-[argument](/argument "wikilink") *string_dataitem* must be [utf8
+[argument](argument "wikilink") *string_dataitem* must be [utf8
 encoded](https://en.wikipedia.org/wiki/UTF-8) (default).
 
 ## since version
@@ -32,7 +32,7 @@ encoded](https://en.wikipedia.org/wiki/UTF-8) (default).
 
 ## example
 
-[`parameter`](/parameter "wikilink")<string>` ValidItemName := `**`AsItemName`**`(a);`
+[`parameter`](parameter "wikilink")<string>` ValidItemName := `**`AsItemName`**`(a);`
 
 |                |                       |
 |----------------|-----------------------|

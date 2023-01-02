@@ -1,10 +1,10 @@
-[left](/File:RuimteScanner.jpg "wikilink")
+[left](File:RuimteScanner.jpg "wikilink")
 
 ## introduction
 
 The Land Use Scanner (in Dutch: Ruimtescanner) is a framework for [Land
-Use Modelling](/Land_Use_Modelling "wikilink"), based on the
-[GeoDMS](/GeoDMS "wikilink") software.
+Use Modelling](Land_Use_Modelling "wikilink"), based on the
+[GeoDMS](GeoDMS "wikilink") software.
 
 In the last twenty years it is (in) use(d) for various spatial planning
 projects, mainly in the Netherlands. The framework is also used in
@@ -13,7 +13,7 @@ applications in Belgium, Germany, Suriname, Honduras, Bangladesh.
 ## characteristics
 
 -   The Ruimtescanner was initially developed at a 500 meter
-    [gridcell](/Grid_Data "wikilink") level (approximately 193.000
+    [gridcell](Grid_Data "wikilink") level (approximately 193.000
     cells). Recent versions calculate mainly a 100 meter grid level
     (approximately 3.300.000 cells).
 -   The Ruimtescanner works with claims at different regional levels
@@ -21,18 +21,18 @@ applications in Belgium, Germany, Suriname, Honduras, Bangladesh.
 
 ## allocation
 
-1\.   a [logit based model](/Continuous_Allocation "wikilink") to
+1\.   a [logit based model](Continuous_Allocation "wikilink") to
 calculate probabilities of future land use.This method uses an
 [Iterative Proportional
-Fitting](/wikipedia:Iterative_proportional_fitting "wikilink") procedure
+Fitting](wikipedia:Iterative_proportional_fitting "wikilink") procedure
 to make the allocated land use fit with the given regional land use
 claims.
 
-2\.   [a discrete allocation method](/Discrete_Allocation "wikilink")
+2\.   [a discrete allocation method](Discrete_Allocation "wikilink")
 that generates an allocation with maximum total suitability within the
 constraints of the regional land use claims.This method uses a scaling
 algorithm for the [Semi Assignment
-Problem](/Semi_Assignment_Problem "wikilink")
+Problem](Semi_Assignment_Problem "wikilink")
 
 ## partners
 
@@ -47,9 +47,9 @@ The Student Edition of the Land Use Scanner can be downloaded
 
 ## variants
 
--   [RSLight2021](/RSLight2021 "wikilink")
--   [Ruimtescanner L](/Ruimtescanner_L_in_formules "wikilink")
--   [Ruimtescanner XL](/Ruimtescanner_XL "wikilink") (Dutch)
+-   [RSLight2021](RSLight2021 "wikilink")
+-   [Ruimtescanner L](Ruimtescanner_L_in_formules "wikilink")
+-   [Ruimtescanner XL](Ruimtescanner_XL "wikilink") (Dutch)
     differentiates change decisions/events into the layers:
 
 1.  Land structure and infrastructure
@@ -59,7 +59,7 @@ The Student Edition of the Land Use Scanner can be downloaded
 
 ## links
 
--   a[rticles](/Land_Use_Modelling#Articles "wikilink")
+-   a[rticles](Land_Use_Modelling#Articles "wikilink")
 -   [PBL page](https://www.pbl.nl/modellen/RS-RuimteScanner)
 -   [Spinlab
     page](https://spinlab.vu.nl/research/spatial-analysis-modelling/land-use-scanner-model/)

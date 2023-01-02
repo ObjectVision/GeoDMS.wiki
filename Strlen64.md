@@ -1,4 +1,4 @@
-*[String functions](/String_functions "wikilink") strlen(gth)64*
+*[String functions](String_functions "wikilink") strlen(gth)64*
 
 ## syntax
 
@@ -7,13 +7,13 @@
 ## definition
 
 strlen64(*string_dataitem*) results in an uint64 [data
-item](/data_item "wikilink") with the **length of each string value** of
-[argument](/argument "wikilink") *string_dataitem*.
+item](data_item "wikilink") with the **length of each string value** of
+[argument](argument "wikilink") *string_dataitem*.
 
 ## applies to
 
-[data item](/data_item "wikilink") *string_dataitem* with string [value
-type](/value_type "wikilink")
+[data item](data_item "wikilink") *string_dataitem* with string [value
+type](value_type "wikilink")
 
 ## since version
 
@@ -21,7 +21,7 @@ type](/value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<uint32>` strlen64A (ADomain) := `**`strlen64`**`(A);`
+[`attribute`](attribute "wikilink")<uint32>` strlen64A (ADomain) := `**`strlen64`**`(A);`
 
 |                    |        |               |
 |--------------------|--------|---------------|
@@ -36,4 +36,4 @@ type](/value_type "wikilink")
 
 ## **see also**
 
--   [strlen](/strlen "wikilink")
+-   [strlen](strlen "wikilink")

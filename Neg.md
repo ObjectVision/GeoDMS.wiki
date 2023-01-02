@@ -1,4 +1,4 @@
-*[Arithmetic functions](/Arithmetic_functions "wikilink") negative (-)*
+*[Arithmetic functions](Arithmetic_functions "wikilink") negative (-)*
 
 ## syntax
 
@@ -8,17 +8,17 @@
 ## definition
 
 neg(*a*) or - *a* results in the **negative** values of [data
-item](/data_item "wikilink") *a*.
+item](data_item "wikilink") *a*.
 
 ## applies to
 
-[Data item](/data_item "wikilink") or [unit](/unit "wikilink") with
-Numeric [value type](/value_type "wikilink")
+[Data item](data_item "wikilink") or [unit](unit "wikilink") with
+Numeric [value type](value_type "wikilink")
 
 ## example
 
-`1. `[`attribute`](/attribute "wikilink")<float32>` negA (ADomain) := `**`neg`**`(A);`
-`2. `[`attribute`](/attribute "wikilink")<float32>` negA (ADomain) := `**`-`**` A;`
+`1. `[`attribute`](attribute "wikilink")<float32>` negA (ADomain) := `**`neg`**`(A);`
+`2. `[`attribute`](attribute "wikilink")<float32>` negA (ADomain) := `**`-`**` A;`
 
 |     |          |          |
 |-----|----------|----------|
@@ -33,4 +33,4 @@ Numeric [value type](/value_type "wikilink")
 
 ## see also
 
--   [sub](/sub "wikilink")
+-   [sub](sub "wikilink")

@@ -5,11 +5,11 @@ permalink: /Continuous_Allocation/
 
 # specification
 
-Continuous [Allocation](/Allocation "wikilink") in the context of the
+Continuous [Allocation](Allocation "wikilink") in the context of the
 GeoDMS is solving the following equation given the
-[Suitabilities](/Suitability "wikilink") *S*<sub>*i**j*</sub> for each
-[Land Use Type](/Land_Use_Type "wikilink") *j* and [Land
-Unit](/Land_Unit "wikilink") *i*:
+[Suitabilities](Suitability "wikilink") *S*<sub>*i**j*</sub> for each
+[Land Use Type](Land_Use_Type "wikilink") *j* and [Land
+Unit](Land_Unit "wikilink") *i*:
 
 *X*<sub>*i**j*</sub> := *a*<sub>*i*</sub>*b*<sub>*j*</sub>*e*<sup>*β**S*<sub>*i**j*</sub></sup>
 
@@ -25,14 +25,14 @@ subject to
 -   and for each land unit i: $\\sum\\limits_{j}{X_{ij}} = L_{i}$
 
 Compare this with [Discrete
-Allocation](/Discrete_Allocation "wikilink").
+Allocation](Discrete_Allocation "wikilink").
 
-When *L*<sub>*i*</sub> = 1 for each [Land Unit](/Land_Unit "wikilink")
+When *L*<sub>*i*</sub> = 1 for each [Land Unit](Land_Unit "wikilink")
 i, we call this a [Probabilistic
-Allocation](/Probabilistic_Allocation "wikilink") problem. When
+Allocation](Probabilistic_Allocation "wikilink") problem. When
 *C**l**a**i**m**M**i**n*<sub>*j*</sub> = *C**l**a**i**m**M**a**x*<sub>*j*</sub>,
 we call this an [iterative proportional
-fitting](/iterative_proportional_fitting "wikilink") problem.
+fitting](iterative_proportional_fitting "wikilink") problem.
 
 # corollaries
 
@@ -99,7 +99,7 @@ always get to use the land unit.
 In the GeoDms, continuous allocation can be implemented by using the
 loop or for_each operator. Earlier version of the Land Use Scanner,
 applied only continuous allocation. Later versions also included
-[Discrete Allocation](/Discrete_Allocation "wikilink").
+[Discrete Allocation](Discrete_Allocation "wikilink").
 
 # link(s)
 

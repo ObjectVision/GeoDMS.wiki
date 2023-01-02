@@ -1,5 +1,5 @@
 *[File, Folder and Read
-functions](/File,_Folder_and_Read_functions "wikilink") ReadValue*
+functions](File,_Folder_and_Read_functions "wikilink") ReadValue*
 
 ## syntax
 
@@ -8,22 +8,22 @@ functions](/File,_Folder_and_Read_functions "wikilink") ReadValue*
 ## definition
 
 ReadValue(*source*, *valuetype*, *startposition*) results in a **single
-[parameter](/parameter "wikilink") value**, read from the *source*
-[argument](/argument "wikilink").
+[parameter](parameter "wikilink") value**, read from the *source*
+[argument](argument "wikilink").
 
-The second [argument](/argument "wikilink") *valuetype* configures the
-[value type](/value_type "wikilink") of the resulting
-[parameter](/parameter "wikilink")
+The second [argument](argument "wikilink") *valuetype* configures the
+[value type](value_type "wikilink") of the resulting
+[parameter](parameter "wikilink")
 
-The third [argument](/argument "wikilink") *startposition* configures
+The third [argument](argument "wikilink") *startposition* configures
 the read position in the *source*. Spaces/tabs are used as delimiter.
 
 The numbering of the positions is counted from left to right, meaning
 position two is the position of the second character in the first row.
 
 The ReadValue function also generates a uint32
-[parameter](/parameter "wikilink") [subitem](/subitem "wikilink"),
-called ReadPos. This [parameter](/parameter "wikilink") indicates the
+[parameter](parameter "wikilink") [subitem](subitem "wikilink"),
+called ReadPos. This [parameter](parameter "wikilink") indicates the
 position of the next value after the value being read by the ReadValue
 function, see the example.
 
@@ -32,28 +32,28 @@ function, see the example.
 The ReadValue function is used to read a specific value from a text
 file, like an ini file.
 
-Use the [ReadArray](/ReadArray "wikilink") function to read whole rows
+Use the [ReadArray](ReadArray "wikilink") function to read whole rows
 from a text file.
 
 ## applies to
 
--   [parameter](/parameter "wikilink") *source* with string [value
-    type](/value_type "wikilink")
--   *valuetype* can be any [value type](/value_type "wikilink")
--   [parameter](/parameter "wikilink") *startposition* with uint32
-    [value type](/value_type "wikilink")
+-   [parameter](parameter "wikilink") *source* with string [value
+    type](value_type "wikilink")
+-   *valuetype* can be any [value type](value_type "wikilink")
+-   [parameter](parameter "wikilink") *startposition* with uint32
+    [value type](value_type "wikilink")
 
 ## example
 
-[`container`](/container "wikilink")` ReadValue`
+[`container`](container "wikilink")` ReadValue`
 `{`
-`   `[`parameter`](/parameter "wikilink")<string>`  file: StorageName = "%projDir%/data/text.txt",  StorageType = "str";`
+`   `[`parameter`](parameter "wikilink")<string>`  file: StorageName = "%projDir%/data/text.txt",  StorageType = "str";`
 
-`   `[`parameter`](/parameter "wikilink")<uint32>`  Value1 := `**`ReadValue`**`(file, uint32,  0);              `*`result`` ``=`` ``6`*
-`   `[`parameter`](/parameter "wikilink")<float32>` Value2 := `**`ReadValue`**`(file, float32, Value1/ReadPos); `*`result`` ``=`` ``9.02`*
-`   `[`parameter`](/parameter "wikilink")<string>`  Value3 := `**`ReadValue`**`(file, string,  Value2/ReadPos); `*`result`` ``=`` ``Test`*
-`   `[`parameter`](/parameter "wikilink")<bool>`    Value4 := `**`ReadValue`**`(file, bool,    Value3/ReadPos); `*`result`` ``=`` ``True`*
-`   `[`parameter`](/parameter "wikilink")<uint32>`  Value5 := `**`ReadValue`**`(file, uint32,  Value4/ReadPos); `*`result`` ``=`` ``25000`*
+`   `[`parameter`](parameter "wikilink")<uint32>`  Value1 := `**`ReadValue`**`(file, uint32,  0);              `*`result`` ``=`` ``6`*
+`   `[`parameter`](parameter "wikilink")<float32>` Value2 := `**`ReadValue`**`(file, float32, Value1/ReadPos); `*`result`` ``=`` ``9.02`*
+`   `[`parameter`](parameter "wikilink")<string>`  Value3 := `**`ReadValue`**`(file, string,  Value2/ReadPos); `*`result`` ``=`` ``Test`*
+`   `[`parameter`](parameter "wikilink")<bool>`    Value4 := `**`ReadValue`**`(file, bool,    Value3/ReadPos); `*`result`` ``=`` ``True`*
+`   `[`parameter`](parameter "wikilink")<uint32>`  Value5 := `**`ReadValue`**`(file, uint32,  Value4/ReadPos); `*`result`` ``=`` ``25000`*
 `}`
 
 |       |       |       |      |       |     |     |
@@ -70,6 +70,6 @@ from a text file.
 
 ## see also
 
--   [ReadArray](/ReadArray "wikilink")
--   [ReadElems](/ReadElems "wikilink")
--   [ReadLines](/ReadLines "wikilink")
+-   [ReadArray](ReadArray "wikilink")
+-   [ReadElems](ReadElems "wikilink")
+-   [ReadLines](ReadLines "wikilink")

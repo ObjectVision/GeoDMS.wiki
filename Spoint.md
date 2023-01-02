@@ -1,13 +1,13 @@
-*[Conversion functions](/Conversion_functions "wikilink") spoint*
+*[Conversion functions](Conversion_functions "wikilink") spoint*
 
 ## concept
 
-1.  spoint is a Point(Group) [value type](/value_type "wikilink") with
+1.  spoint is a Point(Group) [value type](value_type "wikilink") with
     two coordinates of the 16 bits (2 bytes) signed integer [value
-    type](/value_type "wikilink") ([int16](/int16 "wikilink")).
+    type](value_type "wikilink") ([int16](int16 "wikilink")).
 2.  spoint() is a function converting other point [data
-    items](/data_item "wikilink") or [units](/unit "wikilink") to the
-    spoint [value type](/value_type "wikilink").
+    items](data_item "wikilink") or [units](unit "wikilink") to the
+    spoint [value type](value_type "wikilink").
 
 The next topics on this page describe the spoint() function.
 
@@ -18,17 +18,17 @@ The next topics on this page describe the spoint() function.
 ## definition
 
 spoint(*a*) converts the coordinates of a point
-[item](/tree_item "wikilink") *a* to the **spoint (int16 coordinates)**
-[value type](/value_type "wikilink").
+[item](tree_item "wikilink") *a* to the **spoint (int16 coordinates)**
+[value type](value_type "wikilink").
 
 ## applies to
 
--   [data item](/data_item "wikilink") or [unit](/unit "wikilink") with
-    PointGroup [value type](/value_type "wikilink")
+-   [data item](data_item "wikilink") or [unit](unit "wikilink") with
+    PointGroup [value type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<spoint>` spointA (ADomain) := `**`spoint`**`(A);`
+[`attribute`](attribute "wikilink")<spoint>` spointA (ADomain) := `**`spoint`**`(A);`
 
 |                    |             |             |
 |--------------------|-------------|-------------|

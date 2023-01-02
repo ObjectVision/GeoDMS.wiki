@@ -3,7 +3,7 @@ title: Polygon Convolution
 permalink: /Polygon_Convolution/
 ---
 
-Polygon convolution is the [convolution](/convolution "wikilink") of
+Polygon convolution is the [convolution](convolution "wikilink") of
 mappings of *F*<sup>2</sup> → *B**o**o**l*, that are represented by
 polygons that indicate the boundary of the closed subset(s) of
 *F*<sup>2</sup> that are mapped onto TRUE; were addition is replaced by

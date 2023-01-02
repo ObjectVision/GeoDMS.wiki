@@ -1,4 +1,4 @@
-*[String functions](/String_functions "wikilink") unquote*
+*[String functions](String_functions "wikilink") unquote*
 
 ## syntax
 
@@ -7,16 +7,16 @@
 ## definition
 
 unquote(*string_dataitem*) **removes single quotes** from the values of
-[data item](/data_item "wikilink") *string_dataitem*.
+[data item](data_item "wikilink") *string_dataitem*.
 
 ## applies to
 
-[data item](/data_item "wikilink") *string_dataitem* with string [value
-type](/value_type "wikilink")
+[data item](data_item "wikilink") *string_dataitem* with string [value
+type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<string>` unquoteA (ADomain) := `**`unquote`**`(A);`
+[`attribute`](attribute "wikilink")<string>` unquoteA (ADomain) := `**`unquote`**`(A);`
 
 |                          |                        |              |
 |--------------------------|------------------------|--------------|
@@ -31,5 +31,5 @@ type](/value_type "wikilink")
 
 ## see also
 
--   [quote](/quote "wikilink")
--   [undquote](/undquote "wikilink")
+-   [quote](quote "wikilink")
+-   [undquote](undquote "wikilink")

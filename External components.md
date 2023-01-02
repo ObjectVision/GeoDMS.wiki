@@ -5,12 +5,12 @@ permalink: /External_components/
 
 ## external components
 
-The [GeoDMS](/GeoDMS "wikilink") can execute external executables (with
+The [GeoDMS](GeoDMS "wikilink") can execute external executables (with
 and without parameters) and scripts in for instance MsAccess.
 Dependencies in external components can not be managed by the
-[GeoDMS](/GeoDMS "wikilink"). If relevant, they need be made explicit to
-the GeoDMS (see [ExplicitSuppliers](/ExplicitSuppliers "wikilink")
-[property](/property "wikilink")).
+[GeoDMS](GeoDMS "wikilink"). If relevant, they need be made explicit to
+the GeoDMS (see [ExplicitSuppliers](ExplicitSuppliers "wikilink")
+[property](property "wikilink")).
 
 ## executables
 
@@ -32,16 +32,16 @@ The command consists of the following parts:
 
 Configuration to execute the executable:
 
-[`container`](/container "wikilink")` ConfigurationSettings`
+[`container`](container "wikilink")` ConfigurationSettings`
 `{`
-`   `[`container`](/container "wikilink")` ACSL_exe: Descr = "c:\\acsl\\math\\amath";`
-`   `[`container`](/container "wikilink")` Data_Dir: Descr = "c:\\data\\PcDitch\\bel\\";`
+`   `[`container`](container "wikilink")` ACSL_exe: Descr = "c:\\acsl\\math\\amath";`
+`   `[`container`](container "wikilink")` Data_Dir: Descr = "c:\\data\\PcDitch\\bel\\";`
 `}`
-[`container`](/container "wikilink")` Command`
+[`container`](container "wikilink")` Command`
 `{`
-`    `[`container`](/container "wikilink")` ModelScript:     Descr = "PCD_WP_v3.m";`
-`    `[`container`](/container "wikilink")` ModelParameters: Descr = "pd121.prx";`
-`    `[`container`](/container "wikilink")` Execute: Using = "ConfigurationSettings"`
+`    `[`container`](container "wikilink")` ModelScript:     Descr = "PCD_WP_v3.m";`
+`    `[`container`](container "wikilink")` ModelParameters: Descr = "pd121.prx";`
+`    `[`container`](container "wikilink")` Execute: Using = "ConfigurationSettings"`
 `    ,,:= EXEC(`
 `           DESCR(ACSL_exe) +  ' -I ' + `
 `           DESCR(Data_Dir) + `
@@ -55,8 +55,8 @@ The external component is configured to the Execute container. The
 function EXEC executes the ACSL executable with the set of parameters.
 The configuration element DESCR(ACSL_exe) is configured to use the value
 of the description property of the ACSL_exe item in the
-[expression](/expression "wikilink"). It also makes the
-[GeoDMS](/GeoDMS "wikilink") aware the ModelScript has become a supplier
+[expression](expression "wikilink"). It also makes the
+[GeoDMS](GeoDMS "wikilink") aware the ModelScript has become a supplier
 of the Execute item.
 
 ## Ms Access functions
@@ -70,11 +70,11 @@ to be executed. This Eval function need to look as follows:
 `   Eval (VarAction)`
 `End Function`
 
-From a [GeoDMS](/GeoDMS "wikilink") configuration this DoAction function
+From a [GeoDMS](GeoDMS "wikilink") configuration this DoAction function
 can now be executed. The function can call any other function in the
 same database (be aware, only function, no subroutines).
 
-Two [GeoDMS](/GeoDMS "wikilink") functions can be used, both run a Ms
+Two [GeoDMS](GeoDMS "wikilink") functions can be used, both run a Ms
 Access application with a given database name, function name and
 optional parameters.
 
@@ -87,10 +87,10 @@ Example:
 
 `container PrepareDatabase`
 `{`
-`   `[`parameter`](/parameter "wikilink")<string>` codeDb         := fullPathName(System/Database, System/Database/MetaDbFullName);`
-`   `[`parameter`](/parameter "wikilink")<string>` dataDir        := fullPathName(System/Database, System/Database/DbDirectory);`
-`   `[`parameter`](/parameter "wikilink")<string>` sourceTemplate := dataDir + '/Sources/Elpen_Template.mdb';`
-`   `[`container`](/container "wikilink")` FSS: `
+`   `[`parameter`](parameter "wikilink")<string>` codeDb         := fullPathName(System/Database, System/Database/MetaDbFullName);`
+`   `[`parameter`](parameter "wikilink")<string>` dataDir        := fullPathName(System/Database, System/Database/DbDirectory);`
+`   `[`parameter`](parameter "wikilink")<string>` sourceTemplate := dataDir + '/Sources/Elpen_Template.mdb';`
+`   `[`container`](container "wikilink")` FSS: `
 `     := EXEC_VIS_ACCESS_ACTION_DB(`
 `         codeDb`
 `        ,'ImportFSSSourceFiles('`
@@ -102,13 +102,13 @@ Example:
 `}`
 
 The first parameter of the EXEC_VIS_ACCESS_ACTION_DB operator is the
-codeDb [parameter](/parameter "wikilink"). This
-[parameter](/parameter "wikilink") has an
-[expression](/expression "wikilink") configured that results in a full
+codeDb [parameter](parameter "wikilink"). This
+[parameter](parameter "wikilink") has an
+[expression](expression "wikilink") configured that results in a full
 path name of the MsAccess database file.Within this database the
 function ImportFSSSourceFiles is called, the second
-[parameter](/parameter "wikilink") in the
-[expression](/expression "wikilink"). The function ImportFSSSourceFiles
+[parameter](parameter "wikilink") in the
+[expression](expression "wikilink"). The function ImportFSSSourceFiles
 should occur in the database. This function requests three parameters,
 configured between the brackets in the function call. The Eval function
 in MsAccess requests parameters to be quoted. Therefore, each function

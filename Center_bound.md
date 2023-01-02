@@ -3,7 +3,7 @@ title: Center bound
 permalink: /Center_bound/
 ---
 
-*[Geometric functions](/Geometric_functions "wikilink") center_bound*
+*[Geometric functions](Geometric_functions "wikilink") center_bound*
 
 ## syntax
 
@@ -12,18 +12,18 @@ permalink: /Center_bound/
 ## definition
 
 center_bound(*polygon_data_item*) results in a
-[point](/point "wikilink") [data item](/data_item "wikilink") with the
+[point](point "wikilink") [data item](data_item "wikilink") with the
 center of the bounding box of the *polygon_data_item*.
 
 ## applies to
 
-Point [data item](/data_item "wikilink") *polygon_data_item* with fpoint
-or dpoint [value type](/value_type "wikilink") and
-[composition](/composition "wikilink") type polygon
+Point [data item](data_item "wikilink") *polygon_data_item* with fpoint
+or dpoint [value type](value_type "wikilink") and
+[composition](composition "wikilink") type polygon
 
 ## example
 
-[`attribute`](/attribute "wikilink")<point_rd>` cb (district) := `**`center_bound`**`(district/geometry);`
+[`attribute`](attribute "wikilink")<point_rd>` cb (district) := `**`center_bound`**`(district/geometry);`
 
 |                        |                      |        |
 |------------------------|----------------------|--------|
@@ -36,5 +36,5 @@ or dpoint [value type](/value_type "wikilink") and
 
 ## see also
 
--   [lower_bound](/lower_bound "wikilink")
--   [upper_bound](/upper_bound "wikilink")
+-   [lower_bound](lower_bound "wikilink")
+-   [upper_bound](upper_bound "wikilink")

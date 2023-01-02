@@ -3,7 +3,7 @@ title: Sort str
 permalink: /Sort_str/
 ---
 
-*[String functions](/String_functions "wikilink") sort_str(ing)*
+*[String functions](String_functions "wikilink") sort_str(ing)*
 
 ## syntax
 
@@ -11,7 +11,7 @@ permalink: /Sort_str/
 
 ## definition
 
-sort_str(*string_dataitem*) **sorts** [data item](/data_item "wikilink")
+sort_str(*string_dataitem*) **sorts** [data item](data_item "wikilink")
 *string_dataitem* in **ascending order** (ASCII sort sequence).
 
 ## description
@@ -19,18 +19,18 @@ sort_str(*string_dataitem*) **sorts** [data item](/data_item "wikilink")
 The sort_str function is [case
 sensitive](https://en.wikipedia.org/wiki/Case_sensitivity).
 
-Use the [reverse](/reverse "wikilink") function on a sorted string to
+Use the [reverse](reverse "wikilink") function on a sorted string to
 sort in descending order (see example).
 
 ## applies to
 
--   [data items](/data_item "wikilink") *string_dataitem* with string
-    [value type](/value_type "wikilink")
+-   [data items](data_item "wikilink") *string_dataitem* with string
+    [value type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<string>` sortA_asc  (ADomain) := `**`sort_str`**`(A); `
-[`attribute`](/attribute "wikilink")<string>` sortA_desc (ADomain) := reverse(sortA_asc);`
+[`attribute`](attribute "wikilink")<string>` sortA_asc  (ADomain) := `**`sort_str`**`(A); `
+[`attribute`](attribute "wikilink")<string>` sortA_desc (ADomain) := reverse(sortA_asc);`
 
 |                    |                        |                    |           |
 |--------------------|------------------------|--------------------|-----------|
@@ -45,5 +45,5 @@ sort in descending order (see example).
 
 ## see also
 
--   [sort](/sort "wikilink")
--   [reverse](/reverse "wikilink")
+-   [sort](sort "wikilink")
+-   [reverse](reverse "wikilink")

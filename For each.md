@@ -3,7 +3,7 @@ title: For each
 permalink: /For_each/
 ---
 
-*[MetaScript functions](/MetaScript_functions "wikilink") for_each*
+*[MetaScript functions](MetaScript_functions "wikilink") for_each*
 
 ## syntax
 
@@ -12,8 +12,8 @@ permalink: /For_each/
 ## definition
 
 The for_each group represents a family of functions, used to **generate
-a set of [items](/tree_item "wikilink")** for each element of a
-[domain](/domain_unit "wikilink")
+a set of [items](tree_item "wikilink")** for each element of a
+[domain](domain_unit "wikilink")
 
 The specific function name is dependent on the postfixes used in the
 for_each function name.
@@ -30,93 +30,93 @@ The \| character indicates one of the two namecharacters split by this
 The namecharacters specified need to match with the relevant postfixes.
 They represent:
 
--   **n**: [**name**](/tree_item_name "wikilink") for each new
-    [item](/tree_item "wikilink");
--   **e:** **[expression](/expression "wikilink")** for each new
-    [item](/tree_item "wikilink");
--   **i**: **[integrity check](/IntegrityCheck "wikilink")** for each
-    new [item](/tree_item "wikilink");
--   **t**: **[template](/template "wikilink")** instantiated for each
-    new [item](/tree_item "wikilink");
--   **d**\[n\]: **[domain unit](/domain_unit "wikilink")** for each
-    [item](/tree_item "wikilink"), with optional a n for the
-    [name](/tree_item_name "wikilink") of the
-    [container](/container "wikilink") where the [domain
-    units](/domain_unit "wikilink") can be found, in case a set of
-    different [domain units](/domain_unit "wikilink") are requested;
--   **v**\[n\]: **[values unit](/values_unit "wikilink")** for each
-    [item](/tree_item "wikilink"), with optional a n for the
-    [name](/tree_item_name "wikilink") of the
-    [container](/container "wikilink") where the [values
-    units](/values_unit "wikilink") can be found, in case a set of
-    different [values unit](/values_unit "wikilink") s are requested;
--   **x**\[n\]: **[value type](/value_type "wikilink")** for the
-    creating [units](/unit "wikilink").
--   **l**: [**label**](/Property "wikilink") for each new
-    [item](/tree_item "wikilink");
--   **d**: [**description**](/Property "wikilink") for each new
-    [item](/tree_item "wikilink");
--   **a**: [**storagename**](/StorageName "wikilink") for each new
-    [item](/tree_item "wikilink"), with an optional t for the storage
+-   **n**: [**name**](tree_item_name "wikilink") for each new
+    [item](tree_item "wikilink");
+-   **e:** **[expression](expression "wikilink")** for each new
+    [item](tree_item "wikilink");
+-   **i**: **[integrity check](IntegrityCheck "wikilink")** for each
+    new [item](tree_item "wikilink");
+-   **t**: **[template](template "wikilink")** instantiated for each
+    new [item](tree_item "wikilink");
+-   **d**\[n\]: **[domain unit](domain_unit "wikilink")** for each
+    [item](tree_item "wikilink"), with optional a n for the
+    [name](tree_item_name "wikilink") of the
+    [container](container "wikilink") where the [domain
+    units](domain_unit "wikilink") can be found, in case a set of
+    different [domain units](domain_unit "wikilink") are requested;
+-   **v**\[n\]: **[values unit](values_unit "wikilink")** for each
+    [item](tree_item "wikilink"), with optional a n for the
+    [name](tree_item_name "wikilink") of the
+    [container](container "wikilink") where the [values
+    units](values_unit "wikilink") can be found, in case a set of
+    different [values unit](values_unit "wikilink") s are requested;
+-   **x**\[n\]: **[value type](value_type "wikilink")** for the
+    creating [units](unit "wikilink").
+-   **l**: [**label**](Property "wikilink") for each new
+    [item](tree_item "wikilink");
+-   **d**: [**description**](Property "wikilink") for each new
+    [item](tree_item "wikilink");
+-   **a**: [**storagename**](StorageName "wikilink") for each new
+    [item](tree_item "wikilink"), with an optional t for the storage
     type;
--   **s**: [**sqlstring**](/SqlString "wikilink") for each new
-    [item](/tree_item "wikilink").
--   **c**: **[cdf](/cdf "wikilink")** for each new
-    [item](/tree_item "wikilink")(this property can since version 7.163
+-   **s**: [**sqlstring**](SqlString "wikilink") for each new
+    [item](tree_item "wikilink").
+-   **c**: **[cdf](cdf "wikilink")** for each new
+    [item](tree_item "wikilink")(this property can since version 7.163
     only be configured using the
-    [for_each_ind](/for_each_ind "wikilink") function)
--   **u**: [**url**](/Property "wikilink") for each new
-    [item](/tree_item "wikilink")(this property can since version 7.163
+    [for_each_ind](for_each_ind "wikilink") function)
+-   **u**: [**url**](Property "wikilink") for each new
+    [item](tree_item "wikilink")(this property can since version 7.163
     only be configured using the
-    [for_each_ind](/for_each_ind "wikilink") function)
+    [for_each_ind](for_each_ind "wikilink") function)
 
 ## description
 
 A for_each function is used to derive a set of new tree items, based on
-the occuring values of [data items](/data_item "wikilink") in a
-[domain](/domain_unit "wikilink").
+the occuring values of [data items](data_item "wikilink") in a
+[domain](domain_unit "wikilink").
 
-Different [data items](/data_item "wikilink") of this same
-[domain](/domain_unit "wikilink") can be used to specify the name,
+Different [data items](data_item "wikilink") of this same
+[domain](domain_unit "wikilink") can be used to specify the name,
 label, description etc. for the new set of [tree
-items](/tree_item "wikilink").
+items](tree_item "wikilink").
 
-A [template](/template "wikilink") is used if the new items also request
-[subitems](/subitem "wikilink"). Often an
-[expression](/expression "wikilink") is configured for the new items, in
+A [template](template "wikilink") is used if the new items also request
+[subitems](subitem "wikilink"). Often an
+[expression](expression "wikilink") is configured for the new items, in
 case for this expression elements from the origin
-[domain](/domain_unit "wikilink") are needed, the expression is usually
-[indirect](/indirect_expressions "wikilink").
+[domain](domain_unit "wikilink") are needed, the expression is usually
+[indirect](indirect_expressions "wikilink").
 
-If a [domain unit](/domain_unit "wikilink")
-[parameter](/parameter "wikilink") is configured, a [values
-unit](/values_unit "wikilink") is also obligatory and vice versa.
+If a [domain unit](domain_unit "wikilink")
+[parameter](parameter "wikilink") is configured, a [values
+unit](values_unit "wikilink") is also obligatory and vice versa.
 
-If a [template](/template "wikilink") is ONLY used to configure the
-[domain](/domain_unit "wikilink") and [values
-unit](/values_unit "wikilink") for the resulting [tree
-items](/tree_item "wikilink"), it is advised to use the
-[domain](/domain_unit "wikilink") and [values
-unit](/values_unit "wikilink") [arguments](/argument "wikilink") in
+If a [template](template "wikilink") is ONLY used to configure the
+[domain](domain_unit "wikilink") and [values
+unit](values_unit "wikilink") for the resulting [tree
+items](tree_item "wikilink"), it is advised to use the
+[domain](domain_unit "wikilink") and [values
+unit](values_unit "wikilink") [arguments](argument "wikilink") in
 stead of a template (as in the example).
 
-The [attribute](/attribute "wikilink") used for naming the new items
+The [attribute](attribute "wikilink") used for naming the new items
 should contain values that are allowed as [item
-names](/Tree_item_name "wikilink"). If not, an error is generated.
+names](Tree_item_name "wikilink"). If not, an error is generated.
 
 Starting from 7.163 the for_each function is in a process of being
-substituted by the [for_each_ind](/for_each_ind "wikilink") function,
+substituted by the [for_each_ind](for_each_ind "wikilink") function,
 more variants of the for_each function group will become obsolete with
-the new [GeoDMS](/GeoDMS "wikilink") versions
+the new [GeoDMS](GeoDMS "wikilink") versions
 
 ## examples
 
 1:
 
-[`container`](/container "wikilink")` regions := `**`for_each_nedvld`**`( `
+[`container`](container "wikilink")` regions := `**`for_each_nedvld`**`( `
 `       Relational/Region/Name                   `<span style="color:#008800">`// name`</span>
 `      ,'Relational/Region/NrInhabitants[rel]' `<span style="color:#008800">`  // expression`</span>
-`      ,`[`void`](/void "wikilink")`                                     `<span style="color:#008800">`// domain unit`</span>
+`      ,`[`void`](void "wikilink")`                                     `<span style="color:#008800">`// domain unit`</span>
 `      ,uint32                                   /`<span style="color:#008800">`/ values unit`</span>
 `      ,Relational/Region/Label                  `<span style="color:#008800">`// label`</span>
 `      ,Relational/Region/Descr                  `<span style="color:#008800">`// description`</span>
@@ -138,7 +138,7 @@ determined by the for_each_nedvld function.*
 
 2:
 
-[`container`](/container "wikilink")` FactorData := `**`for_each_ndvnda`**`( `
+[`container`](container "wikilink")` FactorData := `**`for_each_ndvnda`**`( `
 `       MetaData/Factors/Name                      `<span style="color:#008800">` // name`</span>
 `      ,Geography/Albers1kmGrid                  `<span style="color:#008800">`   // domain unit`</span>
 `      ,Units                                       `<span style="color:#008800">`// container with configuration of values units`</span>
@@ -156,7 +156,7 @@ subitems of the Units(third argument) container.*
 
 3:
 
-[`container`](/container "wikilink")` RegionGrids := `**`for_each_nedvn(`**
+[`container`](container "wikilink")` RegionGrids := `**`for_each_nedvn(`**
 `       UniqueRegionRefs/Values                           /`<span style="color:#008800">`/ name`</span>
 `      ,'JrcFactorData/'+URR/Values+'[domain/grid_rel]'   `<span style="color:#008800">`// expression`</span>
 `      ,domain                                            `<span style="color:#008800">`// domain unit`</span>
@@ -173,7 +173,7 @@ container.*
 
 4:
 
-[`container`](/container "wikilink")` Distmatrices_100m := `**`for_each_nex`**`(`
+[`container`](container "wikilink")` Distmatrices_100m := `**`for_each_nex`**`(`
 `   Matrix/name`
 `   , 'Distmatrices/Impl_100m/'+Matrix/name+'/PotRange'`
 `   , spoint`
@@ -181,7 +181,7 @@ container.*
 
 5:
 
-[`container`](/container "wikilink")` Read_Shapefiles:= `**`for_each_nxat`**`(`
+[`container`](container "wikilink")` Read_Shapefiles:= `**`for_each_nxat`**`(`
 `   Classifications/Services/name`
 `   , uint32`
 `   , '%ProjDir%/Data/PerCorridor/'+Corridor_name+'/src/'+Classifications/Services/name+'_'+Corridor_name+'_epsg_102022_bb_200km.shp'`

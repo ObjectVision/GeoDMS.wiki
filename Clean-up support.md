@@ -3,7 +3,7 @@ title: Clean-up support
 permalink: /Clean-up_support/
 ---
 
-*[Recent Developments](/Recent_Developments "wikilink"): Editing
+*[Recent Developments](Recent_Developments "wikilink"): Editing
 Clean-up support*
 
 Configurations, especially for continuing projects with multiple

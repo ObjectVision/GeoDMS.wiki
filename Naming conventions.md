@@ -5,54 +5,54 @@ permalink: /Naming_conventions/
 
 To make configurations clear (also for non-developers), maintainable and
 transferable, it is strongly recommended to follow the conventions for
-naming your [tree items](/tree_item "wikilink"). Clear, meaningful and
+naming your [tree items](tree_item "wikilink"). Clear, meaningful and
 unambiguous naming of items in your model is essential for understanding
 the logic and the maintainability of your model. Therefore we advice you
-to think well about your [tree item](/tree_item "wikilink") names, don't
+to think well about your [tree item](tree_item "wikilink") names, don't
 use abstract variables names like: a, b, c or var1, var2, var3.
 
-[Tree item](/Tree_item "wikilink") names are [case
-insensitive](/wikt:case_insensitive#English "wikilink") with regard to
+[Tree item](Tree_item "wikilink") names are [case
+insensitive](wikt:case_insensitive#English "wikilink") with regard to
 the normal A..Z letters from the alphabet. For other characters, like
 the Greek alphabet (allowed since version 7.315), names are case
 sensitive. Use lowercases for keywords like
-[container](/container "wikilink"), [attribute](/attribute "wikilink")
-and [unit](/unit "wikilink").
+[container](container "wikilink"), [attribute](attribute "wikilink")
+and [unit](unit "wikilink").
 
-The conventions are often not binding, the [GeoDMS](/GeoDMS "wikilink")
+The conventions are often not binding, the [GeoDMS](GeoDMS "wikilink")
 will not generate syntax errors if the conventions are not complied
-with. See [tree item name](/tree_item_name "wikilink") for the allowed
+with. See [tree item name](tree_item_name "wikilink") for the allowed
 syntax for tree item names.
 
 ## general
 
--   **Limit the length of [tree item](/tree_item "wikilink") names:**
-    Use the label, description or url [property](/property "wikilink")
+-   **Limit the length of [tree item](tree_item "wikilink") names:**
+    Use the label, description or url [property](property "wikilink")
     for longer names and/or extra descriptions and prevent redundancy in
-    [naming](/tree_item_name "wikilink") of [tree
-    items](/tree_item "wikilink") (see next dot).
+    [naming](tree_item_name "wikilink") of [tree
+    items](tree_item "wikilink") (see next dot).
 -   **Prevent redundancy in full tree item names:** An item is defined
     by it's full name, not only by the direct name in it's parent
-    [container](/container "wikilink"). Don't absorb information in a
+    [container](container "wikilink"). Don't absorb information in a
     name which is already part of a direct or indirect [parent
-    item](/parent_item "wikilink"), see example:
+    item](parent_item "wikilink"), see example:
 
 `container InhabitantsPerRegion`
 `{`
 `    container Year1999`
 `    { `
-`        `[`attribute`](/attribute "wikilink")<nrInhabitants>` InhGroningen1999 (region);`
-`        `[`attribute`](/attribute "wikilink")<nrInhabitants>` InhFriesland1999 (region);`
-`        `[`attribute`](/attribute "wikilink")<nrInhabitants>` InhDrenthe1999   (region);`
+`        `[`attribute`](attribute "wikilink")<nrInhabitants>` InhGroningen1999 (region);`
+`        `[`attribute`](attribute "wikilink")<nrInhabitants>` InhFriesland1999 (region);`
+`        `[`attribute`](attribute "wikilink")<nrInhabitants>` InhDrenthe1999   (region);`
 `    }`
 `}`
 
 In this example two types of redundancies occur:
 
 1.  The characters: Inh (number inhabitants) are part of each
-    [attribute](/attribute "wikilink") name, but number of inhabitants
+    [attribute](attribute "wikilink") name, but number of inhabitants
     is already the name of an indirect parent.
-2.  The year 1999 is repeated in each [attribute](/attribute "wikilink")
+2.  The year 1999 is repeated in each [attribute](attribute "wikilink")
     name.
 
 The preferable configuration is:
@@ -61,35 +61,35 @@ The preferable configuration is:
 `{`
 `    container Year1999`
 `    { `
-`        `[`attribute`](/attribute "wikilink")<nrInhabitants>` Groningen (region);`
-`        `[`attribute`](/attribute "wikilink")<nrInhabitants>` Friesland (region);`
-`        `[`attribute`](/attribute "wikilink")<nrInhabitants>` Drenthe   (region);`
+`        `[`attribute`](attribute "wikilink")<nrInhabitants>` Groningen (region);`
+`        `[`attribute`](attribute "wikilink")<nrInhabitants>` Friesland (region);`
+`        `[`attribute`](attribute "wikilink")<nrInhabitants>` Drenthe   (region);`
 `    }`
 `}`
 
-The full name of the second [attribute](/attribute "wikilink") is now:
+The full name of the second [attribute](attribute "wikilink") is now:
 InhabitantsPerRegion/Year1999/Friesland. This name contains all relevant
 and no redundant information.
 
 The exception to this rule is the case where [tree
-item](/tree_item "wikilink") names would only consist of numeric
+item](tree_item "wikilink") names would only consist of numeric
 characters. The next example illustrates this:
 
 `container LandUse`
 `{ `
-`   `[`attribute`](/attribute "wikilink")<ha>` lu1990 (Nl100mGrid);`
-`   `[`attribute`](/attribute "wikilink")<ha>` lu2000 (Nl100mGrid);`
-`   `[`attribute`](/attribute "wikilink")<ha>` lu2010 (Nl100mGrid);`
+`   `[`attribute`](attribute "wikilink")<ha>` lu1990 (Nl100mGrid);`
+`   `[`attribute`](attribute "wikilink")<ha>` lu2000 (Nl100mGrid);`
+`   `[`attribute`](attribute "wikilink")<ha>` lu2010 (Nl100mGrid);`
 `}`
 
 The abbreviation lu means land use and is as redundant with the parent
 container name. Tree item names 1990, 2000, 2010 are however no valid
-[tree item](/tree_item "wikilink") names, this type of redundancy is
+[tree item](tree_item "wikilink") names, this type of redundancy is
 acceptable.
 
 -   **Use the postfix: _rel** in naming
-    [relations](/relation "wikilink"), e.g. region_rel as attribute name
-    for the [relation](/relation "wikilink") of a building to a region
+    [relations](relation "wikilink"), e.g. region_rel as attribute name
+    for the [relation](relation "wikilink") of a building to a region
 -   **Name objects singular**, e.g. airport in stead of airports and
     road in stead of roads
 -   **Use capitals for acronyms**, e.g. NIP (for Nederland in Plannen)
@@ -106,16 +106,16 @@ acceptable.
     capital, e.g. luModel, luLumos
 -   **Combinations of concepts can be combined in one name,**e.g.
     SocCultural.
--   **Don't use [function](/Operators_and_functions "wikilink") names
-    for [template](/template "wikilink")s**
+-   **Don't use [function](Operators_and_functions "wikilink") names
+    for [template](template "wikilink")s**
 
 ## units
 
-In a [GeoDMS](/GeoDMS "wikilink") configuration three types of units are
+In a [GeoDMS](GeoDMS "wikilink") configuration three types of units are
 distinguished:
 
-1.  Quantity units for quantity [data items](/data_item "wikilink")
-    expressed in [values units](/values_unit "wikilink") like meter or
+1.  Quantity units for quantity [data items](data_item "wikilink")
+    expressed in [values units](values_unit "wikilink") like meter or
     euro.
 2.  Class units for classified data (like soil types, region keys) or
     for data to be classified.
@@ -187,11 +187,11 @@ called Units, Classifications and Geography.
         into class numbers. The DialogType property for this attribute
         need to be configured with the value: *Classification*. Example:
 
-[`attribute`](/attribute "wikilink")<km>` ClassBreaks: DialogType = "Classification", [0,200,400,800]; `
+[`attribute`](attribute "wikilink")<km>` ClassBreaks: DialogType = "Classification", [0,200,400,800]; `
 
-The [values unit](/values_unit "wikilink") of this classes item (in the
+The [values unit](values_unit "wikilink") of this classes item (in the
 example km) should correspond with the [values
-unit](/values_unit "wikilink") of the data to be classified. The first
+unit](values_unit "wikilink") of the data to be classified. The first
 class gets the value 0, the second class a value 1 etc.
 
 For classified data no classes item need to be configured (think e.g.
@@ -202,21 +202,21 @@ about region keys).
         property for this attribute should be configure with as
         value:*LabelText*. Example:
 
-[`attribute`](/attribute "wikilink")<string>` Label: DialogType = "LabelText",`
+[`attribute`](attribute "wikilink")<string>` Label: DialogType = "LabelText",`
 `    ['0 - 200','200 - 400','400 - 800','> 800']; `
 
-The [values unit](/values_unit "wikilink") of this Label item is of the
-string [values unit](/values_unit "wikilink").
+The [values unit](values_unit "wikilink") of this Label item is of the
+string [values unit](values_unit "wikilink").
 
 -   -   A set of possible style items for the visualisation of the
         classes in a map view. These are
-        [attributes](/attribute "wikilink") configuring the
-        [Visualisation Styles](/Visualisation_Style "wikilink") for each
+        [attributes](attribute "wikilink") configuring the
+        [Visualisation Styles](Visualisation_Style "wikilink") for each
         class. Example:
 
-[`attribute`](/attribute "wikilink")<uint32>` SymbolColor: DialogType = "SymbolColor",`
+[`attribute`](attribute "wikilink")<uint32>` SymbolColor: DialogType = "SymbolColor",`
 `   [rgb(128,255,0),rgb(0,128,0),rgb(0,64,128),rgb(255,0,0)]; `
 
 This item configures the used symbol colors for each class. See
-[Visualisation Styles](/Visualisation_Style "wikilink") for the possible
+[Visualisation Styles](Visualisation_Style "wikilink") for the possible
 style items.

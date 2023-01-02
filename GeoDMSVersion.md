@@ -1,4 +1,4 @@
-*[Miscellaneous functions](/Miscellaneous_functions "wikilink")
+*[Miscellaneous functions](Miscellaneous_functions "wikilink")
 GeoDMSVersion*
 
 ## syntax
@@ -7,8 +7,8 @@ GeoDMSVersion*
 
 ## definition
 
-GeoDmsVersion() results in a float64 [parameter](/parameter "wikilink")
-with the **[GeoDMS](/GeoDMS "wikilink") version number**.
+GeoDmsVersion() results in a float64 [parameter](parameter "wikilink")
+with the **[GeoDMS](GeoDMS "wikilink") version number**.
 
 Up until version 8.045 its value was defined as MajorVersion + 0.001 \*
 MinorVersion Since November 2022 we use [semantic
@@ -21,7 +21,7 @@ GeoDmsVersion() is (the Float64 representation of) 8.0501.
 
 ## description
 
-GeoDMSVersion() is a [session-specific](/session-specific "wikilink")
+GeoDMSVersion() is a [session-specific](session-specific "wikilink")
 function.
 
 ## since version
@@ -30,6 +30,6 @@ function.
 
 ## example
 
-[`parameter`](/parameter "wikilink")<float64>` GeoDMSVersion := `**`GeoDMSVersion`**`();`
+[`parameter`](parameter "wikilink")<float64>` GeoDMSVersion := `**`GeoDMSVersion`**`();`
 
 *result: GeoDMSVersion = 5.61*

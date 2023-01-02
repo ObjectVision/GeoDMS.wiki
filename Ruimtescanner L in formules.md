@@ -4,10 +4,10 @@ permalink: /Ruimtescanner_L_in_formules/
 ---
 
 Mathematical description of the Ruimtescanner L, which is a
-simplicifation of [Ruimtescanner XL](/Ruimtescanner_XL "wikilink")
+simplicifation of [Ruimtescanner XL](Ruimtescanner_XL "wikilink")
 
 See also: [Transformation Potential
-II](/Transformation_Potential_II "wikilink").
+II](Transformation_Potential_II "wikilink").
 
 # indices
 

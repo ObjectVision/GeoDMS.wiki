@@ -1,6 +1,6 @@
-*[Open Data](/Open_Data "wikilink") BRT*
+*[Open Data](Open_Data "wikilink") BRT*
 
-[<File:BRT> Adam.png](/File:BRT_Adam.png "wikilink")
+[<File:BRT> Adam.png](File:BRT_Adam.png "wikilink")
 
 ## introductie
 

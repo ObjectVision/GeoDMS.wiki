@@ -3,7 +3,7 @@ title: Connected parts
 permalink: /Connected_parts/
 ---
 
-*[Network functions](/Network_functions "wikilink") connected_parts*
+*[Network functions](Network_functions "wikilink") connected_parts*
 
 ## syntax
 
@@ -16,13 +16,13 @@ The connected_parts function is used to find out**how many connected
 [links](https://en.wikipedia.org/wiki/Network_topology)
 
 connected_parts(*F1*, *F2*) results in a new [domain
-unit](/domain_unit "wikilink") with a as [subitem](/subitem "wikilink")
-the [attribute](/attribute "wikilink"): Partnr.
+unit](domain_unit "wikilink") with a as [subitem](subitem "wikilink")
+the [attribute](attribute "wikilink"): Partnr.
 
-The arguments *F1* and *F2* are the [relations](/relation "wikilink")
+The arguments *F1* and *F2* are the [relations](relation "wikilink")
 towards the the first and last node of a link set.
 
-The Partnr item contains the [relation](/relation "wikilink") towards
+The Partnr item contains the [relation](relation "wikilink") towards
 the connected network(s).
 
 Each value indicates a group of connected nodes. If all Partnr values
@@ -30,17 +30,17 @@ are zero, the network is fully connected.
 
 ## applies to
 
-[data items](/data_item "wikilink") *F1* and *F2* with uint32 [value
-type](/value_type "wikilink")
+[data items](data_item "wikilink") *F1* and *F2* with uint32 [value
+type](value_type "wikilink")
 
 ## conditions
 
-The [domain units](/domain_unit "wikilink") of
-[arguments](/argument "wikilink") *F1* and *F2* must match.
+The [domain units](domain_unit "wikilink") of
+[arguments](argument "wikilink") *F1* and *F2* must match.
 
 ## example
 
-[`unit`](/unit "wikilink")<uint32>` connected_parts := `**`connected_parts`**`(F1, F2);`
+[`unit`](unit "wikilink")<uint32>` connected_parts := `**`connected_parts`**`(F1, F2);`
 
 |     |     |
 |-----|-----|

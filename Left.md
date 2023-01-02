@@ -1,4 +1,4 @@
-*[String functions](/String_functions "wikilink") left*
+*[String functions](String_functions "wikilink") left*
 
 ## syntax
 
@@ -8,20 +8,20 @@
 
 left(*string_dataitem*, *length*) results in a **substring** of
 *string_dataitem* with the number of characters of the *length*
-[argument](/argument "wikilink"), starting from the **left** of the
+[argument](argument "wikilink"), starting from the **left** of the
 *string_dataitem*.
 
 ## description
 
-left(A, 3) is synonym for [substr](/substr "wikilink")(A, 0, 3).
+left(A, 3) is synonym for [substr](substr "wikilink")(A, 0, 3).
 
 ## applies to
 
--   [data item](/data_item "wikilink") *string_dataitem* with string
-    [value type](/value_type "wikilink")
+-   [data item](data_item "wikilink") *string_dataitem* with string
+    [value type](value_type "wikilink")
 -   [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))
-    or [parameter](/parameter "wikilink") *length* with uint32 [value
-    type](/value_type "wikilink")
+    or [parameter](parameter "wikilink") *length* with uint32 [value
+    type](value_type "wikilink")
 
 ## since version
 
@@ -29,7 +29,7 @@ left(A, 3) is synonym for [substr](/substr "wikilink")(A, 0, 3).
 
 ## example
 
-[`attribute`](/attribute "wikilink")<string>` leftA (ADomain) := `**`left`**`(A, 3);`
+[`attribute`](attribute "wikilink")<string>` leftA (ADomain) := `**`left`**`(A, 3);`
 
 |                    |                 |           |
 |--------------------|-----------------|-----------|

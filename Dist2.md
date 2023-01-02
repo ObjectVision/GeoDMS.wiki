@@ -1,4 +1,4 @@
-*[Grid functions](/Grid_functions "wikilink") dist2*
+*[Grid functions](Grid_functions "wikilink") dist2*
 
 ## syntax
 
@@ -7,32 +7,32 @@
 ## definition
 
 dist2(*point_data_item*, *valuesunit*) results in a new
-[attribute](/attribute "wikilink") of a [grid
-domain](/Grid_Domain "wikilink") with the **distances** to the
-*point_data_item* [argument](/argument "wikilink").
+[attribute](attribute "wikilink") of a [grid
+domain](Grid_Domain "wikilink") with the **distances** to the
+*point_data_item* [argument](argument "wikilink").
 
-The *valuesunit* [argument](/argument "wikilink") is the [values
-unit](/values_unit "wikilink") of the resulting
-[attribute](/attribute "wikilink").
+The *valuesunit* [argument](argument "wikilink") is the [values
+unit](values_unit "wikilink") of the resulting
+[attribute](attribute "wikilink").
 
 ## description
 
 The dist2 function is mainly used in the configuration of a
-[kernel](/kernel "wikilink"), used for
-[potential](/Potential_with_kernel "wikilink") calculations.
+[kernel](kernel "wikilink"), used for
+[potential](Potential_with_kernel "wikilink") calculations.
 
 ## applies to
 
--   [data item](/data_item "wikilink"), usually a
-    [parameter](/parameter "wikilink"), *point_data_item* with Point
-    [value type](/value_type "wikilink")
--   [unit](/unit "wikilink") *valuesunit* with numeric value type
+-   [data item](data_item "wikilink"), usually a
+    [parameter](parameter "wikilink"), *point_data_item* with Point
+    [value type](value_type "wikilink")
+-   [unit](unit "wikilink") *valuesunit* with numeric value type
 
 ## example
 
-[`unit`](/unit "wikilink")<spoint>` pot3Range: range = "[{-1, -1}, {2, 2})" `
+[`unit`](unit "wikilink")<spoint>` pot3Range: range = "[{-1, -1}, {2, 2})" `
 `{ `
-`   `[`attribute`](/attribute "wikilink")<uint32>` distMatr := `**`dist2`**`(point(0s, 0s, pot3Range), uint32);`
+`   `[`attribute`](attribute "wikilink")<uint32>` distMatr := `**`dist2`**`(point(0s, 0s, pot3Range), uint32);`
 `}`
 
 |                        |

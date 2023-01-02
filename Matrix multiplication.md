@@ -3,7 +3,7 @@ title: Matrix multiplication
 permalink: /Matrix_multiplication/
 ---
 
-*[Matrix functions](/Matrix_functions "wikilink")
+*[Matrix functions](Matrix_functions "wikilink")
 matr(ix)_mul(tiplication)*
 
 ## syntax
@@ -15,29 +15,29 @@ matr(ix)_mul(tiplication)*
 The matr_mul(*left_att*, *right_att*, *result_domain*) function
 calculates the **[matrix
 product](https://en.wikipedia.org/wiki/Matrix_multiplication)** of the
-*left_att* and *right_att* [attributes](/attribute "wikilink") with as
-resulting [domain](/domain_unit "wikilink"): *result_domain*.
+*left_att* and *right_att* [attributes](attribute "wikilink") with as
+resulting [domain](domain_unit "wikilink"): *result_domain*.
 
-The [value type](/value_type "wikilink") of the resulting
-[attribute](/attribute "wikilink") is the the [value
-type](/value_type "wikilink") of *left_att* and *right_att*
-[arguments](/argument "wikilink")
+The [value type](value_type "wikilink") of the resulting
+[attribute](attribute "wikilink") is the the [value
+type](value_type "wikilink") of *left_att* and *right_att*
+[arguments](argument "wikilink")
 
 ## applies to
 
--   [attributes](/attribute "wikilink") *left_att* and *right_att* with
-    float32 or float64 [value type](/value_type "wikilink")
+-   [attributes](attribute "wikilink") *left_att* and *right_att* with
+    float32 or float64 [value type](value_type "wikilink")
 
 ## conditions
 
-1.  The [value type](/value_type "wikilink") of *left_att*, *right_att*
-    and resulting [attribute](/attribute "wikilink") need to match.
-2.  The [domain unit](/domain_unit "wikilink") of the *left_att*,
+1.  The [value type](value_type "wikilink") of *left_att*, *right_att*
+    and resulting [attribute](attribute "wikilink") need to match.
+2.  The [domain unit](domain_unit "wikilink") of the *left_att*,
     *right_att* attribute must be a Point [value
-    type](/value_type "wikilink") of the group CanBeDomainUnit.
-3.  The *result_domain* [argument](/argument "wikilink") must be a
-    [unit](/unit "wikilink") of with a Point [value
-    type](/value_type "wikilink") of the group CanBeDomainUnit and match
+    type](value_type "wikilink") of the group CanBeDomainUnit.
+3.  The *result_domain* [argument](argument "wikilink") must be a
+    [unit](unit "wikilink") of with a Point [value
+    type](value_type "wikilink") of the group CanBeDomainUnit and match
     with the result of the matrix product calculation in terms of number
     or rows/columns.
 
@@ -47,7 +47,7 @@ type](/value_type "wikilink") of *left_att* and *right_att*
 
 ## example
 
-[`attribute`](/attribute "wikilink")<float32>` product (GridDomain) := `**`matr_mul`**`(left, right, GridDomain);`
+[`attribute`](attribute "wikilink")<float32>` product (GridDomain) := `**`matr_mul`**`(left, right, GridDomain);`
 
 |      |
 |------|

@@ -3,7 +3,7 @@ title: RoundToZero 64
 permalink: /RoundToZero_64/
 ---
 
-*[Conversion functions](/Conversion_functions "wikilink")
+*[Conversion functions](Conversion_functions "wikilink")
 roundToZero_64*
 
 ## syntax
@@ -13,14 +13,14 @@ roundToZero_64(*a*)
 ## definition
 
 roundToZero_64(*a*) results in a **integer data item rounded towards
-zero** from [data item](/data_item "wikilink") *a*. Float32/64 [data
-items](/data_item "wikilink") are rounded off to the int64 [value
-type](/value_type "wikilink").
+zero** from [data item](data_item "wikilink") *a*. Float32/64 [data
+items](data_item "wikilink") are rounded off to the int64 [value
+type](value_type "wikilink").
 
 ## applies to
 
--   [data item](/data_item "wikilink") with float32 or float64 [value
-    type](/value_type "wikilink")
+-   [data item](data_item "wikilink") with float32 or float64 [value
+    type](value_type "wikilink")
 
 ## since version
 
@@ -28,7 +28,7 @@ type](/value_type "wikilink").
 
 ## example
 
-[`attribute`](/attribute "wikilink")<int32>` roundToZero_64A (ADomain) := `**`roundToZero_64`**`(A);`
+[`attribute`](attribute "wikilink")<int32>` roundToZero_64A (ADomain) := `**`roundToZero_64`**`(A);`
 
 |       |        |                     |
 |-------|--------|---------------------|
@@ -43,4 +43,4 @@ type](/value_type "wikilink").
 
 ## see also
 
--   [roundToZero](/roundToZero "wikilink")
+-   [roundToZero](roundToZero "wikilink")

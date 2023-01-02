@@ -3,7 +3,7 @@ title: Programming architecture
 permalink: /Programming_architecture/
 ---
 
-*[Expression](/Expression "wikilink") fast calculations: Programming
+*[Expression](Expression "wikilink") fast calculations: Programming
 Architecture*
 
 ## programming architecture
@@ -23,9 +23,9 @@ Architecture*
 -   Management of run time properties of datasets to select the fastest
     algorithms, such as
     [counting-sort](http://en.wikipedia.org/wiki/Counting_sort) and
-    comparable methods for [modus](/modus "wikilink"), join etc.
+    comparable methods for [modus](modus "wikilink"), join etc.
 -   Retain intermediate resources for reuse in repeatedly called
-    functions, such as in: [poly2grid](/poly2grid "wikilink").
+    functions, such as in: [poly2grid](poly2grid "wikilink").
 -   Usage of Intel's Math Kernel Library for fast convolution,
     boost::uBlas for matrix operations.
 -   calculations can be segmented functionally and their results merged
@@ -42,4 +42,4 @@ Under Study:
     MT3
 -   a RUST like unique write and shared read owners of intermediate
     results, [value based
-    calculating](/value_based_calculating "wikilink").
+    calculating](value_based_calculating "wikilink").

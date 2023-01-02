@@ -259,9 +259,9 @@ Digitalisering jpg in ARCGIS 10.8 van
 ### BAG
 
 Aanmaak van landelijke dataset voor VerBlijfsObject (VBO) en Pand in
-intern [fss-formaat](/FSS "wikilink") voor de situatie op 1 januari 2022
+intern [fss-formaat](FSS "wikilink") voor de situatie op 1 januari 2022
 met behulp van een snapshot met de
-[BAG-Toolkit](/BAG_Toolkit_2.2 "wikilink").
+[BAG-Toolkit](BAG_Toolkit_2.2 "wikilink").
 
 De volgende statussen zijn meegenomen in de dataset voor
 Verblijfsobjecten (VBO's):

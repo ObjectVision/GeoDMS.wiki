@@ -5,7 +5,7 @@ permalink: /Logit_regression_of_rehousing/
 
 This topic discusses the estimation of the rehousing behaviour and
 relocation decisions of households in layer 3 of the [Ruimtescanner
-XL](/Ontwikkelingen_in_de_bebouwde_omgeving#Conceptueel_model "wikilink")
+XL](Ontwikkelingen_in_de_bebouwde_omgeving#Conceptueel_model "wikilink")
 
 The general framework will be the maximum likelihood estimation, or more
 specifically the logit regression of household *i* moving or not moving
@@ -59,5 +59,5 @@ Relevant characteristics related to the combination of i and j.
 
 # links
 
--   [Logit regression](/Logit_regression "wikilink").
--   [Ruimtescanner XL](/Ruimtescanner_XL "wikilink")
+-   [Logit regression](Logit_regression "wikilink").
+-   [Ruimtescanner XL](Ruimtescanner_XL "wikilink")

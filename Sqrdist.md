@@ -1,4 +1,4 @@
-*[Geometric functions](/Geometric_functions "wikilink")
+*[Geometric functions](Geometric_functions "wikilink")
 sq(ua)r(e)dist(ance)*
 
 ## syntax
@@ -8,33 +8,33 @@ sq(ua)r(e)dist(ance)*
 ## definition
 
 sqrdist(*destination*, *origin*) calculates the **square distance
-between *origin* and *destination* [points](/point "wikilink")** of the
-same [domain unit](/domain_unit "wikilink").
+between *origin* and *destination* [points](point "wikilink")** of the
+same [domain unit](domain_unit "wikilink").
 
-The resulting [data item](/data_item "wikilink") has a float32 [value
-type](/value_type "wikilink") without [metric](/metric "wikilink"). Use
-the [value](/value "wikilink") function to convert the result to the
-requested [values unit](/values_unit "wikilink").
+The resulting [data item](data_item "wikilink") has a float32 [value
+type](value_type "wikilink") without [metric](metric "wikilink"). Use
+the [value](value "wikilink") function to convert the result to the
+requested [values unit](values_unit "wikilink").
 
 ## description
 
-The sqrdist calculates faster than the [dist](/dist "wikilink") function
+The sqrdist calculates faster than the [dist](dist "wikilink") function
 and can be used if only the distance order is relevant.
 
 ## applies to
 
--   *destination* and *origin* are [data items](/data_item "wikilink")
-    with Point [value type](/value_type "wikilink")
+-   *destination* and *origin* are [data items](data_item "wikilink")
+    with Point [value type](value_type "wikilink")
 
 ## conditions
 
-The [values unit](/values_unit "wikilink") and [domain
-unit](/domain_unit "wikilink") of the *destination* and *origin*
-[arguments](/argument "wikilink") must match.
+The [values unit](values_unit "wikilink") and [domain
+unit](domain_unit "wikilink") of the *destination* and *origin*
+[arguments](argument "wikilink") must match.
 
 ## example
 
-[`attribute`](/attribute "wikilink")<m2>` sqrdistOD (ADomain) := value(`**`sqrdist`**`(destination, origin), m2);`
+[`attribute`](attribute "wikilink")<m2>` sqrdistOD (ADomain) := value(`**`sqrdist`**`(destination, origin), m2);`
 
 |                  |                  |           |               |
 |------------------|------------------|-----------|---------------|
@@ -49,4 +49,4 @@ unit](/domain_unit "wikilink") of the *destination* and *origin*
 
 ## see also
 
--   [dist](/dist "wikilink")
+-   [dist](dist "wikilink")

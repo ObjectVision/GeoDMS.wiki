@@ -43,7 +43,7 @@ De te ondersteunen fasen in beleidscyclus zijn...
 
 De beoogde gebruikers (toepassing/draaien model) zijn...
 
-[<File:RSXL.png>](/File:RSXL.png "wikilink")
+[<File:RSXL.png>](File:RSXL.png "wikilink")
 
 # Verschillen met RuimteScanner
 
@@ -105,7 +105,7 @@ kapitaalmarkt ervoor zorgen dat vraag en aanbod in balans worden
 gebracht. Het model is dan in evenwicht. Zie figuur 1 voor een visuele
 weergave van dit model.
 
-[<File:4Quadrants_diPasqualeWheaton.jpg>](/File:4Quadrants_diPasqualeWheaton.jpg "wikilink")
+[<File:4Quadrants_diPasqualeWheaton.jpg>](File:4Quadrants_diPasqualeWheaton.jpg "wikilink")
 
 ### Demografie, economie en de vraag naar ruimte
 
@@ -170,7 +170,7 @@ De uitsortering die uiteindelijk leidt tot deze optimale allocatie van
 functies aan grond vindt plaats op de onlosmakelijk met elkaar verbonden
 grond- en vastgoedmarkten.
 
-[<File:Bid_rent_curve.jpg>](/File:Bid_rent_curve.jpg "wikilink")
+[<File:Bid_rent_curve.jpg>](File:Bid_rent_curve.jpg "wikilink")
 
 Naast afstand tot CBD zijn er vele andere locatiekenmerken denkbaar
 waarvoor geldt dat voorkeuren (en dus rent) verschillen.
@@ -359,7 +359,7 @@ terug te rekenen naar de bijbehorende potentiële omzet per
 ontwikkelobject (ha). Zie bijvoorbeeld DiPasqale & Wheaton, 1996: pp
 72-82, 85-90).
 
-[<File:sloop.jpg>](/File:sloop.jpg "wikilink")
+[<File:sloop.jpg>](File:sloop.jpg "wikilink")
 
 #### Huur versus koop
 
@@ -450,7 +450,7 @@ De dynamiek in actorlaag \> dynamiek vastgoedlaag \> dynamiek grondlaag
         -   verblijfsfunctie: \[wonen, winkel, kantoor, industrie,
             horeca, onderwijs, gezondheidzorg, bijeenkomst,
             glastuinbouw\]
-    -   [Dichtheid](/Dichtheid "wikilink") \[#verblijfsobjecten / ha \]
+    -   [Dichtheid](Dichtheid "wikilink") \[#verblijfsobjecten / ha \]
         = B \* C / A met
         -   A = gebruiksareaal per verblijfsobject
         -   B = hoogte \[gemiddeld \# woonlagen ofwel totaal
@@ -459,18 +459,18 @@ De dynamiek in actorlaag \> dynamiek vastgoedlaag \> dynamiek grondlaag
     -   Kwaliteit \[in nutseenheden (geschiktheid), bij voorkeur in
         EUR/m2\]
     -   Eigendomssituatie (huur/koop)
-2.  [Transitiekosten](/Transitiekosten "wikilink") per potentieel
+2.  [Transitiekosten](Transitiekosten "wikilink") per potentieel
     ontwikkelobject
-3.  [Huishoudenskenmerken](/Huishoudenskenmerken "wikilink")
+3.  [Huishoudenskenmerken](Huishoudenskenmerken "wikilink")
     -   Huishoudensgrootte (#volwassenen en #kinderen)
     -   Inkomen
     -   Huidige woon / werklokatie
 4.  Huishoudensdynamiek
     -   Geboorte / sterfte, gezinsvorming, scheiden
-5.  [Geschiktheid](/Geschiktheid "wikilink") / utility als functie van
+5.  [Geschiktheid](Geschiktheid "wikilink") / utility als functie van
     geschiktheidsfactoren, zoals:
-    -   [Bebouwingskenmerken](/Bebouwingskenmerken "wikilink")
-    -   [Omgevingskenmerken](/Omgevingskenmerken "wikilink"):
+    -   [Bebouwingskenmerken](Bebouwingskenmerken "wikilink")
+    -   [Omgevingskenmerken](Omgevingskenmerken "wikilink"):
         voorzieningen, sociaal economisch, overstromingsrisico
     -   Woonlocatie (versus huidige woonlocatie)
     -   Werklocatie
@@ -478,7 +478,7 @@ De dynamiek in actorlaag \> dynamiek vastgoedlaag \> dynamiek grondlaag
 6.  Huidige mate van (mis)match per verblijfsobject tussen huishoudens
     en verblijfsobjecten (van belang voor de mate van verhuisbehoefte)
 7.  [Vraag koopwoningen v.s. huurwoningen
-    (laag 1)](/Vraag_koopwoningen_v.s._huurwoningen_(laag_1) "wikilink"),
+    (laag 1)](Vraag_koopwoningen_v.s._huurwoningen_(laag_1) "wikilink"),
     als functie van:
     -   attractiviteit eigenwoningbezit versus huur (gegeven kenmerken
         bebouwing en omgeving, en evt verschillen daarin tussen koop en
@@ -499,13 +499,13 @@ De dynamiek in actorlaag \> dynamiek vastgoedlaag \> dynamiek grondlaag
             -   huurprijzen
             -   huursubsidie etc.
 8.  [Aanbod koopwoningen v.s. huurwoningen laag
-    2](/Aanbod_koopwoningen_v.s._huurwoningen_laag_2 "wikilink"), als
+    2](Aanbod_koopwoningen_v.s._huurwoningen_laag_2 "wikilink"), als
     functie van (@Needs work):
     -   Net present value van inkomstenstoom uit huur vs. koop vs.
         andere beleggingsobjecten (bepaalt geldstromen op
         beleggingsmarkten)
         -   Beleid t.a.v. sociale huur (via corporaties)
-9.  [Verhuiskosten](/Verhuiskosten "wikilink")
+9.  [Verhuiskosten](Verhuiskosten "wikilink")
     -   Zoekkosten
     -   Transactiekosten
     -   Herinrichtingskosten
@@ -606,7 +606,7 @@ omgevingskenmerken) van huishoudens met bepaalde huishoudenskenmerken.
             transactieprijzen (van zowel origins als destinations). Het
             laatste maakt het mogelijk om utility veranderingen in
             euro's uit te drukken.
-    -   [arbeidsvraag](/arbeidsvraag "wikilink") per regio per sector
+    -   [arbeidsvraag](arbeidsvraag "wikilink") per regio per sector
         (Tigris XL)
 
 De focus ligt in 2013 op de simulatie van projectontwikkeling (laag 2).
@@ -780,7 +780,7 @@ Bas moet het model zelfstandig kunnen draaien
 # Links
 
 -   [Ruimtescanner XL in
-    formules](/Ruimtescanner_XL_in_formules "wikilink")
--   Implementatie RuimteScanner XL in [GeoDMS](/GeoDMS "wikilink")
+    formules](Ruimtescanner_XL_in_formules "wikilink")
+-   Implementatie RuimteScanner XL in [GeoDMS](GeoDMS "wikilink")
 -   [Logit regression of
-    rehousing](/Logit_regression_of_rehousing "wikilink")
+    rehousing](Logit_regression_of_rehousing "wikilink")

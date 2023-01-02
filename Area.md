@@ -1,4 +1,4 @@
-*[Geometric functions](/Geometric_functions "wikilink") area*
+*[Geometric functions](Geometric_functions "wikilink") area*
 
 ## syntax
 
@@ -7,16 +7,16 @@
 ## definition
 
 area(*polygon_dataitem*, *valuesunit*) calculates the **surface** of the
-polygon_dataitem [argument](/argument "wikilink").
+polygon_dataitem [argument](argument "wikilink").
 
-The resulting [values unit](/values_unit "wikilink") is configured as
-second [argument](/argument "wikilink").
+The resulting [values unit](values_unit "wikilink") is configured as
+second [argument](argument "wikilink").
 
 ## description
 
 The resulting area values need to be positive, if the values are
 negative it means the order of points in the
-[polygon](/polygon "wikilink") [geometry](/geometry "wikilink") is not
+[polygon](polygon "wikilink") [geometry](geometry "wikilink") is not
 according to the following rules:
 
 The order of points in a sequence needs to be clockwise for exterior
@@ -24,21 +24,21 @@ bounds and counter clockwise for holes in polygons (right-hand-rule)
 
 ## applies to
 
--   [polygon](/polygon "wikilink") [data item](/data_item "wikilink")
+-   [polygon](polygon "wikilink") [data item](data_item "wikilink")
     polygon_dataitem with fpoint or dpoint [value
-    type](/value_type "wikilink") and
-    [composition](/composition "wikilink") type polygon.
+    type](value_type "wikilink") and
+    [composition](composition "wikilink") type polygon.
 
 ## conditions
 
-The [metric](/metric "wikilink") of the
-[valuesunit](/values_unit "wikilink") [argument](/argument "wikilink")
-must match with the square of the [metric](/metric "wikilink") of the
+The [metric](metric "wikilink") of the
+[valuesunit](values_unit "wikilink") [argument](argument "wikilink")
+must match with the square of the [metric](metric "wikilink") of the
 coordinates in the coordinate system.
 
 ## example
 
-[`attribute`](/attribute "wikilink")<m2>` surface (district) := `**`area`**`(district/geometry, m2);`
+[`attribute`](attribute "wikilink")<m2>` surface (district) := `**`area`**`(district/geometry, m2);`
 
 |                         |             |             |
 |-------------------------|-------------|-------------|

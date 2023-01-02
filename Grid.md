@@ -13,30 +13,30 @@ coordinates, see paragraph: Geographic grids.
 
 ## grid functions
 
-Most [functions](/Operators_and_functions "wikilink") in the
-[GeoDMS](/GeoDMS "wikilink") work on [data items](/data_item "wikilink")
+Most [functions](Operators_and_functions "wikilink") in the
+[GeoDMS](GeoDMS "wikilink") work on [data items](data_item "wikilink")
 of one (table) of two (grid) dimensional
-[domains](/domain_unit "wikilink").
+[domains](domain_unit "wikilink").
 
 There is group of functions that explicitly use the two-dimensional
 structure of data in grids, for instance to calculate nearby relations.
-This group is called [grid functions](/grid_functions "wikilink").
+This group is called [grid functions](grid_functions "wikilink").
 
 ## geographic grids
 
-The [GeoDMS](/GeoDMS "wikilink") can calculate with and visualize
-[Geographic](/Geography "wikilink") grid data.
+The [GeoDMS](GeoDMS "wikilink") can calculate with and visualize
+[Geographic](Geography "wikilink") grid data.
 
-To combine grids with other [grid](/grid_data "wikilink") or [vector
-data](/vector_data "wikilink"), they need refer to the same
+To combine grids with other [grid](grid_data "wikilink") or [vector
+data](vector_data "wikilink"), they need refer to the same
 [geographical coordinate
 system](https://en.wikipedia.org/wiki/Geographic_coordinate_system).
 
-[Grid data](/Grid_data "wikilink") is related to a [geographical
+[Grid data](Grid_data "wikilink") is related to a [geographical
 coordinate
 system](https://en.wikipedia.org/wiki/Geographic_coordinate_system) by
-it's [domain unit](/domain_unit "wikilink") (grid domain). This [grid
-domain](/Grid_Domain "wikilink") therefore needs to be aware of:
+it's [domain unit](domain_unit "wikilink") (grid domain). This [grid
+domain](Grid_Domain "wikilink") therefore needs to be aware of:
 
 -   the unit of the geographical coordinate system
 -   the projection information on how to interpret the relation of the
@@ -44,13 +44,13 @@ domain](/Grid_Domain "wikilink") therefore needs to be aware of:
     system.
 
 The following picture shows the relevant parameters of the
-[projection](/projection "wikilink") information:
+[projection](projection "wikilink") information:
 
 [grid
-domain\|link=Special:FilePath/Grid_domain.png](/Image:grid_domain.png "wikilink")
+domain\|link=Special:FilePath/Grid_domain.png](Image:grid_domain.png "wikilink")
 
-This [projection](/projection "wikilink") information need to be
-configured as [expression](/expression "wikilink") of the geographic
+This [projection](projection "wikilink") information need to be
+configured as [expression](expression "wikilink") of the geographic
 grid domain unit. The parameters needed for this relation are (example
 values from grid domain in the RuimteScanner):
 
@@ -59,13 +59,13 @@ values from grid domain in the RuimteScanner):
 -   x-coordinate of the center of the upper left pixel: 10.000
 -   y-coordinate of the center of the upper left pixel: 625.000
 
-See [Configuration examples](/Configuration_examples "wikilink") grid
+See [Configuration examples](Configuration_examples "wikilink") grid
 for more information on how to relate grids with other projections or
-[vector data](/vector_data "wikilink") to a [grid](/Grid "wikilink")
+[vector data](vector_data "wikilink") to a [grid](Grid "wikilink")
 domain and vice versa.
 
 ## topics
 
-1.  [Grid Domain](/Grid_Domain "wikilink")
-2.  [Grid Data](/Grid_Data "wikilink")
-3.  [Base Grid](/Base_Grid "wikilink")
+1.  [Grid Domain](Grid_Domain "wikilink")
+2.  [Grid Data](Grid_Data "wikilink")
+3.  [Base Grid](Base_Grid "wikilink")

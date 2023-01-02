@@ -3,9 +3,9 @@ title: Value based calculating
 permalink: /Value_based_calculating/
 ---
 
-*[Under Study](/Under_Study "wikilink") Value based calculating*
+*[Under Study](Under_Study "wikilink") Value based calculating*
 
-The [GeoDMS](/GeoDMS "wikilink") is controlled by a declarative
+The [GeoDMS](GeoDMS "wikilink") is controlled by a declarative
 scripting language, which is used to define data-values, and not
 variables with intermediary states. This helps to make the modelling
 logically transparent and results traceable.
@@ -16,7 +16,7 @@ rules and the introduction of new items or removal of existing items.
 
 We will take time to think and write about a more rigorous approach to
 identify CalcCache entries, also how this relates to working more
-interactively with the [GeoDMS](/GeoDMS "wikilink") GUI.
+interactively with the [GeoDMS](GeoDMS "wikilink") GUI.
 
 ### definitions
 
@@ -200,8 +200,8 @@ P.M.
 ## related issues
 
 -   [Issue: 1064](http://mantis.objectvision.nl/view.php?id=1064)
--   [code cleanup actions](/code_cleanup_actions "wikilink")
--   [SAWEC 2.0 WP3 IT-infra](/SAWEC_2.0_WP3_IT-infra "wikilink")
+-   [code cleanup actions](code_cleanup_actions "wikilink")
+-   [SAWEC 2.0 WP3 IT-infra](SAWEC_2.0_WP3_IT-infra "wikilink")
 
 ## breaking changes of GeoDMS 8
 

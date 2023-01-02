@@ -1,20 +1,20 @@
 This page contains C++ code of a *O*(*k*×*n*×*l**o**g*(*n*)) method for
 the classification of an array of numeric values such that the variance
 per class is minimal, known as a [Fisher's Natural Breaks
-Classification](/Fisher's_Natural_Breaks_Classification "wikilink").
+Classification](Fisher's_Natural_Breaks_Classification "wikilink").
 This algorithm is an improvement of [Jenks' Natural Breaks Optimization
 method](http://en.wikipedia.org/wiki/Jenks_natural_breaks_optimization),
 which is an *O*(*k*×*n*<sup>2</sup>) algorithm. See: [Fisher's Natural
 Breaks Classification complexity
-proof](/Fisher's_Natural_Breaks_Classification_complexity_proof "wikilink")
+proof](Fisher's_Natural_Breaks_Classification_complexity_proof "wikilink")
 
 This code is derived from [clc/dll/src1/CalcClassBreaks.cpp in our
 Subversion
 Repository](http://svn.objectvision.nl/public/geodms/trunk/clc/dll/src1/CalcClassBreaks.cpp)
 which implements the
-[ClassifyJenksFisher](/ClassifyJenksFisher "wikilink") operation in the
+[ClassifyJenksFisher](ClassifyJenksFisher "wikilink") operation in the
 [<http://www.objectvision.nl/geodms>
-GeoDms](/http://www.objectvision.nl/geodms_GeoDms "wikilink") . It is
+GeoDms](http://www.objectvision.nl/geodms_GeoDms "wikilink") . It is
 independently compilable and runnable and finds the JenksFisher
 class-breaks for an array of random numbers and made that available
 [here](http://svn.objectvision.nl/public/geodms/trunk/tic/tst/src/JenksTest.cpp).

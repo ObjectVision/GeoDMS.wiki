@@ -3,9 +3,9 @@ title: Bg buffer point
 permalink: /Bg_buffer_point/
 ---
 
-*[Geometric functions](/Geometric_functions "wikilink") bg_buffer_point*
+*[Geometric functions](Geometric_functions "wikilink") bg_buffer_point*
 
-[left](/File:Bg_buffer_point.png "wikilink")
+[left](File:Bg_buffer_point.png "wikilink")
 
 ## syntax
 
@@ -14,10 +14,10 @@ permalink: /Bg_buffer_point/
 ## definition
 
 bg_buffer_point(*point_data_item*, *size*, *nr_angles*) results in a
-[polygon](/polygon "wikilink") [data item](/data_item "wikilink") with
+[polygon](polygon "wikilink") [data item](data_item "wikilink") with
 buffer circles around each point in the *point_data_item*. The resulting
-[data item](/data_item "wikilink") has the same [domain
-unit](/domain_unit "wikilink") as the *point_data_item*.
+[data item](data_item "wikilink") has the same [domain
+unit](domain_unit "wikilink") as the *point_data_item*.
 
 The *size* argument indicates the buffer circle size.
 
@@ -34,12 +34,12 @@ function.
 
 ## applies to
 
--   [attribute](/attribute "wikilink") *point_data_item* with a point
-    [value type](/value_type "wikilink")
--   [parameter](/parameter "wikilink") *size* with a
-    [float64](/float64 "wikilink") [value type](/value_type "wikilink")
--   [parameter](/parameter "wikilink") *nr_angles* with a
-    [uint8](/uint8 "wikilink") [value type](/value_type "wikilink")
+-   [attribute](attribute "wikilink") *point_data_item* with a point
+    [value type](value_type "wikilink")
+-   [parameter](parameter "wikilink") *size* with a
+    [float64](float64 "wikilink") [value type](value_type "wikilink")
+-   [parameter](parameter "wikilink") *nr_angles* with a
+    [uint8](uint8 "wikilink") [value type](value_type "wikilink")
 
 ## since version
 
@@ -47,13 +47,13 @@ function.
 
 ## example
 
-[`attribute`](/attribute "wikilink")<fpoint>` point_buffer_circles (pointset) := `**`bg_buffer_point`**`(pointset/geometry, 10.0, 16b);`
+[`attribute`](attribute "wikilink")<fpoint>` point_buffer_circles (pointset) := `**`bg_buffer_point`**`(pointset/geometry, 10.0, 16b);`
 
 more examples of buffer functions can be found here: [Buffer
-processing](/Buffer_processing_example "wikilink")
+processing](Buffer_processing_example "wikilink")
 
 ## see also
 
--   [bg_buffer_linestring](/bg_buffer_linestring "wikilink")
--   [bg_buffer_multi_polygon](/bg_buffer_multi_polygon "wikilink")
--   [bg_buffer_multi_point](/bg_buffer_multi_point "wikilink")
+-   [bg_buffer_linestring](bg_buffer_linestring "wikilink")
+-   [bg_buffer_multi_polygon](bg_buffer_multi_polygon "wikilink")
+-   [bg_buffer_multi_point](bg_buffer_multi_point "wikilink")

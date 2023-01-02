@@ -1,4 +1,4 @@
-*[Logical functions](/Logical_functions "wikilink") or (\|\|)*
+*[Logical functions](Logical_functions "wikilink") or (\|\|)*
 
 ## syntax
 
@@ -13,21 +13,21 @@ condition is true** and in false values if all conditions are false.
 
 ## applies to
 
--   *condition1..conditionn* [data items](/data_item "wikilink") with
-    bool [value type](/value_type "wikilink")
+-   *condition1..conditionn* [data items](data_item "wikilink") with
+    bool [value type](value_type "wikilink")
 
 ## conditions
 
 The conditions need to match with regard to their [domain
-unit](/domain_unit "wikilink") or be void
+unit](domain_unit "wikilink") or be void
 ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming))
-or [parameters](/parameter "wikilink") can be combined with [data
-items](/data_item "wikilink") of any [domain](/domain_unit "wikilink")).
+or [parameters](parameter "wikilink") can be combined with [data
+items](data_item "wikilink") of any [domain](domain_unit "wikilink")).
 
 ## example
 
-[`attribute`](/attribute "wikilink")<bool>` condA_or_condB (LDomain) := `**`or`**`(condA, condB);  `
-[`attribute`](/attribute "wikilink")<bool>` condA_or_condB (LDomain) := condA `**`&&`**` condB;`
+[`attribute`](attribute "wikilink")<bool>` condA_or_condB (LDomain) := `**`or`**`(condA, condB);  `
+[`attribute`](attribute "wikilink")<bool>` condA_or_condB (LDomain) := condA `**`&&`**` condB;`
 
 |       |       |           |                    |
 |-------|-------|-----------|--------------------|
@@ -41,5 +41,5 @@ items](/data_item "wikilink") of any [domain](/domain_unit "wikilink")).
 
 ## see also
 
--   [and](/and "wikilink") (&&)
--   [not](/not "wikilink") (!)
+-   [and](and "wikilink") (&&)
+-   [not](not "wikilink") (!)

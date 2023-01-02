@@ -22,13 +22,13 @@ GeoDms options
 
 Both can be enabled or disabled from the Tools->Options dialog under the
 General Settings tab. These settings are stored in a user/machine
-specific registry and affect both the [GeoDMS](/GeoDMS_GUI "wikilink")
-GUI as the [GeoDMSRun](/GeoDMSRun "wikilink"). Using MT1 is fully tested
+specific registry and affect both the [GeoDMS](GeoDMS_GUI "wikilink")
+GUI as the [GeoDMSRun](GeoDMSRun "wikilink"). Using MT1 is fully tested
 and stable. Using MT2 is still considered experimental if available at
 all.
 
 MT1 requires data items to be partitioned into multiple
-[tiles](/Tile "wikilink"). Both options require more memory resources of
+[tiles](Tile "wikilink"). Both options require more memory resources of
 the system than serial processing and, especially with a Win32 process,
 this can lead to memory allocation failures which are not always handled
 smoothly. Work in progres is to support a mechanism that allows for MT1
@@ -66,7 +66,7 @@ the threading mechanism to fire new threads, as it occasionally does.
 # dedicated libraries
 
 -   IPP 7.0, see <http://software.intel.com/en-us/intel-ipp>: used for
-    FFT based [convolution](/convolution "wikilink"), which uses
+    FFT based [convolution](convolution "wikilink"), which uses
     multiple cores internally.
 -   GDAL offers an alternative for
     [poly2grid](http://www.objectvision.nl/geodms/operators-a-functions/sequence/poly2grid),

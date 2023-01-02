@@ -28,12 +28,12 @@ software tools (Word, PowerPoint, Impress) to include them in printable
 publications, web-pages, and/or slide presentations. Therefore, Legends
 and Map Titles are not included here.
 
-As the [GeoDMS](/GeoDMS "wikilink") and many of these tools (especially
+As the [GeoDMS](GeoDMS "wikilink") and many of these tools (especially
 their 32 bit builds) cannot process very large individual bitmaps as
 they often utilize the
 [GPU](https://nl.wikipedia.org/wiki/Graphics_processing_unit) which
 often limit bitmap capacity to approximately 3.000 x 3.000 pixels, the
-[GeoDMS](/GeoDMS "wikilink") divides an export over multiple bitmap
+[GeoDMS](GeoDMS "wikilink") divides an export over multiple bitmap
 files when the number of subdots exceeds the given MaxNrSubDotsPerTile.
 
 For example, we were able to make-up a
@@ -48,43 +48,43 @@ the RAM of most PC's).
 
 ## exporting MapViews
 
-MapView Viewports can be exported with the [GUI](/GeoDMS_GUI "wikilink")
+MapView Viewports can be exported with the [GUI](GeoDMS_GUI "wikilink")
 in two ways:
 
 1\. With the menu option: File \> Export Viewports or the tool:
-[link=Special:FilePath/Export_viewports.png](/File:Export_viewports.png "wikilink").
+[link=Special:FilePath/Export_viewports.png](File:Export_viewports.png "wikilink").
 These options present a dialog with the open MapViews. The views to be
 exported can be selected, the path for the resulting file names are
 presented. With the OK button the resulting files are made.
 
 2\. With the tool: [<File:Copy>
-text.png](/File:Copy_text.png "wikilink") only the main ViewPort of the
+text.png](File:Copy_text.png "wikilink") only the main ViewPort of the
 active MapView will be exported to the file name indicated.
 
 The settings for the export need to be configured in the /ExportSettings
 container. See the following example script:
 
-[`container`](/container "wikilink")` ExportSettings`
+[`container`](container "wikilink")` ExportSettings`
 `{   `
-`   `[`parameter`](/parameter "wikilink")<string>` FileNameBase := "'resultfolder/resultfile'";   `
-`   `[`parameter`](/parameter "wikilink")<float64>` width  := 24;   `
-`   `[`parameter`](/parameter "wikilink")<float64>` height :=18;`
+`   `[`parameter`](parameter "wikilink")<string>` FileNameBase := "'resultfolder/resultfile'";   `
+`   `[`parameter`](parameter "wikilink")<float64>` width  := 24;   `
+`   `[`parameter`](parameter "wikilink")<float64>` height :=18;`
 
-`   `[`parameter`](/parameter "wikilink")<dpoint>`  PaperSize := Point(height / 100.0, width / 100.0)`
+`   `[`parameter`](parameter "wikilink")<dpoint>`  PaperSize := Point(height / 100.0, width / 100.0)`
 `   ,  url = "`[`about:papersize`](about:papersize)` is defined as height * width";`
 
-`   `[`parameter`](/parameter "wikilink")<float64>` ScaleDenom:   [50000];    `
-`   `[`parameter`](/parameter "wikilink")<float64>` Scale := 1.0 / ScaleDenom;`
-`   `[`parameter`](/parameter "wikilink")<float64>` dwsc : [null];`
-`   `[`parameter`](/parameter "wikilink")<dpoint>`  DotWorldSize := point(dwsc, dwsc);`
+`   `[`parameter`](parameter "wikilink")<float64>` ScaleDenom:   [50000];    `
+`   `[`parameter`](parameter "wikilink")<float64>` Scale := 1.0 / ScaleDenom;`
+`   `[`parameter`](parameter "wikilink")<float64>` dwsc : [null];`
+`   `[`parameter`](parameter "wikilink")<dpoint>`  DotWorldSize := point(dwsc, dwsc);`
 `   `
-`   `[`parameter`](/parameter "wikilink")<float64>` dpi: = 600;`
-`   `[`parameter`](/parameter "wikilink")<dpoint>`  DotSize := Point(0.0254 / dpi,0.0254 / dpi);`
+`   `[`parameter`](parameter "wikilink")<float64>` dpi: = 600;`
+`   `[`parameter`](parameter "wikilink")<dpoint>`  DotSize := Point(0.0254 / dpi,0.0254 / dpi);`
 `   `
-`   `[`parameter`](/parameter "wikilink")<float64>` ViewFactor: = 1.0;`
-`   `[`parameter`](/parameter "wikilink")<ipoint>`  MaxNrSubDotsPerTile: [(4096, 4096)];`
+`   `[`parameter`](parameter "wikilink")<float64>` ViewFactor: = 1.0;`
+`   `[`parameter`](parameter "wikilink")<ipoint>`  MaxNrSubDotsPerTile: [(4096, 4096)];`
 
-`   `[`parameter`](/parameter "wikilink")<uint32>`  NrSubDotsPerDot := 1;`
+`   `[`parameter`](parameter "wikilink")<uint32>`  NrSubDotsPerDot := 1;`
 `}`
 
 ## script parameters
@@ -113,11 +113,11 @@ PaperSize is calculated and does not have to be configured.
     configuring the scale of the export. If the ScaleDenom is
     configured, the dwsc does not have to be configured or can be set to
     <null> (as in the example). The DotWorldSize
-    [parameter](/parameter "wikilink") itself is calculated, using the
+    [parameter](parameter "wikilink") itself is calculated, using the
     configured dot world size coordinate.
 -   **dpi:** [Dots Per
     Inch](https://en.wikipedia.org/wiki/Dots_per_inch). This
-    [parameter](/parameter "wikilink") indicates the number of dots per
+    [parameter](parameter "wikilink") indicates the number of dots per
     inch in the resulting file. Increasing this number results in better
     quality maps but also in more/larger bitmaps. MS Office products
     such as PowerPoint usually assume images to be 96 [dpi
@@ -143,12 +143,12 @@ PaperSize is calculated and does not have to be configured.
     [GPU](https://en.wikipedia.org/wiki/Graphics_processing_unit) of
     your system does not support writing large bitmaps, it can be
     necessary to limit this size even further.
--   **NrSubDotsPerDot**: This [parameter](/parameter "wikilink")
+-   **NrSubDotsPerDot**: This [parameter](parameter "wikilink")
     determines the number of subdots in the export file(s) for every
     dot. Use 1 as a default value and higher values for higher quality
     images. A larger number increases the number of subdots per object
     (both symbols and geographic objects). The
-    [GeoDMS](/GeoDMS "wikilink") does not aggregate sub dot color values
+    [GeoDMS](GeoDMS "wikilink") does not aggregate sub dot color values
     to average dot color values. The software used for printing and/or
     displaying the export results should do this to get an anti-aliased
     version of the original image.
@@ -158,5 +158,5 @@ ViewPort of a MapView, one should not configure Width, Height,
 ScaleDenom, and dwsc, or set the to <null>, set ViewFactor and
 NrSubDotsPerDot to 1, and set the DPI to 127, which corresponds to 0.2
 \[mm\] per dot, the screen resolution that the
-[GeoDMS](/GeoDMS "wikilink") assumes when calculating the screen scale
+[GeoDMS](GeoDMS "wikilink") assumes when calculating the screen scale
 of the main ViewPort.

@@ -1,4 +1,4 @@
-*[Ordering functions](/Ordering_functions "wikilink") not equals (==)*
+*[Ordering functions](Ordering_functions "wikilink") not equals (==)*
 
 ## syntax
 
@@ -8,9 +8,9 @@
 ## definition
 
 ne(*a*, *b*) or *a* \<\> *b* results in a boolean [data
-item](/data_item "wikilink") indicating if the values of [data
-item](/data_item "wikilink") *a* are **not equal to** the corresponding
-values of [data item](/data_item "wikilink") *b*.
+item](data_item "wikilink") indicating if the values of [data
+item](data_item "wikilink") *a* are **not equal to** the corresponding
+values of [data item](data_item "wikilink") *b*.
 
 ## description
 
@@ -19,27 +19,27 @@ value False.
 
 ## applies to
 
-[Data items](/data_item "wikilink") with Numeric, Point. string or bool
-[value type](/value_type "wikilink")
+[Data items](data_item "wikilink") with Numeric, Point. string or bool
+[value type](value_type "wikilink")
 
 ## conditions
 
-1.  [Domain](/domain_unit "wikilink") of the
-    [arguments](/argument "wikilink") must match or be
-    [void](/void "wikilink")
+1.  [Domain](domain_unit "wikilink") of the
+    [arguments](argument "wikilink") must match or be
+    [void](void "wikilink")
     ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming))
-    or [parameters](/parameter "wikilink") can be compared to [data
-    items](/data_item "wikilink") of any
-    [domain](/domain_unit "wikilink")).
-2.  [Arguments](/argument "wikilink") must have matching:
-    -   [value type](/value_type "wikilink")
-    -   [metric](/metric "wikilink")
+    or [parameters](parameter "wikilink") can be compared to [data
+    items](data_item "wikilink") of any
+    [domain](domain_unit "wikilink")).
+2.  [Arguments](argument "wikilink") must have matching:
+    -   [value type](value_type "wikilink")
+    -   [metric](metric "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<bool>` AneB (CDomain) := `**`ne`**`(A, B);    `
-[`attribute`](/attribute "wikilink")<bool>` AneB (CDomain) := A `**`<>`**` B;`
+[`attribute`](attribute "wikilink")<bool>` AneB (CDomain) := `**`ne`**`(A, B);    `
+[`attribute`](attribute "wikilink")<bool>` AneB (CDomain) := A `**`<>`**` B;`
 
 ## see also
 
--   [not equals or one side has null values](/ne_or_one_null "wikilink")
+-   [not equals or one side has null values](ne_or_one_null "wikilink")

@@ -359,7 +359,7 @@ __NOTOC__
 
 -   GeoDMS testen 7301
 -   [<https://www.geodms.nl/mantis> (vanaf
-    issue 1351)](/Mantis "wikilink")
+    issue 1351)](Mantis "wikilink")
 -   Nieuwe wiki
 -   gebruik maken van profiel Jip voor o.a. www.objectvision.nl
 -   vragen over en 'opschonen' 2UP in overleg met Bas
@@ -367,7 +367,7 @@ __NOTOC__
 ## week **1 (4-8 januari 2021)**
 
 -   GeoDMS testen 7240
--   [<https://www.geodms.nl/mantis>](/Mantis "wikilink")
+-   [<https://www.geodms.nl/mantis>](Mantis "wikilink")
 -   Nieuwe wiki
 -   begin maken www.objectvision.nl
 -   vragen over en 'opschonen' 2UP in overleg met Bas
@@ -378,7 +378,7 @@ __NOTOC__
 -   Schiedam: Aanpassingen Woonvisie
 -   Nieuwe wiki
 -   Haarlem: Update WoonZorg voorzieningen
--   [<https://www.geodms.nl/mantis>](/Mantis "wikilink") installeren
+-   [<https://www.geodms.nl/mantis>](Mantis "wikilink") installeren
 -   'opschonen' 2UP in overleg met Bas
 
 ## week **50 (7-11 december 2020)**

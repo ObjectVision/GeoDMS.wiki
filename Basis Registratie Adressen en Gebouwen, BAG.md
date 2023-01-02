@@ -3,9 +3,9 @@ title: Basis Registratie Adressen en Gebouwen, BAG
 permalink: /Basis_Registratie_Adressen_en_Gebouwen,_BAG/
 ---
 
-*[Open Data](/Open_Data "wikilink") BAG*
+*[Open Data](Open_Data "wikilink") BAG*
 
-[<File:BAG_pand_vbo_w500.png>](/File:BAG_pand_vbo_w500.png "wikilink")
+[<File:BAG_pand_vbo_w500.png>](File:BAG_pand_vbo_w500.png "wikilink")
 
 *BAG panden (blauwe vlakken) en verblijfsobjecten (groene puntlokaties)*
 
@@ -70,23 +70,23 @@ De BAG kan worden gedownload als verzameling XML bestanden. De omvang
 van de data, alsmede het feit dat het om een database gaat met historie,
 maakt het werken met de BAG niet eenvoudig.
 
-Wij stellen graag onze [BAG Toolkit 2.2](/BAG_Toolkit_2.2 "wikilink") &
-[BAG Toolkit 1.1](/BAG_Toolkit_1.1 "wikilink") beschikbaar, bijvoorbeeld
+Wij stellen graag onze [BAG Toolkit 2.2](BAG_Toolkit_2.2 "wikilink") &
+[BAG Toolkit 1.1](BAG_Toolkit_1.1 "wikilink") beschikbaar, bijvoorbeeld
 om snapshots met afgeleide attributen te maken of om adressen te
 geocoderen.
 
 ## voorbeelden
 
 -   We hebben een [voorbeeld
-    configuratie](/BAG_relate_attributes_and_make_grids_example "wikilink")
+    configuratie](BAG_relate_attributes_and_make_grids_example "wikilink")
     beschikbaar, inclusie data, waarmee relaties gemaakt worden tussen
     BAG objecten (denk aan de vbo oppervlakte per pand) en waarmee grid
     kaarten gemaakt kunnen worden.
--   Met behulp van [OSM](/wikipedia:OpenStreetMap "wikilink") en de BAG
+-   Met behulp van [OSM](wikipedia:OpenStreetMap "wikilink") en de BAG
     zijn de afstanden berekend over de weg van ieder pand uit de BAG
     naar de dichtsbijzijnde basisschool. De resultaten zijn beschikbaar
     gesteld aan [EduGIS](http://www.edugis.nl).
--   Met behulp van [OSM](/wikipedia:OpenStreetMap "wikilink") en de BAG
+-   Met behulp van [OSM](wikipedia:OpenStreetMap "wikilink") en de BAG
     is een reisweerstandentabel berekend op pc4 niveau, die o.a.
     gebruikt is voor het [VPRO programma Nederland van
     Boven](https://www.vpro.nl/programmas/nederland-van-boven.html#/mobility/0:63/0:255:0/0:255:0/@8/52.198/6.168?mode=auto&zip=1082).

@@ -7,12 +7,12 @@ When you have downloaded in installed GeoDMS and downloaded and prepared
 the Vesta configuration and sourcedata you can begin.
 
 If you do not know how something works, you can read the GeoDMS
-tutorials in the [GeoDMS Academy](/GeoDMS_Academy "wikilink").
+tutorials in the [GeoDMS Academy](GeoDMS_Academy "wikilink").
 
 ## opening a single strategy
 
 [thumb\|300x300px\|GeoDMS GUI landing
-screen](/File:StartScreen.png "wikilink") You can open a single
+screen](File:StartScreen.png "wikilink") You can open a single
 strategy, for example, s2d_D_Restwarmte. By opening the run file in the
 GeoDMS GUI from ProjDir\\VestaDV\\Runs\\s2d_D_Restwarmte.dms
 
@@ -23,10 +23,10 @@ which are the input variables for the model and which you can change.
 Right click on SharedInvoer and choose Edit Config Source. You will now
 be redirected to a text editor in which you can these parameters. If
 not, visit [Module 0: Install GeoDMS GUI and setup a
-configuration](/Module_0:_Install_GeoDMS_GUI_and_setup_a_configuration "wikilink")
+configuration](Module_0:_Install_GeoDMS_GUI_and_setup_a_configuration "wikilink")
 and see the section about setting up a configuration file editor.
 [thumb\|300x300px\|SharedInvoer.dms in a configuration file
-editor](/File:SharedInvoer.png "wikilink")
+editor](File:SharedInvoer.png "wikilink")
 
 You should see the text editor as in the figure on the right. Here you
 can should the study area (StudieGebied_config) and choose whether there

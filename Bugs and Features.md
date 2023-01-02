@@ -5,7 +5,7 @@ permalink: /Bugs_and_Features/
 
 ## introduction
 
-We welcome (regular) users of the [GeoDMS](/GeoDMS "wikilink") to help
+We welcome (regular) users of the [GeoDMS](GeoDMS "wikilink") to help
 us improving the software. Bug reports and feature requests can be
 reported to [Mantis](https://www.geodms.nl/mantis), our bug tracker
 system. For Mantis you need an account, contact us if you are
@@ -17,7 +17,7 @@ First login with your account information. After logging in the 'My
 View' page appears. This page presents relevant issues for the active
 project. The active project can be changed in the top right corner of
 the screen. For bugs and requests regarding the GeoDMS software, please
-select [GeoDMS](/GeoDMS "wikilink") as active project.
+select [GeoDMS](GeoDMS "wikilink") as active project.
 
 The menu options are presented at the top of the screen. The most
 important ones are:
@@ -49,7 +49,7 @@ characteristics presented with a \* are obligitary. Don't specifcy the
 following characteriscs: *Select Profile*, *Product Version*, *Assign
 To* and *Target Version*.
 
-For bugs, indicate the [GeoDMS](/GeoDMS "wikilink") version in the
+For bugs, indicate the [GeoDMS](GeoDMS "wikilink") version in the
 *Product Build* textbox. In the *Description*box, specify a description
 of the error, the project with which you are working and if applicable
 the full name of the tree item that causes the error. If the GeoDMS

@@ -3,18 +3,18 @@ title: Metadata (url property) in external browser
 permalink: /Metadata_(url_property)_in_external_browser/
 ---
 
-*[Planned Developments](/Planned_Developments "wikilink"): Metadata (url
+*[Planned Developments](Planned_Developments "wikilink"): Metadata (url
 property) in external browser*
 
-In current versions of the [GeoDMS](/GeoDMS "wikilink") the
-documents/url's configured with the url [property](/property "wikilink")
+In current versions of the [GeoDMS](GeoDMS "wikilink") the
+documents/url's configured with the url [property](property "wikilink")
 are presented in the MetaData Detail Page.
 
 The Detail Page component used is based on an Internet Explorer
 component, which for multiple reasons is not future proof.
 
 We plan to make the MetaData configured for a [tree
-item](/tree_item "wikilink") available in an external browser.
+item](tree_item "wikilink") available in an external browser.
 
 ## related issues
 

@@ -4,12 +4,12 @@ permalink: /Land_Use_Scanner_Student_Edition/
 ---
 
 The Land Use Scanner Student Edition is an application of the [land Use
-Scanner](/land_Use_Scanner "wikilink") that simulates the Netherlands in
+Scanner](land_Use_Scanner "wikilink") that simulates the Netherlands in
 a 500m grid using the [Continuous
-Allocation](/Continuous_Allocation "wikilink") model.
+Allocation](Continuous_Allocation "wikilink") model.
 
 It uses the same GeoDms software as the full versions of the [Land Use
-Scanner](/Land_Use_Scanner "wikilink") but has different source data and
+Scanner](Land_Use_Scanner "wikilink") but has different source data and
 model configuration files. The Student Edition (svn revision 2317, dd
 23-12-2011) is known to be working with GeoDms version 5.88 and 6.026
 but not with GeoDms 6.025 and some earlier versions.
@@ -19,7 +19,7 @@ can be set up. An assignment including a terse tutorial is included in
 the download page.
 
 To set up another study area and/or to use the [Discrete
-Allocation](/Discrete_Allocation "wikilink") function, comparison with
+Allocation](Discrete_Allocation "wikilink") function, comparison with
 other projects might be useful. Model configurations for the following
 projects are available, but without the primary source data:
 

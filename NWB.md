@@ -1,4 +1,4 @@
-*[Open Data](/Open_Data "wikilink") NWB*
+*[Open Data](Open_Data "wikilink") NWB*
 
 ## introductie
 
@@ -14,7 +14,7 @@ inclusief losliggende voet- en fietspaden en onverharde wegen.
 ## toepassingen
 
 Het nationaal wegenbestand is geschikt voor [network
-functies](/Network_functions "wikilink"), maar kent twee beperkingen:
+functies](Network_functions "wikilink"), maar kent twee beperkingen:
 
 -   Het is alleen beschikbaar voor Nederland, bedenk dat zelfs veel
     'snelste' routes binnen Nederland door België of Duitsland lopen

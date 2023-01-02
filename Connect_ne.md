@@ -3,9 +3,9 @@ title: Connect ne
 permalink: /Connect_ne/
 ---
 
-*[Network functions](/Network_functions "wikilink") connect_ne*
+*[Network functions](Network_functions "wikilink") connect_ne*
 
-[left](/File:Connect_ne.png "wikilink")
+[left](File:Connect_ne.png "wikilink")
 
 ## syntax
 
@@ -15,7 +15,7 @@ permalink: /Connect_ne/
 ## definition
 
 The connect_ne functions works in a similar way as the second variant of
-the **[connect](/connect "wikilink")** function, with the extra
+the **[connect](connect "wikilink")** function, with the extra
 condition that the values of the *arc_polygon_match_dataitem* **may not
 match** with the values of the *point_match_dataitem*.
 
@@ -28,47 +28,47 @@ the blue star to the nearest road not being a highway.
 
 ## description
 
-The [ value type](/_value_type "wikilink") of matching
-[arguments](/argument "wikilink"): *arc_polygon_match_dataitem* and
+The [ value type](_value_type "wikilink") of matching
+[arguments](argument "wikilink"): *arc_polygon_match_dataitem* and
 *point_match_dataitem* need to be uint32. This means street names (as in
 the example) first need to be converted to street [index
-numbers](/index_numbers "wikilink"), see the example.
+numbers](index_numbers "wikilink"), see the example.
 
-Points with [null](/null "wikilink") values for the
+Points with [null](null "wikilink") values for the
 *point_match_dataitem* will always be connected to the nearest road
-(even if the road has a [null](/null "wikilink") value in the
+(even if the road has a [null](null "wikilink") value in the
 *arc_polygon_match_dataitem*).
 
-To arcs/polygons with [null](/null "wikilink") values for the
+To arcs/polygons with [null](null "wikilink") values for the
 *arc_polygon_match_dataitem*, no points will be connected (except for
 points that are nearest to these roads and have a
-[null](/null "wikilink") value as *point_match_dataitem*).
+[null](null "wikilink") value as *point_match_dataitem*).
 
 ## applies to
 
--   [data item](/data_item "wikilink") *arc_polygon_dataitem* with
-    [composition](/composition "wikilink") type arc or polygon. Be
+-   [data item](data_item "wikilink") *arc_polygon_dataitem* with
+    [composition](composition "wikilink") type arc or polygon. Be
     aware, if you connect points to polygons, always use a [split
-    polygon](/split_polygon "wikilink") first of the polygon geometry to
+    polygon](split_polygon "wikilink") first of the polygon geometry to
     get rid of the connection lines in polygons between islands and
     lakes.
--   [data item](/data_item "wikilink") *point_dataitem* with fpoint or
-    dpoint [value type](/value_type "wikilink")
--   [data items](/data_item "wikilink") *arc_polygon_match_dataitem* and
+-   [data item](data_item "wikilink") *point_dataitem* with fpoint or
+    dpoint [value type](value_type "wikilink")
+-   [data items](data_item "wikilink") *arc_polygon_match_dataitem* and
     *point_match_dataitem* with uint32 [value
-    type](/value_type "wikilink").
+    type](value_type "wikilink").
 
 ## conditions
 
-1.  The [value type](/value_type "wikilink") of the
+1.  The [value type](value_type "wikilink") of the
     *arc_polygon_dataitem* and *point_dataitem*
-    [arguments](/argument "wikilink") must match.
+    [arguments](argument "wikilink") must match.
 2.  The *arc_polygon_dataitem* and *arc_polygon_match_dataitem*
-    [arguments](/argument "wikilink") need to have the same [domain
-    unit](/domain_unit "wikilink")
+    [arguments](argument "wikilink") need to have the same [domain
+    unit](domain_unit "wikilink")
 3.  The *point_dataitem* and *point_match_dataitem*
-    [arguments](/argument "wikilink") need to have the same [domain
-    unit](/domain_unit "wikilink").
+    [arguments](argument "wikilink") need to have the same [domain
+    unit](domain_unit "wikilink").
 
 ## since version
 
@@ -76,24 +76,24 @@ points that are nearest to these roads and have a
 
 ## example
 
-[`unit`](/unit "wikilink")<uint32>` location : nrofrows = 5`
+[`unit`](unit "wikilink")<uint32>` location : nrofrows = 5`
 `{`
-`   `[`attribute`](/attribute "wikilink")<point_rd>` point      := src/location/point;`
-`   `[`attribute`](/attribute "wikilink")<string>`   streetname : ['Astreet','CRoad','BStreet','DSquare','BStreet'];`
-`   `[`attribute`](/attribute "wikilink")<street>`   street_rel := rlookup(streetname, street/values);`
+`   `[`attribute`](attribute "wikilink")<point_rd>` point      := src/location/point;`
+`   `[`attribute`](attribute "wikilink")<string>`   streetname : ['Astreet','CRoad','BStreet','DSquare','BStreet'];`
+`   `[`attribute`](attribute "wikilink")<street>`   street_rel := rlookup(streetname, street/values);`
 `} `
-[`unit`](/unit "wikilink")<uint32>` road : nrofrows = 4`
+[`unit`](unit "wikilink")<uint32>` road : nrofrows = 4`
 `{`
-`   `[`attribute`](/attribute "wikilink")<point_rd>` line (arc) := src/road/line;`
-`   `[`attribute`](/attribute "wikilink")<string>`   streetname : ['Astreet','BStreet','CRoad','DSquare'];`
-`   `[`attribute`](/attribute "wikilink")<street>`   street_rel := rlookup(streetname, street/values);`
+`   `[`attribute`](attribute "wikilink")<point_rd>` line (arc) := src/road/line;`
+`   `[`attribute`](attribute "wikilink")<string>`   streetname : ['Astreet','BStreet','CRoad','DSquare'];`
+`   `[`attribute`](attribute "wikilink")<street>`   street_rel := rlookup(streetname, street/values);`
 `}`
-[`unit`](/unit "wikilink")<uint32>` street := unique(roadarcs/street);`
+[`unit`](unit "wikilink")<uint32>` street := unique(roadarcs/street);`
 
-[`unit`](/unit "wikilink")<uint32>` connect_ne := `**`connect_ne`**`(road/line, road/street_rel, location/point, location/street_rel); `
+[`unit`](unit "wikilink")<uint32>` connect_ne := `**`connect_ne`**`(road/line, road/street_rel, location/point, location/street_rel); `
 
 ## see also
 
--   [connect](/connect "wikilink")
--   [connect_eq](/connect_eq "wikilink")
--   [connect_info_ne](/connect_info_ne "wikilink")
+-   [connect](connect "wikilink")
+-   [connect_eq](connect_eq "wikilink")
+-   [connect_info_ne](connect_info_ne "wikilink")

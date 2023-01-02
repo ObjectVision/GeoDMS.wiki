@@ -1,4 +1,4 @@
-*[Aggregation functions](/Aggregation_functions "wikilink") pcount*
+*[Aggregation functions](Aggregation_functions "wikilink") pcount*
 
 ## syntax
 
@@ -8,19 +8,19 @@
 ## definition
 
 -   pcount(a) is defined as the count of the number of entries of a
-    [relation](/relation "wikilink") in the related
-    [domain](/Domain_unit "wikilink"), so pcount(a) is a synonym for
-    [count](/count "wikilink")(a, a).
+    [relation](relation "wikilink") in the related
+    [domain](Domain_unit "wikilink"), so pcount(a) is a synonym for
+    [count](count "wikilink")(a, a).
 
 ## applies to
 
--   [attribute](/attribute "wikilink") *a* with uint2, uint4, uint8,
+-   [attribute](attribute "wikilink") *a* with uint2, uint4, uint8,
     uint16, uint32, spoint, ipoint or bool [value
-    type](/value_type "wikilink")
+    type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<uint32>` pcountReg (Region) := `**`pcount`**`(City/Region_rel);`
+[`attribute`](attribute "wikilink")<uint32>` pcountReg (Region) := `**`pcount`**`(City/Region_rel);`
 
 |                 |
 |-----------------|
@@ -49,4 +49,4 @@
 
 ## see also
 
--   [count](/count "wikilink")
+-   [count](count "wikilink")

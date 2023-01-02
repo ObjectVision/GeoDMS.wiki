@@ -1,4 +1,4 @@
-*[Geometric functions](/Geometric_functions "wikilink") RD2LatLongGE*
+*[Geometric functions](Geometric_functions "wikilink") RD2LatLongGE*
 
 ## syntax
 
@@ -7,7 +7,7 @@
 ## definition
 
 RD2LatLongGE(*geometry*, *value type*) converts the
-[geometry](/geometry "wikilink") [argument](/argument "wikilink"),
+[geometry](geometry "wikilink") [argument](argument "wikilink"),
 expressed in the [Dutch RD coordinate
 system](http://nl.wikipedia.org/wiki/RijksdriehoekscoB6rdinaten) towards
 the [Wgs84](http://en.wikipedia.org/wiki/World_Geodetic_System)
@@ -16,15 +16,15 @@ Earth](https://en.wikipedia.org/wiki/Google_Earth) ([Wgs84
 projection](https://en.wikipedia.org/wiki/World_Geodetic_System) with a
 lineair correction)
 
-The second optional [argument](/argument "wikilink") is the *[value
-type](/value_type "wikilink")* of the resulting [data
-item](/data_item "wikilink").
+The second optional [argument](argument "wikilink") is the *[value
+type](value_type "wikilink")* of the resulting [data
+item](data_item "wikilink").
 
 ## applies to
 
-[data item](/data_item "wikilink") *geometry* and [value
-type](/value_type "wikilink") with Point [value
-type](/value_type "wikilink")
+[data item](data_item "wikilink") *geometry* and [value
+type](value_type "wikilink") with Point [value
+type](value_type "wikilink")
 
 ## since version
 
@@ -32,7 +32,7 @@ type](/value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<dpoint>` district_LatLongGE(DDomain, polygon) := `**`RD2LatLongGE`**`(district_rd, dpoint);`
+[`attribute`](attribute "wikilink")<dpoint>` district_LatLongGE(DDomain, polygon) := `**`RD2LatLongGE`**`(district_rd, dpoint);`
 
 |                         |                                     |                        |
 |-------------------------|-------------------------------------|------------------------|
@@ -45,7 +45,7 @@ type](/value_type "wikilink")
 
 ## see also
 
--   [RD2LatLongWgs84](/RD2LatLongWgs84 "wikilink")
--   [LatLongWgs842RD](/LatLongWgs842RD "wikilink")
--   [RD2LatLongEd50](/RD2LatLongEd50 "wikilink")
--   [RD2LatLong](/RD2LatLong "wikilink")
+-   [RD2LatLongWgs84](RD2LatLongWgs84 "wikilink")
+-   [LatLongWgs842RD](LatLongWgs842RD "wikilink")
+-   [RD2LatLongEd50](RD2LatLongEd50 "wikilink")
+-   [RD2LatLong](RD2LatLong "wikilink")

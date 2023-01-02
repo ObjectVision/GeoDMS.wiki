@@ -1,4 +1,4 @@
-*[Unit functions](/Unit_functions "wikilink") DefaultUnit*
+*[Unit functions](Unit_functions "wikilink") DefaultUnit*
 
 ## syntax
 
@@ -7,10 +7,10 @@
 ## definition
 
 DefaultUnit(valuetype) results in a unit with as [value
-type](/value_type "wikilink") the
+type](value_type "wikilink") the
 **[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))
 *valuetype***
 
 ## example
 
-[`unit`](/unit "wikilink")<string>` unit_str := DefaultUnit('string');`
+[`unit`](unit "wikilink")<string>` unit_str := DefaultUnit('string');`

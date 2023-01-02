@@ -3,7 +3,7 @@ title: Dijkstra obsolete: dijkstra OD
 permalink: /Dijkstra_obsolete:_dijkstra_OD/
 ---
 
-*[Network functions](/Network_functions "wikilink") obsolete: Dijkstra
+*[Network functions](Network_functions "wikilink") obsolete: Dijkstra
 OD*
 
 `Starting from GeoDMS version 7.115, a new set of dijkstra functions replace the ones described below. The documentation of this old versions is still available for backward compatibility, the old function will become obsolete in future versions.`
@@ -44,29 +44,29 @@ destloc_dest_rel,origin_impedance_max*)
 
 with:
 
--   *link_impedance*: a [data item](/data_item "wikilink") with the
-    [impedance](/impedance "wikilink") of the links of a linkset;
--   *link_node1_rel*: a [relation](/relation "wikilink") to the first
+-   *link_impedance*: a [data item](data_item "wikilink") with the
+    [impedance](impedance "wikilink") of the links of a linkset;
+-   *link_node1_rel*: a [relation](relation "wikilink") to the first
     node of a link set;
--   *link_node2_rel*: a [relation](/relation "wikilink") to the last
+-   *link_node2_rel*: a [relation](relation "wikilink") to the last
     node of a link set;
 
 <!-- -->
 
--   *originloc_node_rel*: a [relation](/relation "wikilink") to the
+-   *originloc_node_rel*: a [relation](relation "wikilink") to the
     origin nodes;
--   *originloc_impedance*: start [impedance](/impedance "wikilink") for
+-   *originloc_impedance*: start [impedance](impedance "wikilink") for
     each origin, from the startpoint to the startnode;
--   *originloc_origin_rel*: a [relation](/relation "wikilink") to each
+-   *originloc_origin_rel*: a [relation](relation "wikilink") to each
     origin;
 
 <!-- -->
 
--   *destloc_node*: a [relation](/relation "wikilink") to destination
+-   *destloc_node*: a [relation](relation "wikilink") to destination
     node;
--   *destloc_impedance*: end [impedance](/impedance "wikilink") for each
+-   *destloc_impedance*: end [impedance](impedance "wikilink") for each
     destination, from the endnode to the end point;
--   *destloc_dest_rel*: a [relation](/relation "wikilink") to each
+-   *destloc_dest_rel*: a [relation](relation "wikilink") to each
     destination;
 
 <!-- -->
@@ -81,45 +81,45 @@ origin and destination points) and a linkset (based on the segments in
 an arc set, usually with roads).
 
 These variants of the dijkstra function result in a new [domain
-unit](/domain_unit "wikilink") with a [subitem](/subitem "wikilink")
-called [impedance](/impedance "wikilink"). This
-[subitem](/subitem "wikilink") indicates the impedance from each origin
+unit](domain_unit "wikilink") with a [subitem](subitem "wikilink")
+called [impedance](impedance "wikilink"). This
+[subitem](subitem "wikilink") indicates the impedance from each origin
 point towards each destination point. The [values
-unit](/values_unit "wikilink") is the [values
-unit](/values_unit "wikilink") of the three impedance
-[arguments](/argument "wikilink"). The
-[cardinality](/cardinality "wikilink") of the new [domain
-unit](/domain_unit "wikilink") is the product of the
-[cardinality](/cardinality "wikilink") of the origin and destination
-[domain units](/domain_unit "wikilink").
+unit](values_unit "wikilink") is the [values
+unit](values_unit "wikilink") of the three impedance
+[arguments](argument "wikilink"). The
+[cardinality](cardinality "wikilink") of the new [domain
+unit](domain_unit "wikilink") is the product of the
+[cardinality](cardinality "wikilink") of the origin and destination
+[domain units](domain_unit "wikilink").
 
-The [relations](/relation "wikilink") the to origin(originn_nr) and
-destination(destination_nr) [domains](/domain_unit "wikilink") can be
-configured with the [expressions](/expression "wikilink") presented in
+The [relations](relation "wikilink") the to origin(originn_nr) and
+destination(destination_nr) [domains](domain_unit "wikilink") can be
+configured with the [expressions](expression "wikilink") presented in
 the example.
 
 ## applies to
 
--   [attributes](/attribute "wikilink") *impedance_link*,
+-   [attributes](attribute "wikilink") *impedance_link*,
     *impedance_origin* and *impedance_destination* with float32 or
-    float64 [value type](/value_type "wikilink")
--   [attributes](/attribute "wikilink") *F1*, *F2*, *nr_originnode*,
+    float64 [value type](value_type "wikilink")
+-   [attributes](attribute "wikilink") *F1*, *F2*, *nr_originnode*,
     *nr_destnode*, *indexnumber_origin* and *indexnumber_destination*
-    with uint32 [value type](/value_type "wikilink")
+    with uint32 [value type](value_type "wikilink")
 
 ## conditions
 
-1.  The [domain unit](/domain_unit "wikilink") of
-    [arguments](/argument "wikilink") *impedance_link*, *F1* and *F2*
+1.  The [domain unit](domain_unit "wikilink") of
+    [arguments](argument "wikilink") *impedance_link*, *F1* and *F2*
     must match.
-2.  The [domain unit](/domain_unit "wikilink") of
-    [arguments](/argument "wikilink") *nr_originnode*,
+2.  The [domain unit](domain_unit "wikilink") of
+    [arguments](argument "wikilink") *nr_originnode*,
     *impedance_origin* and *indexnumber_origin* must match.
-3.  The [domain unit](/domain_unit "wikilink") of
-    [arguments](/argument "wikilink") *nr_destnode*,
+3.  The [domain unit](domain_unit "wikilink") of
+    [arguments](argument "wikilink") *nr_destnode*,
     *impedance_destination* and *indexnumber_destination* must match.
-4.  The [values unit](/values_unit "wikilink") of
-    [arguments](/argument "wikilink") *impedance_link*,
+4.  The [values unit](values_unit "wikilink") of
+    [arguments](argument "wikilink") *impedance_link*,
     *impedance_origin* and *impedance_destination* must match.
 
 ## since version
@@ -128,7 +128,7 @@ the example.
 
 ## example
 
-[`unit`](/unit "wikilink")<uint32>` od := `
+[`unit`](unit "wikilink")<uint32>` od := `
 `    `**`dijkstra_od`**`(`
 `        dist, F1, F2`
 `      , nr_OrgNode,  const(0, ODomain, m), id(ODomain)`
@@ -146,8 +146,8 @@ the example.
 `     , network/nr_DestNode`
 `   )`
 `{ `
-`   `[`attribute`](/attribute "wikilink")<ODomain>` originn_nr      := id(OD) / #DDomain;`
-`   `[`attribute`](/attribute "wikilink")<DDomain>` destination_rel := mod(id(OD), #DDomain);`
+`   `[`attribute`](attribute "wikilink")<ODomain>` originn_nr      := id(OD) / #DDomain;`
+`   `[`attribute`](attribute "wikilink")<DDomain>` destination_rel := mod(id(OD), #DDomain);`
 `}`
 
 |         |     |     |

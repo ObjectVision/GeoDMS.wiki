@@ -4,7 +4,7 @@ permalink: /Storage_name/
 ---
 
 *[File, Folder and Read
-functions](/File,_Folder_and_Read_functions "wikilink") storage_name*
+functions](File,_Folder_and_Read_functions "wikilink") storage_name*
 
 ## syntax
 
@@ -13,26 +13,26 @@ functions](/File,_Folder_and_Read_functions "wikilink") storage_name*
 ## definition
 
 storage_name(*item_with_storage*) results in a string
-[parameter](/parameter "wikilink") with the **value of the
-[StorageName](/StorageName "wikilink")
-[property](/property "wikilink")** configured for the
+[parameter](parameter "wikilink") with the **value of the
+[StorageName](StorageName "wikilink")
+[property](property "wikilink")** configured for the
 *item_with_storage*.
 
-[Placeholders](/Folders_and_Placeholders "wikilink") are expanded in the
+[Placeholders](Folders_and_Placeholders "wikilink") are expanded in the
 result.
 
 ## applies to
 
--   [tree item](/tree_item "wikilink") *item_with_storage* with a
+-   [tree item](tree_item "wikilink") *item_with_storage* with a
     configured storage.
 
 ## example
 
-[`attribute`](/attribute "wikilink")<uint8>`  grid_with_testdata (units/grid_testUnit): StorageName = "%projdir%/data/testgrid.asc";  `
-[`parameter`](/parameter "wikilink")<string>` storage_name := `**`storage_name`**`(grid_with_testdata);`
+[`attribute`](attribute "wikilink")<uint8>`  grid_with_testdata (units/grid_testUnit): StorageName = "%projdir%/data/testgrid.asc";  `
+[`parameter`](parameter "wikilink")<string>` storage_name := `**`storage_name`**`(grid_with_testdata);`
 
 *result: storage_name = 'c:/geodms/tst/operator/data/testgrid.asc*'
 
 ## see also
 
--   [PropValue](/PropValue "wikilink")
+-   [PropValue](PropValue "wikilink")

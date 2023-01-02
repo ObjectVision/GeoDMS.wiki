@@ -1,16 +1,16 @@
 The following lemma's require initial discussion.
 
--   [Tiled Domain](/Tiled_Domain "wikilink")
--   [logit regression](/logit_regression "wikilink")
--   [European Geoportals](/European_Geoportals "wikilink")
+-   [Tiled Domain](Tiled_Domain "wikilink")
+-   [logit regression](logit_regression "wikilink")
+-   [European Geoportals](European_Geoportals "wikilink")
 
 # index
 
--   [Land Use Scanner](/Land_Use_Scanner "wikilink")
--   [Vesta](/Vesta "wikilink")
--   [2UP](/2UP "wikilink")
--   [EFDM](/EFDM "wikilink")
--   [FUSION](/FUSION "wikilink")
+-   [Land Use Scanner](Land_Use_Scanner "wikilink")
+-   [Vesta](Vesta "wikilink")
+-   [2UP](2UP "wikilink")
+-   [EFDM](EFDM "wikilink")
+-   [FUSION](FUSION "wikilink")
 
 # MathJaxText
 
@@ -43,5 +43,5 @@ For FileGDB:
 
 # new pages
 
--   [Skinning](/Skinning "wikilink")
--   [config.ini](/config.ini "wikilink")
+-   [Skinning](Skinning "wikilink")
+-   [config.ini](config.ini "wikilink")

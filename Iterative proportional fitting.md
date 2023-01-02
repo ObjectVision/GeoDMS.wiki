@@ -4,9 +4,9 @@ permalink: /Iterative_proportional_fitting/
 ---
 
 Iterative Proportional Fitting (IPF) are
-[disaggregation](/disaggregation "wikilink") methods to obtain doubly
+[disaggregation](disaggregation "wikilink") methods to obtain doubly
 constrained matrix cell values *X*<sub>*i**j*</sub> proportional to a
-given strictly positive interaction measure ([aka](/aka "wikilink")
+given strictly positive interaction measure ([aka](aka "wikilink")
 proxy) *C*<sub>*i**j*</sub> given restrictions on row an column totals
 *T*<sub>*i*.</sub> and *T*<sub>.*j*</sub>.
 
@@ -20,7 +20,7 @@ $a_i := {{T_{i.}} \\over \\sum\\limits_{j}{b_j C_{ij}}}$ and
 $b_j := {{T_{.j}} \\over \\sum\\limits_{i}{a_i C_{ij}}}$
 
 An IPF is used to solve the [Continuous
-Allocation](/Continuous_Allocation "wikilink") of the earlier versions
+Allocation](Continuous_Allocation "wikilink") of the earlier versions
 of the Land Use Scanner by using *e*<sup>*β**s*<sub>*i**j*</sub></sup>
 as proxy.
 
@@ -30,7 +30,7 @@ as proxy.
 -   [Trip Distribution](http://en.wikipedia.org/wiki/Trip_distribution)
     in Transport modelling is often modelled as doubly constrained
     gravity model
--   [Continuous Allocation](/Continuous_Allocation "wikilink") where
+-   [Continuous Allocation](Continuous_Allocation "wikilink") where
     land units are sources and claims for land use are destinations.
 
 # more Links
@@ -42,4 +42,4 @@ as proxy.
     and Piet
     Rietveld](http://www.springerlink.com/content/25ejd7vyu6vbbcej/)
     Article on SpringerLink describing the Continuous Allocation in the
-    [Land Use Scanner](/Land_Use_Scanner "wikilink")
+    [Land Use Scanner](Land_Use_Scanner "wikilink")

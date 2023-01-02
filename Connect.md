@@ -1,6 +1,6 @@
-*[Network functions](/Network_functions "wikilink") connect*
+*[Network functions](Network_functions "wikilink") connect*
 
-[left](/File:Connect_w240.png "wikilink")
+[left](File:Connect_w240.png "wikilink")
 
 ## syntax
 
@@ -13,28 +13,28 @@
 The connect function **connects nearby geometries**. It has two
 variants:
 
-1.  Both [arguments](/argument "wikilink") are single
-    [point](/point "wikilink") [data items](/data_item "wikilink")
+1.  Both [arguments](argument "wikilink") are single
+    [point](point "wikilink") [data items](data_item "wikilink")
     (syntax 1). This variant is used to find the nearest
     *point_dataitem_dest* for each *point_dataitem_org*. The function
-    results in a [relation](/relation "wikilink") for the [domain
-    unit](/domain_unit "wikilink") of *point_dataitem_org* towards the
-    [domain](/domain_unit "wikilink") of *point_geom_dest*.
-2.  The first [argument](/argument "wikilink") is an
-    [arc](/arc "wikilink") or [polygon](/polygon "wikilink"), the second
-    [argument](/argument "wikilink") is a [point](/point "wikilink")
-    [data item](/data_item "wikilink") (syntax 2). The points of
+    results in a [relation](relation "wikilink") for the [domain
+    unit](domain_unit "wikilink") of *point_dataitem_org* towards the
+    [domain](domain_unit "wikilink") of *point_geom_dest*.
+2.  The first [argument](argument "wikilink") is an
+    [arc](arc "wikilink") or [polygon](polygon "wikilink"), the second
+    [argument](argument "wikilink") is a [point](point "wikilink")
+    [data item](data_item "wikilink") (syntax 2). The points of
     *point_dataitem* are connected to the nearest arc/polygon outline of
     the *arc_polygon_dataitem*. Cut points are added as (intermediate)
     points to the arc_polygon_dataitem The functions results in new
-    [domain unit](/domain_unit "wikilink") with:
-    -   a UnionData [subitem](/subitem "wikilink") containing a new
-        [geometry](/geometry "wikilink"), combining the original
+    [domain unit](domain_unit "wikilink") with:
+    -   a UnionData [subitem](subitem "wikilink") containing a new
+        [geometry](geometry "wikilink"), combining the original
         geometry of the *arc_polygon_dataitem* and the new connections
         to the point_dataitem.
-    -   a nr_OrgEntity [subitem](/subitem "wikilink") with a
-        [relation](/relation "wikilink") to the domain of the
-        *arc_polygon_dataitem* ([null](/null "wikilink") for the new
+    -   a nr_OrgEntity [subitem](subitem "wikilink") with a
+        [relation](relation "wikilink") to the domain of the
+        *arc_polygon_dataitem* ([null](null "wikilink") for the new
         connections).
 
 Additionally, an optional maxSqrDist can be specified, with the squares
@@ -44,7 +44,7 @@ to look around.
 The figure illustrates this second variant. The dark green houses
 represent the *point_dataitem*, the light green lines the
 *arc_polygon_dataitem*. The resulting UnionData
-[subitem](/subitem "wikilink") of the connect function is presented with
+[subitem](subitem "wikilink") of the connect function is presented with
 the blue lines.
 
 ## description
@@ -53,17 +53,17 @@ The second variant is often used to build a
 [network](https://mathinsight.org/network_introduction) typology.
 
 If the distance in the precision of the [value
-type](/value_type "wikilink") to the nearest point/arc/polygon is
+type](value_type "wikilink") to the nearest point/arc/polygon is
 similar for multiple features, points are connected to the
 point/arc/polygon with the lowest [index
-number](/index_numbers "wikilink").
+number](index_numbers "wikilink").
 
-In both variants, the first [argument](/argument "wikilink") should
-contain unique [geometries](/geometry "wikilink"). Use the
-[unique](/unique "wikilink") function to make a
-[domain](/domain_unit "wikilink") with unique geometries.
+In both variants, the first [argument](argument "wikilink") should
+contain unique [geometries](geometry "wikilink"). Use the
+[unique](unique "wikilink") function to make a
+[domain](domain_unit "wikilink") with unique geometries.
 
-The [connect_info](/connect_info "wikilink") function is used in the
+The [connect_info](connect_info "wikilink") function is used in the
 second variant to present information on the extra connections, e.g. the
 distance of each connection and the coordinates of the CutPoint on the
 connected arc/polygon.
@@ -72,24 +72,24 @@ connected arc/polygon.
 
 -   data items *point_dataitem_org*, *point_dataitem_dest*,
     *arc_polygon_dataitem* and *point_dataitem* with fpoint or dpoint
-    [value type](/value_type "wikilink")
+    [value type](value_type "wikilink")
 -   data item *arc_polygon_dataitem* with
-    [composition](/composition "wikilink") type arc or polygon. Be
+    [composition](composition "wikilink") type arc or polygon. Be
     aware, if you connect points to polygons, always use a [split
-    polygon](/split_polygon "wikilink") first of the polygon geometry to
+    polygon](split_polygon "wikilink") first of the polygon geometry to
     get rid of the connection lines in polygons between islands and
     lakes.
 
 ## conditions
 
-The [value type](/value_type "wikilink") of all
-[arguments](/argument "wikilink") must match.
+The [value type](value_type "wikilink") of all
+[arguments](argument "wikilink") must match.
 
 ## example
 
 variant 1:
 
-[`attribute`](/attribute "wikilink")` `<destination>` destination_rel  (origin) := `**`connect`**`(destination/geometry, origin/geometry);`
+[`attribute`](attribute "wikilink")` `<destination>` destination_rel  (origin) := `**`connect`**`(destination/geometry, origin/geometry);`
 
 |                  |       |                     |
 |------------------|-------|---------------------|
@@ -114,7 +114,7 @@ variant 1:
 
 variant 2:
 
-[`unit`](/unit "wikilink")<uint32>` location2road := `**`connect`**`(road/geometry, location/geometry);`
+[`unit`](unit "wikilink")<uint32>` location2road := `**`connect`**`(road/geometry, location/geometry);`
 
 |                                                       |
 |-------------------------------------------------------|
@@ -166,8 +166,8 @@ variant 2:
 
 ## see also
 
--   [connect_eq](/connect_eq "wikilink")
--   [connect_ne](/connect_ne "wikilink")
--   [connect_neighbour](/connect_neighbour "wikilink")
--   [connect_info](/connect_info "wikilink")
--   [capacitated_connect](/capacitated_connect "wikilink")
+-   [connect_eq](connect_eq "wikilink")
+-   [connect_ne](connect_ne "wikilink")
+-   [connect_neighbour](connect_neighbour "wikilink")
+-   [connect_info](connect_info "wikilink")
+-   [capacitated_connect](capacitated_connect "wikilink")

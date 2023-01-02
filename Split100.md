@@ -1,5 +1,5 @@
 The transition potential calculation variant Split100 differs from
-[Mnl100](/Mnl100 "wikilink") by the replacement of the Multi Nomimal
+[Mnl100](Mnl100 "wikilink") by the replacement of the Multi Nomimal
 Logit transformation of *S*<sub>*i*</sub>*j* and *N*<sub>*i*</sub>*j**t*
 respectively by a binomial logit transformation .
 
@@ -14,13 +14,13 @@ And furthermore
 *N*<sub>*i**j**t*</sub>, the linear combination of neighbourhood data.
 
 For the rest, all definitions are equal to those for
-[Mnl100](/Mnl100 "wikilink").
+[Mnl100](Mnl100 "wikilink").
 
 Split100 most closely resembles the calculation of transition potentials
 in DynaClue, especially when [Neighbourhood
-Enrichment](/Neighbourhood_Enrichment "wikilink") would be reactivated.
-The definitions of [Mnl100](/Mnl100 "wikilink") and
-[Linear100](/Linear100 "wikilink") more closely reproduce what has been
+Enrichment](Neighbourhood_Enrichment "wikilink") would be reactivated.
+The definitions of [Mnl100](Mnl100 "wikilink") and
+[Linear100](Linear100 "wikilink") more closely reproduce what has been
 estimated by the logistic regressions on suitability factors and
 neighbourhood enrichment or potential.
 

@@ -1,6 +1,6 @@
-Linear100 is a [ModelTraits](/ModelTraits "wikilink") for the
-[EUCS](/EUCS "wikilink") model which is similar to
-[Mnl100](/Mnl100 "wikilink") and [Split100](/Split100 "wikilink") with
+Linear100 is a [ModelTraits](ModelTraits "wikilink") for the
+[EUCS](EUCS "wikilink") model which is similar to
+[Mnl100](Mnl100 "wikilink") and [Split100](Split100 "wikilink") with
 the exception that the SuitabilityData and DynamicNeighbourData are not
 transformed to 0..1 values and are combined directly, using the
 weighting factor *W*<sub>*j*</sub>. All factors (suitability and

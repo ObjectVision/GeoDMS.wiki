@@ -1,4 +1,4 @@
-*[Transcendental functions](/Transcendental_functions "wikilink")
+*[Transcendental functions](Transcendental_functions "wikilink")
 logarithm*
 
 ## syntax
@@ -10,17 +10,17 @@ logarithm*
 log(*a*) is defined as ln(a) or <sup>e</sup>log a ([**natural
 logarithm**](https://en.wikipedia.org/wiki/Natural_logarithm)).
 
-log(*a*) results in [null](/null "wikilink") values for negative or zero
-values of [data item](/data_item "wikilink") *a*.
+log(*a*) results in [null](null "wikilink") values for negative or zero
+values of [data item](data_item "wikilink") *a*.
 
 ## applies to
 
--   [data item](/data_item "wikilink") with float32 or float64 [value
-    type](/value_type "wikilink")
+-   [data item](data_item "wikilink") with float32 or float64 [value
+    type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<float32>` lnA (ADomain) := `**`log`**`(A);`
+[`attribute`](attribute "wikilink")<float32>` lnA (ADomain) := `**`log`**`(A);`
 
 |     |          |         |
 |-----|----------|---------|

@@ -5,7 +5,7 @@ permalink: /Fisher's_Natural_Breaks_Classification_complexity_proof/
 
 An *O*(*k*×*n*×log(*n*)) algorithm is presented here, with proof of its
 validity and complexity, for the
-[classification](/classification "wikilink") of an array of *n* numeric
+[classification](classification "wikilink") of an array of *n* numeric
 values into *k* classes such that the sum of the squared deviations from
 the class means is minimal, known as Fisher's Natural Breaks
 Classification. This algorithm is an improvement of [Jenks' Natural
@@ -328,8 +328,8 @@ following the lines of the latter induction proof it can be shown
 # source code
 
 Source code is part of the [<http://www.objectvision.nl/geodms>
-GeoDms](/http://www.objectvision.nl/geodms_GeoDms "wikilink") and can be
-found [\[->here\<-](/CalcNaturalBreaksCode "wikilink")\] or [in our
+GeoDms](http://www.objectvision.nl/geodms_GeoDms "wikilink") and can be
+found [\[->here\<-](CalcNaturalBreaksCode "wikilink")\] or [in our
 Subversion Repository, look for the function
 ClassifyJenksFisher()](http://svn.objectvision.nl/public/geodms/trunk/clc/dll/src1/CalcClassBreaks.cpp).
 
@@ -340,7 +340,7 @@ Maarten Hilferink, also being the author of this page. © Object Vision
 BV. The work for developing this method has partly been made possible by
 a software development request from the [<http://www.pbl.nl> PBL
 Netherlands Environmental Assessment
-Agency](/http://www.pbl.nl_PBL_Netherlands_Environmental_Assessment_Agency "wikilink").
+Agency](http://www.pbl.nl_PBL_Netherlands_Environmental_Assessment_Agency "wikilink").
 
 # references
 

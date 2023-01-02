@@ -1,2 +1,2 @@
 1.  REDIRECT [Compiling the GeoDMS c++
-    code](/Compiling_the_GeoDMS_c++_code "wikilink")
+    code](Compiling_the_GeoDMS_c++_code "wikilink")

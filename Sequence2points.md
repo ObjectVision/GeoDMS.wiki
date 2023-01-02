@@ -1,4 +1,4 @@
-*[Geometric functions](/Geometric_functions "wikilink") sequence2points*
+*[Geometric functions](Geometric_functions "wikilink") sequence2points*
 
 ## syntax
 
@@ -7,27 +7,27 @@
 ## definition
 
 sequence2points(*arc_polygon_data_item*) results in a new **[domain
-unit](/domain_unit "wikilink") with all points** from the arcs/polygons
+unit](domain_unit "wikilink") with all points** from the arcs/polygons
 of the *arc_polygon_data_item*
 
-The function generates three [subitems](/subitem "wikilink"):
+The function generates three [subitems](subitem "wikilink"):
 
-1.  Point: a [data item](/data_item "wikilink") with the points of all
+1.  Point: a [data item](data_item "wikilink") with the points of all
     arcs/polygons of the *arc_polygon_data_item*
-2.  SequenceNr: a [relation](/relation "wikilink") towards the
-    [domain](/domain_unit "wikilink") of the *arc_polygon_data_item*
-3.  Ordinal: a uint32 [data item](/data_item "wikilink") with the order
+2.  SequenceNr: a [relation](relation "wikilink") towards the
+    [domain](domain_unit "wikilink") of the *arc_polygon_data_item*
+3.  Ordinal: a uint32 [data item](data_item "wikilink") with the order
     of each point in the *arc_polygon_data_item*
 
 ## applies to
 
-[data item](/data_item "wikilink") *arc_polygon_data_item* with fpoint
-or dpoint [value type](/value_type "wikilink") and composition type arc
+[data item](data_item "wikilink") *arc_polygon_data_item* with fpoint
+or dpoint [value type](value_type "wikilink") and composition type arc
 or polygon.
 
 ## example
 
-[`unit`](/unit "wikilink")<uint32>` RoadPointSet := `**`sequence2points`**`(road/geometry);`
+[`unit`](unit "wikilink")<uint32>` RoadPointSet := `**`sequence2points`**`(road/geometry);`
 
 |                                                      |
 |------------------------------------------------------|
@@ -53,5 +53,5 @@ or polygon.
 
 ## see also
 
--   [points2sequence](/points2sequence "wikilink")
--   [arc2segm](/arc2segm "wikilink")
+-   [points2sequence](points2sequence "wikilink")
+-   [arc2segm](arc2segm "wikilink")

@@ -1,4 +1,4 @@
-*[Constant functions](/Constant_functions "wikilink") const*
+*[Constant functions](Constant_functions "wikilink") const*
 
 ## syntax
 
@@ -8,14 +8,14 @@
 ## definition
 
 const(*value*, *domainunit*) or const(*value*, *domainunit*,
-*valuesunit*) results in an [attribute](/attribute "wikilink") with the
-first [argument](/argument "wikilink") ***value* as constant value** for
-each entry of the [*domainunit*](/domain_unit "wikilink") (second
-[argument](/argument "wikilink")).
+*valuesunit*) results in an [attribute](attribute "wikilink") with the
+first [argument](argument "wikilink") ***value* as constant value** for
+each entry of the [*domainunit*](domain_unit "wikilink") (second
+[argument](argument "wikilink")).
 
 The *valuesunit* can be configured with the *value*
-[argument](/argument "wikilink") or explicitly as third
-[argument](/argument "wikilink").
+[argument](argument "wikilink") or explicitly as third
+[argument](argument "wikilink").
 
 ## description
 
@@ -28,24 +28,24 @@ The *valuesunit* can be configured with the *value*
 
 -   [literal](https://en.wikipedia.org/wiki/Literal) *value* with
     Numeric, Point, uint2, uint4, bool or string [value
-    type](/value_type "wikilink")
--   [unit](/unit "wikilink") [domainunit](/domain_unit "wikilink") with
-    [value type](/value_type "wikilink") of group CanBeDomainUnit
--   [unit](/unit "wikilink") [valuesunit](/values_unit "wikilink") with
+    type](value_type "wikilink")
+-   [unit](unit "wikilink") [domainunit](domain_unit "wikilink") with
+    [value type](value_type "wikilink") of group CanBeDomainUnit
+-   [unit](unit "wikilink") [valuesunit](values_unit "wikilink") with
     Numeric, Point, uint2, uint4, bool or string [value
-    type](/value_type "wikilink")
+    type](value_type "wikilink")
 
 ## conditions
 
-The [value type](/value_type "wikilink") of
-[argument](/argument "wikilink") *value* needs to match with the [value
-type](/value_type "wikilink") of the *valuesunit*
-[argument](/argument "wikilink").
+The [value type](value_type "wikilink") of
+[argument](argument "wikilink") *value* needs to match with the [value
+type](value_type "wikilink") of the *valuesunit*
+[argument](argument "wikilink").
 
 ## example
 
-[`attribute`](/attribute "wikilink")<uint8>`  Uint8Att  (ADomain) := `**`const`**`(1b, ADomain);`
-[`attribute`](/attribute "wikilink")<string>` stringAtt (ADomain) := `**`const`**`('const', ADomain, string);`
+[`attribute`](attribute "wikilink")<uint8>`  Uint8Att  (ADomain) := `**`const`**`(1b, ADomain);`
+[`attribute`](attribute "wikilink")<string>` stringAtt (ADomain) := `**`const`**`('const', ADomain, string);`
 
 |              |               |
 |--------------|---------------|

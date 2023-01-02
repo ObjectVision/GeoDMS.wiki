@@ -3,7 +3,7 @@ title: From utf
 permalink: /From_utf/
 ---
 
-*[String functions](/String_functions "wikilink") from_utf*
+*[String functions](String_functions "wikilink") from_utf*
 
 ## syntax
 
@@ -12,7 +12,7 @@ permalink: /From_utf/
 ## definition
 
 from_utf(*string_dataitem*) results in the conversion from string
-[argument](/argument "wikilink") *string_dataitem*, [utf8
+[argument](argument "wikilink") *string_dataitem*, [utf8
 encoded](https://en.wikipedia.org/wiki/UTF-8), to the [basic **ASCII**
 character set (first 128 codes)](https://en.wikipedia.org/wiki/ASCII).
 
@@ -26,12 +26,12 @@ compare addresses in which special characters can be ignored.
 
 ## applies to
 
-[data items](/data_item "wikilink") with string [value
-type](/value_type "wikilink")
+[data items](data_item "wikilink") with string [value
+type](value_type "wikilink")
 
 ## conditions
 
-[argument](/argument "wikilink") *string_dataitem* must be [utf8
+[argument](argument "wikilink") *string_dataitem* must be [utf8
 encoded](https://en.wikipedia.org/wiki/UTF-8) (default).
 
 ## since version
@@ -40,7 +40,7 @@ encoded](https://en.wikipedia.org/wiki/UTF-8) (default).
 
 ## example
 
-[`attribute`](/attribute "wikilink")<string>` from_utf (TextDomain) := `**`from_utf`**`(a);`
+[`attribute`](attribute "wikilink")<string>` from_utf (TextDomain) := `**`from_utf`**`(a);`
 
 <table>
 <tbody>

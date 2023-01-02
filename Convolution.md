@@ -1,13 +1,13 @@
 Disambiguation: see also [Polygon
-Convolution](/Polygon_Convolution "wikilink").
+Convolution](Polygon_Convolution "wikilink").
 
 ## introduction
 
 Convolution (see [wikipedia](http://en.wikipedia.org/wiki/Convolution))
 is used in the GeoDms to calculate a [Neighbourhood
-Potential](/Neighbourhood_Potential "wikilink") using an input grid with
+Potential](Neighbourhood_Potential "wikilink") using an input grid with
 n\*m elements and a kernel of k\*j elements, see the description of the
-[Potential](/Potential "wikilink") Operator
+[Potential](Potential "wikilink") Operator
 
 The GeoDms utilizes the IPP 7.0 library convolution functions
 ippsConv_16s_Sfs, ippsConv_32f, ippsConv_64f in the OperPot.cpp code

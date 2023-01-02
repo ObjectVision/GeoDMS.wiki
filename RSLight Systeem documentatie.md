@@ -14,7 +14,7 @@ model, dat in ontwikkeling is tussen 2021 en 2022.
 In deze container worden enkel ReadOnly bron bestanden ingelezen.
 
 Voor verdere uitwijding over de onderdelen hierin, ga verder naar het
-hoofd artikel [SourceData](/RSLight:SourceData "wikilink").
+hoofd artikel [SourceData](RSLight:SourceData "wikilink").
 
 ## PrivData
 

@@ -5,13 +5,13 @@ permalink: /Subversion_server_access/
 
 ## server
 
-Several [GeoDMS](/GeoDMS "wikilink") projects are maintained at
+Several [GeoDMS](GeoDMS "wikilink") projects are maintained at
 subversion servers. Contact us if you like to make us of this service
 for your project.
 
 ## client tools
 
-You can download the [GeoDMS](/GeoDMS "wikilink") sourcecode using a
+You can download the [GeoDMS](GeoDMS "wikilink") sourcecode using a
 subversion client, for example:
 [TortoiseSvn](http://tortoisesvn.tigris.org/).
 
@@ -25,7 +25,7 @@ configure the url of the project at the Subversion server in the
 textbox: *<span><u>U</u></span>RL of repositry*, as shown in the next
 example:
 
-[svn_dialogI](/Image:svn_dialogI.jpg "wikilink")
+[svn_dialogI](Image:svn_dialogI.jpg "wikilink")
 
 Click OK to download the project in the Checkout directory.
 

@@ -3,13 +3,13 @@ title: Networks processing example
 permalink: /Networks_processing_example/
 ---
 
-*[Configuration examples](/Configuration_examples "wikilink") Network
+*[Configuration examples](Configuration_examples "wikilink") Network
 processing*
 
 ## introduction
 
 This script presents an example on how to build a network topology from
-an [arc](/arc "wikilink") set of roads and a set of origin and
+an [arc](arc "wikilink") set of roads and a set of origin and
 destinations points.
 
 ## download
@@ -23,7 +23,7 @@ destinations points.
 
 ## functions
 
--   [connect](/connect "wikilink")
--   [dijkstra](/Dijkstra_general "wikilink")
--   [arc2segm](/arc2segm "wikilink")
--   [connected_parts](/connected_parts "wikilink")
+-   [connect](connect "wikilink")
+-   [dijkstra](Dijkstra_general "wikilink")
+-   [arc2segm](arc2segm "wikilink")
+-   [connected_parts](connected_parts "wikilink")

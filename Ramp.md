@@ -1,4 +1,4 @@
-*[Rescale functions](/Rescale_functions "wikilink") ramp*
+*[Rescale functions](Rescale_functions "wikilink") ramp*
 
 ## syntax
 
@@ -7,18 +7,18 @@
 ## definition
 
 ramp(*startvalue*, *endvalue*, *domainunit*) **ramps values**, starting
-with the *startvalue* [argument](/argument "wikilink") and ending with
-the *endvalue* [argument](/argument "wikilink").
+with the *startvalue* [argument](argument "wikilink") and ending with
+the *endvalue* [argument](argument "wikilink").
 
 The number of values is defined by the
-[cardinality](/cardinality "wikilink") of the
-[*domainunit*](/domain_unit "wikilink")
-[argument](/argument "wikilink").
+[cardinality](cardinality "wikilink") of the
+[*domainunit*](domain_unit "wikilink")
+[argument](argument "wikilink").
 
 ## applies to
 
-unit [*domainunit*](/domain_unit "wikilink") with [value
-type](/value_type "wikilink") from group CanBeDomainUnit
+unit [*domainunit*](domain_unit "wikilink") with [value
+type](value_type "wikilink") from group CanBeDomainUnit
 
 ## since version
 
@@ -43,4 +43,4 @@ type](/value_type "wikilink") from group CanBeDomainUnit
 
 ## see also
 
--   [ramp_open](/ramp_open "wikilink")
+-   [ramp_open](ramp_open "wikilink")

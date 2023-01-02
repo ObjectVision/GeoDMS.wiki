@@ -2,7 +2,7 @@
 
 Model description of proposed
 [<https://forestwiki.jrc.ec.europa.eu/efdm/index.php/Main_Page>
-EFDM](/https://forestwiki.jrc.ec.europa.eu/efdm/index.php/Main_Page_EFDM "wikilink")
+EFDM](https://forestwiki.jrc.ec.europa.eu/efdm/index.php/Main_Page_EFDM "wikilink")
 extensions.
 
 Included are:
@@ -47,13 +47,13 @@ A symbol $\\sideset{_{t}^{f}}{_{a}^{b}}X$ indicates a set of tables or
 matrices
 [<http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each>
 for
-each](/http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each_for_each "wikilink")
+each](http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each_for_each "wikilink")
 *f* with *a* indicating the set of rows and *b* indicating the set of
 columns or values indicating a (probabilistic) mapping from the set of
 *a*'s to the set of *b*'s, defined in a script that is instantiated
 [<http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each>
 for
-each](/http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each_for_each "wikilink")
+each](http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each_for_each "wikilink")
 *t*. Although Region *r* is mostly used as upper-left index, in the
 implementation it might become part of the lower-right indices, thus
 part of the rowset definitions.
@@ -74,8 +74,8 @@ Input:
     \[q\]
 
 For each *a* and *t* use [Iterative proportional
-fitting](/Iterative_proportional_fitting "wikilink") or [Continuous
-Allocation](/Continuous_Allocation "wikilink") to find balancing factors
+fitting](Iterative_proportional_fitting "wikilink") or [Continuous
+Allocation](Continuous_Allocation "wikilink") to find balancing factors
 $\\sideset{_t^{s}}{^a}\\lambda$ such that
 $\\forall c: \\sum\\limits_{rasvg} \\sideset{^{rs}}{_{vg}^{ca}}H \\cdot \\sideset{_t^{rs}}{_{vg}^a}B \\cdot \\sideset{_t^{rs}}{_{vg}}X = \\sideset{_t}{^c}D$
 
@@ -112,7 +112,7 @@ It is a precondition that
 $\\forall r, s, v, g: \\sum\\limits_{i} R_i^r \\cdot \\sideset{_0}{_i^{svg}}Y = \\sideset{_0^{rs}}{_{vg}}X$
 
 For each t, r, s, v, and g use [Discrete
-Allocation](/Discrete_Allocation "wikilink") to disaggregate the
+Allocation](Discrete_Allocation "wikilink") to disaggregate the
 regional amount of activities resulting in an Activity incidence map
 $\\sideset{_t}{_i^{a}}M$ that maximizes total Suitability
 $\\sum\\limits_{ia} \\sideset{^a}{_i}S \\cdot \\sideset{_t}{_i^{a}}M$

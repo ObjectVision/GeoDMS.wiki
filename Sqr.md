@@ -1,4 +1,4 @@
-*[Arithmetic functions](/Arithmetic_functions "wikilink") square number
+*[Arithmetic functions](Arithmetic_functions "wikilink") square number
 (a<sup>2</sup>)*
 
 ## syntax
@@ -9,16 +9,16 @@
 
 sqr(*a*) results in the [**square
 number**](https://en.wikipedia.org/wiki/Square_number) of the values of
-[data item](/data_item "wikilink") *a*, synonym for *a*<sup>2</sup>.
+[data item](data_item "wikilink") *a*, synonym for *a*<sup>2</sup>.
 
 ## applies to
 
-[Data item](/data_item "wikilink") or [unit](/unit "wikilink") with
-Numeric [value type](/value_type "wikilink")
+[Data item](data_item "wikilink") or [unit](unit "wikilink") with
+Numeric [value type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<float32>` sqrA (ADomain) := `**`sqr`**`(A);`
+[`attribute`](attribute "wikilink")<float32>` sqrA (ADomain) := `**`sqr`**`(A);`
 
 |     |            |          |
 |-----|------------|----------|

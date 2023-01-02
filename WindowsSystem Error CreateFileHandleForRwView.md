@@ -5,9 +5,9 @@ title: WindowsSystem Error: CreateFileHandleForRwView, Errorcode 32...
 If another instance of the GeoDMS (GUI or batch) for the same project is
 already running, an error like the following is generated:
 
-[<File:geodms_know_issue_running_instance.png>](/File:geodms_know_issue_running_instance.png "wikilink")
+[<File:geodms_know_issue_running_instance.png>](File:geodms_know_issue_running_instance.png "wikilink")
 
-The running instance locks the [CalcCache](/CalcCache "wikilink"), this
+The running instance locks the [CalcCache](CalcCache "wikilink"), this
 locking results in the presented error.
 
 ## solution

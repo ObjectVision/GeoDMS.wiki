@@ -3,7 +3,7 @@ title: Combine data
 permalink: /Combine_data/
 ---
 
-*[Relational functions](/Relational_functions "wikilink") combine_data*
+*[Relational functions](Relational_functions "wikilink") combine_data*
 
 ## syntax
 
@@ -12,37 +12,37 @@ permalink: /Combine_data/
 ## definition
 
 combine_data(*combined_domain*, *a_rel*, *b_rel*) results in an
-[attribute](/attribute "wikilink") with [index
-numbers](/index_numbers "wikilink") to the *combined_domain*
-[argument](/argument "wikilink"), **combining the values of [data
-items](/data_item "wikilink") *a_rel*, and *b_rel*.**
+[attribute](attribute "wikilink") with [index
+numbers](index_numbers "wikilink") to the *combined_domain*
+[argument](argument "wikilink"), **combining the values of [data
+items](data_item "wikilink") *a_rel*, and *b_rel*.**
 
 ## description
 
-The first [argument](/argument "wikilink") *combined_domain* is usually
-made with a [combine](/combine "wikilink") or combine_unit function.
+The first [argument](argument "wikilink") *combined_domain* is usually
+made with a [combine](combine "wikilink") or combine_unit function.
 
 The combine_data function results in an
-[attribute](/attribute "wikilink") with an index to *combined_domain*
+[attribute](attribute "wikilink") with an index to *combined_domain*
 for each element of the domain of *a_rel* and *b_rel* by as [values
-unit](/values_unit "wikilink") the first
-[argument](/argument "wikilink") of the function (*domainunit*) and as
-[domain unit](/domain_unit "wikilink") the [domain
-unit](/domain_unit "wikilink") of [data items](/data_item "wikilink")
+unit](values_unit "wikilink") the first
+[argument](argument "wikilink") of the function (*domainunit*) and as
+[domain unit](domain_unit "wikilink") the [domain
+unit](domain_unit "wikilink") of [data items](data_item "wikilink")
 *a*, *b*, .. *n*.
 
 ## applies to
 
--   [unit](/unit "wikilink") *combined_domain* with [value
-    type](/value_type "wikilink") from the group CanBeDomainUnit.
+-   [unit](unit "wikilink") *combined_domain* with [value
+    type](value_type "wikilink") from the group CanBeDomainUnit.
 -   attributes *a_rel*, *b_rel* with [value
-    type](/value_type "wikilink") from group CanBeDomainUnit.
+    type](value_type "wikilink") from group CanBeDomainUnit.
 
 ## conditions
 
--   The [domain units](/domain_unit "wikilink") of the [data
-    items](/data_item "wikilink") *a_rel* and *b_rel* must match (or be
-    all [void](/void "wikilink")).
+-   The [domain units](domain_unit "wikilink") of the [data
+    items](data_item "wikilink") *a_rel* and *b_rel* must match (or be
+    all [void](void "wikilink")).
 -   values unit of *b_rel* must match the 2<sup>nd</sup> argument of the
     *combine* or *combine_unit* with which the combined_domain has been
     defined.
@@ -63,9 +63,9 @@ When 3 (or more ) indices need to be combined, chain them:
 
 ## example
 
-[`unit`](/unit "wikilink")<uint32>` NHCityYear := combine(NHCity, YearDomain);`
+[`unit`](unit "wikilink")<uint32>` NHCityYear := combine(NHCity, YearDomain);`
 
-[`attribute`](/attribute "wikilink")<NHCityYear>` NHCityYear_rel (Adomain) := `**`combine_data`**`(NHCityYear, NHCity_rel, YearDomain_rel);`
+[`attribute`](attribute "wikilink")<NHCityYear>` NHCityYear_rel (Adomain) := `**`combine_data`**`(NHCityYear, NHCity_rel, YearDomain_rel);`
 
 |            |                |           |      |                    |
 |------------|----------------|-----------|------|--------------------|
@@ -110,4 +110,4 @@ When 3 (or more ) indices need to be combined, chain them:
 ## see also
 
 full configuration example: [Overlay versus
-Combine_data](/Overlay_versus_Combine_data "wikilink")
+Combine_data](Overlay_versus_Combine_data "wikilink")

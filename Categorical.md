@@ -4,19 +4,19 @@ Categorical data represent characteristics such as a person's gender,
 municipality or political party. Often numeric values are used to
 represent categories (such as 1 for male 2 for female).
 
-Categorical data in the [GeoDMS](/GeoDMS "wikilink") is represented by
-[values units](/values_unit "wikilink") with the following
+Categorical data in the [GeoDMS](GeoDMS "wikilink") is represented by
+[values units](values_unit "wikilink") with the following
 characteristics:
 
--   [values type](/Value_Type "wikilink") is used for categorical data.
+-   [values type](Value_Type "wikilink") is used for categorical data.
     If the number of categories exceeds 256, a uint16/32 [values
-    type](/Value_Type "wikilink") can be used. The [values
-    type](/Value_Type "wikilink") uint4/uint2 can also be used for
+    type](Value_Type "wikilink") can be used. The [values
+    type](Value_Type "wikilink") uint4/uint2 can also be used for
     categories with maximum 16 or 4 options, but not all functions in
-    the [GeoDMS](/GeoDMS "wikilink") work on data items with these
-    [values types](/Value_Type "wikilink").
--   [metric](/metric "wikilink"): Categorical data items in the
-    [GeoDMS](/GeoDMS "wikilink") are usually configured without metric.
+    the [GeoDMS](GeoDMS "wikilink") work on data items with these
+    [values types](Value_Type "wikilink").
+-   [metric](metric "wikilink"): Categorical data items in the
+    [GeoDMS](GeoDMS "wikilink") are usually configured without metric.
 
 Two types of categorical data are distinguished:
 

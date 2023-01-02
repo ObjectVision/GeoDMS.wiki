@@ -1,5 +1,5 @@
-The [GeoDMS GUI](/GeoDMS_GUI "wikilink") and
-[GeoDMSRun](/GeoDMSRun "wikilink") maintain a status word with binary
+The [GeoDMS GUI](GeoDMS_GUI "wikilink") and
+[GeoDMSRun](GeoDMSRun "wikilink") maintain a status word with binary
 flags, which is read from registry key @@@ and saved to that key by the
 GUI when editing Tools -> Options.
 
@@ -36,7 +36,7 @@ Multi Tasking:
 -   **2**: Multi Tasking flag for Multiple operations simultaneously
 -   **3**: Pipelined Tile operations
 
-Note that: for [GeoDMSRun](/GeoDMSRun "wikilink") only the Multi Tasking
+Note that: for [GeoDMSRun](GeoDMSRun "wikilink") only the Multi Tasking
 flags are relevant
 
 StatusFlags need to be placed after the name of the executable and the
@@ -47,5 +47,5 @@ SatusFlags selves can be configured in any order.
 
 `"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" `**`/S1`` ``/S2`**` "C:\svn\GeoDMS\dev\webgen\cfg\dms.dms" /Results/pages`
 
-runs the [GeoDMSRun](/GeoDMSRun "wikilink") with Multi Tasking flags 1
+runs the [GeoDMSRun](GeoDMSRun "wikilink") with Multi Tasking flags 1
 and 2 set

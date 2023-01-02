@@ -1,4 +1,4 @@
-*[Ordering functions](/Ordering_functions "wikilink") reverse*
+*[Ordering functions](Ordering_functions "wikilink") reverse*
 
 ## syntax
 
@@ -7,21 +7,21 @@ reverse(*a*)
 ## definition
 
 reverse(a) reverses the sequence of the values of
-[attribute](/attribute "wikilink") *a*. The function results in a new
-[attribute](/attribute "wikilink") with the same
-[values](/values_unit "wikilink") and [domain
-unit](/domain_unit "wikilink") as [attribute](/attribute "wikilink") *a*
-and with the values of [attribute](/attribute "wikilink") *a* in
+[attribute](attribute "wikilink") *a*. The function results in a new
+[attribute](attribute "wikilink") with the same
+[values](values_unit "wikilink") and [domain
+unit](domain_unit "wikilink") as [attribute](attribute "wikilink") *a*
+and with the values of [attribute](attribute "wikilink") *a* in
 reversed order.
 
 ## applies to
 
-[attributes](/attribute "wikilink") with Numeric, Point or bool [value
-type](/value_type "wikilink")
+[attributes](attribute "wikilink") with Numeric, Point or bool [value
+type](value_type "wikilink")
 
 ## example
 
-[`attribute`](/attribute "wikilink")<float32>` reverseA (ADomain) := `**`reverse`**`(A);`
+[`attribute`](attribute "wikilink")<float32>` reverseA (ADomain) := `**`reverse`**`(A);`
 
 |      |          |              |
 |------|----------|--------------|
@@ -41,5 +41,5 @@ type](/value_type "wikilink")
 
 ## see also
 
--   [sort](/sort "wikilink")
--   [sort str](/sort_str "wikilink")
+-   [sort](sort "wikilink")
+-   [sort str](sort_str "wikilink")

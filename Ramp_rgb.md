@@ -3,7 +3,7 @@ title: Ramp rgb
 permalink: /Ramp_rgb/
 ---
 
-*[Rescale functions](/Rescale_functions "wikilink") ramp_rgb*
+*[Rescale functions](Rescale_functions "wikilink") ramp_rgb*
 
 ## syntax
 
@@ -12,19 +12,19 @@ permalink: /Ramp_rgb/
 ## definition
 
 ramp_rgb(*startvalue*, *endvalue*, *domainunit*) **ramps rgb values**,
-starting with the *startvalue* [argument](/argument "wikilink") and
-ending with the *endvalue* [argument](/argument "wikilink").
+starting with the *startvalue* [argument](argument "wikilink") and
+ending with the *endvalue* [argument](argument "wikilink").
 
 The number of values is defined by the
-[cardinality](/cardinality "wikilink") of the
-[domainunit](/domain_unit "wikilink") [argument](/argument "wikilink").
+[cardinality](cardinality "wikilink") of the
+[domainunit](domain_unit "wikilink") [argument](argument "wikilink").
 
 ## applies to
 
--   [parameters](/parameter "wikilink") *startvalue* and *endvalue* with
-    [value type](/value_type "wikilink") uint32 (often configured with
-    the [rgb](/rgb "wikilink") function)
--   unit *domainunit* with [value type](/value_type "wikilink") from
+-   [parameters](parameter "wikilink") *startvalue* and *endvalue* with
+    [value type](value_type "wikilink") uint32 (often configured with
+    the [rgb](rgb "wikilink") function)
+-   unit *domainunit* with [value type](value_type "wikilink") from
     group CanBeDomainUnit
 
 ## since version
@@ -50,4 +50,4 @@ The number of values is defined by the
 
 ## see also
 
--   [ramp](/ramp "wikilink")
+-   [ramp](ramp "wikilink")

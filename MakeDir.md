@@ -1,5 +1,5 @@
 *[File, Folder and Read
-functions](/File,_Folder_and_Read_functions "wikilink") MakeDir(ectory)*
+functions](File,_Folder_and_Read_functions "wikilink") MakeDir(ectory)*
 
 ## syntax
 
@@ -12,17 +12,17 @@ MakeDir(*target_foldername*) **creates a new folder**
 
 ## description
 
-In the [GeoDMS](/GeoDMS "wikilink") use forward slashes(/) in path names
+In the [GeoDMS](GeoDMS "wikilink") use forward slashes(/) in path names
 in stead of backward slashes.
 
 ## applies to
 
-[data item](/data_item "wikilink") or
+[data item](data_item "wikilink") or
 [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))
-*target_foldername* with string [value type](/value_type "wikilink")
+*target_foldername* with string [value type](value_type "wikilink")
 
 ## example
 
-[`parameter`](/parameter "wikilink")<string>` MakeDir := `**`MakeDir`**`('c:/tmp');`
+[`parameter`](parameter "wikilink")<string>` MakeDir := `**`MakeDir`**`('c:/tmp');`
 
 *result: updating this parameter creates a new folder: c:\\tmp.*

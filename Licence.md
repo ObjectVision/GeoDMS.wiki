@@ -2,7 +2,7 @@
 
 Object Vision BV provides you with a non-exclusive license to use, copy,
 and modify the GeoDMS software under [GNU-GPL version 2 license
-conditions](/GNU-GPL_version_2_license_conditions "wikilink"). These
+conditions](GNU-GPL_version_2_license_conditions "wikilink"). These
 conditions imply that you and third parties are allowed to use, copy,
 and modify the system provided that:
 

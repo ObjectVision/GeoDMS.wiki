@@ -1,7 +1,7 @@
 The Source property is optional and can be used for descriptive
 information on the source, e.g. about copyrights.
 
-The [GeoDMS](/GeoDMS "wikilink") keeps track of all source data used in
+The [GeoDMS](GeoDMS "wikilink") keeps track of all source data used in
 a model calculation.
 
 The configured source descriptions for each source and derived item can

@@ -5,15 +5,15 @@ permalink: /FUSION/
 
 FUSION is a set of spatially explicit model components to integrate
 [<https://en.wikipedia.org/wiki/CBM-CFS3>
-CBM](/https://en.wikipedia.org/wiki/CBM-CFS3_CBM "wikilink"),
+CBM](https://en.wikipedia.org/wiki/CBM-CFS3_CBM "wikilink"),
 [<https://ec.europa.eu/jrc/en/publication/global-forest-trade-model-gftm>
-GFTM](/https://ec.europa.eu/jrc/en/publication/global-forest-trade-model-gftm_GFTM "wikilink"),
+GFTM](https://ec.europa.eu/jrc/en/publication/global-forest-trade-model-gftm_GFTM "wikilink"),
 (projected) Land Use, and a harvest cost calculations for the purpose of
 integrated modelling to assess forestry biomass feedstock availability.
 This page describes the components of Fusion as mappings of input
 datasets to resulting datasets. Each dataset is described as a mapping
 from a set of indices to a set of attributes, which can also be indices.
-Fusion is implemented in the [GeoDMS](/GeoDMS "wikilink").
+Fusion is implemented in the [GeoDMS](GeoDMS "wikilink").
 
 # indices
 

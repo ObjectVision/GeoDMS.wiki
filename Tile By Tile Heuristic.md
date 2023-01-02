@@ -6,19 +6,19 @@ permalink: /Tile_By_Tile_Heuristic/
 # introduction
 
 The Tile by Tile Heuristic is a heuristic for the [Discrete
-Allocation](/Discrete_Allocation "wikilink"), implemented by the
-[Function:discrete alloc](/Function:discrete_alloc "wikilink") for
+Allocation](Discrete_Allocation "wikilink"), implemented by the
+[Function:discrete alloc](Function:discrete_alloc "wikilink") for
 processing large allocation problems, larger than what can fit into the
 Virtual Address Space of a 32-bit process.
 
 The discrete_alloc function supports the domain of the suitabilityMaps
-and atomicRegionMap to be tiled ([aka](/aka "wikilink") segmented) by
+and atomicRegionMap to be tiled ([aka](aka "wikilink") segmented) by
 processing subsets of subsequent tiles as scaled versions of the total
 allocation where the allocations of the tiles before the current are
 frozen. So the processing of each tile only considers alternatives for
 UpdateSplitterDown within that tile. This starts with only the first
-tile ([aka](/aka "wikilink") tile 0), then the second tile
-([aka](/aka "wikilink") tile 1) with claims scaled to the number of land
+tile ([aka](aka "wikilink") tile 0), then the second tile
+([aka](aka "wikilink") tile 1) with claims scaled to the number of land
 units of both tiles minus what has already been allocated in the first
 tile, etc.
 
@@ -33,7 +33,7 @@ accessible.
 After processing a tile, the heaps for all facets are cleared to make
 space for allocation alternatives of the next tile.
 
-The shadow_prices ([aka](/aka "wikilink") spitter) that result from
+The shadow_prices ([aka](aka "wikilink") spitter) that result from
 allocating the scaled claims to a tile are used as starting point for a
 next tile since the random perputation of the land units among tiles
 guarantee that scaled versions of the allocation result in reasonable
@@ -41,7 +41,7 @@ guarantee that scaled versions of the allocation result in reasonable
 
 With an unfortunate permutation of the domain, this can result in
 choices in the first tile(s) that are not optimal or even results in an
-[Infeasible Solution](/Infeasible_Solution "wikilink") when taking the
+[Infeasible Solution](Infeasible_Solution "wikilink") when taking the
 alternatives of later tiles into account.
 
 # expected error
@@ -49,10 +49,10 @@ alternatives of later tiles into account.
 To quantify the possible deviation from a perfect (feasible+optimal)
 allocation, lets assume there are:
 
--   N [Land Units](/Land_Unit "wikilink") which is assumed to be a
+-   N [Land Units](Land_Unit "wikilink") which is assumed to be a
     multiple of
--   T [Tiles](/Tile "wikilink")
--   2 [Land Use Types](/Land_Use_Type "wikilink"): urban and other
+-   T [Tiles](Tile "wikilink")
+-   2 [Land Use Types](Land_Use_Type "wikilink"): urban and other
 -   1 Claim Region
 -   1 Strict Equality claim for urban of U land units (and therefore N-U
     for other).
@@ -63,7 +63,7 @@ land use
 
 Note that there is 1 Urban facet facing land units with a comparative
 advantage of other land use (in the generalized case of k [Land Use
-Types](/Land_Use_Type "wikilink") there are (k-1) of such Urban facets
+Types](Land_Use_Type "wikilink") there are (k-1) of such Urban facets
 and k\*(k-1) facets in total, more if there are more than 1 claim
 regions).
 
@@ -74,8 +74,8 @@ binding) and Lambda_u is chosen as such that there are exactly U land
 units with S_iu+Lambda_u \> S_io.
 
 Now let's consider the scaled allocation of the first tile with n := (N
-/ T) [Land Units](/Land_Unit "wikilink") and a scaled claim for urban
-[Land Use](/Land_Use "wikilink") of (U / T).
+/ T) [Land Units](Land_Unit "wikilink") and a scaled claim for urban
+[Land Use](Land_Use "wikilink") of (U / T).
 
 Take <ins>*X*</ins> as the stochastic number of land units in the first
 tile that should be allocated to Urban, which is equal to taking n times
