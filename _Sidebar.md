@@ -11,7 +11,7 @@
   * [[Configuration File Editor|Configuration_File_Editor]]
 - [[User Guide|User Guide]]
 - [[How To Model|How To Model]]
-- [[Value Type|Value Types]]
+- [[Value Type|Value type]]
 - [[Configuration examples|Configuration examples]]
 - [[Known Issues|Known Issues]]
 - [[Operators and functions|Operators and functions]]
