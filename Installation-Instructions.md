@@ -36,12 +36,12 @@ Telling MS Windows what to do and not to do with SourceData and LocalData can ma
 
 MsMpEng.exe and other virus protection programs are known to scan intermediate data files stored in LocalData and therewith spending more CPU time than the GeoDMS that produced them and sometimes even cause data-missing errors by quarantaining data files during a calculation process.
 
-SouceData, such as C:\\SourceData
+SouceData, such as _C:\SourceData_
 
 -   Activate Disk Compression by View Folder Properties->Advanced Attributes and check "Compress contents to save disk space".
 -   Disable Indexing service by View Folder Properties->Advanced Attributes and clear "Allow files in this folder to have contents indexed ... "
 
-LocalData folders, such as C:\\LocalData
+LocalData folders, such as _C:\LocalData_
 
 -   Exclude from Indexing service(s): View Folder Properties->Advanced Attributes and clear "Allow files in this folder to have contents indexed ... "
 
