@@ -2,8 +2,8 @@
 
 [[Home]]
 
-- ## [[Software|Software]]
-- # [[User Guide|User Guide]]
+- ### [[Software|Software]]
+- ### [[User Guide|User Guide]]
 - ### [[How To Model|How To Model]]
 - [[Value Type|Value Types]]
 - [[Configuration examples|Configuration examples]]
