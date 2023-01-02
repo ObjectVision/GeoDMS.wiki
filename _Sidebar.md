@@ -2,9 +2,7 @@
 
 [[Home]]
 
-- ### [[Software|Software]]
-- ### [[User Guide|User Guide]]
-- ### [[How To Model|How To Model]]
+- ### [[Software|Software]]- ### [[User Guide|User Guide]]- ### [[How To Model|How To Model]]
 - [[Value Type|Value Types]]
 - [[Configuration examples|Configuration examples]]
 - [[Known Issues|Known Issues]]
