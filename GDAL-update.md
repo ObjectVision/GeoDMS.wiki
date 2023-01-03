@@ -194,14 +194,14 @@ container MultiLayerDataset
        attribute&lt;point&gt;  id       := id(.);
     }
 
-    unit<uint32> arc
+    unit&lt;uint32&gt; arc
     {
        attribute&lt;dpoint&gt; geometry (arc) := EsriShape/Arc/ArcSet/geometry;
        attribute&lt;string&gt; name     := EsriShape/Arc/ArcSet/name;
        attribute&lt;arc&gt;    id       := id(.);
     }
 
-    unit<uint32> polygon
+    unit&lt;uint32&gt; polygon
     {
        attribute&lt;dpoint&gt;  geometry (polygon) := EsriShape/Polygon/PolygonSet/geometry;
        attribute&lt;string&gt;  name     := EsriShape/Polygon/PolygonSet/name;
@@ -213,7 +213,7 @@ container MultiLayerDataset
 And lastly writing a unit as a single layer is also supported:
 
 <pre>
-unit&gt;uint32&lt; point := EsriShape/Point/PointSet 
+unit&lt;uint32&gt; point := EsriShape/Point/PointSet 
 , StorageName     = "%localDataProjDir%/regr_results/test.gpkg"
 , StorageType     = "gdalwrite.vect"
 , StorageReadOnly = "False"
