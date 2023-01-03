@@ -12,11 +12,11 @@ Configuration files always use the [extension](https://en.wikipedia.org/wiki/Fil
 
 In a configuration file can be configured:
 
--   which [[unit]]s are in use
--   which [[classifications schemes]] are in use
--   which source data is read
+-   which [[units|unit]] are in use
+-   which [[classifications scheme|classifications schemes]] are in use
+-   which source data is read 
 -   which calculations are made
--   how data is visaulised with [[visualisation styles]]
+-   how data is visualised with [[visualisation styles|visualisation style]]
 -   how data is exported with [[export]] settings
 
 
