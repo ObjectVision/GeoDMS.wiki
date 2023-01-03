@@ -36,13 +36,9 @@ For small data items like case [[parameters|parameter]] or class boundaries/labe
 }
 </pre>
 
-Since version 7.199, is it also possible to configure data in such a way for domains with 0 entries, see next example:
+_Since version 7.199, is it also possible to configure data in such a way for domains with 0 entries, see [[Empty domain]]:_
 
-[`unit`](unit "wikilink")<uint32>` empty_domain : nrofrows = 0 `
-`{`
-`    `[`attribute`](attribute "wikilink")<uint32>` int_data            : [ ];`
-`    `[`attribute`](attribute "wikilink")<dpoint>` poly_data_OK (poly) : [ ];`
-`}`
+
 
 Primary data for [data items](data_item "wikilink") is configured
 between square brackets \[ \], comma separated. String values need to be
