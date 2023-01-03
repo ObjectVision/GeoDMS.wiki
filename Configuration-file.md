@@ -36,57 +36,38 @@ For small data items like case [[parameters|parameter]] or class boundaries/labe
 }
 </pre>
 
-_Since version 7.199, is it also possible to configure data in such a way for domains with 0 entries, see [[Empty domain]]:_
+_Since version 7.199, is it also possible to configure data in such a way for domains with 0 entries, see [[empty domain]]_
 
+Primary data for [[data items|data_item]] is configured between square brackets [], comma separated. String values need to be single quoted. Configure a value for each entry of the domain unit.
 
+### tabular data
 
-Primary data for [data items](data_item "wikilink") is configured
-between square brackets \[ \], comma separated. String values need to be
-single quoted. Configure a value for each entry of the [domain
-unit](domain_unit "wikilink").
+Configuring attribute values as in the earlier example is not so user-friendly for tabular data with multiple attributes. With the following configuration example, primary data can be stored in a configuration file and be edited as a table:
 
-## tabular data
+<pre>
+unit&lt;uint32> supermarket: NrOfRows = 3
+{
+    parameter&lt;uint32&gt; nrAttr := 5;
+    unit&lt;uint32&gt; elem := range(uint32, 0, nrAttr *#supermarkt) // domain of all cells in a table`
+    {
+        attribute&lt;string&gt; values: [
+        // 'name'      ,'street'           ,'housenr' ,'zipcode'  ,'place'
+           'Plusmarkt' ,'Amerikaplein'     , '2'      ,'6269DA'   ,'Margraten',
+          ,'Lidl'      ,'Wilhelminastraat' ,'63'      ,'6245AV'   ,'Eijsden',
+          ,'Spar'      ,'Dalestraat'       ,'23'      ,'6262NP'   ,'Banholt'
+        ];
+    }
+    attribute&lt;.&gt; id := id(.);
 
-Configuring [attribute](attribute "wikilink") values as in the earlier
-example is not so user-friendly for tabular data with multiple
-[attributes](attribute "wikilink"). With the following configuration
-example, primary data can be stored in a configuration file and be
-edited as a table:
+    attribute&lt;string&gt; name    := elem/values[value(id * nrAttr + 0, elem)];
+    attribute&lt;string&gt; street  := elem/values[value(id * nrAttr + 1, elem)];
+    attribute&lt;uint32&gt; housenr := uint32(elem/values[value(id * nrAttr + 2, elem)]);
+    attribute&lt;string&gt; zipcode := elem/values[value(id * nrAttr + 3, elem)];
+    attribute&lt;string&gt; place   := elem/values[value(id * nrAttr + 4, elem)];
+   }
+}
 
-[`unit`](unit "wikilink")<uint32>` supermarket: NrOfRows = 3`
-`{`
-`    `[`parameter`](parameter "wikilink")<uint32>` nrAttr := 5;`
-`    `[`unit`](unit "wikilink")<uint32>` elem := range(uint32, 0, nrAttr *#supermarkt) // domain of all cells in a table`
-`    {`
-`        `[`attribute`](attribute "wikilink")<string>` values: [ `
-`        `<span style="color:#008800">`// 'name'      ,'street'           ,'housenr' ,'zipcode'  ,'place'`</span>
-`           'Plusmarkt' ,'Amerikaplein'     , '2'      ,'6269DA'   ,'Margraten',`
-`          ,'Lidl'      ,'Wilhelminastraat' ,'63'      ,'6245AV'   ,'Eijsden',`
-`          ,'Spar'      ,'Dalestraat'       ,'23'      ,'6262NP'   ,'Banholt'`
-`        ];`
-`    }`
-`    `[`attribute`](attribute "wikilink")`<.> id := id(.);`
+In this example the primary data is configured for the supermarket/elem/values data item. The values are presented and can be edited as a table. All data values are configured as string values.
 
-`    `[`attribute`](attribute "wikilink")<string>` name    := elem/values[value(id * nrAttr + 0, elem)];`
-`    `[`attribute`](attribute "wikilink")<string>` street  := elem/values[value(id * nrAttr + 1, elem)];`
-`    `[`attribute`](attribute "wikilink")<uint32>` housenr := uint32(elem/values[value(id * nrAttr + 2, elem)]);`
-`    `[`attribute`](attribute "wikilink")<string>` zipcode := elem/values[value(id * nrAttr + 3, elem)];`
-`    `[`attribute`](attribute "wikilink")<string>` place   := elem/values[value(id * nrAttr + 4, elem)];`
-`   }`
-`}`
-
-In this example the primary data is configured for the
-supermarket/elem/values data item. The values are presented and can be
-edited as a table. All data values are configured as string values.
-
-The trick here is that the data is not configured per
-[attribute](attribute "wikilink") but for a new
-[domain](domain_unit "wikilink") (elem), which is the
-[domain](domain_unit "wikilink") of all cells in a table. This elem
-[domain](domain_unit "wikilink") can be formatted in a tabular way (see
-example). Later on the correct values per
-[attribute](attribute "wikilink") are selected from the elem
-[domain](domain_unit "wikilink"), with [lookup](lookup "wikilink")
-functions. [Conversion](Conversion_functions "wikilink") functions are
-used to convert the original string values to their requested [value
-type](value_type "wikilink").
+The trick here is that the data is not configured per attribute but for a new domain unit: elem, which is the domain unit of all cells in a table. This elem domain can be formatted in a tabular way (see example). Later on the correct values per attribute are selected from the elem domain with [[lookup]]
+functions. [[Conversion|Conversion functions "wikilink"]] functions are used to convert the original string values to their requested [[value type]].
