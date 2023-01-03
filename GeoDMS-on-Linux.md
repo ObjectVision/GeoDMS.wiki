@@ -1,25 +1,24 @@
 ## Install Wine
 
-In order to run GeoDMS on Linux systems, you need the WINE-environment.
-This environment can be downloaded from [the WineHQ
-website](https://winehq.org), or through a package manager. Instructions
-for installing on Debian-based distributions are listed below.
+In order to run GeoDMS on Linux systems, you need the WINE-environment. This environment can be downloaded from [the WineHQ website](https://winehq.org), or through a package manager. Instructions for installing on Debian-based distributions are listed below.
 
 ### Install from Apt-repository
 
 #### Add the official WineHQ repository channel
 
-For Debian-based systems, add the official WineHQ repository to linux,
-by issuing the following commands from a terminal prompt (Note: An
-internet-connection is needed for this to work):
+For Debian-based systems, add the official WineHQ repository to linux, by issuing the following commands from a terminal prompt (Note: An internet-connection is needed for this to work):
 
-`$ sudo dpkg --add-architecture i386`
-`$ wget -nc `[`https://dl.winehq.org/wine-builds/winehq.key`](https://dl.winehq.org/wine-builds/winehq.key)
-`$ sudo apt-key add winehq.key`
+<pre>
+$ sudo dpkg --add-architecture i386
+$ wget -nc [https://dl.winehq.org/wine-builds/winehq.key](https://dl.winehq.org/wine-builds/winehq.key)
+$ sudo apt-key add winehq.key
+</pre>
 
 If you are using Ubuntu, run:
 
-`$ sudo apt-add-repository `[`https://dl.winehq.org/wine-builds/ubuntu`](https://dl.winehq.org/wine-builds/ubuntu)
+<pre>
+$ sudo apt-add-repository [https://dl.winehq.org/wine-builds/ubuntu](https://dl.winehq.org/wine-builds/ubuntu)
+</pre>
 
 For Linux Mint 19, run:
 
