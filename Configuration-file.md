@@ -13,7 +13,7 @@ Configuration files always use the [extension](https://en.wikipedia.org/wiki/Fil
 In a configuration file can be configured:
 
 -   which [[units|unit]] are in use
--   which [[classifications scheme|classifications schemes]] are in use
+-   which [[classification scheme|classifications schemes]] are in use
 -   which source data is read 
 -   which calculations are made
 -   how data is visualised with [[visualisation styles|visualisation style]]
