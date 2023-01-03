@@ -23,7 +23,7 @@ container wmts_layer 
   parameter &lt;uint32&gt; nr_att :=  8;
   parameter &lt;uint32&gt; nr_row := 15;
 
-  unit&lt;uint32&gt; TileMatrixElems := range(uint32, 0, nr_att * nr_row)
+  unit&lt;uint32&gt; TileMatrixEl := range(uint32, 0, nr_att * nr_row)
    {
       attribute <string> values:      
         //name         , ScaleDen    , Top        , Left      ,Width ,Height , MatrixWidth, MatrixHeight</span>
@@ -48,14 +48,14 @@ container wmts_layer 
     unit&lt;uint32&gt; TileMatrix := range(uint32, 0, nr_row)
    {
       attribute&lt;.&gt;       id               := id(.);
-      attribute&lt;string&gt;  name             := TileMatrixElems/values[value(id * nr_att + 0,TileMatrixElems)];
-      attribute&lt;float64&gt; ScaleDenominator := float64(TileMatrixElems/values[value(id * nr_att + 1,TileMatrixElems)]);
-      attribute&lt;float64&gt; LeftCoord        := float64(TileMatrixElems/values[value(id * nr_att + 2,TileMatrixElems)]);
-      attribute&lt;float64&gt; TopCoord         := float64(TileMatrixElems/values[value(id * nr_att + 3,TileMatrixElems)]);
-      attribute&lt;uint16&gt;  TileWidth        :=  uint16(TileMatrixElems/values[value(id * nr_att + 4,TileMatrixElems)]);
-      attribute&lt;uint16&gt;  TileHeight       :=  uint16(TileMatrixElems/values[value(id * nr_att + 5,TileMatrixElems)]);
-      attribute&lt;uint32&gt;  MatrixWidth      :=  uint32(TileMatrixElems/values[value(id * nr_att + 6,TileMatrixElems)]);
-      attribute&lt;uint32&gt;  MatrixHeight     :=  uint32(TileMatrixElems/values[value(id * nr_att + 7,TileMatrixElems)]);
+      attribute&lt;string&gt;  name             := TileMatrixEl/values[value(id * nr_att + 0, TileMatrixEl)];
+      attribute&lt;float64&gt; ScaleDenominator := float64(TileMatrixEl/values[value(id * nr_att + 1, TileMatrixEl)]);
+      attribute&lt;float64&gt; LeftCoord        := float64(TileMatrixEl/values[value(id * nr_att + 2, TileMatrixEl)]);
+      attribute&lt;float64&gt; TopCoord         := float64(TileMatrixEl/values[value(id * nr_att + 3, TileMatrixEl)]);
+      attribute&lt;uint16&gt;  TileWidth        :=  uint16(TileMatrixEl/values[value(id * nr_att + 4, TileMatrixEl)]);
+      attribute&lt;uint16&gt;  TileHeight       :=  uint16(TileMatrixEl/values[value(id * nr_att + 5, TileMatrixEl)]);
+      attribute&lt;uint32&gt;  MatrixWidth      :=  uint32(TileMatrixEl/values[value(id * nr_att + 6, TileMatrixEl)]);
+      attribute&lt;uint32&gt;  MatrixHeight     :=  uint32(TileMatrixEl/values[value(id * nr_att + 7, TileMatrixEl)]);
    }
 
     // Different examples of tested layers </span>
