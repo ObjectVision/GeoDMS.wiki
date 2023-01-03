@@ -9,6 +9,7 @@ In order to run GeoDMS on Linux systems, you need the WINE-environment. This env
 For Debian-based systems, add the official WineHQ repository to linux, by issuing the following commands from a terminal prompt (Note: An internet-connection is needed for this to work):
 
 
+
 _$ sudo dpkg --add-architecture i386_
 
 _$ wget -nc [https://dl.winehq.org/wine-builds/winehq.key](https://dl.winehq.org/wine-builds/winehq.key)_
@@ -16,19 +17,24 @@ _$ wget -nc [https://dl.winehq.org/wine-builds/winehq.key](https://dl.winehq.o
 _$ sudo apt-key add winehq.key_
 
 
+
 If you are using Ubuntu, run:
 
-<pre>
-$ sudo apt-add-repository [https://dl.winehq.org/wine-builds/ubuntu](https://dl.winehq.org/wine-builds/ubuntu)
-</pre>
+_$ sudo apt-add-repository [https://dl.winehq.org/wine-builds/ubuntu](https://dl.winehq.org/wine-builds/ubuntu)_
+
+
 
 For Linux Mint 19, run:
 
 `$ sudo apt-add-repository 'deb `[`https://dl.winehq.org/wine-builds/ubuntu/`](https://dl.winehq.org/wine-builds/ubuntu/)` bionic main'`
 
+
+
 If you are using Linux Mint 18, run:
 
 `$ sudo apt-add-repository 'deb `[`https://dl.winehq.org/wine-builds/ubuntu/`](https://dl.winehq.org/wine-builds/ubuntu/)` xenial main'`
+
+
 
 For Debian systems, add the following line to your
 `/etc/apt/sources.list`, or add a list file to
@@ -44,8 +50,7 @@ For all these Debian-based distributions run:
 `$ sudo apt-get update`
 `$ sudo apt-get install --install-recommends winehq-stable`
 
-Assert that the install was successful, and then test Wine by starting
-Notepad.exe like so:
+Assert that the install was successful, and then test Wine by starting Notepad.exe like so:
 
 `$ wine notepad.exe`
 
