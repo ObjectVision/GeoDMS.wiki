@@ -1,4 +1,4 @@
-*[[Recent_Developments]]: Editing Clean-up support*
+*[[Recent Developments]]: Editing Clean-up support*
 
 Configurations, especially for continuing projects with multiple contributors, tend to expand to a level that the overview on the whole configuration get lost.
 
