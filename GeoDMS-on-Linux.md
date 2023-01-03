@@ -9,9 +9,12 @@ In order to run GeoDMS on Linux systems, you need the WINE-environment. This env
 For Debian-based systems, add the official WineHQ repository to linux, by issuing the following commands from a terminal prompt (Note: An internet-connection is needed for this to work):
 
 
-sudo dpkg --add-architecture i386
-wget -nc [https://dl.winehq.org/wine-builds/winehq.key](https://dl.winehq.org/wine-builds/winehq.key)
-sudo apt-key add winehq.key`
+_sudo dpkg --add-architecture i386_
+
+_wget -nc [https://dl.winehq.org/wine-builds/winehq.key](https://dl.winehq.org/wine-builds/winehq.key)_
+
+_sudo apt-key add winehq.key_
+
 
 If you are using Ubuntu, run:
 
