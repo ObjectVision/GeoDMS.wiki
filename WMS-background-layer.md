@@ -47,25 +47,25 @@ container wmts_layer 
    }
     unit&lt;uint32&gt; TileMatrix := range(uint32, 0, nr_row)
    {
-      attribute&lt;.&gt;       id                := id(.);
-      attribute&lt;string&gt;  name              := TileMatrixElems/values[value(id * nr_att + 0, TileMatrixElems)];
-      attribute&lt;float64&gt; ScaleDenominator  := float64(TileMatrixElems/values[value(id * nr_att + 1, TileMatrixElems)]);
-      attribute&lt;float64&gt; LeftCoord         := float64(TileMatrixElems/values[value(id * nr_att + 2, TileMatrixElems)]);
-      attribute&lt;float64&gt; TopCoord          := float64(TileMatrixElems/values[value(id * nr_att + 3, TileMatrixElems)]);
-      attribute&lt;uint16&gt;  TileWidth         :=  uint16(TileMatrixElems/values[value(id * nr_att + 4, TileMatrixElems)]);
-      attribute&lt;uint16&gt;  TileHeight        :=  uint16(TileMatrixElems/values[value(id * nr_att + 5, TileMatrixElems)]);
-      attribute&lt;uint32&gt;  MatrixWidth       :=  uint32(TileMatrixElems/values[value(id * nr_att + 6, TileMatrixElems)]);
-      attribute&lt;uint32&gt;  MatrixHeight      :=  uint32(TileMatrixElems/values[value(id * nr_att + 7, TileMatrixElems)]);
+      attribute&lt;.&gt;       id               := id(.);
+      attribute&lt;string&gt;  name             := TileMatrixElems/values[value(id * nr_att + 0, TileMatrixElems)];
+      attribute&lt;float64&gt; ScaleDenominator := float64(TileMatrixElems/values[value(id * nr_att + 1, TileMatrixElems)]);
+      attribute&lt;float64&gt; LeftCoord        := float64(TileMatrixElems/values[value(id * nr_att + 2, TileMatrixElems)]);
+      attribute&lt;float64&gt; TopCoord         := float64(TileMatrixElems/values[value(id * nr_att + 3, TileMatrixElems)]);
+      attribute&lt;uint16&gt;  TileWidth        :=  uint16(TileMatrixElems/values[value(id * nr_att + 4, TileMatrixElems)]);
+      attribute&lt;uint16&gt;  TileHeight       :=  uint16(TileMatrixElems/values[value(id * nr_att + 5, TileMatrixElems)]);
+      attribute&lt;uint32&gt;  MatrixWidth      :=  uint32(TileMatrixElems/values[value(id * nr_att + 6, TileMatrixElems)]);
+      attribute&lt;uint32&gt;  MatrixHeight     :=  uint32(TileMatrixElems/values[value(id * nr_att + 7, TileMatrixElems)]);
    }
 
-    <span style="color:#008800">// Different examples of tested layers </span>
+    // Different examples of tested layers </span>
     parameter&lt;string&gt; layer  := 'grijs';
-    <span style="color:#008800">// parameter&lt;string&gt; layer  := 'pastel'; </span>
-    <span style="color:#008800">// parameter&lt;string&gt; layer  := 'standaard'; </span>
-    <span style="color:#008800">// parameter&lt;string&gt; layer  := 'water'; </span>
+    // parameter&lt;string&gt; layer  := 'pastel'; </span>
+    // parameter&lt;string&gt; layer  := 'standaard'; </span>
+    // parameter&lt;string&gt; layer  := 'water'; </span>
   
-    <span style="color:#008800"> // parameter&lt;string&gt; layer  := 'Actueel_ortho25'; </span> 
-    <span style="color:#008800"> // parameter&lt;string&gt; image_format := 'jpeg'; </span>
+    // parameter&lt;string&gt; layer  := 'Actueel_ortho25'; </span> 
+    // parameter&lt;string&gt; image_format := 'jpeg'; </span>
 
     parameter&lt;string&gt; image_format := 'png8';
     parameter&lt;string&gt; host := 'service.pdok.nl';
