@@ -34,4 +34,4 @@ The GeoDMS configuration language is a [declarative](https://en.wikipedia.org/wi
 -   [[Naming Conventions]]
 -   [[Value Type]]
 -   [[Folders and Placeholders]]
--   [Property]
+-   [[Property]]
