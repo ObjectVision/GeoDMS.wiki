@@ -9,7 +9,7 @@ In the GeoDMS this means that each attribute belongs to such a table, the so-cal
 - Configure between the less than (\<) and greater than (>) characters it's [[values unit]].
 - Next configure the [[name|tree item name]] of the parameter.
 - Configure between normal brackets it's domain unit.
-- For attributes often configured [[expressions|(expression]] are configured but also other [[properties|property]] can be configured.
+- For attributes often configured [[expressions|expression]] are configured but also other [[properties|property]] can be configured.
 - To finalize the definition of an item, configure a [semicolon (;)](https://en.wikipedia.org/wiki/Semicolon) character.
 
 ## example
