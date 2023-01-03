@@ -78,7 +78,7 @@ The syntax for writing [Grid Data](Grid_Data "wikilink") to a storage with optio
 
 <pre>
 parameter&lt;string&gt; GDAL_Driver : ['GTiff'];
-unit&lt;uint32&gt; optionSet := Range(uint32, 0, 3);
+unit&lt;uint32&gt; optionSet := range(uint32, 0, 3);
 attribute&gt;string&gt; GDAL_Options (optionSet) : ['NUM_THREADS=ALL_CPUS', 'COMPRESS=LZW', 'PREDICTOR=2'];
 
 unit&lt;uint32&gt; write_grid_uint32
