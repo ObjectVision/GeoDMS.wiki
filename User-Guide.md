@@ -1,61 +1,36 @@
-User's Guides are available in assisting users how to work with the
-[GeoDMS GUI](GeoDMS_GUI "wikilink") and
-[GeoDMSRun](GeoDMSRun "wikilink") for available projects.
+User's Guides are available in assisting users how to work with the [[GeoDMS GUI]] and [[GeoDMSRun]] for available projects.
 
-In the section [How To Model](How_To_Model "wikilink") information van
-be found on editing a model configuration or setting up a new project.
+In the section [[How To Model]] information van be found on editing a model configuration or setting up a new project.
 
 ## GeoDMS GUI
 
-User Guides of the [GeoDMS GUI](GeoDMS_GUI "wikilink") (pdf format) are
-available for the multiple versions. They can also be used for
-intermediate versions, as the changes to the GUI per versions are
-usually limited.
-If substantial changes are made to the GUI, a new version of the User
-Guide will be made available.
+User Guides of the GeoDMS GUI (pdf format) are available for the multiple versions. They can also be used for intermediate versions, as the changes to the GUI per versions are usually limited. If substantial changes are made to the GUI, a new version of the User Guide will be made available.
 
--   [version 7309, examples LUS Demo (1.5
-    mb)](https://www.geodms.nl/downloads/UserGuide/USERGUIDE_GEODMS_GUI_7309.pdf)
--   [version 7198, examples LUS Demo (1.5
-    mb)](https://www.geodms.nl/downloads/UserGuide/USERGUIDE_GEODMS_GUI_7198.pdf)
--   [version 7180, examples LUS Demo (1.7
-    mb)](https://www.geodms.nl/downloads/UserGuide/USERGUIDE_GEODMS_GUI_7180.pdf)
--   [version 7130, examples GeoDMS Course (1.5
-    mb)](https://www.geodms.nl/downloads/UserGuide/USERGUIDEGeoDMSGUI7.130.pdf)
--   [version 5.88, examples Wonen, Zorg en WelzijnVerkenner (1
-    mb)](https://www.geodms.nl/downloads/UserGuide/USERGUIDE_GEODMS_GUI_WZWV_588.pdf)
--   [version 5.64, examples Ruimtescanner (2.5
-    mb)](https://www.geodms.nl/downloads/UserGuide/USERGUIDE_GEODMS_GUI_RS_564.pdf)
+-   [version 7309, examples LUS Demo (1.5 mb)](https://www.geodms.nl/downloads/UserGuide/USERGUIDE_GEODMS_GUI_7309.pdf)
+-   [version 7198, examples LUS Demo (1.5 mb)](https://www.geodms.nl/downloads/UserGuide/USERGUIDE_GEODMS_GUI_7198.pdf)
+-   [version 7180, examples LUS Demo (1.7 mb)](https://www.geodms.nl/downloads/UserGuide/USERGUIDE_GEODMS_GUI_7180.pdf)
+-   [version 7130, examples GeoDMS Course (1.5 mb)](https://www.geodms.nl/downloads/UserGuide/USERGUIDEGeoDMSGUI7.130.pdf)
+-   [version 5.88, examples Wonen, Zorg en WelzijnVerkenner (1 mb)](https://www.geodms.nl/downloads/UserGuide/USERGUIDE_GEODMS_GUI_WZWV_588.pdf)
+-   [version 5.64, examples Ruimtescanner (2.5 mb)](https://www.geodms.nl/downloads/UserGuide/USERGUIDE_GEODMS_GUI_RS_564.pdf)
 
 ## GeoDMS Run
 
-To run the [GeoDMSRun](GeoDMSRun "wikilink"), activate the Command
-Prompt Window. The GeoDMSRun.exe can then be activated from the [command
-line](https://en.wikipedia.org/wiki/Command-line_interface). The
-following parameters can/need to be specified:
+To run the [GeoDMSRun](GeoDMSRun "wikilink"), activate the Command Prompt Window. The GeoDMSRun.exe can then be activated from the [command line](https://en.wikipedia.org/wiki/Command-line_interface). The following parameters can/need to be specified:
 
 -   (Optional) */Llogfilename* (since version 5.55)
--   (Optional) any combination of /C1 /S1 /C2 /S2 /C3 /S3 to Clear or
-    Set Multiple Threading level 1, 2, or 3. If these parameters are not
-    configured, the default settings (see the GUI, Tools> Options>
-    Advanced dialog) are used. S3 will be used for tile pipelining in
-    the near future, at the moment this setting this parameter has no
-    effect.
+-   (Optional) any combination of /C1 /S1 /C2 /S2 /C3 /S3 to Clear or Set Multiple Threading level 1, 2, or 3. If these parameters are not     configured, the default settings (see the GUI, Tools> Options> Advanced dialog) are used. S3 will be used for tile pipelining in the near future, at the moment this setting this parameter has no effect.
 -   (Required) *ConfigFileName*
--   zero or more [tree item](tree_item "wikilink") names (space
-    separated) to be calculated. Multiple item names can be specified,
-    calculated results will be saved in storage's were configured.
+-   zero or more [tree item](tree_item "wikilink") names (space separated) to be calculated. Multiple item names can be specified, calculated results will be saved in storage's were configured.
 
 ### examples
 
-1: Update the results/pages item in the
-*C:\\svn\\GeoDMS\\dev\\webgen\\cfg\\dms.dms* configuration
+1: Update the results/pages item in the *C:\svn\GeoDMS\dev\webgen\cfg\dms.dms* configuration
 
-`"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\svn\GeoDMS\dev\webgen\cfg\dms.dms" /Results/pages           `
+<pre>
+"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\svn\GeoDMS\dev\webgen\cfg\dms.dms" /Results/pages           `
+</pre>
 
-2: Update the *Arithmetics/plus/test_attr* and
-*Arithmetics/sub/test_attr* items in the
-*C:\\svn\\GeoDMS\\dev\\tst\\Operator\\cfg\\operator.dms* configuration
+2: Update the *Arithmetics/plus/test_attr* and *Arithmetics/sub/test_attr* items in the *C:\svn\GeoDMS\dev\tst\Operator\cfg\operator.dms* configuration
 
 `"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\svn\GeoDMS\dev\tst\Operator\cfg\operator.dms" /Arithmetics/plus/test_attr /Arithmetics/sub/test_attr          `
 
