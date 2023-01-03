@@ -42,7 +42,7 @@ container ConfigSettings 
 {
    container Overridable 
    {
-      parameter<string> CBSDir: ['%sourceDataDir%/CBS' ];
+      parameter&lt;string&gt; CBSDir: ['%sourceDataDir%/CBS'];
    }
 }
 </pre>
