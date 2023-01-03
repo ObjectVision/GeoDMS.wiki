@@ -1,9 +1,9 @@
-The following development have been recently implemented in the GeoDMS
+The following development have been recently implemented in the GeoDMS:
 
 ## topics
 
--   [[Certificate]]
--   [[MapView GUI Toolbar Changes]]
+-   [[Certificate|Certificate]]
+-   [[MapView GUI Toolbar Changes|MapView GUI Toolbar Changes]]
 -   [[BAG 2.0]]
 -   [[tmp CalCache no longer in use]]
 -   [[Clean-up support]]
