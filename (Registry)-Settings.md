@@ -4,8 +4,15 @@ The settings are in use for all projects and installed GeoDMS versions on your l
 
 ## registry path
 
-The path for most of the settings in the registry is: Computer\\HKEY_CURRENT_USER\\Software\\ObjectVision\\*%ComputerName%*\\GeoDMS.
-This means the settings are user and machine specific. Only the set of recent files is located in: Computer\\HKEY_CURRENT_USER\\Software\\ObjectVision\\DMS\\RecentFiles 
+The path for most of the settings in the registry is: 
+<pre>
+Computer\\HKEY_CURRENT_USER\\Software\\ObjectVision\\*%ComputerName%*\\GeoDMS.
+</pre>
+
+This means the settings are user and machine specific. Only the set of recent files is located in:
+<pre>
+Computer\\HKEY_CURRENT_USER\\Software\\ObjectVision\\DMS\\RecentFiles 
+</pre>
 
 In earlier versions settings were also stored in Computer\\HKEY_CURRENT_USER\\Software\\ObjectVision\\DMS. You might find some settings here, but new GeoDMS versions do not use these anymore.
 
