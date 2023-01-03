@@ -25,7 +25,7 @@ Shapefile support a folder as [[StorageName]] to store multiple layers of a data
 As an example, imagine we are done processing [[Grid Data]] and want to write the results to GTiff. We want to use LZW compression with predictor level 2 and multithreading. For this we again make use the GDAL_Options [[String]] list to specify these options to GDAL:
 
 <pre>
-unit&lt;uint32&gt; optionSet := Range(uint32, 0, 3);
+unit&lt;uint32&gt; optionSet := range(uint32, 0, 3);
 attribute&lt;string&gt; GDAL_Options (optionSet): ['NUM_THREADS=ALL_CPUS', 'COMPRESS=LZW', 'PREDICTOR=2'];
 </pre>
 
