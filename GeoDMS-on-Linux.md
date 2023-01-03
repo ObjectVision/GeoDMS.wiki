@@ -10,8 +10,8 @@ For Debian-based systems, add the official WineHQ repository to linux, by issuin
 
 
 
-_`$ sudo dpkg --add-architecture i386_`<BR>
-_`$ wget -nc `[https://dl.winehq.org/wine-builds/winehq.key](https://dl.winehq.org/wine-builds/winehq.key)_
+`$ sudo dpkg --add-architecture i386<BR>`
+`$ wget -nc `[https://dl.winehq.org/wine-builds/winehq.key](https://dl.winehq.org/wine-builds/winehq.key)_
 
 _`$ sudo apt-key add winehq.key_
 
