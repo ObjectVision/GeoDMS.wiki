@@ -1,42 +1,32 @@
-A configuration file is an [ASCII file](https://nl.wikipedia.org/wiki/ASCII_(tekenset)), used in the
-[GeoDMS](GeoDMS "wikilink") to store logical parts of the modelling
-logic.
+A configuration file is an [ASCII file](https://nl.wikipedia.org/wiki/ASCII_(tekenset)), used in the GeoDMS to store logical parts of the modelling logic.
 
-A configuration file in the [GeoDMS](GeoDMS "wikilink") always has one
-and only one [parent item](parent_item "wikilink").
+A configuration file in the GeoDMS always has one and only one [[parent item]].
 
-Configuration file can include other configuration files by using the
-[include](include "wikilink") statement.
+Configuration file can include other configuration files by using the [[include]] statement.
 
-Configuration files can be viewed or edited with a [configuration file
-editor](Configuration_File_Editor "wikilink").
+Configuration files can be viewed or edited with a [[configuration file editor]].
 
-Configuration files always use the
-[extension](https://en.wikipedia.org/wiki/Filename_extension): .dms
+Configuration files always use the [extension](https://en.wikipedia.org/wiki/Filename_extension): .dms
 
 ## contents
 
 In a configuration file can be configured:
 
--   which [units](unit "wikilink") are in use
--   which [classifications schemes](Classification "wikilink") are in
-    use
+-   which [[unit]]s are in use
+-   which [[classifications schemes]] are in use
 -   which source data is read
 -   which calculations are made
--   how data is visaulised with [visualisation
-    styles](Visualisation_Style "wikilink")
--   how data is exported with [export](export "wikilink") settings
+-   how data is visaulised with [[visualisation styles]]
+-   how data is exported with [[export]] settings
 
 
 ## configuration files
 
-Configuration files are used to store [GeoDMS](GeoDMS "wikilink")
-configurations, but can also contain (small parts) of primary data.
+Configuration files are used to store GeoDMS configurations, but can also contain (small parts) of primary data.
 
 ## small data items
 
-For small data items like case [parameters](parameter "wikilink") or
-class boundaries/labels in classifications it is common to store these
+For small data items like case [[parameters]] or class boundaries/labels in classifications it is common to store these
 values in configuration files, see example:
 
 [`attribute`](attribute "wikilink")<meter>`  Classes (ClassUnit): `[`DialogType`](DialogType "wikilink")` = "Classification", [0,200,400,800];`
