@@ -26,14 +26,17 @@ Configuration files can also contain (small parts) of primary data.
 
 ### small data items
 
-For small data items like case [[parameters]] or class boundaries/labels in classifications it is common to store these
-values in configuration files, see example:
+For small data items like case [[parameters]] or class boundaries/labels in classifications it is common to store these values in configuration files, see example:
 
-[`attribute`](attribute "wikilink")<meter>`  Classes (ClassUnit): `[`DialogType`](DialogType "wikilink")` = "Classification", [0,200,400,800];`
-[`attribute`](attribute "wikilink")<string>` Label   (ClassUnit): `[`DialogType`](DialogType "wikilink")` = "LabelText",      ['0 - 200','200 - 400','400 - 800','> 800'];`
+<pre>
+&lt;uint32&gt; ClassUnit : nrofrows = 4 
+{
+   attribute&lt;meter&gt;  ClassBreaks : DialogType = "Classification", [0,200,400,800];
+   attribute&lt;string&gt; Label       : DialogType = "LabelText",      ['0 - 200','200 - 400','400 - 800','> 800'];
+}
+</pre>
 
-Since version 7.199, is it also possible to configure data in such a way
-for domains with 0 entries, see next example:
+Since version 7.199, is it also possible to configure data in such a way for domains with 0 entries, see next example:
 
 [`unit`](unit "wikilink")<uint32>` empty_domain : nrofrows = 0 `
 `{`
