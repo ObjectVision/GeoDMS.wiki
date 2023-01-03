@@ -30,4 +30,4 @@ attribute&lt;Woning&gt; Restclaim0 (AllocRegio) := =
 
 </pre>
 
-Here the error is that "const(0\[woning\],AllocRegio)" is not between single quotes, but it can't be seen from the error dialog.
+Here the error is that _"const(0\[woning\],AllocRegio)" _is not between single quotes, but it can't be seen from the error dialog.
