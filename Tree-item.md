@@ -37,4 +37,4 @@ In the example an [[attribute]] tree item is configured with as:
 1.  [[values unit]]: meter
 2.  [[name|tree item name]]: length
 3.  [[domain unit]]: road
-4.  two [[properties||property]], an expression: arc_length(geometry) and a description: length of the road.
+4.  two [[properties||Property]], an expression: arc_length(geometry) and a description: length of the road.
