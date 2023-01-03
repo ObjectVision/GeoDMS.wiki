@@ -25,6 +25,6 @@ The GeoDMS software consists of three components:
 
 ## developments
 
--   [Recent](Recent_Developments "wikilink"): recent developments in the software
--   [Planned](Planned_Developments "wikilink"): planned developments in the software
--   [Under Study](Under_Study "wikilink"): topics under study, results might be implemented in future versions
+-   **[[Recent|Recent Developments]]**: recent developments in the software
+-   **[[Planned|Planned Developments]]**: planned developments in the software
+-   **[[Under Study|Under Study]]**: topics under study, results might be implemented in future versions
