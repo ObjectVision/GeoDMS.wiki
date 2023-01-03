@@ -14,7 +14,7 @@ For Debian-based systems, add the official WineHQ repository to linux, by issuin
 
 If you are using Ubuntu, run:
 
-`$ sudo apt-add-repository `[https://dl.winehq.org/wine-builds/ubuntu](https://dl.winehq.org/wine-builds/ubuntu)
+`$ sudo apt-add-repository`[https://dl.winehq.org/wine-builds/ubuntu](https://dl.winehq.org/wine-builds/ubuntu)
 
 For Linux Mint 19, run:
 
