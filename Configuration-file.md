@@ -26,7 +26,7 @@ Configuration files can also contain (small parts) of primary data.
 
 ### small data items
 
-For small data items like case [[parameters]] or class boundaries/labels in classifications it is common to store these values in configuration files, see example:
+For small data items like case [[parameters|parameter]] or class boundaries/labels in classifications it is common to store these values in configuration files, see example:
 
 <pre>
 &lt;uint32&gt; ClassUnit : nrofrows = 4 
