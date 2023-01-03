@@ -1,11 +1,8 @@
 This section describes the planned developments in the GeoDMS software:
--   [GDAL update](GDAL_update "wikilink")
--   [Polygon and Arcs](Polygon_and_Arcs "wikilink")
--   [Metadata (url property) in external
-    browser](Metadata_(url_property)_in_external_browser "wikilink")
+-   [[GDAL update]]
+-   [[Polygon and Arcs]]
+-   [[Metadata (url property) in external browser]]
 
 ## see also
-
--   [Under Study](Under_Study "wikilink")
--   <http://www.mantis.objectvision.nl/view_all_bug_page.php> en
-    selecteer op Assigned To=IdeaBox
+-   [[Under Study]]
+-   <http://www.mantis.objectvision.nl/view_all_bug_page.php> en selecteer op Assigned To=IdeaBox
