@@ -9,24 +9,24 @@ For example the following error from evaluating the indirect expression displaye
     Possible cause: argument type mismatch. Check the types of the used arguments.
 
 <pre>
-    attribute&lt;Woning&gt; Restclaim0 (AllocRegio) := =
-        FirstSeqIndicator && FirstIterIndicator && FirstExtentIndicator
-            ? ClaimSrc_Wonen
-            : FirstSeqIndicator && FirstIterIndicator && !FirstExtentIndicator
-                ? 'PerExtent/'+PrevExtent+'/Restclaim0 - PerExtent/'+PrevExtent+'/Netto_woningbouw/OverExtents/Per_AllocRegio'
-                : FirstSeqIndicator && !FirstIterIndicator&& FirstExtentIndicator
-                    ? PrevIter+'/PerExtent/'+LastExtentName+'/Restclaim0 - '+PrevIter+'/PerExtent/'+LastExtentName+'/Netto_woningbouw/OverExtents/Per_AllocRegio'
-                    : FirstSeqIndicator && !FirstIterIndicator && !FirstExtentIndicator
-                        ? 'PerExtent/'+PrevExtent+'/Restclaim0 - PerExtent/'+PrevExtent+'/Netto_woningbouw/OverExtents/Per_AllocRegio'
-                        : !FirstSeqIndicator && FirstIterIndicator && FirstExtentIndicator
-                            ? 'PerAllocatieSequence/'+PrevSeq+'/DisplacedWonenDoorWerken/DisplacedWonen_perAllocRegio'
-                            : !FirstSeqIndicator && FirstIterIndicator && !FirstExtentIndicator
-                                ? 'PerExtent/'+PrevExtent+'/Restclaim0 - PerExtent/'+PrevExtent+'/Netto_woningbouw/OverExtents/Per_AllocRegio'
-                                : !FirstSeqIndicator && !FirstIterIndicator && FirstExtentIndicator
-                                    ? PrevIter+'/PerExtent/'+LastExtentName+'/Restclaim0 - '+PrevIter+'/PerExtent/'+LastExtentName+'/Netto_woningbouw/OverExtents/Per_AllocRegio'
-                                    : !FirstSeqIndicator && !FirstIterIndicator && !FirstExtentIndicator
-                                        ? 'PerExtent/'+PrevExtent+'/Restclaim0 - PerExtent/'+PrevExtent+'/Netto_woningbouw/OverExtents/Per_AllocRegio'
-                                        : const(0[woning],AllocRegio);
+attribute&lt;Woning&gt; Restclaim0 (AllocRegio) := =
+    FirstSeqIndicator && FirstIterIndicator && FirstExtentIndicator
+        ? ClaimSrc_Wonen
+        : FirstSeqIndicator && FirstIterIndicator && !FirstExtentIndicator
+            ? 'PerExtent/'+PrevExtent+'/Restclaim0 - PerExtent/'+PrevExtent+'/Netto_woningbouw/OverExtents/Per_AllocRegio'
+            : FirstSeqIndicator && !FirstIterIndicator&& FirstExtentIndicator
+                ? PrevIter+'/PerExtent/'+LastExtentName+'/Restclaim0 - '+PrevIter+'/PerExtent/'+LastExtentName+'/Netto_woningbouw/OverExtents/Per_AllocRegio'
+                : FirstSeqIndicator && !FirstIterIndicator && !FirstExtentIndicator
+                    ? 'PerExtent/'+PrevExtent+'/Restclaim0 - PerExtent/'+PrevExtent+'/Netto_woningbouw/OverExtents/Per_AllocRegio'
+                    : !FirstSeqIndicator && FirstIterIndicator && FirstExtentIndicator
+                        ? 'PerAllocatieSequence/'+PrevSeq+'/DisplacedWonenDoorWerken/DisplacedWonen_perAllocRegio'
+                        : !FirstSeqIndicator && FirstIterIndicator && !FirstExtentIndicator
+                            ? 'PerExtent/'+PrevExtent+'/Restclaim0 - PerExtent/'+PrevExtent+'/Netto_woningbouw/OverExtents/Per_AllocRegio'
+                            : !FirstSeqIndicator && !FirstIterIndicator && FirstExtentIndicator
+                                ? PrevIter+'/PerExtent/'+LastExtentName+'/Restclaim0 - '+PrevIter+'/PerExtent/'+LastExtentName+'/Netto_woningbouw/OverExtents/Per_AllocRegio'
+                                : !FirstSeqIndicator && !FirstIterIndicator && !FirstExtentIndicator
+                                    ? 'PerExtent/'+PrevExtent+'/Restclaim0 - PerExtent/'+PrevExtent+'/Netto_woningbouw/OverExtents/Per_AllocRegio'
+                                    : const(0[woning],AllocRegio);
 
 </pre>
 
