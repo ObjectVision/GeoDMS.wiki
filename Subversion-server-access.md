@@ -1,13 +1,10 @@
 ## server
 
-Several [GeoDMS](GeoDMS "wikilink") projects are maintained at
-subversion servers. Contact us if you like to make us of this service
-for your project.
+Several [GeoDMS](GeoDMS "wikilink") projects are maintained at github or subversion servers. Contact us if you like to make us of this service for your project.
 
 ## client tools
 
-You can download the [GeoDMS](GeoDMS "wikilink") sourcecode using a
-subversion client, for example:
+You can download the GeoDMS sourcecode and projects using a github/svn client, for example: [TortoiseGit](http://tortoisegit.org) or 
 [TortoiseSvn](http://tortoisesvn.tigris.org/).
 
 TortoiseSvn is a client tool, implemented as a Windows shell extension,
