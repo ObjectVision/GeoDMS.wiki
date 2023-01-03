@@ -23,5 +23,5 @@ links:
 [-
 <http://masc.cs.gmu.edu/wiki/uploads/ReducedConvolution/iros11-mksum2d.pdf>](http://masc.cs.gmu.edu/wiki/uploads/ReducedConvolution/iros11-mksum2d.pdf)
 
--   add more functions to work with [[arcs]], for instance buffering.
+-   add more functions to work with [[arcs|arc]], for instance buffering.
 -   improve the rendering of [[vector data]].
