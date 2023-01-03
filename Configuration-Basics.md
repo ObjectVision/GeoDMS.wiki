@@ -49,6 +49,6 @@ Each item is configured with one of the first four keywords, a name and optional
 
 ## comments
 
-Two forward slashes(//) in a row indicates that the following text is interpreted as comments (like the line : BAG is the registration of buildings and addresses in the Netherlands in the example).
+Two forward slashes(//) in a row indicates that the following text is interpreted as comments (like the line : _BAG is the registration of buildings and addresses in the Netherlands in the example_).
 
 To comment blocks with multiple lines, use /\* to start and \*/ to finish a comment block.
