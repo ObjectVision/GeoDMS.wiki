@@ -24,7 +24,7 @@ In a configuration file can be configured:
 
 Configuration files can also contain (small parts) of primary data.
 
-#### small data items
+### small data items
 
 For small data items like case [[parameters]] or class boundaries/labels in classifications it is common to store these
 values in configuration files, see example:
