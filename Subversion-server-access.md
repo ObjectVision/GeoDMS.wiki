@@ -24,7 +24,7 @@ After a Checkout, the directory is under version control. This is indicated by c
 
 The pop-up menu option TortoiseSVN offers more options, e.g., comparing your local version with a revision at our server. For more information on these options we refer to the TortoiseSVN [manual](http://tortoisesvn.net/support.html).
 
-### organisation
+#### organisation
 
 In organizing your svn project, you often find the following concepts:
 
