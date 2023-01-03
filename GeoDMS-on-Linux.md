@@ -34,7 +34,8 @@ For Debian systems, add the following line to your
 
 `$ deb `[`https://dl.winehq.org/wine-builds/debian/`](https://dl.winehq.org/wine-builds/debian/)` `***`distribution`***`main`
 
-Note: Replace ***distribution*** with the name of your distribution (E.g. stretch, jessie, wheezy or sid). See your /etc/debian_version if you are not sure about your current Debian version.
+Note: replace ***distribution*** with the name of your distribution (E.g. stretch, jessie, wheezy or sid). 
+See your /etc/debian_version if you are not sure about your current Debian version.
 
 #### Installing the WineHQ package
 
