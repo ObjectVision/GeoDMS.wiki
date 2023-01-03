@@ -66,8 +66,9 @@ unit&lt;uint32> supermarket: NrOfRows = 3
     attribute&lt;string&gt; place   := elem/values[value(id * nrAttr + 4, elem)];
    }
 }
+</pre>
 
 In this example the primary data is configured for the supermarket/elem/values data item. The values are presented and can be edited as a table. All data values are configured as string values.
 
 The trick here is that the data is not configured per attribute but for a new domain unit: elem, which is the domain unit of all cells in a table. This elem domain can be formatted in a tabular way (see example). Later on the correct values per attribute are selected from the elem domain with [[lookup]]
-functions. [[Conversion|Conversion functions "wikilink"]] functions are used to convert the original string values to their requested [[value type]].
+functions. [[Conversion|Conversion functions]] functions are used to convert the original string values to their requested [[value type]].
