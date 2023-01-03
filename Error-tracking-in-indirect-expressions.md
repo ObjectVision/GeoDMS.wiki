@@ -1,9 +1,6 @@
-If there is an error in evaluating an indirect expression, it is
-difficult to find what the error is, especially in complex long
-expressions.
+If there is an error in evaluating an indirect expression, it is difficult to find what the error is, especially in complex long expressions.
 
-For example the following error from evaluating the indirect expression
-displayed below.
+For example the following error from evaluating the indirect expression displayed below.
 
     FailReason  iif Error: Cannot find operator for these arguments:
     arg1 of type DataItem<Bool>
@@ -11,7 +8,8 @@ displayed below.
     arg3 of type DataItem<Float32>
     Possible cause: argument type mismatch. Check the types of the used arguments.
 
-    attribute<Woning> Restclaim0 (AllocRegio) := =
+<pre>
+    attribute&lt;Woning&gt; Restclaim0 (AllocRegio) := =
         FirstSeqIndicator && FirstIterIndicator && FirstExtentIndicator
             ? ClaimSrc_Wonen
             : FirstSeqIndicator && FirstIterIndicator && !FirstExtentIndicator
@@ -30,5 +28,6 @@ displayed below.
                                         ? 'PerExtent/'+PrevExtent+'/Restclaim0 - PerExtent/'+PrevExtent+'/Netto_woningbouw/OverExtents/Per_AllocRegio'
                                         : const(0[woning],AllocRegio);
 
-Here the error is that "const(0\[woning\],AllocRegio)" is not between
-single quotes, but it can't be seen from the error dialog.
+</pre>
+
+Here the error is that "const(0\[woning\],AllocRegio)" is not between single quotes, but it can't be seen from the error dialog.
