@@ -5,7 +5,7 @@
 
 -   abs(*a*)
 
-## defintion
+## definition
 
 abs(*a*) results in the [**absolute
 values**](https://en.wikipedia.org/wiki/Absolute_value) (\|*a*\|) of
