@@ -12,7 +12,7 @@ Curly brackets { and } are used to configure the subitems of a container.
 
 Containers are also used for [[template]] instantiations.
 
-To configure a container for a [[case instantiation]], use the keyword container, followed by it's name and as [[expression]] the name of the template with between brackets the [[case parameters]] (see example 2).
+To configure a container for a [[case instantiation]], use the keyword container, followed by it's name and as [[expression]] the name of the template with between brackets the [[case parameters|case parameter]] (see example 2).
 
 ## example
 
