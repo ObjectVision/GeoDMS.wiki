@@ -1,6 +1,6 @@
 *[[Planned Developments]]: Polygon and Arcs*
 
-More and more the [GeoDMS](GeoDMS "wikilink") is also used to work with [[vector data]]. We are planning to:
+More and more the GeoDMS is also used to work with [[vector data]]. We are planning to:
 
 -   improve the performance of [[polygon functions|Geometric functions]], see [Mantis issue 1208](http://mantis.objectvision.nl/view.php?id=1221).
 
