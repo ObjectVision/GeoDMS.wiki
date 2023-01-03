@@ -1,8 +1,4 @@
-This section describes the planned developments in the
-[GeoDMS](GeoDMS "wikilink") software. See the current topics:
-
-## topics
-
+This section describes the planned developments in the GeoDMS software:
 -   [GDAL update](GDAL_update "wikilink")
 -   [Polygon and Arcs](Polygon_and_Arcs "wikilink")
 -   [Metadata (url property) in external
