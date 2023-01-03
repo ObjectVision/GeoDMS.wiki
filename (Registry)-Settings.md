@@ -6,7 +6,7 @@ The settings are in use for all projects and installed GeoDMS versions on your l
 
 The path for most of the settings in the registry is: 
 <pre>
-Computer\\HKEY_CURRENT_USER\\Software\\ObjectVision\\*%ComputerName%*\\GeoDMS.
+Computer\HKEY_CURRENT_USER\Software\ObjectVision\_%ComputerName%_\GeoDMS.
 </pre>
 
 This means the settings are user and machine specific. Only the set of recent files is located in:
