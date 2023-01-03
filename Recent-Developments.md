@@ -1,14 +1,11 @@
-The following development have been recently implemented in the
-[GeoDMS](GeoDMS "wikilink")
+The following development have been recently implemented in the GeoDMS
 
 ## topics
 
 -   [Certificate](Certificate "wikilink")
--   [MapView GUI Toolbar
-    Changes](MapView_GUI_Toolbar_Changes "wikilink")
--   [BAG 2.0](BAG_2.0 "wikilink")
--   [tmp CalCache no longer in
-    use](tmp_CalCache_no_longer_in_use "wikilink")
+-   [MapView GUI Toolbar Changes](MapView_GUI_Toolbar_Changes "wikilink")
+-   [BAG 2.0](BAG_2.0 "wikilink") 
+-   [tmp CalCache no longer in use](tmp_CalCache_no_longer_in_use "wikilink")
 -   [Clean-up support](Clean-up_support "wikilink")
 -   [WMS Support](WMS_Support "wikilink")
 -   [Performance Tests](Performance_Tests "wikilink")
