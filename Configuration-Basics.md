@@ -10,7 +10,7 @@ container ExampleProject
        unit&lt;float32&gt; m  := BaseUnit('m', float32),  cdf  = "Classifications/M3K/Classes";
        unit&lt;float32&gt; m2 := m * m;
    }
-   #include <Classifications.dms>
+   #include &lt;Classifications.dms&gt;
    container SourceData: Using = "Units"
    {
        // BAG is the registration of buildings and addresses in the Netherlands
@@ -28,7 +28,7 @@ container ExampleProject
 
 ## hierarchical Structure
 
-Each GeoDMS configuration has a hierarchical structure, used to [[name|tree item name]] items (called [[tree items|tree_item]] in a context, also known as [[NameSpace]].
+Each GeoDMS configuration has a hierarchical structure, used to [[name|tree item name]] items (called [[tree items|tree item]] in a context, also known as [[NameSpace]].
 
 Curly bracket characters { and } introduce new levels, all elements within these brackets are [[subitems|subitem]] of a higher level item ([[parent item]]).
 
