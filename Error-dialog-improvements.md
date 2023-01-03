@@ -21,7 +21,7 @@ Meta Info level Failures that disable the proper evaluation of a template instan
 -   We will make a list of all potential errors and check the labeling for more down to earth labels
 -   Based on this list we also try to inform the user more on the probable cause of the error (modelling error or GeoDMS software error). This is always an indication.
 -   Hyperlinks (with markup) for clickable references to geodms source code
--   For indirect expression, more information on the resulting (part of) the direct expression that is generated, see also [[Error tracking in indirect    expressions]]
+-   For indirect expression, more information on the resulting (part of) the direct expression that is generated, see also [[Error tracking in indirect expressions]]
 -   repeat part of the syntax that probably causes the error, where possible
 -   context information only visible after clicking on a show-context button
 
