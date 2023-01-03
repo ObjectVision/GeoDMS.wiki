@@ -131,7 +131,7 @@ With of course the addition of more exotic dataformats such as [OSM PBF](https:/
 following the OSM driver [open options](https://gdal.org/drivers/vector/osm.html#open-options):
 
 <pre>
-unit&lt;uint32&gt; optionSet := Range(uint32, 0, 1);
+unit&lt;uint32&gt; optionSet := range(uint32, 0, 1);
 attribute&lt;string&gt; GDAL_Options (optionSet) : ['MAX_TMPFILE_SIZE=500'];
 
 container osm
