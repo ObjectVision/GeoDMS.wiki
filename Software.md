@@ -21,7 +21,7 @@ The GeoDMS software consists of three components:
 -   **[[(Registry) Settings]]**: User/Machine specific settings
 
 ## tests
--   [test results](Tests "wikilink")
+-   **[[test results|Tests]]**
 
 ## developments
 
