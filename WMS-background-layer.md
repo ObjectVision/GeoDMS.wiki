@@ -6,7 +6,7 @@ Since version 7.163 the GeoDMS supports web mapping services ([<https://en.wikip
 
 Since version 7.326 the GeoDMS supports (only) the https protocol, using openssl.
 
-The configuration below describes examples for WMTS layers from the [PDOK](http://pdok.nl). Often the container wmts_layer and it's [[subitems|(subitem]] are configured in a separate dms file and included in a Geography container.
+The configuration below describes examples for WMTS layers from the [PDOK](http://pdok.nl). Often the container wmts_layer and it's [[subitems|subitem]] are configured in a separate dms file and included in a Geography container.
 
 The example presents how a [[coordinate system is configured|How to configure a coordinate system]], with as base unit: point_rd_base. The [[DialogData]] for this [[unit]] need to refer to the container in which a WMS layer is configured. This container need to contain a target
 [[parameter]], used to make the relevant requests to the WMTS server.
