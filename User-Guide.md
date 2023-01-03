@@ -89,5 +89,5 @@ box
 2: Generate the statistics for the results/att item in the *C:\prj\test\cfg\stam.dms* configuration and write the results to the file: D:\log\stat_att.txt
 
 <pre>
-"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\svn\GeoDMS\dev\webgen\cfg\dms.dms"  @statistics /results/att @file D:\log\stat_att.txt
+"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\svn\GeoDMS\dev\webgen\cfg\dms.dms" <BR> @statistics /results/att @file D:\log\stat_att.txt
 </pre>
