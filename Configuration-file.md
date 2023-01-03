@@ -20,7 +20,7 @@ In a configuration file can be configured:
 -   how data is exported with [[export]] settings
 
 
-## configuration files
+## primary data
 
 Configuration files can also contain (small parts) of primary data.
 
