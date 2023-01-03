@@ -2,13 +2,10 @@
 
 *GeoDMS version: 8.006*
 
-**configuration**:
-%RegressionTestsSourceDataDir%\\prj_snapshots\\RSLight2021_ontwikkel_2\\Runs\\PrepareData.dms
+**configuration**: %RegressionTestsSourceDataDir%\\prj_snapshots\\RSLight2021_ontwikkel_2\\Runs\\PrepareData.dms
 
 a.k.a.
-D:\\SourceData\\RegressionTests\\prj_snapshots\\RSLight2021_ontwikkel_2\\Runs\\PrepareData.dms
-openklappen **item**: MaakOntkoppeldeBronData resulted in crash daarna:
-/MaakOntkoppeldeBronData/Generate_Run0 openenen
+D:\\SourceData\\RegressionTests\\prj_snapshots\\RSLight2021_ontwikkel_2\\Runs\\PrepareData.dms openklappen **item**: MaakOntkoppeldeBronData resulted in crash daarna: /MaakOntkoppeldeBronData/Generate_Run0 openenen
 
 openklappen **item**: MaakOntkoppeldeBronData results in crash
 
@@ -24,8 +21,7 @@ Part of the unit test
 
 *GeoDMS version: 8.006*
 
-Part of the unit test, but indirect targets now cause longer calculation
-times and larger memory usage, compare performance of 8.008 with 8.007
+Part of the unit test, but indirect targets now cause longer calculation times and larger memory usage, compare performance of 8.008 with 8.007
 
 # value info
 
@@ -33,8 +29,7 @@ times and larger memory usage, compare performance of 8.008 with 8.007
 
 *GeoDMS version: 8.006*
 
-**configuration**:
-%RegressionTestsSourceDataDir%\\prj_snapshots\\lus_demo_2022\\cfg\\demo.dms
+**configuration**: %RegressionTestsSourceDataDir%\\prj_snapshots\\lus_demo_2022\\cfg\\demo.dms
 a.k.a
 D:\\SourceData\\RegressionTests\\prj_snapshots\\lus_demo_2022\\cfg\\demo.dms
 
@@ -66,8 +61,7 @@ MT settings 0 & 2 enabled, 1 & 3 disabled
 
 # FIXED in 8.011: reading fss with TiledUnit results in ReadSequence Error: stream size 1310720 conflicts with internal size 1048576
 
-**configuration**: %RSLight_2021Path%\\Runs\\PrepareData.dms **request
-item**: /PrivData/VU/RegionalAvgCharacteristics/vrijstaand_size in table
+**configuration**: %RSLight_2021Path%\\Runs\\PrepareData.dms **request item**: /PrivData/VU/RegionalAvgCharacteristics/vrijstaand_size in table
 
 # FIXED in 8.011: Request value info results in error Access violation in 'Shv.dll'.
 
@@ -124,8 +118,7 @@ in casu with the same segmentation of polygons.
 Possible adaptations:
 
 -   check that polygons don't overlap
--   use overlay_polygon on little triangles of the points or (NYI)
-    point_x_polygon
+-   use overlay_polygon on little triangles of the points or (NYI) point_x_polygon
 -   (done) Polygon index is now made for all polygons, not tile-by-tile
 -   (NYI) new functions:
     -   point_in_polygons variant that delivers cross-table,
@@ -174,37 +167,23 @@ table, application crashes
 **configuration**: %TstDir%\\Operator\\cfg\\microtst.dms a.k.a.
 C:\\dev\\tst\\operator\\cfg\\microtst.dms
 
-**select item** : BackGroundLayer/district/hoek in Map View, edit the
-color for the first class. Map View and Legend are not updated. Panning
-does not update the colors in the map, zooming does. For the Layer
-control the palette need to be hided and shown to update the color
+**select item** : BackGroundLayer/district/hoek in Map View, edit the color for the first class. Map View and Legend are not updated. Panning does not update the colors in the map, zooming does. For the Layer control the palette need to be hided and shown to update the color
 
 # FIXED in 8.026, Error in 8.024, Changing the Classification in Map View
 
-**configuration**: %TstDir%\\Operator\\cfg\\microtst.dms a.k.a.
-C:\\dev\\tst\\operator\\cfg\\microtst.dms
+**configuration**: %TstDir%\\Operator\\cfg\\microtst.dms a.k.a. C:\\dev\\tst\\operator\\cfg\\microtst.dms
 
-**select item** : BackGroundLayer/district/hoek in Map View, activate
-the edit palette option, change the #Classes to 3 and choose equal
-counts, error: ValidateCount (3) failed becasue this unit has count 7.
-After clicking OK, the Map view is updated, but the count column is
-empty.
+**select item** : BackGroundLayer/district/hoek in Map View, activate the edit palette option, change the #Classes to 3 and choose equal counts, error: ValidateCount (3) failed becasue this unit has count 7. After clicking OK, the Map view is updated, but the count column is empty.
 
 # FIXED in 8.027, Error in 8.024, Table View not updated after selecting items
 
-**configuration**: %TstDir%\\Operator\\cfg\\microtst.dms a.k.a.
-C:\\dev\\tst\\operator\\cfg\\microtst.dms
+**configuration**: %TstDir%\\Operator\\cfg\\microtst.dms a.k.a. C:\\dev\\tst\\operator\\cfg\\microtst.dms
 
-**select item** : BackGroundLayer/district/hoek in TableView, select an
-entry with the select objects tool, table is not updated (blue color is
-not shown). After activating another cell, table is updated
+**select item** : BackGroundLayer/district/hoek in TableView, select an entry with the select objects tool, table is not updated (blue color is not shown). After activating another cell, table is updated
 
 # FIXED in 8.027, Error in 8.024, Table View ony one selection action possible
 
 **configuration**: %TstDir%\\Operator\\cfg\\microtst.dms a.k.a.
 C:\\dev\\tst\\operator\\cfg\\microtst.dms
 
-**select item** : BackGroundLayer/district/hoek in TableView, select
-first one item and then select all, even after activating another cell
-table is not updated. After the table is requested again, application
-crashes.
+**select item** : BackGroundLayer/district/hoek in TableView, select first one item and then select all, even after activating another cell table is not updated. After the table is requested again, application crashes.
