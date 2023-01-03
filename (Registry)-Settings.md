@@ -18,7 +18,7 @@ In earlier versions settings were also stored in Computer\\HKEY_CURRENT_USER\\So
 
 ## settings
 
--   **DmsEditor**: path to the [Configuration File Editor](Configuration_File_Editor "wikilink"). This path can be set/edited with the [GUI](GeoDMS_GUI "wikilink"), Tools > Options > General Settings > External programs > DMS editor.
+-   **DmsEditor**: path to the [[Configuration File Editor]]. This path can be set/edited with the [GUI](GeoDMS_GUI "wikilink"), Tools > Options > General Settings > External programs > DMS editor.
 -   **ErrBoxHeight**: the height of the last size of the error box. The size of the Error dialog can be changed from the control in the the right corner, this size is stored.
 -   **ErrBoxWidth**: the width of the last size of the error box. The size of the Error dialog can be changed from the control in the the right corner, this size is stored.
 -   **FuncList**: an url referring to where the list of operators and functions can be found (default: <https://www.geodms.nl/operators-a-functions>). The url is activated with the [GUI](GeoDMS_GUI "wikilink"), Help > Index menu.
