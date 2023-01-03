@@ -1,5 +1,4 @@
-*[Recent Developments](Recent_Developments "wikilink"): MapView GUI
-Toolbar Changes*
+*[[Recent Developments]]: MapView GUI Toolbar Changes*
 
 MapView Toolbar is trimmed by implementing the following mouse gestures
 
