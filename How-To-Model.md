@@ -13,7 +13,7 @@ A GeoDMS project usually consists of:
 
 ## configuration files
 
-The GeoDMS uses a configuration language to configure source data, calculation steps, visualisation styles, export settings and relevant descriptive information. This information is stored in [configuration files](Configuration_File "wikilink").
+The GeoDMS uses a configuration language to configure source data, calculation steps, visualisation styles, export settings and relevant descriptive information. This information is stored in [[configuration files|configuration file]].
 
 ## declarative language
 
