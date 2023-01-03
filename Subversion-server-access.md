@@ -10,8 +10,7 @@ You can download the GeoDMS sourcecode and projects using a github/svn client, f
 Tortoise is a client tool, implemented as a Windows shell extension, resulting in some menu options added to the pop-up menu in the Windows Explorer. 
 
 ## svn
-To download a project, first browse in the Windows Explorer to your project directory(\[../modellers-guide/directories-and-placeholders.html
-projDir)\]. Next Activate the pop up menu option: SVN Checkout and configure the url of the project at the Subversion server in the textbox: *<span><u>U</u></span>RL of repositry*, as shown in the next example:
+To download a project, first browse in the Windows Explorer to your project [[folder|Folders and Placeholders]]. Next Activate the pop up menu option: SVN Checkout and configure the url of the project at the Subversion server in the textbox: *<span><u>U</u></span>RL of repositry*, as shown in the next example:
 
 [[images/svn_dialogI.jpg]]
 
