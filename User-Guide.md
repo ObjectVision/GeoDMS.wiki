@@ -60,16 +60,6 @@ The GeoDMS GUI settings about logging as saved in the registry is ignored for th
 
 Commands can also be combined in a [batch file](https://en.wikipedia.org/wiki/Batch_file).
 
-### different CalcCaches
-
-If you want to configure different [CalcCaches](CalcCache "wikilink") for different instances of GeoDMSRun.exe, use a batch file and set a
-different [CalcCache](CalcCache "wikilink") folder with the:
-
-*SET GEODMS_DIRECTORIES_CALCCACHEDIR=C:\\localdata\\MyNewCalcCache*
-statement before the GeoDMSRun statement.
-
-See also [Use mutiple CalcCaches within a project](Use_mutiple_CalcCaches_within_a_project "wikilink")
-
 ### statistics
 
 With the [GeoDMS](GeoDMS "wikilink") run it is also possible to get similar statistics as the Statistics detail page of a [data item](data_item "wikilink"), presented in a command box or written to a file.
