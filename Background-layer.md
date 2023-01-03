@@ -8,7 +8,7 @@ The background layerset is configured with the [[DialogData]] property for the [
 
 <pre>
 unit&lt;fpoint&gt; point_rd := baseunit('m', fpoint)
-,  DialogData = "SourceData/reference/level_III/Amsterdam/map_bw;SourceData/reference/level_III/Utrecht/map_bw;
+,  DialogData = "SourceData/reference/level_III/Amsterdam/map_bw;SourceData/reference/level_III/Utrecht/map_bw";
 </pre>
 
 In the example two [[data items|data item]] are configured as Background Layer, of which ten are scale dependent. A semicolon(;)
