@@ -30,9 +30,12 @@ To run the [GeoDMSRun](GeoDMSRun "wikilink"), activate the Command Prompt Window
 "C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\prj\test\cfg\stam.dms" /result          `
 </pre>
 
-2: Update the *Arithmetics/plus/test_attr* and *Arithmetics/sub/test_attr* items in the *C:\svn\GeoDMS\dev\tst\Operator\cfg\operator.dms* configuration
+2: Update the *Arithmetics/plus/test_attr* and *Arithmetics/sub/test_attr* items in the *C:\prj\test\cfg\operator.dms* configuration
 
-`"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\svn\GeoDMS\dev\tst\Operator\cfg\operator.dms" /Arithmetics/plus/test_attr /Arithmetics/sub/test_attr          `
+<pre>
+"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\prj\test\cfg\operator.dms" 
+  /Arithmetics/plus/test_attr /Arithmetics/sub/test_attr       
+</pre>
 
 3: Update the results/pages item in the
 *C:\\svn\\GeoDMS\\dev\\webgen\\cfg\\dms.dms* configuration with log
