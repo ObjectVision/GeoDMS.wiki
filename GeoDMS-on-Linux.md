@@ -12,12 +12,9 @@ For Debian-based systems, add the official WineHQ repository to linux, by issuin
 `$ wget -nc `[https://dl.winehq.org/wine-builds/winehq.key](https://dl.winehq.org/wine-builds/winehq.key)<BR>
 `$ sudo apt-key add winehq.key`<BR>
 
-
-
-
 If you are using Ubuntu, run:
 
-'$ sudo apt-add-repository [https://dl.winehq.org/wine-builds/ubuntu](https://dl.winehq.org/wine-builds/ubuntu)'
+'$ sudo apt-add-repository '[https://dl.winehq.org/wine-builds/ubuntu](https://dl.winehq.org/wine-builds/ubuntu)
 
 For Linux Mint 19, run:
 
