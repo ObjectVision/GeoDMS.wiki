@@ -1,6 +1,6 @@
 ## server
 
-Several [GeoDMS](GeoDMS "wikilink") projects are maintained at github or subversion servers. Contact us if you like to make us of this service for your project.
+Several GeoDMS projects are maintained at github or subversion servers. Contact us if you like to make us of this service for your project.
 
 ## client tools
 
