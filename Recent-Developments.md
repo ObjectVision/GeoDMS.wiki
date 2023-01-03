@@ -2,18 +2,17 @@ The following development have been recently implemented in the GeoDMS
 
 ## topics
 
--   [Certificate](Certificate "wikilink")
--   [MapView GUI Toolbar Changes](MapView_GUI_Toolbar_Changes "wikilink")
--   [BAG 2.0](BAG_2.0 "wikilink") 
--   [tmp CalCache no longer in use](tmp_CalCache_no_longer_in_use "wikilink")
--   [Clean-up support](Clean-up_support "wikilink")
--   [WMS Support](WMS_Support "wikilink")
--   [Performance Tests](Performance_Tests "wikilink")
--   [Current Item Bar](Current_Item_Bar "wikilink")
--   [Multi Tasking](Multi_Tasking "wikilink")
--   [Group by in Table](Group_by_in_Table "wikilink")
--   [Clean up GUI](Clean_up_GUI "wikilink")
+-   [[Certificate]]
+-   [[MapView GUI Toolbar Changes]]
+-   [[BAG 2.0]]
+-   [[tmp CalCache no longer in use]]
+-   [[Clean-up support]]
+-   [[WMS Support]]
+-   [[Performance Tests]]
+-   [[Current Item Bar]]
+-   [[Multi Tasking]]
+-   [[Group by in Table]]
+-   [[Clean up GUI]]
 
-<!-- -->
 
--   [8 serie issues](8_serie_issues "wikilink")
+-   [[8 serie issues]]
