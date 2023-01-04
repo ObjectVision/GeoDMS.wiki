@@ -24,4 +24,4 @@ For the naming of tree items see [[naming conventions]].
 ## Implementation in the GeoDMS
 
 The checking of treeItem names is done by the functions `itemNameFirstChar_test` and `itemNameNextChar_test`, defined in
-%geodmsfolder%\\rtc\\dll\\src\\utl\\Encodes.h
+_%geodmsfolder%\\rtc\\dll\\src\\utl\\Encodes.h_
