@@ -1,5 +1,3 @@
-## introduction
-
 Most components (dynamic link libraries) and the [GeoDmsRun](GeoDMSRun "wikilink") are written in [C++](https://en.wikipedia.org/wiki/C%2B%2B). The
 [[GeoDmsGUI|GeoDMS GUI]] is written in [Delphi](https://en.wikipedia.org/wiki/Delphi_(software)).
 
