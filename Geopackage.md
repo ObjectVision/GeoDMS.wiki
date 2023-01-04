@@ -47,7 +47,7 @@ container snapshot_result
       {
           attribute&lt;string&gt;                status     (ligplaats) 
              := selectie/ligplaats/meta/status, DisableStorage = "True";
-          attribute&lt;ligplaats_status_code&lt; statusCode (ligplaats) 
+          attribute&lt;ligplaats_status_code&gt; statusCode (ligplaats) 
              := rlookup(Status, ligplaats_status_code/values);
       }
    }
