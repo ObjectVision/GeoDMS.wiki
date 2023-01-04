@@ -24,4 +24,4 @@ If the feature attribute is called (G)(g)eometry, the properties: DialogType and
 The [[composition]] type is
 
 -   not configured for point data items and
--   arc or polygon for these types.
+-   _arc_ or _poly(gon)_ for these types.
