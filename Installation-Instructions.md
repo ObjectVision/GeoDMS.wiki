@@ -1,5 +1,3 @@
-## introduction
-
 Before Installing, make sure your system meets the [[System Requirements]].
 
 Installing a GeoDMS application is performed in two steps:
