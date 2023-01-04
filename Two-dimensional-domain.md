@@ -21,4 +21,4 @@ The pot5km configures a grid domain of 11 * 11 cells. The [[range]] function is 
 ## geographic grid domains
 
 Grids often describe a geographic area. In these cases, except from the cardinality, also how the grid relates to the earth's surface (the
-projection information) need to be configured for a [[geographic domain unit|Grid_Domain "wikilink"]].
+projection information) need to be configured for a [[geographic domain unit|Grid Domain "wikilink"]].
