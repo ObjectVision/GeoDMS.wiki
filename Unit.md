@@ -6,7 +6,7 @@ explicitly. The units are used to [[check consistencies|Unit metric consistency]
 Unit consistency checks are an important feature of the GeoDMS to improve the quality of models, as modelling errors are often related with incorrect use of units and related conversion factors. See also <http://en.wikipedia.org/wiki/Units_conversion_by_factor-label>.
 
 For each [[operator/function|Operators and functions]] is defined if data of different units can be combined in a meaningful way.
-The [[add]] operator can e.g. not meaningfully combine values expressed in meters with values expressed in seconds. These values can however be meaningfully combined with the [[divide]] operator, resulting in a velocity attribute with values expressed in meter per second. More information on this topic can be found on the page [dimensional analysis](wikipedia:Dimensional_analysis "wikilink").
+The [[add]] operator can e.g. not meaningfully combine values expressed in meters with values expressed in seconds. These values can however be meaningfully combined with the [[divide|div]] operator, resulting in a velocity attribute with values expressed in meter per second. More information on this topic can be found on the page [dimensional analysis](wikipedia:Dimensional_analysis "wikilink").
 
 ## syntax
 
