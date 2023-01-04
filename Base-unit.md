@@ -16,4 +16,4 @@ unit&lt;float64&gt; second := BaseUnit('seconde','float64');
 </pre>
 
 
-In the examples two [[values units|values_unit]] are configured as base units. The [[value type|value_type]] of the first unit is float32, of the second float64.
+In the examples two [[values units|values unit]] are configured as base units. The [[value type|value type]] of the first unit is float32, of the second float64.
