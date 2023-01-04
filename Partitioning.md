@@ -4,4 +4,4 @@ In the context of a [relational database](https://en.wikipedia.org/wiki/Relation
 
 For possible [[value types|value type]], see group: CanBeDomainUnit.
 
-A partition is a synonym for a [[relation]].
+A partition is a synonym for a [[relation|index numbers]].
