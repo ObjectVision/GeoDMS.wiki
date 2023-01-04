@@ -1,6 +1,4 @@
-## introduction
-
-GeoDMS [[configuration files]] can be viewed or editted with an [ASCII editor](https://en.wikipedia.org/wiki/Text_editor). We advice to use an editor supporting parameters for opening a file and positioning a cursor. This makes editing easy, the menu option: edit configuration source in the [GeoDMS GUI](GeoDMS_GUI "wikilink") can immediately show the relevant part of the code (if the setting in the Tools \> Options is correctly configured).
+GeoDMS [[configuration files|configuration file]] can be viewed or editted with an [ASCII editor](https://en.wikipedia.org/wiki/Text_editor). We advice to use an editor supporting parameters for opening a file and positioning a cursor. This makes editing easy, the menu option: edit configuration source in the [GeoDMS GUI](GeoDMS_GUI "wikilink") can immediately show the relevant part of the code (if the setting in the Tools \> Options is correctly configured).
 
 We have experience and made language definition files available (highlighting the GeoDMS grammar in different colors) for two editors.
 
