@@ -19,7 +19,7 @@ Use the keyword include, preceded by a \# character and the configuration file, 
 <pre>
 container LandUseAllocationProject
 {
-   #include &lt;nits.dms&gt;
+   #include &lt;Units.dms&gt;
    #include &lt;Classifications.dms&gt;
    #include &lt;SourceData.dms&gt;
    #include &lt;ScenarioComponents.dms&gt;
