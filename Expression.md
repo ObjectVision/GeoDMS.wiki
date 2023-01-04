@@ -10,7 +10,7 @@ Although it is possible to execute external components with the GeoDMS, it is ad
 -   [[Constant state of data items]]
 -   [[Explicit configuration of value types]]
 -   [[Subexpressions]]
--   [[Unit_metric consistency]]
+-   [[Unit metric consistency]]
 
 ## how to configure
 -   [[Expression syntax]]
