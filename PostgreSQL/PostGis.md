@@ -5,19 +5,21 @@ The [PostGIS](https://en.wikipedia.org/wiki/PostGIS) extension need to be instal
 
 Example:
 
-[`container`](container "wikilink")` PostGreSQL`
-` :  `[`StorageName`](StorageName "wikilink")` = "PG:host='localhost' port='5432' user='dms' password='dms' dbname='geo'"`
-` ,  `[`StorageType`](StorageType "wikilink")`   = "gdal.vect"`
-` {`
-`    `[`container`](container "wikilink")` administrative`
-`    {`
-`        `[`unit`](unit "wikilink")<uint32>` municipality: `[`SqlString`](SqlString "wikilink")` = "SELECT geom, name FROM cbs.munic ORDER BY code"`
-`        {`
-`            `[`attribute`](attribute "wikilink")<point_rd>` geom (polygon);`
-`            `[`attribute`](attribute "wikilink")<string>`   name;`
-`        }        `
-`    }`
-`}`
+<pre>
+container PostGreSQL
+ :  StorageName = "PG:host='localhost' port='5432' user='dms' password='dms' dbname='geo'"
+ ,  StorageType = "gdal.vect"
+ {
+    container administrative
+    {
+        unit&lt;uint32&gt; municipality: SqlString = "SELECT geom, name FROM cbs.munic ORDER BY code"
+        {
+            attribute<point_rd> geom (polygon);
+            attribute<string>   name;
+        }        
+    }
+}
+</pre>
 
 The database geo is configured to the container PostgresSQL. The [[StorageName]] must configure the parameters: host, port, user, password and dbname.
 
