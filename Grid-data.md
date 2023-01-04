@@ -32,7 +32,7 @@ container Nuts2
 ,  StorageReadOnly = "True"
 {
    attribute&lt;Geography/Regions/Nuts2All&gt; GridData (Geography/Lamb100mGrid)
-   attribute&gt;Geography/Regions/Nuts2All&gt; ReadData (domain_grid);
+   attribute&lt;Geography/Regions/Nuts2All&gt; ReadData (domain_grid);
 }
 </pre>
 
