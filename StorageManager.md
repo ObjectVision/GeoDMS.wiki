@@ -36,10 +36,10 @@ A StorageManager is configured by setting [[properties|Property]] to a data item
 ## formats
 
 
--   [[vector data]]([[Shape files|ESRI Shapefile]])
--   [[grid data]]([[GeoTiff]], ...)
+-   [[vector data]] ([[Shape files|ESRI Shapefile]])
+-   [[grid data]] ([[GeoTiff]], ...)
 -   [[ASCII Files]] ([[csv]])
 -   [[XML]]
 -   [[dbf]]
--   [[database]]([[GeoPackage]])
+-   [[database]] ([[GeoPackage]])
 -   [[GeoDMS own formats]]
