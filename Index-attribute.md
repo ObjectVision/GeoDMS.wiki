@@ -12,7 +12,7 @@ It is advised to use the postfix _rel when naming index attributes, see also [[n
 
 ## how to make
 
-Relations are often made with a [[rlookup]] or [[point_in_polygon]] function. See also [[Relational attribute example]].
+Relations are often made with a [[rlookup]] or [[point_in_polygon]] function. See also [[relational attribute example]].
 
 ## use
 
