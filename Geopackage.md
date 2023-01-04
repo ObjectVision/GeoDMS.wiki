@@ -37,23 +37,25 @@ container snapshot_result
 ,  StorageType     = "gdalwrite.vect"
 ,  StorageReadOnly = "False"
 {
-   unit<uint32> ligplaats := selectie/ligplaats
+   unit&lt;uint32> ligplaats := selectie/ligplaats
    {
-      attribute<string>         identificatie       := selectie/ligplaats/identificatie;
-      attribute<geometries/rdc> geometry     (poly) := selectie/ligplaats/geometry_mm[geometries/rdc];
-      attribute<string>         nummeraanduiding_id := selectie/ligplaats/nummeraanduiding_id;
+      attribute&lt;string&gt;         identificatie       := selectie/ligplaats/identificatie;
+      attribute&lt;geometries/rdc&gt; geometry     (poly) := selectie/ligplaats/geometry_mm[geometries/rdc];
+      attribute&lt;string&gt;         nummeraanduiding_id := selectie/ligplaats/nummeraanduiding_id;
 
       container meta
       {
-          attribute<string>                status     (ligplaats) := selectie/ligplaats/meta/status, DisableStorage = "True";
-          attribute<ligplaats_status_code> statusCode (ligplaats) := rlookup(Status, ligplaats_status_code/values);
+          attribute&lt;string&gt;                status     (ligplaats) 
+             := selectie/ligplaats/meta/status, DisableStorage = "True";
+          attribute&lt;ligplaats_status_code&lt; statusCode (ligplaats) 
+             := rlookup(Status, ligplaats_status_code/values);
       }
    }
 
-   unit<uint32> ligplaats_status_code := unique(ligplaats/meta/status)
+   unit&lt;uint32&gt; ligplaats_status_code := unique(ligplaats/meta/status)
    {
-      attribute<uint32> code  := id(.);
-      attribute<string> label := values;
+      attribute&lt;uint32&gt; code  := id(.);
+      attribute&lt;string&gt; label := values;
    }
 ...
 }
