@@ -6,8 +6,8 @@ For feature attributes it is advised to use the name: [[geometry]]. If another n
 
 <pre>
 unit&lt;uint32&gt; house
-: DialogType = "**map**"
-, DialogData = "**location**"
+: DialogType = "<B>map</B>"
+, DialogData = "<B>location</B>"
 { 
    attribute&lt;point_rd&gt; location;
 }
