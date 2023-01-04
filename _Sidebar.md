@@ -13,6 +13,7 @@
 - [[How To Model|How To Model]]
   * [[Configuration Basics]]
   * [[Unit]]
+  * [[Data Source]]
   * [[Expression]]
   * [[Template]]
   * [[Visualisation Style]]
