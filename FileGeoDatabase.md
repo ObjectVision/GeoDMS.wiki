@@ -10,7 +10,7 @@ container TestFGDB 
 ,   StorageReadOnly = "True"
 ,   SyncMode        = "AllTables"
 {
-    unit<uint32> Query: SqlString = "SELECT * FROM base_tbl WHERE OBJECTID_1 <= 3 ORDER BY id";
+    unit&lt;uint32&gt; Query: SqlString = "SELECT * FROM base_tbl WHERE OBJECTID_1 <= 3 ORDER BY id";
 }
 </pre>
 
