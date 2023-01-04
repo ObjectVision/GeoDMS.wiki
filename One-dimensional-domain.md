@@ -52,7 +52,7 @@ unit&lt;uint8&gt; ehs_class: NrOfRows = 8
 </pre>
 
 In the first example (building) the data is read from a [Shapefile](https://nl.wikipedia.org/wiki/Shapefile), the number of
-elements of the domain unit [[cardinality]] is derived from the number of records in the [Shapefile](https://nl.wikipedia.org/wiki/Shapefile).
+elements of the domain unit [[cardinality]] is derived from the number of records in the Shapefile.
 
 In the second example (ehs_class) the NrOfRows property is configured to define the cardinality.
 
