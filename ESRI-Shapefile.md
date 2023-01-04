@@ -27,7 +27,7 @@ It is advised to use the gdal.vect StorageManager for reading Shapefiles as (in 
 ### Examples (for point, polygon and arc data)
 
 <pre>
-unit<uint32>location
+unit&lt;uint32&gt; location
 :   StorageName = "%projDir%/vectordata/points.shp"
 ,   StorageType = "gdal.vect"
 {
@@ -35,7 +35,7 @@ unit<uint32>location
    attribute&lt;string&gt;   name;
 }
 
-unit<uint32> region
+unit&lt;uint32&gt; region
 :  StorageName = "%projDir%/vectordata/region.shp"
 ,  StorageType = "gdal.vect"
 {
@@ -43,7 +43,7 @@ unit<uint32> region
    attribute&lt;string&gt;   name;
 }
 
-unit<uint32> road
+unit&lt;uint32&gt; road
 :  StorageName = "%projDir%/vectordata/road.shp"
 ,  StorageType = "gdal.vect"
 {
