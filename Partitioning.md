@@ -1,14 +1,7 @@
-A partioning is defined as an [attribute](attribute "wikilink") with
-the [index numbers](index_numbers "wikilink") of another
-[domain](domain_unit "wikilink").
+A partioning is defined as an [[attribute]] with the [[index numbers|index_numbers]] of another [[domain|domain unit]].
 
-In the context of a [relational
-database](https://en.wikipedia.org/wiki/Relational_database), the
-partioning is a [foreign key](https://en.wikipedia.org/wiki/Foreign_key)
-containing the [index numbers](index_numbers "wikilink") of the related
-domain.
+In the context of a [relational database](https://en.wikipedia.org/wiki/Relational_database), the partioning is a [foreign key](https://en.wikipedia.org/wiki/Foreign_key) containing the index numbers of the related domain.
 
-For possible [value types](value_type "wikilink"), see group:
-CanBeDomainUnit.
+For possible [[value types|value_type]], see group: CanBeDomainUnit.
 
-A partition is a synonym for a [relation](relation "wikilink").
+A partition is a synonym for a [[relation]].
