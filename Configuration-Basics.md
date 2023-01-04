@@ -13,7 +13,7 @@ container ExampleProject
    #include &lt;Classifications.dms&gt;
    container SourceData: Using = "Units"
    {
-       // BAG is the registration of buildings and addresses in the Netherlands
+       <I>// BAG is the registration of buildings and addresses in the Netherlands</I>
        container BAG
        {
            unit&lt;uint32> vbo: StorageName = "%SourceDataDir/BagSnapshot/20190101/vbo.fss"
