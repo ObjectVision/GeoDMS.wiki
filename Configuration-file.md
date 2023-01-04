@@ -51,7 +51,7 @@ unit&lt;uint32> supermarket: NrOfRows = 3
     unit&lt;uint32&gt; elem := range(uint32, 0, nrAttr *#supermarkt) // domain of all cells in a table`
     {
         attribute&lt;string&gt; values: [
-        // 'name'      ,'street'           ,'housenr' ,'zipcode'  ,'place'
+        <I>// 'name'      ,'street'           ,'housenr' ,'zipcode'  ,'place'</I>
            'Plusmarkt' ,'Amerikaplein'     , '2'      ,'6269DA'   ,'Margraten',
           ,'Lidl'      ,'Wilhelminastraat' ,'63'      ,'6245AV'   ,'Eijsden',
           ,'Spar'      ,'Dalestraat'       ,'23'      ,'6262NP'   ,'Banholt'
