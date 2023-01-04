@@ -12,7 +12,7 @@ container Units
    unit&lt;float32&gt; meter;
    unit&lt;spoint&gt;  EuroPoints;
 }
-container SourceData: Using = "Units"
+container SourceData: <b>Using</b> = "Units"
 {
    attribute&lt;meter&gt; altitude (EuroPoints): StorageName = "%projDir%/data/grid/Elevation.asc";
 }
