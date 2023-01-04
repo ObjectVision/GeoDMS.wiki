@@ -125,7 +125,8 @@ These different unit types are configured in different containers, often called 
 -   Configure class units in a **Classifications** container.
 -   Use the **NrOfRows** property to indicate the number or classes.
 -   As subitems of a class unit, the following attributes are often configured:
-    -   A **ClassBreaks** item, with the class boundaries translated into class numbers. The DialogType property for this attribute need to be configured with the value: *Classification*. Example:
+
+- A **ClassBreaks** item, with the class boundaries translated into class numbers. The DialogType property for this attribute need to be configured with the value: *Classification*. Example:
 
 <pre>
 attribute&lt;km&gt; ClassBreaks: DialogType = "Classification", [0,200,400,800]; 
@@ -135,7 +136,7 @@ The [values unit](values_unit "wikilink") of this classes item (in the example k
 
 For classified data no classes item need to be configured (think e.g. about region keys).
 
-    - A **Label** item, with the labels used for the classes (in the legend of the map view and in the table view). The DialogType property for this attribute should be configure with as value:*LabelText*. Example:
+- A **Label** item, with the labels used for the classes (in the legend of the map view and in the table view). The DialogType property for this attribute should be configure with as value:*LabelText*. Example:
 
 <pre>
 attribute&lt;string&gt; Label: DialogType = "LabelText",
@@ -144,7 +145,7 @@ attribute&lt;string&gt; Label: DialogType = "LabelText",
 
 The [values unit](values_unit "wikilink") of this Label item is of the string values unit.
 
-    -  A set of possible style items for the visualisation of the classes in a map view. These are attributes configuring the [[Visualisation Styles|Visualisation Style]] for each class. Example:
+-  A set of possible style items for the visualisation of the classes in a map view. These are attributes configuring the [[Visualisation Styles|Visualisation Style]] for each class. Example:
 
 <pre>
 attribute&lt;uint32&gt; SymbolColor: DialogType = "SymbolColor",
