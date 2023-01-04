@@ -1,5 +1,3 @@
-## introduction
-
 The GeoDMS is intended to configure calculations, indicators, model components and chains. It offers a powerful set of [[operators and functions]] to configure and calculate the calculation/model logic in an efficient and transparent way. Quality control in the model logic is implemented by the management of dependencies and checking the consistency of calculations.
 
 Although it is possible to execute external components with the GeoDMS, it is advised to configure especially the core components of a model in GeoDMS 
