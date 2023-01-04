@@ -1,4 +1,4 @@
-The GeoDMS calculates with [memory arrays](https://en.wikipedia.org/wiki/Array_data_structure). To:
+The GeoDMS calculates with [memory arrays](https://en.wikipedia.org/wiki/Array_data_structure), to:
 
 -   [[read data]] from and
 -   [[write data]] to
