@@ -14,8 +14,8 @@ container PostGreSQL
     {
         unit&lt;uint32&gt; municipality: SqlString = "SELECT geom, name FROM cbs.munic ORDER BY code"
         {
-            attribute<point_rd> geom (polygon);
-            attribute<string>   name;
+            attribute&lt;point_rd&gt; geom (polygon);
+            attribute&lt;string&gt;   name;
         }        
     }
 }
