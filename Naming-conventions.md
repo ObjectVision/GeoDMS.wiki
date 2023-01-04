@@ -9,7 +9,7 @@ The conventions are often not binding, the GeoDMS will not generate syntax error
 ## general
 
 -   **Limit the length of tree item names:** 
-    Use the label, description or url [[property]] for longer names and/or extra descriptions and prevent redundancy in [[naming](tree item name]] of tree items (see next dot).
+    Use the label, description or url [[property]] for longer names and/or extra descriptions and prevent redundancy in [[naming|tree item name]] of tree items (see next dot).
 -   **Prevent redundancy in full tree item names:** An item is defined by it's full name, not only by the direct name in it's parent container. Don't absorb information in a name which is already part of a direct or indirect [[parent item]], see example:
 
 <pre>
