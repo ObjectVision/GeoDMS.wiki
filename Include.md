@@ -19,9 +19,9 @@ Use the keyword include, preceded by a \# character and the configuration file, 
 <pre>
 container LandUseAllocationProject
 {
-   #include <Units.dms>
-   #include <Classifications.dms>
-   #include <SourceData.dms>
-   #include <ScenarioComponents.dms>
+   #include &lt;nits.dms&gt;
+   #include &lt;Classifications.dms&gt;
+   #include &lt;SourceData.dms&gt;
+   #include &lt;ScenarioComponents.dms&gt;
 }
 </pre>
