@@ -1,4 +1,4 @@
-Vector data is data with a one-dimensional [[domain units|domain_unit]], with at least one [[feature attribute]] and one or more other [[attributes|attribute]] for the same domain unit.
+Vector data is data with a one-dimensional [[domain units|domain unit]], with at least one [[feature attribute]] and one or more other [[attributes|attribute]] for the same domain unit.
 
 [[images/VectorDomain.png]]
 
