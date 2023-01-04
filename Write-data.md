@@ -44,5 +44,5 @@ resulting storage will be made. In the example a file i.dbf is written when item
 
 We advice to always configure both folder and file name. If no folder is configured, the storage will be written to your %ConfigDir%. If no file is configured, an error is generated.
 
-Since GeoDMSVersion 7.140, it is also possible to add the %configname% placeholder to your foldername.
+Since GeoDMSVersion 7.140, it is also possible to add the _%configname% _placeholder to your foldername.
 This is useful if you project consists of multiple configurations (e.g. Vesta).
