@@ -26,7 +26,7 @@ container ExampleProject
 }
 </pre>
 
-## hierarchical Structure
+## hierarchical structure
 
 Each GeoDMS configuration has a hierarchical structure, used to [[name|tree item name]] items (called [[tree items|tree item]] in a context, also known as [[NameSpace]].
 
@@ -42,8 +42,8 @@ In configurations we can find keywords:
 -   [[unit]]
 -   [[attribute]]
 -   [[parameter]]
--   [[Include]]
--   [[Using]]
+-   [[include]]
+-   [[using]]
 
 Each item is configured with one of the first four keywords, a name and optionally one or more [[properties|property]]. The definition of an item is ended by a semicolon, unless the item has subitems.
 
