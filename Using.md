@@ -1,4 +1,4 @@
-As described on the [[NameSpace]] page, the GeoDMS uses a search path to find referred [[tree items|tree item]]. [[parent item]] names can be added to find in other branches.
+As described on the [[NameSpace]] page, the GeoDMS uses a search path to find referred [[tree items|tree item]]. [[Parent item]] names can be added to find in other branches.
 
 Some branches are used multiple times in references, for example units in a Units container are often referred to from other branches. In stead
 of having to configure the parent item Units/ for each item in the reference, the Using property can be added to make the GeoDMS aware items can also be found in another branche.
