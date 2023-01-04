@@ -83,9 +83,8 @@ These different unit types are configured in different containers, often called 
 -   **Use as much as possible si units or monetary units as base units**. Derive other units as square meter from base units with expressions.
 -   **Use the following naming conventions for si units and factors**:
 
-|                  |          |          |
-|------------------|----------|----------|
 | *Quantity*       | *Unit*   | *Symbol* |
+|------------------|----------|----------|
 | Length           | meter    | m        |
 | Mass             | kilogram | kg       |
 | Time             | seconde  | s        |
@@ -94,9 +93,8 @@ These different unit types are configured in different containers, often called 
 | Qauntity matery  | mol      | mol      |
 | light intensity  | candela  | cd       |
 
-|                  |        |          |
-|------------------|--------|----------|
 | *Factor*         | *name* | *Symbol* |
+|------------------|--------|----------|
 | 10<sup>-24</sup> | yocto  | y        |
 | 10<sup>-21</sup> | zepto  | z        |
 | 10<sup>-18</sup> | atto   | a        |
