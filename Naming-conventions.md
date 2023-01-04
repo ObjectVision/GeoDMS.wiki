@@ -135,7 +135,7 @@ The [values unit](values_unit "wikilink") of this classes item (in the example k
 
 For classified data no classes item need to be configured (think e.g. about region keys).
 
-    -  A **Label** item, with the labels used for the classes (in the legend of the map view and in the table view). The DialogType property for this attribute should be configure with as value:*LabelText*. Example:
+    - A **Label** item, with the labels used for the classes (in the legend of the map view and in the table view). The DialogType property for this attribute should be configure with as value:*LabelText*. Example:
 
 <pre>
 attribute&lt;string&gt; Label: DialogType = "LabelText",
