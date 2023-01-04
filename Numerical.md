@@ -6,7 +6,7 @@ Two types of numerical data are distinguished:
 
 ### continuous
 
-Continuous data represent [measurements](https://en.wikipedia.org/wiki/Measurement); their possible values cannot be counted and can only be described using intervals on the real number line. In the GeoDMS float32/float64 [[value types|Value_Type]] are used for this type of data.
+Continuous data represent [measurements](https://en.wikipedia.org/wiki/Measurement); their possible values cannot be counted and can only be described using intervals on the real number line. In the GeoDMS float32/float64 [[value types|Value Type]] are used for this type of data.
 
 It is advised to configure [[values units|values_unit]] with [[metric]] describing this type of data, for interpreting your data and to prevent illogical calculations
 
