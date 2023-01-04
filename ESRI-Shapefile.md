@@ -1,5 +1,3 @@
-## file format
-
 ESRI Shapefile contain [[vector data]] and related attribute data.
 
 The ESRI Shapefile format always consists of (at least) three accompanying files, with the extensions:
