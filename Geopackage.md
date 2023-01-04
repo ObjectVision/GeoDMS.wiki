@@ -20,7 +20,7 @@ container snapshot_result
 ,  StorageReadOnly = "True"
 ,  SyncMode        = "allTables",
 ,  DialogData      = "geography/point_rd";
-<pre>
+</pre>
 
 This configures a whole geopackage. All tables become [[domain units|domain unit]] and all attributes are read with default [[value types|Value type]].
 
