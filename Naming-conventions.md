@@ -71,7 +71,7 @@ The abbreviation lu means land use and is as redundant with the parent container
 
 In a GeoDMS configuration three types of units are distinguished:
 
-1.  Quantity units for quantity [[data items|data item]] expressed in [[values units]] like meter or euro.
+1.  Quantity units for quantity [[data items|data item]] expressed in [[values units|values unit]] like meter or euro.
 2.  Class units for classified data (like soil types, region keys) or for data to be classified.
 3.  Geographical domains as municipality or NlGrid100m.
 
@@ -145,7 +145,7 @@ attribute&lt;string&gt; Label: DialogType = "LabelText",
 
 The [values unit](values_unit "wikilink") of this Label item is of the string values unit.
 
-*  A set of possible style items for the visualisation of the classes in a map view. These are attributes configuring the [[Visualisation Styles|Visualisation Style]] for each class. Example:
+*  A set of possible style items for the visualisation of the classes in a map view. These are attributes configuring the [[visualisation styles|Visualisation Style]] for each class. Example:
 
 <pre>
 attribute&lt;uint32&gt; SymbolColor: DialogType = "SymbolColor",
