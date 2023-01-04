@@ -16,7 +16,7 @@ It is important to know the [[coordinate system]] of your vector data, as they m
 
 Vector data in GeoDMS applications is read from the following formats:
 
--   [[ESRI_Shapefile]] (point, arc, polygon)
+-   [[ESRI Shapefile]] (point, arc, polygon)
 -   [[PostgreSQL PostGIS|PostGis]] (point, arc, polygon, ODBC(point) or [[FileGeoDatabase]] (point, arc, polygon) or [[GeoPackage]] (point, arc, polygon)
 -   [[ASCII Files]] : [[CSV]] (point) and [[XML]] (point, arc, polygon)
 
