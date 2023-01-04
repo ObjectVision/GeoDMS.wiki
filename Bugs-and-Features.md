@@ -1,7 +1,4 @@
-## introduction
-
-We welcome (regular) users of the GeoDMS to help us improving the software. Bug reports and feature requests can be
-reported to [here](https://github.com/ObjectVision/GeoDMS/issues). Contact us if you are interested.
+We welcome (regular) users of the GeoDMS to help us improving the software. Bug reports and feature requests can be reported to [here](https://github.com/ObjectVision/GeoDMS/issues). Contact us if you are interested.
 
 ## reporting issues
 
