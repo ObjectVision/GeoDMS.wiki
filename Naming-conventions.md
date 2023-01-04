@@ -127,22 +127,28 @@ These different unit types are configured in different containers, often called 
 -   As subitems of a class unit, the following attributes are often configured:
     -   A **ClassBreaks** item, with the class boundaries translated into class numbers. The DialogType property for this attribute need to be configured with the value: *Classification*. Example:
 
-attribute<km> ClassBreaks: DialogType = "Classification", [0,200,400,800]; 
+<pre>
+attribute&lt;km&gt; ClassBreaks: DialogType = "Classification", [0,200,400,800]; 
+</pre>
 
 The [values unit](values_unit "wikilink") of this classes item (in the example km) should correspond with the values unit of the data to be classified. The first class gets the value 0, the second class a value 1 etc.
 
 For classified data no classes item need to be configured (think e.g. about region keys).
 
--   -   A **Label** item, with the labels used for the classes (in the legend of the map view and in the table view). The DialogType property for this attribute should be configure with as value:*LabelText*. Example:
+-   A **Label** item, with the labels used for the classes (in the legend of the map view and in the table view). The DialogType property for this attribute should be configure with as value:*LabelText*. Example:
 
-attribute<string> Label: DialogType = "LabelText",
+<pre>
+attribute&lt;string&gt; Label: DialogType = "LabelText",
     ['0 - 200','200 - 400','400 - 800','> 800']; 
+</pre>
 
 The [values unit](values_unit "wikilink") of this Label item is of the string values unit.
 
--   -   A set of possible style items for the visualisation of the classes in a map view. These are attributes configuring the [[Visualisation Styles|Visualisation Style]] for each class. Example:
+-   A set of possible style items for the visualisation of the classes in a map view. These are attributes configuring the [[Visualisation Styles|Visualisation Style]] for each class. Example:
 
-attribute<uint32> SymbolColor: DialogType = "SymbolColor",
+<pre>
+attribute&lt;uint32&gt; SymbolColor: DialogType = "SymbolColor",
    [rgb(128,255,0),rgb(0,128,0),rgb(0,64,128),rgb(255,0,0)]; 
+</pre>
 
 This item configures the used symbol colors for each class. See visualisation style for the possible style items.
