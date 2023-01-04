@@ -1,15 +1,7 @@
----
-title: PostgreSQL PostGis
----
-
 ## Database: PostgreSQL/PostGIS
 
-Data can be read from
-[PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) databases with
-the [gdal.vect](gdal.vect "wikilink")
-[StorageManager](StorageManager "wikilink"). The
-[PostGIS](https://en.wikipedia.org/wiki/PostGIS) extension need to be
-installed to read vector data.
+Data can be read from [PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) databases with the [[gdal.vect]]  [[StorageManager]]. 
+The [PostGIS](https://en.wikipedia.org/wiki/PostGIS) extension need to be installed to read vector data.
 
 Example:
 
@@ -27,20 +19,10 @@ Example:
 `    }`
 `}`
 
-The database geo is configured to the container PostgresSQL. The
-[StorageName](StorageName "wikilink") must configure the parameters:
-host, port, user, password and dbname.
+The database geo is configured to the container PostgresSQL. The [[StorageName]] must configure the parameters: host, port, user, password and dbname.
 
-Within a subcontainer administrative, a [domain
-unit](domain_unit "wikilink") is configured called municipality.
+Within a subcontainer administrative, a [[domain unit]] is configured called municipality.
 
-The [attributes](attribute "wikilink") geom (the feature
-[attribute](attribute "wikilink") with the polygon geometry) and the
-name of the municipality are read from the database.
+The [[attributes|attribute]] geom (the [[feature attribute]] with the polygon geometry) and the name of the municipality are read from the database.
 
-In the [SqlString](SqlString "wikilink") property the fields geom and
-name are selected. Their source name in the database (FROM clause) is
-cbs.munic in which cbs indicates the scheme name and munic the table
-name in the scheme. The ORDER BY clause guarantees all municipalities
-are always read in the same sequence (ordered by code) from the
-database.
+In the [[SqlString]] property the fields geom and name are selected. Their source name in the database (FROM clause) is cbs.munic in which cbs indicates the scheme name and munic the table name in the scheme. The ORDER BY clause guarantees all municipalities are always read in the same sequence (ordered by code) from the database.
