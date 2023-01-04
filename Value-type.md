@@ -6,7 +6,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
     values unit of the attribute.The location of these elements is implicitly determined by their position in the array.The set of
     valid locations and the type of these location elements is determined by it's domain unit.
 
-## examples of the usage of the [value type](value_type "wikilink") [float32](float32 "wikilink")
+## examples of the usage of the value type float32
 
 1. _[[unit]]&lt;float32&gt; meter := [[baseunit]] ('m', &lt;float32&gt;);_
 1. _[[parameter]]&lt;meter&gt; RealWagonLength := 22[meter];_
