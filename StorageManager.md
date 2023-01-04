@@ -37,7 +37,7 @@ A StorageManager is configured by setting [[properties|Property]] to a data item
 
 -   [[vector data]]([[Shape files|ESRI Shapefile]])
 -   [[grid data]] ([[GeoTiff]], ...)
--   [[ASCII Files]]([[csv|https://en.wikipedia.org/wiki/Comma-separated_values]])
+-   [[ASCII Files]]([[csv]])
 -   [[[XML]]
 -   [[[dbf]]
 -   [[database]]([[GeoPackage]])
