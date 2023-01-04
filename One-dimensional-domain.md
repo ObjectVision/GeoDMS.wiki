@@ -27,17 +27,17 @@ In the GeoDMS the resulting domain unit needs to be configured explicitly with a
 
 Examples
 <pre>
-unit<uint32> building
+unit&lt;uint32&gt; building
 :   StorageName = "%SourceDataDir%/BAG/pand.shp"
 ,   StorageType = "gdal.vect"
 {
-   [`attribute`](attribute "wikilink")<fpoint>` geometry;`
-   [`attribute`](attribute "wikilink")<uint32>` buildingyear;`
+   attribute&lt;fpoint&gt; geometry;
+   attribute&lt;uint32&gt; buildingyear;
 }
 
-unit<uint8> ehs_class: NrOfRows = 8
+unit&lt;uint8&gt; ehs_class: NrOfRows = 8
 {
-    attribute<uint32> color:
+    attribute&lt;uint32&gt; color:
    [
        rgb(255,  0,  0)
       ,rgb(255,128,  0)
@@ -49,6 +49,7 @@ unit<uint8> ehs_class: NrOfRows = 8
       ,rgb(  0,  0,  0)
    ];
 }
+</pre>
 
 In the first example (building) the data is read from a [Shapefile](https://nl.wikipedia.org/wiki/Shapefile), the number of
 elements of the domain unit [[cardinality]] is derived from the number of records in the [Shapefile](https://nl.wikipedia.org/wiki/Shapefile).
