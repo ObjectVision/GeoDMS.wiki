@@ -5,8 +5,8 @@ From a technical perspective a data item is a reference to a [memory array](http
 [[StorageManagers|StorageManager]] are used to read data from [files](https://en.wikipedia.org/wiki/Computer_file) and [databases](https://en.wikipedia.org/wiki/Database) into [memory arrays](https://en.wikipedia.org/wiki/Array_data_structure) and to write
 data from these arrays to files.
 
-Small amounts of data, like [[parameter]] values or class breaks of [[Classifications|Classification]], are often
-stored in [[configuration files|Configuration_File]].
+Small amounts of data, like [[parameter]] values or class breaks of [[Classifications|classification]], are often
+stored in [[configuration files|Configuration File]].
 
 Configure [[expressions|expression]] to calculate with data items.
 
