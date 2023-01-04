@@ -12,5 +12,5 @@ is the XML grammar defined by the [Open Geospatial Consortium (OGC)](https://www
 The GeoDMS can read this type of data from XML/GML files, but it requires some processing (especially for polygon data).
 The following examples show how to read and process this type of data to use it in GeoDMS projects:
 
--   [[Polygon features from XML_GML files]] (BAG panden)
--   [[Point features from XML_GML files]] (BAG verblijfsobjecten)
+-   [[Polygon features from XML GML files]] (BAG panden)
+-   [[Point features from XML GML files]] (BAG verblijfsobjecten)
