@@ -1,5 +1,3 @@
-## introduction
-
 In modelling with data, it is often useful to apply the same model logic
 on different sets of parameters. The [GeoDMS](GeoDMS "wikilink")
 therefore uses templates.
