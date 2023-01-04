@@ -1,6 +1,6 @@
 ## Syntax
 
-[tree item](tree_item "wikilink") names
+[[tree item|tree item]] names
 
 1.  may contain (alpha)numeric characters <pre>A..Z, a..z, 0..9, _(underscore, U+005F)</pre>
 2.  may not start with a numeric character
