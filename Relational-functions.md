@@ -31,9 +31,11 @@ units](domain_unit "wikilink") like [subset](subset "wikilink") or
 
 <!-- -->
 
--   [subset](subset "wikilink") - *configures a new unit, based on a
+-   [[subset]] and [[select_orgrel]] - *configures a new unit, based on a
     condition*
 -   [[select_many]] - *configures a new unit, based on a
+    condition*
+-   [[select_afew]] - *configures a new unit, based on a
     condition*
 -   [select_unit](select_unit "wikilink") and
     [select_data](select_data "wikilink") similar to subset, but faster
