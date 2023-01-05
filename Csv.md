@@ -97,7 +97,7 @@ unit &lt;uint32&gt; pc6_export := src/pc6
 {
    attribute&lt;uint32&gt;  IntegerAtt := const(1, .);
    attribute&lt;float32&gt; FloatAtt   := const(1f, .);
-   attribute&lt;string&gt;  StringAtt  := const("A", .);
+   attribute&lt;string&gt;  StringAtt  := const('A', .);
    attribute&lt;bool&gt;    BoolAtt    := const(true, .);
 }
 </pre>
@@ -135,7 +135,7 @@ container geometry_as_wkt
    attribute&lt;string> GDAL_LayerCreationOptions (optionSet) : ["GEOMETRY=AS_WKT", "GEOMETRY_NAME=GEOMETRY", "CREATE_CSVT=YES"];
 
    unit&lt;uint32&gt; poly := EsriShape/Polygon
-   , StorageName     = "%localDataProjDir%/poly.csv"`
+   , StorageName     = "%localDataProjDir%/poly.csv"
    , StorageType     = "gdalwrite.vect"`
    , StorageReadOnly = "false"`
    {
@@ -145,17 +145,12 @@ container geometry_as_wkt
 }
 </pre>
 
-The first example show how to configure a csv file with a comma as
-separator.
+The first example show how to configure a csv file with a comma as separator.
 
-The second example shows how you can also write a
-[vector](Vector_data "wikilink") [geometry](geometry "wikilink") to a
-csv file (point, line and polygon). The data will be written als
+The second example shows how you can also write a [[vector|Vector]] [[geometry]] to a csv file (point, line and polygon). The data will be written als
 well-known textformat (WKT).
 
-The second option in this examples configures the name in the csv file
-with the WKT. The third option indicates that a .csvt is also written
+The second option in this examples configures the name in the csv file with the WKT. The third option indicates that a .csvt is also written 
 with exported attribute names.
 
-We advice to use different containers for configuring csv files with
-different creation options.
+We advice to use different containers for configuring csv files with different creation options.
