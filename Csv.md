@@ -36,48 +36,41 @@ Data can be read from comma and semicolon separated csv files with the gdal.vect
 
 #### options
 
-Since [GeoDMS](GeoDMS "wikilink") version 7408, GDAL options
-(GDAL_Options) can be configured for reading different csv files. See:
-<https://gdal.org/drivers/vector/csv.html?highlight=csv> for a full list
-of all open options.
+Since GeoDMS version 7408, GDAL options (GDAL_Options) can be configured for reading different csv files. See: <https://gdal.org/drivers/vector/csv.html?highlight=csv> for a full list of all open options.
 
 Some examples on how to use these options are presented here:
 
-`container noheader`
-`{`
-`   `[`unit`](unit "wikilink")`<`[`uint32`](uint32 "wikilink")`>      optionSet := `[`range`](range "wikilink")`(`[`uint32`](uint32 "wikilink")`, 0, 1);`
-`   `[`attribute`](attribute "wikilink")`<`[`string`](string "wikilink")`> GDAL_Options (optionSet) : [ 'HEADERS=NO'];`
+<pre>
+container noheader
+{
+   unit&lt;int32&gt;       optionSet := range(uint32, 0, 1);
+   attribute&lt;string&gt; GDAL_Options (optionSet) : [ 'HEADERS=NO'];
 
-`   `[`unit`](unit "wikilink")`<`[`uint32`](uint32 "wikilink")`> pc6_ignore_header`
-`   : `[`StorageName`](StorageName "wikilink")`     = "%SourceDataDir%/CBS/pc6_data.csv"`
-`   , `[`StorageType`](StorageType "wikilink")`     = "gdal.vect";`
-`   , `[`StorageReadOnly`](StorageReadOnly "wikilink")` = "True";`
-`}`
+   unit&lt;uint32&gt; pc6_ignore_header
+   :  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
+   ,  StorageType     = "gdal.vect";
+   ,  StorageReadOnly = "True";
+}
 
-`container emptyvalues`
-`{`
-`   `[`unit`](unit "wikilink")`<`[`uint32`](uint32 "wikilink")`>      optionSet := `[`range`](range "wikilink")`(`[`uint32`](uint32 "wikilink")`, 0, 1);`
-`   `[`attribute`](attribute "wikilink")`<`[`string`](string "wikilink")`> GDAL_Options (optionSet) : [ 'EMPTY_STRING_AS_NULL=YES'];`
+container emptyvalues
+{
+   unit&lt;uint32&gt;      optionSet := range(uint32, 0, 1);
+   attribute&lt;string&gt; GDAL_Options (optionSet) : [ 'EMPTY_STRING_AS_NULL=YES'];
 
-`   `[`unit`](unit "wikilink")<uint32>` pc6_empty_string_as_null`
-`   : `[`StorageName`](StorageName "wikilink")`     = "%SourceDataDir%/CBS/pc6_data.csv"`
-`   , `[`StorageType`](StorageType "wikilink")`     = "gdal.vect";`
-`   , `[`StorageReadOnly`](StorageReadOnly "wikilink")` = "True";`
-`}`
+   unit&lt;uint32&gt; pc6_empty_string_as_null
+   :  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
+   ,  StorageType     = "gdal.vect";
+   ,  StorageReadOnly = "True";
+}
+</pre>
 
-The first example configures a source file in which the header is
-ignored. The resulting field names will then be: *field_1, field_2..
-field_n*.
+The first example configures a source file in which the header is ignored. The resulting field names will then be: *field_1, field_2.. field_n*.
 
-The second example configures how empty cells are treated. By default
-the become empty strings, by configuring the option:
-EMPTY_STRING_AS_NULL=YES, they become [Null values](Null "wikilink")
+The second example configures how empty cells are treated. By default the become empty strings, by configuring the option: EMPTY_STRING_AS_NULL=YES, they become [[Null values|Null]]
 
-Multiple GDAL_Options can be configured in your optionSet, use a comma
-as separator.
+Multiple GDAL_Options can be configured in your optionSet, use a comma as separator.
 
-We advice to use different containers for configuring csv files with
-different open options.
+We advice to use different containers for configuring csv files with different open options.
 
 ## Writing csv files
 
