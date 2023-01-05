@@ -132,7 +132,8 @@ container comma
 container geometry_as_wkt
 {
    unit&lt;uint32&gt; optionSet := range(uint32, 0, 3);
-   attribute&lt;string> GDAL_LayerCreationOptions (optionSet) : ["GEOMETRY=AS_WKT", "GEOMETRY_NAME=GEOMETRY", "CREATE_CSVT=YES"];
+   attribute&lt;string> GDAL_LayerCreationOptions (optionSet) : 
+      ["GEOMETRY=AS_WKT", "GEOMETRY_NAME=GEOMETRY", "CREATE_CSVT=YES"];
 
    unit&lt;uint32&gt; poly := EsriShape/Polygon
    , StorageName     = "%localDataProjDir%/poly.csv"
