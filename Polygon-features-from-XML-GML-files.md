@@ -40,13 +40,13 @@ template scheme
      }
  }
 }
-&lt;I&gt;// templates for processing polygon geometries&lt;/I&gt;
+<I>// templates for processing polygon geometries</I>
 template ProcessGmlPolygon
 {
-&lt;I&gt;// begin case parameters&lt;/I&gt;
+<I>// begin case parameters</I>
 unit&lt;uint32&gt;    gmlContext;
 parameter&lt;bool&gt; hasMultiplePolygons;
-&lt;I&gt;// end case parameters&lt;/I&gt;
+<I>// end case parameters</I>
 
 container impl := ProcessGmlPolygonImpl(gmlContext/gml_Polygon);
 parameter&lt;string&gt; geometry_expr:= hasMultiplePolygons
@@ -68,9 +68,9 @@ attribute&lt;rdc_mm&gt; result (gmlContext, polygon) := geometry/result;
 
 template ProcessGmlPolygonImpl
 {
-&lt;I&gt;// begin case parameters&lt;/I&gt;
+<I>// begin case parameters</I>
 unit&lt;uint32&gt; gmlPolygon;
-&lt;I&gt;// end case parameters&lt;/I&gt;
+<I>// end case parameters</I>
 
 container Exterior := ProcessLinearRing(gmlPolygon, true);
 container Interior := ProcessLinearRing(gmlPolygon/gml_Interior, false);
@@ -83,10 +83,10 @@ container Polygon  := ProcessPolygon(
 
 template ProcessLinearRing
 {
-&lt;I&gt;// begin case parameters &lt;/I&gt;
+<I>// begin case parameters </I>
 unit&lt;uint32&gt; parsedXMLsrc;
 parameter&lt;bool&gt; isExt; // exterior
-&lt;I&gt;// end case parameters &lt;/I&gt;
+<I>// end case parameters </I>
 
 container impl 
 {
@@ -103,10 +103,10 @@ container impl
 
 template ProcessPosList
 {
-&lt;I&gt;// begin case parameters &lt;/I&gt;
+<I>// begin case parameters </I>
 unit&lt;uint32&gt; posList;
 parameter&lt;bool&gt; isExterior;
-&lt;I&gt;// end case parameters &lt;/I&gt;
+<I>// end case parameters </I>
 
 unit&lt;uint32&gt; impl := posList
 {
@@ -158,13 +158,13 @@ attribute&lt;rdc_mm&gt; result (posList, poly) := impl/geometry_mm[rdc_mm];
 
 template ProcessPolygon
 {
-&lt;I&gt;// begin case parameters &lt;/I&gt;
+<I>// begin case parameters </I>
 unit&lt;uint32&gt;        Exterior;
 attribute&lt;rdc_mm&gt;   ExtGeometry(Exterior, poly);
 unit&lt;uint32&gt;        Interior;
 attribute&lt;rdc_mm&gt;   IntGeometry(Interior, poly);
 attribute&lt;Exterior&gt; Parent_rel(Interior);
-&lt;I&gt;// end case parameters&lt;/I&gt;
+<I>// end case parameters</I>
 container impl
 {
    container IntUnion := optimized_union(
@@ -195,12 +195,12 @@ attribute&lt;int32&gt;  area  (Exterior)      := area(result, Int32);
 
 template union 
 {
-&lt;I&gt;// begin case parameters &lt;/I&gt;
+<I>// begin case parameters </I>
 unit&lt;uint32&gt; child;
 unit&lt;uint32&gt; parent;
 attribute&lt;rdc_mm&gt; geometry(child, poly);
 attribute&lt;parent&gt; parent_rel(child);
-&lt;I&gt;// end case parameters &lt;/I&gt;
+<I>// end case parameters </I>
 
 attribute&lt;rdc_mm&gt; result(poly,parent) := 
    partitioned_union_polygon(geometry, parent_rel);
@@ -208,12 +208,12 @@ attribute&lt;rdc_mm&gt; result(poly,parent) :=
 
 template optimized_union
 {
-&lt;I&gt;// begin case parameters &lt;/I&gt;
+<I>// begin case parameters </I>
 unit&lt;uint32&gt; child;
 unit&lt;uint32&gt; parent;
 attribute&lt;rdc_mm&gt; geometry(child, poly);
 attribute&lt;parent&gt; parent_rel(child);
-&lt;I&gt;// end case parameters &lt;/I&gt;
+<I>// end case parameters </I>
 
 container impl 
 {
@@ -239,12 +239,12 @@ attribute&lt;Int32&gt;  area   (parent)      := area(result, Int32);
 
 template one2one_union 
 {
-&lt;I&gt;// begin case parameters &lt;/I&gt;
+<I>// begin case parameters </I>
 unit&lt;uint32&gt; child;
 unit&lt;uint32&gt; parent;
 attribute&lt;rdc_mm&gt; geometry(child, poly);
 attribute&lt;parent&gt; parent_rel(child);
-&lt;I&gt;// end case parameters &lt;/I&gt;
+<I>// end case parameters </I>
 
 container impl 
 {
