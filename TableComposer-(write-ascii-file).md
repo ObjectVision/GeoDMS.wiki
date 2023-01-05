@@ -95,7 +95,7 @@ With the [[AsList]] function, the concatenated values are combined to one string
 Other [[properties|property]] can also be exported to the delimited ASCII file. The example shows how to add an extra line between the header and the body with the [[metric]] of the attributes to be exported.
 
 <pre>
-parameter&lt;stringr&gt; metric := = AsList(
+parameter&lt;string&gt; metric := = AsList(
        quote('[')+'+PropValue(
          ValuesUnit(context/' + field/name +')
          ,' + quote('metric') + '
