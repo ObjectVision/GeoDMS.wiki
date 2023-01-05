@@ -18,7 +18,7 @@ container geoBuilder := ProcessGmlPolygon(ParsedXML/bag_LVC_pand,false);
 
 template scheme
 {
-  unit<uint32> bag_LVC_pand 
+  unit&lt;uint32> bag_LVC_pand 
   {
      attribute<string> bag_LVC_identificatie;
 
