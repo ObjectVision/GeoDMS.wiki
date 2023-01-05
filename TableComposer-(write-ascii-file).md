@@ -58,7 +58,7 @@ container TableComposer
                := IsDefined(SepPos) ? substr(FieldDescr, SepPos+1, strlen(FieldDescr)) : FieldDescr;
             attribute&lt;string&gt; metric      :=  
                ='union_data(.,'+
-                    AsList('+PropValue(ValuesUnit(table/'+impl/Field/NameInTable+'),'+quote('metric')+')', ',')+
+                    AsList('+PropValue(ValuesUnit(table/'+impl/Field/NameInTable+'),'+quote('metric')+')', ',') +
                 ')';
            }
         }
