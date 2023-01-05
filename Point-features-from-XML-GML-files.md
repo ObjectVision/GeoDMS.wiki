@@ -1,6 +1,6 @@
 This example shows how point data can be read and processed from a [[https://en.wikipedia.org/wiki/Geography_Markup_Language|GML]] data source. The example reads and processes verblijfsobject geometries from the [[Basis Registratie Adressen en Gebouwen, BAG|BAG]].
 
-</pre>
+<pre>
 container vbo
 {
 attribute&lt;string&gt; FileName(File):
