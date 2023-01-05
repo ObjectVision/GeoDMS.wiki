@@ -2,7 +2,8 @@
 
 ## introduction
 
-The TableChopper is a scriptblock using the [[Str StorageManager]] and a set of GeoDMS functions to  **read** data from a delimited [[ASCII file|ASCII_Files]].
+The TableChopper is a scriptblock using the [[Str StorageManager]] and a set of GeoDMS functions to  **read** data from a delimited 
+[[ASCII_File]].
 
 Delimited ASCII_Files are often [[csv]] files. The [[gdal.vect]] [[StorageManager]] is advised to read these files, use the TableChopper for very large files or for files with other separators as comma or semicolon.
 
@@ -12,22 +13,22 @@ To write data to delimited ASCII Files, use the [[TableComposer|TableComposer_(w
 <pre>
 container TableChopper
 {
-   parameter<string>  filename := '%projdir%/data/TableChopper.csv';
-   unit<uint8>        domain : nrofrows = 5;
-   parameter<string>  fieldseparator := ';';
+   parameter&lt;string&gt;  filename := '%projdir%/data/TableChopper.csv';
+   unit&lt;uint8&gt;        domain : nrofrows = 5;
+   parameter&lt;string&gt;  fieldseparator := ';';
 
-   parameter<string> filedata
+   parameter&lt;string&gt; filedata
    :   StorageType = "str"`
    ,   StorageName = "=filename";`
 
-   parameter<string> headerline := readLines(filedata, void, 0);
+   parameter&lt;string&gt; headerline := readLines(filedata, void, 0);
 
-   unit<uint32> field := Range(uint32, 0, strcount(headerline, fieldseparator) + 1)
+   unit&lt;uint32&gt;field := Range(uint32, 0, strcount(headerline, fieldseparator) + 1)
    {
-      attribute<string> name := ReadArray(headerline , field, string, 0);
+      attribute&lt;string&gt; name := ReadArray(headerline , field, string, 0);
    }
         
-   attribute<string> bodylines (domain) := readLines(filedata, domain, headerline/ReadPos);
+   attribute&lt;string&gt; bodylines (domain) := readLines(filedata, domain, headerline/ReadPos);
 
    container data := for_each_nedv(
           field/name
@@ -40,7 +41,7 @@ container TableChopper
          ,string
       );
 }
-
+</pre>
 ## explanation
 
 -   The *filename* [[parameter]] refers to the ASCII file being read.
