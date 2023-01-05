@@ -45,7 +45,7 @@ container TableComposer
     unit&lt;uint32&gt; table;
     parameter&lt;string&gt; fieldlist;
     parameter&lt;string&gt; filename;
-    <I> // end   case parameters </I>;
+    <I> // end case parameters </I>;
 
      container impl: isHidden = "True"
      {
@@ -55,14 +55,17 @@ container TableComposer
             attribute&lt;uint32&gt; SepPos      := strpos(FieldDescr, ':');
             attribute&lt;string&gt; name        := IsDefined(SepPos) ? substr(FieldDescr, 0, SepPos): FieldDescr;
             attribute&lt;string&gt; NameInTable := IsDefined(SepPos) ? substr(FieldDescr, SepPos+1, strlen(FieldDescr)) : FieldDescr;
-            attribute&lt;string&gt; metric      :=  ='union_data(.,'+
-                                                               AsList('+PropValue(ValuesUnit(table/' +  impl/Field/NameInTable +'),' + quote('metric') + ')', ',')+
-                                                          ')';
+            attribute&lt;string&gt; metric      :=  
+               ='union_data(.,'+
+                    AsList('+PropValue(ValuesUnit(table/' +  impl/Field/NameInTable +'),' + quote('metric') + ')', ',')+
+                ')';
            }
         }
-        parameter&lt;string&gt; header := AsList(Quote(impl/Field/name +(impl/field/metric==*?* : ' [' + impl/Field/metric +']')), ';');
+        parameter&lt;string&gt; header 
+           := AsList(Quote(impl/Field/name +(impl/field/metric==*?* : ' [' + impl/Field/metric +']')), ';');
 
-        parameter&lt;string&gt; body_expr    := AsList('AsExprList(table/' + impl/field/NameInTable + ', id(table))',' +*;*+ ');
+        parameter&lt;string&gt; body_expr    
+           := AsList('AsExprList(table/' + impl/field/NameInTable + ', id(table))',' +*;*+ ');
         attribute&lt;string&gt; body (table) := =body_expr;
         parameter&lt;string&gt; result := header + '\n' + AsList(body+'\n', '')
         , StorageName  = "=filename"
