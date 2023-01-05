@@ -27,7 +27,7 @@ or polygon.
 
 ## example
 
-[`unit`](unit "wikilink")<uint32>` RoadPointSet := `**`sequence2points`**`(road/geometry);`
+`unit<uint32> RoadPointSet := sequence2points(road/geometry);`
 
 |                                                      |
 |------------------------------------------------------|
