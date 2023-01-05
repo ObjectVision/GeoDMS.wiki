@@ -1,56 +1,38 @@
-A comma-separated values (csv) file stores tabular data (numbers and
-text) in plain text. It is a common data exchange format that is widely
-supported.
+A comma-separated values (csv) file stores tabular data (numbers and text) in plain text. It is a common data exchange format that is widely supported.
 
 ## Reading csv files
 
-The [GeoDMS](GeoDMS "wikilink") supports two ways of reading csv files:
+The GeoDMS supports two ways of reading csv files:
 
--   [gdal.vect](gdal.vect "wikilink"): for most csv files, we advice to
-    use the [gdal.vect](gdal.vect "wikilink")
-    [StorageManager](StorageManager "wikilink") to read csv files.
--   [TableChopper](TableChopper_(read_ascii_file) "wikilink"): we
-    advice to use the
-    [TableChopper](TableChopper_(read_ascii_file) "wikilink") to read
-    csv files:
-    -   If your csv file contains other separators than comma or
-        semicolon, or
+-   [[gdal.vect]]: for most csv files, we advice to use the gdal.vect [[StorageManager]] to read csv files.
+-   [[TableChopper|TableChopperread ascii file)]]: we advice to use the to read csv files:
+    -   If your csv file contains other separators than comma or semicolon, or
     -   If your csv is very large (for performance reasons)
 
 ### gdal.vect
 
-The following example shows how to read a .csv file with the
-[gdal.vect](gdal.vect "wikilink")
-[StorageManager](StorageManager "wikilink")
+The following example shows how to read a .csv file with the gdal.vect StorageManager.
 
 #### example
+<pre>
+unit&lt;uint32&gt; pc6
+: StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
+, StorageType     = "gdal.vect";
+, StorageReadOnly = "True";
+</pre>
 
-[`unit`](unit "wikilink")`<`[`uint32`](uint32 "wikilink")`> pc6`
-`:  `[`StorageName`](StorageName "wikilink")`     = "%SourceDataDir%/CBS/pc6_data.csv"`
-`,  `[`StorageType`](StorageType "wikilink")`     = "gdal.vect";`
-`,  `[`StorageReadOnly`](StorageReadOnly "wikilink")` = "True";`
+All [[attributes|attribute]] from the csv files are read. The name is default derived from the first (header) row, the default [[value type]] for all
+attributes will be string. Use [[conversion functions]] to cast the data to requested values units.
 
-All [attributes](attribute "wikilink") from the csv files are read. The
-name is default derived from the first (header) row, the default [value
-type](value_type "wikilink") for all
-[attributes](attribute "wikilink") will be string. Use [conversion
-functions](conversion_functions "wikilink") to cast the data to
-requested [values units](values_unit "wikilink").
+In case a .csvt file is available, values that match the value types of the data van be directly configured. A .csvt can be written with [[GDAL|GDAL update]], with the configuration:
 
-In case a .csvt file is available, [Values
-units](Values_unit "wikilink") that match the [value
-types](value_type "wikilink") of the data van be directly configured. A
-.csvt can be written with [GDAL](GDAL_update "wikilink"), with the
-configuration:
+<pre>
+attribute&lt;string&gt; GDAL_LayerCreationOptions (optionSet) : ["CREATE_CSVT=YES"];
+</pre>
 
-[`attribute`](attribute "wikilink")`<`[`string`](string "wikilink")`> GDAL_LayerCreationOptions (optionSet) : ["CREATE_CSVT=YES"];  `
+In earlier GeoDMS versions a geometry attribute was added, usually containing null values. This attribute can be ignored for csv files.
 
-In earlier [GeoDMS](GeoDMS "wikilink") versions a geometry
-[attribute](attribute "wikilink") was added, usually containing null
-values. This attribute can be ignored for csv files.
-
-Data can be read from comma and semicolon separated csv files with the
-gdal.vect [StorageManager](StorageManager "wikilink").
+Data can be read from comma and semicolon separated csv files with the gdal.vect StorageManager.
 
 #### options
 
