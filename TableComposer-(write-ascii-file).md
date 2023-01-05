@@ -12,7 +12,8 @@ The TableComposer is used to write data, use the [[TableChopper|TableChopper_(re
 
 container TableComposer
 {
-  unit&lt;uint32&gt; context := ExportDomain; <I>// assume ExportDomain is a configured domain unit with two attributes as subitems: id & dist </I>;
+   // assume ExportDomain is a configured domain unit with two attributes as subitems: id & dist </I>;
+  unit&lt;uint32&gt; context := ExportDomain; <I>
   parameter&lt;string&gt; fieldlist      := 'id;Dist';
   parameter&lt;string&gt; fieldseparator := ';';
   parameter&lt;string&gt; filename       := '%LocalDataProjDir%/dist.csv';
