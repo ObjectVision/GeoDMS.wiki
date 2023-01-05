@@ -1,4 +1,4 @@
-The values of a string data item can be read from and written to a (set of) ASCII file(s) with the str/strfiles [StorageManager]]
+The values of a string data item can be read from and written to a (set of) ASCII file(s) with the str/strfiles [[StorageManager]]
 
 -   The str StorageManager is used to read parameters values from and write parameters values to a single ASCII file.
 -   The strfiles StorageManager is used to read attributes from and write attributes to a set of ASCII files.
@@ -17,7 +17,7 @@ In this example the data for the parameter StringParam is read from the file fil
 -   The StorageName property needs to refer to the filename from which the data is read and or written to.
 -   The StorageType property needs to be configured to str.
 
-This StorageManager is also used in the [[TableChopper]TableChopper_(read_ascii_file)]] / [[TableComposer|TableComposer_(write_ascii_file)]] to read/write csv files and in combination with the [[parse_xml]] function to read xml files.
+This StorageManager is also used in the [[TableChopper]TableChopper (read ascii file)]] / [[TableComposer|TableComposer (write ascii file)]] to read/write csv files and in combination with the [[parse_xml]] function to read xml files.
 
 ## strfiles
 
