@@ -24,14 +24,15 @@ This StorageManager is also used in the [[TableChopper]TableChopper_(read_ascii_
 Example:
 
 <pre>
-unit<uint32> FileSet: nrofrows = 5
+unit&lt;uint32&gt; FileSet: nrofrows = 5
 {
-   attribut<string> StringAtt
+   attribut&lt;string&gt; StringAtt
    :  StorageName = "%projDir%/data/StrFiles"
    ,  StorageType = "strfiles";
-   attribute "wikilink")<string>` FileName:
+   attribute&lt;string&gt; FileName:
       ['file01.kml','file02.kml','file03.kml','file04.kml','file05.kml'];
 }
+</pre>
 
 In this example the data for the five elements of [[attribute|attribute]] StringAtt is read from the text files: file01.kml .. file05.kml. Both
 StorageName and StorageType properties need to be configured for the attribute:
