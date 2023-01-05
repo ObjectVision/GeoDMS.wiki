@@ -17,7 +17,7 @@ In this example the data for the parameter StringParam is read from the file fil
 -   The StorageName property needs to refer to the filename from which the data is read and or written to.
 -   The StorageType property needs to be configured to str.
 
-This StorageManager is also used in the [[TableChopper]TableChopper (read ascii file)]] / [[TableComposer|TableComposer (write ascii file)]] to read/write csv files and in combination with the [[parse_xml]] function to read xml files.
+This StorageManager is also used in the [[TableChopper|TableChopper (read ascii file)]] / [[TableComposer|TableComposer (write ascii file)]] to read/write csv files and in combination with the [[parse_xml]] function to read xml files.
 
 ## strfiles
 
