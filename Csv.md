@@ -114,35 +114,36 @@ Some examples on how to use these options are presented here:
 <pre>
 container comma
 {
-   unit<uint32> optionSet := range(uint32, 0, 1);
-   attribute<string> GDAL_LayerCreationOptions (optionSet) : ["SEPARATOR=COMMA"];
+   unit&lt;uint32> optionSet := range(uint32, 0, 1);
+   attribute&lt;string> GDAL_LayerCreationOptions (optionSet) : ["SEPARATOR=COMMA"];
 
-   unit<uint32> pc6_export := src/pc6
+   uni&lt;<uint32> pc6_export := src/pc6
    , StorageName     = "%localDataProjDir%/export_comma.csv"
    , StorageType     = "gdalwrite.vect"
    , StorageReadOnly = "false"
    {
-      attribute<uint32>  IntegerAtt := const(1, .);
-      attribute<float32> FloatAtt   := const(1f, .);
-      attribute<string>  StringAtt  := const("A", .);
-      attribute<bool>    BoolAtt    := const(true, .);
+      attribute&lt;uint32&gt;  IntegerAtt := const(1, .);
+      attribute&lt;float32&gt; FloatAtt   := const(1f, .);
+      attribute&lt;string&gt;  StringAtt  := const('A', .);
+      attribute&lt;bool&gt;    BoolAtt    := const(true, .);
    }
 }
 
 container geometry_as_wkt
 {
-   unit<uint32> optionSet := range(uint32, 0, 3);
-   attribute<string> GDAL_LayerCreationOptions (optionSet) : ["GEOMETRY=AS_WKT", "GEOMETRY_NAME=GEOMETRY", "CREATE_CSVT=YES"];
+   unit&lt;uint32&gt; optionSet := range(uint32, 0, 3);
+   attribute&lt;string> GDAL_LayerCreationOptions (optionSet) : ["GEOMETRY=AS_WKT", "GEOMETRY_NAME=GEOMETRY", "CREATE_CSVT=YES"];
 
-   unit<uint32> poly := EsriShape/Polygon
+   unit&lt;uint32&gt; poly := EsriShape/Polygon
    , StorageName     = "%localDataProjDir%/poly.csv"`
    , StorageType     = "gdalwrite.vect"`
    , StorageReadOnly = "false"`
    {
-      attribute "wikilink")`<`[`fpoint`](fpoint "wikilink")`> geometry (poly) := EsriShape/Polygon/Geometry;`
-      attribute "wikilink")`<`[`string`](string "wikilink")`> label           := EsriShape/Polygon/Label;`
+      attribute&lt;fpoint&gt; geometry (poly) := EsriShape/Polygon/Geometry;
+      attribute&lt;string&gt; label           := EsriShape/Polygon/Label;
    }
 }
+</pre>
 
 The first example show how to configure a csv file with a comma as
 separator.
