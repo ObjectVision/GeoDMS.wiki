@@ -58,7 +58,7 @@ container TableComposer
                := IsDefined(SepPos) ? substr(FieldDescr, SepPos+1, strlen(FieldDescr)) : FieldDescr;
             attribute&lt;string&gt; metric      :=  
                ='union_data(.,'+
-                    AsList('+PropValue(ValuesUnit(table/'+impl/Field/NameInTable+'),'+quote('metric')+')', ',') +
+                    AsList('+PropValue(ValuesUnit(table/'+impl/Field/NameInTable+'),'+quote('metric') + ')', ',') +
                 ')';
            }
         }
@@ -66,8 +66,8 @@ container TableComposer
            := AsList(Quote(impl/Field/name +(impl/field/metric==*?* : ' [' + impl/Field/metric +']')), ';');
 
         parameter&lt;string&gt; body_expr    
-           := AsList('AsExprList(table/' + impl/field/NameInTable + ', id(table))',' +*;*+ ');
-        attribute&lt;string&gt; body (table) := =body_expr;
+           := AsList('AsExprList(table/' + impl/field/NameInTable + ', id(table))',' + *;* + ');
+        attribute&lt;string&gt; body (table) := = body_expr;
         parameter&lt;string&gt; result := header + '\n' + AsList(body+'\n', '')
         , StorageName  = "=filename"
         , StorageType  = "str";
