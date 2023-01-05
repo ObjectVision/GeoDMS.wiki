@@ -54,10 +54,11 @@ container TableComposer
             attribute&lt;string&gt; FieldDescr  := ReadArray(fieldlist,.,string,0);
             attribute&lt;uint32&gt; SepPos      := strpos(FieldDescr, ':');
             attribute&lt;string&gt; name        := IsDefined(SepPos) ? substr(FieldDescr, 0, SepPos): FieldDescr;
-            attribute&lt;string&gt; NameInTable := IsDefined(SepPos) ? substr(FieldDescr, SepPos+1, strlen(FieldDescr)) : FieldDescr;
+            attribute&lt;string&gt; NameInTable 
+               := IsDefined(SepPos) ? substr(FieldDescr, SepPos+1, strlen(FieldDescr)) : FieldDescr;
             attribute&lt;string&gt; metric      :=  
                ='union_data(.,'+
-                    AsList('+PropValue(ValuesUnit(table/' +  impl/Field/NameInTable +'),' + quote('metric') + ')', ',')+
+                    AsList('+PropValue(ValuesUnit(table/'+impl/Field/NameInTable+'),'+quote('metric')+')', ',')+
                 ')';
            }
         }
