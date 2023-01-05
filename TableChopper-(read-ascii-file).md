@@ -18,8 +18,8 @@ container TableChopper
    parameter&lt;string&gt;  fieldseparator := ';';
 
    parameter&lt;string&gt; filedata
-   :   StorageType = "str"`
-   ,   StorageName = "=filename";`
+   :   StorageType = "str"
+   ,   StorageName = "=filename";
 
    parameter&lt;string&gt; headerline := readLines(filedata, void, 0);
 
