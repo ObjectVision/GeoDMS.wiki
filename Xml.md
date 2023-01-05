@@ -1,7 +1,7 @@
-[1](https://en.wikipedia.org/wiki/XML%7CXML) (Extensible Markup Language) is a markup language often used as exchange format for primary
+[XML](https://en.wikipedia.org/wiki/XML%7CXML) (Extensible Markup Language) is a markup language often used as exchange format for primary
 data. With the GeoDMS data can be read from xml files in two steps:
 
-1.  Use the [[str StorageManager]] to read the xml data in a string [[data items|data_item]].
+1.  Use the [[str StorageManager]] to read the xml data in a string [[data items|data item]].
 2.  Use the [[parse_xml]] function to convert the  xml data with an xml scheme into a set of configured [[data items|data item]].
 
 ## gml
