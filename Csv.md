@@ -111,38 +111,38 @@ The resulting file will contain one header line with the name of each attribute.
 Since GeoDMS version 7408, GDAL options (GDAL_LayerCreationOptions) can be configured for writing different csv files. See: <https://gdal.org/drivers/vector/csv.html?highlight=csv> for a full list of all creation options.
 
 Some examples on how to use these options are presented here:
+<pre>
+container comma
+{
+   unit<uint32> optionSet := range(uint32, 0, 1);
+   attribute<string> GDAL_LayerCreationOptions (optionSet) : ["SEPARATOR=COMMA"];
 
-`container comma`
-`{`
-`   `[`unit`](unit "wikilink")`<`[`uint32`](uint32 "wikilink")`> optionSet := `[`range`](range "wikilink")`(`[`uint32`](uint32 "wikilink")`, 0, 1);`
-`   `[`attribute`](attribute "wikilink")`<`[`string`](string "wikilink")`> GDAL_LayerCreationOptions (optionSet) : ["SEPARATOR=COMMA"];;`
-` `
-`   `[`unit`](unit "wikilink")`<`[`uint32`](uint32 "wikilink")`> pc6_export := src/pc6`
-`   , `[`StorageName`](StorageName "wikilink")`     = "%localDataProjDir%/export_comma.csv"`
-`   , `[`StorageType`](StorageType "wikilink")`     = "gdalwrite.vect"`
-`   , `[`StorageReadOnly`](StorageReadOnly "wikilink")` = "false"`
-`   {`
-`      `[`attribute`](attribute "wikilink")`<`[`uint32`](uint32 "wikilink")`>  IntegerAtt := `[`const`](const "wikilink")`(1, .);`
-`      `[`attribute`](attribute "wikilink")`<`[`float32`](float32 "wikilink")`> FloatAtt   := `[`const`](const "wikilink")`(1f, .);`
-`      `[`attribute`](attribute "wikilink")`<`[`string`](string "wikilink")`>  StringAtt  := `[`const`](const "wikilink")`("A", .);`
-`      `[`attribute`](attribute "wikilink")`<`[`bool`](bool "wikilink")`>    BoolAtt    := `[`const`](const "wikilink")`(true, .);`
-`   }`
-`}`
+   unit<uint32> pc6_export := src/pc6
+   , StorageName     = "%localDataProjDir%/export_comma.csv"
+   , StorageType     = "gdalwrite.vect"
+   , StorageReadOnly = "false"
+   {
+      attribute<uint32>  IntegerAtt := const(1, .);
+      attribute<float32> FloatAtt   := const(1f, .);
+      attribute<string>  StringAtt  := const("A", .);
+      attribute<bool>    BoolAtt    := const(true, .);
+   }
+}
 
-`container geometry_as_wkt`
-`{`
-`   `[`unit`](unit "wikilink")`<`[`uint32`](uint32 "wikilink")`> optionSet := `[`range`](range "wikilink")`(`[`uint32`](uint32 "wikilink")`, 0, 3);`
-`   `[`attribute`](attribute "wikilink")`<`[`string`](string "wikilink")`> GDAL_LayerCreationOptions (optionSet) : ["GEOMETRY=AS_WKT", "GEOMETRY_NAME=GEOMETRY", "CREATE_CSVT=YES"];`
+container geometry_as_wkt
+{
+   unit<uint32> optionSet := range(uint32, 0, 3);
+   attribute<string> GDAL_LayerCreationOptions (optionSet) : ["GEOMETRY=AS_WKT", "GEOMETRY_NAME=GEOMETRY", "CREATE_CSVT=YES"];
 
-`   `[`unit`](unit "wikilink")`<`[`uint32`](uint32 "wikilink")`> poly := EsriShape/Polygon`
-`   , `[`StorageName`](StorageName "wikilink")`     = "%localDataProjDir%/poly.csv"`
-`   , `[`StorageType`](StorageType "wikilink")`     = "gdalwrite.vect"`
-`   , `[`StorageReadOnly`](StorageReadOnly "wikilink")` = "false"`
-`   {`
-`      `[`attribute`](attribute "wikilink")`<`[`fpoint`](fpoint "wikilink")`> geometry (poly) := EsriShape/Polygon/Geometry;`
-`      `[`attribute`](attribute "wikilink")`<`[`string`](string "wikilink")`> label           := EsriShape/Polygon/Label;`
-`   }`
-`}`
+   unit<uint32> poly := EsriShape/Polygon
+   , StorageName     = "%localDataProjDir%/poly.csv"`
+   , StorageType     = "gdalwrite.vect"`
+   , StorageReadOnly = "false"`
+   {
+      attribute "wikilink")`<`[`fpoint`](fpoint "wikilink")`> geometry (poly) := EsriShape/Polygon/Geometry;`
+      attribute "wikilink")`<`[`string`](string "wikilink")`> label           := EsriShape/Polygon/Label;`
+   }
+}
 
 The first example show how to configure a csv file with a comma as
 separator.
