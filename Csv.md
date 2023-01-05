@@ -44,7 +44,7 @@ Some examples on how to use these options are presented here:
 container noheader
 {
    unit&lt;int32&gt;       optionSet := range(uint32, 0, 1);
-   attribute&lt;string&gt; GDAL_Options (optionSet) : [ 'HEADERS=NO'];
+   attribute&lt;string&gt; GDAL_Options (optionSet) : ['HEADERS=NO'];
 
    unit&lt;uint32&gt; pc6_ignore_header
    :  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
@@ -55,7 +55,7 @@ container noheader
 container emptyvalues
 {
    unit&lt;uint32&gt;      optionSet := range(uint32, 0, 1);
-   attribute&lt;string&gt; GDAL_Options (optionSet) : [ 'EMPTY_STRING_AS_NULL=YES'];
+   attribute&lt;string&gt; GDAL_Options (optionSet) : ['EMPTY_STRING_AS_NULL=YES'];
 
    unit&lt;uint32&gt; pc6_empty_string_as_null
    :  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
@@ -76,53 +76,39 @@ We advice to use different containers for configuring csv files with different o
 
 The [GeoDMS](GeoDMS "wikilink") supports two ways of writing csv files:
 
--   [gdalwrite.vect](gdalwrite.vect "wikilink"): since
-    [GeoDMS](GeoDMS "wikilink") version 7408, we advice to use the
-    [gdalwrite.vect](gdalwrite.vect "wikilink")
-    [StorageManager](StorageManager "wikilink") to write most csv
-    files.
--   [TableComposer](TableComposer_(write_ascii_file) "wikilink"): we
-    advice to use the
-    [TableComposer](TableComposer_(write_ascii_file) "wikilink") to
+-   [[gdalwrite.vect]]: since GeoDMS version 7408, we advice to use the gdalwrite.vect StorageManager to write most csv files.
+-   [[TableComposer|TableComposer_(write_ascii_file)]]: we advice to use the TableComposer to
     write csv files.
-    -   If you need more flexibility in the contents of the header
-        line(s) and/or body text, or
-    -   If you want another seperator as semicollon or comma, or
+    -   If you need more flexibility in the contents of the header line(s) and/or body text, or
+    -   If you want another separator as semicolon or comma, or 
     -   If your csv is very large (for performance reasons)
 
 ### gdalwrite.vect
 
-The following example shows how to write a .csv file with the
-[gdalwrite.vect](gdalwrite.vect "wikilink")
-[StorageManager](StorageManager "wikilink")
+The following example shows how to write a .csv file with the gdalwrite.vect StorageManager.
 
 #### example
 
-[`unit`](unit "wikilink")`<`[`uint32`](uint32 "wikilink")`> pc6_export := src/pc6`
-`, `[`StorageName`](StorageName "wikilink")`     = "%localDataProjDir%/export_semicolon.csv"`
-`, `[`StorageType`](StorageType "wikilink")`     = "gdalwrite.vect"`
-`, `[`StorageReadOnly`](StorageReadOnly "wikilink")` = "false"`
-`{`
-`   `[`attribute`](attribute "wikilink")`<`[`uint32`](uint32 "wikilink")`>  IntegerAtt := `[`const`](const "wikilink")`(1, .);`
-`   `[`attribute`](attribute "wikilink")`<`[`float32`](float32 "wikilink")`> FloatAtt   := `[`const`](const "wikilink")`(1f, .);`
-`   `[`attribute`](attribute "wikilink")`<`[`string`](string "wikilink")`>  StringAtt  := `[`const`](const "wikilink")`("A", .);`
-`   `[`attribute`](attribute "wikilink")`<`[`bool`](bool "wikilink")`>    BoolAtt    := `[`const`](const "wikilink")`(true, .);`
-`}`
+<pre>
+unit &lt;uint32&gt; pc6_export := src/pc6
+, StorageName     = "%localDataProjDir%/export_semicolon.csv"
+, StorageType     = "gdalwrite.vect"
+, StorageReadOnly = "false"
+{
+   attribute&lt;uint32&gt;  IntegerAtt := const(1, .);
+   attribute&lt;float32&gt; FloatAtt   := const(1f, .);
+   attribute&lt;string&gt;  StringAtt  := const("A", .);
+   attribute&lt;bool&gt;    BoolAtt    := const(true, .);
+}
+</pre>
 
-Attributes of all [value types](Value_Type "wikilink"), except for
-values types of the point group, are written to a csv file. This applies
-to both the direct as the indirect [subitems](Subitem "wikilink").
+Attributes of all value types, except for values types of the point group, are written to a csv file. This applies to both the direct as the indirect [[subitems|Subitem]].
 
-The resulting file will contain one header line with the name of each
-attribute. By default a semicolon is used as seperator and all
-attributes will be double quoted.
+The resulting file will contain one header line with the name of each attribute. By default a semicolon is used as seperator and all attributes will be double quoted.
 
 #### options
 
-Since [GeoDMS](GeoDMS "wikilink") version 7408, GDAL options
-(GDAL_LayerCreationOptions) can be configured for writing different csv
-files. See: <https://gdal.org/drivers/vector/csv.html?highlight=csv> for
-a full list of all creation options.
+Since GeoDMS version 7408, GDAL options (GDAL_LayerCreationOptions) can be configured for writing different csv files. See: <https://gdal.org/drivers/vector/csv.html?highlight=csv> for a full list of all creation options.
 
 Some examples on how to use these options are presented here:
 
