@@ -1,30 +1,24 @@
 ## introduction
 
-Coordinates in the [GeoDMS](GeoDMS "wikilink") can be converted between
-and within [coordinate system](coordinate_system "wikilink")s. This can
-be useful if:
+Coordinates in the GeoDMS can be converted between and within [[coordinate systems|coordinate_system]]. This can be useful if:
 
 -   your source data uses different coordinates as your project
--   you want to convert vector data to grids or vice versa
--   your coordinates need to be converted to integer coordinates for
-    polygon operations
--   your want to [simplify your
-    geometry](https://strk.kbt.io/blog/2012/04/13/simplifying-a-map-layer-using-postgis-topology/)
+-   you want to convert vector data to grids or vice versa 
+-   your coordinates need to be converted to integer coordinates for polygon operations
+-   your want to [simplify your geometry](https://strk.kbt.io/blog/2012/04/13/simplifying-a-map-layer-using-postgis-topology/)
 
 ## between different coordinate systems
 
-To convert [vector data](vector_data "wikilink") between different
-[coordinate system](coordinate_system "wikilink")s, [geometric
-functions](geometric_functions "wikilink") are available to convert
-e.g.
-[Rijksdriehoekcoördinaten](https://nl.wikipedia.org/wiki/Rijksdriehoeksco%C3%B6rdinaten)
-to LatLongWgs84 coordinates. You can also define your own conversion
-from one coordinate system to another using EPSG codes:
+To convert [[vector data]] between different coordinate systems, [[geometric functions]] are available to convert e.g.
+[Rijksdriehoekcoördinaten](https://nl.wikipedia.org/wiki/Rijksdriehoeksco%C3%B6rdinaten) to LatLongWgs84 coordinates. You can also define your own conversion from one coordinate system to another using EPSG codes:
 
-[`unit`](unit "wikilink")<upoint>` rdc_base   : format = "EPSG:28992";`
-[`unit`](unit "wikilink")<dpoint>` wgs84_base : format = "EPSG:4326";`
-[`parameter`](parameter "wikilink")<rdc_base>`   rdc_point   := `[`point`](point "wikilink")`(390390, 111612, rdc_base);`
-[`parameter`](parameter "wikilink")<wgs84_base>` wgs84_point := `[`convert`](convert "wikilink")`(rdc_point, wgs84_base);`
+<pre>
+unit&lt;upoint&gt; rdc_base   : format = "EPSG:28992";
+unitt&lt;dpoint&gt; wgs84_base : format = "EPSG:4326";
+
+parametert&lt;rdc_base&gt;   rdc_point   := point(390390, 111612, rdc_base);
+parametert&lt;wgs84_baset&gt; wgs84_point := convert(rdc_point, wgs84_base);
+</pre>
 
 ## vector data to grid and vice versa
 
