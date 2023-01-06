@@ -2,15 +2,15 @@
 
 ## example
 <pre>
-unit<wpoint> aig
+unit&lt;wpoint&gt; aig
 :   StorageName = "%sourcedatadir%/aigrid_test"
 ,   StorageType = "gdal.grid"
 ,   DialogData  = "Geography/WorldBaseUnit"
 {
-   unit<wpoint> World1kmGrid := TiledUnit(
+   unit&lt;wpoint&gt; World1kmGrid := TiledUnit(
          point(uint16(1024), uint16(1024), aig)
       );
-   attribute<uint8> ReadData (World1kmGrid);
+   attribute&lt;uint8&gt; ReadData (World1kmGrid);
 }
 </pre>
 
