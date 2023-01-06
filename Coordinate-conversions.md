@@ -13,7 +13,7 @@ To convert [[vector data]] between different coordinate systems, [[geometric fun
 
 <pre>
 unit&lt;upoint&gt; rdc_base   : format = "EPSG:28992";
-unitt&lt;dpoint&gt; wgs84_base : format = "EPSG:4326";
+unit&lt;dpoint&gt; wgs84_base : format = "EPSG:4326";
 
 parametert&lt;rdc_base&gt;   rdc_point   := point(390390, 111612, rdc_base);
 parametert&lt;wgs84_baset&gt; wgs84_point := convert(rdc_point, wgs84_base);
