@@ -15,8 +15,10 @@ unit&lt;uint32&gt; FreeLandCells := Subset(IsAllocatable)
    attribute&lt;FreeLandCells&gt; BaseGrid      (GridDomain)    := invert(nr_OrgEntity2);
 }
 
-attribute&lt;dollar_ha>                     Residential  (FreeLandCells) := SuitabilityMap/Residential[FreeLandCells/nr_OrgEntity2];
-attribute&lt;Classifications/LU/Endogenous> landuse_grid (GridDomain)    := landuse[Compact/FreeLandCells/BaseGrid];
+attribute&lt;dollar_ha>                     Residential  (FreeLandCells) 
+   := SuitabilityMap/Residential[FreeLandCells/nr_OrgEntity2];
+attribute&lt;Classifications/LU/Endogenous> landuse_grid (GridDomain)    
+   := landuse[Compact/FreeLandCells/BaseGrid];
 </pre>
 
 -   The **IsAllocatable** attribute is a boolean attribute defining the condition for the selection of allocatable cells.
