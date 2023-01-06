@@ -12,7 +12,7 @@ The following examples show the configuration of Classification Schemes for Nume
 *example 1: Numerical data*
 <pre>
 unit<float32> meter := baseunit('m', float32)
-,   **cdf** = "Classifications/m_4K/ClassBreaks";
+,   <B>cdf</B> = "Classifications/m_4K/ClassBreaks";
 
 unit&lt;uint8&gt; m_4K: NrofRows = 4
 {
