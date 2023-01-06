@@ -17,7 +17,7 @@ unit&lt;spoint&gt; AHNTile
    attribute&lt;float32&gt; GridData;    
    attribute&lt;float32&gt; ReadData (subdomain); 
 }
-</pre>;
+</pre>
 
 ## Tiff StorageManager
 
@@ -31,7 +31,7 @@ unit&lt;spoint&gt; AHNTile
 }
 </pre>
 
-See [[StorageManager]] for a description of the StorageName and StorageType properties.The DialogData property needs to refer to the [[unit for the coordinate system|How to configure a coordinate_system]] (RD, LatLong
+See [[StorageManager]] for a description of the StorageName and StorageType properties.The DialogData property needs to refer to the [[unit for the coordinate system|how to configure a coordinate system]] (RD, LatLong
 etc) to inform the GeoDMS on how to relate the [[projection]] information from the GeoTiff to the base coordinate system of the configuration.
 
 The geographic grid domain AHNTile is implicity defined by the projection information and the number of rows/columns of the GeoTiff and/or accompanying .tfw world file. The GridData [[attribute]] has this AHNTile as 
