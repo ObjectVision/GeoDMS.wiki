@@ -1,10 +1,10 @@
 A tiled domain is a [[domain unit]] with an additional [tiling](https://en.wikipedia.org/wiki/Tiled_rendering).
 
-For one-dimensional [domain units the word segmented is the synonym for a tiled domain.
+For one-dimensional domain units the word segmented is the synonym for a tiled domain.
 
 A tiled domain can be configured with the [[TiledUnit]] function.
 
-Domain units with [[value types|value_type]] of more that **2** bytes can be tiled, so:
+Domain units with [[value types|value type]] of more that **2** bytes can be tiled, so:
 
 -   all Points Type value types: [[spoint]], [[ipoint]], [[wpoint]], [[upoint]]
 -   [[uint32]]
