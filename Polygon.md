@@ -2,7 +2,7 @@
 
 ## introduction
 
-Polygon [[feature attributes|feature attributes]] are [[attributes|attribute]] with a two-dimensional [[value type]] (PointGroup) and at least three coordinates for each entry in the [[domain unit]].
+Polygon [[feature attributes|feature attribute]] are [[attributes|attribute]] with a two-dimensional [[value type]] (PointGroup) and at least three coordinates for each entry in the [[domain unit]].
 
 Polygon attributes are used as feature attribute for [[vector data]]. The points in the correct sequence define a [polygon](https://en.wikipedia.org/wiki/Polygon), a surface defined between a start point, one or more intermediates and an end point. The start point and end point need to be identical.
 
