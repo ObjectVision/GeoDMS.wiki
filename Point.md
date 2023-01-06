@@ -1,18 +1,11 @@
 ## concept
 
--   point [data items](data_item "wikilink") are [data
-    items](data_item "wikilink") with a two-dimensional [value
-    type](value_type "wikilink") (PointGroup) and a **single**
-    coordinate for each entry.
--   [point()](point() "wikilink") is a function creating point [data
-    items](data_item "wikilink").
+-   point [[data items|data item]] are data items with a two-dimensional [[value type]] (PointGroup) and a **single** coordinate for each entry.
+-   [[point()]] is a function creating point data items.
 
-The next topics on this page describe the point [data
-item](data_item "wikilink"). The point function is described on the
-[point()](point() "wikilink") page.
+The next topics on this page describe the point data item. The point function is described on the [[point()]] page.
 
-In the [GeoDMS](GeoDMS "wikilink") point [data
-items](data_item "wikilink") are used for:
+In the GeoDMS point data items are used for:
 
 ## vector data
 
