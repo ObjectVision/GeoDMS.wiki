@@ -4,7 +4,7 @@ In modelling with data, it is often useful to apply the same model logic on diff
 
 A template can be compared with a function in a programming language.
 
-In a template [[data items|data_item]] can not be calculated, as the value(s) for the [[case parameters|case_parameter]] are not known. To calculate the results, values need to be set for the case parameters.
+In a template [[data items|data item]] can not be calculated, as the value(s) for the [[case parameters|case_parameter]] are not known. To calculate the results, values need to be set for the case parameters.
 
 *A case is defined as an instantiated template with values set for each case parameter.*
 
