@@ -57,8 +57,8 @@ unit&lt;uint32&gt; place
 , StorageReadOnly = "True"
 {
   attribute&lt;geometries/rdc_mm&gt; geom (polygon);
-  attribute&lt;string&gt;           id;
-  attribute&lt;string&gt;           name;
+  attribute&lt;string&gt;            id;
+  attribute&lt;string&gt;            name;
 
   container meta :=
       for_each_ndv(
