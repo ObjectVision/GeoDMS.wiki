@@ -9,7 +9,7 @@ Various configurable aspects can be used to configure how data tems are visualis
 -   **font character**: the font character used for the point symbols and labels.
 
 Each aspect has a default style, which can be overruled by configuring these styles in the configuration. Colors can also be edited with the 
-[[GeoDMS GUI]].
+[[GeoDMS GUI]] .
 
 ## configuration of visualisation styles
 
