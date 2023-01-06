@@ -2,7 +2,7 @@
 
 Example:
 <pre>
-unit&lt;uint32>` Range`
+unit&lt;uint32> Range
 :   StorageName = "DRIVER={Microsoft Excel Driver (*.xls)};DBQ=%projDir%/data/Sheet.xls"
 ,   StorageType = "ODBC"
 ,   SqlString   = "SELECT * FROM ImportSection ORDER BY ID"
