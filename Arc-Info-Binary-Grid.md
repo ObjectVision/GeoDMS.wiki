@@ -19,4 +19,4 @@ The [[StorageName]] property refers to the folder with the grid data. The [[proj
 The [[DialogData]] property needs to refer to the base unit for the coordinate system to inform the GeoDMS on how to relate the
 projection information from the grid file to the [[coordinate system of the configuration|How to configure a coordinate system]], in this case WorldBaseUnit.
 
-The configured World1kmGrid is a [[tiled unit]]. This unit is used to read the data from the binary grid file in [[tiles|tile]] of 1024 * 1024 grid cells. 
+The configured World1kmGrid is a [[TiledUnit]]. This unit is used to read the data from the binary grid file in [[tiles|tile]] of 1024 * 1024 grid cells. 
