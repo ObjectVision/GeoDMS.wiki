@@ -1,6 +1,6 @@
 ## Unit_metric consistency in calculations
 
-The GeoDMS controls the model logic by checking the [[metric]], [[domain units|domain_unit]] and [[values units|values_unit]] of each calculation step.
+The GeoDMS controls the model logic by checking the [[metric]], [[domain units|domain unit]] and [[values units|values unit]] of each calculation step.
 
 Three types of consistency checks are illustrated by the next example:
 
