@@ -29,7 +29,7 @@ Template CombineDistWithANDcond
 
   container aggregations := Aggtemplate(farest_dist);
 }
-
+</pre>
 ## name
 
 The template CombineDistWithANDcond is the parent item of the template and also in use as name of the template.
