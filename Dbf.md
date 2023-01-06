@@ -30,7 +30,7 @@ unit&lt;uint32&gt; Table
 }
 </pre>
 
-[[Value types|Value_Type]] for dbf storages the value types of the [[values units|values_unit]] in the GeoDMS should match with regard to the data types of the attributes in the dbf file.
+[[Value types|value type]] for dbf storages the value types of the [[values units|values unit]] in the GeoDMS should match with regard to the data types of the attributes in the dbf file.
 
 The following value types are allowed for the dbf data types:
 
