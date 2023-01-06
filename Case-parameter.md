@@ -9,11 +9,11 @@ Case parameters in the GeoDMS can be any [[tree item]] (not only [[parameters}pa
 Template CombineDistWithANDcond
 {
   <I>// begin case parameters</I>
-  attribute<meter> dist1 (bag/vbo);
-  attribute<meter> dist2 (bag/vbo);
+  attribute&lt;meter&gt; dist1 (bag/vbo);
+  attribute&lt;meter&gt; dist2 (bag/vbo);
   <I>// end case parameters</I>
 
-  attribute<meter> farest_dist (bag/vbo) := max_elem(dist1, dist1);
+  attribute&gt;meter&gt; farest_dist (bag/vbo) := max_elem(dist1, dist1);
   container aggregations := Aggtemplate(farest_dist);
 }
 </pre>
