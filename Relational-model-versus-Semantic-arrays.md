@@ -1,23 +1,11 @@
 ## introduction
 
-To structure data, different [data
-models](https://en.wikipedia.org/wiki/Data_model) are used. As the
-[GeoDMS](GeoDMS "wikilink") works with geographic data, [geographic
-data
-models](https://en.wikipedia.org/wiki/Data_model#Geographic_data_model)
-are relevant to structure this type of data, see topic
-[Geography](Geography "wikilink").
+To structure data, different [data models](https://en.wikipedia.org/wiki/Data_model) are used. As the GeoDMS works with geographic data, [geographic
+data models](https://en.wikipedia.org/wiki/Data_model#Geographic_data_model) are relevant to structure this type of data, see topic [[Geography]].
 
-Another relevant and well-known data model, used in many databases is
-the [relational model](https://en.wikipedia.org/wiki/Relational_model).
-Much data is structured according to this model and many data modelers
-and database designers are familiar with this model. The focus of this
-chapter will be on assisting these modelers how the relational model
-relates to the [GeoDMS](GeoDMS "wikilink") datamodel and how relational
-operations can be configured in the [GeoDMS](GeoDMS "wikilink").
+Another relevant and well-known data model, used in many databases is the [relational model](https://en.wikipedia.org/wiki/Relational_model). Much data is structured according to this model and many data modelers and database designers are familiar with this model. The focus of this chapter will be on assisting these modelers how the relational model relates to the GeoDMS datamodel and how relational operations can be configured in the GeoDMS.
 
-All examples in this chapters are also visible in a complete
-configuration example, which can be downloaded
+All examples in this chapters are also visible in a complete configuration example, which can be downloaded
 [here](http://www.objectvision.nl/outgoing/GeoDMS_Academy/geodms_academy_relationalmodel_20190813.zip).
 
 ## download
@@ -26,9 +14,7 @@ configuration example, which can be downloaded
 
 ## example
 
-In the examples of this chapter we will use the following relational
-model, derived from the Dutch
-[BAG](Basis_Registratie_Adressen_en_Gebouwen,_BAG "wikilink") model.
+In the examples of this chapter we will use the following relational model, derived from the Dutch [BAG](Basis_Registratie_Adressen_en_Gebouwen,_BAG "wikilink") model.
 
 [<File:Relation> example
 small.png](File:Relation_example_small.png "wikilink")
