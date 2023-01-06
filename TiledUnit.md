@@ -42,7 +42,7 @@ domains.
 1: uint32 domain unit
 <pre>
 unit&lt;uint32&gt; building_untiled: nrofrows = 100000000
-unit&lt;uint32&gt; building := <B>TiledUnit</B>(25000[building)
+unit&lt;uint32&gt; building := <B>TiledUnit</B>(25000[building])
 {
    attribute&lt;float32&gt; a_attribute := building_untiled/a_attribute [id(.)[building_untiled]];
 }
