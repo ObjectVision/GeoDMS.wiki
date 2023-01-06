@@ -41,7 +41,7 @@ unit&lt;uint32> place
       attribute&lt;string&gt; status (..);
    }
 }
-
+</pre>
 A FSS Storage always need to configured for a [[unit]] as in the storage the number of entries is stored. Configuring a FSS for a container results in an error while reading the data.
 
 The three [[attributes|attribute]] geom, id and name are stored as files with their name and .dmsdata extension in the woonplaats.fss folder (or with their name and a consecutive number in case of [[tiled/segmented data|tile]].
