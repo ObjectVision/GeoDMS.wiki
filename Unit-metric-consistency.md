@@ -53,6 +53,7 @@ The functionality to check the metric in calculations is an important quality co
 In the example above, the first [[attribute]] in the Calculations container, *SumInhabitantsAndCows* raises the following error if the data item is requested. 
 
 [[images/unit_err1.jpg]]
+[[images/GeoDMSEngine_w400.png]]
 
 The error generated is: "*Operator add Error: Arguments must have compatible units, but arg1 has Metric NrInhabitants and arg2 has Metric NrCows*".
 
