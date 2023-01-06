@@ -8,14 +8,13 @@ Various configurable aspects can be used to configure how data tems are visualis
 -   **font type**: the font used for the point symbols and labels
 -   **font character**: the font character used for the point symbols and labels.
 
-Each aspect has a default style, which can be overruled by configuring these styles in the configuration. Colors can also be edited with the 
-[[GeoDMS GUI]] .
+Each aspect has a default style, which can be overruled by configuring these styles in the configuration. Colors can also be edited with the GeoDMS GUI.
 
 ## configuration of visualisation styles
 
 Visualisation styles are configured for data items with the [[DialogType]] property. This [[property]] indicates which aspect is configured.
 
-For [[parameters|parameter]] it is advised to configure visualisation styles values as [[expression]] (than they can be edited with the expression dialog in the [GeoDMS GUI]].
+For [[parameters|parameter]] it is advised to configure visualisation styles values as [[expression]] (than they can be edited with the expression dialog in the GeoDMS GUI.
 
 Visualisation styles items are configured in two ways:
 
