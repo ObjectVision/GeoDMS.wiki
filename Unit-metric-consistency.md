@@ -1,50 +1,43 @@
----
-title: Unit_metric consistency
-permalink: /Unit_metric_consistency/
----
-
 ## Unit_metric consistency in calculations
 
-The [GeoDMS](GeoDMS "wikilink") controls the model logic by checking
-the [metric](metric "wikilink"), [domain
-units](domain_unit "wikilink") and [values
-unit](values_unit "wikilink") of each calculation step.
+The GeoDMS controls the model logic by checking the [[metric]], [[domain units|domain_unit]] and [[values units|values_unit]] of each calculation step.
 
 Three types of consistency checks are illustrated by the next example:
 
-[`container`](container "wikilink")` UnitConsistencies`
-`{`
-`   `[`container`](container "wikilink")` Units`
-`   {`
-`      `[`unit`](unit "wikilink")<uint32>`  NrInhabitants      := BaseUnit('NrInhabitants', 'uint32');`
-`      `[`unit`](unit "wikilink")<uint32>`  NrCows             := BaseUnit('NrCows', 'uint32');`
-`      `[`unit`](unit "wikilink")<float32>` NrHa               := BaseUnit('NrHa', 'float32');`
-`      `[`unit`](unit "wikilink")<float32>` NrInhabitantsPerHa := NrInhabitants / NrHa;`
-`   }`
-`   `[`container`](container "wikilink")` RegionalInformation`
-`   :  Using              = "Units",`
-`   ,  StorageName = "%projDir%/data/regionalinfo.mdb"`
-`   {`
-`      `[`unit`](unit "wikilink")<uint32>` Country: SqlString = "SELECT * FROM Country ORDER BY CountryID"`
-`      {`
-`         `[`attribute`](attribute "wikilink")<NrInhabitants>` Inhabitants;`
-`         `[`attribute`](attribute "wikilink")<NrCows>`        Cows;`
-`         `[`attribute`](attribute "wikilink")<NrHa>`          Area; `
-`      }`
-`      `[`unit`](unit "wikilink")<uint32>` EU15:  SqlString = "SELECT * FROM EU15 ORDER BY EU15ID"`
-`      {`
-`         `[`attribute`](attribute "wikilink")<NrInhabitants>` Inhabitants;`
-`         `[`attribute`](attribute "wikilink")<NrHa>`          Area;`
-`      }`
-`      `[`container`](container "wikilink")` Calculations: Using = "RegionalInformation"`
-`      {`
-`         `[`attribute`](attribute "wikilink")<uint32>`             SumInhabitantsAndCows  (Country) := Country/Inhabitants + Country/Cows;`
-`         `[`attribute`](attribute "wikilink")<NrInhabitants>`      SumInhabitants         (Country) := Country/Inhabitants + EU15/Inhabitants;`
-`         `[`attribute`](attribute "wikilink")<NrInhabitantsPerHa>` NrInhabitantsPerHa     (Country) := Country/Inhabitants / Country/Area;`
-`      }`
-`   }`
-`}`
-
+<pre>
+container UnitConsistencies
+{
+   container Units
+   {
+      unit&lt;uint32&gt;  NrInhabitants      := BaseUnit('NrInhabitants', 'uint32');
+      unit&lt;uint32&gt;  NrCows             := BaseUnit('NrCows', 'uint32');
+      unit&lt;float32&gt; NrHa               := BaseUnit('NrHa', 'float32');
+      unit&lt;float32&gt; NrInhabitantsPerHa := NrInhabitants / NrHa;
+   }
+   container RegionalInformation
+   :  Using              = "Units",
+   ,  StorageName = "%projDir%/data/regionalinfo.mdb"
+   {
+      unit&lt;uint32&gt; Country: SqlString = "SELECT * FROM Country ORDER BY CountryID"
+      {
+         attribute&lt;NrInhabitants&gt; Inhabitants;
+         attribute&lt;NrCows&gt;        Cows;
+         attribute&lt;NrHa&gt;          Area;
+      }
+      unit&lt;uint32> EU15:  SqlString = "SELECT * FROM EU15 ORDER BY EU15ID"
+      {
+         attribute&lt;NrInhabitants&gt;Inhabitants;
+         attribute&lt;NrHa&gt;          Area;
+      }
+      container Calculations: Using = "RegionalInformation"`
+      {
+         attribute&lt;uint32&gt;             SumInhabitantsAndCows  (Country) := Country/Inhabitants + Country/Cows;
+         attribute&lt;NrInhabitants&gt;      SumInhabitants         (Country) := Country/Inhabitants + EU15/Inhabitants;
+         attribute&lt;NrInhabitantsPerHa&gt; NrInhabitantsPerHa     (Country) := Country/Inhabitants / Country/Area;
+      }
+   }
+}
+</pre>
 ## metric consistency
 
 ### introduction
