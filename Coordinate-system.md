@@ -27,4 +27,4 @@ Be carefull in interpreting the results of functions that assume the [Pythagorea
 
 ## see also
 
--   [coordinate conversion|coordinate conversions]]
+-   [[coordinate conversions|coordinate conversions]]
