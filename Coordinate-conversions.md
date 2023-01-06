@@ -37,7 +37,7 @@ unit&lt;fpoint&gt;  point_rd_base   : format = "EPSG:28992";
 unit&lt;fpoint&gt;  point_rd        := range(point_rd_base, point(300000[m],0[m]), point(625000[m],280000[m]));
 unit&lt;ipoint&gt;  point_rd_ipoint := ipoint(point_rd);
 unit&lt;ipoint&gt;  point_rd_hectom := <I>//values unit for rijkdsriehoek coordinates in hectometers</I>
-  gridset(point_rd, point(100f, 100f, point_rd), point(0f, 0f, point_rd), ipoint);         `
+  gridset(point_rd, point(100f, 100f, point_rd), point(0f, 0f, point_rd), ipoint);
 
 attribute&lt;point_rd&gt;        geometry        (DomainUnit, polygon);
 attribute&lt;point_rd_ipoint&gt; geometry_ipoint (DomainUnit, polygon) := geometry[point_rd_ipoint];
