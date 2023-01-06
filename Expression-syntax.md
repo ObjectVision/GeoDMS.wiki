@@ -40,4 +40,4 @@ Expressions consist of one or a combination of the following components:
 
 1.  other [[data items|data item]], see example 1
 2.  [[Operators and functions]], see example 1,2,4
-3.  [[constants|constant]], see example 3 and 4
+3.  constants, see example 3 and 4
