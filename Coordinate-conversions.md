@@ -1,7 +1,6 @@
 ## introduction
 
-Coordinates in the GeoDMS can be converted between and within [[coordinate systems|coordinate_system]]. This can be useful if:
-
+Coordinates in the GeoDMS can be converted between and within [[coordinate systems|coordinate system]]. This can be useful if:
 -   your source data uses different coordinates as your project
 -   you want to convert vector data to grids or vice versa 
 -   your coordinates need to be converted to integer coordinates for polygon operations
