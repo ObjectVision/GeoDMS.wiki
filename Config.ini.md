@@ -106,5 +106,5 @@ ignore list of their source code constrol system (such as subversion).
 
 ## see also
 
-[GeoDmsGui.exe](http://www.objectvision.nl/GeoDMS/GeoDmsGui.htm)
-[GeoDmsRun.exe](http://www.objectvision.nl/GeoDMS/GeoDmsRun.htm)
+- [[GeoDms Gui]]
+- [[GeoDmsRun]]
