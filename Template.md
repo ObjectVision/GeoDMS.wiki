@@ -15,7 +15,7 @@ With the GeoDMS results of cases can easily be compared, as results of multiple 
 The following example shows a template used to:
 
 -   Calculate the farest distance of two distance attributes and
--   [Instantiate another template](Case_instantiation "wikilink") that aggregates the results to different spatial levels
+-   [[Instantiate another template|Case instantiation]] that aggregates the results to different spatial levels
 
 <pre>
 Template CombineDistWithANDcond
@@ -42,7 +42,7 @@ In the example two case parameters are configured: dist1 and dist2. Case paramet
 
 ## model logic
 
-After the configuration of the case parameter, an [[attribute]] and a [[container]] are configured. These items contain the model logic of this template. The case parameters are [[suppliers|supplier] of the first attribute. This first attribute is supplier in the [[expression]] of the second item, the
+After the configuration of the case parameter, an [[attribute]] and a [[container]] are configured. These items contain the model logic of this template. The case parameters are [[suppliers|supplier]] of the first attribute. This first attribute is supplier in the [[expression]] of the second item, the
 container aggregations. This container calls another template, called Aggtemplate and uses the first attribute as case parameter for this Aggtemplate to
 configure a case instantiation.
 
