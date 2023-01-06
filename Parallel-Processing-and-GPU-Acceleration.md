@@ -2,7 +2,7 @@ Investigate, describe and compare:
 
 # MultiThreading libraries
 
--   Parallel Patterns Library (PPL):<http://msdn.microsoft.com/en-us/library/dd492418.aspx>
+-   Parallel Patterns Library (PPL): <http://msdn.microsoft.com/en-us/library/dd492418.aspx>
 -   Intel's Threading Building Blocks (TBB): <http://msdn.microsoft.com/en-us/library/dd492418.aspx>
 
 The GeoDms now uses PPL for the implementation of the following two GeoDms options
