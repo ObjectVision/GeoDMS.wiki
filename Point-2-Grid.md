@@ -25,7 +25,7 @@ unit&lt;uint32&gt; vectordomain: nrofrows = 4
    attribute&lt;rdc&gt; point: [{20427,69272},{17502,95885},{3188,80531},{12620,112190}];
 }
 
-**attribute&lt;griddomain&gt; grid_7015_and_later_rel (vectordomain) := vectordomain/point[griddomain];**
+<B>attribute&lt;griddomain&gt; grid_7015_and_later_rel (vectordomain) := vectordomain/point[griddomain];</B>
 </pre>
 
 A grid and vector domain_unit are configured, both with rdc as coordinate unit. In the bold line the actual relation is configured. The [[value]] functions works as the coordinates used are expressed in the same coordinates (in this case rdc).
@@ -42,7 +42,7 @@ Before GeoDMS version 7.015 such a relation needed to be configured with the [[G
 parameter&lt;rdc&gt; projOffset := GetProjectionOffset (griddomain); <I>// Result: [{625000, 10000)]</I>
 parameter&lt;rdc&gt; projFactor := GetProjectionFactor (griddomain); <I>// Result: [(-100.0, 100.0)]</I>
 
-**attribute&lt;griddomain&gt; grid_before_7015_rel (vectordomain) := value((vectordomain/point - projOffset) / projFactor, griddomain);**
+<B>attribute&lt;griddomain&gt; grid_before_7015_rel (vectordomain) := value((vectordomain/point - projOffset) / projFactor, griddomain);</B>
 </pre>
 
 In the bold line the actual relation is configured. The projOffset and projFactor are used to relate the points in the rdc coordinates to the griddomain.
