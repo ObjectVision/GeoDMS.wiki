@@ -42,7 +42,8 @@ Before GeoDMS version 7.015 such a relation needed to be configured with the [[G
 parameter&lt;rdc&gt; projOffset := GetProjectionOffset (griddomain); <I>// Result: [{625000, 10000)]</I>
 parameter&lt;rdc&gt; projFactor := GetProjectionFactor (griddomain); <I>// Result: [(-100.0, 100.0)]</I>
 
-<B>attribute&lt;griddomain&gt; grid_before_7015_rel (vectordomain) := value((vectordomain/point - projOffset) / projFactor, griddomain);</B>
+<B>attribute&lt;griddomain&gt; grid_before_7015_rel (vectordomain) 
+   := value((vectordomain/point - projOffset) / projFactor, griddomain);</B>
 </pre>
 
 In the bold line the actual relation is configured. The projOffset and projFactor are used to relate the points in the rdc coordinates to the griddomain.
