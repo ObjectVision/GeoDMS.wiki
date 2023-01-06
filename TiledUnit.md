@@ -6,7 +6,7 @@
 
 ## definition
 
-The TiledUnit function results in a **[segmented/tiled domain unit|(Tiled Domain]**, the *tilesize* [[argument]] defines the size of each tile.
+The TiledUnit function results in a ** [[segmented/tiled domain unit|(Tiled Domain]] **, the *tilesize* [[argument]] defines the size of each tile.
 
 The [[values unit]] of the "tilesize" argument must be the original [[domain unit]] from which the tiled unit is made.
 
