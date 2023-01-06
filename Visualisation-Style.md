@@ -14,7 +14,7 @@ Each aspect has a default style, which can be overruled by configuring these sty
 
 Visualisation styles are configured for data items with the [[DialogType]] property. This [[property]] indicates which aspect is configured.
 
-For [[parameters|parameter]] it is advised to configure visualisation styles values as [[expression]] (than they can be edited with the expression dialog in the GeoDMS GUI.
+For [[parameters|parameter]] it is advised to configure visualisation styles values as [[expression]] (than they can be edited with the expression dialog in the GeoDMS GUI).
 
 Visualisation styles items are configured in two ways:
 
