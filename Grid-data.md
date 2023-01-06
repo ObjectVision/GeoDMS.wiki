@@ -22,9 +22,9 @@ The GeoDMS also contains other StorageManagers to:
 -   Read data from and write to ASCII Grid files.
 -   Read data from and write to [[FSS]] files.
 
-## Gid Domain
+## Grid Domain
 
-Attributes of grid domains are usually stored in source files with grid data formats and read  from and/or written to with a [[grid StorageManager]], see the next example:
+Attributes of grid domains are usually stored in source files with grid data formats and read  from and/or written to with a grid [[StorageManager]], see the next example:
 
 <pre>
 container Nuts2
