@@ -1,6 +1,6 @@
 ## how to configure
 
-[[Expressions|expression]] can be configured in two ways.
+[[Expressions|expression]] can be configured in two ways:
 
 ### advised syntax
 
