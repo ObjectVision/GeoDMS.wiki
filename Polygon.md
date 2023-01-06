@@ -16,7 +16,7 @@ In the GeoDMS data model a polygon is a sequence of points. The order of points 
 
 For polygons with multiple rings (islands or holes), artificial lines are added between the rings, that are ignored when mapping the data in a mapview. But these artificial lines can effect [[arc]] oriented functions like [[arc length]] and [[connect info]].
 
-We advice to configure the [[split polygon]] function first on polygons with multiple rings and apply arc oriented functions on the result of the split polygon.
+We advice to configure the [[split_polygon]] function first on polygons with multiple rings and apply arc oriented functions on the result of the split polygon.
 
 ## example
 
@@ -42,11 +42,11 @@ container administrative
 }
 </pre>
 
-The following two [[domain units|domain_unit]] are configured:
+The following two [[domain units|domain unit]] are configured:
 
 1.  The province unit is the domain unit of the administrative regions called provinces. The labels are configured for this domain unit as data item    in the configuration. The [[DialogType]] is set to Map and the DialogData to the prvnr [[relation]] referring to the ProvinceShapes domain unit.
 2.  The ProvinceShape domain unit describes the total set of geometries/shapes. Some provinces like Friesland consist of multiple shapes (multiple islands). Therefore the number of elements of this ProvinceShape domain is larger than the number of elements of the province domain.
 
 Each ProvinceShape element is related to one province. This relation, called prvnr is read from the .dbf file.
 
-The feature attribute [[geometry]] is read from the [[shape file](ESRI Shapefile]] and has *polygon* configured as [[composition type|composition]].
+The feature attribute [[geometry]] is read from the [[shape file]ESRI Shapefile]] and has *polygon* configured as [[composition type|composition]].
