@@ -69,7 +69,7 @@ unit , except e.g. the relational functions
 
 The second attribute in the Calculations container, SumInhabitants, tries to add the attribute inhabitants per country with the attribute inhabitants for EU15. This is not a logical operation as only data items of the same domain unit can be logically summed. The following error is generated:
 
-[[images/unit_err2.jpg]]
+[[images/Unit_err2.jpg]]
 
 The error generated is: "*Domain unification of /RegionalInformation/Country (: UInt32) with /RegionalInformation/EU15 (: UInt32) is not possible because of Domain incompatibiliy due to missing or different calculation rule*"
 
@@ -89,7 +89,7 @@ Combining data items with multiple value types is not trivial. Therefore in many
 
 The third derived attribute in the Calculations container, NrInhabitantsPerHa, seems to have a logical expression. Still an error is generated:
 
-[[images/unit_err3.jpg]]
+[[images/Unit_err3.jpg]]
 
 The error generated is: "*div Error: Cannot find operator for these arguments. Possible cause: argument type mismatch. Check the types of the used arguments*."
 
