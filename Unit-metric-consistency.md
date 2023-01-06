@@ -15,7 +15,7 @@ container UnitConsistencies
       unit&lt;float32&gt; NrInhabitantsPerHa := NrInhabitants / NrHa;
    }
    container RegionalInformation
-   :  Using              = "Units",
+   :  Using       = "Units",
    ,  StorageName = "%projDir%/data/regionalinfo.mdb"
    {
       unit&lt;uint32&gt; Country: SqlString = "SELECT * FROM Country ORDER BY CountryID"
