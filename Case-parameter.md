@@ -26,6 +26,6 @@ With a [[case instantiation]], values are set for each case variable and the tem
 
 ## default values
 
-An expression or [[primary data]] can be configured for a case parameter. The default values are then used if in the case instantiation no values are set for the case parameter.
+An expression or [[primary data|configuration file]] can be configured for a case parameter. The default values are then used if in the case instantiation no values are set for the case parameter.
 
 If case parameters are set in the case instantiation, they will overrule the default values.
