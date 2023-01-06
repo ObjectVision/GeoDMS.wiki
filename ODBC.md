@@ -7,7 +7,7 @@ The GeoDMS can read data from a configured ODBC source in two ways:
 
 For file based databases the first option is preferable, as it makes it easier to exchange projects between different machines.
 
-It is not possible to write data directly to an ODBC source. An indirect way is to write data to a [[dbf]] or [[ASCII format|ASCII_Files]], formats that can usually be imported in most databases.
+It is not possible to write data directly to an ODBC source. An indirect way is to write data to a [[dbf]] or [[ASCII format|ASCII Files]], formats that can usually be imported in most databases.
 
 ## hierarchical structure
 
