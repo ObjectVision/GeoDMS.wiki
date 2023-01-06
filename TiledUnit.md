@@ -10,7 +10,7 @@ The TiledUnit function results in a **[[segmented/tiled domain unit|Tiled Domain
 
 The [[values unit]] of the "tilesize" argument must be the original [[domain unit]] from which the tiled unit is made.
 
-TiledUnits are often used for [[grid domains|Grid_Domain]]. The *tilesize* argument for these two-dimensional domain is also two-dimensional Point value type.
+TiledUnits are often used for [[grid domains|grid domain]]. The *tilesize* argument for these two-dimensional domain is also two-dimensional Point value type.
 
 For one-dimensional (tables) domains, the *tilesize* argument is one-dimensional. For these domains the concept segmented domain is also used as synonym of tiled domain.
 
