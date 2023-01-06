@@ -8,4 +8,4 @@
 -   Use of [spatial indices](http://en.wikipedia.org/wiki/Spatial_index#Spatial_index) :
     - [QuadTrees](http://en.wikipedia.org/wiki/Quadtree) in geometric algoritmes and
     - [TileGrids](http://en.wikipedia.org/wiki/Grid_(spatial_index)) visualisation.
--   Development of faster algorithms for specific operations: [Fisher's Natural Breaks Classification complexity proof]], [[Discrete Allocation]]
+-   Development of faster algorithms for specific operations: [[Fisher's Natural Breaks Classification complexity proof]], [[Discrete Allocation]]
