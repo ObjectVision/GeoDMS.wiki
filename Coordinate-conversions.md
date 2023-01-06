@@ -15,66 +15,48 @@ To convert [[vector data]] between different coordinate systems, [[geometric fun
 unit&lt;upoint&gt; rdc_base   : format = "EPSG:28992";
 unit&lt;dpoint&gt; wgs84_base : format = "EPSG:4326";
 
-parametert&lt;rdc_base&gt;   rdc_point   := point(390390, 111612, rdc_base);
+parametert&lt;rdc_base&gt;    rdc_point   := point(390390, 111612, rdc_base);
 parametert&lt;wgs84_baset&gt; wgs84_point := convert(rdc_point, wgs84_base);
 </pre>
 
 ## vector data to grid and vice versa
 
-See [Point 2 Grid](Point_2_Grid "wikilink") and [Grid 2
-Point](Grid_2_Point "wikilink") examples for how to convert [vector
-data](vector_data "wikilink") and [grid data](Grid_Data "wikilink")
+See [[Point 2 Grid]] and [[Grid 2 Point]] examples for how to convert [[vector data]] to [[grid data]] and vice versa.
 
 ## conversions within a coordinate system
 
-conversions within a coordinate system, for instance to integer
-coordinates or from meter to hectometer can be configured in two steps:
+conversions within a coordinate system, for instance to integer coordinates or from meter to hectometer can be configured in two steps:
 
-1\) configure the new [values unit](values_unit "wikilink") with an
-[expression](expression "wikilink") relating to the original [values
-unit](values_unit "wikilink")
-
-2\) relate the coordinates with the [value](value "wikilink") function
+1) configure the new [[values unit]] with an [[expression]] relating to the original values unit.
+2) relate the coordinates with the [[value]] function
 
 See the following example:
+<pre>
+unit&lt;float32&gt; m               := baseunit('m', float32), label = "meter";
+unit&lt;fpoint&gt;  point_rd_base   : format = "EPSG:28992";
+unit&lt;fpoint&gt;  point_rd        := range(point_rd_base, point(300000[m],0[m]), point(625000[m],280000[m]));
+unit&lt;ipoint&gt;  point_rd_ipoint := ipoint(point_rd);
+unit&lt;ipoint&gt;  point_rd_hectom := <I>//values unit for rijkdsriehoek coordinates in hectometers</I>
+  gridset(point_rd, point(100f, 100f, point_rd), point(0f, 0f, point_rd), ipoint);         `
 
-[`unit`](unit "wikilink")<float32>` m               := baseunit('m', float32), label = "meter";`
-[`unit`](unit "wikilink")<fpoint>`  point_rd_base   : format = "EPSG:28992";`
-[`unit`](unit "wikilink")<fpoint>`  point_rd        := range(point_rd_base, point(300000[m],0[m]), point(625000[m],280000[m]));`
-[`unit`](unit "wikilink")<ipoint>`  point_rd_ipoint := ipoint(point_rd);`
-[`unit`](unit "wikilink")<ipoint>`  point_rd_hectom := `<span style="color:#008800">`//values unit for rijkdsriehoekcoordinates in hectometers`</span>
-`  gridset(`
-`   point_rd`
-`  ,point(100f,100f,point_rd)`
-`  ,point(0f  ,  0f,point_rd)`
-`  ,ipoint`
-`);         `
+attribute&lt;point_rd&gt;        geometry        (DomainUnit, polygon);
+attribute&lt;point_rd_ipoint&gt; geometry_ipoint (DomainUnit, polygon) := geometry[point_rd_ipoint];
+attribute&lt;point_rd_hectom&gt; geometry_hectom (DomainUnit, polygon) := geometry[point_rd_hectom];
+</pre>
 
-[`attribute`](attribute "wikilink")<point_rd>`        geometry        (`[`domain`](DomainUnit "wikilink")`, polygon);`
-[`attribute`](attribute "wikilink")<point_rd_ipoint>` geometry_ipoint (`[`domain`](DomainUnit "wikilink")`, polygon) := geometry[point_rd_ipoint];`
-[`attribute`](attribute "wikilink")<point_rd_hectom>` geometry_hectom (`[`domain`](DomainUnit "wikilink")`, polygon) := geometry[point_rd_hectom];`
+The point_rd_ipoint && point_rd_hectom values units are configured based on the base unit of this coordinate system: point_rd (in meters).
 
-The point_rd_ipoint && point_rd_hectom [values
-units](values_unit "wikilink") are configured based on the [base unit
-of this coordinate
-system](How_to_configure_a_coordinate_system "wikilink"): point_rd (in
-meters).
-
-The geometry_ipoint [attribute](attribute "wikilink") results in an
-integer variant of the geometry coordinates. The geometry_hectom
-[attribute](attribute "wikilink") results in coordinates in hectometer.
+The geometry_ipoint [[attribute]] results in an integer variant of the geometry coordinates. The geometry_hectom attribute results in coordinates in hectometer.
 
 ## conversion issues
 
-For [polygon data](Polygon "wikilink"), converting coordinates might
-result in unexpected lines in the visualisation, see the next example:
+For [[polygon data|polygon]], converting coordinates might result in unexpected lines in the visualisation, see the next example:
 
-[<File:ConvertCoordinatesIssue.png>](File:ConvertCoordinatesIssue.png "wikilink")
+[[images/ConvertCoordinatesIssue.png]]
 
-This is related to the [polygon](polygon "wikilink") data model, using
-artificial lines between rings. This issue can be solved by [cleaning
-the polygon geometry](clean_polygon_geometry "wikilink").
+This is related to the polygon data model, using artificial lines between rings. This issue can be solved by 
+[[cleaning the polygon geometry|clean polygon geometry]].
 
 ## see also
 
--   [coordinate system](coordinate_system "wikilink")
+-   [[coordinate system]]
