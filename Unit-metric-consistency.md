@@ -26,7 +26,7 @@ container UnitConsistencies
       }
       unit&lt;uint32> EU15:  SqlString = "SELECT * FROM EU15 ORDER BY EU15ID"
       {
-         attribute&lt;NrInhabitants&gt;Inhabitants;
+         attribute&lt;NrInhabitants&gt; Inhabitants;
          attribute&lt;NrHa&gt;          Area;
       }
       container Calculations: Using = "RegionalInformation"`
