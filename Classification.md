@@ -1,4 +1,4 @@
-Numeric data items (see [[value types|value_Type]] Numerical) can be [[Numerical]] or [[Categorical]].
+Numeric data items (see [[value types|value type]] Numerical) can be [[Numerical]] or [[Categorical]].
 
 1.  Numerical data need to be classified before it can presented in a map view. Classify means grouping the values of the original distribution in a limited set of classes. A class unit and a class break [[attribute]] are used for this purpose, see example 1.
 2.  Categorical data does not have to be classified before it can be presented in a map view, as it is already available in a limited set of classes. Still it can be useful to classify also this type of data, e.g. to reclassify groups to Low, Middle and High, see example 2.
@@ -28,13 +28,14 @@ unit&lt;uint8&gt; m_4K: NrofRows = 4
 *example 2: Categorical data*
 
 <pre>
-unit<uint8> LS_pres: nrofrows = 3
+unit&lt;uint8&gt; LS_pres: nrofrows = 3
 {
-   attribute<uint32> BrushColor: DialogType = "BrushColor",
+   attribute&lt;uint32&gt; BrushColor: DialogType = "BrushColor",
       [rgb(255,255,198),rgb(0,0,200),rgb(0,215,0)];
-   attribute<string> Label: DialogType = "LabelText",
+   attribute&lt;string&gt; Label: DialogType = "LabelText",
       ['Low','Medium','High'];
 }
+</pre>
 
 In the first example, a [[values unit]] meter is configured with [[metric]]: meter. Such quantity values units are usually configured in a Units container. For this values unit a [[cdf]] [[property]] is configured, referring to a class break [[attribute]], usually called ClassBreaks (or
 Classes), of a Classification Scheme. By configuring this cdf property, the GeoDMS will use this Classification Scheme by default for all [[data items|data_item]] with this values unit, to classify the data for the map view.
