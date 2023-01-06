@@ -1,5 +1,3 @@
-## introduction
-
 The [[GeoDMS GUI]] contains an interactive map view component for visualising both [[grid data]] and [[vector data]] ([[point]], [[arc]] and [[polygon]] features). To visualise [[data items|data item]] in a map view, they must have a [[Geographic|Geography]] [[domain unit]].
 
 Various configurable aspects can be used to configure how data tems are visualised:
