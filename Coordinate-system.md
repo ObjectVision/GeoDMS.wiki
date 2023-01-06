@@ -6,7 +6,7 @@ The coordinate system of a GeoDMS project is defined by it's [[coordinate unit|H
 
 In a GeoDMS project usually one coordinate system is used, although source data can be available in different coordinate systems. But most functions only support calculating with data in the same coordinate system, which also applies to visualization data in a map view.
 
-Therefore [coordinate conversions](coordinate_conversions "wikilink") can be used to convert data between and within coordinate systems.
+Therefore [[coordinate conversions|coordinate conversions]] can be used to convert data between and within coordinate systems.
 
 In working with coordinate systems, it is important to make the following distinction:
 
@@ -17,7 +17,7 @@ Most GeoDMS applications use a cartesian coordinate system, like in the Netherla
 A Cartesian coordinate system is a [orthogonal](wikipedia:Orthogonality "wikilink") coordinate system in which the [distance](wikipedia:Distance "wikilink") between two coördinate lines is constant in a [length](wikipedia:Length "wikilink") unit.
 
 This means the [Pythagorean theorem](wikipedia:Pythagorean_theorem "wikilink") can be used to calculate distances, which is an important assumption in
-GeoDMS functions like [[dist]] and [[connect info]].
+GeoDMS functions like [[dist]] and [[connect_info]].
 
 ## or a geographic coordinate systems based on longitude and latitude
 
