@@ -8,5 +8,4 @@
 -   Use of [spatial indices](http://en.wikipedia.org/wiki/Spatial_index#Spatial_index) :
     - [QuadTrees](http://en.wikipedia.org/wiki/Quadtree) in geometric algoritmes and
     - [TileGrids](http://en.wikipedia.org/wiki/Grid_(spatial_index)) visualisation.
--   Development of faster algorithms for specific operations: [Jenks Natural Breaks Optimization] http://wiki.objectvision.nl/index.php/Jenks_Natural_Breaks_Classification),
-    [Discrete llocation](http://wiki.objectvision.nl/index.php/Discrete_Allocation)
+-   Development of faster algorithms for specific operations: [Jenks Natural Breaks Optimization]http://wiki.objectvision.nl/index.php/Jenks_Natural_Breaks_Classification), [[Discrete Allocation]]
