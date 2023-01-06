@@ -40,6 +40,7 @@ container administrative
       attribute<province> prvnr;
    }
 }
+</pre>
 
 The following two [[domain units|domain_unit]] are configured:
 
