@@ -3,7 +3,7 @@ Each [[template]] has at least one case parameter.
 Case parameters are the [[arguments|argument]] of a template. Case parameters are configured as the first set of [[subitems|subitem]] of the 
 template.
 
-Case parameters in the GeoDMS can be any [[tree item]] (not only [[parameters}parameter]]). They are not explicitly marked in the GeoDMS syntax. Therefore it is a good habit to mark the begin and the end of the case parameters with comments, as in  this example.
+Case parameters in the GeoDMS can be any [[tree item]] (not only [[parameters|parameter]]). They are not explicitly marked in the GeoDMS syntax. Therefore it is a good habit to mark the begin and the end of the case parameters with comments, as in  this example.
 
 <pre>
 Template CombineDistWithANDcond
