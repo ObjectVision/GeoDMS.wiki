@@ -12,7 +12,7 @@ Although it is possible to execute external components with the GeoDMS, it is ad
 
 ## how to configure
 -   [[Expression syntax]]
--   [[Indirect expressions]]
+-   [[Indirect expressions|Indirect expression]]
 -   [[External components]]
 
 ## fast calculations
