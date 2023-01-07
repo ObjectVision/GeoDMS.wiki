@@ -23,39 +23,31 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 ### Grids
 <table>
 <tr><td>[[Potential with kernel]]</td><td>[[Point 2 Grid]]</td><td>[[Grid 2 Point]]</td></tr>
-<tr><td>[[[Explicit Tiling]]</td><td>[[Rotate Scale Shear a grid]]</td><td>[[Grid 2 polygon|Grid 2 polygon example]]</td></tr>
+<tr><td>[[Explicit Tiling]]</td><td>[[Rotate Scale Shear a grid]]</td><td>[[Grid 2 polygon|Grid 2 polygon example]]</td></tr>
 </table>
 
-|     |                                                            |                                                                    |                                                       |
-|-----|------------------------------------------------------------|--------------------------------------------------------------------|-------------------------------------------------------|
-|     | [Potential with kernel](Potential_with_kernel "wikilink") | [Point 2 Grid](Point_2_Grid "wikilink")                           | [Grid 2 Point](Grid_2_Point "wikilink")              |
-|     | [Explicit Tiling](Explicit_Tiling "wikilink")             | [Rotate_Scale_Shear a grid](Rotate_Scale_Shear_a_grid "wikilink") | [Grid to polygon](Grid_2_polygon_example "wikilink") |
 
 ### Data sources
-
-|     |                                                                              |                                                                                  |
-|-----|------------------------------------------------------------------------------|----------------------------------------------------------------------------------|
-|     | [TableChopper (read ascii file)](TableChopper_(read_ascii_file) "wikilink") | [TableComposer (write ascii file)](TableComposer_(write_ascii_file) "wikilink") |
+<table>
+<tr><td>[[TableChopper (read ascii file)]]</td><td>[[TableComposer (write ascii file)]]</td></tr>
+</table>
 
 ### Network
+<table>
+<tr><td>[[Dijkstra examples]]</td></tr>
+</table>
 
-|     |                                                    |
-|-----|----------------------------------------------------|
-|     | [Dijkstra examples](Dijkstra_examples "wikilink") |
 
 ### Other
-
-|     |                                                      |                                                                |
-|-----|------------------------------------------------------|----------------------------------------------------------------|
-|     | [Special characters](Special_characters "wikilink") | [Discrete Allocation](Discrete_Allocation_Example "wikilink") |
+<table>
+<tr><td>[[Special characters]]</td><td>[[Discrete Allocation|Discrete_Allocation_Example]]</td></tr>
+</table>
 
 ## full configuration examples
 
-This section contains small downloadable projects, often combining
-multiple [operators and functions](Operators_and_functions "wikilink").
+This section contains small downloadable projects, often combining multiple [[operators and functions]].
 
-The projects contains both configuration and data, they are ready to run
-with the [GeoDMS](GeoDMS "wikilink"). [Coordinate
+The projects contains both configuration and data, they are ready to run with the [GeoDMS](GeoDMS "wikilink"). [Coordinate
 systems](How_to_configure_a_coordinate_system "wikilink"),
 corresponding [grids](Grid "wikilink"), predefined
 [metric](metric "wikilink") [units](unit "wikilink") etc. are already
