@@ -42,12 +42,12 @@ container aggregation
   unit&lt;uint32&gt; municipality := unique(neighborhood/municipality_code)
   {
      attribute&lt;units/nr_inh&gt; sum_nr_inhabitants         := 
-       <I>sum</I>(neighborhood/nr_inhabitants_def , neighborhood/municipality_rel);
+       <B>sum</B>(neighborhood/nr_inhabitants_def , neighborhood/municipality_rel);
      attribute&lt;units/perc&gt;   mean_perc_0_14_yr          := 
-       <I>mean</I>(neighborhood/P_00_14_JR_DEF, neighborhood/municipality_rel);
+       <B>mean</B>(neighborhood/P_00_14_JR_DEF, neighborhood/municipality_rel);
      attribute&lt;units/perc&gt;   mean_weighted_perc_0_14_yr := 
-         <B>sum</B>(neighborhood/P_00_14_JR_DEF * float32(buurt/AANT_INW_DEF) , neighborhood/municipality_rel) 
-       / <B>sum</B>(float32(buurt/AANT_INW_DEF), neighborhood/municipality_rel);
+        <B>sum</B>(neighborhood/P_00_14_JR_DEF * float32(buurt/AANT_INW_DEF) , neighborhood/municipality_rel) 
+      / <B>sum</B>(float32(buurt/AANT_INW_DEF), neighborhood/municipality_rel);
   }
 }
 </pre>
