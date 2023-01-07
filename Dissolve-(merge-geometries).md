@@ -13,7 +13,8 @@ container dissolve
 {
    unit&lt;float32> meter    := baseunit('meter', float32);
    unit&lt;fpoint&gt;  point_rd_base;
-   unit&lt;fpoint&gt;  point_rd := range(point_rd_base, point(300000[meter],0[meter]), point(625000[meter],280000[meter]));
+   unit&lt;fpoint&gt;  point_rd := 
+      range(point_rd_base, point(300000[meter],0[meter]), point(625000[meter],280000[meter]));
 
    unit&lt;uint32&gt; municipality
    : StorageName      = "%SourceDataDir%/CBS/2017/gem_2017.shp"
