@@ -30,7 +30,8 @@ container aggregation
      attribute&lt;units/perc&gt;   perc_0_14_yr;
 
       <I>// defined(_def) variants used to set missing values to zero</I>
-     attribute&lt;units/nr_inh&gt; nr_inhabitants_def := nr_inhabitants &gt;= 0i ? nr_inhabitants[units/nr_inh] : 0[units/nr_inh] / 0;
+     attribute&lt;units/nr_inh&gt; nr_inhabitants_def := 
+        nr_inhabitants &gt;= 0i ? nr_inhabitants[units/nr_inh] : 0[units/nr_inh] / 0;
      attribute&lt;units/perc&gt;   perc_0_14_yr_def   :=  (perc_0_14_yr &gt;= 0i && perc_0_14_yr &lt;= 100i) 
            ? perc_0_14_yr[units/perc] 
            : 0[units/perc] / 0f;
@@ -40,8 +41,10 @@ container aggregation
   }
   unit&lt;uint32&gt; municipality := unique(neighborhood/municipality_code)
   {
-     attribute&lt;units/nr_inh&gt; sum_nr_inhabitants         := **sum**(neighborhood/nr_inhabitants_def , neighborhood/municipality_rel);
-     attribute&lt;units/perc&gt;   mean_perc_0_14_yr          := **mean**(neighborhood/P_00_14_JR_DEF, neighborhood/municipality_rel);
+     attribute&lt;units/nr_inh&gt; sum_nr_inhabitants         := 
+       <I>sum</I>(neighborhood/nr_inhabitants_def , neighborhood/municipality_rel);
+     attribute&lt;units/perc&gt;   mean_perc_0_14_yr          := 
+       <I>mean</I>(neighborhood/P_00_14_JR_DEF, neighborhood/municipality_rel);
      attribute&lt;units/perc&gt;   mean_weighted_perc_0_14_yr := 
          <B>sum</B>(neighborhood/P_00_14_JR_DEF * float32(buurt/AANT_INW_DEF) , neighborhood/municipality_rel) 
        / <B>sum</B>(float32(buurt/AANT_INW_DEF), neighborhood/municipality_rel);
