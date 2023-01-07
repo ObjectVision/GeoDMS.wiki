@@ -76,7 +76,8 @@ container SpatialOverlap
          attribute&lt;point_rd&gt; geometry_F1 (poly) := src_poly/geometry[F1];
          attribute&lt;point_rd&gt; geometry_F2 (poly) := src_poly/geometry[F2];
    
-         attribute &lt;ipoint&gt;  intersect   (poly) := ipolygon(geometry_F1[point_rd_mm]) * ipolygon(geometry_F2[point_rd_mm]);
+         attribute &lt;ipoint&gt;  intersect   (poly) := 
+            ipolygon(geometry_F1[point_rd_mm]) * ipolygon(geometry_F2[point_rd_mm]);
          attribute&lt;m2&gt;       area               := area(intersect[point_rd], m2);
       }
 
