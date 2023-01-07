@@ -9,6 +9,9 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 </table>
 
 ### Relational
+<table>
+<tr><td>[[Relational attribute|Relational attribute example]]</td><td>[[Relation model/SQL|Relational model versus Semantic arrays]]</td></tr>
+</table>
 
 |                                                                  |                                                                           |
 |------------------------------------------------------------------|---------------------------------------------------------------------------|
