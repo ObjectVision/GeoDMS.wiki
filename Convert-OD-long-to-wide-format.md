@@ -10,12 +10,12 @@ unit&lt;uint32&gt; Matrix_Array := org
     attribute&lt;string&gt; impedance_min_list := AsList(impedance_min, ';', OrgZone_rel);
 }
 
-unit<uint32> Header : nrofrows = 1
+unit&lt;uint32&gt; Header : nrofrows = 1
 {
     attribute&lt;string&gt; dest_name          := AsList(dest/name, ';', const(0[Header],dest));
 }
 
-unit<uint32> Matrix_met_header := union_unit(Header, Matrix_Array) 
+unit&lt;uint32&gt; Matrix_met_header := union_unit(Header, Matrix_Array) 
 <I>//This unit can easily be exported to csv and used in other applications.</I>
 {
     attribute&lt;string&gt; org_name           := union_data(., const('',Header), Matrix_Array/org_name);
