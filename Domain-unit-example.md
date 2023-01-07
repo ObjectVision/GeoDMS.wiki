@@ -45,10 +45,12 @@ Except from the unique function, domain units are also often defined with the [[
 
 *Example*
 
+<pre>
 unit&lt;uint32&gt; region
 : StorageName = "%SourceDataProjDir%/region.shp"
 , StorageType = "gdal.vect";
+</pre>
 
-In this example the cardinality and order of the values in the domain unit are derived from the region [[Shapefile|ESRI_Shapefile]].
+In this example the cardinality and order of the values in the domain unit are derived from the region [[Shapefile|ESRI Shapefile]].
 
 If source data is read from a storage, this is the advised way of configuring the domain.
