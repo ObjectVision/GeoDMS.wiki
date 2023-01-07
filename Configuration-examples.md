@@ -13,11 +13,13 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 <tr><td>[[Relational attribute|Relational attribute example]]</td><td>[[Relation model/SQL|Relational model versus Semantic arrays]]</td></tr>
 </table>
 
-|                                                                  |                                                                           |
-|------------------------------------------------------------------|---------------------------------------------------------------------------|
-| [Relational attribute](Relational_attribute_example "wikilink") | [Relation model/SQL](Relational_model_versus_Semantic_arrays "wikilink") |
-
 ### Geographic
+<table>
+<tr><td>[[WMS background layer]]]</td><td>[[Dissolve (merge geometries)]]</td><td>[[Spatial Overlap]]</td></tr>
+<tr><td>[[Simplify_geometry]]</td><td>[[Cut out polygon from other polygon]]</td><td>[[Polygon to grid]]</td></tr>
+<tr><td>[[Distances in LatLong coordinate system]]]</td></tr>
+</table>
+
 
 |     |                                                                                              |                                                                                      |                                                |
 |-----|----------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|------------------------------------------------|
