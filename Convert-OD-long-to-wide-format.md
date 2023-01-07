@@ -1,3 +1,5 @@
+*[[Configuration examples]] Convert OD long to wide format*
+
 If you would create a full OD with a Dijkstra algorithm, you will get the result in a long data format. This is often not convenient when exporting to other applications. The following piece of code can be helpful in converting that output into a wide date format. The following code could be inserted in the Dijkstra unit:
 
 <pre>
