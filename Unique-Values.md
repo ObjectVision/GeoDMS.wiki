@@ -1,4 +1,4 @@
-*[Configuration examples] Unique Values*
+*[[Configuration examples]] Unique Values*
 
 ## introduction
 
