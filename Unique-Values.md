@@ -6,6 +6,7 @@ This example shows how to read data from a .csv file and make a [[domain unit]] 
 
 ## example
 
+<pre>
 container SourceData
 {
    unit&lt;uint32&gt; indicators
@@ -22,3 +23,4 @@ container SourceData
       attribute&lt;uint32&gt; number := pcount(indicators/HeatOptionUnique_rel);
    }
 }
+</pre>
