@@ -3,15 +3,16 @@
 This section presents small configuration blocks to perform specific tasks, e.g. reading data from an ascii file or making a crosstab.
 
 ### Tables
-                                                               |
+
+|-----------------------------------------------------|-----------------------------------------------|----------------------------------|
 | [Domain unit/table](Domain_unit_example "wikilink") | [Aggregation](Aggregation_example "wikilink") | [Crosstab](Crosstab "wikilink")'''                                       |
 | [Transpose](Transpose "wikilink")                   | [Unique Values](Unique_Values "wikilink")     | [Convert long to wide format](Convert_OD_long_to_wide_format "wikilink") |
 
 ### Relational
 
-|     |                                                                  |                                                                           |
-|-----|------------------------------------------------------------------|---------------------------------------------------------------------------|
-|     | [Relational attribute](Relational_attribute_example "wikilink") | [Relation model/SQL](Relational_model_versus_Semantic_arrays "wikilink") |
+|                                                                  |                                                                           |
+|------------------------------------------------------------------|---------------------------------------------------------------------------|
+| [Relational attribute](Relational_attribute_example "wikilink") | [Relation model/SQL](Relational_model_versus_Semantic_arrays "wikilink") |
 
 ### Geographic
 
