@@ -57,7 +57,7 @@ unit<uint32> DistrictTimePeriod: ...
    attribute&lt;state&gt;      state_rel      := rlookup(statename, state/label);
    attribute&lt;TimePeriod&gt; TimePeriod_rel := rlookup(year,      TimePeriod/label);
 }
-<pre>
+</pre>
 
 3) Apply the [[for_each]] function on the domain unit you would like to see as columns (in the example TimePeriod).
 
