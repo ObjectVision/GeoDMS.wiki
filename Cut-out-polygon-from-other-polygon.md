@@ -6,6 +6,7 @@ The script presents an example to cut out a [[polygon]] from another polygon.
 
 ## example
 
+<pre>
 unit&lt;uint32&gt; Square : NrofRows = 1
 {
    <I>// create a square </I>
@@ -31,7 +32,7 @@ unit&lt;uint32&gt; Square : NrofRows = 1
       (index numbers, here referred to as cut_out_polygon.</I> 
   <B>attribute<rdc_meter> square_with_polygon_cut_out (poly) := (geometry_i - cut_out_polygon/geometry_i[0])[rdc_meter];</B>
 }
-
+</pre>
 ## explanation
 
 The example first configures a square [[polygon]] for the whole of the Netherlands.
