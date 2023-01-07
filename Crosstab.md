@@ -17,7 +17,7 @@ A [crosstab](https://en.wikipedia.org/wiki/Contingency_table) is a type of table
 | ...              | ...                | ...                 | ...           | ...      |
 | RegX             | 250                | 19°                 | StateV        | 2010     |
 
-Assume this data is read from a .csv storage, the GeoDMS configuration would look like this:
+Assume this data is read from a .[[csv]] storage, the GeoDMS configuration would look like this:
 
 <pre>
 unit&lt;uint32&gt; DistrictTimePeriod:
