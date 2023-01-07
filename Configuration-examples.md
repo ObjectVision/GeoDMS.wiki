@@ -4,7 +4,7 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 
 ### Tables
 <table>
-<tr><td>[[[Domain unit/table|Domain_unit_example]]</td><td>[[Aggregation]]</td><td>[[Crosstab]]</td></tr>
+<tr><td>[[Domain unit/table|Domain unit example]]</td><td>[[Aggregation]]</td><td>[[Crosstab]]</td></tr>
 <tr><td>[Transpose]]</td><td>[[Unique Values]]</td><td>[Convert long to wide format]</td></tr>
 </table>
 
