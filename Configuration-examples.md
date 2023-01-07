@@ -20,14 +20,11 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 <tr><td>[[Distances in LatLong coordinate system]]</td></tr>
 </table>
 
-
-|     |                                                                                              |                                                                                      |                                                |
-|-----|----------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|------------------------------------------------|
-|     | [WMS background layer](WMS_background_layer "wikilink")                                     | [Dissolve (merge geometries)](Dissolve_(merge_geometries) "wikilink")               | [Spatial Overlap](Spatial_Overlap "wikilink") |
-|     | [Simplify geometry](Simplify_geometry "wikilink")                                           | [Cut out polygon from other polygon](Cut_out_polygon_from_other_polygon "wikilink") | [Polygon to grid](Polygon_to_grid "wikilink") |
-|     | [Distances in LatLong coordinate system](Distances_in_LatLong_coordinate_system "wikilink") |                                                                                      |                                                |
-
 ### Grids
+<table>
+<tr><td>[[Potential with kernel]]</td><td>[[Point 2 Grid]]</td><td>[[Grid 2 Point]]</td></tr>
+<tr><td>[[[Explicit Tiling]]</td><td>[[Rotate Scale Shear a grid]]</td><td>[[Grid 2 polygon|Grid 2 polygon example]]</td></tr>
+</table>
 
 |     |                                                            |                                                                    |                                                       |
 |-----|------------------------------------------------------------|--------------------------------------------------------------------|-------------------------------------------------------|
