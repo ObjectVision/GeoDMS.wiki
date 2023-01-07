@@ -1,5 +1,4 @@
-*[Geometric functions](Geometric_functions "wikilink") polygon
-deflated*
+*[Geometric functions](Geometric_functions "wikilink") polygon deflated*
 
 [left](File:Deflate_new_w300.png "wikilink")
 
