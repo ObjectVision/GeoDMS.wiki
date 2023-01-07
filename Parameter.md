@@ -1,4 +1,4 @@
-Parameters are [[data items|data_item]] referring to one value. No [[domain unit]] needs to be configured.
+Parameters are [[data items|data item]] referring to one value. No [[domain unit]] needs to be configured.
 
 ## syntax
 
