@@ -31,7 +31,7 @@ unit&lt;uint32&gt; Square : NrofRows = 1
 
    <I> // cut out polygon is for instance the boundary of the first municipality 
       (index numbers, here referred to as cut_out_polygon.</I> 
-  <B>attribute<rdc_meter> square_with_polygon_cut_out (poly) := 
+  <B>attribute&lt;rdc_meter&gt; square_with_polygon_cut_out (poly) := 
      (geometry_i - cut_out_polygon/geometry_i[0])[rdc_meter];</B>
 }
 </pre>
@@ -39,7 +39,7 @@ unit&lt;uint32&gt; Square : NrofRows = 1
 
 The example first configures a square [[polygon]] for the whole of the Netherlands.
 
-The actual cutting out is done in the bold line. The [[**-**|(Sub (difference)]] function is used to cut out the first geometry in the cut_out_polygon domain for instance the first municipality in the Netherlands, from the square.
+The actual cutting out is done in the bold line. The [[-|(Sub (difference)]] function is used to cut out the first geometry in the cut_out_polygon domain for instance the first municipality in the Netherlands, from the square.
 
 The [[ipolygon]] conversion function is used as these vector functions only work on integer coordinates. The casting back to *[rdc_meter]* at the end of the [[expression]] is used to convert the integer 
 coordinates back to the rdc_meter [[values unit]].
