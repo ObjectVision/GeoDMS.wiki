@@ -2,8 +2,7 @@
 
 ## introduction
 
-This example is used to read an [[attribute]] from a [[polygon]] [[shapefile|ESRI_Shapefile]], make a [[relation]] from the polygons to a [[grid]] and calculate the attribute for the [[grid
-domain]].
+This example is used to read an [[attribute]] from a [[polygon]] [[shapefile|ESRI_Shapefile]], make a [[relation]] from the polygons to a [[grid]] and calculate the attribute for the [[grid domain]].
 
 ## example
 <pre>
@@ -17,7 +16,7 @@ uni&lt;uint16&gt; earthquake
    // HeatOption must be an attribute in the dbf file accompanying the shp file </I>
 }
 
-attribute<earthquake> earthquake_rel (gtopo) := poly2grid(earthquake/geometry, gtopo); <I>
+attribute&lt;earthquake&gt; earthquake_rel (gtopo) := poly2grid(earthquake/geometry, gtopo); <I>
   // gtopo must be the grid domain unit referring to the LatLong coordinate system unit </I>
-attribute<int32>      zone           (gtopo) := earthquake/zone[earthquake_rel];
+attribute&lt;int32&gt;      zone           (gtopo) := earthquake/zone[earthquake_rel];
 </pre>
