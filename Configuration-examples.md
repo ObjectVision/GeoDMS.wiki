@@ -3,6 +3,9 @@
 This section presents small configuration blocks to perform specific tasks, e.g. reading data from an ascii file or making a crosstab.
 
 ### Tables
+<table>
+<tr><td>[Domain unit/table]</td><td>[Aggregation]</td><td>[[Crosstab]]</td></tr>
+</table>
 
 |-----------------------------------------------------|-----------------------------------------------|----------------------------------|
 | [Domain unit/table](Domain_unit_example "wikilink") | [Aggregation](Aggregation_example "wikilink") | [Crosstab](Crosstab "wikilink")'''                                       |
