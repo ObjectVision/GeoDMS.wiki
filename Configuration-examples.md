@@ -55,10 +55,3 @@ The projects can be edited, so they can also be a starting point for your own pr
 <tr><td>[[Buffer processing|Buffer processing example]]</td><td>[[Network processing|Networks processing example]]</td><td>[[BAG relate attributes and make grids|BAG relate attributes and make grids example]]</td></tr>
 <tr><td>[[Overlay versus Combine data ]]</td></tr>
 </table>
-
-
-|     |                                                                        |                                                               |                                                                                                  |
-|-----|------------------------------------------------------------------------|---------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
-|     | [Grid processing](Grid_processing_example "wikilink")                 | [Polygon processing](Polygon_processing_example "wikilink")  | [Vector to Grid processing](Vector_to_Grid_processing_example "wikilink")                       |
-|     | [Buffer processing](Buffer_processing_example "wikilink")             | [Network processing](Networks_processing_example "wikilink") | [BAG relate attributes and make grids](BAG_relate_attributes_and_make_grids_example "wikilink") |
-|     | [Overlay versus Combine_data](Overlay_versus_Combine_data "wikilink") |                                                               |                                                                                                  |
