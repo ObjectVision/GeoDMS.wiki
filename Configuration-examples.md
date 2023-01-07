@@ -26,7 +26,6 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 <tr><td>[[Explicit Tiling]]</td><td>[[Rotate Scale Shear a grid]]</td><td>[[Grid 2 polygon|Grid 2 polygon example]]</td></tr>
 </table>
 
-
 ### Data sources
 <table>
 <tr><td>[[TableChopper (read ascii file)]]</td><td>[[TableComposer (write ascii file)]]</td></tr>
@@ -47,14 +46,16 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 
 This section contains small downloadable projects, often combining multiple [[operators and functions]].
 
-The projects contains both configuration and data, they are ready to run with the [GeoDMS](GeoDMS "wikilink"). [Coordinate
-systems](How_to_configure_a_coordinate_system "wikilink"),
-corresponding [grids](Grid "wikilink"), predefined
-[metric](metric "wikilink") [units](unit "wikilink") etc. are already
-configured.
+The projects contains both configuration and data, they are ready to run with the GeoDMS. [[Coordinate systems|How to configure a coordinate system]],
+corresponding [[grids|grid]], predefined [[metric]] [[units|unit]] etc. are already configured.
 
-The projects can be edited, so they can also be a starting point for
-your own project.
+The projects can be edited, so they can also be a starting point for your own project.
+<table>
+<tr><td>[[Grid processing|Grid processing example]]</td><td>[[Polygon processing|Polygon processing example]]</td><td>[[Vector to Grid processing|Vector to Grid processing example]]</td></tr>
+<tr><td>[[Buffer processing|Buffer processing example]]</td><td>[[Network processing|Networks processing example]]</td><td>[[BAG relate attributes and make grids|BAG relate attributes and make grids example]]</td></tr>
+<tr><td>[[Overlay versus Combine data ]]</td></tr>
+</table>
+
 
 |     |                                                                        |                                                               |                                                                                                  |
 |-----|------------------------------------------------------------------------|---------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
