@@ -17,7 +17,7 @@ This script explores different [[polygon]] processing operations, using differen
 ## functions
 
 -   [[Union_polygon (dissolve)]]
--   [[Partitioned_union_polygon (dissolve_by_attribute)]]
+-   [[Partitioned_union_polygon (dissolve by attribute)]]
 -   [[Mul (overlap)]]
 -   [[sub (difference)]]
 -   [[polygon_connectivity]]
