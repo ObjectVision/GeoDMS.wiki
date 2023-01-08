@@ -175,4 +175,5 @@ The resulting data for this example:
 <tr><td>2</td><td>0</td><td>0</td><td>1</td><td>null</td><td>1</td></tr>
 <tr><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
 </table>
-DomainGrid *, nr of rows = 6, nr of cols = 6*
+
+DomainGrid, _nr of rows = 6, nr of cols = 6_
