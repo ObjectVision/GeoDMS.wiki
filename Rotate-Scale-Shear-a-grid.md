@@ -1,4 +1,4 @@
-*[Configuration examples] Rotate Scale Shear a grid*
+*[[Configuration examples]] Rotate Scale Shear a grid*
 
 ## introduction
 
