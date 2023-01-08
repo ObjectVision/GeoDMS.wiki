@@ -61,7 +61,7 @@ unit&lt;uint32&gt; grid_domain := range(uint32, 0, #rotated_grid_domain)
 { 
    atrribute&lt;Geography/rdc_meter&gt; rotated_grid_rd  := 
      point( first(grid_coords/rd, pointcol(id(grid_coords))[.]) + Y_org
-	   ,last(grid_coords/rd, pointcol(id(grid_coords))[.])  + X_org
+	   , last(grid_coords/rd, pointcol(id(grid_coords))[.]) + X_org
      , geography/rdc_meter);
 }
 </pre>
