@@ -1,13 +1,14 @@
-*[[Configuration examples] Discrete Allocation *
+*[[Configuration examples]] Discrete Allocation *
 
 ## introduction
 
-The discrete [[allocation] is used to allocate land use types to [[grid]] cells with the [[discrete_alloc|Allocation functions]] function.
+The discrete [[allocation]] is used to allocate land use types to [[grid]] cells with the [[discrete_alloc|Allocation functions]] function.
 
 The example presents how to configure all [[arguments](argument]] and the function itself.
 
 ## example
 
+<pre>
 container allocation
 {
   unit&lt;fpoint&gt; TestCoords: Range = "[{300000, 0}, {625000, 280000})";
@@ -160,6 +161,7 @@ container allocation
    }
 	</B>
 }
+</pre>
 
 ## result
 
