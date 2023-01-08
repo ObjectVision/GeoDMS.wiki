@@ -1,4 +1,4 @@
-*[Configuration examples] Dijkstra examples*
+*[[Configuration examples]] Dijkstra examples*
 
 ## example
 
@@ -29,9 +29,9 @@ unit&lt;uint64&gt; Dijkstra_fullOD := //calculation a full origin-destinat
        , NetworkSpec/OrgToDest/impedance
        , NetworkSpec/OrgToDest/F1
        , NetworkSpec/OrgToDest/F2
-       , NetworkSpec/OrgToDest/LinkSet/roadtype != classifications/OSM/roadtype/V/motorway 
+       , NetworkSpec/OrgToDest/LinkSet/roadtype    != classifications/OSM/roadtype/V/motorway 
          && NetworkSpec/OrgToDest/LinkSet/roadtype != classifications/OSM/roadtype/V/motorway_link 
-		 // motor way en motor way link, snelwegen zijn niet bidirectional
+         // motor way en motor way link, snelwegen zijn niet bidirectional
        , NetworkSpec/OrgToDest/nr_orgNode
        , NetworkSpec/OrgToDest/nr_destNode
    ), FreeData = "false"
@@ -67,9 +67,9 @@ unit&lt;uint64&gt; Dijkstra_limit :=
        , NetworkSpec/OrgToDest/impedance
        , NetworkSpec/OrgToDest/F1
        , NetworkSpec/OrgToDest/F2
-       , NetworkSpec/OrgToDest/LinkSet/roadtype != classifications/OSM/roadtype/V/motorway  
+       , NetworkSpec/OrgToDest/LinkSet/roadtype    != classifications/OSM/roadtype/V/motorway  
          && NetworkSpec/OrgToDest/LinkSet/roadtype != classifications/OSM/roadtype/V/motorway_link 
-		 // motor way en motor way link, snelwegen zijn niet bidirectional
+	 // motor way en motor way link, snelwegen zijn niet bidirectional
        , NetworkSpec/OrgToDest/nr_orgNode
        , NetworkSpec/OrgToDest/nr_destNode
        , MaxInhabitants, dest/Inhabitants_2019[float32]
@@ -80,7 +80,7 @@ attribute&lt;float32&gt; DistanceToNearestDest (NodeSet) := 
        , LinkSet/length
        , LinkSet/F1
        , LinkSet/F2
-       , NetwerkSpec/OrgToDest/LinkSet/wegtype != classifications/OSM/wegtype/v/motorway 
+       , NetwerkSpec/OrgToDest/LinkSet/wegtype    != classifications/OSM/wegtype/v/motorway 
          && NetwerkSpec/OrgToDest/LinkSet/wegtype != classifications/OSM/wegtype/v/motorway_link
        , NetwerkSpec/OrgToDest/nr_destNode
    );
