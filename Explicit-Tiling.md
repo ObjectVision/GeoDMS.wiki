@@ -58,12 +58,13 @@ container CreateTiles
 	      attribute&lt;rdc&gt; left_bottom  := 
                const(point(x_min + col_number[float32]      *x_div, y_max-(row_number[float32]+1f) *y_div, rdc), .);
 	           
-	      attribute&lt;rdc&gt; geometry (poly) := points2sequence(pointset/point, pointset/sequence, pointset/order);
+	      attribute&lt;rdc&gt; geometry (poly) := 
+                 points2sequence(pointset/point, pointset/sequence, pointset/order);
 	   }
 	   unit&lt;uint32&gt; pointset: nrofrows = 5
 	   {
 	      attribute&lt;rdc&gt;    point    := 
-                 union_data(., shape/left_top, shape/right_top, shape/right_bottom, shape/left_bottom, shape/left_top);
+               union_data(., shape/left_top, shape/right_top, shape/right_bottom, shape/left_bottom, shape/left_top);
 	      attribute&lt;shape&gt;  sequence := const(0,., shape);
 	      attribute&lt;uint32&gt; order    := id(.);
 	   }
