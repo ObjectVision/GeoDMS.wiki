@@ -50,13 +50,13 @@ container CreateTiles
 	   unit&lt;uint32&gt; shape: nrofrows = 1
 	   {
 	      attribute&lt;rdc&gt; left_top     := 
-                const(point(x_min + col_number[float32]      * x_div, y_max - row_number[float32]      * y_div, rdc), .);
+               const(point(x_min + col_number[float32]      *x_div, y_max-row_number[float32]      *y_div, rdc), .);
               attribute&lt;rdc&gt; right_top    :=
-                const(point(x_min + (col_number[float32]+1f) * x_div, y_max - row_number[float32]      * y_div, rdc), .);
+               const(point(x_min + (col_number[float32]+1f) *x_div, y_max-row_number[float32]      *y_div, rdc), .);
 	      attribute&lt;rdc&gt; right_bottom := 
-                const(point(x_min + (col_number[float32]+1f) * x_div, y_max - (row_number[float32]+1f) * y_div, rdc), .);
+               const(point(x_min + (col_number[float32]+1f) *x_div, y_max-(row_number[float32]+1f) *y_div, rdc), .);
 	      attribute&lt;rdc&gt; left_bottom  := 
-                const(point(x_min + col_number[float32]      * x_div, y_max - (row_number[float32]+1f) * y_div, rdc), .);
+               const(point(x_min + col_number[float32]      *x_div, y_max-(row_number[float32]+1f) *y_div, rdc), .);
 	           
 	      attribute&lt;rdc&gt; geometry (poly) := points2sequence(pointset/point, pointset/sequence, pointset/order);
 	   }
