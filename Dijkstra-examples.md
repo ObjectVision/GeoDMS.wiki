@@ -9,10 +9,9 @@ unit&lt;uint64&gt; Dijkstra_cut := 
        , NetworkSpec/OrgToDest/impedance
        , NetworkSpec/OrgToDest/F1
        , NetworkSpec/OrgToDest/F2
-       , NetworkSpec/OrgToDest/LinkSet/roadtype 
-		 != classifications/OSM/roadtype/V/motorway  
-		 && NetworkSpec/OrgToDest/LinkSet/roadtype != classifications/OSM/roadtype/V/motorway_link 
-		 // motor way en motor way link, snelwegen zijn niet bidirectional
+       , NetworkSpec/OrgToDest/LinkSet/roadtype    != classifications/OSM/roadtype/V/motorway  
+	 && NetworkSpec/OrgToDest/LinkSet/roadtype != classifications/OSM/roadtype/V/motorway_link 
+	 // motor way en motor way link, snelwegen zijn niet bidirectional
        , NetworkSpec/OrgToDest/nr_orgNode
        , NetworkSpec/OrgToDest/nr_destNode
        , MaxTravelTime
