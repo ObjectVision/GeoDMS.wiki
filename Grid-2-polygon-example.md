@@ -45,4 +45,4 @@ functions results in a uint32 [[domain unit]] with entries for each defined cell
 The configured pointset domain unit has 5 times the number of entries of the subset domain unit. This pointset domain is used to define for each polygon the topleft, bottomleft, bottomright, topright and again topleft coordinate. With the [[points2sequence]] function these points are converted to polygons.
 
 The square polygons can be dissolved into large polygons (interior polygon segments are removed), by using the [[union_polygon|Union_polygon (dissolve)]] 
- or [[partitioned_union_polygon|Partitioned_union_polygon (dissolve_by_attribute)]] functions.
+ or [[partitioned_union_polygon|Partitioned_union_polygon (dissolve by attribute)]] functions.
