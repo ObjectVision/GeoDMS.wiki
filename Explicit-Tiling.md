@@ -8,7 +8,7 @@ For some time/memory intensive operations, like determining the dwelling type of
 unit&lt;uint32&gt; TileDomain := 
  ='union_unit('+AsItemList('CreateTiles/LoopPolygons/'+string(CreateTiles/TileSet/name)+'/shape')+')'
 {  
-    attributelt;rdcgt; geometry (poly) := 
+    attribute&lt;rdc&gt; geometry (poly) := 
      ='union_data(.,'+AsItemList(
          'CreateTiles/LoopPolygons/'+string(CreateTiles/TileSet/name)+'/shape/geometry')+
       ')';
