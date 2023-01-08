@@ -9,8 +9,8 @@ parameter&lt;string&gt; SingleQuote := '\''';
 parameter&lt;string&gt; DoubleQuote := '\"'; <I>
 //  The double quote with an escape character is needed in the expression syntax with expr = ".."
 //, as the double quote is also used in this syntax to indicate the start and end of the expression.</I>
-parameter<string> tab         := '\t';
-parameter<string> newline     := '\n';
+parameter&lt;string&gt; tab         := '\t';
+parameter&lt;string&gt; newline     := '\n';
 
 ## missing data
 
