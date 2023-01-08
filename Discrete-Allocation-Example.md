@@ -166,13 +166,13 @@ container allocation
 
 The resulting data for this example:
 
-| alloc ||
-| ------|-|
-| 2     |2|
-| 2     |2|
-| 2     |0|
-| 2     |0|
-| 2     |0|
-| 2     |2| 
+| alloc | | | |    |
+| ------|-|-|-|----|
+| 2     |2|2|1|null|null
+| 2     |2|0|0|null|1
+| 2     |0|0|1|1   |1
+| 2     |0|0|0|1   |1
+| 2     |0|0|1|null|1
+| 2     |2|2|2|   2|2 
 
 DomainGrid *, nr of rows = 6, nr of cols = 6*
