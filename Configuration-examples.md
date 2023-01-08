@@ -39,7 +39,7 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 
 ### Other
 <table>
-<tr><td>[[Special characters]]</td><td>[[Discrete Allocation|Discrete_Allocation_Example]]</td></tr>
+<tr><td>[[Special characters]]</td><td>[[Discrete Allocation|Discrete Allocation Example]]</td></tr>
 </table>
 
 ## full configuration examples
