@@ -10,10 +10,10 @@ The following example shows an implementation in the GeoDMS configuration. We th
 template DistanceMtrFromDegrees
 {
   <I>// begin case parameters</I>
-     attribute&lt;float64&gt; lat1_degrees (NL);
-     attribute&lt;float64&gt; lat2_degrees (NL);
-     attribute&lt;float64&gt; lon1_degrees (NL);
-     attribute&lt;float64&gt; lon2_degrees (NL);
+  attribute&lt;float64&gt; lat1_degrees (NL);
+  attribute&lt;float64&gt; lat2_degrees (NL);
+  attribute&lt;float64&gt; lon1_degrees (NL);
+  attribute&lt;float64&gt; lon2_degrees (NL);
   <I>// end case parameters</span>
 
   attribute&lt;float64&gt; lat1_radian (NL) := lat1_degrees * pi() / 180.0;
