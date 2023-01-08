@@ -157,8 +157,8 @@ container allocation
         ,source/FeasibleSolution
      )
    {
-      attribute&lt;Source/lu_type&gt; alloc (DomainGrid) := landuse[Source/Compacted/BaseGrid];</B>
-   }
+      attribute&lt;Source/lu_type&gt; alloc (DomainGrid) := landuse[Source/Compacted/BaseGrid];
+   }</B>
 }
 </pre>
 
