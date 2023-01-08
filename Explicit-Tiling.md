@@ -5,7 +5,7 @@ For some time/memory intensive operations, like determining the dwelling type of
 ## example
 
 <pre>
-unit<uint32> TileDomain := 
+unit&lt;uint32&gt; TileDomain := 
  ='union_unit('+AsItemList('CreateTiles/LoopPolygons/'+string(CreateTiles/TileSet/name)+'/shape')+')'
 {  
     attribute<rdc> geometry (poly) := 
