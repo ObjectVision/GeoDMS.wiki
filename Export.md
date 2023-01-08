@@ -1,5 +1,3 @@
-## introduction
-
 With the [GeoDMS](GeoDMS "wikilink") data can be exported to multiple
 formats. This applies both to source data as well as calculated results.
 
