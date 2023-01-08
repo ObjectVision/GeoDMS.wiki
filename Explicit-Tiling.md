@@ -64,7 +64,9 @@ container CreateTiles
 	   unit&lt;uint32&gt; pointset: nrofrows = 5
 	   {
 	      attribute&lt;rdc&gt;    point    := 
-               union_data(., shape/left_top, shape/right_top, shape/right_bottom, shape/left_bottom, shape/left_top);
+                 union_data(
+                  ., shape/left_top, shape/right_top, shape/right_bottom, shape/left_bottom, shape/left_top
+                 );
 	      attribute&lt;shape&gt;  sequence := const(0,., shape);
 	      attribute&lt;uint32&gt; order    := id(.);
 	   }
