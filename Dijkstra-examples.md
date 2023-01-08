@@ -4,7 +4,8 @@
 
 <pre>
 unit&lt;uint64&gt; Dijkstra_cut := 
-   dijkstra_m64('bidirectional(link_flag);startPoint(Node_rel);endPoint(Node_rel);cut(OrgZone_max_imp);od:OrgZone_rel,DstZone_rel'
+   dijkstra_m64('bidirectional(link_flag);startPoint(Node_rel);endPoint(Node_rel)
+   ;cut(OrgZone_max_imp);od:OrgZone_rel,DstZone_rel'
        , NetworkSpec/OrgToDest/impedance
        , NetworkSpec/OrgToDest/F1
        , NetworkSpec/OrgToDest/F2
@@ -24,7 +25,8 @@ unit&lt;uint64&gt; Dijkstra_cut := 
 
 <pre>
 unit&lt;uint64&gt; Dijkstra_fullOD := //calculation a full origin-destination matrix
-   dijkstra_m64('bidirectional(link_flag);startPoint(Node_rel);endPoint(Node_rel);od:impedance,OrgZone_rel,DstZone_rel'
+   dijkstra_m64('bidirectional(link_flag);startPoint(Node_rel);endPoint(Node_rel)
+      ;od:impedance,OrgZone_rel,DstZone_rel'
        , NetworkSpec/OrgToDest/impedance
        , NetworkSpec/OrgToDest/F1
        , NetworkSpec/OrgToDest/F2
@@ -61,7 +63,8 @@ unit&lt;uint64&gt; Dijkstra_fullOD := //calculation a full origin-destinat
 <pre>
 
 unit&lt;uint64&gt; Dijkstra_limit :=
-   dijkstra_m64('bidirectional(link_flag);startPoint(Node_rel):max_imp;endPoint(Node_rel);limit(OrgZone_max_mass,DstZone_mass)'
+   dijkstra_m64('bidirectional(link_flag);startPoint(Node_rel):max_imp
+      ;endPoint(Node_rel);limit(OrgZone_max_mass,DstZone_mass)'
        , NetworkSpec/OrgToDest/impedance
        , NetworkSpec/OrgToDest/F1
        , NetworkSpec/OrgToDest/F2
