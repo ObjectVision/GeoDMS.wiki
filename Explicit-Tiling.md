@@ -9,7 +9,9 @@ unit<uint32> TileDomain := 
  ='union_unit('+AsItemList('CreateTiles/LoopPolygons/'+string(CreateTiles/TileSet/name)+'/shape')+')'
 {  
     attribute<rdc> geometry (poly) := 
-     ='union_data(.,'+AsItemList('CreateTiles/LoopPolygons/'+string(CreateTiles/TileSet/name)+'/shape/geometry')+')';
+     ='union_data(.,'+AsItemList(
+         'CreateTiles/LoopPolygons/'+string(CreateTiles/TileSet/name)+'/shape/geometry')+
+      ')';
 }
 
 container CreateTiles
@@ -23,8 +25,8 @@ container CreateTiles
     parameter&lt;meter> y_min := 300000[meter];
     parameter&lt;meter> y_max := 625000[meter];
    
-    parameter&lt;meter> x_interval := (x_max - x_min) / NrofTiles_horizontal;
-    parameter&lt;meter> y_interval := (y_max - y_min) / NrofTiles_vertical;
+    parameter&lt;meter> x_div := (x_max - x_min) / NrofTiles_horizontal;
+    parameter&lt;meter> y_div := (y_max - y_min) / NrofTiles_vertical;
    
     unit&lt;uint32&gt; TileSet := range(uint32, 0, uint32(NrofTiles_horizontal * NrofTiles_vertical))
     {
@@ -48,13 +50,13 @@ container CreateTiles
 	   unit&lt;uint32&gt; shape: nrofrows = 1
 	   {
 	      attribute&lt;rdc&gt; left_top     := 
-                const(point(x_min + col_number[float32]      * x_interval, y_max - row_number[float32]        * y_interval, rdc), .);
+                const(point(x_min + col_number[float32]      * x_div, y_max - row_number[float32]      * y_div, rdc), .);
               attribute&lt;rdc&gt; right_top    :=
-                const(point(x_min + (col_number[float32]+1f) * x_interval, y_max - row_number[float32]        * y_interval, rdc), .);
+                const(point(x_min + (col_number[float32]+1f) * x_div, y_max - row_number[float32]      * y_div, rdc), .);
 	      attribute&lt;rdc&gt; right_bottom := 
-                const(point(x_min + (col_number[float32]+1f) * x_interval, y_max - (row_number[float32] + 1f) * y_interval, rdc), .);
+                const(point(x_min + (col_number[float32]+1f) * x_div, y_max - (row_number[float32]+1f) * y_div, rdc), .);
 	      attribute&lt;rdc&gt; left_bottom  := 
-                const(point(x_min + col_number[float32]      * x_interval, y_max - (row_number[float32] + 1f) * y_interval, rdc), .);
+                const(point(x_min + col_number[float32]      * x_div, y_max - (row_number[float32]+1f) * y_div, rdc), .);
 	           
 	      attribute&lt;rdc&gt; geometry (poly) := points2sequence(pointset/point, pointset/sequence, pointset/order);
 	   }
