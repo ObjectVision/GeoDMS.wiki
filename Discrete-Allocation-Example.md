@@ -167,7 +167,7 @@ container allocation
 The resulting data for this example:
 
 | alloc ||
-|-------|-|
+| ------|-|
 | 2     |2|
 | 2     |2|
 | 2     |0|
