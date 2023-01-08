@@ -176,8 +176,13 @@ The resulting data for this example:
 | 2     |2|2|2|   2|2 
 
 <table>
-<tr><td colspan="6">alloc</td></tr>
-<tr><td>2</td><td>2</td><td>2</td><td>1</td><td>null</td><td>null
+<tr><th colspan="6">alloc</th></tr>
+<tr><td>2</td><td>2</td><td>2</td><td>1</td><td>null</td><td>null</td></tr>
+<tr><td>2</td><td>2</td><td>0</td><td>0</td><td>null</td><td>1</td></tr>
+<tr><td>2</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>2</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>2</td><td>0</td><td>0</td><td>1</td><td>null</td><td>1</td></tr>
+<tr><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
 </table>
 
 DomainGrid *, nr of rows = 6, nr of cols = 6*
