@@ -1,4 +1,4 @@
-*[[Configuration examples]] Discrete Allocation *
+*[[Configuration examples]] Discrete Allocation*
 
 ## introduction
 
