@@ -1,3 +1,5 @@
+*[[Configuration Examples]] Explicit Tiling*
+
 ## introduction
 
 For some time/memory intensive operations, like determining the dwelling type of each pand in the [[BAG]], an explicit tiling of polygons is used to limit the number of objects worked on simultaneously.
