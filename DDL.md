@@ -1,26 +1,11 @@
-*[Relational model versus Semantic
-arrays](Relational_model_versus_Semantic_arrays "wikilink") DDL*
+*[[Relational model versus Semantic arrays]] DDL*
 
 ## introduction
 
-In the relation model a [DDL (Data Definition
-Language)](https://en.wikipedia.org/wiki/Data_definition_language) is
-used to define, modify and delete database objects.
-[SQL](https://en.wikipedia.org/wiki/SQL) is one of the most used [DDL
-(Data Definition
-Language)](https://en.wikipedia.org/wiki/Data_definition_language) (as
-well as [DML (Data Manipulation
-Language)](https://en.wikipedia.org/wiki/Data_manipulation_language)
-language.
+In the relation model a [DDL (Data Definition Language)](https://en.wikipedia.org/wiki/Data_definition_language) is used to define, modify and delete database objects. [SQL](https://en.wikipedia.org/wiki/SQL) is one of the most used DDL(Data Definition Language) (as well as [DML (Data Manipulation
+Language)](https://en.wikipedia.org/wiki/Data_manipulation_language) language.
 
-The [GeoDMS](GeoDMS "wikilink") modelling language is a functional
-programming language. In projects the data structure is defined in a
-configuration and build up in memory each time a configuration is
-loaded. Programming is done with [expressions](expression "wikilink")
-instead of statements, avoiding changing-state and mutable data. The
-[GeoDMS](GeoDMS "wikilink") is not meant to manage objects in external
-databases. Therefore there are no [GeoDMS](GeoDMS "wikilink") functions
-for SQL Alter, Rename and Drop Statements.
+The GeoDMS modelling language is a functional programming language. In projects the data structure is defined in a configuration and build up in memory each time a configuration is loaded. Programming is done with [[expressions|expression]] instead of statements, avoiding changing-state and mutable data. The GeoDMS is not meant to manage objects in external databases. Therefore there are no GeoDMS functions for SQL Alter, Rename and Drop Statements.
 
 ## SQL Create Table
 
