@@ -35,7 +35,7 @@ unit&lt;uint32&gt; polydomain := subset(IsDefined(griddomain/GridData))
        attribute&lt;uint32&gt; ordinal  := union_data(., const(0,..), const(1,..), const(2,..), const(3,..), const(4,..));
     }
 }
-
+</pre>
 ## explanation
 
 This example results in a set of square polygons for each grid cell with non missing data in the GridData [[attribute]]. The Subset with the isDefined
