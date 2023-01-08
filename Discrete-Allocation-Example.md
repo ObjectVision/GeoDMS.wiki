@@ -4,7 +4,7 @@
 
 The discrete [[allocation]] is used to allocate land use types to [[grid]] cells with the [[discrete_alloc|Allocation functions]] function.
 
-The example presents how to configure all [[arguments](argument]] and the function itself.
+The example presents how to configure all [[arguments|argument]] and the function itself.
 
 ## example
 
@@ -157,9 +157,8 @@ container allocation
         ,source/FeasibleSolution
      )
    {
-      attribute&lt;Source/lu_type&gt; alloc (DomainGrid) := landuse[Source/Compacted/BaseGrid];
+      attribute&lt;Source/lu_type&gt; alloc (DomainGrid) := landuse[Source/Compacted/BaseGrid];</B>
    }
-	</B>
 }
 </pre>
 
