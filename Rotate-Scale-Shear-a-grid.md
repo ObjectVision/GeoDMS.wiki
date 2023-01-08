@@ -22,8 +22,8 @@ container parameters
     parameter&lt;meter&gt; X_org := (     0f + (NL_grid_Y_min / 2f))[meter];
     parameter&lt;meter&gt; Y_org := (375000f - (NL_grid_X_min / 2f))[meter];
    
-    parameter&lt;uint32&gt; aantalkolommen := value(((NL_grid_Y_min + NL_grid_X_min)*(sqrt(2f) / 2f)) / gridsize, uint32);
-    parameter&lt;uint32&gt; aantalrijen    := value(((NL_grid_Y_min + NL_grid_X_min)*(sqrt(2f) / 2f)) / gridsize, uint32);
+    parameter&lt;uint32&gt; aantalkolommen := uint32(((NL_grid_Y_min + NL_grid_X_min)*(sqrt(2f) / 2f)) / gridsize);
+    parameter&lt;uint32&gt; aantalrijen    := uint32(((NL_grid_Y_min + NL_grid_X_min)*(sqrt(2f) / 2f)) / gridsize);
    
     parameter&lt;float32&gt; shear_factor     := 0.5f;
     parameter&lt;float32&gt; rotation_angle   := (pi() / 4d)[float32]; <I>// in radial=45 degrees</I>;
