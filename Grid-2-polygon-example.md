@@ -32,7 +32,8 @@ unit&lt;uint32&gt; polydomain := subset(IsDefined(griddomain/GridData))
           , point_rdc                                         <I>// left top </I>
        );
        attribute&lt;..&gt;     sequence := union_data(., id(..), id(..), id(..), id(..), id(..))[uint32];
-       attribute&lt;uint32&gt; ordinal  := union_data(., const(0,..), const(1,..), const(2,..), const(3,..), const(4,..));
+       attribute&lt;uint32&gt; ordinal  := 
+          union_data(., const(0,..), const(1,..), const(2,..), const(3,..), const(4,..));
     }
 }
 </pre>
