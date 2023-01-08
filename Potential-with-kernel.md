@@ -1,4 +1,4 @@
-*[Configuration examples]] Potential with Kernel*
+*[[Configuration examples]] Potential with Kernel*
 
 ## introduction
 
