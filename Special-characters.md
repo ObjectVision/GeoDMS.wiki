@@ -2,7 +2,7 @@
 
 ## escape characters
 
-In the [GeoDMS](GeoDMS "[escape characters](https://en.wikipedia.org/wiki/Escape_character) can be used to configure special characters, see the examples:
+In the GeoDMS [escape characters](https://en.wikipedia.org/wiki/Escape_character) can be used to configure special characters, see the examples:
 
 <pre>
 parameter&lt;string&gt; SingleQuote := '\''';
