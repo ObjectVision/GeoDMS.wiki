@@ -3,8 +3,7 @@ Joins relate tables/views to combine data from multiple tables/views in a new vi
 
 **Select** Appartment.Id, Appartment.Street, Appartment.Number, Appartment.ZipCode, Appartment.Town, Building.ConstructionYear, Building.Footprint<BR>
 **From**  Building<BR> 
-**Inner Join** (Appartment Inner Join AppartmentBuildingRelation **On** Appartment.Id = AppartmentBuildingRelation.AppartmentId)<BR>
-**On** Building.Id = AppartmentBuildingRelation.BuildingId;
+**Inner Join** **On** Appartment.Id = AppartmentBuildingRelation.AppartmentId <BR>
 
 resulting in the following data:
 
