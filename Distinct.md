@@ -22,7 +22,7 @@ unit&lt;uint32&gt; Town := unique(src/Appartment/Town);
 
 Assume the following SQL Statement:
 
-**Select Distinct** Town, ZipCode ** From ** Appartment
+**Select Distinct** Town, ZipCode **From** Appartment
 
 The GeoDMS [[unique]] function does not support multiple [[arguments|argument]]. Therefore concatenate the Town and ZipCode attributes, see the example:
 
