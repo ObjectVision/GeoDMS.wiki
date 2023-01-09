@@ -1,7 +1,6 @@
-Ordering [functions](Operators_and_functions "wikilink") are used to
-compare or order [data items](data_item "wikilink"):
+Ordering [[functions|operators and functions]] are used to compare or order [[data items|data item]]:
 
--   [equals](eq "wikilink") (==)
+-   [[equals|eq]] "wikilink") (==)
 -   [equals or both values null](eq_or_both_null "wikilink")
 -   [float_isNearby](float_isNearby "wikilink")
 -   [less than](lt "wikilink") (\<)
