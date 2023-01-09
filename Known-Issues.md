@@ -8,7 +8,7 @@ In project using large amounts of RAM memory, in relation to the physical amount
 ## other issues
 
 -   [msvcp110_win.dll missing](https://answers.microsoft.com/en-us/windows/forum/all/cwindowssystem32msvcp110windll-error/ecc76238-a2ce-4711-a714-ff639c926597?auth=1)
--   [[vcruntime140_1 dll missing]]
+-   [[Vcruntime140 1 dll missing]]
 -   [[Api-ms-win-crt-runtime-I1-1-0.dll is missing]]
 -   [[red items when opening a configuration]]
 -   [WindowsSystem Error: CreateFileHandleForRwView, Errorcode 32...]]
