@@ -8,7 +8,7 @@ The following SQL Statement relates the ZipCode information to all Appartments:
 
 <pre>
 <B>Select</B> Appartment.Id, Appartment.Street, Appartment.Number, Appartment.ZipCode
-            , Appartment.Town, ZipCode.AverageTemperature
+      , Appartment.Town, ZipCode.AverageTemperature
 <B>From</B> Appartment
 <B>Left</B> Join ZipCode `**`ON`**` Appartment.ZipCode = ZipCode.ZipCode
 </pre>
