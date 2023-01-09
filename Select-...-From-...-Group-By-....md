@@ -31,7 +31,7 @@ attribute&lt;DefinedTownDomain&gt; DefinedTownDomain_rel (src/Appartment) :=�
 </pre>
 
 This new attribute has as [[values unit]] the index numbers of the DefinedTownDomain and as domain unit Appartment. The postfix _rel is a 
-[[naming convention]] to indicate the result is a relational attribute that can be used to aggregate data from the Appartment domain towards the DefinedTownDomain:
+[[naming convention|naming conventions]] to indicate the result is a relational attribute that can be used to aggregate data from the Appartment domain towards the DefinedTownDomain:
 
 <pre>
 attribute&lt;units/m2&gt; TownSurface (DefinedTownDomain) := sum(src/Appartment/Surface, DefinedTownDomain_rel);
