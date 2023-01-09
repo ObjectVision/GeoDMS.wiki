@@ -20,5 +20,5 @@ As the GeoDMS works with semantic arrays, new [[domain units|domain_unit]] need 
 -   [[Distinct]]
 -   [[Select ... From ... Group By ...]]
 -   [[Select ... From ... Inner Join .... On ...]]
--   [[Select ... From_... Left_Right Join ... On ...]]
+-   [[Select ... From ... Left_Right Join ... On ...]]
 -   [[Select ... From ..., ... ]]
