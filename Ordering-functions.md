@@ -27,9 +27,9 @@ Ordering [[functions|operators and functions]] are used to compare or order [[da
 
 See also: [[Aggregation functions]] for [[min]] and [[max]]
 
--   [median](median "wikilink")
+-   [[median]]
 
 <!-- -->
 
--   [sort](sort "wikilink") - *order the values*
--   [reverse](reverse "wikilink") - *reverse the order of values*
+-   [[sort]] - *order the values*
+-   [[reverse]] - *reverse the order of values*
