@@ -4,7 +4,7 @@ Assume the following SQL Statement:
 
 **Select** Town, **Sum**(Surface) **AS** TownSurface **FROM** Appartment **GROUP BY** Town
 
-This statement can be applied on our [[relation model](Relational model versus Semantic arrays]], resulting in the following data:
+This statement can be applied on our [[relation model|Relational model versus Semantic arrays]], resulting in the following data:
 
 [[images/Relation_select_from_group_by.png]]
 
