@@ -1,6 +1,6 @@
 The basic *Select ... From ...* [[DML]] statement is used to select one or more attributes from a table. Assume the following SQL Statement:
 
-**Select** Street, Number, Zipcode, Town ** From ** Appartment
+**Select **Street, Number, Zipcode, Town **From **Appartment
 
 This statement can be applied on our relation model, resulting in the following data:
 
