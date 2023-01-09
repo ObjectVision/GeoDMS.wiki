@@ -5,7 +5,8 @@ Joins relate tables/views to combine data from multiple tables/views in a new vi
 <B>Select</B> Appartment.Id, Appartment.Street, Appartment.Number, Appartment.ZipCode
      , Appartment.Town, Building.ConstructionYear, Building.Footprint
 <B>From</B>  Building
-<B>Inner Join On</B> Appartment.Id = AppartmentBuildingRelation.AppartmentId <BR>
+<B>Inner Join </B> (Appartment Inner Join AppartmentBuildingRelation On Appartment.Id = AppartmentBuildingRelation.AppartmentId)
+<B>On</B> Appartment.Id = AppartmentBuildingRelation.AppartmentId <BR>
 </pre>
 
 resulting in the following data:
