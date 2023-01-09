@@ -13,42 +13,18 @@ Functions express dependences between items. A function associates a single outp
 [[sqrt]]
 -   **[[Ordering|Ordering functions]]**: to compare/order data items like [[eq]], [[less than|lt]], [[argmax]] or [[sort]]
 -   **[[Aggregation|Aggregation functions]]**: to aggregate data items to other domain units like [[sum]] or [[mean]]
--   **[Conversion](Conversion_functions "wikilink")**: to convert
-    [value types](value_type "wikilink"), round [data
-    items](data_item "wikilink") or use different notations
--   **[Classify](Classify_functions "wikilink")**: to classify
-    [quantities](https://en.wikipedia.org/wiki/Quantity) to class units
--   **[Transcendental](Transcendental_functions "wikilink")**:
-    functions [transcending
-    algebra](https://en.wikipedia.org/wiki/Transcendental_function),
-    like [exponent](exponent "wikilink") and
-    [logarithm](logarithm "wikilink")
--   **[Predicates](Predicates_functions "wikilink")**: to check
-    conditions, like [IsDefined](IsDefined "wikilink") of
-    [IsNull](IsNull "wikilink").
--   **[Logical](Logical_functions "wikilink")**: to provide basic
-    comparisons, returning in boolean [data
-    items](data_item "wikilink") like [iif](iif "wikilink") or
-    [and](and "wikilink")
--   **[Relational](Relational_functions "wikilink")**: to relate [data
-    items](data_item "wikilink") of different [domain
-    units](domain_unit "wikilink") like [lookup](lookup "wikilink") or
-    [rjoin](rjoin "wikilink") or create new [domain
-    units](domain_unit "wikilink") like [subset](subset "wikilink") or
-    [unique](unique "wikilink")
--   **[Rescale](Rescale_functions "wikilink")**: to scale [data
-    items](data_item "wikilink") to new distributions
--   **[Constant](Constant_functions "wikilink")**: to define constant
-    values like [pi](pi "wikilink") or [true](true "wikilink")
--   **[Trigonometric](Trigonometric_functions "wikilink")**: operate on
-    angles like [sine](sin "wikilink") or [cosine](cos "wikilink").
--   **[Geometric](Geometric_functions "wikilink")**: geometric
-    operations on [points](point "wikilink"), [arcs](arc "wikilink")
-    and [polygons](polygon "wikilink")
--   **[Network](Network_functions "wikilink")**: to build and calculate
-    [network topologies](https://en.wikipedia.org/wiki/Network_topology)
-    like [connect](connect "wikilink") or
-    [dijkstra](dijkstra_general "wikilink")
+-   **[[Conversion|Conversion functions]]**: to convert [[value types|value type]], round data items or use different notations
+-   **[[Classify|Classify functions]]**: to classify [quantities](https://en.wikipedia.org/wiki/Quantity) to class units 
+-   **[[Transcendental|Transcendental functions]]**: functions [transcending algebra](https://en.wikipedia.org/wiki/Transcendental_function),
+    like [[exponent]] and [[logarithm]]
+-   **[[Predicates|Predicates functions]]**: to check conditions, like [[IsDefined]] of [[IsNull]].
+-   **[[Logical|Logical functions]]**: to provide basic comparisons, returning in boolean data items like [[iif]] or [[and]]
+-   **[[Relational|Relational functions]]**: to relate data items of different domain units like [[lookup]] or [[rjoin]] or create new domain units like [[subset]] or [[unique]]
+-   **[[Rescale|Rescale functions]]**: to scale data items to new distributions
+-   **[[Constant|Constant functions]]**: to define constant values like [[pi]] or [[true]]
+-   **[[Trigonometric|Trigonometric functions]]**: operate on angles like [[sine|sin]] or [[cosine|cos]].
+-   **[[Geometric](Geometric functions]]**: geometric operations on [[points|point]], [[arcs|arc]] and/or [[polygons|polygon]]
+-   **[[Network|Network functions]]**: to build and calculate [network topologies](https://en.wikipedia.org/wiki/Network_topology) like [[connect]] or     [[dijkstra|dijkstra_general]]
 -   **[Grid](Grid_functions "wikilink")**: to calculate with [data
     items](data_item "wikilink") of [grid (two-dimensional)
     domains](Grid_Domain "wikilink"), like
