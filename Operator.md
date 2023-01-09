@@ -37,7 +37,7 @@ Use brackets to overrule the precedence rules.
 <td>0</td>
 <td>right to left</td>
 <td><B>-</B>a means -a</td>
-<td><a href="/Sub" title="wikilink">sub</a></td>
+<td>[[sub]]</a></td>
 </tr>
 <tr class="even">
 <td>#</td>
@@ -45,7 +45,7 @@ Use brackets to overrule the precedence rules.
 <td>0</td>
 <td>-</td>
 <td><B>#</B>u means number of rows of unit u</td>
-<td><a href="/nrofrows" title="wikilink">nrofrows</a></td>
+<td>[[nrofrows]]</a></td>
 </tr>
 <tr class="odd">
 <td>^</td>
@@ -53,7 +53,7 @@ Use brackets to overrule the precedence rules.
 <td>1</td>
 <td>left to right</td>
 <td>a <B>^</B> b means a to the b-th power</td>
-<td><a href="/pow" title="wikilink">pow</a></td>
+<td>[[pow]]</a></td>
 </tr>
 <tr class="even">
 <td>!</td>
@@ -61,7 +61,7 @@ Use brackets to overrule the precedence rules.
 <td>1</td>
 <td>left to right</td>
 <td>a<B>!</B>b means subitem(a, b)</td>
-<td><a href="/subitem" title="wikilink">subitem</a></td>
+<td>[[subitem]]</a></td>
 </tr>
 <tr class="odd">
 <td>[..]</td>
@@ -69,7 +69,7 @@ Use brackets to overrule the precedence rules.
 <td>1</td>
 <td>left to right</td>
 <td>a<B>[</B>b<B>]</B> means lookup(b, a) if b is a data item</td>
-<td><a href="/lookup" title="wikilink">lookup</a></td>
+<td>[[lookup]]</a></td>
 </tr>
 <tr class="even">
 <td>[..]</td>
@@ -77,7 +77,7 @@ Use brackets to overrule the precedence rules.
 <td>1</td>
 <td>left to right</td>
 <td>a<B>[</B>b<B>]</B> means value(a,b) if b is a unit</td>
-<td><a href="/value" title="wikilink">value</a></td>
+<td>[[value]]</td>
 </tr>
 <tr class="odd">
 <td>*</td>
@@ -85,7 +85,7 @@ Use brackets to overrule the precedence rules.
 <td>2</td>
 <td>left to right</td>
 <td>a <B>*</B> b means a multiplied with b</td>
-<td><a href="/mul" title="wikilink">mul</a></td>
+<td>[[mul]]</a></td>
 </tr>
 <tr class="even">
 <td>/</td>
@@ -93,7 +93,7 @@ Use brackets to overrule the precedence rules.
 <td>2</td>
 <td>left to right</td>
 <td>a <B>/</B> b means a divided by b (spaces are necessary)</td>
-<td><a href="/div" title="wikilink">div</a></td>
+<td>[[div]]</a></td>
 </tr>
 <tr class="odd">
 <td>%</td>
@@ -101,7 +101,7 @@ Use brackets to overrule the precedence rules.
 <td>2</td>
 <td>left to right</td>
 <td>a <B>%</B> b means a modulo b</td>
-<td><a href="/mod" title="wikilink">mod</a></td>
+<td>[[mod]]</td>
 </tr>
 <tr class="even">
 <td>+(binary)</td>
@@ -109,7 +109,7 @@ Use brackets to overrule the precedence rules.
 <td>3</td>
 <td>left to right</td>
 <td>a <B>+</B> b means a plus b</td>
-<td><a href="/add" title="wikilink">add</a></td>
+<td>[[add]]</td>
 </tr>
 <tr class="odd">
 <td>- (binary)</td>
@@ -117,7 +117,7 @@ Use brackets to overrule the precedence rules.
 <td>3</td>
 <td>left to right</td>
 <td>a <B>-</B> b means a minus b</td>
-<td><a href="/sub" title="wikilink">sub</a></td>
+<td>[[sub]]</a></td>
 </tr>
 <tr class="even">
 <td>==</td>
@@ -125,7 +125,7 @@ Use brackets to overrule the precedence rules.
 <td>4</td>
 <td>left to right</td>
 <td>a <B>==</B> b means a equals b</td>
-<td><a href="/eq" title="wikilink">eq</a></td>
+<td>[[eq]]</td>
 </tr>
 <tr class="odd">
 <td>!=</td>
@@ -133,7 +133,7 @@ Use brackets to overrule the precedence rules.
 <td>4</td>
 <td>left to right</td>
 <td>a <B></B>b means a not equals b</td>
-<td><a href="/not" title="wikilink">not</a></td>
+<td>[[not]]</a></td>
 </tr>
 <tr class="even">
 <td>&lt;</td>
@@ -141,7 +141,7 @@ Use brackets to overrule the precedence rules.
 <td>4</td>
 <td>left to right</td>
 <td>a <B>&lt;</B> b means a less than b</td>
-<td><a href="/lt" title="wikilink">lt</a></td>
+<td>[[lt]]</td>
 </tr>
 <tr class="odd">
 <td>&lt;=</td>
@@ -150,7 +150,7 @@ equal to</td>
 <td>4</td>
 <td>left to right</td>
 <td>a <B>&lt;=</B> b means a less than or equal to b</td>
-<td><a href="/le" title="wikilink">le</a></td>
+<td>[[le]]</td>
 </tr>
 <tr class="even">
 <td>&gt;</td>
@@ -158,7 +158,7 @@ equal to</td>
 <td>4</td>
 <td>left to right</td>
 <td>a <B>&gt;</B> b means a greater than b</td>
-<td><a href="/gt" title="wikilink">gt</a></td>
+<td>[[gt]]</td>
 </tr>
 <tr class="odd">
 <td>&gt;=</td>
@@ -167,7 +167,7 @@ equal to</td>
 <td>4</td>
 <td>left to right</td>
 <td>a <B>&gt;=</B> b means a greater than or equal to b</td>
-<td><a href="/ge" title="wikilink">ge</a></td>
+<td>[[ge]]</td>
 </tr>
 <tr class="even">
 <td>! (unary)</td>
@@ -175,7 +175,7 @@ equal to</td>
 <td>5</td>
 <td>right to left</td>
 <td><B>!</B>a means not a</td>
-<td><a href="/not" title="wikilink">not</a></td>
+<td>[[not]]</td>
 </tr>
 <tr class="odd">
 <td>&amp;&amp;</td>
@@ -183,7 +183,7 @@ equal to</td>
 <td>6</td>
 <td>left to right</td>
 <td>a <B>&amp;&amp;</B> b means a and b</td>
-<td><a href="/and" title="wikilink">and</a></td>
+<td>[[and]]</td>
 </tr>
 <tr class="even">
 <td><nowiki></td>
@@ -191,7 +191,7 @@ equal to</td>
 <td>or</td>
 <td>7</td>
 <td>left to right</td>
-<td>a '''<nowiki></td>
+<td>a <B>||</B </td>
 </tr>
 <tr class="odd">
 <td>? :</td>
@@ -199,7 +199,7 @@ equal to</td>
 <td>8</td>
 <td>right to left</td>
 <td><em>cond-expr ? then-expr : else-expr</em></td>
-<td><a href="/iif" title="wikilink">iif</a></td>
+<td>[[iif]]</td>
 </tr>
 </tbody>
 </table>
