@@ -5,6 +5,7 @@ Arithmetic [[functions|operators and functions]] are basic [mathematical](https:
 -   [[multiplication|mul]] (\*)
 -   [[divide|div]] (/)
 
+<!-- -->
 
 -   [[modulo|mod]] (%)
 -   [[power|pow]] (^)
