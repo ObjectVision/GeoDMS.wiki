@@ -16,5 +16,5 @@ parameter&lt;string&gt;  LabelFont      := 'Arial'         , 
 -   **LabelBackColor**: a data item with value type uint32 and as expression a (set) of rgb values, used to configure to background frame color around the text.
 -   **LabelSize**: a data item with value type float32 and as expression a (set) of values indicating the fontsize in pixels
 -   **LabelWorldSize**: a data item with the same values unit as the values unit of the base unit for the 
-[[coordinate system|How to configure a coordinate system "wikilink"]]. The LabelWorldSize specifies a size in e.g. meters, which is dependent on the zoom level in the map view. With this [[property]] a zoom dependent size can be configured.
+[[coordinate system|How to configure a coordinate system]]. The LabelWorldSize specifies a size in e.g. meters, which is dependent on the zoom level in the map view. With this [[property]] a zoom dependent size can be configured.
 -   **LabelFont**: a data item with value type string and as expression the font to be used.
