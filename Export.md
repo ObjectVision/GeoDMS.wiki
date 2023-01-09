@@ -26,7 +26,7 @@ export primary data to the following formats:
 
 -   Bitmap (*.TIF or *.BMP) (for data items with a [[grid domain]])). The option exports data to (default and advised) [tif format](https://nl.wikipedia.org/wiki/Tagged_image_file_format) and optional [bmp](https://en.wikipedia.org/wiki/BMP_file_format) format.
 -   Table (*.DBF with .shp and .shx where possible). This option exports data to [dbf format](https://en.wikipedia.org/wiki/DBase).
-    If the data item has as [[domain unit]] a [[vector domain]], the [[geometry]] is also exported to .shp/.shx format resulting in an
+    If the data item refers to [[vector data]], the [[geometry]] is also exported to .shp/.shx format resulting in an
     [ShapeFile](https://nl.wikipedia.org/wiki/Shapefile).
 -   [[Ascii grid]] (for data items with a [[grid domain]]). The option exports data to [Ascii
     grid](https://web.archive.org/web/20150128024528/http://docs.codehaus.org/display/GEOTOOLS/ArcInfo+ASCII+Grid+format)
