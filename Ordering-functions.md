@@ -16,25 +16,16 @@ Ordering [[functions|operators and functions]] are used to compare or order [[da
 
 <!-- -->
 
--   [argmax](argmax "wikilink") - *the order number of the argument
-    with the highest value*
--   argmax_uint16 - *a version of the [argmax](argmax "wikilink")
-    function resulting in a uint16 [data item](data_item "wikilink")*
--   argmax_uint8 - *a version of the [argmax](argmax "wikilink")
-    function resulting in a uint8 [data item](data_item "wikilink")*
--   [argmin](argmin "wikilink") - *the order number of the argument
-    with the lowest value*
--   argmin_uint16 - *a version of the [argmin](argmin "wikilink")
-    function resulting in a uint16 [data item](data_item "wikilink")*
--   argmin_uint8 - *a version of the [argmin](argmin "wikilink")
-    function resulting in a uint8 [data item](data_item "wikilink")*
--   [max_elem -](max_elem "wikilink") *the highest value of the
-    arguments*
--   [min_elem](min_elem "wikilink") - *the lowest values of the
-    arguments*
+-   [[argmax]] - *the order number of the argument with the highest value*
+-   argmax_uint16 - *a version of the [[argmax]] function resulting in a uint16 data item*
+-   argmax_uint8 - *a version of the [[argmax]] function resulting in a uint8 data item*
+-   [[argmin]] - *the order number of the argument with the lowest value*
+-   argmin_uint16 - *a version of the [[argmin]] function resulting in a uint16 data item*
+-   argmin_uint8 - *a version of the [[argmin]] function resulting in a uint8 data item*
+-   [[max_elem]] = *the highest value of the arguments*
+-   [[min_elem]] - *the lowest values of the arguments*
 
-See also: [Aggregation functions](Aggregation_functions "wikilink") for
-min and max
+See also: [[Aggregation functions]] for [[min]] and [[max]]
 
 -   [median](median "wikilink")
 
