@@ -10,36 +10,35 @@ Assume the following SQL Statement:
 
 This statement can be applied on our [[Relational model versus Semantic arrays]], resulting in the following data:
 
-[<File:Relation> select from where1.png](File:Relation_select_from_where1.png "wikilink")
+[[images/Relation_select_from_where1.png]]
 
 GeoDMS configuration (the Appartment domain unit is configured in a src container):
 
-[`unit`](unit "wikilink")<uint32>` singleAttSelection := subset(src/Appartment/Town == 'BTown')`
-`{`
-`   `[`attribute`](attribute "wikilink")<string>` Street  := src/Appartment/Street[Nr_OrgEntity];`
-`   `[`attribute`](attribute "wikilink")<uint32>` Number  := src/Appartment/Number[Nr_OrgEntity];`
-`   `[`attribute`](attribute "wikilink")<string>` ZipCode := src/Appartment/ZipCode[Nr_OrgEntity];`
-`   `[`attribute`](attribute "wikilink")<string>` Town    := src/Appartment/Town[Nr_OrgEntity];`
-`}`
+<pre>
+unit&lt;uint32&gt; singleAttSelection := subset(src/Appartment/Town == 'BTown')
+{
+   attribute&lt;string&gt; Street  := src/Appartment/Street[Nr_OrgEntity];
+   attribute&lt;uint32&gt; Number  := src/Appartment/Number[Nr_OrgEntity];
+   attribute&lt;string&gt; ZipCode := src/Appartment/ZipCode[Nr_OrgEntity];
+   attribute&lt;string&gt; Town    := src/Appartment/Town[Nr_OrgEntity];
+}
 
 ## multiple attributes selection
 
 Assume the following SQL Statement:
 
-**`Select`**` Street, Number, Zipcode, Town `**`From`**` Appartment `**`Where`**` ZipCode = 'AA6681' `**`And`**` Number = 3`
+**Select** Street, Number, Zipcode, Town **From** Appartment **Where** ZipCode = 'AA6681' **And** Number = 3
 
-This statement can be applied on our relation model, resulting in the
-following data:
+This statement can be applied on our relation model, resulting in the following data:
 
-[link=Special:FilePath/Relation_select_from_where2.png](File:Relation_select_from_where2.png "wikilink")
+[[images/Relation_select_from_where2.png]]
 
-[GeoDMS](GeoDMS "wikilink") configuration (the Appartment [domain
-unit](domain_unit "wikilink") is configured in a src container):
+GeoDMS configuration (the Appartment domain unit is configured in a src container):
 
-[`unit`](unit "wikilink")<uint32>` multipleAttSelection := subset(src/Appartment/ZipCode == 'AA6681' && src/Appartment/Number == 3)`
-`{`
-`   `[`attribute`](attribute "wikilink")<string>` Street  := src/Appartment/Street[Nr_OrgEntity];`
-`   `[`attribute`](attribute "wikilink")<uint32>` Number  := src/Appartment/Number[Nr_OrgEntity];`
-`   `[`attribute`](attribute "wikilink")<string>` ZipCode := src/Appartment/ZipCode[Nr_OrgEntity];`
-`   `[`attribute`](attribute "wikilink")<string>` Town    := src/Appartment/Town[Nr_OrgEntity];`
-`}`
+unit&lt;uint32&gt; multipleAttSelection := subset(src/Appartment/ZipCode == 'AA6681' && src/Appartment/Number == 3)
+{
+   attribute&lt;string&gt; Street  := src/Appartment/Street[Nr_OrgEntity];
+   attribute&lt;uint32&gt; Number  := src/Appartment/Number[Nr_OrgEntity];
+   attribute&lt;string&gt; ZipCode := src/Appartment/ZipCode[Nr_OrgEntity];
+   attribute&lt;string&gt; Town    := src/Appartment/Town[Nr_OrgEntity];
+}
