@@ -7,46 +7,46 @@ Conversion [[functions|operators and functions]] are used to convert [[value typ
 -   [[uint32(u)|uint32]]
 -   [[uint64(u64)|uint64]]
 -   [[int8(c)|int8]]
--   [int16(s)](int16 "wikilink")
--   [int32(i)](int32 "wikilink")
--   [int64(i64)](int64 "wikilink")
--   [float32(f)](float32 "wikilink")
--   [float64(d)](float64 "wikilink")
--   [string](string "wikilink")
--   [bool](bool "wikilink")
+-   [[int16(s)|int16]]
+-   [[int32(i)|int32]]
+-   [[int64(i64)|int64]]
+-   [[float32(f)|float32]]
+-   [[float64(d)|float64]]
+-   [[string]]
+-   [[bool]]
 
 <!-- -->
 
--   [spoint](spoint "wikilink")
--   [wpoint](wpoint "wikilink")
--   [ipoint](ipoint "wikilink")
--   [upoint](upoint "wikilink")
--   [fpoint](fpoint "wikilink")
--   [dpoint](dpoint "wikilink")
--   [spolygon](spolygon "wikilink")
--   [wpolygon](wpolygon "wikilink")
--   [ipolygon](ipolygon "wikilink")
--   [upolygon](upolygon "wikilink")
--   [fpolygon](fpolygon "wikilink")
--   [dpolygon](dpolygon "wikilink")
+-   [[spoint]]
+-   [[wpoint]]
+-   [[ipoint]]
+-   [[upoint]]
+-   [[fpoint]]
+-   [[dpoint]]
+-   [[spolygon]]
+-   [[wpolygon]]
+-   [[ipolygon]]
+-   [[upolygon]]
+-   [[fpolygon]]
+-   [[dpolygon]]
 
 <!-- -->
 
--   [round](round "wikilink")
--   [round_64](round_64 "wikilink")
--   [roundUp](roundUp "wikilink")
--   [roundUp_64](roundUp_64 "wikilink")
--   [roundDown](roundDown "wikilink")
--   [roundDown_64](roundDown_64 "wikilink")
--   [roundToZero](roundToZero "wikilink")
--   [roundToZero_64](roundToZero_64 "wikilink")
+-   [[round]]
+-   [[round_64]]
+-   [[roundUp]]
+-   [[roundUp_64]]
+-   [[roundDown]]
+-   [[roundDown_64]]
+-   [[roundToZero]]
+-   [[roundToZero_64]]
 
 <!-- -->
 
--   [value](value "wikilink")
--   [convert](convert "wikilink")
+-   [[value]]
+-   [[convert]]
 
 <!-- -->
 
--   [rgb](rgb "wikilink")
--   [AsHex](AsHex "wikilink")
+-   [[rgb]]
+-   [[AsHex]]
