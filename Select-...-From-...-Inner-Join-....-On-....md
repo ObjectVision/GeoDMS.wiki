@@ -2,8 +2,9 @@ Joins relate tables/views to combine data from multiple tables/views in a new vi
  [[relation model|Relational_model_versus_Semantic_arrays]] would be to relate building information to the appartments that are related to these buildings, see the following SQL statement:
 
 <pre>
-<B>Select</B> Appartment.Id, Appartment.Street, Appartment.Number, Appartment.ZipCode, Appartment.Town, Building.ConstructionYear, Building.Footprint<BR>
-<B>From</B>  Building <BR> 
+<B>Select</B> Appartment.Id, Appartment.Street, Appartment.Number, Appartment.ZipCode
+            , Appartment.Town, Building.ConstructionYear, Building.Footprint
+<B>From</B>  Building
 <B>Inner Join On</B> Appartment.Id = AppartmentBuildingRelation.AppartmentId <BR>
 </pre>
 
