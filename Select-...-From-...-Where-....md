@@ -6,7 +6,7 @@ In the GeoDMS first a new [[domain unit]] needs to be configured with the e.g. t
 
 Assume the following SQL Statement:
 
-**Select** Street, Number, Zipcode, Town ** From ** Appartment ** Where ** Town = 'BTown'`
+**Select** Street, Number, Zipcode, Town **From** Appartment **Where** Town = 'BTown'`
 
 This statement can be applied on our [[Relational model versus Semantic arrays]], resulting in the following data:
 
