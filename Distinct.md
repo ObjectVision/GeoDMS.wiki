@@ -1,4 +1,4 @@
-The *Select Distinct ... From ...* [DML](DML "wikilink") statement is used to select unique occurrences of one or more [attributes](attribute "wikilink") from a table.
+The *Select Distinct ... From ...* [[DML]] statement is used to select unique occurrences of one or more [[attributes|attribute]] from a table.
 
 ## single attribute selection
 
