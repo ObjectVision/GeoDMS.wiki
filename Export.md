@@ -21,7 +21,7 @@ Primary data can be exported to files in two ways:
 
 1) By configuring a [[StorageManager]] to data items referring to calculation results, see topic: [[Data source]].
 
-2) By using the [[GUI|GeoDMS_GUI]] (see paragraph 15.3 of the User Guide). In the tree view a pop up menu option is available for each data item to
+2) By using the [[GUI|GeoDMS GUI]] (see paragraph 15.3 of the User Guide). In the tree view a pop up menu option is available for each data item to
 export primary data to the following formats:
 
 -   Bitmap (*.TIF or *.BMP) (for data items with a [[grid domain]])). The option exports data to (default and advised) [tif format](https://nl.wikipedia.org/wiki/Tagged_image_file_format) and optional [bmp](https://en.wikipedia.org/wiki/BMP_file_format) format.
