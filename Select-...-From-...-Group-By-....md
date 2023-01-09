@@ -1,4 +1,4 @@
-The *Select ... From ... Group By* [[DML]] statement is used to aggregate fields to a new [domain unit].
+The *Select ... From ... Group By* [[DML]] statement is used to aggregate fields to a new [[domain unit]].
 
 Assume the following SQL Statement:
 
