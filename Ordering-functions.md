@@ -6,16 +6,13 @@ Ordering [[functions|operators and functions]] are used to compare or order [[da
 -   [[less than|lt]] (\<)
 -   [[less than or left side has null values|lt_or_lhs_null]]
 -   [[less than or equals to|le]] (\<=)
--   [[less than or equals to or left side has null
-    values](le_or_lhs_nul "wikilink")
--   [greater than](gt "wikilink") (>)
--   [greater than or right side has null
-    values](gt_or_rhs_null "wikilink")
--   [greater than or equals to](ge "wikilink") (>=)
--   [greater than or equal to or right side has null
-    values](ge_or_rhs_null "wikilink")
--   [not equals](ne "wikilink") (\<\>)
--   [not equals or one side has null values](ne_or_one_null "wikilink")
+-   [[less than or equals to or left side has null values|le_or_lhs_nul]]
+-   [[greater than|gt]] (>)
+-   [[greater than or right side has null values|gt_or_rhs_null]]
+-   [[greater than or equals to|ge]] (>=)
+-   [[greater than or equal to or right side has null values|ge_or_rhs_null]]
+-   [[not equals|ne]] (\<\>)
+-   [[not equals or one side has null values|ne_or_one_null]]
 
 <!-- -->
 
