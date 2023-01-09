@@ -58,7 +58,7 @@ More complex Group By Statements in the GeoDMS are configured in multiple steps 
 
 1. Define the **WHERE** Clause with a [[subset]] function on the source domain.
 
-2. Define the **GROUP BY** [[relation|Relation functions]] / [aggregation|Aggregation functions]] on the subset domain of step 1 towards the aggregated  domain (see above).
+2. Define the **GROUP BY** relation / [[aggregation|Aggregation functions]] on the subset domain of step 1 towards the aggregated  domain (see above).
 
 3. Define the **HAVING** Clause with a subset on the aggregated domain. This is done in a similar way as the WHERE clause selection, only on the aggregated domain.
 
