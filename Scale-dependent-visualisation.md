@@ -4,12 +4,12 @@ The MinPixSize and MaxPixSize [[subitem]] [[parameters|parameter]] for the [[dom
 
 ## Example
 <pre>
-unit<uint32> house
+unit&lt;uint32&gt; house
 :   StorageName = "%SourceDataDir%/house.csv"
 ,   StorageType = "gdal.vect"
 {
-   parameter<float32> ZoomInLimit  :=   0.00025f, DialogType = "<B>MinPixSize</B>";
-   parameter<float32> ZoomOutLimit := 200.0f    , DialogType = "<B>MaxPixSize</B>";
+   parameter&lt;float32&gt; ZoomInLimit  :=   0.00025f, DialogType = "<B>MinPixSize</B>";
+   parameter&lt;float32&gt; ZoomOutLimit := 200.0f    , DialogType = "<B>MaxPixSize</B>";
 }
 </pre>
 
