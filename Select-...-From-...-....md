@@ -11,7 +11,7 @@ resulting in the following data:
 
 [[images/Relation_join_cross.png]]
 
-The first 5 [[attributes|attribute]] result from the Apartment table, the last 2 [[attribute|attributes]] from the Building table.
+The first 5 [[attributes|attribute]] result from the Apartment table, the last 2 attributes from the Building table.
 
 ## GeoDMS 
 The resulting domain unit in the GeoDMS of an cross join SQL statement can be configured with the combine function, see the example:
