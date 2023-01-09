@@ -1,4 +1,4 @@
-*[Arithmetic functions](Arithmetic_functions "wikilink") addition (+)*
+*[[Arithmetic functions]] addition (+)*
 
 ## syntax
 
@@ -7,34 +7,28 @@
 
 ## definition
 
-add(*a, b, ...*) or *a* + *b* + ... results in the element-by-element
-[**addition**](http://en.wikipedia.org/wiki/Addition) of corresponding
-values of the [data items](data_item "wikilink"): *a*, *b*, ... ..
+add(*a, b, ...*) or *a* + *b* + ... results in the element-by-element [**addition**](http://en.wikipedia.org/wiki/Addition) of corresponding values of the [[data items|data item]]: *a*, *b*, ... .. 
+
 add_list is a synonym for add.*
 *
 
 ## applies to
 
-[Data items](data_item "wikilink") with Numeric, Point, or String
-[value type](Value_Type "wikilink")
+Data items with Numeric, Point, or String [[value type]].
 
 ## conditions
 
-1.  [Domain units](Domain_unit "wikilink") of the
-    [arguments](argument "wikilink") must match or be
-    [void](void "wikilink")
-    <span style="line-height: 20px">([literals](http://en.wikipedia.org/wiki/Literal_(computer_programming))
-    or [parameters](parameter "wikilink") can be added to [data
-    items](data_item "wikilink") of any
-    [domain](domain_unit "wikilink")).
-2.  [Arguments](argument "wikilink") must have matching:
-    -   [value type](Value_Type "wikilink")
-    -   [metric](metric "wikilink")
+1.  [[Domain units|domain_unit]] of the [[arguments|argument must match or be [[void]]<span style="line-height: 20px">([literals](http://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter] can be added to data items of any domain.
+2.  Arguments must have matching:
+    -   value type
+    -   metric
 
 ## example
 
-1. _[attribute](attribute "wikilink")&lt;float32&gt; addABC (ADomain) := **add(**A, B, C**)**;_
-1. _[attribute](attribute "wikilink")&lt;float32&gt; addABC (ADomain) := A **+** B **+** C;_
+<pre>
+attribute&lt;float32&gt; addABC (ADomain) := <B>add(</B>A, B, C<B>)</B>;
+attribute&lt;float32&gt; addABC (ADomain) := A <B>+</B>B <B>+</B> C;
+</pre>
 
 | A   | B    | C   | **addABC**|
 |-----|------|-----|-----------|
@@ -48,5 +42,5 @@ add_list is a synonym for add.*
 
 ## see also
 
--   [string concatenation](concatenation_(+) "wikilink")
--   [add polygon](Add_(union) "wikilink")
+-   [[string concatenation|concatenation (+)]]
+-   [[add polygon|(Add (union)]]
