@@ -28,7 +28,7 @@ Use brackets to overrule the precedence rules.
 <td><p>plus</p></td>
 <td><p>0</p></td>
 <td><p>right to left</p></td>
-<td><p><strong>+</strong>a means a</p></td>
+<td><p><B>+</B>a means a</p></td>
 <td></td>
 </tr>
 <tr class="odd">
