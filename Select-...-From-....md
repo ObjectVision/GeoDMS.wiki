@@ -22,6 +22,7 @@ container result
 
 *example 2:*
 
+<pre>
 unit<uint32> resultdomain := src/Appartment
 {
    attribute&lt;string&gt; Street  := src/Appartment/Street;
@@ -29,6 +30,7 @@ unit<uint32> resultdomain := src/Appartment
    attribute&lt;string&gt; ZipCode := src/Appartment/ZipCode;
    attribute&lt;string&gt; Town    := src/Appartment/Town;
  }
+</pre>
 
 In the first example a result container is configured. The [[subitems|subitem]] are the fields to be selected. As the resulting items are identical to the source items, the simple equal to (=) operator is used in the [[expressions|expression]]. The domain units of the resulting items are not their parent items, therefore they need to be configured explicitly.
 
