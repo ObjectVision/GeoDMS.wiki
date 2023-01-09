@@ -1,40 +1,31 @@
-The *Select Distinct ... From ...* [DML](DML "wikilink") statement is
-used to select unique occurrences of one or more
-[attributes](attribute "wikilink") from a table.
+The *Select Distinct ... From ...* [DML](DML "wikilink") statement is used to select unique occurrences of one or more [attributes](attribute "wikilink") from a table.
 
 ## single attribute selection
 
 Assume the following SQL Statement:
 
-**`Select`**` `**`Distinct`**` Town `**`From`**` Appartment`
+**Select Distinct** Town **From** Appartment
 
-This statement can be applied on our [relation
-model](http://wiki.objectvision.nl/index.php/Relational_model_versus_Semantic_arrays),
-resulting in the following data:
+This statement can be applied on our [relation model](http://wiki.objectvision.nl/index.php/Relational_model_versus_Semantic_arrays), resulting in the following data:
 
-[link=Special:FilePath/Relation_select_distinct_from.png](File:Relation_select_distinct_from.png "wikilink")
+[[images/Relation_select_distinct_from.png]]
 
-For a SQL Distinct statement in the GeoDMS a new [domain
-unit](domain_unit "wikilink") needs to be configured with the
-[unique](unique "wikilink") function. This function generates a
-[subitem](subitem "wikilink") called Values, containing the unique
-occurrences of it's [argument](argument "wikilink"), in alphabetic
-order.
+For a SQL Distinct statement in the GeoDMS a new [[domain unit]] needs to be configured with the [[unique]] function. This function generates a [[subitem]] called Values, containing the unique occurrences of it's [[argument]], in alphabetic order.
 
-[GeoDMS](GeoDMS "wikilink") configuration (the Appartment [domain
-unit](domain_unit "wikilink") is configured in a src container):
+GeoDMS configuration (the Appartment domain unit is configured in a src container):
 
-[`unit`](unit "wikilink")<uint32>` Town := unique(src/Appartment/Town);   `
+<pre>
+unit&lt;uint32&gt; Town := unique(src/Appartment/Town);
+</pre>
 
 ## multiple attributes selection
 
 Assume the following SQL Statement:
 
-**`Select`**` `**`Distinct`**` Town, ZipCode `**`From`**` Appartment`
+**Select Distinct** Town, ZipCode ** From ** Appartment
 
-The [GeoDMS](GeoDMS "wikilink") [unique](unique "wikilink") function
-does not support multiple [arguments](argument "wikilink"). Therefore
-concatenate the Town and ZipCode [attributes](attribute "wikilink"),
-see the example:
+The GeoDMS [[unique]] function does not support multiple [[arguments|argument]]. Therefore concatenate the Town and ZipCode attributes, see the example:
 
-[`unit`](unit "wikilink")<uint32>` TownZipCode := unique(src/Appartment/Town + '_' + src/Appartment/ZipCode);`
+<pre>
+unit<uint32> TownZipCode := unique(src/Appartment/Town + '_' + src/Appartment/ZipCode);
+</pre>
