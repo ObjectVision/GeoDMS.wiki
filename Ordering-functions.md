@@ -1,7 +1,7 @@
 Ordering [[functions|operators and functions]] are used to compare or order [[data items|data item]]:
 
 -   [[equals|eq]] (==)
--   [equals or both values null](eq_or_both_null "wikilink")
+-   [[equals or both values null]]
 -   [float_isNearby](float_isNearby "wikilink")
 -   [less than](lt "wikilink") (\<)
 -   [less than or left side has null values](lt_or_lhs_null "wikilink")
