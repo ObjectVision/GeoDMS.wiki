@@ -14,9 +14,9 @@ Arithmetic [[functions|operators and functions]] are basic [mathematical](https:
 
 <!-- -->
 
--   [square number](sqr "wikilink") (a<sup>2</sup>)
--   [square root](sqrt "wikilink") (√a)
+-   [[square number|sqr]] (a<sup>2</sup>)
+-   [[square root|sqrt]] (√a)
 
 <!-- -->
 
--   [cumulate](cumulate "wikilink")
+-   [[cumulate]]
