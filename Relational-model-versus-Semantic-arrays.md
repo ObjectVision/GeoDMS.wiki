@@ -1,5 +1,3 @@
-## introduction
-
 To structure data, different [data models](https://en.wikipedia.org/wiki/Data_model) are used. As the GeoDMS works with geographic data, [geographic
 data models](https://en.wikipedia.org/wiki/Data_model#Geographic_data_model) are relevant to structure this type of data, see topic [[Geography]].
 
