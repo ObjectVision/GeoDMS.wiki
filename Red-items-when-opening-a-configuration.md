@@ -1,4 +1,4 @@
-[[images/geodms_know_issue_missing_data.png]]
+[[images/Geodms_know_issue_missing_data.png]]
 
 When opening a project, it can occur that source data can not be read. Items become red and errors are generated.
 
@@ -8,7 +8,7 @@ This usually indicates the [[placeholder|Folders and Placeholders]] [[SourceData
 
 Open the Options dialog with the Tools \> Options menu item in the [[GeoDMS GUI]]. Activate the Advanced tab.
 
-[[images/geodms_options_general.png]]
+[[images/Geodms_options_general.png]]
 
 The SourceDataDir control indicates to which folder on your local machine the SourceDataDir placeholder refers. There are two options to solve the issue:
 
