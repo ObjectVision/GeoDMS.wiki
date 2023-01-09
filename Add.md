@@ -43,4 +43,4 @@ attribute&lt;float32&gt; addABC (ADomain) := A <B>+</B> B <B>+</B> C;
 ## see also
 
 -   [[string concatenation|concatenation (+)]]
--   [[add polygon|(Add_(union)]]
+-   [[add polygon|Add (union)]]
