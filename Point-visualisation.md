@@ -1,4 +1,4 @@
-## available [[visualisation style] [[subitems|subitem]] for [[point]] data
+## available [[visualisation styles|visualisation style]] [[subitems|subitem]] for [[point]] data
 
 <pre>
 parameter&lt;uint32&gt;  SymbolColor      := rgb(255,0,0)  , DialogType = "<B>SymbolColor</B>";
