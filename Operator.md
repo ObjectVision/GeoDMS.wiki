@@ -198,7 +198,7 @@ equal to</td>
 <td>then else (in an iif expression)</td>
 <td>8</td>
 <td>right to left</td>
-<td><em>cond-expr ? then-expr : else-expr</em></td>
+<td><em>cond-expr ? <BR> then-expr : <BR> else-expr</em></td>
 <td>[[iif]]</td>
 </tr>
 </tbody>
