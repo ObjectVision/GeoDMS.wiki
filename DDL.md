@@ -11,7 +11,7 @@ The GeoDMS modelling language is a functional programming language. In projects 
 
 In SQL Create Table statements are used to define new tables. The Create Table statement for the Building entity in our example (see next figure):
 
-[[images/Relation_example_building.png]
+[[images/Relation_example_building.png]]
 
 looks like this:
 
