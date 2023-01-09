@@ -4,7 +4,7 @@ A cross join can be defined as an Inner join without join condition. The followi
 
 
 **Select** Apartment.Id, Apartment.Street, Apartment.Number, Apartment.ZipCode
-         , Apartment.Town, Building.ConstructionYear, Building.Footprint 
+         , Apartment.Town, Building.ConstructionYear, Building.Footprint<BR> 
 **From** Apartment, Building 
 
 resulting in the following data:
