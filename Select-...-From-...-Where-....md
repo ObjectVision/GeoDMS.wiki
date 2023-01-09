@@ -22,6 +22,7 @@ unit&lt;uint32&gt; singleAttSelection := subset(src/Appartment/Town == 'BTo
    attribute&lt;string&gt; ZipCode := src/Appartment/ZipCode[Nr_OrgEntity];
    attribute&lt;string&gt; Town    := src/Appartment/Town[Nr_OrgEntity];
 }
+</pre>
 
 ## multiple attributes selection
 
@@ -35,6 +36,7 @@ This statement can be applied on our relation model, resulting in the following 
 
 GeoDMS configuration (the Appartment domain unit is configured in a src container):
 
+<pre>
 unit&lt;uint32&gt; multipleAttSelection := subset(src/Appartment/ZipCode == 'AA6681' && src/Appartment/Number == 3)
 {
    attribute&lt;string&gt; Street  := src/Appartment/Street[Nr_OrgEntity];
@@ -42,3 +44,4 @@ unit&lt;uint32&gt; multipleAttSelection := subset(src/Appartment/ZipCode ==�
    attribute&lt;string&gt; ZipCode := src/Appartment/ZipCode[Nr_OrgEntity];
    attribute&lt;string&gt; Town    := src/Appartment/Town[Nr_OrgEntity];
 }
+</pre>
