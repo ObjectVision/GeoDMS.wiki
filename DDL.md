@@ -56,8 +56,10 @@ The presented configuration structure with primary data configured between squar
 unit&lt;uint32> Building: NrOfRows = 4
 {
     attribute&lt;string&gt;      id               := data/element/values[value(id(.) * data/nrAttr, data/element)];
-    attribute&lt;units/year&gt;  ConstructionYear := value(data/element/values[value(id(.) * data/nrAttr + 1, data/element)], units/year);
-    attribute&lt;units/m2&gt;    Footprint        := value(data/element/values[value(id(.) * data/nrAttr + 2, data/element)], units/m2);
+    attribute&lt;units/year&gt;  ConstructionYear := 
+       value(data/element/values[value(id(.) * data/nrAttr + 1, data/element)], units/year);
+    attribute&lt;units/m2&gt;    Footprint        := 
+       value(data/element/values[value(id(.) * data/nrAttr + 2, data/element)], units/m2);
     container data
     {
         parameter&lt;uint32&gt; nrAttr := 3;
