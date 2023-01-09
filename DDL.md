@@ -65,8 +65,8 @@ unit&lt;uint32> Building: NrOfRows = 4
         parameter&lt;uint32&gt; nrAttr := 3;
         unit&lt;uint32&gt; element := Range(uint32, 0, nrAttr * #Building)
         {
-           attribute<string> values: [
-           <I>//    id  , ConstructionYear, Footprint </I>                
+           attribute<string> values: [<I>
+              //    id  , ConstructionYear, Footprint </I>                
                'bui001' , '2010' ,'100'
               ,'bui002' , '2012' ,'300'
               ,'bui003' , '2015' ,'250'
