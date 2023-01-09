@@ -1,16 +1,12 @@
-Conversion [functions](Operators_and_functions "wikilink") are used to
-convert [value types](value_type "wikilink"), round [data
-items](data_item "wikilink") or use different notations (examples how
-to convert coordinates can be found
-[here](Coordinate_conversions "wikilink"))
+Conversion [[functions|operators and functions]] are used to convert [[value types|value type]], round [[data items|data item]] or use different notations (examples how to convert coordinates can be found [[here|coordinate conversions]].
 
--   [uint2(u2)](uint2 "wikilink")
--   [uint4(u4)](uint4 "wikilink")
--   [uint8(b)](uint8 "wikilink")
--   [uint16(w)](uint16 "wikilink")
--   [uint32(u)](uint32 "wikilink")
--   [uint64(u64)](uint64 "wikilink")
--   [int8(c)](int8 "wikilink")
+-   [[uint2(u2)|uint2]]
+-   [[uint4(u4)]uint4]]
+-   [[uint8(b)|uint8]]
+-   [[uint16(w)|uint16]]
+-   [[uint32(u)|uint32]]
+-   [[uint64(u64)|uint64]]
+-   [[int8(c)]int8]]
 -   [int16(s)](int16 "wikilink")
 -   [int32(i)](int32 "wikilink")
 -   [int64(i64)](int64 "wikilink")
