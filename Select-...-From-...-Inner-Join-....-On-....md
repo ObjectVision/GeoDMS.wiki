@@ -3,7 +3,7 @@ Joins relate tables/views to combine data from multiple tables/views in a new vi
 
 <pre>
 <B>Select</B> Appartment.Id, Appartment.Street, Appartment.Number, Appartment.ZipCode
-            , Appartment.Town, Building.ConstructionYear, Building.Footprint
+     , Appartment.Town, Building.ConstructionYear, Building.Footprint
 <B>From</B>  Building
 <B>Inner Join On</B> Appartment.Id = AppartmentBuildingRelation.AppartmentId <BR>
 </pre>
