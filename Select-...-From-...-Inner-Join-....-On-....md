@@ -1,9 +1,9 @@
 Joins relate tables/views to combine data from multiple tables/views in a new view, based on a [JOIN](https://en.wikipedia.org/wiki/Join_(SQL)) condition. A typical [inner join](https://en.wikipedia.org/wiki/Join_(SQL)#Inner_join) in our
  [[relation model|Relational_model_versus_Semantic_arrays]] would be to relate building information to the appartments that are related to these buildings, see the following SQL statement:
 
-**Select** Appartment.Id, Appartment.Street, Appartment.Number, Appartment.ZipCode, Appartment.Town, Building.ConstructionYear, Building.Footprint
-**From**  Building 
-**Inner Join** (Appartment Inner Join AppartmentBuildingRelation **On** Appartment.Id = AppartmentBuildingRelation.AppartmentId) 
+**Select** Appartment.Id, Appartment.Street, Appartment.Number, Appartment.ZipCode, Appartment.Town, Building.ConstructionYear, Building.Footprint<BR>
+**From**  Building<BR> 
+**Inner Join** (Appartment Inner Join AppartmentBuildingRelation **On** Appartment.Id = AppartmentBuildingRelation.AppartmentId)<BR>
 **On** Building.Id = AppartmentBuildingRelation.BuildingId;
 
 resulting in the following data:
