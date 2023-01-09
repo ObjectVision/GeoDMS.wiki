@@ -16,190 +16,190 @@ Use brackets to overrule the precedence rules.
 <table>
 <tbody>
 <tr class="odd">
-<td><p><strong>Operator</strong></p></td>
-<td><p><strong>Name</strong></p></td>
-<td><p><strong>Order Precedence</strong></p></td>
-<td><p><strong>Associativity</strong></p></td>
-<td><p><strong>Description</strong></p></td>
-<td><p><strong>Equivalent Function</strong></p></td>
+<td><strong>Operator</strong></td>
+<td><strong>Name</strong></td>
+<td><strong>Order Precedence</strong></td>
+<td><strong>Associativity</strong></td>
+<td><strong>Description</strong></td>
+<td><strong>Equivalent Function</strong></td>
 </tr>
 <tr class="even">
-<td><p>+ (unary)</p></td>
-<td><p>plus</p></td>
-<td><p>0</p></td>
-<td><p>right to left</p></td>
-<td><p><B>+</B>a means a</p></td>
+<td>+ (unary)</td>
+<td>plus</td>
+<td>0</td>
+<td>right to left</td>
+<td><B>+</B>a means a</td>
 <td></td>
 </tr>
 <tr class="odd">
-<td><p>- (unary)</p></td>
-<td><p>minus</p></td>
-<td><p>0</p></td>
-<td><p>right to left</p></td>
-<td><p><strong>-</strong>a means -a</p></td>
-<td><p><a href="/Sub" title="wikilink">sub</a></p></td>
+<td>- (unary)</td>
+<td>minus</td>
+<td>0</td>
+<td>right to left</td>
+<td><strong>-</strong>a means -a</td>
+<td><a href="/Sub" title="wikilink">sub</a></td>
 </tr>
 <tr class="even">
-<td><p>#</p></td>
-<td><p>nrofrows</p></td>
-<td><p>0</p></td>
-<td><p>-</p></td>
-<td><p><strong>#</strong>u means number of rows of unit u</p></td>
-<td><p><a href="/nrofrows" title="wikilink">nrofrows</a></p></td>
+<td>#</td>
+<td>nrofrows</td>
+<td>0</td>
+<td>-</td>
+<td><strong>#</strong>u means number of rows of unit u</td>
+<td><a href="/nrofrows" title="wikilink">nrofrows</a></td>
 </tr>
 <tr class="odd">
-<td><p>^</p></td>
-<td><p>power</p></td>
-<td><p>1</p></td>
-<td><p>left to right</p></td>
-<td><p>a <strong>^</strong> b means a to the b-th power</p></td>
-<td><p><a href="/pow" title="wikilink">pow</a></p></td>
+<td>^</td>
+<td>power</td>
+<td>1</td>
+<td>left to right</td>
+<td>a <strong>^</strong> b means a to the b-th power</td>
+<td><a href="/pow" title="wikilink">pow</a></td>
 </tr>
 <tr class="even">
-<td><p>!</p></td>
-<td><p>subitem</p></td>
-<td><p>1</p></td>
-<td><p>left to right</p></td>
-<td><p>a<strong>!</strong>b means subitem(a, b)</p></td>
-<td><p><a href="/subitem" title="wikilink">subitem</a></p></td>
+<td>!</td>
+<td>subitem</td>
+<td>1</td>
+<td>left to right</td>
+<td>a<strong>!</strong>b means subitem(a, b)</td>
+<td><a href="/subitem" title="wikilink">subitem</a></td>
 </tr>
 <tr class="odd">
-<td><p>[..]</p></td>
-<td><p>array access</p></td>
-<td><p>1</p></td>
-<td><p>left to right</p></td>
-<td><p>a<strong>[</strong>b<strong>]</strong> means lookup(b, a) if b is a data item</p></td>
-<td><p><a href="/lookup" title="wikilink">lookup</a></p></td>
+<td>[..]</td>
+<td>array access</td>
+<td>1</td>
+<td>left to right</td>
+<td>a<strong>[</strong>b<strong>]</strong> means lookup(b, a) if b is a data item</td>
+<td><a href="/lookup" title="wikilink">lookup</a></td>
 </tr>
 <tr class="even">
-<td><p>[..]</p></td>
-<td><p>value</p></td>
-<td><p>1</p></td>
-<td><p>left to right</p></td>
-<td><p>a<strong>[</strong>b<strong>]</strong> means value(a,b) if b is a unit</p></td>
-<td><p><a href="/value" title="wikilink">value</a></p></td>
+<td>[..]</td>
+<td>value</td>
+<td>1</td>
+<td>left to right</td>
+<td>a<strong>[</strong>b<strong>]</strong> means value(a,b) if b is a unit</td>
+<td><a href="/value" title="wikilink">value</a></td>
 </tr>
 <tr class="odd">
-<td><p>*</p></td>
-<td><p>multiply</p></td>
-<td><p>2</p></td>
-<td><p>left to right</p></td>
-<td><p>a <strong>*</strong> b means a multiplied with b</p></td>
-<td><p><a href="/mul" title="wikilink">mul</a></p></td>
+<td>*</td>
+<td>multiply</td>
+<td>2</td>
+<td>left to right</td>
+<td>a <strong>*</strong> b means a multiplied with b</td>
+<td><a href="/mul" title="wikilink">mul</a></td>
 </tr>
 <tr class="even">
-<td><p>/</p></td>
-<td><p>divide</p></td>
-<td><p>2</p></td>
-<td><p>left to right</p></td>
-<td><p>a <strong>/</strong> b means a divided by b (spaces are necessary)</p></td>
-<td><p><a href="/div" title="wikilink">div</a></p></td>
+<td>/</td>
+<td>divide</td>
+<td>2</td>
+<td>left to right</td>
+<td>a <strong>/</strong> b means a divided by b (spaces are necessary)</td>
+<td><a href="/div" title="wikilink">div</a></td>
 </tr>
 <tr class="odd">
-<td><p>%</p></td>
-<td><p>modulo</p></td>
-<td><p>2</p></td>
-<td><p>left to right</p></td>
-<td><p>a <strong>%</strong> b means a modulo b</p></td>
-<td><p><a href="/mod" title="wikilink">mod</a></p></td>
+<td>%</td>
+<td>modulo</td>
+<td>2</td>
+<td>left to right</td>
+<td>a <strong>%</strong> b means a modulo b</td>
+<td><a href="/mod" title="wikilink">mod</a></td>
 </tr>
 <tr class="even">
-<td><p>+(binary)</p></td>
-<td><p>plus</p></td>
-<td><p>3</p></td>
-<td><p>left to right</p></td>
-<td><p>a <strong>+</strong> b means a plus b</p></td>
-<td><p><a href="/add" title="wikilink">add</a></p></td>
+<td>+(binary)</td>
+<td>plus</td>
+<td>3</td>
+<td>left to right</td>
+<td>a <strong>+</strong> b means a plus b</td>
+<td><a href="/add" title="wikilink">add</a></td>
 </tr>
 <tr class="odd">
-<td><p>- (binary)</p></td>
-<td><p>minus</p></td>
-<td><p>3</p></td>
-<td><p>left to right</p></td>
-<td><p>a <strong>-</strong> b means a minus b</p></td>
-<td><p><a href="/sub" title="wikilink">sub</a></p></td>
+<td>- (binary)</td>
+<td>minus</td>
+<td>3</td>
+<td>left to right</td>
+<td>a <strong>-</strong> b means a minus b</td>
+<td><a href="/sub" title="wikilink">sub</a></td>
 </tr>
 <tr class="even">
-<td><p>==</p></td>
-<td><p>equal to</p></td>
-<td><p>4</p></td>
-<td><p>left to right</p></td>
-<td><p>a <strong>==</strong> b means a equals b</p></td>
-<td><p><a href="/eq" title="wikilink">eq</a></p></td>
+<td>==</td>
+<td>equal to</td>
+<td>4</td>
+<td>left to right</td>
+<td>a <strong>==</strong> b means a equals b</td>
+<td><a href="/eq" title="wikilink">eq</a></td>
 </tr>
 <tr class="odd">
-<td><p>!=</p></td>
-<td><p>not equal to</p></td>
-<td><p>4</p></td>
-<td><p>left to right</p></td>
-<td><p>a <strong></strong>b means a not equals b</p></td>
-<td><p><a href="/not" title="wikilink">not</a></p></td>
+<td>!=</td>
+<td>not equal to</td>
+<td>4</td>
+<td>left to right</td>
+<td>a <strong></strong>b means a not equals b</td>
+<td><a href="/not" title="wikilink">not</a></td>
 </tr>
 <tr class="even">
-<td><p>&lt;</p></td>
-<td><p>less than</p></td>
-<td><p>4</p></td>
-<td><p>left to right</p></td>
-<td><p>a <strong>&lt;</strong> b means a less than b</p></td>
-<td><p><a href="/lt" title="wikilink">lt</a></p></td>
+<td>&lt;</td>
+<td>less than</td>
+<td>4</td>
+<td>left to right</td>
+<td>a <strong>&lt;</strong> b means a less than b</td>
+<td><a href="/lt" title="wikilink">lt</a></td>
 </tr>
 <tr class="odd">
-<td><p>&lt;=</p></td>
-<td><p>less than or<br />
-equal to</p></td>
-<td><p>4</p></td>
-<td><p>left to right</p></td>
-<td><p>a <strong>&lt;=</strong> b means a less than or equal to b</p></td>
-<td><p><a href="/le" title="wikilink">le</a></p></td>
+<td>&lt;=</td>
+<td>less than or<br />
+equal to</td>
+<td>4</td>
+<td>left to right</td>
+<td>a <strong>&lt;=</strong> b means a less than or equal to b</td>
+<td><a href="/le" title="wikilink">le</a></td>
 </tr>
 <tr class="even">
-<td><p>&gt;</p></td>
-<td><p>greater than</p></td>
-<td><p>4</p></td>
-<td><p>left to right</p></td>
-<td><p>a <strong>&gt;</strong> b means a greater than b</p></td>
-<td><p><a href="/gt" title="wikilink">gt</a></p></td>
+<td>&gt;</td>
+<td>greater than</td>
+<td>4</td>
+<td>left to right</td>
+<td>a <strong>&gt;</strong> b means a greater than b</td>
+<td><a href="/gt" title="wikilink">gt</a></td>
 </tr>
 <tr class="odd">
-<td><p>&gt;=</p></td>
-<td><p>greater than or<br />
-equal to</p></td>
-<td><p>4</p></td>
-<td><p>left to right</p></td>
-<td><p>a <strong>&gt;=</strong> b means a greater than or equal to b</p></td>
-<td><p><a href="/ge" title="wikilink">ge</a></p></td>
+<td>&gt;=</td>
+<td>greater than or<br />
+equal to</td>
+<td>4</td>
+<td>left to right</td>
+<td>a <strong>&gt;=</strong> b means a greater than or equal to b</td>
+<td><a href="/ge" title="wikilink">ge</a></td>
 </tr>
 <tr class="even">
-<td><p>! (unary)</p></td>
-<td><p>not</p></td>
-<td><p>5</p></td>
-<td><p>right to left</p></td>
-<td><p><strong>!</strong>a means not a</p></td>
-<td><p><a href="/not" title="wikilink">not</a></p></td>
+<td>! (unary)</td>
+<td>not</td>
+<td>5</td>
+<td>right to left</td>
+<td><strong>!</strong>a means not a</td>
+<td><a href="/not" title="wikilink">not</a></td>
 </tr>
 <tr class="odd">
-<td><p>&amp;&amp;</p></td>
-<td><p>and</p></td>
-<td><p>6</p></td>
-<td><p>left to right</p></td>
-<td><p>a <strong>&amp;&amp;</strong> b means a and b</p></td>
-<td><p><a href="/and" title="wikilink">and</a></p></td>
+<td>&amp;&amp;</td>
+<td>and</td>
+<td>6</td>
+<td>left to right</td>
+<td>a <strong>&amp;&amp;</strong> b means a and b</td>
+<td><a href="/and" title="wikilink">and</a></td>
 </tr>
 <tr class="even">
-<td><p><nowiki></p></td>
-<td><p></nowiki></p></td>
-<td><p>or</p></td>
-<td><p>7</p></td>
-<td><p>left to right</p></td>
-<td><p>a '''<nowiki></p></td>
+<td><nowiki></td>
+<td></nowiki></td>
+<td>or</td>
+<td>7</td>
+<td>left to right</td>
+<td>a '''<nowiki></td>
 </tr>
 <tr class="odd">
-<td><p>? :</p></td>
-<td><p>then else (in an iif expression)</p></td>
-<td><p>8</p></td>
-<td><p>right to left</p></td>
-<td><p><em>cond-expr ? then-expr : else-expr</em></p></td>
-<td><p><a href="/iif" title="wikilink">iif</a></p></td>
+<td>? :</td>
+<td>then else (in an iif expression)</td>
+<td>8</td>
+<td>right to left</td>
+<td><em>cond-expr ? then-expr : else-expr</em></td>
+<td><a href="/iif" title="wikilink">iif</a></td>
 </tr>
 </tbody>
 </table>
