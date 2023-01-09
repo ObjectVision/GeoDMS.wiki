@@ -10,7 +10,7 @@ The following SQL Statement relates the ZipCode information to all Appartments:
 <B>Select</B> Appartment.Id, Appartment.Street, Appartment.Number, Appartment.ZipCode
      , Appartment.Town, ZipCode.AverageTemperature
 <B>From</B> Appartment
-<B>Left</B> Join ZipCode `**`ON`**` Appartment.ZipCode = ZipCode.ZipCode
+<B>Left</B> Join ZipCode <B>ON</B> Appartment.ZipCode = ZipCode.ZipCode
 </pre>
 
 resulting in the following data:
