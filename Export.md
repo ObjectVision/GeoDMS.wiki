@@ -31,4 +31,4 @@ export primary data to the following formats:
 -   [[Ascii grid]] (for data items with a [[grid domain]]). The option exports data to [Ascii
     grid](https://web.archive.org/web/20150128024528/http://docs.codehaus.org/display/GEOTOOLS/ArcInfo+ASCII+Grid+format)
     format.
--   [CSV] table for all data items]. This option exports data to a [csv](https://en.wikipedia.org/wiki/Comma-separated_values) file with string fields quoted and a semicolon delimiter between all fields.
+-   [[CSV]] table for all data items. This option exports data to a [csv](https://en.wikipedia.org/wiki/Comma-separated_values) file with string fields quoted and a semicolon delimiter between all fields.
