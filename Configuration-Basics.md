@@ -1,6 +1,7 @@
 ## getting acquainted
 
-A part of a GeoDMS configuration:
+The Geodms configures how to calculate and visualise projects results in (a set of) configuration file(s).
+An example is shown here:
 
 <pre>
 container ExampleProject
