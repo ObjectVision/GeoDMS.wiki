@@ -27,5 +27,5 @@ Assume the following SQL Statement:
 The GeoDMS [[unique]] function does not support multiple [[arguments|argument]]. Therefore concatenate the Town and ZipCode attributes, see the example:
 
 <pre>
-unit<uint32> TownZipCode := unique(src/Appartment/Town + '_' + src/Appartment/ZipCode);
+unit&lt;uint32&gt; TownZipCode := unique(src/Appartment/Town + '_' + src/Appartment/ZipCode);
 </pre>
