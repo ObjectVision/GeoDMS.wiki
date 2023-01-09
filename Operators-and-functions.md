@@ -1,34 +1,18 @@
-[Operators](https://en.wikipedia.org/wiki/Operator_(mathematics)) and
-[functions](https://en.wikipedia.org/wiki/Function_(mathematics)) are
-used in expressions to calculate with [data
-items](data_item "wikilink") and or
-[literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)).
+[Operators](https://en.wikipedia.org/wiki/Operator_(mathematics)) and [functions](https://en.wikipedia.org/wiki/Function_(mathematics)) are
+used in expressions to calculate with [[data items|data item]] and or [literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)).
 
 ## operators
 
-An [operator](operator "wikilink") is a symbolic presentation of a
-function to be applied on
-[operands](https://en.wikipedia.org/wiki/Operand).
+An [[operator]] is a symbolic presentation of a function to be applied on [operands](https://en.wikipedia.org/wiki/Operand).
 
 ## functions
 
-Functions express dependences between items. A function associates a
-single output to each input element. Functions in the
-[GeoDMS](GeoDMS "wikilink") are categorized in the following function
-groups:
+Functions express dependences between items. A function associates a single output to each input element. Functions in the GeoDMS are categorized in the following function groups:
 
--   **[Arithmetic](Arithmetic_functions "wikilink")**: basic
-    [mathematical functions](https://en.wikipedia.org/wiki/Mathematics),
-    like [add](add "wikilink"), [divide](div "wikilink") or
-    [sqrt](sqrt "wikilink")
--   **[Ordering](Ordering_functions "wikilink")**: to compare/order
-    [data items](data_item "wikilink") like [eq](eq "wikilink"), [less
-    than](lt "wikilink"), [argmax](argmax "wikilink") or
-    [sort](sort "wikilink")
--   **[Aggregation](Aggregation_functions "wikilink")**: to aggregate
-    [data items](data_item "wikilink") to other [domain
-    units](domain_unit "wikilink") like [sum](sum "wikilink") or
-    [mean](mean "wikilink")
+-   **[[Arithmetic|Arithmetic functions]]**: basic [mathematical functions](https://en.wikipedia.org/wiki/Mathematics), like [[add]], [[divide|div]] or
+[[sqrt]]
+-   **[[Ordering|Ordering functions]]**: to compare/order data items like [[eq]], [[less than|lt]], [[argmax]] or [[sort]]
+-   **[[Aggregation|Aggregation functions]]**: to aggregate data items to other domain units like [[sum]] or [[mean]]
 -   **[Conversion](Conversion_functions "wikilink")**: to convert
     [value types](value_type "wikilink"), round [data
     items](data_item "wikilink") or use different notations
