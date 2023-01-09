@@ -186,12 +186,12 @@ equal to</td>
 <td>[[and]]</td>
 </tr>
 <tr class="even">
-<td><nowiki></td>
-<td></nowiki></td>
+<td>||</td>
 <td>or</td>
 <td>7</td>
 <td>left to right</td>
-<td>a <B>||</B </td>
+<td>a <B>||</B> b means a or b</td>
+<td>[[or]]</td>
 </tr>
 <tr class="odd">
 <td>? :</td>
