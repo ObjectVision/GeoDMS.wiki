@@ -1,4 +1,4 @@
-Layers in the map view can be made [[visible]|visualisation style]] within a defined scale range. Detailed information can be shown if the user zooms in to a small area and more overview information if the user is zoomed out to a large area.
+Layers in the map view can be made [[visible|visualisation style]] within a defined scale range. Detailed information can be shown if the user zooms in to a small area and more overview information if the user is zoomed out to a large area.
 
 The MinPixSize and MaxPixSize [[subitem]] [[parameters|parameter]] for the [[domain unit]] of the layer can be used for scale dependent visualisation.
 
