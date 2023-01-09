@@ -36,6 +36,7 @@ unit&lt;uint32> resultdomain := src/Appartment
   attribute&lt;string&gt; ZipCode            := src/Appartment/ZipCode;
   attribute&lt;string&gt; AverageTemperature := rjoin(ZipCode, src/PC6/ZipCode, src/PC6/AverageTemperature);
 }
+</pre>
 
 The [[rjoin]] function is used to relate [[attributes|attribute]] of the two [[domains|domain unit]]: Appartment and PC6.
 
