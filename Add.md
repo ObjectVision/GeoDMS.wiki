@@ -27,7 +27,7 @@ Data items with Numeric, Point, or String [[value type]].
 
 <pre>
 attribute&lt;float32&gt; addABC (ADomain) := <B>add(</B>A, B, C<B>)</B>;
-attribute&lt;float32&gt; addABC (ADomain) := A <B>+</B>B <B>+</B> C;
+attribute&lt;float32&gt; addABC (ADomain) := A <B>+</B> B <B>+</B> C;
 </pre>
 
 | A   | B    | C   | **addABC**|
@@ -43,4 +43,4 @@ attribute&lt;float32&gt; addABC (ADomain) := A <B>+</B>B <B>+</B> C;
 ## see also
 
 -   [[string concatenation|concatenation (+)]]
--   [[add polygon|(Add (union)]]
+-   [[add polygon|(Add_(union)]]
