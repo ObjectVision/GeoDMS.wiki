@@ -38,9 +38,9 @@ Be aware, not all properties apply to all item types.
     -   LabelFont: Defines the font for labels in the GeoDMS GUI  map view. See Visualisation styles for labels
     -   MinPixSize: Defines the lower limit of the scale range to visualise a layer. See Scale dependent visualisation
     -   MaxPixSize: Defines the upper limit of the scale range to visualise a layer. See Scale dependent visualisation
--   **DisableStorage**: Property used to configure whether or not a data item needs to be stored in an external storage. If a storage is configured to an item (or any parent item), the property definition: DisableStorage ="True" indicates the current item will not be stored in an external storage.
--   **DomainUnit**: The domain unit of a data item indicates the entity for which the data item is available. This domain unit is configured between () brackets for all attributes (not for [[parameters]]). A domain unit is usually configured in a Units container.
--   **ExplicitSupplier**: This item creates a dependency relation towards another item, that needs to be updated first, before the current item is updated.
+-   **[[DisableStorage]]**: Property used to configure whether or not a data item needs to be stored in an external storage. If a storage is configured to an item (or any parent item), the property definition: DisableStorage ="True" indicates the current item will not be stored in an external storage.
+-   **[[DomainUnit]]**: The domain unit of a data item indicates the entity for which the data item is available. This domain unit is configured between () brackets for all attributes (not for [[parameters]]). A domain unit is usually configured in a Units container.
+-   **[[ExplicitSuppliers]]**: This item creates a dependency relation towards another item, that needs to be updated first, before the current item is updated.
 -   **Expr**: The [[expression]] property is used to configure a calculation rule for a tree item.
 -   **FreeData**: This Boolean property determines if data results that are maintained in the CalcCache will be stored persistent or will be released after their interest count goes down to zero. The result data for data items with a calculation rule are by default
     stored persistent if they are stored in the CalcCache. data items that are read by a [[StorageManager]] are by default not persistent. Intermediate results are never persistent. Non persistent CalcCache data is stored in the
