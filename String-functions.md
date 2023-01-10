@@ -31,20 +31,13 @@ String [[functions|Operators and functions]] operate on [[data items|data item]]
 
 <!-- -->
 
--   [asList](asList "wikilink") - *aggregates string values to a new
-    string data item with a configurable character seperator*
--   [asExprList](asExprList "wikilink") - *aggregates string values to
-    a new string data item, semicolon delimited and single quoted*
--   [asItemList](asItemList "wikilink") - *aggregates string values to
-    a new string data item, comma delimited*
--   [asDataString](asDataString "wikilink") - *aggregates string values
-    to a new string parameter, comma delimited and single quoted*
+-   [[asList]] - *aggregates string values to a new string data item with a configurable character seperator*
+-   [[asExprList]] - *aggregates string values to a new string data item, semicolon delimited and single quoted*
+-   [[asItemList]] - *aggregates string values to a new string data item, comma delimited*
+-   [[asDataString]] - *aggregates string values to a new string parameter, comma delimited and single quoted*
 
 <!-- -->
 
--   [expand](expand "wikilink") - *expand a placeholder*
--   [from_utf](from_utf "wikilink") - *convert a UTF-8 formatted string
-    to ASCII characters*
--   [AsItemName](AsItemName "wikilink") - *converts a string to a valid
-    [GeoDMS](GeoDMS "wikilink") [tree item
-    name](tree_item_name "wikilink")*
+-   [[expand]] - *expand a placeholder*
+-   [[from_utf]] - *convert a UTF-8 formatted string to ASCII characters*
+-   [[AsItemName]] - *converts a string to a valid GeoDMS [tree item name]]*
