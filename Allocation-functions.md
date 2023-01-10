@@ -1,8 +1,8 @@
-*Allocation [[functions|Operators_and_functions]] discrete_alloc*
+*Allocation [[functions|Operators and functions]] discrete_alloc*
 
 ## introduction
 
-[[Land Use Allocation](Allocation]] is the process of the assignment of land resources to various usage purposes. It is used to find the allocation of  land use to land units that maximizes total suitability, given a set of claims, when endogenous interactions are disregarded. The following two allocation processes are dinstinguished:
+[[Land Use Allocation|Allocation]] is the process of the assignment of land resources to various usage purposes. It is used to find the allocation of  land use to land units that maximizes total suitability, given a set of claims, when endogenous interactions are disregarded. The following two allocation processes are dinstinguished:
 
 1.  *continuous*: each unit of land is allocated to a percentage, indicating the expected value of each land use type for this land unit. The continuous allocation (aka probabilistic allocation) can be configured with the [[loop]] operator, see for an example the Land Use Scanner Student Edition configuration.
 2.  *discrete*: each unit of land is allocated to one out of a limited set of land use types. Use the discrete_alloc function, described in this page, for this allocation process.
@@ -20,13 +20,13 @@ The discrete_alloc function is used to find the discrete allocation of land use 
 The discrete_alloc function has 11 [[arguments|argument]]:
 
 -   *[[TypeNames]]*: an [[attribute]] with the name of each land use type, [[value type]]: string;
--   *[LandUnitDomain]]*: the [[domain unit] for which the allocation is calculated, value type: uint32;
--   *[SuitabilityMaps]]*: a [[container]] with a suitability map for each land use type, value type: int32;
--   *[PartioningAttribute]]*: an attribute that maps each land use type to a [[partitioning|relation]] id (a set of attributes with uint8 value type);
--   *[PartioningName]]*: an attribute that maps each partitioning to a partitioning name such as "province" or "municipality", value type: string;
--   *[AtomicRegions]]*: the domain unit defining the set of atomic regions, value type: uint16;
--   *[AtomicRegionMap]]*: an attribute defining to which atomic region each land unit belongs, value type: uint16;
--   *[MinClaims]]*: a container with for each land use type an attribute that defines for each region of the partitioning that belongs to that land    use type, the minimum number of land units that should be allocated to that land use type within the region, value type: uint32;
+-   *[[LandUnitDomain]]*: the [[domain unit] for which the allocation is calculated, value type: uint32;
+-   *[[SuitabilityMaps]]*: a [[container]] with a suitability map for each land use type, value type: int32;
+-   *[[PartioningAttribute]]*: an attribute that maps each land use type to a [[partitioning|relation]] id (a set of attributes with uint8 value type);
+-   *[[PartioningName]]*: an attribute that maps each partitioning to a partitioning name such as "province" or "municipality", value type: string;
+-   *[[AtomicRegions]]*: the domain unit defining the set of atomic regions, value type: uint16;
+-   *[[AtomicRegionMap]]*: an attribute defining to which atomic region each land unit belongs, value type: uint16;
+-   *[[MinClaims]]*: a container with for each land use type an attribute that defines for each region of the partitioning that belongs to that land    use type, the minimum number of land units that should be allocated to that land use type within the region, value type: uint32;
 -   *[[MaxClaims]]*: a container with for each land use type an attribute that defines for each region of the partitioning that belongs to that land     use type, the maximum number of land units that should be allocated to that land use type within the region, value type: uint32. Make sure that the total
  claims are larger or equal to the number of cells in the analysis;
 -   *[[Threshold]]*: a [[parameter]] defining the minimum suitability value that a land use type should have to get allocated, value type: int32;
@@ -74,4 +74,4 @@ container allocate_discrete := 
 </pre>
 ## full script
 
--   [[full discrete_alloc script]]
+-   [[full discrete alloc script]]
