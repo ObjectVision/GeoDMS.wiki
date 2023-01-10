@@ -11,5 +11,5 @@ The *FeasibleSolution* argument is not in use, it is implemented for future use.
 ## example
 
 <pre>
-container *FeasibleSolution*;
+container <I>FeasibleSolution</I>;
 </pre>
