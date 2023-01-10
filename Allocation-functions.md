@@ -1,7 +1,5 @@
 *Allocation [[functions|Operators and functions]] discrete_alloc*
 
-## introduction
-
 [[Land Use Allocation|Allocation]] is the process of the assignment of land resources to various usage purposes. It is used to find the allocation of  land use to land units that maximizes total suitability, given a set of claims, when endogenous interactions are disregarded. The following two allocation processes are dinstinguished:
 
 1.  *continuous*: each unit of land is allocated to a percentage, indicating the expected value of each land use type for this land unit. The continuous allocation (aka probabilistic allocation) can be configured with the [[loop]] operator, see for an example the Land Use Scanner Student Edition configuration.
