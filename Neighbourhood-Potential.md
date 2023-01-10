@@ -1,6 +1,6 @@
 A Neighbourhood Potential is the combination of a raster with a kernel.
 
-*r* := *P**o**t**e**n**t**i**a**l*(*d*,*K*) implies that $r_{ij} = \\sum\\limits_{kl} d_{i-k, j-l} \\times K_{kl}$
+*r* := *Potential(d,K)* implies that $r_{ij} = \\sum\\limits_{kl} d_{i-k, j-l} \\times K_{kl}$
 
 This is AKA [[Convolution]]. See also the [[Potential]] function and the [[Potential with kernel]].
 
