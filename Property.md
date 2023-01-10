@@ -39,7 +39,7 @@ Be aware, not all properties apply to all item types.
     -   MinPixSize: Defines the lower limit of the scale range to visualise a layer. See Scale dependent visualisation
     -   MaxPixSize: Defines the upper limit of the scale range to visualise a layer. See Scale dependent visualisation
 -   **[[DisableStorage]]**: Property used to configure whether or not a data item needs to be stored in an external storage. If a storage is configured to an item (or any parent item), the property definition: DisableStorage ="True" indicates the current item will not be stored in an external storage.
--   **[[DomainUnit]]**: The domain unit of a data item indicates the entity for which the data item is available. This domain unit is configured between () brackets for all attributes (not for [[parameters]]). A domain unit is usually configured in a Units container.
+-   **[[DomainUnit]]**: The domain unit of a data item indicates the entity for which the data item is available. This domain unit is configured between () brackets for all attributes (not for [[parameters|parameter]]). A domain unit is usually configured in a Units container.
 -   **[[ExplicitSuppliers]]**: This item creates a dependency relation towards another item, that needs to be updated first, before the current item is updated.
 -   **Expr**: The [[expression]] property is used to configure a calculation rule for a tree item.
 -   **FreeData**: This Boolean property determines if data results that are maintained in the CalcCache will be stored persistent or will be released after their interest count goes down to zero. The result data for data items with a calculation rule are by default
@@ -73,14 +73,14 @@ Be aware, not all properties apply to all item types.
 -   **ParamData** property (; separated), the condition about matching values unit does not apply. This also applies to the condition "$AllDomains" with regard to the configured domain units. Default, cases are not expanded so Similarlist does not result in matches within not yet expanded case. By adding the condition "$ExpandCases" all configured cases are first expanded and also searched through.
 -   **Password**: Password that needs to be specified for a connection string towards an odbc source
 -   *SortByName*: Property used to indicate if the GeoDMS GUI  should present all subitems in a alphabetic sequence instead of the sequence of the items in the configuration file. The default value = false (no alphabetic order).
--   **Source**: This property is used to configure descriptive information for the source data used in a GeoDMS configuration. Source descriptions can be relevant for reporting purposes. The configured source property is presented in the Source Description tab for each data item in which this source item is used (based on the derived dependencies).
+-   **[[Source]]**: This property is used to configure descriptive information for the source data used in a GeoDMS configuration. Source descriptions can be relevant for reporting purposes. The configured source property is presented in the Source Description tab for each data item in which this source item is used (based on the derived dependencies).
 -   **[[SqlString]]**: This property is configured for Data sources, at the table/query level. A valid SQL Statement need to be configured. All data selections statements are valid, statements that modify tables (like SELECT INTO, UPDATE etc) are not valid.
 -   StartupDesktop: obsolete
 -   **[[StorageName]]**: primary data used in the GeoDMS is usually stored in external storages. With the StorageName property a reference towards a primary data source is configured (in most cases a filename).
 -   **[[StorageReadOnly]]**: The StorageReadOnly property is used to indicate if a storage is only configured to read from (not to write to).
 -   **[[StorageType]]**: This property indicates the StorageManager used to read and write the data, e.g. ASCII grid, BMP, DBF, ODBC. The StorageType property only has to be configured if it cannot be derived from the file extension.
 -   **StoreData**:This property configured to the value True explicitly stores data items that will not be stored in the CalcCache on disk, according to the CalcCache rules.
--   **SyncMode**: This property is used to indicate which sources are read from a storage with multiple tables/attributes. The SyncMode property can be configured in three different modes:
+-   **[[SyncMode]]**: This property is used to indicate which sources are read from a storage with multiple tables/attributes. The SyncMode property can be configured in three different modes:
     -   All: all tables and queries are read from the database, independent on what is configured in the GeoDMS configuration.
     -   Attr: only tables configured are read from the database, but from these table all attributes
     -   None: only tables and attribute configured are read from the database
@@ -92,7 +92,7 @@ Be aware, not all properties apply to all item types.
     in the Metadata detail page if the tree item is selected in the tree view, or if a subitem is selected, for which no url property is configured.
 -   **UserName**: User name that needs to be specifief for a connection string towards an odbc source
 -   **Using**: The Using statement is used to refer to other branches in the tree in order to find tree items in expressions, without having to specify a full name.
--   **ValueComposition**: This property describes is used for data items with point [[value types|value type]]. It describes if each instance of the data item consits of one (single) point, for point data like
+-   **[[ValueComposition|composition]]**: This property describes is used for data items with point [[value types|value type]]. It describes if each instance of the data item consits of one (single) point, for point data like
     dwellings, services, or a set of points (poly), for lines or polygons like roads or administrative areas.
 -   **[[ValuesUnit]]**: The values unit describes in which unit a data item is expressed  (meter, second, Euro etc). Values units are configured between \< and > brackets after the keywords attribute or parameter.
 -   **ViewAction**: If a case is specified with the case generator in the GeoDMS GUI , a resulting data item can be viewed in mapview, datagrid dynacube etc. This item and the type need to be configured in the ViewAction property.
