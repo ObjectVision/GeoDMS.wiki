@@ -7,7 +7,7 @@ Although it is possible to execute external components with the GeoDMS, it is ad
 -   [[Management of dependencies]]
 -   [[Constant state of data items]]
 -   [[Explicit configuration of value types]]
--   [[Subexpressions]]
+-   [[Subexpressions|Subexpression]]
 -   [[Unit metric consistency]]
 
 ## how to configure
