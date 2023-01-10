@@ -1,30 +1,23 @@
-*[discrete_alloc function](Allocation_functions "wikilink"), argument
-10: Threshold*
+*[[discrete_alloc function|Allocation functions]], argument 10: Threshold*
 
 ## definition
 
-*Treshold* is the tenth [argument](argument "wikilink") of the
-discrete_alloc function.
+*Treshold* is the tenth [[argument]] of the discrete_alloc function.
 
-Treshold is a [parameter](parameter "wikilink") defining the **minimum
-suitability value that a land use type should have to get allocated**.
+Treshold is a [[parameter]] defining the **minimum suitability value that a land use type should have to get allocated**.
 
-The [values unit](values_unit "wikilink") of this
-[parameter](parameter "wikilink") needs to match with the [values
-unit](values_unit "wikilink") of the [subitems](subitem "wikilink") of
-the SuitabilityMaps [argument](argument "wikilink").
+The [[values unit]] of this parameter needs to match with the [[values unit]] of the [[subitems|subitem]] of the SuitabilityMaps argument.
 
-If a land unit has a suitability value less than the *Treshold* for all
-land use types, this land unit will not be allocated.
+If a land unit has a suitability value less than the *Treshold* for all land use types, this land unit will not be allocated.
 
-The return value from the discrete_alloc function for this land unit
-will be the value [Null](Null "wikilink").
+The return value from the discrete_alloc function for this land unit will be the value [[Null]].
 
 ## applies to
 
-[parameter](parameter "wikilink") *Treshold* with [value
-type](value_type "wikilink"): int32
+parameter  *Treshold* with value type: int32
 
 ## example
 
-[`parameter`](parameter "wikilink")<EurM2>` treshold := 0[EurM2];`
+<pre>
+parameter&lt;EurM2&gt; treshold := 0[EurM2];
+</pre>
