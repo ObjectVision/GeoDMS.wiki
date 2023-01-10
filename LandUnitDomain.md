@@ -1,47 +1,33 @@
-*[discrete_alloc function](Allocation_functions "wikilink"), argument
-2: LandUnitDomain*
+*[[discrete_alloc function|Allocation_functions]], argument 2: LandUnitDomain*
 
 ## definition
 
-*LandUnitDomain* is the second [argument](argument "wikilink") of the
-discrete_alloc function.
+*LandUnitDomain* is the second [[argument]] of the discrete_alloc function.
 
-*LandUnitDomain* is the [domain unit](domain_unit "wikilink") of the
-set of land units to be allocated, usually a [grid](grid "wikilink")
-domain.
+*LandUnitDomain* is the [[domain unit]] of the set of land units to be allocated, usually a [[grid]] domain.
 
 ## description
 
-The LandUnitDomain is often configured as a subset of a land use map
-grid domain (see the example).
+The LandUnitDomain is often configured as a subset of a land use map grid domain (see the example).
 
-The selection criteria specifies if a land unit will be allocated (free
-land cells) or not as it is e.g. not located in the study area or
-exogeneous land use like water.
+The selection criteria specifies if a land unit will be allocated (free land cells) or not as it is e.g. not located in the study area or exogeneous land use like water.
 
-If the number of free land cells is substantial less than the number of
-cells of the original land use [grid](grid "wikilink") domain, it is
-advised to configure the LandUnitDomain as a subset. This increases the
-performance of the discrete_alloc function.
+If the number of free land cells is substantial less than the number of cells of the original land use [[grid]] domain, it is advised to configure the LandUnitDomain as a subset. This increases the performance of the discrete_alloc function.
 
 ## applies to
 
--   [unit](unit "wikilink") LandUnitDomain with [value
-    type](value_type "wikilink") group: CanBeDomainUnit
+-   [[unit]] LandUnitDomain with [[value type]] group: CanBeDomainUnit
 
 ## conditions
 
-The LandUnitDomain needs to match with the resulting
-[attribute](attribute "wikilink") of the discrete_alloc function called
-landuse.
+The LandUnitDomain needs to match with the resulting [[attribute]] of the discrete_alloc function called landuse.
 
-All SuitabilityMaps need to have the LandUnitDomain as [domain
-unit](domain_unit "wikilink").
+All SuitabilityMaps need to have the LandUnitDomain as domain unit.
 
-The AtomicRegionMap need to have the LandUnitDomain as [domain
-unit](domain_unit "wikilink").
+The AtomicRegionMap need to have the LandUnitDomain as domain unit.
 
 ## example
-
-[`attribute`](attribute "wikilink")<boolean>` FreeLand (GridDomain) := InRegio;`
-[`unit`](unit "wikilink")<uint32>`       ADomain               := Subset(FreeLand), label = "allocation domain";`
+<pre>
+attribute&lt;boolean&gt; FreeLand (GridDomain) := InRegio;
+unit&lt;uint32&gt;       ADomain               := Subset(FreeLand), label = "allocation domain";
+</pre>
