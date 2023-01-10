@@ -30,4 +30,4 @@ Indirect expressions are a powerful feature for the configuration of generic mod
 Indirect expressions can be used to configure a condition (iif function) with the following advantages:
 
 1.  In the evaluation of an [[iif]] function, both the then and else [[subexpressions|subexpression]] are calculated. If an indirect expression is used, the resulting expression will only contain the then or else subexpression, the other  statement does not have to be calculated.
-2.  Some functions like GeoDMSVersion are session-specific. This means all results of expressions directly or indirectly using the results of an expression in which these functions is used, will not be stored persistently and need to be recalculated each time the application is rerun. 
+2.  Some functions like [[GeoDMSVersion]] are session-specific. This means all results of expressions directly or indirectly using the results of an expression in which these functions is used, will not be stored persistently and need to be recalculated each time the application is rerun. 
