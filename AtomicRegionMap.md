@@ -4,7 +4,7 @@
 
 *AtomicRegionMap* is the seventh [[argument]] of the discrete_alloc function.
 
-*AtomicRegionMap* is an [[attribute] that defines **to which atomic region each land unit** belongs.
+*AtomicRegionMap* is an [[attribute]] that defines **to which atomic region each land unit** belongs.
 
 The [[values unit]] of this attribute must be the AtomicRegions [[unit]], the [[domain unit]] the LandUnitDomain unit.
 
