@@ -1,1 +1,0 @@
-1.  REDIRECT [value type](value_type "wikilink")
