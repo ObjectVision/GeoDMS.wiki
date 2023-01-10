@@ -1,79 +1,69 @@
-*[discrete_alloc function](Allocation_functions "wikilink"), argument
-3: SuitabilityMaps*
+*[[discrete_alloc function|Allocation functions]], argument 3: SuitabilityMaps*
 
 ## definition
 
-SuitabilityMaps is the third [argument](argument "wikilink") of the
-discrete_alloc function.
+SuitabilityMaps is the third [[argument]] of the  discrete_alloc function.
 
-This [argument](argument "wikilink") needs to refer to **a
-[container](container "wikilink") with as
-[subitems](subitem "wikilink") [attributes](attribute "wikilink") for
-each land use type**.
+This argument needs to refer to **a [[container]] with as [[subitems|subitem]] [[attributes|attribut]] for each land use type**.
 
-These [attributes](attribute "wikilink") define the suitability for the
-land use type for each land unit. It is advised to configure a monetary
-[values unit](values_unit "wikilink") (e.g. EuroPerHa) for these
-[attributes](attribute "wikilink").
+These attributes define the suitability for the land use type for each land unit. It is advised to configure a monetary [[values unit]] (e.g. EuroPerHa) for these attributes.
 
-The [domain unit](domain_unit "wikilink") of these
-[attributes](attribute "wikilink") need to be the LandUnitDomain.
+The [[domain unit]] of these attributes need to be the LandUnitDomain.
 
 ## applies
 
-The [values unit](values_unit "wikilink") of the each SuitabilityMap
-with [value type](value_type "wikilink"):int32
+The values unit of the each SuitabilityMap with value type:int32
 
 ## conditions
 
-The names of the SuitabilityMap [attributes](attribute "wikilink") need
-to match with the values of the TypeNames
-[argument](argument "wikilink").
+The names of the SuitabilityMap attributes need to match with the values of the TypeNames argument.
 
 ## example
 
-[`container`](container "wikilink")` source`
-`{`
-`   `[`container`](container "wikilink")` Suitability`
-`   {`
-`      `[`attribute`](attribute "wikilink")<EurM2>` Living (GridDomain): `
-`       [`
-`        1 , 2,  5,  4,  3, 1,`
-`        2,  5,  8,  9,  7, 3,`
-`        4, 10, 12, 13, 12, 6,`
-`        5, 11, 13, 14, 12, 6,`
-`        4,  9,  9,  5,  3, 2,`
-`        2,  2,  4,  3,  1, 1`
-`       ];`
-`       `[`attribute`](attribute "wikilink")<EurM2>` Working (GridDomain):`
-`       [`
-`        1, 1, 2,  3,  4,  6,`
-`        2, 3, 4,  6,  8,  9,`
-`        2, 4, 9, 11, 12, 10,`
-`        1, 3, 5,  9, 10,  6,`
-`        2, 4, 5,  5,  3,  2,`
-`        1, 1, 2,  1,  1,  1`
-`       ];`
-`       `[`attribute`](attribute "wikilink")<EurM2>` Nature (GridDomain):`
-`       [`
-`        3, 3, 3, 2, 2, 2,`
-`        3, 3, 2, 2, 2, 2,`
-`        3, 2, 1, 1, 1, 1,`
-`        3, 2, 1, 1 ,1, 2,`
-`        3, 3, 2, 1, 2, 2,`
-`        3, 3, 3, 3, 3, 3`
-`       ];`
-`    }`
-`}`
+<pre>
+container source
+{
+   container Suitability
+   {
+     attribute&lt;EurM2&gt; Living (GridDomain): 
+       [
+        1 , 2,  5,  4,  3, 1,
+        2,  5,  8,  9,  7, 3,
+        4, 10, 12, 13, 12, 6,
+        5, 11, 13, 14, 12, 6,
+        4,  9,  9,  5,  3, 2,
+        2,  2,  4,  3,  1, 1
+       ];
+       attribute&lt;EurM2&gt; Working (GridDomain):
+       [
+        1, 1, 2,  3,  4,  6,
+        2, 3, 4,  6,  8,  9,
+        2, 4, 9, 11, 12, 10,
+        1, 3, 5,  9, 10,  6,
+        2, 4, 5,  5,  3,  2,
+        1, 1, 2,  1,  1,  1
+       ];
+       attribute&lt;EurM2&gt; Nature (GridDomain):
+       [
+        3, 3, 3, 2, 2, 2,
+        3, 3, 2, 2, 2, 2,
+        3, 2, 1, 1, 1, 1,
+        3, 2, 1, 1 ,1, 2,
+        3, 3, 2, 1, 2, 2,
+        3, 3, 3, 3, 3, 3
+       ];
+    }
+}
 
-[`container`](container "wikilink")` Compacted`
-`{`
-`   `[`unit`](unit "wikilink")<uint32>` ADomain := Subset(FreeLand = True), label = "allocation domain";`
+container Compacted
+{
+   unit&lt;uint32&gt; ADomain := Subset(FreeLand = True), label = "allocation domain";
 
-`   `[`unit`](unit "wikilink")<uint32>` SuitabilityMaps := Adomain`
-`   {`
-`      `[`attribute`](attribute "wikilink")<EurM2>` Living  := Suitability/Living[ADomain/nr_orgEntity];`
-`      `[`attribute`](attribute "wikilink")<EurM2>` Working := Suitability/Working[ADomain/nr_orgEntity];`
-`      `[`attribute`](attribute "wikilink")<EurM2>` Nature  := Suitability/Nature[ADomain/nr_orgEntity];`
-`    }`
-`}`
+   unit&lt;uint32&gt; SuitabilityMaps := Adomain
+   {
+      attribute&lt;EurM2&gt; Living  := Suitability/Living[ADomain/nr_orgEntity];
+      attribute&lt;EurM2&gt; Working := Suitability/Working[ADomain/nr_orgEntity];
+      attribute&lt;EurM2&gt; Nature  := Suitability/Nature[ADomain/nr_orgEntity];
+    }
+}
+</pre>
