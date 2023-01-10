@@ -26,8 +26,8 @@ String [[functions|Operators and functions]] operate on [[data items|data item]]
 -   [[replace_value]] - *replace a string value with a string value that fully matches*
 -   [[repeat]] - *repeat a string value a specific number of times*
 -   [[trim]] - *remove spaces before and after non-space characters in a string value*
--   [[ltrim (left trim)|(ltrim]] - *remove spaces from the left until non-space characters in a string value*
--   [[rtrim (right trim)|(rtrim]] - *remove spaces from the right until non-space characters in a string value*
+-   [[ltrim (left trim)|ltrim]] - *remove spaces from the left until non-space characters in a string value*
+-   [[rtrim (right trim)|rtrim]] - *remove spaces from the right until non-space characters in a string value*
 
 <!-- -->
 
@@ -40,4 +40,4 @@ String [[functions|Operators and functions]] operate on [[data items|data item]]
 
 -   [[expand]] - *expand a placeholder*
 -   [[from_utf]] - *convert a UTF-8 formatted string to ASCII characters*
--   [[AsItemName]] - *converts a string to a valid GeoDMS [tree item name]]*
+-   [[AsItemName]] - *converts a string to a valid GeoDMS [ttree item name]]*
