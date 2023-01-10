@@ -26,7 +26,7 @@ Network [[functions|Operators and functions]] are used to build and calculate wi
 -   [[dijkstra additional]] -*some additional information on dijkstra functions*
 -   [[dijkstra future]] - *our ideas on potential future dijkstra functionality*
 -   [[dijkstra links]] - *interesting links*
--   [[dijkstra example: origin to nearest destination]] - *an example on how to apply dijkstra to calculate the distances of a point set to the nearest point in another point set*
+-   [[Dijkstra example origin to nearest destination]] - *an example on how to apply dijkstra to calculate the distances of a point set to the nearest point in another point set*
 
 <!-- -->
 
