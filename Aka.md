@@ -4,7 +4,7 @@ The usage of various sources, conceptual frameworks and the evolution of time re
 
 I'll try to collect them on this page with possibly some indication of preferred usage
 
--   probabilistic allocation is a specialization of [Continuous Allocation] where all land units have measure 1.
+-   probabilistic allocation is a specialization of [[Continuous Allocation]] where all land units have measure 1.
 -   C aka lambda aka splitter aks shadow price aka suitability augmentation
 -   discrete allocation without sub-regions aka [[Semi Assignment Problem]] aka lambda assignment aka simple b-matching? (A. Schrijver)
 -   raster cell aka [[Land Unit]]
