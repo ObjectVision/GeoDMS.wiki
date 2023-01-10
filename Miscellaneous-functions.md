@@ -7,9 +7,9 @@ Miscellaneous [[functions|Operators and functions]] are functions not categorize
 <!-- -->
 
 -   [[PropValue]] - *string parameter with the value of the property*
--   [[SubItem PropValues]]
--   [[SubTree PropValues]]
--   [[Inherited PropValues]]
+-   [[SubItem_PropValues]]
+-   [[SubTree_PropValues]]
+-   [[Inherited_PropValues]]
 
 <!-- -->
 
