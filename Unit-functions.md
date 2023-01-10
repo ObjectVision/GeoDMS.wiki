@@ -1,4 +1,4 @@
-Unit [[functions|Operators_and_functions]] are used to define and get information of [[units|unit]], like [[range]] and [[lowerbound]]
+Unit [[functions|Operators and functions]] are used to define and get information of [[units|unit]], like [[range]] and [[lowerbound]]
 
 -   [[BaseUnit]] - *configure values units as base units, e.g. meter or second.*
 
