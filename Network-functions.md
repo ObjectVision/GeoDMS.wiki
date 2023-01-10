@@ -1,22 +1,12 @@
-Network [functions](Operators_and_functions "wikilink") are used to
-build and calculate with [network
-topologies](https://en.wikipedia.org/wiki/Network_topology) like
-[connect](connect "wikilink") or
-[dijkstra](dijkstra_general "wikilink")
+Network [[functions|Operators and functions]] are used to build and calculate with [network topologies](https://en.wikipedia.org/wiki/Network_topology) like [[connect]] or [[dijkstra]]
 
--   [first_node](first_node "wikilink") *- a point data item with the
-    coordinates of the first point of an arc or polygon*
--   [last_node](last_node "wikilink") *- a point data item with the
-    coordinates of the last point of an arc or polygon*
+-   [[first_node]] - * a point data item with the coordinates of the first point of an arc or polygon*
+-   [[last_node]]  - * a point data item with the coordinates of the last point of an arc or polygon*
 
 <!-- -->
 
--   [connect](connect "wikilink") - *creates the nearest point on an
-    arc/polygon data item from a point data item or finds the nearest
-    point in a point data item from another point data item*
--   [connect_eq](connect_eq "wikilink") - *creates the nearest point on
-    an arc/polygon data item from a point data item if the values of two
-    data items match*
+-   [[connect]] - * creates the nearest point on an arc/polygon data item from a point data item or finds the nearest point in a point data item from another point data item*
+-   [[connect_eq]] - *creates the nearest point on an arc/polygon data item from a point data item if the values of two data items match*
 -   [connect_ne](connect_ne "wikilink") - *creates the nearest point on
     an arc/polygon data item from a point data item if the values of two
     data items do not match*
