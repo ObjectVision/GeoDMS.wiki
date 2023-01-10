@@ -36,10 +36,10 @@ The discrete_alloc function has 11 [[arguments|argument]]:
 
 The function results in the following set of subitems:
 
--   **landuse**: the attribute containing the allocated land use types for the land units. The values unit of this attribute is set of land use types,     the domain unit is the LandUnitDomain. If the LandUnitDomain is configured as subset of an original land use [[grid] domain, a [[lookup]] function can be used to relate the allocated results to the original land use grid (see the example).
+-   **landuse**: the attribute containing the allocated land use types for the land units. The values unit of this attribute is set of land use types,     the domain unit is the LandUnitDomain. If the LandUnitDomain is configured as subset of an original land use [[grid]] domain, a [[lookup]] function can be used to relate the allocated results to the original land use grid (see the example).
 -   **status**: a string parameter describing if the function resulted in an optimal solution or in not. In the latter case the reason why an optimal solution could not be reached is indicated.
 -   **statusflag**: a boolean parameter with the value True if the function resulted in an optimal solution and False in all other cases.
--   **shadow_prices**: a container with [[subitems|subitem for each land use type. These subitems are attributes containing the shadow_prices for     each land use type. The value type of these prices is int32. The domain units are the domain units of the claims for these land use types.
+-   **shadow_prices**: a container with [[subitems|subitem]] for each land use type. These subitems are attributes containing the shadow_prices for     each land use type. The value type of these prices is int32. The domain units are the domain units of the claims for these land use types.
 -   **total_allocated**: a container with subitems for each land use type. These subitems are attributes containing the number of allocated land units for each land use type. The value type of these numbers is uint32.The domain units are the domain units of the claims for these land use types.
 -   **bid_price**: an attribute containing the resulting bid prices of the allocation process. The values unit of this attribute is the same as the  values unit of the suitability maps, the domain unit is the LandUnitDomain.
 
