@@ -1,10 +1,4 @@
----
-title: Dijkstra example: origin to nearest destination
-permalink: /Dijkstra_example:_origin_to_nearest_destination/
----
-
-*[Network functions](Network_functions "wikilink") dijkstra example:
-origin to nearest destination*
+*[Network functions](Network_functions "wikilink") dijkstra example: origin to nearest destination*
 
 ## syntax
 
