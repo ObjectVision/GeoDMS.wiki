@@ -10,6 +10,8 @@
   * [[System Requirements|System Requirements]]
   * [[Configuration File Editor|Configuration File Editor]]
 - [[User Guide|User Guide]]
+   * [[GUI|User Guide GeoDMS GUI]]
+   * [[RUN|User Guide GeoDMS RUN]] 
 - [[How To Model|How To Model]]
   * [[Configuration Basics]]
   * [[Unit]]
