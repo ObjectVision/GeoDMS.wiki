@@ -9,7 +9,7 @@ Thus *X*<sub>*i**j*</sub> represents whether land unit *i* is allocated to land 
 This differs in two aspects from the [[Discrete Allocation]]:
 
 1.  *b*<sub>*j*</sub> only enables strict equality claims, thus no slack is allowed between min and max claims in this problem formulation
-2.  claims are not related to regions (sub sets of the set of [land units|land unit]) although formally this restriction can be circumvented by defining a separate land use types for each region and assigning prohibitive negative values to the suitability of those types in other regions.
+2.  claims are not related to regions (sub sets of the set of [[land units|land unit]]) although formally this restriction can be circumvented by defining a separate land use types for each region and assigning prohibitive negative values to the suitability of those types in other regions.
 
 SAP is a generalization of [LAP](http://en.wikipedia.org/wiki/Assignment_problem)
 
