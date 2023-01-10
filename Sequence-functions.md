@@ -1,4 +1,4 @@
-Sequence [[functions|Operators and function]] are used to process [[data items|data item]] with one-dimensional [sequences](https://en.wikipedia.org/wiki/Sequence)
+Sequence [[functions|Operators and functions]] are used to process [[data items|data item]] with one-dimensional [sequences](https://en.wikipedia.org/wiki/Sequence)
 
 -   [[uint8Seq]]
 -   [[uint16Seq]]
