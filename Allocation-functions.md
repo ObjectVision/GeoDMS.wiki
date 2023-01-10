@@ -66,7 +66,7 @@ container allocate_discrete := 
       ,FeasibleSolution
    )
  {
-    attribute&lt;lu_type&gt; alloc (GridDomain) := **landuse**[Compacted/BaseGrid];
+    attribute&lt;lu_type&gt; alloc (GridDomain) := <B>landuse</B>[Compacted/BaseGrid];
  }
 
 </pre>
