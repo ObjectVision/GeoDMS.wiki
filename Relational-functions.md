@@ -31,7 +31,7 @@ Relational [[functions|Operators and functions]] are used to relate [[data items
 -   [[union_unit_uint8_16_32_64]] - *configures a new unit, based on the union of other units, with a uint8_16_32_64 values unit*
 -   [[union_data]] - *configures a new attribute, based on the union of other data items*
 -   [[combine]] - *configures a new unit, based on the Cartesian product of other units*
--   [[combine_ uint8_16_32_64]] - *configures a new unit, based on the Cartesian product of other units, with a uint8_16_32_64 values unit*
+-   [[combine_uint8_16_32_64]] - *configures a new unit, based on the Cartesian product of other units, with a uint8_16_32_64 values unit*
 -   [[combine_data]] - *configures a new attribute, based on the Cartesian product of other data items*
 
 <!-- -->
