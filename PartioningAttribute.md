@@ -1,25 +1,21 @@
-*[discrete_alloc function](Allocation_functions "wikilink"), argument
-4: PartioningAttribute*
+*[[discrete_alloc function|Allocation functions]], argument 4: PartioningAttribute*
 
 ## definition
 
-*PartioningAttribute* is the fourth [argument](argument "wikilink") of
-the discrete_alloc function.
+*PartioningAttribute* is the fourth [[argument]] of the discrete_alloc function.
 
-*PartioningAttribute* is an [attribute](attribute "wikilink") with the
-[index number](index_numbers "wikilink") of each land use type.
+*PartioningAttribute* is an [[attribute]] with the [[index number|index_numbers]] of each land use type.
 
-The [domain unit](domain_unit "wikilink") of this
-[attribute](attribute "wikilink") is the set of land use types.
+The [[domain unit]] of this attribute is the set of land use types.
 
 ## applies
 
--   [attribute](attribute "wikilink") *PartioningAttribute* with [value
-    type](value_type "wikilink"): uint8
+-   attribute *PartioningAttribute* with value type: uint8
 
 ## example
-
-[`unit`](unit "wikilink")<uint8>` lu_type: nrofrows = 3`
-`{ `
-`   `[`attribute`](attribute "wikilink")<lu_type>` partioning := id(lu_type);`
-`}`
+<pre>
+unit&lt;uint8&gt; lu_type: nrofrows = 3
+{ 
+   attribute&lt;lu_type&gt; partioning := id(lu_type);
+}
+</pre>
