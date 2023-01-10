@@ -1,5 +1,3 @@
-## GeoDMS Run
-
 To run the [GeoDMSRun](GeoDMSRun "wikilink"), activate the Command Prompt Window. The GeoDMSRun.exe can then be activated from the [command line](https://en.wikipedia.org/wiki/Command-line_interface). The following parameters can/need to be specified:
 
 -   (Optional) */Llogfilename* (since version 5.55)
