@@ -1,4 +1,4 @@
-*[[discrete_alloc function|Allocation_functions]], argument 1: TypeNames*
+*[[discrete_alloc function|Allocation functions]], argument 1: TypeNames*
 
 ## definition
 
