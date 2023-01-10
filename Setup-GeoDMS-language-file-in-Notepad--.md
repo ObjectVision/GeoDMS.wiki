@@ -8,23 +8,18 @@ save target as).
 
 ### import GeoDMS language file
 
-1\) Open Notepad++2) Go to Language \> User defined Language \> Define
-your language.
+1\) Open Notepad++2) Go to Language \> User defined Language \> Define your language.
 
 [<File:ImportGeoDMSLanguageFile1.png>](File:ImportGeoDMSLanguageFile1.png "wikilink")
 
-3\) Click import and select the .xml-file that you just downloaded,
-"Import successful.".
+3\) Click import and select the .xml-file that you just downloaded, "Import successful.".
 
 [<File:ImportGeoDMSLanguageFile2.png>](File:ImportGeoDMSLanguageFile2.png "wikilink")
 
 4\) Restart Notepad++, this makes sure the language file is accessible.
 
-5\) Renavigate to the Language dropdown menu and select GeoDMS at the
-bottom. If you now open a .dms file you should see the syntax
-highlighted appropriately.
+5\) Renavigate to the Language dropdown menu and select GeoDMS at the bottom. If you now open a .dms file you should see the syntax highlighted appropriately.
 
 [<File:ImportGeoDMSLanguageFile3.png>](File:ImportGeoDMSLanguageFile3.png "wikilink")
 
-Note: for non-white background Notepad++ themes the C++ language
-definition is operable.
+Note: for non-white background Notepad++ themes the C++ language definition is operable.
