@@ -1,4 +1,4 @@
-*[[discrete_alloc function|Allocation_functions]], argument 2: LandUnitDomain*
+*[[discrete_alloc function|Allocation functions]], argument 2: LandUnitDomain*
 
 ## definition
 
