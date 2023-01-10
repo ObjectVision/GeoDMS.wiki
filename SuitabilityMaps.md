@@ -4,7 +4,7 @@
 
 SuitabilityMaps is the third [[argument]] of the  discrete_alloc function.
 
-This argument needs to refer to **a [[container]] with as [[subitems|subitem]] [[attributes|attribut]] for each land use type**.
+This argument needs to refer to [[container]] with as [[subitems|subitem]] [[attributes|attribute]] for each land use type.
 
 These attributes define the suitability for the land use type for each land unit. It is advised to configure a monetary [[values unit]] (e.g. EuroPerHa) for these attributes.
 
