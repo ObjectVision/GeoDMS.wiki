@@ -3,8 +3,7 @@
 Follow this link:
 [<http://svn.objectvision.nl/public/geodms/trunk/res/NotePadPlusPlus/GeoDMS_npp_def.xml>
 GeoDMS/dev/res/NotePadPlusPlus](http://svn.objectvision.nl/public/geodms/trunk/res/NotePadPlusPlus/GeoDMS_npp_def.xml_GeoDMS/dev/res/NotePadPlusPlus "wikilink")
-(username: guest, password: guest, if you see the xml-code, go back and
-save target as).
+(username: guest, password: guest, if you see the xml-code, go back and save target as).
 
 ### import GeoDMS language file
 
