@@ -46,5 +46,3 @@
   * [[MetaScript|MetaScript functions]]
   * [[Allocation|Allocation functions]]
   * [[Miscellaneous|Miscellaneous functions]]
-  * [[Grid|Grid functions]]
-
