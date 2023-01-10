@@ -7,7 +7,7 @@ Be aware, not all properties apply to all item types.
 
 ## all properties
 
--   **Cdf**: a classification scheme for a [[values unit|values unit]] or [[data item]]. If configured to a values unit, all data items with this values unit will use the classification (by default) in map and graph views. If the cdf property is configured to a data item, it is used in a graph or map view of this data item and overrules a cdf property configured to the values unit of the data item. The cdf property always needs to refer
+-   **[[cdf]]**: a classification scheme for a [[values unit|values unit]] or [[data item]]. If configured to a values unit, all data items with this values unit will use the classification (by default) in map and graph views. If the cdf property is configured to a data item, it is used in a graph or map view of this data item and overrules a cdf property configured to the values unit of the data item. The cdf property always needs to refer
     to the ClassBreaks item of a classification scheme.
 -   *ConfigFileColNr*: the vertical column position of the configured item in the configuration file.
 -   *ConfigFileLineNr*: the horizontal line position of the configured item in the configuration.
