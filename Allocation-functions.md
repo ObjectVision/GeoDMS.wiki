@@ -20,7 +20,7 @@ The discrete_alloc function is used to find the discrete allocation of land use 
 The discrete_alloc function has 11 [[arguments|argument]]:
 
 -   *[[TypeNames]]*: an [[attribute]] with the name of each land use type, [[value type]]: string;
--   *[[LandUnitDomain]]*: the [[domain unit] for which the allocation is calculated, value type: uint32;
+-   *[[LandUnitDomain]]*: the [[domain unit]] for which the allocation is calculated, value type: uint32;
 -   *[[SuitabilityMaps]]*: a [[container]] with a suitability map for each land use type, value type: int32;
 -   *[[PartioningAttribute]]*: an attribute that maps each land use type to a [[partitioning|relation]] id (a set of attributes with uint8 value type);
 -   *[[PartioningName]]*: an attribute that maps each partitioning to a partitioning name such as "province" or "municipality", value type: string;
