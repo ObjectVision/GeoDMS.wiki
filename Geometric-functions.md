@@ -20,8 +20,8 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 -   [[center_bound]] - *the center X and Y values of the points in each polygon*
 -   [[overlay_polygon (intersect)|overlay_polygon_(intersect)]] - *domain unit with the intersecting part of each polygon*
 -   [[split_polygon]] - *domain unit with all single polygons*
--   [[polygon_inflated]] - *increases each polygon*
--   [[polygon_deflated]] - *decreases each polygon*
+-   [[polygon inflated]] - *increases each polygon*
+-   [[polygon deflated]] - *decreases each polygon*
 -   [[polygon_connectivity]] - *domain unit with the connected polygons*
 -   [[sub (difference)|sub_(difference)]] - *a cutout of a polygon in another polygon*
 -   [[mul (overlap)|mul_(overlap)]] - the *overlap of two arrays of polygons*
@@ -34,7 +34,7 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 ## points/arcs
 
 -   [[dyna_point]] / dyna_point_with_ends - *configures a point set for an arc on an equal distance*
--   [[dyna_segment]] /dyna_segments_with-ends - *configures a segment set for an arc on an equal distance'
+-   [[dyna_segment]] /dyna_segments_with-ends - *configures a segment set for an arc on an equal distance*
 
 ## points/polygons
 
