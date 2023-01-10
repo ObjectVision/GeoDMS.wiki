@@ -5,9 +5,9 @@ String [[functions|Operators and functions]] operate on [[data items|data item]]
 -   [[strlen64]] - *same as strlen, but return the value as a uint64 value*
 -   [[substr (sub string)|substr]] - *extract a part of a string value*
 -   [[left]] - *extract a part of string value starting from the left*
--   [right]] - *extract a part of a string value starting from the right*
--   [strpos (string position)|strpos]] - *get the first character position of a specific character*
--   [[strrpos (string right position)](strrpos]] - *get the first character position of a specific character, starting from the right*
+-   [[right]] - *extract a part of a string value starting from the right*
+-   [[strpos (string position)|strpos]] - *get the first character position of a specific character*
+-   [[strrpos (string right position)|strrpos]] - *get the first character position of a specific character, starting from the right*
 -   [[strcount (string count)|strcount]] - *count the number a of occurrences of a substring in a string value*
 -   [[sort_str (sort string)|sort_str]] - *sort string values in ascending order*
 
