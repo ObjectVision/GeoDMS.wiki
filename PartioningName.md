@@ -1,25 +1,22 @@
-*[discrete_alloc function](Allocation_functions "wikilink"), argument
-5: PartioningName*
+*[[discrete_alloc function|Allocation functions]], argument 5: PartioningName*
 
 ## definition
 
-*PartioningName* is the fifth [argument](argument "wikilink") of the
-discrete_alloc function.
+*PartioningName* is the fifth [[argument]] of the discrete_alloc function.
 
-*PartioningName* is an [attribute](attribute "wikilink") that maps each
-PartioningAttribute to a [partioning](relation "wikilink") name
+*PartioningName* is an [attribute] that maps each [[PartioningAttribute]] to a [[partioning|relation]] name
 
-The [domain unit](domain_unit "wikilink") of this
-[attribute](attribute "wikilink") is the set of land use types.
+The [[domain unit]] of this attribute is the set of land use types.
 
 ## applies
 
--   [attribute](attribute "wikilink") *PartioningName* with [value
-    type](value_type "wikilink"): string.
+-   attribute *PartioningName* with value type: string.
 
 ## example
 
-[`unit`](unit "wikilink")<uint8>` lu_type: nrofrows = 3`
-`{ `
-`   `[`attribute`](attribute "wikilink")<string>` PartioningName: ['Living','Working','Nature'];`
-`}`
+<pre>
+unit&lt;uint8&gt; lu_type: nrofrows = 3
+{ 
+   attribute&lt;string&gt; PartioningName: ['Living','Working','Nature'];
+}
+</pre>
