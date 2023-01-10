@@ -32,7 +32,7 @@ Network [[functions|Operators and functions]] are used to build and calculate wi
 
 -   [[dijkstra obsolete dijkstra]]
 -   [[dijkstra obsolete dijkstra OD]]
--   [[dijkstra obsolete dijkstra_directed]]
+-   [[dijkstra obsolete dijkstra directed]]
 
 <!-- -->
 
