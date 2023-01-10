@@ -47,7 +47,7 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 ## arc/polygon
 
 -   [[arc_length]]
--   [[arc2segm]] *- divides an arc/polygon data item into [[segment|segments]]*
+-   [[arc2segm]] *- divides an arc/polygon data item into [[segments|segment]]*
 -   [[bg_simplify_linestring]] - *simplifies the geometry of an arc*
 -   [[bg_buffer_linestring]] - *creates a buffer polygon for each arc*
 -   [[bg_buffer_multi_point]]- *creates a buffer polygon for each coordinate of the arc/polygon*
