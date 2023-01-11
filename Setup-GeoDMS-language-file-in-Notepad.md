@@ -1,6 +1,6 @@
 ### GeoDMS language file
 
-The GeoDMS language file is called: GeoDMS_npp_def.xml. It can be found in the same folder where your GeoDMS version is installed (default: %ProgramFiles%/ObjectVision/GeoDms_version_).
+The GeoDMS language file is called: **GeoDMS_npp_def.xml**. It can be found in the same folder where your GeoDMS version is installed (default: %ProgramFiles%/ObjectVision/GeoDms<I>version</I>).
 
 ### import GeoDMS language file
 
