@@ -14,12 +14,12 @@ It can be found in the same folder where your GeoDMS version is installed (defau
 
 3) Click import and select the .xml-file that you just downloaded, "Import successful.".
 
-[[Images/ImportGeoDMSLanguageFile2.png]]
+[[images/LanguageFile2.png]]
 
 4) Restart Notepad++, this makes sure the language file is accessible.
 
 5) Renavigate to the Language dropdown menu and select GeoDMS at the bottom. If you now open a .dms file you should see the syntax highlighted appropriately.
 
-[[Images/ImportGeoDMSLanguageFile3.png]]
+[[images/LanguageFile3.png]]
 
 Note: for non-white background Notepad++ themes the C++ language definition is operable.
