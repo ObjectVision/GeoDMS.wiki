@@ -19,7 +19,7 @@ Aggregation [[functions|operators and functions]] are used to aggregate [[data i
 <!-- -->
 
 -   [[standard deviance(sd)|standard_deviance(sd)]]
--   [[(var)iance]|variance]]
+-   [[(var)iance|variance]]
 -   [[(corr)elation|correlation]]
 -   [[(cov)ariance|covariance]]
 
