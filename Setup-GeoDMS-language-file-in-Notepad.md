@@ -1,13 +1,12 @@
-### download GeoDMS language file
+### GeoDMS language file
 
-Follow this link:
-[<http://svn.objectvision.nl/public/geodms/trunk/res/NotePadPlusPlus/GeoDMS_npp_def.xml>
-GeoDMS/dev/res/NotePadPlusPlus](http://svn.objectvision.nl/public/geodms/trunk/res/NotePadPlusPlus/GeoDMS_npp_def.xml_GeoDMS/dev/res/NotePadPlusPlus "wikilink")
-(username: guest, password: guest, if you see the xml-code, go back and save target as).
+The GeoDMS language file is called: GeoDMS_npp_def.xml. It can be found in the same folder where your GeoDMS version is installed (default: %ProgramFiles%/ObjectVision/GeoDms_version_).
 
 ### import GeoDMS language file
 
-1\) Open Notepad++2) Go to Language \> User defined Language \> Define your language.
+1\) Open Notepad++
+
+2) Go to Language \> User defined Language \> Define your language.
 
 [<File:ImportGeoDMSLanguageFile1.png>](File:ImportGeoDMSLanguageFile1.png "wikilink")
 
