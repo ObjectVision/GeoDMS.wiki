@@ -1,5 +1,3 @@
-## introduction
-
 Kernels are used to define the size and weight of the neighborhood used in a [[Neighbourhood Potential]] calculation.
 
 A kernel in the GeoDMS consists of a non geographic [[grid domain]] with a weight [[attribute]] for this domain. This weight
