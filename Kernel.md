@@ -7,7 +7,6 @@ Kernels are usually configured in the GeoDMS configurations.
 
 ## basic
 
-
 The following kernel is also used in the [[Potential with kernel]] example.
 
 <pre>
