@@ -1,4 +1,4 @@
-*[Arithmetic functions](Arithmetic_functions "wikilink") subtract(-)*
+*[[Arithmetic functions]] subtract(-)*
 
 ## syntax
 
@@ -7,44 +7,36 @@
 
 ## definition
 
-sub(*a*, *b*) or a - b results in the element-by-element
-[**subtraction**](http://en.wikipedia.org/wiki/Subtraction) of the
-values of [data item](data_item "wikilink") *b* from the corresponding
-values of [data item](data_item "wikilink") *a*.
+sub(*a*, *b*) or a - b results in the element-by-element [**subtraction**](http://en.wikipedia.org/wiki/Subtraction) of the values of [[data item]] *b* from the corresponding values of [[data item]] *a*.
 
 ## applies to
 
-[Data items](data_item "wikilink") with Numeric or Point [value
-type](Value_Type "wikilink")
+[[Data items|[data item]] with Numeric or Point [[Value Type]]
 
 ## conditions
 
-1.  [Domain units](Domain_unit "wikilink") of the
-    [arguments](argument "wikilink") must match or be void
-    ([literals](http://en.wikipedia.org/wiki/Literal_(computer_programming))
-    or [parameters](parameter "wikilink") can be subtracted from data
-    [data items](data_item "wikilink") of any
-    [domain](domain_unit "wikilink")).
-2.  [Arguments](argument "wikilink") must have matching:
-    -   [value type](Value_Type "wikilink")
-    -   [metric](metric "wikilink")
+1.  [[Domain units|domain unit]] of the [[arguments|argument]] must match or be void ([literals](http://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be subtracted from [[data items|data item]] of any     [[domain|domain unit]]).
+2.  [[Arguments|argument]] must have matching:
+    -   [[value type]]
+    -   [[metric]]
 
 ## example
 
-`1`*`.`*` attribute`<float32>` AminB (ADomain) := `**`sub(`**`A, B`**`)`**`;`
-`2. attribute`<float32>` AminB (ADomain) := A `**`-`**`B;`
+<pre>
+attribute&lt;float32&gt; AminB (ADomain) := sub(A, B);
+attribute&lt;float32&gt; AminB (ADomain) := A - B;
+</pre>
 
-|     |      |          |           |
-|-----|------|----------|-----------|
-| A   | B    |          | **AminB** |
-| 0   | 1    | \-**1**  |           |
-| 1   | -1   | **2**    |           |
-| -2  | 2    | **-4**   |           |
-| 3.6 | 1.44 | **2.16** |           |
-| 999 | 111  | **888**  |           |
+| A   | B    |**AminB** |
+|-----|------|----------|
+| 0   | 1    | \-**1**  |
+| 1   | -1   | **2**    |
+| -2  | 2    | **-4**   |
+| 3.6 | 1.44 | **2.16** |
+| 999 | 111  | **888**  |
 
 *ADomain, nr of rows = 5*
 
 ## See also
 
--   [Sub (polygon difference)](Sub_(difference) "wikilink")
+-   [[Sub (polygon difference|Sub_(difference)]]
