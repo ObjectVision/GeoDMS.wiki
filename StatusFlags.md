@@ -38,7 +38,7 @@ SatusFlags selves can be configured in any order.
 
 ## example
 <pre>
-"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" <B>/S1 /S2</B? "C:\svn\GeoDMS\dev\webgen\cfg\dms.dms" /Results/pages
+"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" <B>/S1 /S2</B> "C:\svn\GeoDMS\dev\webgen\cfg\dms.dms" /Results/pages
 </pre>
 
 runs the GeoDMSRun with Multi Tasking flags 1 and 2 set
