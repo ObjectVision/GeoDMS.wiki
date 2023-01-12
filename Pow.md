@@ -20,7 +20,7 @@ The power operator can not (yet) be used associative, [[expressions|expression]]
 
 ## conditions
 
-1.  [[Domain|domain unit]] of the [[arguments|argument]] must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(mathematical_logic))\] or [[parameters|parameter]] can be calculated with [[data items|data item]] of any [[domain|domain unit]]).
+1.  [[Domain|domain unit]] of the [[arguments|argument]] must match or be [[void]] ([literals|(https://en.wikipedia.org/wiki/Literal_(mathematical_logic))] or [[parameters|parameter]] can be calculated with [[data items|data item]] of any [[domain|domain unit]]).
 2.  [[Arguments|argument]] must have matching:
     -   [[value type]]
 
