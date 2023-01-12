@@ -1,4 +1,4 @@
-*[Arithmetic functions](Arithmetic_functions "wikilink") negative (-)*
+*[[Arithmetic functions]] negative (-)*
 
 ## syntax
 
@@ -7,30 +7,29 @@
 
 ## definition
 
-neg(*a*) or - *a* results in the **negative** values of [data
-item](data_item "wikilink") *a*.
+neg(*a*) or - *a* results in the **negative** values of [[data item]] *a*.
 
 ## applies to
 
-[Data item](data_item "wikilink") or [unit](unit "wikilink") with
-Numeric [value type](value_type "wikilink")
+[[Data item|data_item]] or [[unit]] with Numeric [[value type]]
 
 ## example
 
-`1. `[`attribute`](attribute "wikilink")<float32>` negA (ADomain) := `**`neg`**`(A);`
-`2. `[`attribute`](attribute "wikilink")<float32>` negA (ADomain) := `**`-`**` A;`
+<pre>
+attribute&lt;float32&gt; negA (ADomain) := neg(A);
+attribute&lt;float32&gt; negA (ADomain) := - A;
+</pre>
 
-|     |          |          |
-|-----|----------|----------|
-| A   |          | **negA** |
-| 0   | **0**    |          |
-| 1   | **-1**   |          |
-| -2  | **2**    |          |
-| 3.6 | **-3.6** |          |
-| 999 | **-999** |          |
+| A   | **negA** |
+|-----|----------|
+| 0   | **0**    |
+| 1   | **-1**   |
+| -2  | **2**    |
+| 3.6 | **-3.6** |
+| 999 | **-999** |
 
 *ADomain, nr of rows = 5*
 
 ## see also
 
--   [sub](sub "wikilink")
+- [[sub]]
