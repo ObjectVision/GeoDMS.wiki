@@ -14,7 +14,7 @@ The sqrt function results in null values for negative values in the [[argument]]
 
 ## applies to
 
-[[data item]] or [[unit]] with Numeric [[value type]]
+data item or [[unit]] with Numeric [[value type]]
 
 ## example
 
