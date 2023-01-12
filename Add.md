@@ -25,8 +25,8 @@ Data items with Numeric, Point, or String [[value type]].
 ## example
 
 <pre>
-attribute&lt;float32&gt; addABC (ADomain) := <B>add(</B>A, B, C<B>)</B>;
-attribute&lt;float32&gt; addABC (ADomain) := A <B>+</B> B <B>+</B> C;
+1. attribute&lt;float32&gt; addABC (ADomain) := <B>add(</B>A, B, C<B>)</B>;
+2. attribute&lt;float32&gt; addABC (ADomain) := A <B>+</B> B <B>+</B> C;
 </pre>
 
 | A   | B    | C   | **addABC**|
