@@ -10,7 +10,7 @@ sqr(*a*) results in the [**square number**](https://en.wikipedia.org/wiki/Square
 
 ## applies to
 
-[[Data item]] or [[unit]] with Numeric [[value type]]
+Data item or [[unit]] with Numeric [[value type]]
 
 ## example
 
