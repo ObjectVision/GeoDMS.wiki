@@ -22,8 +22,8 @@ mod(*a*, *b*) or *a* % *b* is defined as *a* [**modulo**](https://en.wikipedia.o
 ## example
 
 <pre>
-attribute&lt;float32&gt; AmodB (ADomain) := <B>mod(</B>A, B<B>)</B>;
-attribute&lt;float32&gt; AmodB (ADomain) := A <B>%</B> B;
+1. attribute&lt;float32&gt; AmodB (ADomain) := <B>mod(</B>A, B<B>)</B>;
+2. attribute&lt;float32&gt; AmodB (ADomain) := A <B>%</B> B;
 </pre>
 
 | A   | B   |**AmodB**|
