@@ -1,4 +1,4 @@
-*[Arithmetic functions](Arithmetic_functions "wikilink") modulo (%)*
+*[[Arithmetic functions]] modulo (%)*
 
 ## syntax
 
@@ -7,41 +7,31 @@
 
 ## definition
 
-mod(*a*, *b*) or *a* % *b* is defined as *a*
-[**modulo**](https://en.wikipedia.org/wiki/Modulo_operation) *b*. The
-function results in the element-by-element remainder of division of the
-values of [data item](data_item "wikilink") *a* by the corresponding
-values of [data item](data_item "wikilink") *b*.
+mod(*a*, *b*) or *a* % *b* is defined as *a* [**modulo**](https://en.wikipedia.org/wiki/Modulo_operation) *b*. The function results in the element-by-element remainder of division of the values of [[data item]] *a* by the corresponding values of [[data item]] *b*.
 
 ## applies to
 
-[Data items](data_item "wikilink") with Numeric [value
-type](value_type "wikilink")
+[[Data items|data item]] with Numeric [[value type]]
 
 ## conditions
 
-1.  [Domain](domain_unit "wikilink") of the
-    [arguments](argument "wikilink") must match or be
-    [void](void "wikilink")
-    ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming))
-    or [parameters](parameter "wikilink") can be calculated with [data
-    items](data_item "wikilink") of any
-    [domain](domain_unit "wikilink")).
-2.  [Arguments](argument "wikilink") must have matching:
-    -   [value type](value_type "wikilink")
+1.  [Domain](domain_unit "wikilink") of the [[arguments|argument]] must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be calculated with [[data items|data item]] of any [[domain|domain unit]]).
+2.  [[Arguments|argument]] must have matching:
+    -   [[value type]]
 
 ## example
 
-`1. `[`attribute`](attribute "wikilink")<float32>` AmodB (ADomain) := `**`mod`**`(A, B);    `
-`2. `[`attribute`](attribute "wikilink")<float32>` AmodB (ADomain) := A `**`%`**` B;`
+<pre>
+attribute&lt;float32&gt; AmodB (ADomain) := <B>mod(</B>A, B<B>)</B>;
+attribute&lt;float32&gt; AmodB (ADomain) := A <B>%</B> B;
+</pre>
 
-|     |     |        |           |
-|-----|-----|--------|-----------|
-| A   | B   |        | **AmodB** |
-| 0   | 1   | **0**  |           |
-| 1   | 1   | **0**  |           |
-| 4   | 2   | **0**  |           |
-| 7   | 3   | **1**  |           |
-| -5  | -2  | **-1** |           |
+| A   | B   |**AmodB**|
+|-----|-----|-------- |
+| 0   | 1   | **0**   |
+| 1   | 1   | **0**   |
+| 4   | 2   | **0**   |
+| 7   | 3   | **1**   |
+| -5  | -2  | **-1**  |
 
 *ADomain, nr of rows = 5*
