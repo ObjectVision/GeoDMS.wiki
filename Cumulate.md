@@ -17,7 +17,7 @@
 
 ## applies to
 
--   [[[Attribute]] a with Numeric [[value type]]
+-   [[Attribute]] a with Numeric [[value type]]
 -   [[Relation attribute|relation]] with [[value type]] of the group CanBeDomainUnit
 
 ## conditions
