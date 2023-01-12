@@ -7,16 +7,16 @@
 
 ## definition
 
-mod(*a*, *b*) or *a* % *b* is defined as *a* [**modulo**](https://en.wikipedia.org/wiki/Modulo_operation) *b*. The function results in the element-by-element remainder of division of the values of [[data item]] *a* by the corresponding values of [[data item]] *b*.
+mod(*a*, *b*) or *a* % *b* is defined as *a* [**modulo**](https://en.wikipedia.org/wiki/Modulo_operation) *b*. The function results in the element-by-element remainder of division of the values of [[data item]] *a* by the corresponding values of data item *b*.
 
 ## applies to
 
-[[Data items|data item]] with Numeric [[value type]]
+Data items with Numeric [[value type]]
 
 ## conditions
 
-1.  [[Domain|domain unit]] of the [[arguments|argument]] must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be calculated with [[data items|data item]] of any [[domain|domain unit]]).
-2.  [[Arguments|argument]] must have matching:
+1.  Domain|domain unit of the [[arguments|argument]] must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be calculated with data items of any domain.
+2.  Arguments must have matching:
     -   [[value type]]
 
 ## example
