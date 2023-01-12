@@ -16,7 +16,7 @@ abs(*a*) results in the [**absolute values**](https://en.wikipedia.org/wiki/Abso
 ## example
 
 <pre>
-attribute<float32> absA (ADomain) := <B>abs(</B>A<B>)</B>;
+attribute&lt;float32&gt; absA (ADomain) := <B>abs(</B>A<B>)</B>;
 </pre>
 
 | A   |**absA** |
