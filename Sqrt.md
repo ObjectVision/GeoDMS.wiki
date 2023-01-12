@@ -20,7 +20,7 @@ The sqrt function results in null values for negative values in the [[argument]]
 
 <pre>
 attribute&lt;float32&gt; sqrtA (ADomain) := <B>sqrt(</B>A<B>)</B>;
-<pre>
+</pre>
 
 | A   |**sqrtA**  |
 |-----|-----------|
