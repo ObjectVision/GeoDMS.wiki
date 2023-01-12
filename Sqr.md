@@ -1,5 +1,4 @@
-*[Arithmetic functions](Arithmetic_functions "wikilink") square number
-(a<sup>2</sup>)*
+*[[Arithmetic functions]] square number (a<sup>2</sup>)*
 
 ## syntax
 
@@ -7,26 +6,24 @@
 
 ## definition
 
-sqr(*a*) results in the [**square
-number**](https://en.wikipedia.org/wiki/Square_number) of the values of
-[data item](data_item "wikilink") *a*, synonym for *a*<sup>2</sup>.
+sqr(*a*) results in the [**square number**](https://en.wikipedia.org/wiki/Square_number) of the values of [[data item]] *a*, synonym for *a*<sup>2</sup>.
 
 ## applies to
 
-[Data item](data_item "wikilink") or [unit](unit "wikilink") with
-Numeric [value type](value_type "wikilink")
+[[Data item]] or [[unit]] with Numeric [[value type]]
 
 ## example
 
-[`attribute`](attribute "wikilink")<float32>` sqrA (ADomain) := `**`sqr`**`(A);`
+<pre>
+attribute<float32> sqrA (ADomain) := <B>sqr(</B>A<B>)</B>;
+</pre>
 
-|     |            |          |
-|-----|------------|----------|
-| A   |            | **sqrA** |
-| 0   | **0**      |          |
-| 1   | **1**      |          |
-| -2  | **4**      |          |
-| 3.6 | **12.96**  |          |
-| 999 | **998001** |          |
+| A   | **sqrA**   | 
+|-----|------------|
+| 0   | **0**      |
+| 1   | **1**      |
+| -2  | **4**      |
+| 3.6 | **12.96**  |
+| 999 | **998001** |
 
 *ADomain, nr of rows = 5*
