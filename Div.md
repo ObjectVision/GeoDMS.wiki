@@ -7,8 +7,7 @@
 
 ## definition
 
-div(*a*, *b*) or a / b results in the element-by-element [**division**](http://en.wikipedia.org/wiki/Division_(mathematics)) of the values of [[data item]] *a* by the corresponding values of [[data item]] *b*. The resulting [[metric]] of the [[values unit]] is the
-[quotient](http://en.wikipedia.org/wiki/Quotient) of the [[metric]] of the [[arguments|argument]].
+div(*a*, *b*) or a / b results in the element-by-element [**division**](http://en.wikipedia.org/wiki/Division_(mathematics)) of the values of [[data item]] *a* by the corresponding values of data item *b*. The resulting [[metric]] of the [[values unit]] is the [quotient](http://en.wikipedia.org/wiki/Quotient) of the [[metric]] of the [[arguments|argument]].
 
 ## description
 
@@ -16,15 +15,14 @@ A division by zero results in an undefined ([[null]]) value.
 
 ## applies to
 
-[[Data items|data item]] with Numeric or Point [[value type]]
+Data items with Numeric or Point [[value type]]
 
-[[Units|unit]] with Numeric [[value type]]
+[[Units|unit]] with Numeric value type
 
 ## conditions
 
-1.  [[Domain units|domain unit]] of the [[arguments|argument]] must match or be [[void]] ([literals](http://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be divided by [[data items|data item]] of any
-    [[domain|domain unit]]).
-2.  [[Arguments|argument]] must have matching:
+1.  [[Domain units|domain unit]] of the arguments|argument must match or be [[void]] ([literals](http://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be divided by data items of any domain).
+2.  Arguments must have matching:
     -   [[value type]]
 
 ## example
