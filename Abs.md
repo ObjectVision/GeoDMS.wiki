@@ -11,7 +11,7 @@ abs(*a*) results in the [**absolute values**](https://en.wikipedia.org/wiki/Abso
 
 ## applies to
 
-[[Data item]] with int8, int16, int32, float32 or float64 [[value type]]
+Data item with int8, int16, int32, float32 or float64 [[value type]]
 
 ## example
 
