@@ -7,15 +7,15 @@
 
 ## definition
 
-sub(*a*, *b*) or a - b results in the element-by-element [**subtraction**](http://en.wikipedia.org/wiki/Subtraction) of the values of [[data item]] *b* from the corresponding values of [[data item]] *a*.
+sub(*a*, *b*) or a - b results in the element-by-element [**subtraction**](http://en.wikipedia.org/wiki/Subtraction) of the values of [[data item]] *b* from the corresponding values of data item *a*.
 
 ## applies to
 
-[[Data items|data item]] with Numeric or Point [[Value Type]]
+Data items with Numeric or Point [[Value Type]]
 
 ## conditions
 
-1.  [[Domain units|domain unit]] of the [[arguments|argument]] must match or be [[void]] ([literals](http://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be subtracted from [[data items|data item]] of any     [[domain|domain unit]]).
+1.  [[Domain units|domain unit]] of the [[arguments|argument]] must match or be [[void]] ([literals](http://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be subtracted from data items of any domain).
 2.  [[Arguments|argument]] must have matching:
     -   [[value type]]
     -   [[metric]]
