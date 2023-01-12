@@ -23,8 +23,8 @@ sub(*a*, *b*) or a - b results in the element-by-element [**subtraction**](http:
 ## example
 
 <pre>
-attribute&lt;float32&gt; AminB (ADomain) := <B>sub</B>(A, B);
-attribute&lt;float32&gt; AminB (ADomain) := A <B>-</B> B;
+1. attribute&lt;float32&gt; AminB (ADomain) := <B>sub</B>(A, B);
+2. attribute&lt;float32&gt; AminB (ADomain) := A <B>-</B> B;
 </pre>
 
 | A   | B    |**AminB** |
