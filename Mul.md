@@ -17,7 +17,7 @@ mul(*a*,*b*, ...) or *a* \* *b* \* ... results in the element-by-element [**mult
 
 ## conditions
 
-1.  [[Domain units|domain unit]] of the [[arguments|argument]] must match or be [void](void "wikilink") ([literals](http://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be added to [[data items|data_item]] of any     [[domain|domain unit]]).
+1.  [[Domain units|domain unit]] of the [[arguments|argument]] must match or be [void](void "wikilink") ([literals](http://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be added to [[data items|data item]] of any     [[domain|domain unit]]).
 2.  [[Arguments|argument]] must have matching:
     -   [[value type]]
 
@@ -25,7 +25,7 @@ mul(*a*,*b*, ...) or *a* \* *b* \* ... results in the element-by-element [**mult
 
 <pre>
 attribute&lt;float32&gt; mulABC (ADomain) := <B>mul(A</B>, B, C<B>)</B>    
-attribute&lt;float32&gt; mulABC (ADomain) := A <B>*</B> B <B>*C</B>;
+attribute&lt;float32&gt; mulABC (ADomain) := A <B>*</B> B <B>*</B>C;
 </pre>
 
 | A   | B    | C   | **mulABC**  | 
