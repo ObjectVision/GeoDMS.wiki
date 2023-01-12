@@ -11,13 +11,13 @@ neg(*a*) or - *a* results in the **negative** values of [[data item]] *a*.
 
 ## applies to
 
-[[Data item|data_item]] or [[unit]] with Numeric [[value type]]
+[[Data item|data item]] or [[unit]] with Numeric [[value type]]
 
 ## example
 
 <pre>
-attribute&lt;float32&gt; negA (ADomain) := neg(A);
-attribute&lt;float32&gt; negA (ADomain) := - A;
+1. attribute&lt;float32&gt; negA (ADomain) := neg(A);
+2. attribute&lt;float32&gt; negA (ADomain) := - A;
 </pre>
 
 | A   | **negA** |
