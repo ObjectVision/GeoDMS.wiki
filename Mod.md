@@ -15,7 +15,7 @@ Data items with Numeric [[value type]]
 
 ## conditions
 
-1.  Domain|domain unit of the [[arguments|argument]] must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be calculated with data items of any domain.
+1.  Domain unit of the [[arguments|argument]] must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be calculated with data items of any domain.
 2.  Arguments must have matching:
     -   [[value type]]
 
