@@ -24,7 +24,7 @@ mul(*a*,*b*, ...) or *a* \* *b* \* ... results in the element-by-element [**mult
 ## example
 
 <pre>
-attribute&lt;float32&gt; mulABC (ADomain) := <B>mul(A</B>, B, C<B>)</B>    
+attribute&lt;float32&gt; mulABC (ADomain) := <B>mul(</B>A, B, C<B>)</B>    
 attribute&lt;float32&gt; mulABC (ADomain) := A <B>*</B> B <B>*</B>C;
 </pre>
 
