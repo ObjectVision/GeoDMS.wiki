@@ -27,7 +27,7 @@ The power operator can not (yet) be used associative, [[expressions|expression]]
 ## example
 
 <pre>
-attribute&lt;float32&gt; powAB (ADomain) := <B>pow(</B>A, <B>B)</B>;
+attribute&lt;float32&gt; powAB (ADomain) := <B>pow(</B>A, B<B>)</B>;
 attribute&lt;float32&gt; powAB (ADomain) := A<B>^</B>B;
 </pre>
 
