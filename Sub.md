@@ -15,7 +15,7 @@ sub(*a*, *b*) or a - b results in the element-by-element [**subtraction**](http:
 
 ## conditions
 
-1.  [[Domain units|domain unit]] of the [[arguments|argument]] must match or be void ([literals](http://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be subtracted from [[data items|data item]] of any     [[domain|domain unit]]).
+1.  [[Domain units|domain unit]] of the [[arguments|argument]] must match or be [[void]] ([literals](http://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be subtracted from [[data items|data item]] of any     [[domain|domain unit]]).
 2.  [[Arguments|argument]] must have matching:
     -   [[value type]]
     -   [[metric]]
