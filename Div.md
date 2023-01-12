@@ -30,8 +30,8 @@ A division by zero results in an undefined ([[null]]) value.
 ## example
 
 <pre>
-attribute&lt;float32&gt; divAB (ADomain) := <B>div(</B>A, B<B>)</B>;    
-attribute&lt;float32&gt; divAB (ADomain) := A <B>/</B> B;
+1. attribute&lt;float32&gt; divAB (ADomain) := <B>div(</B>A, B<B>)</B>;    
+2. attribute&lt;float32&gt; divAB (ADomain) := A <B>/</B> B;
 </pre>
 
 | A   | B    |**divAB**|
