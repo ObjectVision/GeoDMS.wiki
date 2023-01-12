@@ -1,5 +1,4 @@
-*[Arithmetic functions](Arithmetic_functions "wikilink") square root
-(√a)*
+*[[Arithmetic functions]] square root (√a)*
 
 ## syntax
 
@@ -7,31 +6,28 @@
 
 ## definition
 
-sqrt(*a*) results in the [*square
-root*](https://en.wikipedia.org/wiki/Square_root) of the values of [data
-item](data_item "wikilink") *a*, synonym with √*a*.
+sqrt(*a*) results in the [*square root*](https://en.wikipedia.org/wiki/Square_root) of the values of [[data item]] *a*, synonym with √*a*.
 
 ## description
 
-The sqrt function results in null values for negative values in the
-[argument](argument "wikilink").
+The sqrt function results in null values for negative values in the [[argument]].
 
 ## applies to
 
-[data item](data_item "wikilink") or [unit](unit "wikilink") with
-Numeric [value type](value_type "wikilink")
+[[data item]] or [[unit]] with Numeric [[value type]]
 
 ## example
 
-`attribute`<float32>` sqrtA (ADomain) := `**`sqrt`**`(A);`
+<pre>
+attribute&lt;float32&gt; sqrtA (ADomain) := <B>sqrt(</B>A<B>)</B>;
+<pre>
 
-|     |           |           |
-|-----|-----------|-----------|
-| A   |           | **sqrtA** |
-| 0   | **0**     |           |
-| 1   | **1**     |           |
-| -2  | **null**  |           |
-| 3.6 | **1.897** |           |
-| 999 | **31.6**  |           |
+| A   |**sqrtA**  |
+|-----|-----------|
+| 0   | **0**     |
+| 1   | **1**     |
+| -2  | **null**  |
+| 3.6 | **1.897** |
+| 999 | **31.6**  |
 
 *ADomain, nr of rows = 5*
