@@ -16,7 +16,7 @@ neg(*a*) or - *a* results in the **negative** values of [[data item]] *a*.
 ## example
 
 <pre>
-1. attribute&lt;float32&gt; negA (ADomain) := <B>negx(<B>A<B>)<B>;
+1. attribute&lt;float32&gt; negA (ADomain) := <B>neg(</B>A<B>)</B>;
 2. attribute&lt;float32&gt; negA (ADomain) := <B>-</B> A;
 </pre>
 
