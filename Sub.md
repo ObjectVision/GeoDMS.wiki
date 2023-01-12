@@ -2,8 +2,8 @@
 
 ## syntax
 
--   sub(*a, b*)
--   *a* - *b*
+-   **sub**(*a, b*)
+-   *a* **-** *b*
 
 ## definition
 
@@ -11,7 +11,7 @@ sub(*a*, *b*) or a - b results in the element-by-element [**subtraction**](http:
 
 ## applies to
 
-[[Data items|[data item]] with Numeric or Point [[Value Type]]
+[[Data items|data item]] with Numeric or Point [[Value Type]]
 
 ## conditions
 
