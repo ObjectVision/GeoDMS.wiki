@@ -11,7 +11,7 @@ neg(*a*) or - *a* results in the **negative** values of [[data item]] *a*.
 
 ## applies to
 
-[[Data item|data item]] or [[unit]] with Numeric [[value type]]
+Data item or [[unit]] with Numeric [[value type]]
 
 ## example
 
