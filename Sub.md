@@ -39,4 +39,4 @@ attribute&lt;float32&gt; AminB (ADomain) := A - B;
 
 ## See also
 
--   [[Sub (polygon difference|Sub_(difference)]]
+-   [[Sub (polygon difference)|Sub_(difference)]]
