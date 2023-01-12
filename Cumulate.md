@@ -1,4 +1,4 @@
-*[Arithmetic functions](Arithmetic_functions "wikilink") cumulate*
+*[[Arithmetic functions]] cumulate*
 
 ## syntax
 
@@ -7,46 +7,23 @@
 
 ## definition
 
--   cumulate(*a*) results in an [attribute](attribute "wikilink") with
-    the **cumulation** of the non [null](null "wikilink") values of
-    [attribute](attribute "wikilink") *a*.
--   cumulate(*a*, *relation*) results in an
-    [attribute](attribute "wikilink") with the **cumulation** of the
-    non [null](null "wikilink") values of
-    [attribute](attribute "wikilink") *a*, grouped by the
-    *[relation](relation "wikilink")*.The [domain
-    unit](domain_unit "wikilink") of the resulting
-    [attribute](attribute "wikilink") is the [values
-    unit](values_unit "wikilink") of the relation attribute.
+-   cumulate(*a*) results in an [[attribute]] with the **cumulation** of the non [[null]] values of attribute *a*.
+-   cumulate(*a*, *relation*) results in an attribute with the **cumulation** of the non [[null]] values of attribute *a*, grouped by the   *[[relation]]*.The [[domain unit]] of the resulting attribute is the values unit of the relation attribute.
 
 ## description
 
-1.  For [domain units](domain_unit "wikilink") with [index
-    numbers](index_numbers "wikilink") starting from 0 (default),
-    *cumulate(const(1, domainunit, uint32)) - 1* is synonym for
-    *[id](id "wikilink")([domain unit](domain_unit "wikilink"))*. It
-    is advised to use the [id](id "wikilink") function in such a case.
-2.  There is no *id(domainunit, relation)* function, use
-    *cumulate(const(1, domainunit, uint32), relation) - 1* to calculate
-    [index numbers](index_numbers "wikilink") for each entry in the
-    [relation](relation "wikilink") [domain](domain_unit "wikilink").
+1.  For [[domain units|domain unit]] with [[index numbers]] starting from 0 (default), *cumulate(const(1, domainunit, uint32)) - 1* is synonym for *[[id]][[domain unit]]*. It is advised to use the id function in such a case.
+2.  There is no *id(domainunit, relation)* function, use *cumulate(const(1, domainunit, uint32), relation) - 1* to calculate index numbers for each entry in the [[relation]] domain.
 
 ## applies to
 
--   [Attribute](attribute "wikilink") a with Numeric [value
-    type](value_type "wikilink")
--   [Relation attribute](relation "wikilink") with [value
-    type](value_type "wikilink") of the group CanBeDomainUnit
+-   [[[Attribute]] a with Numeric [[value type]]
+-   [[Relation attribute|relation]] with [[value type]] of the group CanBeDomainUnit
 
 ## conditions
 
-1.  The [values unit](values_unit "wikilink") of the resulting [data
-    item](data_item "wikilink") should match with regard to [value
-    type](value_type "wikilink") and [metric](metric "wikilink") with
-    the [values unit](values_unit "wikilink") of
-    [attribute](attribute "wikilink") a.
-2.  The [domain](domain_unit "wikilink") of
-    [arguments](argument "wikilink") a and relation must match.
+1.  The [[values unit]] of the resulting [[data item]] should match with regard to value type and [[metric]] with  the values unit of attribute a.
+2.  The domain unit of [[arguments|argument]] a and relation must match.
 
 ## since version
 
@@ -54,12 +31,13 @@
 
 ## example
 
-[`attribute`](attribute "wikilink")<uint32>` cumulateNrInh       (City) := `**`cumulate`**`(City/NrInhabitants);`
-[`attribute`](attribute "wikilink")<uint32>` cumulateNrInhRegion (City) := `**`cumulate`**`(City/NrInhabitants, City/Region_rel);`
+<pre>
+1. attribute&lt;uint32&gt; cumulateNrInh       (City) := <B>cumulate(</B>City/NrInhabitants<B>)</B>;
+2. attribute&lt;uint32&gt; cumulateNrInhRegion (City) := <B>cumulate(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
+</pre>
 
-|                    |                 |                   |                         |
-|--------------------|-----------------|-------------------|-------------------------|
 | City/NrInhabitants | City/Region_rel | **cumulateNrInh** | **cumulateNrInhRegion** |
+|--------------------|-----------------|-------------------|-------------------------|
 | 550                | 0               | **550**           | **550**                 |
 | 525                | 1               | **1075**          | **525**                 |
 | 300                | 2               | **1375**          | **300**                 |
