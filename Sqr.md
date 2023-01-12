@@ -15,7 +15,7 @@ sqr(*a*) results in the [**square number**](https://en.wikipedia.org/wiki/Square
 ## example
 
 <pre>
-attribute&ltfloat32&gt sqrA (ADomain) := <B>sqr(</B>A<B>)</B>;
+attribute&lt;float32&gt; sqrA (ADomain) := <B>sqr(</B>A<B>)</B>;
 </pre>
 
 | A   | **sqrA**   | 
