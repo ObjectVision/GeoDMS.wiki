@@ -15,12 +15,12 @@ The comparison between two missing values (null == null) results in the value Fa
 
 ## applies to
 
-[[Data items|data item]] with Numeric, Point, string or bool [[value type]]
+Data items with Numeric, Point, string or bool [[value type]]
 
 ## conditions
 
-1. [[Domain|domain unit]] of the [[arguments|argument]] must match or be [[void]]([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)%7Cliterals) or [[parameters|parameter]] can be compared to [[data items|data item]] of any domain unit.
-2. [[Arguments|argument]] must have matching:
+1. [[Domain|domain unit]] of the [[arguments|argument]] must match or be [[void]]([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)%7Cliterals) or [[parameters|parameter]] can be compared to data items of any domain unit.
+2. Arguments must have matching:
    - [[value type]]
    - [[metric]]
 
@@ -48,5 +48,5 @@ The comparison between two missing values (null == null) results in the value Fa
 
 ## see also
 
-- [[equals or both values null|Eq or both null]]
+- [[equals or both values null|Eq_or_both_null]]
 - [[float_isNearby]]
