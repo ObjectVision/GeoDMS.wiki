@@ -48,5 +48,5 @@ The comparison between two missing values (null == null) results in the value Fa
 
 ## see also
 
-- [[equals or both values null|eq_or_both_null]]
+- [[equals or both values null|Eq or both null]]
 - [[float_isNearby]]
