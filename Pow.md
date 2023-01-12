@@ -7,8 +7,7 @@
 
 ## definition
 
-pow(*base*, *exp*) or *base*^*exp* results in the element-by-element [**exponentiation**](https://en.wikipedia.org/wiki/Exponentiation) of the base values of [[data item]] *base* to the corresponding exponent values of [[data item]]
-*exp*.
+pow(*base*, *exp*) or *base*^*exp* results in the element-by-element [**exponentiation**](https://en.wikipedia.org/wiki/Exponentiation) of the base values of [[data item]] *base* to the corresponding exponent values of data item *exp*.
 
 ## description
 
@@ -16,11 +15,11 @@ The power operator can not (yet) be used associative, [[expressions|expression]]
 
 ## applies to
 
-[[Data items|data item]] with float32 or float 64 [[value type]]
+Data items with float32 or float 64 [[value type]]
 
 ## conditions
 
-1.  [[Domain|domain unit]] of the [[arguments|argument]] must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(mathematical_logic)) or [[parameters|parameter]] can be calculated with [[data items|data item]] of any [[domain|domain unit]]).
+1.  [[Domain|domain unit]] of the [[arguments|argument]] must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(mathematical_logic)) or [[parameters|parameter]] can be calculated with data items of any domain).
 2.  [[Arguments|argument]] must have matching:
     -   [[value type]]
 
