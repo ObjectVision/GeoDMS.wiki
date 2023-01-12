@@ -8,17 +8,17 @@
 ## definition
 
 -   cumulate(*a*) results in an [[attribute]] with the **cumulation** of the non [[null]] values of attribute *a*.
--   cumulate(*a*, *relation*) results in an attribute with the **cumulation** of the non [[null]] values of attribute *a*, grouped by the   *[[relation]]*. The [[domain unit]] of the resulting attribute is the values unit of the relation attribute.
+-   cumulate(*a*, *relation*) results in an attribute with the **cumulation** of the non null values of attribute *a*, grouped by the *[[relation]]*. The [[domain unit]] of the resulting attribute is the values unit of the relation attribute.
 
 ## description
 
-1.  For domain units with [[index numbers]] starting from 0 (default), *cumulate(const(1, domainunit, uint32)) - 1* is synonym for *[[id]]([[domain unit]])*. It is advised to use the id function in such a case.
-2.  There is no *id(domainunit, relation)* function, use *cumulate(const(1, domainunit, uint32), relation) - 1* to calculate index numbers for each entry in the [[relation]] domain.
+1.  For domain units with [[index numbers]] starting from 0 (default), *cumulate(const(1, domainunit, uint32)) - 1* is synonym for *[[id]](domain unit)*. It is advised to use the id function in such a case.
+2.  There is no *id(domainunit, relation)* function, use *cumulate(const(1, domainunit, uint32), relation) - 1* to calculate index numbers for each entry in the relation domain.
 
 ## applies to
 
--   [[Attribute]] a with Numeric [[value type]]
--   [[Relation attribute|relation]] with [[value type]] of the group CanBeDomainUnit
+-   Attribute a with Numeric [[value type]]
+-   [[Relation attribute|relation]] with value type of the group CanBeDomainUnit
 
 ## conditions
 
