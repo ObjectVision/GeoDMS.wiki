@@ -18,7 +18,7 @@ A division by zero results in an undefined ([[null]]) value.
 
 [[Data items|data item]] with Numeric or Point [[value type]]
 
-[Units|unit] with Numeric [[value type]]
+[[Units|unit]] with Numeric [[value type]]
 
 ## conditions
 
