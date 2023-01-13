@@ -1,51 +1,35 @@
-*[Aggregation functions](Aggregation_functions "wikilink") sum*
+*[[Aggregation functions]] sum*
 
 ## syntax
 
--   sum(*a*)
--   sum(*a*, *relation*)
--   sum_x(a) or sum_x(a, relation) where x in {(\|u)int(8\|16\|32\|64),
-    float64, (i\|u\|d)point }
+- sum(*a*)
+- sum(*a*, *relation*)
+- sum_x(a) or sum_x(a, relation) where x in {(|u)int(8|16|32|64),float64, (i|u|d)point }
 
 ## definition
 
--   sum(*a*) results in a [parameter](parameter "wikilink") with the
-    **sum** of the non null values of [attribute](attribute "wikilink")
-    *a*.
--   sum(*a*, *relation*) results in an attribute with the **sum** of the
-    non null values of [attribute](attribute "wikilink") *a*, grouped
-    by *[relation](relation "wikilink")*. The [domain
-    unit](domain_unit "wikilink") of the resulting
-    [attribute](attribute "wikilink") is the [values
-    unit](values_unit "wikilink") of the
-    [relation](relation "wikilink").
+- sum(*a*) results in a [[parameter]] with the **sum** of the non null values of [[attribute]] *a*.
+- sum(*a*, *relation*) results in an attribute with the **sum** of the non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [values unit] of the [[relation]].
 
 ## applies to
 
--   [attribute](attribute "wikilink") *a* with Numeric [value
-    type](value_type "wikilink")
--   *[relation](relation "wikilink")* with [value
-    type](value_type "wikilink") of the group CanBeDomainUnit
+- attribute *a* with Numeric [[value type]]
+- *relation* with value type of the group CanBeDomainUnit
 
 ## conditions
 
-1.  The [values unit](values_unit "wikilink") of the resulting [data
-    item](data_item "wikilink") should match with regard to [value
-    type](value_type "wikilink") and [metric](metric "wikilink") with
-    the [values unit](values_unit "wikilink") of
-    [attribute](attribute "wikilink") *a*.
-2.  The [domain](domain_unit "wikilink") of
-    [argument](argument "wikilink") *a* and
-    *[relation](relation "wikilink")* must match.
+1. The values unit of the resulting data item should match with regard to value type and [[metric]] with the values unit of attribute *a*.
+2. The domain unit of argument *a* and  *relation* must match.
 
 ## example
 
-[`parameter`](parameter "wikilink")<uint32>` sumNrInh                := `**`sum`**`(City/NrInhabitants); result = 2250`
-[`attribute`](attribute "wikilink")<uint32>` sumNrInhRegion (Region)):= `**`sum`**`(City/NrInhabitants, City/Region_rel);`
+<pre>
+parameter&lt;uint32&gt; sumNrInh                := <B>sum(</B>City/NrInhabitants<B>)</B>; result = 2250
+attribute&lt;uint32&gt; sumNrInhRegion (Region)):= <B>sum(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
+</pre>
 
-|                    |                 |
-|--------------------|-----------------|
 | City/NrInhabitants | City/Region_rel |
+|--------------------|-----------------|
 | 550                | 0               |
 | 525                | 1               |
 | 300                | 2               |
@@ -57,9 +41,8 @@
 *domain City, nr of rows = 7*
 
 
-|                    |
-|--------------------|
 | **sumNrInhRegion** |
+|--------------------|
 | **550**            |
 | **1025**           |
 | **300**            |
