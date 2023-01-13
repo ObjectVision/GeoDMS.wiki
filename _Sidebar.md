@@ -23,7 +23,7 @@
 - [[Value Type|Value type]]
 - [[Configuration examples|Configuration examples]]
 - [[Known Issues|Known Issues]]
-- [[Operators and functions|Operators and functions]]
+- [[Operators|Operator]] and [[functions|Operators and functions]]
   * [[Operators|Operator]]
   * [[Arithmetic|Arithmetic functions]]
   * [[Ordering|Ordering functions]]
