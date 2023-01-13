@@ -8,7 +8,7 @@
 
 The sort(*a*) function sorts a numeric, point or boolean [[attribute]] in an numeric ascending order.
 
-- [Null] values become the first elements in the resulting order
+- [[null]] values become the first elements in the resulting order
 - in boolean items False values are sorted before True values
 - in [[two-dimensional|two-dimensional domain]] [[data items|data item], the sort order is based on the first coordinate.
 
