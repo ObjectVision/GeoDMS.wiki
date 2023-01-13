@@ -25,7 +25,7 @@
 
 <pre>
 parameter&lt;uint32&gt; sumNrInh                := <B>sum(</B>City/NrInhabitants<B>)</B>; result = 2250
-attribute&lt;uint32&gt; sumNrInhRegion (Region)):= <B>sum(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
+attribute&lt;uint32&gt; sumNrInhRegion (Region) := <B>sum(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
 </pre>
 
 | City/NrInhabitants | City/Region_rel |
