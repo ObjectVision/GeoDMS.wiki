@@ -31,7 +31,7 @@ Data items with Numeric, string or bool [[value type]]
 2. attribute&lt;bool&gt; AgeB (CDomain) := A <B>&gt;=</B> B;
 </pre>
 
-| A    | B    | **AgtB**  |
+| A    | B    | **AgeB**  |
 |------|------|-----------|
 | 0    | 0    | **True**  |
 | 1    | 2    | **False** |
