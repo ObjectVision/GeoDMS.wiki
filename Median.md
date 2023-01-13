@@ -35,7 +35,7 @@ since 2008
 ## example
 <pre>
 attribute&lt;uint32&gt; medianABC (ADomain) := <B>median(</B>A, B, C<B>)</B>;
-<pre>
+</pre>
 
 <table>
 <tbody>
