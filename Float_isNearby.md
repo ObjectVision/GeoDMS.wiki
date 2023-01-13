@@ -1,4 +1,4 @@
-*[[Ordering functions]] float_isNearby *
+*[[Ordering functions]] float_isNearby*
 
 ## syntax
 
