@@ -27,7 +27,7 @@ Data items with Numeric, Point. string or bool [[value type]]
 ## example
 <pre>
 attribute&lt;bool&gt; AneB (CDomain) := <B>ne(</B>A, B<B>)</B>;
-attribute&lt;bool&gt; AneB (CDomain) := A <B><></B> B;`
+attribute&lt;bool&gt; AneB (CDomain) := A <B><></B> B;
 </pre>
 
 ## see also
