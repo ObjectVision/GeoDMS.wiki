@@ -26,7 +26,7 @@ Data items with Numeric or string value type
 ## example
 
 <pre>
-attribute<uint32> max_elemABC (ADomain) := <B>max_elem(</B>A, B, C<B>)</B>;
+attribute&lt;uint32&gt; max_elemABC (ADomain) := <B>max_elem(</B>A, B, C<B>)</B>;
 </pre>
 
 <table>
