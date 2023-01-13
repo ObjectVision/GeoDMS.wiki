@@ -27,7 +27,7 @@ Data items with Numeric, string or bool [[value type]
 ## example
 
 <pre>
-1. attribute&lt;bool&gt; AgtB (CDomain) := <B>gt(A</B>, B<B>)</B>;
+1. attribute&lt;bool&gt; AgtB (CDomain) := <B>gt(</B>A, B<B>)</B>;
 2. attribute&lt;bool&gt; AgtB (CDomain) := A <B>&gt;</B> B;
 </pre>
 
