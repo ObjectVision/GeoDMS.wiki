@@ -1,4 +1,4 @@
-*[[Ordering functions]] less than (\<)C
+*[[Ordering functions]] less than (\<)*
 
 ## syntax
 
