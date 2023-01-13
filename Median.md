@@ -11,7 +11,7 @@ Thus median(a, b, c) :=
 median(a, interval([[min_elem]](b, c), [[max_elem]](b, c)))<BR>
 :=<BR> 
 a \< min_elem(b, c)<BR> 
-   ? min_elem(b, c)<BR> 
+&nbsp;&nbsp;   ? min_elem(b, c)<BR> 
    : max_elem(b, c) \< a <BR>
       ? max_elem(b, c) <BR>
       : a<BR>
@@ -122,6 +122,6 @@ attribute&lt;uint32&gt; medianABC (ADomain) := <B>median(</B>A, B, C<B>)</
 </tbody>
 </table>
 
-*EDomain, nr of rows = 11*
+*ADomain, nr of rows = 10*
 
 *In earlier versions (before 7.202) a null value in one of the arguments could result in a null value of the resulting data item. This now only occurs if all arguments have null values.* *This is a results of the implementation of [[min_elem]] and [[max_elem]] as functions that since then return the minimum defined value of each row.*
