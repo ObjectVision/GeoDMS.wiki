@@ -25,7 +25,7 @@ container wmts_layer 
 
   unit&lt;uint32&gt; TileMatrixEl := range(uint32, 0, nr_att * nr_row)
    {
-      attribute <string> values:      
+      attribute&lt;string&gt; values:      
         //name         , ScaleDen    , Top        , Left      ,Width ,Height , MatrixWidth, MatrixHeight</span>
       [
         'EPSG:28992:0' ,'12288000'   ,'-285401.92', '903402.0', '256' ,'256' ,    '1'  ,    '1'
