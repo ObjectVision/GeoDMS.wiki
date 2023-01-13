@@ -1,4 +1,4 @@
-*[Ordering functions](Ordering_functions "wikilink") argmax*
+*[[Ordering functions]] argmax*
 
 ## syntax
 
@@ -6,42 +6,31 @@ argmax(*a*, *b*, .. , *n*)
 
 ## definition
 
-argmax(*a*, *b*, .. , *n*) results in a uint32 [data
-item](data_item "wikilink") with the order number of the
-[argument](argument "wikilink") with the **highest value** for the
-element-by-element comparison.
+argmax(*a*, *b*, .. , *n*) results in a uint32 [[data item]] with the order number of the [[argument]] with the **highest value** for the element-by-element comparison.
 
-The [domain unit](domain_unit "wikilink") of the resulting item is the
-same as the [domain units](domain_unit "wikilink") of all
-[arguments](argument "wikilink") of the function.
+The [[domain unit]] of the resulting item is the same as the domain units of all arguments of the function.
 
-The [values unit](values_unit "wikilink") of the resulting item is
-[value type](value_type "wikilink") of the [domain
-unit](domain_unit "wikilink") of all [arguments](argument "wikilink")
-of the function. But is by default a uint32. For other value types use
-for example *argmax_uint8(a, b, .. , n).*
+The [[values unit]] of the resulting item is [[value type]] of the domain unit of all arguments of the function. But is by default a uint32. For other value types use for example *argmax_uint8(a, b, .. , n).*
 
-If the highest value occurs more than once, the function results the
-first order number.
+If the highest value occurs more than once, the function results the first order number.
 
-'null' is considered lower than any other value.
+[[null]] is considered lower than any other value.
 
 ## applies to
 
-[Data items](data_item "wikilink") with Numeric or string [value
-type](value_type "wikilink")
+Data items with Numeric or string value type
 
 ## conditions
 
-1.  [Domain](domain_unit "wikilink") of the arguments must match or be
-    void.
-2.  [Arguments](argument "wikilink") must have matching:
-    -   [value type](value_type "wikilink")
-    -   [metric](metric "wikilink")
+1.  [[Domain|domain unit]] of the arguments must match or be void.
+2.  [[Arguments|argument]] must have matching:
+    -   [[value type]]
+    -   [[metric]]
 
 ## example
-
-[`attribute`](attribute "wikilink")<uint32>` argmaxABC (DomDomain) := `**`argmax`**`(A, B, C);`
+<pre>
+attribute&lt;uint32&gt; argmaxABC (DomDomain) := <B>argmax(</B>A, B, C<B>)</B>;
+</pre>
 
 <table>
 <tbody>
@@ -130,14 +119,11 @@ sequencenr: 2</p></td>
 
 *DomDomain, nr of rows = 10*
 
-*In earlier versions (before 7.202) a null value in one of the arguments
-could result in a null value of the resulting data item.*
+*In earlier versions (before 7.202) a null value in one of the arguments could result in a null value of the resulting data item.*
 
 ## see also
 
--   argmax_uint16, a version of the argmax function resulting in a
-    uint16 [data item](data_item "wikilink")
--   argmax_uint8, a version of the argmax function resulting in a uint8
-    [data item](data_item "wikilink")
--   [argmin](argmin "wikilink")
--   [maximum element](max_elem "wikilink")
+-   argmax_uint16, a version of the argmax function resulting in a uint16 data item
+-   argmax_uint8, a version of the argmax function resulting in a uint8 data item
+-   [[argmin|argmin]] 
+-   [[maximum element|max_elem]]
