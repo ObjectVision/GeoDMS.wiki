@@ -45,7 +45,7 @@ and *b* are of a point [value type](value_type "wikilink").
 ## example
 
 [attribute](attribute "wikilink")<bool> ANearByB (CDomain) :=
-**float_isNearby(**A, B, 0.99f**)**
+**float_isNearby(**A, B, 0.99f**)**;
 
 |      |       |           |          |
 |------|-------|-----------|----------|
