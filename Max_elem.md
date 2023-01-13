@@ -107,7 +107,7 @@ sequencenr: 2</p></td>
 </tbody>
 </table>
 
-*MDomain, nr of rows = 10*
+*ADomain, nr of rows = 10*
 
 *In earlier versions (before 7.202) a null value in one of the arguments could result in a null value of the resulting data item. This now only occurs if all arguments have null values.*
 
