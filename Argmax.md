@@ -41,7 +41,7 @@ sequencenr: 0</p></td>
 sequencenr: 1</p></td>
 <td><p>C(int32),<br />
 sequencenr: 2</p></td>
-<td></td>
+
 <td><p><strong>argmaxABC</strong></p></td>
 </tr>
 <tr class="even">
@@ -49,70 +49,70 @@ sequencenr: 2</p></td>
 <td><p>1</p></td>
 <td><p>2</p></td>
 <td><p><strong>2</strong></p></td>
-<td></td>
+
 </tr>
 <tr class="odd">
 <td><p>1</p></td>
 <td><p>-1</p></td>
 <td><p>4</p></td>
 <td><p><strong>2</strong></p></td>
-<td></td>
+
 </tr>
 <tr class="even">
 <td><p>-2</p></td>
 <td><p>2</p></td>
 <td><p>2</p></td>
 <td><p><strong>1</strong></p></td>
-<td></td>
+
 </tr>
 <tr class="odd">
 <td><p>4</p></td>
 <td><p>0</p></td>
 <td><p>7</p></td>
 <td><p><strong>2</strong></p></td>
-<td></td>
+
 </tr>
 <tr class="even">
 <td><p>999</p></td>
 <td><p>111</p></td>
 <td><p>-5</p></td>
 <td><p><strong>0</strong></p></td>
-<td></td>
+
 </tr>
 <tr class="odd">
 <td><p>2</p></td>
 <td><p>null</p></td>
 <td><p>1</p></td>
 <td><p><strong>0</strong></p></td>
-<td></td>
+
 </tr>
 <tr class="even">
 <td><p>0</p></td>
 <td><p>1</p></td>
 <td><p>null</p></td>
 <td><p><strong>1</strong></p></td>
-<td></td>
+
 </tr>
 <tr class="odd">
 <td><p>null</p></td>
 <td><p>1</p></td>
 <td><p>2</p></td>
 <td><p><strong>2</strong></p></td>
-<td></td>
+
 </tr>
 <tr class="even">
 <td><p>null</p></td>
 <td><p>null</p></td>
 <td><p>null</p></td>
 <td><p><strong>0</strong></p></td>
-<td></td>
+
 </tr>
 <tr class="odd">
 <td><p>1</p></td>
 <td><p>1</p></td>
 <td><p>1</p></td>
 <td><p><strong>0</strong></p></td>
-<td></td>
+
 </tr>
 </tbody>
 </table>
