@@ -30,203 +30,21 @@ or [[parameters|parameter]] can be compared to data items of any domain).
 attribute&lt;bool&gt; gtAB(CDomain) := <B>gt_or_rhs_null(</B>A, B<B>)</B>;
 <pre>
 
-<table class="wikitable" border="1">
-<tr class="c434">
-<td valign="top">
-
-A
-
-</td>
-<td valign="top">
-
-B
-
-</td>
-<td class="c433" rowspan="11" valign="top">
-
- 
-
-</td>
-<td valign="top">
-
-<strong>gtAB</strong>
-
-</td>
-</tr>
-<tr class="c437">
-<td style="text-align: right;" valign="top">
-
-0
-
-</td>
-<td style="text-align: right;" valign="top">
-
-0
-
-</td>
-<td valign="top">
-
-<strong>False</strong>
-
-</td>
-</tr>
-<tr class="c438">
-<td style="text-align: right;" valign="top">
-
-1
-
-</td>
-<td style="text-align: right;" valign="top">
-
-2
-
-</td>
-<td valign="top">
-
-<strong>False</strong>
-
-</td>
-</tr>
-<tr class="c439">
-<td style="text-align: right;" valign="top">
-
-2.5
-
-</td>
-<td style="text-align: right;" valign="top">
-
-2.5
-
-</td>
-<td valign="top">
-
-<strong>False</strong>
-
-</td>
-</tr>
-<tr class="c440">
-<td style="text-align: right;" valign="top">
-
--100
-
-</td>
-<td style="text-align: right;" valign="top">
-
-100
-
-</td>
-<td valign="top">
-
-<strong>False</strong>
-
-</td>
-</tr>
-<tr>
-<td style="text-align: right;" valign="top">
-
-999
-
-</td>
-<td style="text-align: right;" valign="top">
-
--999
-
-</td>
-<td valign="top">
-
-<strong>True</strong>
-
-</td>
-</tr>
-<tr>
-<td style="text-align: right;">
-
-null
-
-</td>
-<td style="text-align: right;">
-
-0
-
-</td>
-<td>
-
-<strong>False</strong>
-
-</td>
-</tr>
-<tr>
-<td style="text-align: right;">
-
-null
-
-</td>
-<td style="text-align: right;">
-
-null
-
-</td>
-<td>
-
-<strong>False</strong>
-
-</td>
-</tr>
-<tr>
-<td style="text-align: right;">
-
-0
-
-</td>
-<td style="text-align: right;">
-
-null
-
-</td>
-<td>
-
-<strong>True</strong>
-
-</td>
-</tr>
-<tr>
-<td style="text-align: right;">
-
-null
-
-</td>
-<td style="text-align: right;">
-
-100
-
-</td>
-<td>
-
-<strong>False</strong>
-
-</td>
-</tr>
-<tr>
-<td style="text-align: right;">
-
-100
-
-</td>
-<td style="text-align: right;">
-
-null
-
-</td>
-<td>
-
-<strong>True</strong>
-
-</td>
-</tr>
-</table>
+| A    | B    | **AgtB**  |
+|------|------|-----------|
+| 0    | 0    | **False** |
+| 1    | 2    | **False** |
+| 2.5  | 2.5  | **False** |
+| -100 | 100  | **False** |
+| 999  | -999 | **True**  |
+| null | 0    | **False** |
+| null | null | **False** |
+| 0    | null | **True**  |
+| null | 100  | **False** |
+| 100  | null | **True**  |
 
 <em>CDomain, nr of rows = 10</em>
 
 ## see also
 
-- [[greater than|gt]]
+ - [[greater than|gt]]
