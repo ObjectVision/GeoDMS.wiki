@@ -1,45 +1,33 @@
-*[Aggregation functions](Aggregation_functions "wikilink") count*
+*[[Aggregation functions]] count*
 
 ## syntax
 
--   count(*a*)
--   count(*a*, *relation*)
+- count(*a*)
+- count(*a*, *relation*)
 
 ## definition
 
--   count(*a*) results in an uint32 [parameter](parameter "wikilink")
-    with **the number of** non [null](null "wikilink") values of
-    [attribute](attribute "wikilink") *a*.
--   count(*a*, *relation*) results in a an uint32
-    [attribute](attribute "wikilink") with **the number** of non
-    [null](null "wikilink") values of
-    [attribute](attribute "wikilink") *a*, grouped by
-    *[relation](relation "wikilink")*. The [domain
-    unit](domain_unit "wikilink") of the resulting
-    [attribute](attribute "wikilink") is the [values
-    unit](values_unit "wikilink") of the
-    [relation](relation "wikilink").
+- count(*a*) results in an uint32 parameter with **the number of** non [[null]] values of [[attribute]] *a*.
+- count(*a*, *relation*) results in a an uint32 attribute with **the number** of non null values of attribute *a*, grouped by *[[relation]]*. The [[domain  unit]] of the resulting attribute is the [[values unit]] of the relation.
 
 ## applies to
 
--   [attribute](attribute "wikilink") *a* with Numeric or Point [value
-    type](value_type "wikilink")
--   *[relation](relation "wikilink")* with [value
-    type](value_type "wikilink") of the group CanBeDomainUnit
+- attribute *a* with Numeric or Point value type 
+- *relation* with value type of the group CanBeDomainUnit
 
 ## conditions
 
-The [domain](domain_unit "wikilink") of
-[arguments](argument "wikilink") *a* and *relation* must match.
+The domain unit of [[arguments|argument]] *a* and *relation* must match.
 
 ## example
 
-[`parameter`](parameter "wikilink")<uint32>` countNrInh                := `**`count`**`(City/NrInhabitants); result = 6`
-[`attribute`](attribute "wikilink")<uint32>` countNrInhRegion (Region) := `**`count`**`(City/NrInhabitants, City/Region_rel);`
+<pre>
+1. parameter&lt;uint32&gt; countNrInh                := <B>count(</B>City/NrInhabitants<B>)</B>; result = 6
+2. attribute&lt;uint32&gt; countNrInhRegion (Region) := <B>count(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
+</pre>
 
-|                    |                 |
-|--------------------|-----------------|
 | City/NrInhabitants | City/Region_rel |
+|--------------------|-----------------|
 | 550                | 0               |
 | 525                | 1               |
 | 300                | 2               |
@@ -50,9 +38,8 @@ The [domain](domain_unit "wikilink") of
 
 *domain City, nr of rows = 7*
 
-|                      |
-|----------------------|
 | **countNrInhRegion** |
+|----------------------|
 | **1**                |
 | **2**                |
 | **1**                |
@@ -63,4 +50,4 @@ The [domain](domain_unit "wikilink") of
 
 ## see also
 
--   [pcount](pcount "wikilink")
+- [[pcount]]
