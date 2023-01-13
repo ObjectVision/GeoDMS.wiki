@@ -1,45 +1,35 @@
-*[Ordering functions](Ordering_functions "wikilink") not equals (==)*
+*[[Ordering functions]] not equals (==)*
 
 ## syntax
 
--   ne(*a*, *b*)
--   *a* \<\> *b*
+-  ne(*a*, *b*)
+-  *a* <> *b*
 
 ## definition
 
-ne(*a*, *b*) or *a* \<\> *b* results in a boolean [data
-item](data_item "wikilink") indicating if the values of [data
-item](data_item "wikilink") *a* are **not equal to** the corresponding
-values of [data item](data_item "wikilink") *b*.
+ne(*a*, *b*) or *a* <> *b* results in a boolean [[data item]] indicating if the values of data item *a* are **not equal to** the corresponding values of data item *b*.
 
 ## description
 
-The comparison between two missing values (null == null) results in the
-value False.
+The comparison between two missing values (null == null) results in the value False.
 
 ## applies to
 
-[Data items](data_item "wikilink") with Numeric, Point. string or bool
-[value type](value_type "wikilink")
+Data items with Numeric, Point. string or bool [[value type]]
 
 ## conditions
 
-1.  [Domain](domain_unit "wikilink") of the
-    [arguments](argument "wikilink") must match or be
-    [void](void "wikilink")
-    ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming))
-    or [parameters](parameter "wikilink") can be compared to [data
-    items](data_item "wikilink") of any
-    [domain](domain_unit "wikilink")).
-2.  [Arguments](argument "wikilink") must have matching:
-    -   [value type](value_type "wikilink")
-    -   [metric](metric "wikilink")
+1.  [[Domain|domain unit]] of the [arguments](argument "wikilink") must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be compared to data items of any domain).
+2.  [[Arguments|argument]] must have matching:
+    - [[value type]]
+    - [[metric]]
 
 ## example
-
-[`attribute`](attribute "wikilink")<bool>` AneB (CDomain) := `**`ne`**`(A, B);    `
-[`attribute`](attribute "wikilink")<bool>` AneB (CDomain) := A `**`<>`**` B;`
+<pre>
+attribute&lt;bool&gt; AneB (CDomain) := <B>ne(</B>A, B<B>)</B>;
+attribute&lt;bool&gt; AneB (CDomain) := A <B><></B> B;`
+</pre>
 
 ## see also
 
--   [not equals or one side has null values](ne_or_one_null "wikilink")
+- [[not equals or one side has null values|ne_or_one_null]]
