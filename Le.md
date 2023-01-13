@@ -28,7 +28,7 @@ Data items with Numeric, string or bool [[value type]]
 
 <pre>
 1. attribute&lt;bool&gt; AleB (CDomain) := <B>le(</B>A, B<B>)</B>;
-2. attribute&lt;bool&gt; AleB (CDomain) := A <B>&lt;=</B> B;;
+2. attribute&lt;bool&gt; AleB (CDomain) := A <B>&lt;=</B> B;
 </pre>
 
 | A    | B    | **AltB**  |
