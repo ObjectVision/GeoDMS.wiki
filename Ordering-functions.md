@@ -6,7 +6,7 @@ Ordering [[functions|operators and functions]] are used to compare or order [[da
 -   [[less than|lt]] (\<)
 -   [[less than or left side has null values|lt_or_lhs_null]]
 -   [[less than or equals to|le]] (\<=)
--   [[less than or equals to or left side has null values|le_or_lhs_nul]]
+-   [[less than or equals to or left side has null values|le_or_lhs_null]]
 -   [[greater than|gt]] (>)
 -   [[greater than or right side has null values|gt_or_rhs_null]]
 -   [[greater than or equals to|ge]] (>=)
