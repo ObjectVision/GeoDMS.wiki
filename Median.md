@@ -8,13 +8,13 @@ The median function in the GeoDMS calculates the middle value for each row of th
 
 Thus median(a, b, c) := 
 
-median(a, interval([[min_elem]](b, c), [[max_elem]](b, c))) 
-:= 
-a \< min_elem(b, c) 
-   ? min_elem(b, c) 
-   : max_elem(b, c) \< a 
-      ? max_elem(b, c) 
-      : a
+median(a, interval([[min_elem]](b, c), [[max_elem]](b, c)))<BR>
+:=<BR> 
+a \< min_elem(b, c)<BR> 
+   ? min_elem(b, c)<BR> 
+   : max_elem(b, c) \< a <BR>
+      ? max_elem(b, c) <BR>
+      : a<BR>
 
 This can be used to bind a to a given range of allowed values.
 
