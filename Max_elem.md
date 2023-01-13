@@ -6,7 +6,7 @@ max_elem(*a*, *b*, .. , *n*)
 
 ## definition
 
-max_elem(*a*, *b*, .. , *n*) results in a [[data item]] with the **highest value** of the [[arguments](argument]] in the element-by-element comparison.
+max_elem(*a*, *b*, .. , *n*) results in a [[data item]] with the **highest value** of the [[arguments|argument]] in the element-by-element comparison.
 
 The [[domain unit]] of the resulting item is the same as the domain units of all arguments of the function.
 
