@@ -11,7 +11,7 @@ eq(*a*, *b*) or *a* ==*b* results in a boolean [[data item]] indicating if the v
 
 ## description
 
-The comparison between two missing values (null == null) results in the value False.
+The comparison between two missing values ([[null]] == null) results in the value False.
 
 ## applies to
 
