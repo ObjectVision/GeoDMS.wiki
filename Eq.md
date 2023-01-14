@@ -43,9 +43,10 @@ Data items with Numeric, Point, string or bool [[value type]]
 | 0    | null | **False** |
 | null | 100  | **False** |
 | 100  | null | **False** |
+
 *CDomain, nr of rows = 10*
 
 ## see also
 
-- [[equals or both values null|Eq_or_both_null]]
+- [[equals or both values null|eq_or_both_null]]
 - [[float_isNearby]]
