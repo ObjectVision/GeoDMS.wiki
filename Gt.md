@@ -1,13 +1,13 @@
-*[[Ordering functions]] greater than or equals to (>=)*
+*[[Ordering functions]] greater than (>)*
 
 ## syntax
 
-1. ge(*a*, *b*)
-2. *a* >= *b*
+1. gt(*a*, *b*)
+2. *a* > *b*
 
 ## definition
 
-ge(*a*, *b*) or *a* \> *b* results in a boolean [[data item]] indicating if the values of data item *a* are **greater than or equal to** the corresponding values of data item *b*.
+gt(*a*, *b*) or *a* \> *b* results in a boolean [[data item]] indicating if the values of data item *a* are **greater than ** the corresponding values of data item *b*.
 
 ## description
 
@@ -27,15 +27,15 @@ Data items with Numeric, string or bool [[value type]]
 ## example
 
 <pre>
-1. attribute&lt;bool&gt; AgeB (CDomain) := <B>ge(</B>A, B<B>)</B>;
-2. attribute&lt;bool&gt; AgeB (CDomain) := A <B>&gt;=</B> B;
+1. attribute&lt;bool&gt; AgtB (CDomain) := <B>gt(</B>A, B<B>)</B>;
+2. attribute&lt;bool&gt; AgtB (CDomain) := A <B>&gt;</B> B;
 </pre>
 
 | A    | B    | **AgeB**  |
 |------|------|-----------|
-| 0    | 0    | **True**  |
+| 0    | 0    | **False** |
 | 1    | 2    | **False** |
-| 2.5  | 2.5  | **True**  |
+| 2.5  | 2.5  | **False** |
 | -100 | 100  | **False** |
 | 999  | -999 | **True**  |
 | null | 0    | **False** |
@@ -48,4 +48,4 @@ Data items with Numeric, string or bool [[value type]]
 
 ## see also
 
-- [[greater than or equals to or right side has null values|ge_or_rhs_null]]
+- [[greater than or equals|ge]]
