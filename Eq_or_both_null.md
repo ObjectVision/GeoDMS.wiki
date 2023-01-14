@@ -6,7 +6,7 @@
 
 ## definition
 
-eq_or_both_null(*a*, *b*) results in a boolean [[data item]] indicating if the values of data item *a* are **equal to** the corresponding values of data item *b* **or if both corresponding values are null**.
+eq_or_both_null(*a*, *b*) results in a boolean [[data item]] indicating if the values of data item *a* are **equal to** the corresponding values of data item *b* **or if both corresponding values are [[null]]**.
 
 ## description
 
