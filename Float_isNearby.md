@@ -14,7 +14,7 @@ With floating point data values, due to round offs, it can be useful to compare 
 
 The comparison between two missing values results in the value True.
 
-The point_isNearBy function can be used in the similar manner as the float_isNearby function if the data items *a* and *b* are of a point [[value type]].
+The [[point_isNearBy]] function can be used in the similar manner as the float_isNearby function if the data items *a* and *b* are of a point [[value type]].
 
 ## applies to
 
