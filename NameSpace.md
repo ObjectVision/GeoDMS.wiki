@@ -1,4 +1,4 @@
-[[Tree items|tree item]] often refer to other tree items, in defining [[units|unit]], [[expressions]] or other [[properties|property]]. References to other items are configured by name. The referred name means the direct name of the
+[[Tree items|tree item]] often refer to other tree items, in defining [[units|unit]], [[expressions|expression]] or other [[properties|property]]. References to other items are configured by name. The referred name means the direct name of the
 configured item and the relevant parent item names. Which [[parent items names|parent item]] need to be configured in a reference, is depending on the location of the tree item referring to the other items.
 
 If an item is configured in the same context (same parent item) as it's referred items, the reference can be configured with only the direct name no parent item name has to be configured. This also
