@@ -41,5 +41,5 @@ attribute&lt;float32&gt; sortA (CDomain) := <B>sort(</B>A<B>)</B>;
 
 ## see also
 
-- [[sort str]]
+- [[sort_str]]
 - [[reverse]]
