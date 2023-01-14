@@ -6,7 +6,7 @@
 
 ## definition
 
-ne_or_one_null(*a*, *b*) results in a boolean [[data item]] indicating if the values of data item *a* are **not equal to** the corresponding values of data item *b* or if the corresponding **values of data items *a* or *b* are null**.
+ne_or_one_null(*a*, *b*) results in a boolean [[data item]] indicating if the values of data item *a* are **not equal to** the corresponding values of data item *b* or if the corresponding **values of data items *a* or *b* are [[null]]**.
 
 ## description
 
