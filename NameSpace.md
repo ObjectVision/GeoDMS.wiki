@@ -46,24 +46,24 @@ container LandUseScanner
 
 This example contains multiple references. The following examples can be derived from this script to illustrate the NameSpace concept of the GeoDMS:
 
-**1. Same Container** The *km* (Kilometer) unit in the *Units* container contains a reference (within the expression) to the *m* (Meter) unit. The name used for this reference item is only *m*, as the *m* item is configured in the same container (Units) as the *km* item. This *m* item can be therefore be found and no parent item name is needed.
+**1. Same Container**: The *km* (Kilometer) unit in the *Units* container contains a reference (within the expression) to the *m* (Meter) unit. The name used for this reference item is only *m*, as the *m* item is configured in the same container (Units) as the *km* item. This *m* item can be therefore be found and no parent item name is needed.
 
-**2. Within Search Path** The *m_per_s* (meter per second) unit in the *Units/speed* container contains references (within the expression) to both the *m* and *s* items. These m and s items are confiured in the *Units* container. As in example 1, only the direct tree item names are used in the reference, as the *Units* container is within the search path of the *m_per_s* item. The full search path for the *m_per_s* item
+**2. Within Search Path**: The *m_per_s* (meter per second) unit in the *Units/speed* container contains references (within the expression) to both the *m* and *s* items. These m and s items are confiured in the *Units* container. As in example 1, only the direct tree item names are used in the reference, as the *Units* container is within the search path of the *m_per_s* item. The full search path for the *m_per_s* item
 is:
 - first the container *Calc* of the *Units* container
 - second the container *Units*
 - third the container *LandUseScanner*
 The *m* item can be be found in the *Units* container and therefore no parent item name is needed.
 
-**3. Parent name needed** The item *dist* in the Calc container contains two references(in the definition of the values unit and in the expression) to the item *m* configured in the *Units* container. The full search path for this *dist* item is:
+**3. Parent name needed**: The item *dist* in the Calc container contains two references(in the definition of the values unit and in the expression) to the item *m* configured in the *Units* container. The full search path for this *dist* item is:
 - first the container *Calc*
 - second the container *LandUseScanner*
 Within this search path the item *m* is not found. But in the container *LandUseScanner* the container *Units* can be found. So in this case the name of the direct parent (*Units*) needs to be added to the name of the referred tree item (*m*), resulting in the name: *Units/m.*
 
-**4. Multiple parent names needed** The items *speed50* and *speed10* in the *Calc/speed* container contains references(in the definition of the values unit) to the item *m_per_s* configured in the *Units/speed* container. The full search path for these items are:
+**4. Multiple parent names needed**: The items *speed50* and *speed10* in the *Calc/speed* container contains references(in the definition of the values unit) to the item *m_per_s* configured in the *Units/speed* container. The full search path for these items are:
 - first the container *speed*of the *Calc* container
 - second the container *Calc*
 - third the container *LandUseScanner*
 Within this search path the item *m_per_s* is not found. Also the item: *speed/m_per_s* cannot be found in this search parth. But in the container LandUseScanner the container *Units* can be found. So in this case the name of both parents (*Units/speed*) needs to be added to the name of the referred tree item (m), resulting in the name: *Units/speed/m_per_s*.
 
-**5. Adding parent names can result in different outcomes** The items *speed50* and *speed10* result in outcomes of respectively 10 and 2. Configuring the item *Calc/dist* or *dist* does matter in this case. This also relates to the search path for these items (see example 4). In the expression configured for the *speed50* item, the *dist* item is found in the same container (*speed*). This GeoDMS does not look any futher and uses this *dist* item (with as value 50 units/s). In the expression configured for the *speed10* item, the *Calc/dist* item is not an item name that can be found in the *speed* container. Buth the item name can be found in the parent container, *Calc* (with as value 10 units/m). So in the configured expression for these items, references are made to other items based on the parent names added.**
+**5. Adding parent names can result in different outcomes**: The items *speed50* and *speed10* result in outcomes of respectively 10 and 2. Configuring the item *Calc/dist* or *dist* does matter in this case. This also relates to the search path for these items (see example 4). In the expression configured for the *speed50* item, the *dist* item is found in the same container (*speed*). This GeoDMS does not look any futher and uses this *dist* item (with as value 50 units/s). In the expression configured for the *speed10* item, the *Calc/dist* item is not an item name that can be found in the *speed* container. Buth the item name can be found in the parent container, *Calc* (with as value 10 units/m). So in the configured expression for these items, references are made to other items based on the parent names added.
