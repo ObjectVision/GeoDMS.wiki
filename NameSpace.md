@@ -46,7 +46,7 @@ container LandUseScanner
 
 This example contains multiple references. The following examples can be derived from this script to illustrate the NameSpace concept of the GeoDMS:
 
-**1. Same Container** The *km* (Kilometer) unit in the *Units* container contains a reference (within the expression) to the *m* (Meter) unit*.*The name used for this reference item is only *m*, as the *m* item is configured in the same container (Units) as the *km* item. This *m*item can be therefore be found and no parent item name is needed.
+**1. Same Container** The *km* (Kilometer) unit in the *Units* container contains a reference (within the expression) to the *m* (Meter) unit. The name used for this reference item is only *m*, as the *m* item is configured in the same container (Units) as the *km* item. This *m* item can be therefore be found and no parent item name is needed.
 
 **2. Within Search Path** The *m_per_s* (meter per second) unit in the *Units/speed* container contains references (within the expression) to both the *m* and *s* items. These m and s items are confiured in the *Units* container. As in example 1, only the direct tree item names are used in the reference, as the *Units* container is within the search path of the *m_per_s* item. The full search path for the *m_per_s* item
 is:
