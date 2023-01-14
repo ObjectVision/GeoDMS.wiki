@@ -22,8 +22,8 @@ Data items with Numeric or string value type
 
 ## conditions
 
-1.  [[Domain|domain unit]] of the arguments must match or be void.
-2.  [[Arguments|argument]] must have matching:
+1.  Domain of the arguments must match or be void.
+2.  Arguments must have matching:
     -   [[value type]]
     -   [[metric]]
 
