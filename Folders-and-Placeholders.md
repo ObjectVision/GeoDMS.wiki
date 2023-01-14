@@ -67,7 +67,7 @@ The last column in the next table presents the expanded values for a project fol
 <td><sup>C:/prj/nl_later/data</sup></td>
 </tr>
 <tr class="odd">
-<td><sup><strong>%<a href="/LocalDataDir" title="wikilink">LocalDataDir</a>%</strong></sup></td>
+<td><sup><strong>%[[LocalDataDir]]%</strong></sup></td>
 <td><sup>The default base folder used for the project specific localDataProjDirs. The local data folder is written to the Windows Registry (HKE_CURRENT_USER/Software/ObjectVision/DMS).</sup></td>
 <td><sup>C:/LocalData</sup></td>
 <td><sup>C:/LocalData</sup></td>
@@ -79,7 +79,7 @@ The last column in the next table presents the expanded values for a project fol
 <td><sup>C:/LocalData/nl_later</sup></td>
 </tr>
 <tr class="odd">
-<td><sup><strong>%<a href="/SourceDataDir" title="wikilink">SourceDataDir</a>%</strong></sup></td>
+<td><sup><strong>%[[SourceDataDir]]%</strong></sup></td>
 <td></td>
 <td><sup>c:/SourceData</sup></td>
 <td></td>
