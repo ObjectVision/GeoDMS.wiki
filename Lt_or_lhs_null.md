@@ -6,7 +6,7 @@
 
 ## definition
 
-lt_or_lhs_null(*a*, *b*) results in a boolean [[data item]] indicating if the values of data item *a* are **less than** the corresponding values of data item *b* or if the **values of data item *a* are null**.
+lt_or_lhs_null(*a*, *b*) results in a boolean [[data item]] indicating if the values of data item *a* are **less than** the corresponding values of data item *b* or if the **values of data item *a* are [[null]]**.
 
 ## description
 
