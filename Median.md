@@ -123,4 +123,4 @@ attribute&lt;uint32&gt; medianABC (ADomain) := <B>median(</B>A, B, C<B>)</
 
 *ADomain, nr of rows = 10*
 
-*In earlier versions (before 7.202) a null value in one of the arguments could result in a null value of the resulting data item. This now only occurs if all arguments have null values.* *This is a results of the implementation of [[min_elem]] and [[max_elem]] as functions that since then return the minimum defined value of each row.*
+*In earlier versions (before 7.202) a [[null]] value in one of the arguments could result in a null value of the resulting data item. This now only occurs if all arguments have null values.* *This is a results of the implementation of [[min_elem]] and [[max_elem]] as functions that since then return the minimum defined value of each row.*
