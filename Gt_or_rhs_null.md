@@ -27,7 +27,7 @@ or [[parameters|parameter]] can be compared to data items of any domain).
 ## example
 
 <pre>
-attribute&lt;bool&gt; gtAB(CDomain) := <B>gt_or_rhs_null(</B>A, B<B>)</B>;
+attribute&lt;bool&gt; AgtB(CDomain) := <B>gt_or_rhs_null(</B>A, B<B>)</B>;
 </pre>
 
 | A    | B    | **AgtB**  |
