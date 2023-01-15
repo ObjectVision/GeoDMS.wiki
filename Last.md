@@ -8,7 +8,7 @@
 ## definition
 
 - last(*a*) results in a [[parameter]] with the **last** of the non [[null]] values of [[attribute]] *a*.
-- last(*a*, *relation*) results in an attribute with the **last** of the non null values of attribute *a*, grouped by *[[relation]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
+- last(*a*, *relation*) results in an attribute with the **last** of the non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
 
 ## applies to
 
