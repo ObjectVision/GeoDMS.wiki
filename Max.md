@@ -2,13 +2,13 @@
 
 ## syntax
 
--   max(*a*)
--   max(*a*, *relation*)
+- max(*a*)
+- max(*a*, *relation*)
 
 ## definition
 
--   max(*a*) results in a [[parameter]] with the **maximum** of the non [[null]] values of [[attribute]] *a*.
--   max(*a*, *relation*) results in an attribute with the **maximum** of the non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
+- max(*a*) results in a [[parameter]] with the **maximum** of the non [[null]] values of [[attribute]] *a*.
+- max(*a*, *relation*) results in an attribute with the **maximum** of the non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
 
 ## description
 
@@ -18,13 +18,13 @@ If there are no values to be aggregated for a group, the resulting value will be
 
 ## applies to
 
--   attribute *a* with Numeric, Point or string value type
--   *relation* with value type of the group CanBeDomainUnit
+- attribute *a* with Numeric, Point or string value type
+- *relation* with value type of the group CanBeDomainUnit
 
 ## conditions
 
-1.  The values unit of the resulting data item should match with regard to value type and [[metric]] with the values unit of attribute *a*.
-2.  The domain of [[argument]] *a* and *relation* must match.
+1. The values unit of the resulting data item should match with regard to value type and [[metric]] with the values unit of attribute *a*.
+2. The domain of [[argument]] *a* and *relation* must match.
 
 ## example
 <pre>
