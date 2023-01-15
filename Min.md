@@ -54,9 +54,10 @@ attribute&lt;string&gt; minCityNameRegion (Region) := <B>min(</B>City/CityNa
 | **500**            | **DenHaag**           |
 | **300**            | **Utrecht**           |
 | **200**            | **Eindhoven**         |
-| **4294967294**     | **ÿÿÿÿ**              |
+| **4294967294**     | **ÿÿÿÿ**<sup>1</sup>  |
 
 *domain Region, nr of rows = 5*
+
 *1) ÿÿÿÿ represents the max value for strings*
 
 ## see also
