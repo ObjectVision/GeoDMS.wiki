@@ -8,8 +8,7 @@
 ## definition
 
 -   min(*a*) results in a [[parameter]] with the **minimum** of the non [[null]] values of [[attribute]] *a*.
--   min(*a*, *relation*) results in an attribute with the **minimum** of the non null values of attribute *a*, grouped by *[[relation]]*. The [[domain
-    unit]] of the resulting attribute is the [[values unit]] of the relation.
+-   min(*a*, *relation*) results in an attribute with the **minimum** of the non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
 
 ## description
 
