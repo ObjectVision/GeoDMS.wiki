@@ -23,13 +23,13 @@
 ## example
 
 <pre>
-parameter<uint32> firstNrInh    := <B>first(</B>City/NrInhabitants<B>)</B>;  result = 550
-parameter<string> firstCityName := <B>first(</B>City/CityName<B>)</B>;       result = ‘Amsterdam’
-parameter<bool>   firstIsCap    := <B>first(</B>City/IsCapital<B>)</B>;      result = True
+parameter&lt;uint32&gt; firstNrInh    := <B>first(</B>City/NrInhabitants<B>)</B>;  result = 550
+parameter&lt;string&gt; firstCityName := <B>first(</B>City/CityName<B>)</B>;       result = ‘Amsterdam’
+parameter&lt;bool&gt;   firstIsCap    := <B>first(</B>City/IsCapital<B>)</B>;      result = True
 
-attribute<uint32> firstNrInhRegion    (Region) := <B>first(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
-attribute<string> firstCityNameRegion (Region) := <B>first(</B>City/CityName,      City/Region_rel<B>)</B>;
-attribute<bool>   firstIsCapital      (Region) := <B>first(</B>City/IsCapital,     City/Region_rel<B>)</B>;
+attribute&lt;uint32&gt; firstNrInhRegion    (Region) := <B>first(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
+attribute&lt;string&gt; firstCityNameRegion (Region) := <B>first(</B>City/CityName,      City/Region_rel<B>)</B>;
+attribute&lt;bool&gt;   firstIsCapital      (Region) := <B>first(</B>City/IsCapital,     City/Region_rel<B>)</B>;
 </pre>
 
 | City/NrInhabitants | City/CityName | IsCapital | City/Region_rel |
