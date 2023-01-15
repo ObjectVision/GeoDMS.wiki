@@ -31,8 +31,9 @@ If there are no values to be aggregated for a group, the resulting value will be
 parameter<uint32> maxNrInh := <B>max(</B>City/NrInhabitants<B>)</B>; result = 550
 parameter<uint32> maxCity  := <B>max(</B>City/CityName<B>)</B>     ; result = ‘Utrecht’
 
-attribute<uint32> maxNrInhRegion    (Region) := <B>max(</B>City/NrInhabitants, City/Region_rel<B>)</B>;  `
-attribute<uint32> maxCityNameRegion (Region) := <B>max(</B>City/CityName, City/Region_rel<B>)</B>;   `
+attribute<uint32> maxNrInhRegion    (Region) := <B>max(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
+attribute<uint32> maxCityNameRegion (Region) := <B>max(</B>City/CityName, City/Region_rel<B>)</B>;
+</pre>
 
 | City/NrInhabitants | City/CityName | City/Region_rel |
 |--------------------|---------------|-----------------|
