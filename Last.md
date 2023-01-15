@@ -1,55 +1,39 @@
-*[Aggregation functions](Aggregation_functions "wikilink") last*
+*[[Aggregation functions]] last*
 
 ## syntax
 
--   last(*a*)
--   last(*a*, *relation*)
+- last(*a*)
+- last(*a*, *relation*)
 
 ## definition
 
--   last(*a*) results in a [parameter](parameter "wikilink") with the
-    **last** of the non [null](null "wikilink") values of
-    [attribute](attribute "wikilink") *a*.
--   last(*a*, *relation*) results in an
-    [attribute](attribute "wikilink") with the **last** of the non
-    [null](null "wikilink") values of
-    [attribute](attribute "wikilink") *a*, grouped by
-    *[relation](relation "wikilink")*. The [domain
-    unit](domain_unit "wikilink") of the resulting
-    [attribute](attribute "wikilink") is the [values
-    unit](values_unit "wikilink") of the
-    [relation](relation "wikilink").
+- last(*a*) results in a [[parameter]] with the **last** of the non [[null]] values of [[attribute]] *a*.
+- last(*a*, *relation*) results in an attribute with the **last** of the non null values of attribute *a*, grouped by *[[relation]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
 
 ## applies to
 
-1.  [attribute](attribute "wikilink") *a* with Numeric, Point, string
-    or bool [value type](value_type "wikilink")
-2.  [relation](relation "wikilink") with [value
-    type](value_type "wikilink") of the group CanBeDomainUnit
+1.  attribute *a* with Numeric, Point, string or bool [[value type]]
+2.  relation with value type] of the group CanBeDomainUnit
 
 ## conditions
 
-1.  The [values unit](values_unit "wikilink") of the resulting[ data
-    item](_data_item "wikilink") should match with regard to [value
-    type](value_type "wikilink") and [metric](metric "wikilink") with
-    the [values unit](values_unit "wikilink") of
-    [attribute](attribute "wikilink") a.
-2.  The [domain](domain_unit "wikilink") of
-    [argument](argument "wikilink") *a* and *relation* must match.
+1.  The values unit of the resulting [[data item]] should match with regard to value type and [[metric]] with the values unit of attribute *a*.
+2.  The domain of [[argument]] *a* and *relation* must match.
 
 ## example
 
-[`parameter`](parameter "wikilink")<uint32>` lastNrInh    := `**`last`**`(City/NrInhabitants);  result = 175`
-[`parameter`](parameter "wikilink")<string>` lastCityName := `**`last`**`(City/CityName);       result = ‘Haarlem’  `
-[`parameter`](parameter "wikilink")<bool>`   lastIsCap    := `**`last`**`(City/IsCapital);      result = False`
+<pre>
+parameter&lt;uint32&gt; lastNrInh    := <B>last(</B>City/NrInhabitants<B>)</B>;  result = 175
+parameter&lt;string&gt; lastCityName := <B>last(</B>City/CityName<B>)</B>;       result = ‘Haarlem’
+parameter&lt;bool&gt;   lastIsCap    := <B>last(</B>City/IsCapital<B>)</B>;      result = False
 
-[`attribute`](attribute "wikilink")<uint32>` lastNrInhRegion    (Region):= `**`last`**`(City/NrInhabitants, City/Region_rel); `
-[`attribute`](attribute "wikilink")<string>` lastCityNameRegion (Region):= `**`last`**`(City/CityName,      City/Region_rel); `
-[`attribute`](attribute "wikilink")<bool>`   lastIsCapital      (Region):= `**`last`**`(City/IsCapital,     City/Region_rel);`
+attribute&lt;uint32&gt; lastNrInhRegion    (Region):= <B>last(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
+attribute&lt;string&gt; lastCityNameRegion (Region):= <B>last(</B>City/CityName,      City/Region_rel<B>)</B>;
+attribute&lt;bool&gt;   lastIsCapital      (Region):= <B>last(</B>City/IsCapital,     City/Region_rel<B>)</B>;
+</pre>
 
-|                    |               |           |                 |
-|--------------------|---------------|-----------|-----------------|
 | City/NrInhabitants | City/CityName | IsCapital | City/Region_rel |
+|--------------------|---------------|-----------|-----------------|
 | 550                | Amsterdam     | True      | 0               |
 | 525                | Rotterdam     | False     | 1               |
 | 300                | Utrecht       | False     | 2               |
@@ -58,12 +42,11 @@
 | 175                | Haarlem       | False     | null            |
 | null               | null          | False     | 3               |
 
-*domain City, nr of rows = 7
-*
+*domain City, nr of rows = 7*
 
-|                     |                        |                         |
-|---------------------|------------------------|-------------------------|
+
 | **lastNrInhRegion** | **lastCityNameRegion** | **lastIsCapitalRegion** |
+|---------------------|------------------------|-------------------------|
 | **550**             | **Amsterdam**          | **True**                |
 | **500**             | **DenHaag**            | **False**               |
 | **300**             | **Utrecht**            | **False**               |
@@ -73,5 +56,4 @@
 *domain Region, nr of rows = 5*
 
 ## see also
-
--   [first](first "wikilink")
+- [[first]]
