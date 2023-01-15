@@ -42,7 +42,7 @@ attribute&lt;uint32&gt; meanNrInhRegion (Region) := <B>mean(</B>City/NrInhabitan
 | **meanNrInhRegion** |
 |---------------------|
 | **550**             |
-| **512.5**           |
+| **512**           |
 | **300**             |
 | **200**             |
 | **null**            |
