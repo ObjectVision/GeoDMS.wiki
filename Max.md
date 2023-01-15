@@ -8,8 +8,7 @@
 ## definition
 
 -   max(*a*) results in a [[parameter]] with the **maximum** of the non [[null]] values of [[attribute]] *a*.
--   max(*a*, *relation*) results in an attribute with the **maximum** of the non null values of attribute *a*, grouped by *[[relation]*. The [[domain
-    unit]] of the resulting attribute is the [[values unit]] of the relation.
+-   max(*a*, *relation*) results in an attribute with the **maximum** of the non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
 
 ## description
 
