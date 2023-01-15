@@ -25,7 +25,7 @@ If there are no values to be aggregated for a group, the resulting value will be
 ## conditions
 
 1.  The values unit of the resulting data item should match with regard to value ype and [[metric]] with the values unit of attribute *a*.
-2.  The [omain of [[argument]] *a* and *relation* must match.
+2.  The domain of [[argument]] *a* and *relation* must match.
 
 ## example
 
