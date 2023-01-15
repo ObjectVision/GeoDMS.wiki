@@ -8,7 +8,7 @@
 
 ## definition
 
-- sum(*a*) results in a [[parameter]] with the **sum** of the non null values of [[attribute]] *a*.
+- sum(*a*) results in a [[parameter]] with the **sum** of the non [[null]] values of [[attribute]] *a*.
 - sum(*a*, *relation*) results in an attribute with the **sum** of the non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the [[relation]].
 
 ## applies to
