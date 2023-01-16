@@ -13,7 +13,7 @@
 ## applies to
 
 1.  attribute *a* with Numeric, Point, string or bool [[value type]]
-2.  relation with value type] of the group CanBeDomainUnit
+2.  relation with value type of the group CanBeDomainUnit
 
 ## conditions
 
