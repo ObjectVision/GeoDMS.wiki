@@ -29,14 +29,14 @@
 ## example
 
 <pre>
-parameter&lt;uint32&gt; nth_element_weighted_NrInh :=
+1. parameter&lt;uint32&gt; nth_element_weighted_NrInh :=
    nth_element_weighted(
        City/Ranking
       ,1800f
       ,float32(City/nrInhabitants)
    ); result = 9
 
-attribute&lt;float32&gt; nth_element_weighted_NrInhRegion (Region) := 
+2. attribute&lt;float32&gt; nth_element_weighted_NrInhRegion (Region) := 
    nth_element_weighted(
        City/Ranking
       ,400f
