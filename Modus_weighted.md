@@ -8,7 +8,7 @@
 ## definition
 
 - modus_weighted(*a*, *weight*) results in the [[parameter|parameter]] with the **value of attribute *a* for the maximum sum** of the values of the *weight* [[attribute]].
-- modus_weighted(a, *weight*, *relation*) results in an attribute with the **values of attribute *a* for the maximum sum** of the values of the *weight* attribute, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute]] is the [[values unit]] of the relation.
+- modus_weighted(a, *weight*, *relation*) results in an attribute with the **values of attribute *a* for the maximum sum** of the values of the *weight* attribute, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
 
 ## applies to
 
