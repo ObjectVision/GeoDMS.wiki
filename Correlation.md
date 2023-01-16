@@ -7,7 +7,7 @@
 
 ## definition
 
-- corr(*a*, *b*) results in the **correlation** coefficient of [[attributes|attribute]] *a* and *b*.0
+- corr(*a*, *b*) results in the **correlation** coefficient of [[attributes|attribute]] *a* and *b*.
 - corr(*a*,*b*, *relation*) results in the **correlation** coefficient of attributes *a* and *b*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
 
 The [[value type]] of the resulting [[data item]] is float32 or float64.
