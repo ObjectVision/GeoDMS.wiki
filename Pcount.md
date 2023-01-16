@@ -7,7 +7,8 @@
 
 ## definition
 
-- pcount(a) is defined as the count of the **number of entries** of a [[relation]] in the related [[domain unit]], so pcount(a) is a synonym for [[count]](a, a).
+- pcount(a) is defined as the uint32 count of the **number of entries** of a [[relation]] in the related [[domain unit]], so pcount(a) is a synonym for [[count]](a, a).
+- pcount_uint(8|16|32)(a) is the pcount variant resulting in uint8, uint16 and uint32 [[data items|data item]]  
 
 ## applies to
 
