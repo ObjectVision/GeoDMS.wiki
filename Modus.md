@@ -55,10 +55,12 @@ attribute&lt;uint32&gt; modusLifeStyleCodeRegion (RegionDomain) := <B>modus<
 
 ## example 2
 
+<pre>
 parameter&lt;uint32&gt; modusSeqA := <B>modus(</B>City/SeqA); result = 1
 parameter&lt;uint32&gt; modusSeqB := <B>modus(</B>City/SeqB); result = 1
 parameter&lt;uint32&gt; modusSeqC := <B>modus(</B>City/SeqC); result = 1
 parameter&lt;uint32&gt; modusSeqD := <B>modus(</B>City/SeqD); result = 1
+</pre>
 
 | City/LifeStyleCode | City/Region_rel |
 |--------------------|-----------------|
