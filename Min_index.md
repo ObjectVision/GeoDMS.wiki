@@ -1,44 +1,26 @@
-*[Aggregation functions](Aggregation_functions "wikilink") min_index*
+*[[Aggregation functions]] min_index*
 
 ## syntax
 
--   min_index(*a*)
--   min_index(*a*, *relation*)
+- min_index(*a*)
+- min_index(*a*, *relation*)
 
 ## definition
 
--   min_index(*a*) results in a [parameter](parameter "wikilink") with
-    the [index number](index_numbers "wikilink") of the **minimum**
-    value of the non [null](null "wikilink") values of
-    [attribute](attribute "wikilink") *a*.
--   min_index(*a*, *relation*) results in an
-    [attribute](attribute "wikilink") with the [index
-    numbers](index_numbers "wikilink") of the **minimum** values of the
-    non [null](null "wikilink") values of
-    [attribute](attribute "wikilink") *a*, grouped by
-    *[relation](relation "wikilink")*. The [domain
-    unit](domain_unit "wikilink") of the resulting
-    [attribute](attribute "wikilink") is the [values
-    unit](values_unit "wikilink") of the
-    [relation](relation "wikilink").attribute\]\].
+- min_index(*a*) results in a [[parameter|parameter]] with the [[index number|index numbers]] of the **minimum** value of the non [[null]] values of [[attribute]] *a*.
+- min_index(*a*, *relation*) results in an [[attribute]] with the index numbers of the **minimum** values of the non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]]] of the resulting attribute is the [[values unit]] of the *relation* attribute.
 
 ## description
 
-The min_index function is not defined for string [data
-items](data_item "wikilink").
+The min_index function is not defined for string [[data items|data item]].
 
 ## applies to
-
--   [attribute](attribute "wikilink") *a* with Numeric, Point or
-    boolean [value type](value_type "wikilink").
--   *[relation](relation "wikilink")* with [value
-    type](value_type "wikilink") of the group CanBeDomainUnit
+- attribute *a* with Numeric, Point or boolean [[value type]]
+- *relation* with [[value type]] of the group CanBeDomainUnit
 
 ## conditions
 
-The [values unit](values_unit "wikilink") of the resulting [data
-item](data_item "wikilink") should be the [domain
-unit](domain_unit "wikilink") of [argument](argument "wikilink") *a*.
+The [[values unit]] of the resulting data item should be the domain unit of [[argument]] *a*.
 
 ## since version
 
@@ -46,12 +28,13 @@ unit](domain_unit "wikilink") of [argument](argument "wikilink") *a*.
 
 ## example
 
-[`parameter`](parameter "wikilink")<City>` min_index_NrInh                := `**`min_index`**`(City/NrInhabitants); result = 5`
-[`attribute`](attribute "wikilink")<City>` min_index_NrInhRegion (Region) := `**`min_index`**`(City/NrInhabitants, City/Region_rel);`
+<pre>
+parameter&lt;City&gt; min_index_NrInh                := min_index(City/NrInhabitants); result = 5
+attribute&lt;City&gt; min_index_NrInhRegion (Region) := min_index(City/NrInhabitants, City/Region_rel);
+</pre>
 
-|                    |                 |
-|--------------------|-----------------|
 | City/NrInhabitants | City/Region_rel |
+|--------------------|-----------------|
 | 550                | 0               |
 | 525                | 1               |
 | 300                | 2               |
@@ -62,9 +45,8 @@ unit](domain_unit "wikilink") of [argument](argument "wikilink") *a*.
 
 *domain City, nr of rows = 7*
 
-|                           |
-|---------------------------|
 | **min_index_NrInhRegion** |
+|---------------------------|
 | **0**                     |
 | **3**                     |
 | **2**                     |
@@ -75,5 +57,5 @@ unit](domain_unit "wikilink") of [argument](argument "wikilink") *a*.
 
 ## see also
 
--   [max_index](max_index "wikilink")
--   [min](min "wikilink")
+- [[max_index]]
+- [[min]]
