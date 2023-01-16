@@ -1,47 +1,34 @@
-[Aggregation functions](Aggregation_functions "wikilink") any
+[[Aggregation functions]] any
 
 ## syntax
 
--   any(*a*)
--   any(*a*, *relation*)
+- any(*a*)
+- any(*a*, *relation*)
 
 ## definition
 
-1.  any(*a*) results in a boolean [parameter](parameter "wikilink"),
-    with the value True if **any** value of boolean
-    [attribute](attribute "wikilink") *a* is True and the value False
-    in all other cases.
-2.  any(*a*, *relation*) results in a boolean
-    [attribute](attribute "wikilink"), with the values True if **any**
-    value of boolean [attribute](attribute "wikilink") *a* is True and
-    as values False in all other cases, grouped by
-    *[relation](relation "wikilink")*. The [domain
-    unit](domain_unit "wikilink") of the resulting
-    [attribute](attribute "wikilink") is the [values
-    unit](values_unit "wikilink") of the
-    [relation](relation "wikilink").
+1. any(*a*) results in a boolean [[parameter|parameter]], with the value True if **any** value of boolean [[attribute]] *a* is True and the value False    in all other cases.
+2. any(*a*, *relation*) results in a boolean [[attribute]], with the values True if **any** value of boolean [[attribute]] *a* is True and as values False in all other cases, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the *relation*.
 
 ## applies to
 
--   [attribute](attribute "wikilink") *a* with bool [value
-    type](value_type "wikilink")
--   *[relation](relation "wikilink")* with [value
-    type](value_type "wikilink") of the group CanBeDomainUnit
+- [[attribute]] *a* with bool [[value type]]
+- *[[relation]]* with value type of the group CanBeDomainUnit
 
 ## conditions
 
-The [domain](domain_unit "wikilink") of
-[arguments](argument "wikilink") *a* and *relation* must match.
+The domain of [[arguments|argument]] *a* and *relation* must match.
 
 ## example
 
-[`parameter`](parameter "wikilink")<bool>` anyA := `**`any`**`(A); result = True`
-[`parameter`](parameter "wikilink")<bool>` anyB := `**`any`**`(B); result = True`
-[`parameter`](parameter "wikilink")<bool>` anyC := `**`any`**`(C); result = False`
+<pre>
+parameter&lt;bool&gt; anyA := any(A); result = True
+parameter&lt;bool&gt; anyB := any(B); result = True
+parameter&lt;bool&gt; anyC := any(C); result = False
+</pre>
 
-|          |           |           |
-|----------|-----------|-----------|
 | **A**    | **B**     | **C**     |
+|----------|-----------|-----------|
 | **True** | **True**  | **False** |
 | **True** | **False** | **False** |
 | **True** | **True**  | **False** |
@@ -52,4 +39,4 @@ The [domain](domain_unit "wikilink") of
 
 ## see also
 
--   [all](all "wikilink")
+- [[all]]
