@@ -5,7 +5,7 @@
 1. int8 is a 8 bits (1 byte) signed integer [[value type]].
 2. int8() is a function converting [[data items|data item]] or [[units|unit]] of other value types to the int8 value type.
 
-The next topics on this page describe the int8() function.
+This page describes the int8() function.
 
 ## syntax
 
