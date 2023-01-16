@@ -37,7 +37,7 @@ data item or unit with Numeric, uint2, uint4, bool or string value type
 2. parameter<float32> float32Numeric1 := 1<B>f</B>;
 
 3. attribute<float32> float32A (ADomain) := <B>float32(</B>A<B>)</B>;    `
-4. attribute<float32> float32B (ADomain) := <B>float32(<B>B<B>)</B>;
+4. attribute<float32> float32B (ADomain) := <B>float32(</B>B<B>)</B>;
 </pre>
 
 | A(float32) | B(string)   | **float32A** | **float32B** |
