@@ -1,4 +1,4 @@
-*[Conversion functions](Conversion_functions "wikilink") Uint2*
+*[[Conversion functions]] Uint2*
 
 ## concept
 
