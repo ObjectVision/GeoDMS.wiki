@@ -5,7 +5,7 @@
 1. int16 is a 16 bits (2 bytes) signed integer [[value type]].
 2. int16() is a function converting [[data items|data item]] or [[units|unit]] of other value types to the int16 value type.
 
-The next topics on this page describe the int16() function.
+This page describes the int16() function.
 
 ## syntax
 
