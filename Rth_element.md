@@ -34,13 +34,13 @@
 ## example
 
 <pre>
-parameter&lt;uint32&gt;  rth_elementNrInh := rth_element(City/NrInhabitants, 0.5f); result = 400
-attribute&lt;float32&gt; rth_elementNrInhRegion (Region) := 
-  rth_element(
-      City/NrInhabitants
-     ,0.5f
-     ,City/Region_rel
-  );;
+1. parameter&lt;uint32&gt;  rth_elementNrInh := rth_element(City/NrInhabitants, 0.5f); result = 400
+2. attribute&lt;float32&gt; rth_elementNrInhRegion (Region) := 
+    rth_element(
+       City/NrInhabitants
+      ,0.5f
+      ,City/Region_rel
+   );
 </pre>
 
 | City/NrInhabitants | City/Region_rel |
