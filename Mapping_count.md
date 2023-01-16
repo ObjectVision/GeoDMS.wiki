@@ -10,7 +10,7 @@
 
 ## description
 
-The mapping_count(*orgGridUnit*, *destGridUnit*, *uint32*) function is synonym for [[pcount]](mapping(*orgGridUnit*,*destGridUnit*)).
+The mapping_count(*orgGridUnit*, *destGridUnit*, *uint32*) function is synonym for *[[pcount]] (mapping(orgGridUnit,destGridUnit))*.
 
 Use the mapping_count function if the number of cells in the orgGridUnit is very large (the mapping function would than also result in a large [[data item]]).
 
