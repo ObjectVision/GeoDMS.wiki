@@ -1,60 +1,40 @@
-*[Aggregation functions](Aggregation_functions "wikilink")
-modus_weighted*
+*[[Aggregation functions]] modus_weighted*
 
 ## syntax
 
--   modus_weighted(*a*, *weight*)
--   modus_weighted(*a*, *weight*, *relation*)
+- modus_weighted(*a*, *weight*)
+- modus_weighted(*a*, *weight*, *relation*)
 
 ## definition
 
--   modus_weighted(*a*, *weight*) results in the
-    [parameter](parameter "wikilink") with the **value of attribute *a*
-    for the maximum sum** of the values of the *weight*
-    [attribute](attribute "wikilink").
--   modus_weighted(a, *weight*, *relation*) results in an
-    [attribute](attribute "wikilink") with the **values of attribute
-    *a* for the maximum sum** of the values of the *weight*
-    [attribute](attribute "wikilink"), grouped by
-    *[relation](relation "wikilink")*. The [domain
-    unit](domain_unit "wikilink") of the resulting
-    [attribute](attribute "wikilink") is the [values
-    unit](values_unit "wikilink") of the
-    [relation](relation "wikilink").
+- modus_weighted(*a*, *weight*) results in the [[parameter|parameter]] with the **value of attribute *a* for the maximum sum** of the values of the *weight* [[attribute]].
+- modus_weighted(a, *weight*, *relation*) results in an attribute with the **values of attribute *a* for the maximum sum** of the values of the *weight* attribute, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute]] is the [[values unit]] of the relation.
 
 ## applies to
 
--   [attribute](attribute "wikilink") *a* with uint2, uint4, uint8,
-    uint16, uint32 or bool [value type](value_type "wikilink")
--   [attribute](attribute "wikilink") *weight* with Numeric [value
-    type](value_type "wikilink")
--   *[relation](relation "wikilink")* with [value
-    type](value_type "wikilink") of the group CanBeDomainUnit
+- attribute *a* with uint2, uint4, uint8, uint16, uint32 or bool [[value type]] 
+- attribute *weight* with Numeric value type
+- *relation* with value type of the group CanBeDomainUnit
 
 ## conditions
 
-1.  The [values unit](values_unit "wikilink") of the resulting [data
-    item](data_item "wikilink") should match with regard to [value
-    type](value_type "wikilink") and [metric](metric "wikilink") with
-    the [values unit](values_unit "wikilink") of
-    [attribute](attribute "wikilink") *a*.
-2.  The [domain](domain_unit "wikilink") of
-    [arguments](argument "wikilink") *a*, *weight* and *relation* must
-    match.
+1.The values unit of the resulting [[data item] should match with regard to value type and [[metric]] with the values unit of attribute *a*.
+2.The domain unit of [[arguments|argument]] *a*, *weight* and *relation* must match.
 
 ## example
 
-[`parameter`](parameter "wikilink")<uint32>` modus_wLifeStyleCode                := `**`modus_weighted`**`(City/LifeStyleCode, City/NrInhabitants); result = 0`
-[`attribute`](attribute "wikilink")<uint32>` modus_wLifeStyleCodeRegion (Region) :=`
-`  "`**`modus_weighted`**`("`
-`     "  City/LifeStyleCode"`
-`     ", City/NrInhabitants`
-`     ", City/Region_rel"`
-`  ")";`
+<pre>
+parameter&lt;uint32&gt; modus_wLifeStyleCode                := modus_weighted(City/LifeStyleCode, City/NrInhabitants); result = 0
+attribute&lt;uint32&gt; modus_wLifeStyleCodeRegion (Region) :=
+  modus_weighted(
+       City/LifeStyleCode
+     , City/NrInhabitants
+     , City/Region_rel
+  );
+</pre>
 
-|                    |                    |                 |
-|--------------------|--------------------|-----------------|
 | City/LifeStyleCode | City/NrInhabitants | City/Region_rel |
+|--------------------|--------------------|-----------------|
 | 2                  | 550                | 0               |
 | 0                  | 525                | 1               |
 | 1                  | 300                | 2               |
@@ -66,9 +46,8 @@ modus_weighted*
 *domain City, nr of rows = 7*
 
 
-|                          |
-|--------------------------|
 | **modus_wLifeStyleCode** |
+|--------------------------|
 | **2**                    |
 | **0**                    |
 | **1**                    |
@@ -79,4 +58,4 @@ modus_weighted*
 
 ## see also
 
--   [modus](modus "wikilink")
+- [[modus]]
