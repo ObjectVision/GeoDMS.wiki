@@ -34,7 +34,7 @@ uint4(*a*) results in a **4 bits unsigned integer** [[item|tree item]] converted
 ## example
 
 <pre>
-1. parameter&lt;uint4&gt; uint4Numeric1 := <B>uint4(</B>1<B>);
+1. parameter&lt;uint4&gt; uint4Numeric1 := <B>uint4(</B>1<B>)</B>;
 2. parameter&lt;uint4&gt; uint4Numeric1 := <B>1u4</B>;
 
 3. attribute&lt;uint4&gt; uint4A (ADomain) := <B>uint4(</B>A<B>)</B>;
