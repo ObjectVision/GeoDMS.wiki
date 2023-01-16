@@ -29,13 +29,13 @@
 ## example
 
 <pre>
-1. parameter&lt;uint32&gt;  nth_elementNrInh                := nth_element(City/NrInhabitants, 2); result = 300
+1. parameter&lt;uint32&gt;  nth_elementNrInh                := <B>nth_element(</B>City/NrInhabitants, 2<B>)</B>; result = 300
 2. attribute&lt;float32&gt; nth_elementNrInhRegion (Region) := 
-  nth_element(
-       City/NrInhabitants
-     , 0,
-     , City/Region_rel
-  );
+     <B>nth_element(</B>
+          City/NrInhabitants
+        , 0
+        , City/Region_rel
+     <B>)</B>;
 </pre>
 
 | City/NrInhabitants | City/Region_rel |
