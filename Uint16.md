@@ -5,7 +5,7 @@
 1. uint16 is a 16 bits (2 bytes) unsigned integer [[value type]].
 2. uint16() is a function converting [[data items|data item]] or [[units|unit]] of other value types to the uint16 value type.
 
-This page describe the uint16() function.
+This page describes the uint16() function.
 
 ## syntax
 
