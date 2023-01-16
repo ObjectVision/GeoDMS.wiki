@@ -5,7 +5,7 @@
 1. uint64 is a 64 bits (8 bytes) unsigned integer [[value type]].
 2. uint64() is a function converting data items or [[units|unit]] of other value types to the uint64 value type.
 
-The next topics on this page describe the uint64() function.
+This page describes the uint64() function.
 
 ## syntax
 
