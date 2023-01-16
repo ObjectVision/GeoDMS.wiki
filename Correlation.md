@@ -26,7 +26,7 @@ The [[value type]] of the resulting [[data item]] is float32 or float64.
 
 <pre>
 1. parameter&lt;float32&gt; corrNrInhabitantsTemp                := 
-  <B>corr(</B>float32(City/NrInhabitants), City/avgDailyTemperature<B>)</B>; result = -0.89948
+    <B>corr(</B>float32(City/NrInhabitants), City/avgDailyTemperature<B>)</B>; result = -0.89948
 2. attribute&lt;float32&gt; corrNrInhabitantsTempRegion (Region) :=
     <B>corr(</B>
        float32(City/NrInhabitants)
