@@ -10,7 +10,7 @@ This page describes the int8() function.
 ## syntax
 
 - int8(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))c*
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*<B>c</B>
 
 ## definition
 
@@ -34,7 +34,7 @@ int8(*a*) results in a **8 bits(1 byte) signed integer** [[item|tree item]] conv
 
 <pre>
 1. parameter&lt;int8&gt; int8Numeric1 := <B>int8(</B>1<B>)</B>;
-2. parameter&lt;int8&gt; int8Numeric1 := 1<B>b</B>;
+2. parameter&lt;int8&gt; int8Numeric1 := 1<B>c</B>;
 
 3. attribute&lt;int8&gt; int8A (ADomain) := <B>int8(</B>A<B>)</B>;
 4. attribute&lt;int8&gt; int8B (ADomain) := <B>int8(</B>B<B>)</B>;
