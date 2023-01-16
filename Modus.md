@@ -21,8 +21,8 @@ An attribute might contain multiple most occurring non null values. In these cas
 
 ## conditions
 
-1.The values unit of the resulting [[data item]] should match with regard to value type and [[metric]] with the values unit of attribute *a*.
-2.The domain of [[argument]] *a* and *relation* must match.
+1. The values unit of the resulting [[data item]] should match with regard to value type and [[metric]] with the values unit of attribute *a*.
+2. The domain of [[argument]] *a* and *relation* must match.
 
 ## example 1
 
