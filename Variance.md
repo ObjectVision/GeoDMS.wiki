@@ -29,8 +29,8 @@ This way of calculating the variance is different from e.g. the ms Excel VAR fun
 ## example
 
 <pre>
-parameter&lt;float32&gt; varNrInh                := <B>var(</B>float32(City/NrInhabitants)<B>)</B>; result = 24166.67
-attribute&lt;float32&gt; varNrInhRegion (Region) := <B>var(</B>float32(City/NrInhabitants), City/Region_rel<B>)</B>;
+1. parameter&lt;float32&gt; varNrInh                := <B>var(</B>float32(City/NrInhabitants)<B>)</B>; result = 24166.67
+2. attribute&lt;float32&gt; varNrInhRegion (Region) := <B>var(</B>float32(City/NrInhabitants), City/Region_rel<B>)</B>;
 </pre>
 
 | City/NrInhabitants | City/Region_rel |
