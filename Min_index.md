@@ -8,7 +8,7 @@
 ## definition
 
 - min_index(*a*) results in a [[parameter|parameter]] with the [[index number|index numbers]] of the **minimum** value of the non [[null]] values of [[attribute]] *a*.
-- min_index(*a*, *relation*) results in an [[attribute]] with the index numbers of the **minimum** values of the non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]]] of the resulting attribute is the [[values unit]] of the *relation* attribute.
+- min_index(*a*, *relation*) results in an [[attribute]] with the index numbers of the **minimum** values of the non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the *relation* attribute.
 
 ## description
 
