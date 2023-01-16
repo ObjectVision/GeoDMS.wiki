@@ -1,4 +1,6 @@
-Conversion [[functions|operators and functions]] are used to convert [[value types|value type]], round [[data items|data item]] or use different notations (examples how to convert coordinates can be found [[here|coordinate conversions]].
+Conversion [[functions|operators and functions]] are used to convert [[value types|value type]], round [[data items|data item]] or use different notations.
+
+Examples how to convert coordinates can be found [[here|coordinate conversions]].
 
 -   [[uint2(u2)|uint2]]
 -   [[uint4(u4)|uint4]]
