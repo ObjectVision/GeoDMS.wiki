@@ -17,7 +17,7 @@ An attribute might contain multiple most occurring non null values. In these cas
 ## applies to
 
 - attribute *a* with uint2, uint4, uint8, uint16, uint32 or bool [[value type]]
-- relation* with value type of the goup CanBeDomainUnit
+- *relation* with value type of the goup CanBeDomainUnit
 
 ## conditions
 
