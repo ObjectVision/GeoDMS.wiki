@@ -36,7 +36,7 @@ attribute&lt;float32&gt; nth_elementNrInhRegion (Region) :=
        City/NrInhabitants
      , 0,
      , City/Region_rel
-  );;
+  );
 </pre>
 
 | City/NrInhabitants | City/Region_rel |
