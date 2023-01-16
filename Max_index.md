@@ -1,44 +1,27 @@
-*[Aggregation functions](Aggregation_functions "wikilink") max_index*
+*[[Aggregation functions]] max_index*
 
 ## syntax
 
--   max_index(*a*)
--   max_index(*a*, *relation*)
+- max_index(*a*)
+- max_index(*a*, *relation*)
 
 ## definition
 
--   max_index(*a*) results in a [parameter](parameter "wikilink") with
-    the [index number](index_numbers "wikilink") of the **maximum**
-    value of the non [null](null "wikilink") values of
-    [attribute](attribute "wikilink") *a*.
--   max_index(*a*, *relation*) results in an
-    [attribute](attribute "wikilink") with the [index
-    numbers](index_numbers "wikilink") of the **maximum** values of the
-    non [null](null "wikilink") values of
-    [attribute](attribute "wikilink") *a*, grouped by
-    *[relation](relation "wikilink")*. The [domain
-    unit](domain_unit "wikilink") of the resulting
-    [attribute](attribute "wikilink") is the [values
-    unit](values_unit "wikilink") of the
-    [relation](relation "wikilink").
+- max_index(*a*) results in a [[parameter|parameter]] with the [[index numbers|index numbers]] of the **maximum** value of the non [[null]] values of [[attribute]] *a*.
+- max_index(*a*, *relation*) results in an attribute with the index numbers of the **maximum** values of the non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the *relation*.
 
 ## description
 
-The max_index function is not defined for string [data
-items](data_item "wikilink").
+The max_index function is not defined for string [[data items|data item]].
 
 ## applies to
 
--   [attribute](attribute "wikilink") *a* with Numeric, Point or
-    boolean [value type](value_type "wikilink").
--   *[relation](relation "wikilink")* with [value
-    type](value_type "wikilink") of the group CanBeDomainUnit
+- attribute *a* with Numeric, Point or boolean value type.
+- *relation* with value type of the group CanBeDomainUnit
 
 ## conditions
 
-The [values unit](values_unit "wikilink") of the resulting [data
-item](data_item "wikilink") should be the [domain
-unit](domain_unit "wikilink") of [argument](argument "wikilink") *a*.
+The values unit of the resulting data item should be the domain unit of [[argument]] *a*.
 
 ## since version
 
@@ -46,12 +29,13 @@ unit](domain_unit "wikilink") of [argument](argument "wikilink") *a*.
 
 ## example
 
-[`parameter`](parameter "wikilink")<City>` max_index_NrInh                := `**`max_index`**`(City/NrInhabitants); result = 0`
-[`attribute`](attribute "wikilink")<City>` max_index_NrInhRegion (Region) := `**`max_index`**`(City/NrInhabitants, City/Region_rel);`
+<pre>
+parameter&lt;City&gt; max_index_NrInh                := <B>max_index(</B>City/NrInhabitants<B>)</B>; result = 0
+attribute&lt;City&gt; max_index_NrInhRegion (Region) := <B>max_index(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
+</pre>
 
-|                    |                 |
-|--------------------|-----------------|
 | City/NrInhabitants | City/Region_rel |
+|--------------------|-----------------|
 | 550                | 0               |
 | 525                | 1               |
 | 300                | 2               |
@@ -62,9 +46,8 @@ unit](domain_unit "wikilink") of [argument](argument "wikilink") *a*.
 
 *domain City, nr of rows = 7*
 
-|                           |
-|---------------------------|
 | **max_index_NrInhRegion** |
+|---------------------------|
 | **0**                     |
 | **1**                     |
 | **2**                     |
@@ -75,5 +58,5 @@ unit](domain_unit "wikilink") of [argument](argument "wikilink") *a*.
 
 ## see also
 
--   [min_index](min_index "wikilink")
--   [max](max "wikilink")
+- [[min_index]]
+- [[max]]
