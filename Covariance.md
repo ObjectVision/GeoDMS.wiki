@@ -25,9 +25,9 @@ The [[value type]] of the resulting [[data item]] is float32 or float64.
 ## example
 
 <pre>
-parameter&lt;float32&gt; covNrInhabitantsTemp                := 
+1. parameter&lt;float32&gt; covNrInhabitantsTemp                := 
    <B>cov(</B>float32(City/NrInhabitants), City/avgDailyTemperature<B>)</B>; result = -156.25
-attribute&lt;float32&gt; covNrInhabitantsTempRegion (Region) :=
+2. attribute&lt;float32&gt; covNrInhabitantsTempRegion (Region) :=
    <B>cov(</B>
        float32(City/NrInhabitants)
      , City/avgDailyTemperature
