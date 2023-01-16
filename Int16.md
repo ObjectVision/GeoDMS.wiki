@@ -37,8 +37,8 @@ int16(*a*) results in a **16 bits(2 bytes) signed integer** [[item|tree item]] c
 1. parameter&lt;int16&gt; int16Numeric1 := <B>int16(</B>1<B>)</B>;
 2. parameter&lt;int16&gt; int16Numeric1 := 1<B>b</B>;
 
-3. attribute&lt;int16&gt; int16A (ADomain) := <B>int16(A<B>)</B>;
-4. attribute&lt;int16&gt; int16B (ADomain) := <B>int16(B<B>)</B>;
+3. attribute&lt;int16&gt; int16A (ADomain) := <B>int16(</B>A<B>)</B>;
+4. attribute&lt;int16&gt; int16B (ADomain) := <B>int16(</B>B<B>)</B>;
 </pre>
 
 | A(float32) | B(string)   |**int16A**| **int16B** |
