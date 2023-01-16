@@ -3,11 +3,11 @@
 ## syntax
 
 - pcount(*a*)
-- pcount_uint(8\|16\|32)(a)
+- pcount_uint(8|16|32)(a)
 
 ## definition
 
-- pcount(a) is defined as the count of the number of entries of a [[relation]] in the related [[domain unit]], so pcount(a) is a synonym for [[count]](a, a).
+- pcount(a) is defined as the count of the **number of entries** of a [[relation]] in the related [[domain unit]], so pcount(a) is a synonym for [[count]](a, a).
 
 ## applies to
 
