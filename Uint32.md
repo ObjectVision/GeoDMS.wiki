@@ -10,7 +10,7 @@ This page describes the uint32() function.
 ## syntax
 
 - uint32(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*<B>w</B>
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*<B>u</B>
 
 ## description
 
@@ -39,7 +39,7 @@ uint32(*a*) results in a **32 bits(4 bytes) unsigned integer** [[item|tree item]
 
 <pre>
 1. parameter&lt;uint32&gt; uint32Numeric1 := <B>uint32(</B>1<B>)</B>;
-2. parameter&lt;uint32&gt; uint32Numeric1 := 1<B>w</B>;
+2. parameter&lt;uint32&gt; uint32Numeric1 := 1<B>u</B>;
 
 3. attribute&lt;uint32&gt; uint32A (ADomain) := <B>uint32(</B>A<B>)</B>;
 4. attribute&lt;uint32&gt; uint32B (ADomain) := <B>uint32(</B>B<B>)</B>;
