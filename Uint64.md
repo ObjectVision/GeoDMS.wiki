@@ -10,7 +10,7 @@ This page describes the uint64() function.
 ## syntax
 
 - uint64(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))u64*
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*<B>u64</B>
 
 ## definition
 
@@ -29,7 +29,7 @@ uint64(*a*) results in a **64 bits(8 bytes) unsigned integer** [[item|tree item]
 ## since version
 
 - 5.95
-- u suffix: since 7.105
+- u64 suffix: since 7.105
 
 ## example
 
