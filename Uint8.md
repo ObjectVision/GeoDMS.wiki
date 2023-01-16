@@ -5,7 +5,7 @@
 1.  uint8 is a 8 bits (1 byte) unsigned integer [[value type]].
 2.  uint8() is a function converting [[data items|data item]] or [[units|unit]] of other value types to the uint8 value type.
 
-The next topics on this page describe the uint8() function.
+This page describe the uint8() function.
 
 ## syntax
 
