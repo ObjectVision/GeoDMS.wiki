@@ -33,7 +33,7 @@ int8(*a*) results in a **8 bits(1 byte) signed integer** [[item|tree item]] conv
 ## example
 
 <pre>
-1. parameter&lt;int8&gt; int8Numeric1 := <B>int8(<B>1<B>)<B>;
+1. parameter&lt;int8&gt; int8Numeric1 := <B>int8(<B>1<B>)</B>;
 2. parameter&lt;int8&gt; int8Numeric1 := 1<B>b</B>;
 
 3. attribute&lt;int8&gt; int8A (ADomain) := <B>int8(</B>A<B>)</B>;
