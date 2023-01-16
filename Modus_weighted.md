@@ -25,13 +25,13 @@
 
 <pre>
 1. parameter&lt;uint32&gt; modus_wLifeStyleCode                := 
-   modus_weighted(City/LifeStyleCode, City/NrInhabitants); result = 0
+    <B>modus_weighted(</B>City/LifeStyleCode, City/NrInhabitants<B>)</B>; result = 0
 2. attribute&lt;uint32&gt; modus_wLifeStyleCodeRegion (Region) :=
-  modus_weighted(
+    <B>modus_weighted(</B>
        City/LifeStyleCode
      , City/NrInhabitants
      , City/Region_rel
-  );
+  <B>)</B>;
 </pre>
 
 | City/LifeStyleCode | City/NrInhabitants | City/Region_rel |
