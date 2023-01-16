@@ -28,8 +28,8 @@ data item or unit with Numeric, uint2, uint4, bool or string value type
 
 ## since version
 
--   5.15,
--   f suffix since 7.105
+- 5.15
+- f suffix since 7.105
 
 ## example
 <pre>
