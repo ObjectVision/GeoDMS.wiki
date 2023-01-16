@@ -2,7 +2,7 @@
 
 ## concept
 
-1.  uint4 is a 2 bits unsigned integer [sub byte](Sub_Byte_Element "wikilink") [[value type]].
+1.  uint4 is a 4 bits unsigned integer [sub byte](Sub_Byte_Element "wikilink") [[value type]].
 2.  uint4() is a function converting [[data items|data item]] or [[units|unit]] of other [[value types|value type]] to the uint4 value type.
 
 The next topics on this page describe the uint4() function.
@@ -14,7 +14,7 @@ The next topics on this page describe the uint4() function.
 
 ## definition
 
-uint4(*a*) results in a **2 bits unsigned integer** [[item|tree item]] converted from tree item *a*. The function results for:
+uint4(*a*) results in a **4 bits unsigned integer** [[item|tree item]] converted from tree item *a*. The function results for:
 
 - *integer* data items: the integer value is interpreted as uint4 value, if the value exceeds the allowed value range for the uint4 value type, the resulting value will be 0;
 - *float32/64* data items: the value before the decimal point (so 1.9 will be rounded off to 1 and 2.0 to 2). If the value exceeds the allowed value range for the uint4 value type, the resulting value will be 0;
