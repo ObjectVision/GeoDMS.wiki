@@ -5,7 +5,7 @@
 1.  uint4 is a 4 bits unsigned integer [sub byte](Sub_Byte_Element "wikilink") [[value type]].
 2.  uint4() is a function converting [[data items|data item]] or [[units|unit]] of other [[value types|value type]] to the uint4 value type.
 
-The next topics on this page describe the uint4() function.
+This page describe the uint4() function.
 
 ## syntax
 
