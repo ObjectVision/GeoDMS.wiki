@@ -8,7 +8,7 @@
 ## definition
 
 - sd(*a*) results in a [[parameter]] with the **standard deviance** of the non [[null]] values of [[attribute]] *a*.
-- sd(*a*, *relation*) results in an attribute with the **standard deviance** of the non null values of attribute *a*, grouped by *[[relation]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
+- sd(*a*, *relation*) results in an attribute with the **standard deviance** of the non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
 
 ## description
 
@@ -29,8 +29,8 @@ This way of calculating the standard deviation is different from e.g. the ms Exc
 ## example
 
 <pre>
-parameter<float32> sdNrInh                := <B>sd(</B>float32(City/NrInhabitants)<B>)</B>;result = 155.46
-attribute<float32> sdNrInhRegion (Region) := <B>sd(</B>float32(City/NrInhabitants), City/Region_rel<B>)</B>;
+parameter&lt;float32&gt; sdNrInh                := <B>sd(</B>float32(City/NrInhabitants)<B>)</B>;result = 155.46
+attribute&lt;float32&gt; sdNrInhRegion (Region) := <B>sd(</B>float32(City/NrInhabitants), City/Region_rel<B>)</B>;
 </pre>
 
 | City/NrInhabitants | City/Region_rel |
