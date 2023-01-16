@@ -35,7 +35,7 @@ int32(*a*) results in a **32 bits(2 bytes) signed integer** [[item|tree item]] c
 
 <pre>
 1. parameter&lt;int32&gt; int32Numeric1 := <B>int32(</B>1<B>)</B>;
-2. parameter&lt;int32&gt; int32Numeric1 := 1<B>b;
+2. parameter&lt;int32&gt; int32Numeric1 := 1<B>b</b>;
 
 3. attribute&lt;int32&gt; int32A (ADomain) := <B>int32(</B>A<B>)</B>;
 4. attribute&lt;int32&gt; int32B (ADomain) := <B>int32(</B>B<B>)</B>;
