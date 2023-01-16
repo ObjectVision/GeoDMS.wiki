@@ -5,7 +5,7 @@
 1. uint32 is a 32 bits (4 bytes) unsigned integer [[value type]].
 2. uint32() is a function converting [[data items|data item]] or [[units|unit]] of other value types to the uint32 value type.
 
-The next topics on this page describe the uint32() function.
+This page describes the uint32() function.
 
 ## syntax
 
