@@ -20,7 +20,7 @@ The uint32() function may be used to denote a [literal](https://en.wikipedia.org
 
 uint32(*a*) results in a **32 bits(4 bytes) unsigned integer** [[item|tree item]] converted from item *a*. The function results for:
 
-- *integer* data items: the integer value is interpreted as uint32 value, if the value exceeds the allowed value range for the uint32 value type, the resulting value will be null;
+- *integer* data items: the integer value is interpreted as uint32 value, if the value exceeds the allowed value range for the uint32 value type, the resulting value will be [[null]];
 - *float32/64* data items: the value before the decimal point (so 1.9 will be rounded off to 1 and 2.0 to 2). If the value exceeds the allowed value range for the uint32 value type, the resulting value will be null;
 - *boolean* data items: 1 for True values and 0 for False values;
 - *string* data items, if the value starts with an allowed numeric value for the value type, this value is converted to a uint32 value type. Other characters after the numeric values are ignored. If the string does not start with an allowed numeric value for the value type, the resulting value will be null;
