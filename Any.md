@@ -1,4 +1,4 @@
-[[Aggregation functions]] any
+*[[Aggregation functions]] any*
 
 ## syntax
 
