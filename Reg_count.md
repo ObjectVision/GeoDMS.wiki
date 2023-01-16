@@ -56,7 +56,7 @@ container reg_count
    attribute&lt;string&gt;      refs (units/Class):  ['A','A','B','A'];
 
    container attributes := 
-      reg_count(
+      <B>reg_count</B>(
            src
          , units/Class/label
          , Regios
