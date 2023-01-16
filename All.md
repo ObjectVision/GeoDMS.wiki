@@ -22,9 +22,9 @@ The domain unit of [[arguments|argument]] *a* and *relation* must match.
 ## example
 
 <pre>
-parameter&lt;bool&gt; allA := all(A); result = True
-parameter&lt;bool&gt; allB := all(B); result = False
-parameter&lt;bool&gt; allC := all(C); result = False
+parameter&lt;bool&gt; allA := <B>all(</B>A<B>)</B>; result = True
+parameter&lt;bool&gt; allB := <B>all(</B>B<B>)</B>; result = False
+parameter&lt;bool&gt; allC := <B>all(</B>C<B>)</B>; result = False
 </pre>
 
 | **A**    | **B**     | **C**     |
