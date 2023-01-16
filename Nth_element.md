@@ -29,9 +29,8 @@
 ## example
 
 <pre>
-parameter&lt;uint32&gt;  nth_elementNrInh                := 
-   nth_element(City/NrInhabitants, 2); result = 300
-attribute&lt;float32&gt; nth_elementNrInhRegion (Region) := 
+1. parameter&lt;uint32&gt;  nth_elementNrInh                := nth_element(City/NrInhabitants, 2); result = 300
+2. attribute&lt;float32&gt; nth_elementNrInhRegion (Region) := 
   nth_element(
        City/NrInhabitants
      , 0,
