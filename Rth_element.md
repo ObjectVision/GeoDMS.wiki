@@ -8,7 +8,7 @@
 ## definition
 
 - rth_element(*a*, *r*) results in a [[parameter|parameter]] with the **r \* (n-1)th element** of the ascending sorted [[data item]] *a* (n = number of elements).
-- rth_element(*a*, *r*, *relation*) results in an [[attribute]] with the **r \* (n-1)th elements** of the ascending sorted data item a, grouped by [[relation]] (n = number of elements within a partition). The [[domain unit]] of the result is the [[values unit]] of the relation. The [[values unit]] of the result should match the values unit of attribute *a*.
+- rth_element(*a*, *r*, *relation*) results in an [[attribute]] with the **r \* (n-1)th elements** of the ascending sorted data item a, grouped by [[relation]] (n = number of elements within a partition). The [[domain unit]] of the result is the [[values unit]] of the relation. The values unit of the result should match the values unit of attribute *a*.
 
 ## description
 
@@ -34,13 +34,13 @@
 ## example
 
 <pre>
-1. parameter&lt;uint32&gt;  rth_elementNrInh := rth_element(City/NrInhabitants, 0.5f); result = 400
+1. parameter&lt;uint32&gt;  rth_elementNrInh := <B>rth_element(</B>City/NrInhabitants, 0.5f<B>)</B>; result = 400
 2. attribute&lt;float32&gt; rth_elementNrInhRegion (Region) := 
-    rth_element(
+    <B>rth_element(</B>
        City/NrInhabitants
       ,0.5f
       ,City/Region_rel
-   );
+   <B>)</B>;
 </pre>
 
 | City/NrInhabitants | City/Region_rel |
