@@ -1,52 +1,30 @@
-*[Conversion functions](Conversion_functions "wikilink") float32*
+*[[Conversion functions]] float32*
 
 ## concept
 
-1.  float32 a 32 bits (4 bytes) floating point [value
-    type](value_type "wikilink").
-2.  float32() is a function converting [data
-    items](data_item "wikilink") or [units](unit "wikilink") of other
-    [value types](value_type "wikilink") to the float32 [value
-    type](value_type "wikilink").
+1.  float32 a 32 bits (4 bytes) floating point [[value type]].
+2.  float32() is a function converting [[data items|data item]] or [[units|unit]] of other value types to the float32 value type.
 
-The next topics on this page describe the float32() function.
+This page describes the float32() function.
 
 ## syntax
 
--   float32(*a*)
--   *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*f
+- float32(*a*)
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*<B>f</B>
 
 ## definition
 
-float32(*a*) results in a **32 bits(4 bytes) floating point**
-[item](tree_item "wikilink") converted from
-[item](tree_item "wikilink") *a*. The function results for:
+float32(*a*) results in a **32 bits(4 bytes) floating point** [[item|tree item]] converted from item *a*. The function results for:
 
--   integer [data items](data_item "wikilink"), the integer value is
-    interpreted as floating point value (e.g. an integer value 1 is
-    interpreted as 1.0), if the value exceeds the maximum value for the
-    float32 [value type](value_type "wikilink"), the result is
-    [null](null "wikilink");
--   float64 [data items](data_item "wikilink"), we refer to
-    documentation on calculation with floating point in your processor
-    for more exact information on how values will be rounded off;
--   boolean [data items](data_item "wikilink"), 1.0 for True values and
-    0.0 for False values;
--   string [data items](data_item "wikilink") if the value starts with
-    an allowed numeric value for the [value
-    type](value_type "wikilink"), this value is converted to a float32
-    [value type](value_type "wikilink"). Other characters after the
-    numeric values are ignored. If the string does not start with an
-    allowed numeric value for the [value type](value_type "wikilink"),
-    the resulting value will be [null](null "wikilink");
--   units, a 32 bits(4 bytes) floating point [unit](unit "wikilink") of
-    the converted [unit](unit "wikilink").
+- integer data items, the integer value is interpreted as floating point value (e.g. an integer value 1 is interpreted as 1.0), if the value exceeds the maximum value for the float32 value type, the result is [[null]];
+- float64 data items, we refer to documentation on calculation with floating point in your processor for more exact information on how values will be rounded off;
+- boolean data items, 1.0 for True values and 0.0 for False values;
+- string data items if the value starts with an allowed numeric value for the value type, this value is converted to a float32 value type. Other characters after the numeric values are ignored. If the string does not start with an allowed numeric value for the value type, the resulting value will be null;
+- units, a 32 bits(4 bytes) floating point unit of the converted unit.
 
 ## applies to
 
-[data item](data_item "wikilink") or [unit](unit "wikilink") with
-Numeric, uint2, uint4, bool or string [value
-type](value_type "wikilink")
+data item or unit with Numeric, uint2, uint4, bool or string value type
 
 ## since version
 
@@ -55,19 +33,18 @@ type](value_type "wikilink")
 
 ## example
 
-`1. `[`parameter`](parameter "wikilink")<float32>` float32Numeric1 := `**`float32`**`(1);`
-`2. `[`parameter`](parameter "wikilink")<float32>` float32Numeric1 := 1`**`f`**`;`
+1. parameter<float32> float32Numeric1 := <B>float32</B>(1<B>)</B>;
+2. parameter<float32> float32Numeric1 := 1<B>f</B>;
 
-`3. `[`attribute`](attribute "wikilink")<float32>` float32A (ADomain) := `**`float32`**`(A);    `
-`4. `[`attribute`](attribute "wikilink")<float32>` float32B (ADomain) := `**`float32`**`(B);`
+3. attribute<float32> float32A (ADomain) := <B>float32(</B>A<B>)</B>;    `
+4. attribute<float32> float32B (ADomain) := <B>float32(<B>B<B>)</B>;
 
-|            |             |             |              |              |
-|------------|-------------|-------------|--------------|--------------|
-| A(float32) | B(string)   |             | **float32A** | **float32B** |
-| 0          | 'Hello'     | **0**       | **null**     |              |
-| 1          | 'Test'      | **1**       | **null**     |              |
-| 1000000    | null        | **1000000** | **null**     |              |
-| -2.5       | 'Two words' | **-2**      | **null**     |              |
-| 99.9       | '88a'       | **99**      | **88**       |              |
+| A(float32) | B(string)   | **float32A** | **float32B** |
+|------------|-------------|--------------|--------------|
+| 0          | 'Hello'     | **0**        | **null**     |
+| 1          | 'Test'      | **1**        | **null**     |
+| 1000000    | null        | **1000000**  | **null**     |
+| -2.5       | 'Two words' | **-2**       | **null**     |
+| 99.9       | '88a'       | **99**       | **88**       |
 
 *ADomain, nr of rows = 5*
