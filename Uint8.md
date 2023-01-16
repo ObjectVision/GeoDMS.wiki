@@ -37,8 +37,8 @@ uint8(*a*) results in a **8 bits(1 byte) unsigned integer** [[item|tree item]] c
 1. parameter&lt;uint8&gt; uint8Numeric1 := <B>uint8(</B>1<B>)</B>;
 2. parameter&lt;uint8&gt; uint8Numeric1 := <B>1b</B>;
 
-3. attribute&lt;uint8&gt; uint8A (ADomain) := <B>uint8(A<B>)</B>;
-4. attribute&lt;uint8&gt; uint8B (ADomain) := <B>uint8(B<B>)</B>;
+3. attribute&lt;uint8&gt; uint8A (ADomain) := <B>uint8(</B>A<B>)</B>;
+4. attribute&lt;uint8&gt; uint8B (ADomain) := <B>uint8(</B>B<B>)</B>;
 </pre>
 
 |------------|-------------|------------|------------|
