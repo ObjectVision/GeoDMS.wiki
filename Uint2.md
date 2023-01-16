@@ -5,7 +5,7 @@
 1.  uint2 is a 2 bits unsigned integer [sub byte](Sub_Byte_Element "wikilink") [[value type]].
 2.  uint2() is a function converting [[data items|data item]] or [[units|unit]] of other [[value types|value type]] to the uint2 value type.
 
-The next topics on this page describe the uint2() function.
+This page describes the uint2() function.
 
 ## syntax
 
