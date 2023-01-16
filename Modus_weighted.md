@@ -18,13 +18,14 @@
 
 ## conditions
 
-1.The values unit of the resulting [[data item] should match with regard to value type and [[metric]] with the values unit of attribute *a*.
+1.The values unit of the resulting [[data item]] should match with regard to value type and [[metric]] with the values unit of attribute *a*.
 2.The domain unit of [[arguments|argument]] *a*, *weight* and *relation* must match.
 
 ## example
 
 <pre>
-parameter&lt;uint32&gt; modus_wLifeStyleCode                := modus_weighted(City/LifeStyleCode, City/NrInhabitants); result = 0
+parameter&lt;uint32&gt; modus_wLifeStyleCode                := 
+   modus_weighted(City/LifeStyleCode, City/NrInhabitants); result = 0
 attribute&lt;uint32&gt; modus_wLifeStyleCodeRegion (Region) :=
   modus_weighted(
        City/LifeStyleCode
