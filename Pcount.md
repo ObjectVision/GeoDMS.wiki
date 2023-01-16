@@ -16,7 +16,7 @@
 ## example
 
 <pre>
-attribute&lt;uint32&gt; pcountReg (Region) := pcount(City/Region_rel);
+attribute&lt;uint32&gt; pcountReg (Region) := <B>pcount(</B>City/Region_rel<B>)</B>;
 </pre>
 
 | City/Region_rel |
