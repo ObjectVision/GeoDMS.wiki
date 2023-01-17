@@ -2,7 +2,7 @@
 
 ## concept
 
-1. wpoint is a Point(Group) [[value type]] with two coordinates of the 16 bits (2 bytes) unsigned integer value type: [[uint16]]).
+1. wpoint is a Point(Group) [[value type]] with two coordinates of the 16 bits (2 bytes) unsigned integer value type: [[uint16]].
 2. wpoint() is a function converting other point [[data items|data item]] or [[units|unit]] to the wpoint value type.
 
 This page describes the wpoint() function.
