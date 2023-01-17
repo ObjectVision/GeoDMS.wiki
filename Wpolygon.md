@@ -2,7 +2,7 @@
 
 ## syntax
 
-- <I>wpolygon(</I>a<I>)</I>
+- wpolygon(*a*)
 
 ## definition
 
