@@ -10,7 +10,7 @@ dpolygon(*a*) converts the coordinates of a point [[item|tree item]] *a* with a 
 
 ## applies to
 
-- [[data item]] with Point value type and [[composition type|composition] [[arc]] or [[polygon]]
+- [[data item]] with Point value type and [[composition type|composition]] [[arc]] or [[polygon]]
 
 ## example
 
