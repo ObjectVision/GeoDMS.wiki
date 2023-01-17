@@ -2,7 +2,7 @@
 
 ## syntax
 
-- wpolygon*(a*)
+- <I>wpolygon(</I>a<I>)</I>
 
 ## definition
 
