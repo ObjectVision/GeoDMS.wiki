@@ -1,41 +1,36 @@
-*[Conversion functions](Conversion_functions "wikilink") String*
+*[[Conversion functions]] String*
 
 ## concept
 
--   string is a string [value type](value_type "wikilink").
--   string() is a function converting [data
-    items](data_item "wikilink") or [units](unit "wikilink") of other
-    [value types](value_type "wikilink") to the string [value
-    type](value_type "wikilink").
+- string is a string [[value type]].
+- string() is a function converting [[data items|data item]] or [[units|unit]] of other value types to the string value type.
 
-The next topics on this page describe the string() function.
+This page describes the string() function.
 
 ## syntax
 
--   string(*a*)
+- string(*a*)
 
 ## definition
 
--   string(*a*) results in a **string** [data
-    item](data_item "wikilink") converted from
-    [item](tree_item "wikilink") *a*.
+- string(*a*) results in a **string** [[data item]] converted from [[item|tree item]] *a*.
 
 ## applies to
 
--   [data item](data_item "wikilink") or [unit](unit "wikilink") with
-    Numeric, uint2, uint4, or bool [value type](value_type "wikilink")
+- data item or unit with Numeric, uint2, uint4, or bool value type
 
 ## example
 
-[`attribute`](attribute "wikilink")<string>` `**`stringA`**` (ADomain) := `**`string`**`(A);`
+<pre>
+attribute&lt;string&gt; stringA (ADomain) := <B>string(</B>A<B>)</B>;
+</pre>
 
-|          |             |             |
-|----------|-------------|-------------|
-| A(int32) |             | **stringA** |
-| 0        | **'0**'     |             |
-| 1        | **'1**'     |             |
-| 256      | **'256**'   |             |
-| -100     | **'-100**'  |             |
-| 9999     | **'-9999**' |             |
+| A(int32) |**stringA**  |
+|----------|-------------|
+| 0        | **'0**'     |
+| 1        | **'1**'     |
+| 256      | **'256**'   |
+| -100     | **'-100**'  |
+| 9999     | **'-9999**' |
 
 *ADomain, nr of rows = 5*
