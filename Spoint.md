@@ -2,7 +2,7 @@
 
 ## concept
 
-1. spoint is a Point(Group) [[value type]] with two coordinates of the 16 bits (2 bytes) signed integer value type: [[int16].
+1. spoint is a Point(Group) [[value type]] with two coordinates of the 16 bits (2 bytes) signed integer value type: [[int16]].
 2. spoint() is a function converting other point [[data items|data_item]] or [[units|unit]] to the spoint [[value type]].
 
 This page describes the spoint() function.
