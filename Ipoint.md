@@ -1,42 +1,36 @@
-*[Conversion functions](Conversion_functions "wikilink") ipoint*
+*[[Conversion functions]] ipoint*
 
 ## concept
 
-1.  ipoint is a Point(Group) [value type](value_type "wikilink") with
-    two coordinates of the 32 bits (4 bytes) signed integer [value
-    type](value_type "wikilink") ([int32](int32 "wikilink")).
-2.  ipoint() is a function converting other point [data
-    items](data_item "wikilink") or [units](unit "wikilink") to the
-    ipoint [value type](value_type "wikilink").
+1. ipoint is a Point(Group) [[value type]] with two coordinates of the 32 bits (4 bytes) signed integer value type: [[int32]].
+2. ipoint() is a function converting other point [[data items|data item]] or [[units|unit]] to the ipoint value type.
 
-The next topics on this page describe the ipoint() function.
+This page describes the ipoint() function.
 
 ## syntax
 
--   ipoint(*a*)
+- ipoint(*a*)
 
 ## definition
 
-ipoint(*a*) converts the coordinates of a point
-[item](tree_item "wikilink") *a* to the **ipoint (int32 coordinates)**
-[value type](value_type "wikilink").
+ipoint(*a*) converts the coordinates of a point [[item|tree item]] *a* to the **ipoint (int32 coordinates)** value type.
 
 ## applies to
 
--   [data item](data_item "wikilink") or [unit](unit "wikilink") with
-    PointGroup [value type](value_type "wikilink")
+- data item or unit with PointGroup value type
 
 ## example
 
-[`attribute`](attribute "wikilink")<ipoint>` ipointA (ADomain) := `**`ipoint`**`(A);`
+<pre>
+attribute&lt;ipoint&gt; ipointA (ADomain) := <B>ipoint(</B>A<B>)</B>;
+</pre>
 
-|                    |                        |             |
-|--------------------|------------------------|-------------|
-| A(*fpoint*)        |                        | **ipointA** |
-| {0,0}              | **{0,0}**              |             |
-| {1,1}              | **{1,1}**              |             |
-| {1000000,10000000} | **{1000000,10000000}** |             |
-| {-2.5, 2.5}        | **{-2, 2}**            |             |
-| {99.9, 99.9}       | **{99,99}**            |             |
+| A(*fpoint*)        | **ipointA**            | 
+|--------------------|------------------------|
+| {0,0}              | **{0,0}**              |
+| {1,1}              | **{1,1}**              |
+| {1000000,10000000} | **{1000000,10000000}** |
+| {-2.5, 2.5}        | **{-2, 2}**            |
+| {99.9, 99.9}       | **{99,99}**            |
 
 *ADomain, nr of rows = 5*
