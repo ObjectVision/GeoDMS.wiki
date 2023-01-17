@@ -10,7 +10,7 @@ fpolygon(*a*) converts the coordinates of a point [[item|tree item]] *a* with a 
 
 ## applies to
 
-- [[data item|data_item]] with Point value type and [[composition type|composition]] arc or polygon)
+- [[data item|data item]] with Point value type and [[composition type|composition]] arc or polygon
 
 ## example
 
