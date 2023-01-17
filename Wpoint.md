@@ -17,12 +17,13 @@ wpoint(*a*) converts the coordinates of a point [[item|tree item]] *a* to the **
 
 ## applies to
 
--   data item unit with PointGroup value type
+-   data item or unit with PointGroup value type
 
 ## example
 <pre>
 attribute&lt;wpoint&gt; wpointA (ADomain) := <B>wpoint(</B>A<B>)</B>;
 </pre>
+
 | A(*fpoint*)        |**wpointA**  | 
 |--------------------|-------------|
 | {0,0}              | **{0,0}**   |
