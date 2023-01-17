@@ -1,42 +1,36 @@
-*[Conversion functions](Conversion_functions "wikilink") spoint*
+*[[Conversion functions]] spoint*
 
 ## concept
 
-1.  spoint is a Point(Group) [value type](value_type "wikilink") with
-    two coordinates of the 16 bits (2 bytes) signed integer [value
-    type](value_type "wikilink") ([int16](int16 "wikilink")).
-2.  spoint() is a function converting other point [data
-    items](data_item "wikilink") or [units](unit "wikilink") to the
-    spoint [value type](value_type "wikilink").
+1. spoint is a Point(Group) [[value type]] with two coordinates of the 16 bits (2 bytes) signed integer value type: [[int16].
+2. spoint() is a function converting other point [[data items|data_item]] or [[units|unit]] to the spoint [[value type]].
 
-The next topics on this page describe the spoint() function.
+This page describes the spoint() function.
 
 ## syntax
 
--   spoint(*a*)
+- spoint(*a*)
 
 ## definition
 
-spoint(*a*) converts the coordinates of a point
-[item](tree_item "wikilink") *a* to the **spoint (int16 coordinates)**
-[value type](value_type "wikilink").
+spoint(*a*) converts the coordinates of a point [[item|tree item]] *a* to the **spoint (int16 coordinates)** value type.
 
 ## applies to
 
--   [data item](data_item "wikilink") or [unit](unit "wikilink") with
-    PointGroup [value type](value_type "wikilink")
+- data item or unit with PointGroup [[value type]]
 
 ## example
 
-[`attribute`](attribute "wikilink")<spoint>` spointA (ADomain) := `**`spoint`**`(A);`
+<pre>
+attribute&lt;spoint&gt; spointA (ADomain) := <B>spoint(</B>A<B>)</B>;
+</pre>
 
-|                    |             |             |
-|--------------------|-------------|-------------|
-| A(*fpoint*)        |             | **spointA** |
-| {0,0}              | **{0,0}**   |             |
-| {1,1}              | **{1,1}**   |             |
-| {1000000,10000000} | **null**    |             |
-| {-2.5, 2.5}        | **{-2,2}**  |             |
-| {99.9, 99.9}       | **{99,99}** |             |
+| A(*fpoint*)        | **spointA** |
+|--------------------|-------------|
+| {0,0}              | **{0,0}**   |
+| {1,1}              | **{1,1}**   |
+| {1000000,10000000} | **null**    |
+| {-2.5, 2.5}        | **{-2,2}**  |
+| {99.9, 99.9}       | **{99,99}** |
 
 *ADomain, nr of rows = 5*
