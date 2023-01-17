@@ -15,7 +15,7 @@ fpolygon(*a*) converts the coordinates of a point [[item|tree item]] *a* with a 
 ## example
 
 <pre>
-attribute<spoint> fpolygonA (SDomain, polygon) := <B>fpolygon(</B>A<B>)</B>;
+attribute&lt;spoint&gt; fpolygonA (SDomain, polygon) := <B>fpolygon(</B>A<B>)</B>;
 </pre>
 
 | A(*fpolygon*)                                |**fpolygonA**                                     |
