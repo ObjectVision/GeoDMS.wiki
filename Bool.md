@@ -26,7 +26,7 @@ bool(*a*) results in a **boolean (True or False)** [[item|tree item]] converted 
 ## example
 
 <pre>
-1. attribute&lt;bool&gt; boolA (ADomain) := <B>bool(<B>/A<B>)</B>;    
+1. attribute&lt;bool&gt; boolA (ADomain) := <B>bool(</B>A<B>)</B>;    
 2. attribute&lt;bool&gt; boolB (ADomain) := <B>bool(</B>B<B>)</B>;
 </pre>
 
