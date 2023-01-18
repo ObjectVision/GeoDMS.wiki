@@ -33,7 +33,7 @@ attribute&lt;bool&gt;   firstIsCapital      (Region) := <B>first(</B>
 </pre>
 
 | City/NrInhabitants | City/CityName | IsCapital | City/Region_rel |
-|--------------------|---------------|-----------|-----------------|
+|-------------------:|---------------|-----------|----------------:|
 | 550                | Amsterdam     | True      | 0               |
 | 525                | Rotterdam     | False     | 1               |
 | 300                | Utrecht       | False     | 2               |
@@ -45,7 +45,7 @@ attribute&lt;bool&gt;   firstIsCapital      (Region) := <B>first(</B>
 *domain City, nr of rows = 7*
 
 | **firstNrInhRegion** | **firstCityNameRegion** | **firstIsCapitalRegion** |
-|----------------------|-------------------------|--------------------------|
+|---------------------:|-------------------------|--------------------------|
 | **550**              | **Amsterdam**           | **True**                 |
 | **525**              | **Rotterdam**           | **False**                |
 | **300**              | **Utrecht**             | **False**                |
