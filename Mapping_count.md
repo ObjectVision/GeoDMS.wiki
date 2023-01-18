@@ -31,7 +31,7 @@ attribute&lt;uint16&gt; countNr15Cells (GridDomain3000) := <B>mapping_count(</B>
 </pre>
 
 | countNr15Cells |
-|----------------|
+|---------------:|
 | 40000          |
 | 40000          |
 | 40000          |
