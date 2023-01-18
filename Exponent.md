@@ -18,7 +18,7 @@ exp(*exponent*) results in [[null]] values for the values of [[data item]] *expo
 
 <pre>
 attribute&lt;float32&gt; expA (ADomain) := <B>exp(</B>A<B>)</B>;
-<pre>
+</pre>
 
 | A   | **expA**     |
 |----:|-------------:|
