@@ -10,7 +10,7 @@ rgb(*red*, *green*, *blue*) function results in a **uint32 rgb color value** wit
 
 ## applies to
 
-- data items with (u)int8, (u)int16 or (u)int32 ][value type]]
+- data items with (u)int8, (u)int16 or (u)int32 [[value type]]
 
 ## conditions
 
