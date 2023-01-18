@@ -18,8 +18,8 @@ attribute<bool> IsNull (ADomain) := <B>IsNull(</B>A<B>)</B>;
 </pre>
 
 | A(float32) |**IsNullA** |
-|------------|------------|
-| 0          : **False**  |
+|-----------:|------------|
+| 0          | **False**  |
 | null       | **True**   |
 | 1000000    | **False**  |
 | -2.5       | **False**  |
