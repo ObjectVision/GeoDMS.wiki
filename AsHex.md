@@ -10,7 +10,7 @@ AsHex(*a*) results in a string [[data item]] with the **hexadecimal representati
 
 ## applies to
 
-- since version 7.408: [[data item]] with uint4, uint8, uint16, uint32, uint64, or string [[value type]] 
+- since version 7.408: data item with uint4, uint8, uint16, uint32, uint64, or string [[value type]] 
    - for integers, the resulting strings always have a size based on the number of bits in the argument divided by 4 
    - for strings, the resulting string size is always the input size in bytes times 2.
 - since version 5.40: data item with uint32 or string value type
