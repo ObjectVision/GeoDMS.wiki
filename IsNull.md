@@ -14,7 +14,7 @@ IsNull(*a*) results in a boolean [[data item]] with values **True for [[null]] a
 
 ## example
 <pre>
-attribute<bool> IsNull (ADomain) := <B>IsNull(</B>A<B>)</B>;
+attribute&lt;bool&gt; IsNull (ADomain) := <B>IsNull(</B>A<B>)</B>;
 </pre>
 
 | A(float32) |**IsNullA** |
