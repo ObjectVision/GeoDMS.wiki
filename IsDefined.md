@@ -15,11 +15,11 @@ IsDefined(*a*) results in a boolean [[data item]] with values **True for non [[n
 ## example
 
 <pre>
-attribute&lt;bool&gt; IsDefined (ADomain) := <B>IsDefined(</B>A<B>)</B>;
+attribute&lt;bool&gt; IsDefinedA (ADomain) := <B>IsDefined(</B>A<B>)</B>;
 </pre>
 
 | A(float32) |**IsDefinedA** |
-|------------|---------------|
+|-----------:|---------------|
 | 0          | **True**      |
 | null       | **False**     |
 | 1000000    | **True**      |
