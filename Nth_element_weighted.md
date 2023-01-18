@@ -57,6 +57,14 @@
 
 *domain City, nr of rows = 7*
 
+|nth_element_weighted_NrInhRegion |
+|--------------------------------:|
+|1                                |
+|3                                |
+|null (6 in versions before 7.022)|
+|null                             |
+|null                             |
+
 <table>
 <tbody>
 <tr class="odd">
