@@ -1,44 +1,28 @@
-[Classify functions](Classify_functions "wikilink") ClassifyLogInterval
+[[Classify functions]] ClassifyLogInterval
 
 ## syntax
 
--   ClassifyLogInterval(*a*, *[domain unit](domain_unit "wikilink")*)
+- ClassifyLogInterval(*a*, *[[domain unit]]*)
 
 ## definition
 
-ClassifyLogInterval(*a*, *[domain unit](domain_unit "wikilink")*)
-results in a [data item](data_item "wikilink") with class breaks, based
-on a **logarithmic interval distribution** of classes. The resulting
-[values unit](values_unit "wikilink") is the [values
-unit](values_unit "wikilink") of [data item](data_item "wikilink")
-*a*, the resulting [domain unit](domain_unit "wikilink") is the *domain
-unit* [argument](argument "wikilink").
+ClassifyLogInterval(*a*, *domain unit*) results in a [[data item]] with class breaks, based on a **logarithmic interval distribution** of classes. The resulting [[values unit]] is the values unit of data item *a*, the resulting domain unit is the *domain unit* [[argument]].
 
--   *a*: numeric [data item](data_item "wikilink") to be classified
--   *domain unit*: determining the number of class breaks.
+- *a*: numeric data item to be classified
+- *domain unit*: determining the number of class breaks.
 
 ## description
 
-An logarithmic interval of classes means the [data
-item](data_item "wikilink") to be classified is split up in classes
-with, as far as possible, an equal logarithmic interval size of each
-class.
+An logarithmic interval of classes means the data item to be classified is split up in classes with, as far as possible, an equal logarithmic interval size of each class.
 
-The same function can also be applied from the
-[GUI](GeoDMS_GUI "wikilink"), by requesting the Palette Editor of a map
-layer and activate the Classify \> Logarithmic Intervals classification
-(see also the [User Guide](User_Guide "wikilink")).
+The same function can also be applied from the [[GUI|GeoDMS GUI]], by requesting the Palette Editor of a map layer and activate the Classify > Logarithmic Intervals classification.
 
-The ClassifyLogInterval results in a set of ClassBreaks that can be used
-in the [classify](classify "wikilink") function to classify a [data
-item](data_item "wikilink").
+The ClassifyLogInterval results in a set of ClassBreaks that can be used in the [[classify]] function to classify a data item.
 
 ## applies to
 
--   [data item](data_item "wikilink") a with Numeric [value
-    type](value_type "wikilink")
--   [domain unit](domain_unit "wikilink") with [value
-    type](value_type "wikilink") from group CanBeDomainUnit
+- data item a with Numeric [[value type]]
+- domain unit with value type from group CanBeDomainUnit
 
 ## since version
 
@@ -46,11 +30,12 @@ item](data_item "wikilink").
 
 ## example
 
-[`attribute`](attribute "wikilink")<nrPersons>` classifyLiNrInh (inh_4K) := `**`ClassifyLogInterval`**`(NrInh, inh_4K);`
+<pre>
+attribute&lt;nrPersons&gt; classifyLiNrInh (inh_4K) := <B>ClassifyLogInterval(</B>NrInh, inh_4K<B>)</B>;
+</pre>
 
-|                     |
-|---------------------|
 | **classifyLiNrInh** |
+|--------------------:|
 | **0**               |
 | **1**               |
 | **10**              |
@@ -59,9 +44,8 @@ item](data_item "wikilink").
 *Table inh_4K, nr of rows = 4*
 
 
-|       |
-|-------|
 | NrInh |
+|------:|
 | 550   |
 | 1025  |
 | 300   |
