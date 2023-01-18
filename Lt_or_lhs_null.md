@@ -30,7 +30,7 @@ attribute&lt;bool&gt; AltB (CDomain) := <B>lt_or_lhs_null(</B>A, B<B>)</B>;
 </pre>
 
 | A    | B    | **AltB**  |
-|------|------|-----------|
+|-----:|-----:|-----------|
 | 0    | 0    | **False** |
 | 1    | 2    | **True**  |
 | 2.5  | 2.5  | **False** |
