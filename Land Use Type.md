@@ -1,1 +1,0 @@
-redirect: [Land Use Types](Land_Use_Types "wikilink")

@@ -1,1 +1,0 @@
-1.  REDIRECT [Ruimtescanner XL](Ruimtescanner_XL "wikilink")
