@@ -27,7 +27,7 @@ The domain unit of [[arguments|argument]] *a* and *relation* must match.
 </pre>
 
 | City/NrInhabitants | City/Region_rel |
-|--------------------|-----------------|
+|-------------------:|----------------:|
 | 550                | 0               |
 | 525                | 1               |
 | 300                | 2               |
@@ -39,7 +39,7 @@ The domain unit of [[arguments|argument]] *a* and *relation* must match.
 *domain City, nr of rows = 7*
 
 | **countNrInhRegion** |
-|----------------------|
+|---------------------:|
 | **1**                |
 | **2**                |
 | **1**                |
