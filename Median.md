@@ -36,6 +36,19 @@ since 2008
 attribute&lt;uint32&gt; medianABC (ADomain) := <B>median(</B>A, B, C<B>)</B>;
 </pre>
 
+|A(int32)|B(int32)|C(int32)|medianABC |
+|-------:|-------:|-------:|---------:|
+|0       |1       |2       |**1**     |
+|1       |-1      |4       |**1**     |
+|-2      |2       |2       |**2**     |
+|4       |0       |7       |**4**     |
+|999     |111     |-5      |**111**   |
+|null    |0       |0       |**0**     |
+|0       |null    |0       |**0**     |
+|0       |0       |null    |**0**     |
+|null    |0       |null    |**0**     |
+|null    |null    |null    |**null**  |
+
 <table>
 <tbody>
 <tr class="odd">
