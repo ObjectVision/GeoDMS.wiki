@@ -42,7 +42,7 @@ uint64(*a*) results in a **64 bits(8 bytes) unsigned integer** [[item|tree item]
 </pre>
 
 | A(float32) | B(string)   | **uint64A** | **uint64B** |
-|------------|-------------|-------------|-------------|
+|-----------:|-------------|------------:|------------:|
 | 0          | 'Hello'     | **0**       | **null**    |
 | 1          | 'Test'      | **1**       | **null**    |
 | 1000000    | null        | **1000000** | **null**    |
