@@ -15,7 +15,7 @@ ClassifyEqualInterval(*a*, *domain unit*) results in a [[data item]] with **clas
 
 An equal distribution of classes means the data item to be classified is split up in classes with, as far as possible, an equal interval size of each class.
 
-The same function can also be applied from the {[GUI|GeoDMS GUI]], by requesting the Palette Editor of a map layer and activate the Classify > Equal Interval classification.
+The same function can also be applied from the [[GUI|GeoDMS GUI]], by requesting the Palette Editor of a map layer and activate the Classify > Equal Interval classification.
 
 The ClassifyEqualInterval results in a set of ClassBreaks that can be used in the [[classify]] function to classify a data item.
 
