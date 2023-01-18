@@ -32,7 +32,7 @@ Data items with Numeric, Point, string or bool [[value type]]
 </pre>
 
 | A    | B    | **AisB**  |
-|------|------|-----------|
+|-----:|-----:|-----------|
 | 0    | 0    | **True**  |
 | 1    | 2    | **False** |
 | 2.5  | 2.5  | **True**  |
