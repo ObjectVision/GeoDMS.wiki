@@ -23,91 +23,23 @@ classify(*a*, *ClassBreak*) results in a **classified data item** with the [[ind
 attribute&lt;m_5K&gt; classifyNrInh (DistrictDomain) := <B>classify(</B>NrInh, inh_4K/ClassBreaks<B>)</B>;
 </pre>
 
-<table>
-<tbody>
-<tr class="odd">
-<td><p>NrInh<p><td>
-
-<td><p><strong>ClassifyNrInh<strong><p><td>
-<tr>
-<tr class="even">
-<td><p>550<p><td>
-<td><p><strong>2<strong><p><td>
-
-<tr>
-<tr class="odd">
-<td><p>1025<p><td>
-<td><p><strong>3<strong><p><td>
-
-<tr>
-<tr class="even">
-<td><p>300<p><td>
-<td><p><strong>2<strong><p><td>
-
-<tr>
-<tr class="odd">
-<td><p>200<p><td>
-<td><p><strong>1<strong><p><td>
-
-<tr>
-<tr class="even">
-<td><p>0<p><td>
-<td><p><strong>0<strong><p><td>
-
-<tr>
-<tr class="odd">
-<td><p>null<p><td>
-<td><p><strong>null<strong><p><td>
-
-<tr>
-<tr class="even">
-<td><p>300<p><td>
-<td><p><strong>2<strong><p><td>
-
-<tr>
-<tr class="odd">
-<td><p>2<p><td>
-<td><p><strong>0<strong><p><td>
-
-<tr>
-<tr class="even">
-<td><p>20<p><td>
-<td><p><strong>0<strong><p><td>
-
-<tr>
-<tr class="odd">
-<td><p>55<p><td>
-<td><p><strong>0<br >
-<strong><p><td>
-
-<tr>
-<tr class="even">
-<td><p>860<p><td>
-<td><p><strong>3<strong><p><td>
-
-<tr>
-<tr class="odd">
-<td><p>1025<p><td>
-<td><p><strong>3<strong><p><td>
-
-<tr>
-<tr class="even">
-<td><p>1025<p><td>
-<td><p><strong>3<strong><p><td>
-
-<tr>
-<tr class="odd">
-<td><p>100<p><td>
-<td><p><strong>1<strong><p><td>
-
-<tr>
-<tr class="even">
-<td><p>750<p><td>
-<td><p><strong>2<strong><p><td>
-
-<tr>
-<tbody>
-<table>
+| NrInh |ClassifyNrInh|
+|-------|-------------|
+|550    |**2**        |
+|1025   |**3**        |
+|300    |**2**        |
+|200    |**1**        |
+|0      |**0**        |
+|null   |null**       |
+|300    |**2**        |
+|2      |**0**        |
+|20     |**0**        |
+|55     |**0**        |
+|860    |**3**        |
+|1025   |**3**        |
+|1025   |**3**        |
+|100    |**1**        |
+|750    |**2**        |
 
 *Table District, nr of rows = 15*;
 
