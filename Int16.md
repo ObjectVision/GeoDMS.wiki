@@ -42,7 +42,7 @@ int16(*a*) results in a **16 bits(2 bytes) signed integer** [[item|tree item]] c
 </pre>
 
 | A(float32) | B(string)   |**int16A**| **int16B** |
-|------------|-------------|----------|------------|
+|-----------:|-------------|---------:|-----------:|
 | 0          | 'Hello'     | **0**    | **null**   |
 | 1          | 'Test'      | **1**    | **null**   |
 | 1000000    | null        | **null** | **null**   |
