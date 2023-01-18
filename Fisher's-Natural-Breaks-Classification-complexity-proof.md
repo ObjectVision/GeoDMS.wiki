@@ -190,8 +190,8 @@ following the lines of the latter induction proof it can be shown (elaborate!) t
 
 # source code
 
-Source code is part of the [GeoDms](https://github.com/ObjectVision) and can be found [\[->here\<-](CalcNaturalBreaksCode "wikilink")\] or [in our
-Subversion Repository, look for the function ClassifyJenksFisher()](https://github.com/ObjectVision/clc/dll/src1/CalcClassBreaks.cpp).
+Source code is part of the [GeoDms](https://github.com/ObjectVision) and can be found [[here|CalcNaturalBreaks]] or [in our
+GitHub Repository, look for the function ClassifyJenksFisher()](https://github.com/ObjectVision/clc/dll/src1/CalcClassBreaks.cpp).
 
 # acknowledgements
 
