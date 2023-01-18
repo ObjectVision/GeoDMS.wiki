@@ -1,4 +1,4 @@
-*[Conversion functions](Conversion_functions "wikilink") round*
+*[[Conversion functions]] round*
 
 ## syntax
 
@@ -6,17 +6,11 @@ round(*a*)
 
 ## definition
 
-round(*a*) results in a **integer data item rounded off** from [data
-item](data_item "wikilink") *a*. Float32/64 [data
-items](data_item "wikilink") are rounded off to the int32 [value
-type](value_type "wikilink"), f/dpoint [data
-items](data_item "wikilink") to the ipoint [value
-type](value_type "wikilink").
+round(*a*) results in a **integer data item rounded off** from [[data item]] *a*. Float32/64 data items are rounded off to the int32 [[value type]], f/dpoint data items to the ipoint value type.
 
 ## applies to
 
--   [data item](data_item "wikilink") with float32, float64, fpoint or
-    dpoint [value type](value_type "wikilink")
+- data item with float32, float64, fpoint or dpoint value type
 
 ## since version
 
@@ -24,22 +18,23 @@ type](value_type "wikilink").
 
 ## example
 
-[`attribute`](attribute "wikilink")<int32>` roundA (ADomain) := `**`round`**`(A);`
+<pre>
+attribute&lt;int32&gt; roundA (ADomain) := round(A);
+</pre>
 
-|       |        |            |
-|-------|--------|------------|
-| A     |        | **roundA** |
-| 1.49  | **1**  |            |
-| 1.5   | **2**  |            |
-| -1.49 | **-1** |            |
-| -1.5  | **-1** |            |
-| -1.51 | **-2** |            |
+| A     |**roundA**|
+|-------|----------|
+| 1.49  | **1**    |
+| 1.5   | **2**    |
+| -1.49 | **-1**   |
+| -1.5  | **-1**   |
+| -1.51 | **-2**   |
 
 *ADomain, nr of rows = 5*
 
 ## see also
 
--   [round_64](round_64 "wikilink")
--   [roundUp](roundUp "wikilink")
--   [roundDown](roundDown "wikilink")
--   [roundToZero](roundToZero "wikilink")
+- [[round_64]]
+- [[roundUp]]
+- [[roundDown]]
+- [[roundToZero]]
