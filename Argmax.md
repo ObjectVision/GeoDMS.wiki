@@ -32,22 +32,35 @@ Data items with Numeric or string value type
 attribute&lt;uint32&gt; argmaxABC (DomDomain) := <B>argmax(</B>A, B, C<B>)</B>;
 </pre>
 
+|A(int32),<B>sequencenr: 0|B(int32),<B>sequencenr: 1|C(int32),<B>sequencenr: 2|argmaxABC|
+|------------------------:|------------------------:|------------------------:|--------:|
+|0                        |1                        |2                        |**2**    |
+|1                        |-1                       |4                        |**2**    |
+|-2                       |2                        |2                        |**1**    |
+|4                        |0                        |7                        |**2**    |
+|999                      |111                      |-5                       |**0**    |
+|2                        |null                     |1                        |**0**    |
+|0                        |1                        |null                     |**1**    |
+|null                     |1                        |2                        |**2**    |
+|null                     |null                     |null                     |**0**    |
+|1                        |1                        |1                        |**0**    |
+
 <table>
 <tbody>
 <tr class="odd">
-<td><p>A(int32),<br />
+<td style="text-align: right"><p>A(int32),<br />
 sequencenr: 0</p></td>
-<td><p>B(int32),<br />
+<td style="text-align: right"><p>B(int32),<br />
 sequencenr: 1</p></td>
-<td><p>C(int32),<br />
+<td style="text-align: right"><p>C(int32),<br />
 sequencenr: 2</p></td>
 
 <td><p><strong>argmaxABC</strong></p></td>
 </tr>
 <tr class="even">
-<td><p>0</p></td>
-<td><p>1</p></td>
-<td><p>2</p></td>
+<td style="text-align: right"><p>0</p></td>
+<td style="text-align: right"><p>1</p></td>
+<td style="text-align: right"><p>2</p></td>
 <td><p><strong>2</strong></p></td>
 
 </tr>
