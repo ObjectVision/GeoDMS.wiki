@@ -18,139 +18,71 @@ Note that any array of n unsorted and not necessarily unique values can be sorte
 
 One can derive the following:
 
--   *s**s**d*(*S*) = *s**q**r*(*S*) − *w**s**m*(*S*) with
+- *s**s**d*(*S*) = *s**q**r*(*S*) − *w**s**m*(*S*) with
 
-$$ \\begin{align} sqr(S) &:= \\sum\\limits_{i \\in S} {w_i {v_i}^2}
-\\\\ wsm(S) &:= {w(S) {m(S)}^2} = s(S) m(S) & &\\text{the weighted
-square of the mean of S} \\end{align} $$
+$$ \\begin{align} sqr(S) &:= \\sum\\limits_{i \\in S} {w_i {v_i}^2} \\\\ wsm(S) &:= {w(S) {m(S)}^2} = s(S) m(S) & &\\text{the weighted square of the mean of S} \\end{align} $$
 
--   *S**S**D* = *S**S**V* − *W**S**M* with
+- *S**S**D* = *S**S**V* − *W**S**M* with
 
-$$ \\begin{align} SSV &:= \\sum\\limits_{j} {sqr(S_j)} =
-sqr(\\{1..n\\}) \\\\ WSM &:= \\sum\\limits_{j} {wsm(S_j)} =
-\\sum\\limits_{j} {w(S_j) {m(S_j)}^2} = \\sum\\limits_{j} { {s(S_j)}^2
-\\over w(S_j)} \\end{align} $$
+$$ \\begin{align} SSV &:= \\sum\\limits_{j} {sqr(S_j)} = sqr(\\{1..n\\}) \\\\ WSM &:= \\sum\\limits_{j} {wsm(S_j)} = \\sum\\limits_{j} {w(S_j) {m(S_j)}^2} = \\sum\\limits_{j} { {s(S_j)}^2 \\over w(S_j)} \\end{align} $$
 
--   Since *S**S**V* is independent of the chosen partitioning
-    *S*<sub>*j*</sub>, minimizing *S**S**D* is equivalent to maximizing:
+- Since *S**S**V* is independent of the chosen partitioning *S*<sub>*j*</sub>, minimizing *S**S**D* is equivalent to maximizing:
 
-$$ WSM = \\sum\\limits_{j} { {\[\\sum\\limits_{i \\in S_j} {w_i
-v_i}\]^2} \\over {\\sum\\limits_{i \\in S_j} {w_i}} } $$
+$$ WSM = \\sum\\limits_{j} { {\[\\sum\\limits_{i \\in S_j} {w_i v_i}\]^2} \\over {\\sum\\limits_{i \\in S_j} {w_i}} } $$
 
--   Since the sequence *v* is sorted, all *v*<sub>*i*</sub>'s that belong to one class *S*<sub>*j*</sub> must be consecutive and if equal values would be allowed, these would end up in the same class provided that at least *k* unique values are given (for proof, see: Fisher, On Grouping for Maximum Homogeneity, 1958). Consequently, the *S*<sub>*j*</sub>'s can be 1-to-1 related to a strictly increasing sequence of class-break-indices *i*<sub>*j*</sub> := min *S*<sub>*j*</sub> for *j* = 1..*k* with *i*<sub>1</sub> = 1 and also to a strictly increasing sequence of class-break-values *v*<sub>*i*<sub>*j*</sub></sub>.
+- Since the sequence *v* is sorted, all *v*<sub>*i*</sub>'s that belong to one class *S*<sub>*j*</sub> must be consecutive and if equal values would be allowed, these would end up in the same class provided that at least *k* unique values are given (for proof, see: Fisher, On Grouping for Maximum Homogeneity, 1958). Consequently, the *S*<sub>*j*</sub>'s can be 1-to-1 related to a strictly increasing sequence of class-break-indices *i*<sub>*j*</sub> := min *S*<sub>*j*</sub> for *j* = 1..*k* with *i*<sub>1</sub> = 1 and also to a strictly increasing sequence of class-break-values *v*<sub>*i*<sub>*j*</sub></sub>.
 
 <!-- -->
 
--   With *n* values and *k* classes, one can choose $\\binom{n-1}{k-1} = \\frac{(n-1)!}{(k-1)!  (n-k)!}$ elements as first value of a class (the minimum value must be the minimum of the lowest class).
+- With *n* values and *k* classes, one can choose $\\binom{n-1}{k-1} = \\frac{(n-1)!}{(k-1)!  (n-k)!}$ elements as first value of a class (the minimum value must be the minimum of the lowest class).
 
 <!-- -->
 
--   given indices *i*<sub>1</sub> ≤ *i*<sub>2</sub> and
-    *i*<sub>3</sub> ≤ *i*<sub>4</sub>:
-    *i*<sub>1</sub> ≤ *i*<sub>3</sub> ∧ *i*<sub>2</sub> ≤ *i*<sub>4</sub> ⟹ *m*(*i*<sub>1</sub>..*i*<sub>2</sub>) ≤ *m*(*i*<sub>3</sub>..*i*<sub>4</sub>)
+- given indices *i*<sub>1</sub> ≤ *i*<sub>2</sub> and *i*<sub>3</sub> ≤ *i*<sub>4</sub>: *i*<sub>1</sub> ≤ *i*<sub>3</sub> ∧ *i*<sub>2</sub> ≤ *i*<sub>4</sub> ⟹ *m*(*i*<sub>1</sub>..*i*<sub>2</sub>) ≤ *m*(*i*<sub>3</sub>..*i*<sub>4</sub>)
 
 # dynamic programming approach
 
-Take *S**S**M*<sub>*i*, *j*</sub> as the maximum sum of squared
-deviations for the first i values classified to j classes and
-*C**B*<sub>*i*, *j*</sub> as the value index of the last class-break for
-such classification. Since a maximal sum is a sum, it is easy to see
-that *S**S**M*<sub>*i*, *j*</sub> is equal to the maximum value for
-*p* ∈ {*j*..*i*}of
-*S**S**M*<sub>*p* − 1, *j* − 1</sub> + *s**s**m*({*p*..*i*}) . Thus, the
-*S**S**M*<sub>*p* − 1, *j* − 1</sub> provide [Overlapping Sub
-Problems](http://en.wikipedia.org/wiki/Overlapping_subproblem) with an
-[Optimal Sub
-Structure](http://en.wikipedia.org/wiki/Optimal_substructure) and the
-following dynamic program can be used to find a solution.
+Take *S**S**M*<sub>*i*, *j*</sub> as the maximum sum of squared deviations for the first i values classified to j classes and *C**B*<sub>*i*, *j*</sub> as the value index of the last class-break for such classification. Since a maximal sum is a sum, it is easy to see that *S**S**M*<sub>*i*, *j*</sub> is equal to the maximum value for *p* ∈ {*j*..*i*} of *S**S**M*<sub>*p* − 1, *j* − 1</sub> + *s**s**m*({*p*..*i*}) . Thus, the *S**S**M*<sub>*p* − 1, *j* − 1</sub> provide [Overlapping Sub Problems](http://en.wikipedia.org/wiki/Overlapping_subproblem) with an [Optimal Sub Structure](http://en.wikipedia.org/wiki/Optimal_substructure) and the following dynamic program can be used to find a solution.
 
 Dynamic rule for *i* ≥ *j* \> 1:
 
-$$ \\begin{align} SSM_{i,j} &:= \\max\\limits_{p \\in \\{j..i\\}}
-SSM_{p-1, j-1}+ssm(\\{p..i\\}) \\\\ CB_{i,j} &:= arg\\max\\limits_{p
-\\in \\{j..i\\}} SSM_{p-1, j-1}+ssm(\\{p..i\\}) \\end{align} $$
+$$ \\begin{align} SSM_{i,j} &:= \\max\\limits_{p \\in \\{j..i\\}} SSM_{p-1, j-1}+ssm(\\{p..i\\}) \\\\ CB_{i,j} &:= arg\\max\\limits_{p \\in \\{j..i\\}} SSM_{p-1, j-1}+ssm(\\{p..i\\}) \\end{align} $$
 
 Start conditions: 
-$$ \\begin{align} SSM_{i, 1} &:= ssm(\\{1..i\\}) \\\\
-CB_{i,1} &:= 1 \\\\ \\end{align} $$ 
-Thus 
-$$ \\begin{align} SSM_{i,i} &:= sqr(\\{1..i\\}) \\\\ CB_{i,i} &:= i \\\\ \\end{align} $$ Note that
-*C**B*<sub>*i*, *j*</sub> and *S**S**M*<sub>*i*, *j*</sub> are only
-defined for *j* ≤ *i* thus *i* − *j* ≥ 0. Furthermore, for finding
-values with indices (*n*,*k*), only elements with *i* − *j* ≤ *n* − *k*
-are relevant.
+$$ \\begin{align} SSM_{i, 1} &:= ssm(\\{1..i\\}) \\\\ CB_{i,1} &:= 1 \\\\ \\end{align} $$ Thus 
+$$ \\begin{align} SSM_{i,i} &:= sqr(\\{1..i\\}) \\\\ CB_{i,i} &:= i \\\\ \\end{align} $$ Note that *C**B*<sub>*i*, *j*</sub> and *S**S**M*<sub>*i*, *j*</sub> are only defined for *j* ≤ *i* thus *i* − *j* ≥ 0. Furthermore, for finding values with indices (*n*,*k*), only elements with *i* − *j* ≤ *n* − *k* are relevant.
 
--   If *i* = *C**B*<sub>*n*, *k*</sub> then the corresponding previous
-    class-break index has been stored as
-    *C**B*<sub>*i* − 1, *k* − 1</sub>.
+- If *i* = *C**B*<sub>*n*, *k*</sub> then the corresponding previous class-break index has been stored as *C**B*<sub>*i* − 1, *k* − 1</sub>.
 
 <!-- -->
 
--   Fisher described an algorithm that goes through all i and for each i
-    finding and storing all *S**S**D*<sub>*i*, *j*</sub> and
-    *C**B*<sub>*i*, *j*</sub> for each subsequent j, which is the
-    approach taken in the found implementations (see links). This
-    requires *O*(*k*×*n*) working memory and *O*(*k*×*n*<sup>2</sup>)
-    time.
+- Fisher described an algorithm that goes through all i and for each i finding and storing all *S**S**D*<sub>*i*, *j*</sub> and *C**B*<sub>*i*, *j*</sub> for each subsequent j, which is the approach taken in the found implementations (see links). This requires *O*(*k*×*n*) working memory and *O*(*k*×*n*<sup>2</sup>) time.
 
 <!-- -->
 
--   Dynamically going through all j and for each j finding all
-    *S**S**M*<sub>*i*, *j*</sub> for each i only requires *O*(*n*−*k*)
-    working memory and *O*(*k*×*n*×log(*n*)) time by exploiting the
-    no-crossing-paths characteristic, as proven below, but only provides
-    the last ClassBreak for each i.
+- Dynamically going through all j and for each j finding all *S**S**M*<sub>*i*, *j*</sub> for each i only requires *O*(*n*−*k*) working memory and *O*(*k*×*n*×log(*n*)) time by exploiting the no-crossing-paths characteristic, as proven below, but only provides the last ClassBreak for each i.
 
 <!-- -->
 
--   no crossing paths property: *C**B*<sub>*i*, *j*</sub>is monotonous
-    increasing with i, thus
-    *i*1 ≤ *i*2 ⟹ *C**B*<sub>*i*1, *j*</sub> ≤ *C**B*<sub>*i*2, *j*</sub>
-    (see proof below).
+- no crossing paths property: *C**B*<sub>*i*, *j*</sub>is monotonous increasing with i, thus *i*1 ≤ *i*2 ⟹ *C**B*<sub>*i*1, *j*</sub> ≤ *C**B*<sub>*i*2, *j*</sub> (see proof below).
 
 <!-- -->
 
--   To obtain a chain of *C**B*<sub>*i*, *j*</sub> back from
-    *C**B*<sub>*n*, *k*</sub>, one needs to maintain
-    (*n*−*k*+1) × (*k*−2) intermediate CB's, unless the
-    *O*(*k*×*n*×log(*n*)) algorithm is reapplied k times.
+- To obtain a chain of *C**B*<sub>*i*, *j*</sub> back from *C**B*<sub>*n*, *k*</sub>, one needs to maintain (*n*−*k*+1) × (*k*−2) intermediate CB's, unless the *O*(*k*×*n*×log(*n*)) algorithm is reapplied k times.
 
 # complexity
 
--   Each *s**s**m*(*i*<sub>1</sub>..*i*<sub>2</sub>) can be calculated
-    in constant time as
-    ${{\\left(WV\[i_2\] - WV\[i_1-1\]\\right)^2} \\over {W\[i_2\] - W\[i_1-1\]}}$
-    after a single initialization of *O*(*n*) time and keeping a buffer
-    of *O*(*n*) size containing series of cumulative weights, *W*, and
-    cumulative weighted values, *W**V*.
+- Each *s**s**m*(*i*<sub>1</sub>..*i*<sub>2</sub>) can be calculated in constant time as ${{\\left(WV\[i_2\] - WV\[i_1-1\]\\right)^2} \\over {W\[i_2\] - W\[i_1-1\]}}$ after a single initialization of *O*(*n*) time and keeping a buffer of *O*(*n*) size containing series of cumulative weights, *W*, and     cumulative weighted values, *W**V*.
 
 <!-- -->
 
--   During the calculation of the *n* − *k* + 1 relevant values of SSM
-    and CB for a row *j* ∈ {2..*k* − 1} using the *n* − *k* + 1 values
-    that were calculated for row *j* − 1, one can divide and conquer
-    recursively by calculating *C**B*<sub>*i*, *j*</sub> for i in the
-    middle of a range for which a left and right boundary are given and
-    using the "no crossing paths" property to cut the remaining number
-    of options in half by sectioning the lower indices to the left or
-    equal options and the higher indices to the greater or equal
-    options. The required processing time budget *C*(*n*,*m*) for
-    processing *n* class-breaks using *m* values for previous class
-    breaks is
-    *c* × *m* + max *i* : \[*C*(*n*/2,*i*)+*C*(*n*/2,*m*+1−*i*)\]. A
-    budget of *C*(*n*,*m*) := *c* × (*m*+*n*) × (log<sub>2</sub>(*n*)+1)
-    is sufficient, thus the calculation of *C**B*<sub>*i*, *j*</sub>
-    given all *C**B*<sub>*i*, *j* − 1</sub> requires processing time of
-    *C*(*n*,*n*), which is *O*(*n*×log*n*).
+- During the calculation of the *n* − *k* + 1 relevant values of SSM and CB for a row *j* ∈ {2..*k* − 1} using the *n* − *k* + 1 values that were calculated for row *j* − 1, one can divide and conquer recursively by calculating *C**B*<sub>*i*, *j*</sub> for i in the middle of a range for which a left and right boundary are given and using the "no crossing paths" property to cut the remaining number of options in half by sectioning the lower indices to the left or equal options and the higher indices to the greater or equal options. The required processing time budget *C*(*n*,*m*) for     processing *n* class-breaks using *m* values for previous class breaks is *c* × *m* + max *i* : \[*C*(*n*/2,*i*)+*C*(*n*/2,*m*+1−*i*)\]. A budget of *C*(*n*,*m*) := *c* × (*m*+*n*) × (log<sub>2</sub>(*n*)+1) is sufficient, thus the calculation of *C**B*<sub>*i*, *j*</sub> given all *C**B*<sub>*i*, *j* − 1</sub> requires processing time of *C*(*n*,*n*), which is *O*(*n*×log*n*).
 
 # proof of the no crossing paths property
 
-Addition: the no crossing paths property might be equivalent to what
-elsewhere is called the convex Monge condition, which allows for the
-found speed-up of solving a dynamic programming problem.
+Addition: the no crossing paths property might be equivalent to what elsewhere is called the convex Monge condition, which allows for the found speed-up of solving a dynamic programming problem.
 
--   Given indices *p*1, *p*2, *i*1, *i*2 such that
-    *p*1 \< *p*2 ≤ *i*1 \< *i*2,
+- Given indices *p*1, *p*2, *i*1, *i*2 such that *p*1 \< *p*2 ≤ *i*1 \< *i*2,
 
 $$\\begin{align}
 m_p     &:= m(\\{p1 .. p2-1\\}) &w_p     &:= w(\\{p1 .. p2-1\\}) \\\\
@@ -161,7 +93,7 @@ m_{jn}  &:= m(\\{p2 .. i2  \\}) &w_{jn}  &:= w(\\{p2 .. i2\\}) \\\\
 m_{pjn} &:= m(\\{p1 .. i2  \\}) &w_{pjn} &:= w(\\{p1 .. i2\\}) \\\\
 \\end{align}$$
 
--   it follows that
+- it follows that
 
 $$v_{p1} \< v_{p2} \\le v_{i1} \< v_{i2} \\\\
 m_p \< m_{pj} \< m_j \< m_{jn} \< m_n \\\\
@@ -184,7 +116,7 @@ ssm(\\{p1 .. i2\\}) &= w_{pjn} \\times m_{pjn}^2 \\\\
 ssm(\\{i1 .. i2\\}) &= w_{jn}  \\times m_{jn}^2
 \\end{align}$$
 
--   and it follows that the following quantities are positive:
+- and it follows that the following quantities are positive:
 
 $$\\begin{align}
 w_{pj1} &:= w_j \\times (m_{jn} - m_{j}) / (m_{jn} - m_{pj}) &> 0 \\\\
@@ -193,7 +125,7 @@ w_{pj3} &:= w_{pj} - w_{pj1} &> 0\\\\
 w_{jn3} &:= w_{jn} - w_{jn1} &> 0\\\\
 \\end{align}$$
 
--   note that
+- note that
 
 $$\\begin{align}
 w_{pj1}+w_{jn1} &= w_j \\\\
@@ -205,48 +137,38 @@ w_{pj1} \\times m_{pj} + w_{jn1} \\times m_{jn} &= w_j \\times m_j \\\\
 w_{pj3} \\times m_{pj} + w_{jn3} \\times m_{jn} &= w_{pj} \\times m_{pj}+w_{jn} \\times m_{jn}-w_j \\times aj = w_{pjn} \\times m_{pjn}
 \\end{align}$$
 
--   and therefore
+- and therefore
 
 $$\\begin{align}
 w_{pj1} \\times (m_{pj} - m_j    )^2 &+ w_{jn1} \\times (m_{jn} - m_j    )^2 &= w_{pj1} \\times m_{pj}^2 &+ w_{jn1} \\times m_{jn}^2 - w_{j}   \\times m_{j}^2 &> 0  \\\\
 w_{pj3} \\times (m_{pj} - m_{pjn})^2 &+ w_{jn3} \\times (m_{jn} - m_{pjn})^2 &= w_{pj3} \\times m_{pj}^2 &+ w_{jn3} \\times m_{jn}^2 - w_{pjn} \\times m_{pjn}^2 &> 0
 \\end{align}$$
 
--   summation of these two inequalities gives:
+- summation of these two inequalities gives:
 
 *w*<sub>*p**j*</sub> × *m*<sub>*p**j*</sub><sup>2</sup> + *w*<sub>*j**n*</sub> × *m*<sub>*j**n*</sub><sup>2</sup> − *w*<sub>*j*</sub> × *m*<sub>*j*</sub><sup>2</sup> − *w*<sub>*p**j**n*</sub> × *m*<sub>*p**j**n*</sub><sup>2</sup> \> 0
 
--   thus
+- thus
 
 *w*<sub>*j**n*</sub> × *m*<sub>*j**n*</sub><sup>2</sup> − *w*<sub>*j*</sub> × *m*<sub>*j*</sub><sup>2</sup> \> *w*<sub>*p**j**n*</sub> × *m*<sub>*p**j**n*</sub><sup>2</sup> − *w*<sub>*p**j*</sub> × *m*<sub>*p**j*</sub><sup>2</sup>
 
--   which can be restated as
+- which can be restated as
 
 *s**s**m*({*p*2..*i*2}) − *s**s**m*({*p*2..*i*1}) \> *s**s**m*({*p*1..*i*2}) − *s**s**m*({*p*1..*i*1})
 
--   Given that :
-    *S**S**M*<sub>*i*1, *j*</sub> = *S**S**M*<sub>*p*2 − 1, *j* − 1</sub> + *s**s**m*({*p*2..*i*1}) ≥ *S**S**M*<sub>*p*1 − 1, *j* − 1</sub> + *s**s**m*({*p*1..*i*1}) for all *p*1 \< *p*2
-    when *p*2 is taken as *C**B*<sub>*i*1, *j*</sub>,
--   adding the last two inequalities results in:
+- Given that : *S**S**M*<sub>*i*1, *j*</sub> = *S**S**M*<sub>*p*2 − 1, *j* − 1</sub> + *s**s**m*({*p*2..*i*1}) ≥ *S**S**M*<sub>*p*1 − 1, *j* − 1</sub> + *s**s**m*({*p*1..*i*1}) for all *p*1 \< *p*2 when *p*2 is taken as *C**B*<sub>*i*1, *j*</sub>,
+- adding the last two inequalities results in:
 
 *S**S**M*<sub>*p*2 − 1, *j* − 1</sub> + *s**s**m*({*p*2..*i*2}) \> *S**S**M*<sub>*p*1 − 1, *j* − 1</sub> + *s**s**m*({*p*1..*i*2}) for all *n* ≥ *i*
 
--   given the definition for *C**B*, this implies that
-    *C**B*<sub>*i*2, *j*</sub> cannot be *p*1 and therefore
-    *C**B*<sub>*i*2, *j*</sub> ≥ *p*2 = *C**B*<sub>*i*1, *j*</sub>, QED.
+-   given the definition for *C**B*, this implies that *C**B*<sub>*i*2, *j*</sub> cannot be *p*1 and therefore *C**B*<sub>*i*2, *j*</sub> ≥ *p*2 = *C**B*<sub>*i*1, *j*</sub>, QED.
 
 # further improvements
 
 Note that
 
--   for each *i*, and *j* \< *i*:
-    *S**S**M*<sub>*i*, *j*</sub> \< *S**S**M*<sub>*i*, *j* + 1</sub>
-    since splitting up any class would make the total *S**S**M* larger.
--   it is not always true that
-    *S**S**M*<sub>*i*, *j*</sub> \<  = *S**S**M*<sub>*i* + 1, *j*</sub>,
-    for example, take *v*<sub>1</sub> =  − 10 and *v*<sub>2</sub> = 0,
-    then *S**S**M*<sub>1, 1</sub> = 1 × (−10)<sup>2</sup> = 100 and
-    *S**S**M*<sub>2, 1</sub> = 2 × (−5)<sup>2</sup> = 50
+-   for each *i*, and *j* \< *i*: *S**S**M*<sub>*i*, *j*</sub> \< *S**S**M*<sub>*i*, *j* + 1</sub> since splitting up any class would make the total *S**S**M* larger.
+-   it is not always true that *S**S**M*<sub>*i*, *j*</sub> \<  = *S**S**M*<sub>*i* + 1, *j*</sub>, for example, take *v*<sub>1</sub> =  − 10 and *v*<sub>2</sub> = 0, then *S**S**M*<sub>1, 1</sub> = 1 × (−10)<sup>2</sup> = 100 and *S**S**M*<sub>2, 1</sub> = 2 × (−5)<sup>2</sup> = 50
 -   From the previous paragraph, it follows that:
 
 *s**s**m*({*p*2..*i*2}) − *s**s**m*({*p*1..*i*2}) \> *s**s**m*({*p*2..*i*1}) − *s**s**m*({*p*1..*i*1})
@@ -255,58 +177,31 @@ Note that
     *S**S**M*<sub>*i*2, *j* + 1</sub> − *S**S**M*<sub>*i*2, *j*</sub> ≥ *S**S**M*<sub>*i*1, *j* + 1</sub> − *S**S**M*<sub>*i*1, *j*</sub>,
     which can be proven by induction.
 
-following the lines of the latter induction proof it can be shown
-(elaborate!) that for each *i* and *j* \< *i*:
-*C**B*<sub>*i*, *j*</sub> ≤ *C**B*<sub>*i*, *j* + 1</sub>, thus
-*C**B*<sub>*i*, *j*</sub> can be used as a lower bound when calculating
-*C**B*<sub>*i*, *j* + 1</sub>.
+following the lines of the latter induction proof it can be shown (elaborate!) that for each *i* and *j* \< *i*:
+*C**B*<sub>*i*, *j*</sub> ≤ *C**B*<sub>*i*, *j* + 1</sub>, thus *C**B*<sub>*i*, *j*</sub> can be used as a lower bound when calculating *C**B*<sub>*i*, *j* + 1</sub>.
 
 # previously known algorithms
 
--   Iteratively moving values from classes with high variation to
-    classes with low variation is discussed on Wikipedia, which does not
-    always result in an optimal solution. Start for example with Class 1
-    with (1 4) and Class 2 with (99 100). The described algorithms
-    prescribes that 4 needs to go to Class 2 since Class 1 has the
-    highest variation.
+- Iteratively moving values from classes with high variation to classes with low variation is discussed on Wikipedia, which does not always result in an optimal solution. Start for example with Class 1 with (1 4) and Class 2 with (99 100). The described algorithms prescribes that 4 needs to go to Class 2 since Class 1 has the highest variation.
 
 <!-- -->
 
--   Local moves as long as the total sum of squared deviations decreases
-    (as described in the [ESRI
-    FAQ](http://support.esri.com/en/knowledgebase/techarticles/detail/26442)).
-    Note that this has the risk of sticking to a local optimum. For
-    example when starting with Class 1 = {1, 8, 9, 10} and Class 2 =
-    {16}, the SSD = 50. When moving the 10 to class 2, the SSD increases
-    to 56, but the global minimum is reached when Class 1 = (1) and
-    Class 2 = (8, 9, 10, 16) with an SSD of 38.75.
+- Local moves as long as the total sum of squared deviations decreases (as described in the [ESRI FAQ](http://support.esri.com/en/knowledgebase/techarticles/detail/26442)). Note that this has the risk of sticking to a local optimum. For example when starting with Class 1 = {1, 8, 9, 10} and Class 2 = {16}, the SSD = 50. When moving the 10 to class 2, the SSD increases to 56, but the global minimum is reached when Class 1 = (1) and Class 2 = (8, 9, 10, 16) with an SSD of 38.75.
 
 # source code
 
-Source code is part of the [<http://www.objectvision.nl/geodms>
-GeoDms](http://www.objectvision.nl/geodms_GeoDms "wikilink") and can be
-found [\[->here\<-](CalcNaturalBreaksCode "wikilink")\] or [in our
-Subversion Repository, look for the function
-ClassifyJenksFisher()](http://svn.objectvision.nl/public/geodms/trunk/clc/dll/src1/CalcClassBreaks.cpp).
+Source code is part of the [GeoDms](https://github.com/ObjectVision) and can be found [\[->here\<-](CalcNaturalBreaksCode "wikilink")\] or [in our
+Subversion Repository, look for the function ClassifyJenksFisher()](https://github.com/ObjectVision/clc/dll/src1/CalcClassBreaks.cpp).
 
 # acknowledgements
 
-This algorithm and proof of its validity and complexity is found by
-Maarten Hilferink, also being the author of this page. © Object Vision
-BV. The work for developing this method has partly been made possible by
-a software development request from the [<http://www.pbl.nl> PBL
-Netherlands Environmental Assessment
-Agency](http://www.pbl.nl_PBL_Netherlands_Environmental_Assessment_Agency "wikilink").
+This algorithm and proof of its validity and complexity is found by Maarten Hilferink, also being the author of this page. © Object Vision BV. The work for developing this method has partly been made possible by a software development request from the [<http://www.pbl.nl> PBL Netherlands Environmental Assessment Agency](http://www.pbl.nl_PBL_Netherlands_Environmental_Assessment_Agency "wikilink").
 
 # references
 
--   Fisher, W. D. (1958). On grouping for maximum homogeneity. American
-    Statistical Association Journal, 53, 789-798.
--   Jenks, G. F. (1977). Optimal data classification for choropleth
-    maps, Occasional paper No. 2. Lawrence, Kansas: University of
-    Kansas, Department of Geography.
--   Evans, I.S. (1977). The selection of class intervals. Transactions
-    of the Institute of British Geographers, 2:98-124.
+-   Fisher, W. D. (1958). On grouping for maximum homogeneity. American Statistical Association Journal, 53, 789-798.
+-   Jenks, G. F. (1977). Optimal data classification for choropleth maps, Occasional paper No. 2. Lawrence, Kansas: University of Kansas, Department of Geography.
+-   Evans, I.S. (1977). The selection of class intervals. Transactions of the Institute of British Geographers, 2:98-124.
 -   <https://arxiv.org/pdf/1701.07204.pdf>
 -   <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5148156/>
 -   <https://link.springer.com/content/pdf/10.1007%2FBF02574380.pdf>
@@ -314,8 +209,7 @@ Agency](http://www.pbl.nl_PBL_Netherlands_Environmental_Assessment_Agency "wikil
 
 # links
 
--   <http://en.wikipedia.org/wiki/Jenks_natural_breaks_optimization>
-    WikiPedia
+-   <http://en.wikipedia.org/wiki/Jenks_natural_breaks_optimization>WikiPedia
 -   <http://danieljlewis.org/2010/06/07/jenks-natural-breaks-algorithm-in-python>
 -   <http://danieljlewis.org/files/2010/06/Jenks.pdf>
 -   <http://www.biomedware.com/files/documentation/spacestat/interface/map/classify/About_natural_breaks.htm>
