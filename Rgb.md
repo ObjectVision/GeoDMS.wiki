@@ -1,4 +1,4 @@
-*[Conversion functions](Conversion_functions "wikilink") rgb*
+*[[Conversion functions]] rgb*
 
 ## syntax
 
@@ -6,29 +6,23 @@
 
 ## definition
 
-rgb(*red*, *green*, *blue*) function results in a **uint32 rgb color
-value** with the [data items](data_item "wikilink"): *red*, *green* and
-*blue* representing the red, green and blue aspects of the rgb value.
+rgb(*red*, *green*, *blue*) function results in a **uint32 rgb color value** with the [[data items|data item]]: *red*, *green* and *blue* representing the red, green and blue aspects of the rgb value.
 
 ## applies to
 
--   [data items](data_item "wikilink") with (u)int8, (u)int16 or
-    (u)int32 [value type](value_type "wikilink")
+- data items with (u)int8, (u)int16 or (u)int32 [[value type]]
 
 ## conditions
 
-1\. [data items](data_item "wikilink") *red*, *green* and *blue* need
-to match with regard to their [domain unit](domain_unit "wikilink")
-([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming))
-or [parameters](parameter "wikilink") can be used with [data
-items](data_item "wikilink") of any [domain
-unit](domain_unit "wikilink")).
+1. data items *red*, *green* and *blue* need to match with regard to their [[domain unit]] ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be used with data items of any domain).
 
 ## example
 
-[`parameter`](parameter "wikilink")<uint8>`  red   := uint8(254); `
-[`parameter`](parameter "wikilink")<uint8>`  green := uint8(128); `
-[`parameter`](parameter "wikilink")<uint8>`  blue  := uint8(  0);`
-[`parameter`](parameter "wikilink")<uint32>` rgb   := `**`rgb`**`(red, green, blue);`
+<pre>
+parameter&lt;uint8&gt;  red   := uint8(254);
+parameter&lt;uint8&gt;  green := uint8(128);
+parameter&lt;uint8&gt;  blue  := uint8(  0);
+parameter&lt;uint32&gt; rgb   := <B>rgb(</B>red, green, blue<B>)</B>;
+</pre>
 
 *result = parameter rgb with rgb value: 254,128,0 (orange)*

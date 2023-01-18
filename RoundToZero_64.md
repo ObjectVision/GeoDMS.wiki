@@ -1,4 +1,4 @@
-*[Conversion functions](Conversion_functions "wikilink")
+*[[Conversion functions]]
 roundToZero_64*
 
 ## syntax
@@ -7,15 +7,11 @@ roundToZero_64(*a*)
 
 ## definition
 
-roundToZero_64(*a*) results in a **integer data item rounded towards
-zero** from [data item](data_item "wikilink") *a*. Float32/64 [data
-items](data_item "wikilink") are rounded off to the int64 [value
-type](value_type "wikilink").
+roundToZero_64(*a*) results in a **integer data item rounded towards zero** from [[data item]] *a*. Float32/64 data items are rounded off to the int64 [[value type]].
 
 ## applies to
 
--   [data item](data_item "wikilink") with float32 or float64 [value
-    type](value_type "wikilink")
+- data item with float32 or float64 value type
 
 ## since version
 
@@ -23,19 +19,20 @@ type](value_type "wikilink").
 
 ## example
 
-[`attribute`](attribute "wikilink")<int32>` roundToZero_64A (ADomain) := `**`roundToZero_64`**`(A);`
+<pre>
+attribute&lt;int32&gt; roundToZero_64A (ADomain) := <B>roundToZero_64()</B>A<B>)</B>;
+</pre>
 
-|       |        |                     |
-|-------|--------|---------------------|
-| A     |        | **roundToZero_64A** |
-| 1.49  | **1**  |                     |
-| 1.5   | **1**  |                     |
-| -1.49 | **-1** |                     |
-| -1.5  | **-1** |                     |
-| -1.51 | **-1** |                     |
+| A     |**roundToZero_64A**|
+|-------|-------------------|
+| 1.49  | **1**             |
+| 1.5   | **1**             |
+| -1.49 | **-1**            |
+| -1.5  | **-1**            |
+| -1.51 | **-1**            |
 
 *ADomain, nr of rows = 5*
 
 ## see also
 
--   [roundToZero](roundToZero "wikilink")
+- [[roundToZero]]
