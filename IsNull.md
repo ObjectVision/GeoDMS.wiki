@@ -17,88 +17,16 @@ IsNull(*a*) results in a boolean [[data item]] with values **True for [[null]] a
 attribute<bool> IsNull (ADomain) := <B>IsNull(</B>A<B>)</B>;
 </pre>
 
-<table class="wikitable" border="1">
-<tr class="c434">
-<td valign="top">
-
-A(float32)
-
-</td>
-<td class="c433" rowspan="6" valign="top">
-
- 
-
-</td>
-<td valign="top">
-
-<strong>IsNullA</strong>
-
-</td>
-</tr>
-<tr class="c437">
-<td style="text-align: right;" valign="top">
-
-0
-
-</td>
-<td valign="top">
-
-<strong>False</strong>
-
-</td>
-</tr>
-<tr class="c438">
-<td style="text-align: right;" valign="top">
-
-null
-
-</td>
-<td valign="top">
-
-<strong>True</strong>
-
-</td>
-</tr>
-<tr class="c439">
-<td style="text-align: right;" valign="top">
-
-1000000
-
-</td>
-<td valign="top">
-
-<strong>False</strong>
-
-</td>
-</tr>
-<tr class="c440">
-<td style="text-align: right;" valign="top">
-
--2.5
-
-</td>
-<td valign="top">
-
-<strong>False</strong>
-
-</td>
-</tr>
-<tr>
-<td style="text-align: right;" valign="top">
-
-99.9
-
-</td>
-<td valign="top">
-
-<strong>False</strong>
-
-</td>
-</tr>
-</table>
+| A(float32) |**IsNullA** |
+|------------|------------|
+| 0          : **False**  |
+| null       | **True**   |
+| 1000000    | **False**  |
+| -2.5       | **False**  |
+| 99.9       | **False**  |
 
 <em>ADomain, nr of rows = 5</em>
 
 ## see also
 
--   [IsDefined](IsDefined "wikilink")
+- [[IsDefined]]
