@@ -1,6 +1,6 @@
 The GeoDMS is a software framework for (spatial) modelling, used for:
 
--   [[Land Use modelling|Land Use Modelling]]
+-   [[Land Use modelling]](https://github.com/ObjectVision/LandUseModelling/wiki)
 -   [Accessibility modelling](Accessibility "wikilink")
 -   [Energy modelling](Energy "wikilink")
 -   [Visualisation and projection of target groups](TargetGroup "wikilink")
