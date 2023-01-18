@@ -1,45 +1,18 @@
-An *O*(*k*×*n*×log(*n*)) algorithm is presented here, with proof of its
-validity and complexity, for the
-[classification](classification "wikilink") of an array of *n* numeric
-values into *k* classes such that the sum of the squared deviations from
-the class means is minimal, known as Fisher's Natural Breaks
-Classification. This algorithm is an improvement of [Jenks' Natural
-Breaks Classification
-Method](http://en.wikipedia.org/wiki/Jenks_natural_breaks_optimization),
-which is a (re)implementation of the algorithm described by Fisher
-within the context of [choropleth
-maps](http://en.wikipedia.org/wiki/Choropleth_map), which has time
-complexity *O*(*k*×*n*<sup>2</sup>).
+An *O*(*k*×*n*×log(*n*)) algorithm is presented here, with proof of its validity and complexity, for the [[classification]] of an array of *n* numeric
+values into *k* classes such that the sum of the squared deviations from the class means is minimal, known as Fisher's Natural Breaks Classification. This algorithm is an improvement of [Jenks' Natural Breaks Classification Method](http://en.wikipedia.org/wiki/Jenks_natural_breaks_optimization),
+which is a (re)implementation of the algorithm described by Fisher within the context of [choropleth maps](http://en.wikipedia.org/wiki/Choropleth_map), which has time complexity *O*(*k*×*n*<sup>2</sup>).
 
-Finding breaks for 15 classes for a data array of 7 million unique
-values now takes 20 seconds on a desktop PC.
+Finding breaks for 15 classes for a data array of 7 million unique values now takes 20 seconds on a desktop PC.
 
 # definitions
 
-Given a sequence of strictly increasing values *v*<sub>*i*</sub> and
-positive weights *w*<sub>*i*</sub> for *i* ∈ {1..*n*}, and a given
-number of classes *k* with *k* ≤ *n*,
+Given a sequence of strictly increasing values *v*<sub>*i*</sub> and positive weights *w*<sub>*i*</sub> for *i* ∈ {1..*n*}, and a given number of classes *k* with *k* ≤ *n*,
 
-choose classification function *I*(*x*) : {1..*n*} → {1..*k*}, such that
-*S**S**D*<sub>*n*, *k*</sub>, the sum of the squares of the deviations
-from the class means, is minimal, where:
+choose classification function *I*(*x*) : {1..*n*} → {1..*k*}, such that *S**S**D*<sub>*n*, *k*</sub>, the sum of the squares of the deviations from the class means, is minimal, where:
 
-$$ \\begin{align} SSD_{n,k} &:= \\min\\limits_{I: \\{1..n\\} \\to
-\\{1..k\\}} \\sum\\limits^k_{j=1} ssd(S_j) & & \\text{minimal sum of
-sum of squared deviations } \\\\ S_j &:= \\{i\\in \\{1..n\\}\|I(i) =
-j\\} & & \\text{set of indices that map to class}\\,j\\\\ ssd(S) &:= {
-\\sum\\limits_{i \\in S} {w_i (v_i - m(S))^2} } & & \\text{the sum of
-squared deviations of the values of any index set}\\,S\\\\ m(S) &:= {
-s(S) \\over w(S) } & & \\text{the weighted mean of the values of any
-index set}\\,S\\\\ s(S) &:= { \\sum\\limits_{i \\in S} {w_i v_i} } & &
-\\text{the weighted sum of the values of any index set}\\,S\\\\ w(S) &:=
-\\sum\\limits_{i \\in S} {w_i} & & \\text{the sum of the value-weights
-of any index set}\\,S \\end{align} $$
+$$ \\begin{align} SSD_{n,k} &:= \\min\\limits_{I: \\{1..n\\} \\to \\{1..k\\}} \\sum\\limits^k_{j=1} ssd(S_j) & & \\text{minimal sum of sum of squared deviations } \\\\ S_j &:= \\{i\\in \\{1..n\\}\|I(i) = j\\} & & \\text{set of indices that map to class}\\,j\\\\ ssd(S) &:= { \\sum\\limits_{i \\in S} {w_i (v_i - m(S))^2} } & & \\text{the sum of squared deviations of the values of any index set}\\,S\\\\ m(S) &:= { s(S) \\over w(S) } & & \\text{the weighted mean of the values of any index set}\\,S\\\\ s(S) &:= { \\sum\\limits_{i \\in S} {w_i v_i} } & & \\text{the weighted sum of the values of any index set}\\,S\\\\ w(S) &:= \\sum\\limits_{i \\in S} {w_i} & & \\text{the sum of the value-weights of any index set}\\,S \\end{align} $$
 
-Note that any array of n unsorted and not necessarily unique values can
-be sorted and made into unique *v*<sub>*i*</sub> by removing duplicates
-with *w*<sub>*i*</sub> representing the occurrence frequency of each
-value in *O*(*n*log(*n*)) time.
+Note that any array of n unsorted and not necessarily unique values can be sorted and made into unique *v*<sub>*i*</sub> by removing duplicates with *w*<sub>*i*</sub> representing the occurrence frequency of each value in *O*(*n*log(*n*)) time.
 
 # characteristics
 
@@ -64,23 +37,11 @@ sqr(\\{1..n\\}) \\\\ WSM &:= \\sum\\limits_{j} {wsm(S_j)} =
 $$ WSM = \\sum\\limits_{j} { {\[\\sum\\limits_{i \\in S_j} {w_i
 v_i}\]^2} \\over {\\sum\\limits_{i \\in S_j} {w_i}} } $$
 
--   Since the sequence *v* is sorted, all *v*<sub>*i*</sub>'s that
-    belong to one class *S*<sub>*j*</sub> must be consecutive and if
-    equal values would be allowed, these would end up in the same class
-    provided that at least *k* unique values are given (for proof, see:
-    Fisher, On Grouping for Maximum Homogeneity, 1958). Consequently,
-    the *S*<sub>*j*</sub>'s can be 1-to-1 related to a strictly
-    increasing sequence of class-break-indices
-    *i*<sub>*j*</sub> := min *S*<sub>*j*</sub> for *j* = 1..*k* with
-    *i*<sub>1</sub> = 1 and also to a strictly increasing sequence of
-    class-break-values *v*<sub>*i*<sub>*j*</sub></sub>.
+-   Since the sequence *v* is sorted, all *v*<sub>*i*</sub>'s that belong to one class *S*<sub>*j*</sub> must be consecutive and if equal values would be allowed, these would end up in the same class provided that at least *k* unique values are given (for proof, see: Fisher, On Grouping for Maximum Homogeneity, 1958). Consequently, the *S*<sub>*j*</sub>'s can be 1-to-1 related to a strictly increasing sequence of class-break-indices *i*<sub>*j*</sub> := min *S*<sub>*j*</sub> for *j* = 1..*k* with *i*<sub>1</sub> = 1 and also to a strictly increasing sequence of class-break-values *v*<sub>*i*<sub>*j*</sub></sub>.
 
 <!-- -->
 
--   With *n* values and *k* classes, one can choose
-    $\\binom{n-1}{k-1} = \\frac{(n-1)!}{(k-1)!  (n-k)!}$ elements as
-    first value of a class (the minimum value must be the minimum of the
-    lowest class).
+-   With *n* values and *k* classes, one can choose $\\binom{n-1}{k-1} = \\frac{(n-1)!}{(k-1)!  (n-k)!}$ elements as first value of a class (the minimum value must be the minimum of the lowest class).
 
 <!-- -->
 
