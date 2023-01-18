@@ -2,7 +2,7 @@
 
 ## syntax
 
-- classify(''a, ClassBreak)
+- classify(a, ClassBreak)
 
 ## definition
 
