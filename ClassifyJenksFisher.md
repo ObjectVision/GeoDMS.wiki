@@ -1,50 +1,30 @@
-*[Classify functions](Classify_functions "wikilink")
-ClassifyJenksFisher*
+*[[Classify functions]] ClassifyJenksFisher*
 
 ## syntax
 
--   ClassifyJenksFisher(*a*, *[domain unit](domain_unit "wikilink")*)
+- ClassifyJenksFisher(*a*, *[[domain unit]]*)
 
 ## definition
 
-ClassifyJenksFisher(*a*, *[domain unit](domain_unit "wikilink")*)
-results in a [data item](data_item "wikilink") with class breaks, based
-on the method described in [Fisher's Natural Breaks Classification
-complexity
-proof](Fisher's_Natural_Breaks_Classification_complexity_proof "wikilink").
-The resulting [values unit](values_unit "wikilink") is the [values
-unit](values_unit "wikilink") of [data item](data_item "wikilink")
-*a*, the resulting [domain unit](domain_unit "wikilink") is the *domain
-unit* [argument](argument "wikilink").
+ClassifyJenksFisher(*a*, *domain unit*) results in a [[data item]] with class breaks, based on the method described in [[Fisher's Natural Breaks Classification complexity proof]].
+The resulting [[values unit]] is the values unit of data item *a*, the resulting domain unit is the *domain unit* [[argument]].
 
--   *a*: numeric [data item](data_item "wikilink") to be classified
--   *[domain unit](domain_unit "wikilink")*: determining the number of
-    class breaks.
+- *a*: numeric data item to be classified
+- *[domain unit](domain_unit "wikilink")*: determining the number of class breaks.
 
 ## description
 
-The [Jenks Fisher classification
-method](Fisher's_Natural_Breaks_Classification "wikilink"), is a fast
-algorithm that results in breaks that minimize the sum of the square
-deviations from the class means, also known as natural breaks. The self
-contained code with an example usage is:
-[CalcNaturalBreaksCode](CalcNaturalBreaksCode "wikilink")
+The Jenks Fisher classification method, is a fast algorithm that results in breaks that minimize the sum of the square deviations from the class means, also known as natural breaks. The self contained code with an example usage is:
+[[CalcNaturalBreaksCode]]
 
-The same function can also be applied from the
-[GUI](GeoDMS_GUI "wikilink") by requesting the Palette Editor of a map
-layer and activate the Classify \> JenksFisher classification (see also
-the [User Guide](User_Guide "wikilink")).
+The same function can also be applied from the [[GUI|GeoDMS GUI]] by requesting the Palette Editor of a map layer and activate the Classify > JenksFisher classification.
 
-The ClassifyJenksFisher results in a set of ClassBreaks that can be used
-in the [classify](classify "wikilink") function to classify a [data
-item](data_item "wikilink").
+The ClassifyJenksFisher results in a set of ClassBreaks that can be used in the [[classify]] function to classify a data item.
 
 ## applies to
 
--   [data item](data_item "wikilink") a with Numeric [value
-    type](value_type "wikilink")
--   [domain unit](domain_unit "wikilink") with [value
-    type](value_type "wikilink") from group CanBeDomainUnit
+- data item a with Numeric [[value type]]
+- domain unit with value type from group CanBeDomainUnit
 
 ## since version
 
@@ -52,11 +32,12 @@ item](data_item "wikilink").
 
 ## example
 
-[`attribute`](attribute "wikilink")<nrPersons>` classifyJfNrInh (inh_4K) := `**`ClassifyJenksFisher`**`(NrInh, inh_4K);`
+<pre>
+attribute&lt;nrPersons&gt; classifyJfNrInh (inh_4K) := <B>ClassifyJenksFisher(</B>NrInh, inh_4K<B>)</B>;
+</pre>
 
-|                     |
-|---------------------|
 | **classifyJfNrInh** |
+|--------------------:|
 | **0**               |
 | **200**             |
 | **550**             |
@@ -65,9 +46,8 @@ item](data_item "wikilink").
 *Table inh_4K, nr of rows = 4*
 
 
-|       |
-|-------|
 | NrInh |
+|------:|
 | 550   |
 | 1025  |
 | 300   |
@@ -87,4 +67,4 @@ item](data_item "wikilink").
 *Table District, nr of rows = 15*
 
 see also
-[ClassifyNonzeroJenksFisher](ClassifyNonzeroJenksFisher "wikilink")
+- [[ClassifyNonzeroJenksFisher]]
