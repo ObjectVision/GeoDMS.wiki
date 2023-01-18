@@ -11,7 +11,7 @@ and(*condition1* ,.., *conditionn*) or *condition1* && *condition2* combines two
 
 ## applies to
 
-- *condition1..conditionn* [[data items|data item]] with bool [[value type]]
+- *condition1 .. conditionn* [[data items|data item]] with bool [[value type]]
 
 ## conditions
 
