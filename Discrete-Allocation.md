@@ -3,8 +3,8 @@ resources to a set of categories.
 
 In the context of the GeoDMS and its applications it is defined as
 finding the *X*<sub>*i**j*</sub> \>  = 0 for each land unit *i* and land
-use type *j* that solve the following [Semi Assignment
-Problem](Semi_Assignment_Problem "wikilink") for given suitabilities
+use type *j* that solve the following [[Semi Assignment
+Problem]] for given suitabilities
 *S*<sub>*i**j*</sub>:
 
 \\(\\max \\sum\\limits_{ij}{X_{ij} S_{ij}}\\) subject to
