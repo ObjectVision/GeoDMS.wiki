@@ -34,7 +34,7 @@ attribute&lt;City&gt; min_index_NrInhRegion (Region) := <B>min_index(</B>City/Nr
 </pre>
 
 | City/NrInhabitants | City/Region_rel |
-|--------------------|-----------------|
+|-------------------:|----------------:|
 | 550                | 0               |
 | 525                | 1               |
 | 300                | 2               |
@@ -46,7 +46,7 @@ attribute&lt;City&gt; min_index_NrInhRegion (Region) := <B>min_index(</B>City/Nr
 *domain City, nr of rows = 7*
 
 | **min_index_NrInhRegion** |
-|---------------------------|
+|--------------------------:|
 | **0**                     |
 | **3**                     |
 | **2**                     |
