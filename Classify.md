@@ -30,7 +30,7 @@ attribute&lt;m_5K&gt; classifyNrInh (DistrictDomain) := <B>classify(</B>NrInh, i
 |300    |**2**        |
 |200    |**1**        |
 |0      |**0**        |
-|null   |null**       |
+|null   |**null**     |
 |300    |**2**        |
 |2      |**0**        |
 |20     |**0**        |
