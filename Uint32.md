@@ -46,7 +46,7 @@ uint32(*a*) results in a **32 bits(4 bytes) unsigned integer** [[item|tree item]
 </pre>
 
 | A(float32) | B(string)   | **uint32A** | **uint32B** |
-|------------|-------------|-------------|-------------|
+|-----------:|-------------|------------:|------------:|
 | 0          | 'Hello'     | **0**       | **null**    |
 | 1          | 'Test'      | **1**       | **null**    |
 | 1000000    | null        | **1000000** | **null**    |
