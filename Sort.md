@@ -25,7 +25,7 @@ attribute&lt;float32&gt; sortA (CDomain) := <B>sort(</B>A<B>)</B>;
 </pre>
 
 | A    | **sortA**|
-|------|----------|
+|-----:|---------:|
 | 0    | **null** |
 | 1    | **null** |
 | 2.5  | **null** |
