@@ -49,7 +49,7 @@ attribute&lt;string&gt; minCityNameRegion (Region) := <B>min(</B>City/CityNa
 *domain City, nr of rows = 7*
 
 | **minNrInhRegion** | **minCityNameRegion** |
-|-------------------:|----------------------:|
+|-------------------:|-----------------------|
 | **550**            | **Amsterdam**         |
 | **500**            | **DenHaag**           |
 | **300**            | **Utrecht**           |
