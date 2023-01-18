@@ -34,7 +34,7 @@ This way of calculating the standard deviation is different from e.g. the ms Exc
 </pre>
 
 | City/NrInhabitants | City/Region_rel |
-|--------------------|-----------------|
+|-------------------:|----------------:|
 | 550                | 0               |
 | 525                | 1               |
 | 300                | 2               |
@@ -46,7 +46,7 @@ This way of calculating the standard deviation is different from e.g. the ms Exc
 *domain City, nr of rows = 7*
 
 | **sdNrInhRegion** |
-|-------------------|
+|------------------:|
 | **0**             |
 | **12.5**          |
 | **0**             |
