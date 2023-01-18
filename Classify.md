@@ -24,7 +24,7 @@ attribute&lt;m_5K&gt; classifyNrInh (DistrictDomain) := <B>classify(</B>NrInh, i
 </pre>
 
 | NrInh |ClassifyNrInh|
-|-------|-------------|
+|------:|         ---:|
 |550    |**2**        |
 |1025   |**3**        |
 |300    |**2**        |
