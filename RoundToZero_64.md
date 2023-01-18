@@ -20,11 +20,11 @@ roundToZero_64(*a*) results in a **integer data item rounded towards zero** from
 ## example
 
 <pre>
-attribute&lt;int32&gt; roundToZero_64A (ADomain) := <B>roundToZero_64()</B>A<B>)</B>;
+attribute&lt;int32&gt; roundToZero_64A (ADomain) := <B>roundToZero_64(</B>A<B>)</B>;
 </pre>
 
 | A     |**roundToZero_64A**|
-|-------|-------------------|
+|------:|------------------:|
 | 1.49  | **1**             |
 | 1.5   | **1**             |
 | -1.49 | **-1**            |
