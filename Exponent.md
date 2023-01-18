@@ -6,7 +6,7 @@
 
 ## definition
 
-exp(*exponent*) is defined as [**e**](https://en.wikipedia.org/wiki/E_(mathematical_constant))<sup>**exponent**</sup>.
+exp(*exponent*) is defined as [**e**](https://en.wikipedia.org/wiki/E_(mathematical_constant))<sup>**exponent**</sup>
 
 exp(*exponent*) results in [[null]] values for the values of [[data item]] *exponent* for which the exp(onent) results are outside the scope of the [[value type]] (e.g. values above 88 for items of value type float32).
 
