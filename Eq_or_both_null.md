@@ -30,7 +30,7 @@ attribute&lt;bool&gt; AisB (CDomain) := <B>eq_or_both_null(</B>A, B<B>)</B>;
 </pre>
 
 | A    | B    | **AisB**  |
-|------|------|-----------|
+|-----:|-----:|-----------|
 | 0    | 0    | **True**  |
 | 1    | 2    | **False** |
 | 2.5  | 2.5  | **True**  |
