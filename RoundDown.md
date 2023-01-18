@@ -19,7 +19,7 @@ roundDown(*a*) results in a **integer data item rounded off downwards** from [[d
 ## example
 
 <pre>
-attribute&lt;int32&gt; roundDownA (ADomain) := roundDown(A);;
+attribute&lt;int32&gt; roundDownA (ADomain) := <B>roundDown(</B>A<B>)</B>;
 </pre>
 
 | A     |**roundDownA**|
