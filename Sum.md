@@ -29,7 +29,7 @@ attribute&lt;uint32&gt; sumNrInhRegion (Region) := <B>sum(</B>City/NrInhabitants
 </pre>
 
 | City/NrInhabitants | City/Region_rel |
-|--------------------|-----------------|
+|-------------------:|----------------:|
 | 550                | 0               |
 | 525                | 1               |
 | 300                | 2               |
@@ -42,7 +42,7 @@ attribute&lt;uint32&gt; sumNrInhRegion (Region) := <B>sum(</B>City/NrInhabitants
 
 
 | **sumNrInhRegion** |
-|--------------------|
+|-------------------:|
 | **550**            |
 | **1025**           |
 | **300**            |
