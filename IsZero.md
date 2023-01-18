@@ -1,36 +1,34 @@
-*[Predicates functions](Predicates_functions "wikilink") IsZero*
+*[[Predicates functions]] IsZero*
 
 ## syntax
 
--   IsZero(*a*)
+- IsZero(*a*)
 
 ## definition
 
-IsZero(*a*) results in a boolean [data item](data_item "wikilink") with
-values **True for zero and False for all other values** of [data
-item](data_item "wikilink") *a*.
+IsZero(*a*) results in a boolean [[data item]] with values **True for zero and False for all other values** of data item *a*.
 
 ## applies to
 
--   [data item](data_item "wikilink") with Numeric [value
-    type](value_type "wikilink")
+- data item with Numeric [[value type]]
 
 ## example
 
-[`attribute`](attribute "wikilink")<bool>` IsZero (ADomain) := `**`IsZero`**`(A);`
+<pre>
+attribute&lt;bool&gt; IsZero (ADomain) := <B>IsZero(</B>A<B>)</B>;
+</pre>
 
-|            |           |             |
-|------------|-----------|-------------|
-| A(float32) |           | **IsZeroA** |
-| 0          | **True**  |             |
-| null       | **False** |             |
-| 1000000    | **False** |             |
-| -2.5       | **False** |             |
-| 99.9       | **False** |             |
+| A(float32) | **IsZeroA** |
+|-----------:|-------------|
+| 0          | **True**    |
+| null       | **False**   |
+| 1000000    | **False**   |
+| -2.5       | **False**   |
+| 99.9       | **False**   |
 
 *ADomain, nr of rows = 5*
 
 ## see also
 
--   [IsPositive](IsPositive "wikilink")
--   [IsNegative](IsNegative "wikilink")
+- [[IsPositive]]
+- [[IsNegative]]
