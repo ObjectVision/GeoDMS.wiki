@@ -23,7 +23,7 @@ attribute&lt;int32&gt; roundToZeroA (ADomain) := roundToZero(A);;
 </pre>
 
 | A     |**roundToZeroA**|
-|-------|----------------|
+|------:|---------------:|
 | 1.49  | **1**          |
 | 1.5   | **1**          |
 | -1.49 | **-1**         |
