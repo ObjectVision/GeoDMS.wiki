@@ -33,18 +33,18 @@ Data items with Numeric or string value type
 attribute&lt;uint32&gt; argminABC (DomDomain) := <B>argmin(</B>A, B, C<B>)</B>;
 </pre>
 
-|A(int32),<B>sequencenr: 0|B(int32),<B>sequencenr: 1|C(int32),<B>sequencenr: 2|argminABC|
-|------------------------:|------------------------:|------------------------:|--------:|
-|0                        |1                        |2                        |**0**    |
-|1                        |-1                       |4                        |**1**    |
-|-2                       |2                        |2                        |**0**    |
-|4                        |0                        |7                        |**1**    |
-|999                      |111                      |-5                       |**2**    |
-|2                        |null                     |1                        |**2**    |
-|0                        |1                        |null                     |**0**    |
-|null                     |1                        |2                        |**1**    |
-|null                     |null                     |null                     |**0**    |
-|1                        |1                        1                         |**0**    |
+|A(int32),<BR>sequencenr: 0|B(int32),<BR>sequencenr: 1|C(int32),<BR>sequencenr: 2|argminABC|
+|-------------------------:|-------------------------:|-------------------------:|--------:|
+|0                         |1                         |2                         |**0**    |
+|1                         |-1                        |4                         |**1**    |
+|-2                        |2                         |2                         |**0**    |
+|4                         |0                         |7                         |**1**    |
+|999                       |111                       |-5                        |**2**    |
+|2                         |null                      |1                         |**2**    |
+|0                         |1                         |null                      |**0**    |
+|null                      |1                         |2                         |**1**    |
+|null                      |null                      |null                      |**0**    |
+|1                         |1                         1                          |**0**    |
 
 *DomDomain, nr of rows = 10*
 
