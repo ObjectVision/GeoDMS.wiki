@@ -7,7 +7,7 @@
 
 ## definition
 
-iif(*condition*, *then*, *else*) or *condition* ? *then* : *else* results in a [[data item]] with the result of the [[subexpression] **then if the condition is true and of else if the condition is false**.
+iif(*condition*, *then*, *else*) or *condition* ? *then* : *else* results in a [[data item]] with the result of the [[subexpression]] **then if the condition is true and of else if the condition is false**.
 
 ## description
 
