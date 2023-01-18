@@ -16,7 +16,7 @@ or(*condition1* ,.., *conditionn*) or *condition1* || *condition2* combines two 
 ## conditions
 
 The conditions need to match with regard to their [[domain unit]] or be [[void]]
-([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be combined with data items of any domain.
+([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be combined with data items of any domain).
 
 ## example
 <pre>
