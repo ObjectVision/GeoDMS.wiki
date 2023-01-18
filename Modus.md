@@ -32,7 +32,7 @@ attribute&lt;uint32&gt; modusLifeStyleCodeRegion (RegionDomain) := <B>modus<
 </pre>
 
 | City/LifeStyleCode | City/Region_rel |
-|--------------------|-----------------|
+|-------------------:|----------------:|
 | 2                  | 0               |
 | 0                  | 1               |
 | 1                  | 2               |
@@ -44,7 +44,7 @@ attribute&lt;uint32&gt; modusLifeStyleCodeRegion (RegionDomain) := <B>modus<
 *domain City, nr of rows = 7*
 
 | **modusLifeStyleCode** |
-|------------------------|
+|-----------------------:|
 | **2**                  |
 | **0**                  |
 | **1**                  |
