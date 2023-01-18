@@ -34,13 +34,13 @@ attribute&lt;float32&gt; iifAgteB (ADomain) := <B>iif(</B>A &gt;= B, 1f, 0f<B>)<
 attribute&lt;float32&gt; iifAgteB (ADomain) := A &gt;= B <B>?</B> 1f <B>:</B> 0f;
 </pre>
 
-| A(float32) | B(float32) | **iifAgt****eB** |
-|-----------:|-----------:|-----------------:|
-| 0          | 2          | **0**            |
-| 1          | 2          | **0**            |
-| 2          | 2          | **1**            |
-| 3          | 2          | **1**            |
-| null       | 2          | **0**            |
+| A(float32) | B(float32) | iifAgteB |
+|-----------:|-----------:|---------:|
+| 0          | 2          | **0**    |
+| 1          | 2          | **0**    |
+| 2          | 2          | **1**    |
+| 3          | 2          | **1**    |
+| null       | 2          | **0**    |
 
 *ADomain, nr of rows = 5*
 
