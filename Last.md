@@ -33,7 +33,7 @@ attribute&lt;bool&gt;   lastIsCapital      (Region):= <B>last(</B>City
 </pre>
 
 | City/NrInhabitants | City/CityName | IsCapital | City/Region_rel |
-|--------------------|---------------|-----------|-----------------|
+|-------------------:|---------------|-----------|----------------:|
 | 550                | Amsterdam     | True      | 0               |
 | 525                | Rotterdam     | False     | 1               |
 | 300                | Utrecht       | False     | 2               |
@@ -46,7 +46,7 @@ attribute&lt;bool&gt;   lastIsCapital      (Region):= <B>last(</B>City
 
 
 | **lastNrInhRegion** | **lastCityNameRegion** | **lastIsCapitalRegion** |
-|---------------------|------------------------|-------------------------|
+|--------------------:|------------------------|-------------------------|
 | **550**             | **Amsterdam**          | **True**                |
 | **500**             | **DenHaag**            | **False**               |
 | **300**             | **Utrecht**            | **False**               |
