@@ -19,7 +19,7 @@ round(*a*) results in a **integer data item rounded off** from [[data item]] *a*
 ## example
 
 <pre>
-attribute&lt;int32&gt; roundA (ADomain) := round(A);
+attribute&lt;int32&gt; roundA (ADomain) := <B>round(</B>A<B>)</B>;
 </pre>
 
 | A     |**roundA**|
