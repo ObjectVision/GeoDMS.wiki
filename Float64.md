@@ -44,7 +44,7 @@ data item or unit with Numeric, uint2, uint4, bool or string value type
 4. attribute&lt;float64&gt; float64B (ADomain) := <B>float64(</B>B<B>)</B>;
 </pre>
 | A(float64) | B(string)   |**float64A** | **float64B** | 
-|------------|-------------|-------------|--------------|
+|-----------:|-------------|------------:|-------------:|
 | 0          | 'Hello'     | **0**       | **null**     |
 | 1          | 'Test'      | **1**       | **null**     |
 | 1000000    | null        | **1000000** | **null**     |
