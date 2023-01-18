@@ -1,4 +1,4 @@
-*[Transcendental functions] exp(onent)*
+*[[Transcendental functions]] exp(onent)*
 
 ## syntax
 
