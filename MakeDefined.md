@@ -20,7 +20,7 @@ MakeDefined(*a*, *value*) defines the [[argument]] ***value* (often zero) for th
 ## example
 
 <pre>
-attribute&lt;float32&gt; MakeDefinedA (ADomain) := <B>MakeDefined(</B>A, 0f<B>)</B>;;
+attribute&lt;float32&gt; MakeDefinedA (ADomain) := <B>MakeDefined(</B>A, 0f<B>)</B>;
 </pre>
 
 | A(float32) |**MakeDefinedA** |
