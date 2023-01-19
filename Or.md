@@ -20,8 +20,8 @@ The conditions need to match with regard to their [[domain unit]] or be [[void]]
 
 ## example
 <pre>
-attribute&lt;bool&gt; condA_or_condB (LDomain) := <B>or(</B>condA, condB<B>)</B>;
-attribute&lt;bool&gt; condA_or_condB (LDomain) := condA <B>&&</B> condB;
+1. attribute&lt;bool&gt; condA_or_condB (LDomain) := <B>or(</B>condA, condB<B>)</B>;
+2. attribute&lt;bool&gt; condA_or_condB (LDomain) := condA <B>&&</B> condB;
 </pre>
 
 | condA | condB |**condA_or_condB**|
