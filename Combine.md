@@ -14,7 +14,7 @@ The number of elements of the new domain unit is the multiplication of the numbe
 
 The combine function generates [[subitems|subitem]], named nr_SequenceNr, in the example *nr_1* for NHDomain and *nr_2* for YearDomain.
 
-These [[data items|data_item]] contain [[relations|relation]] to the original [[domain unit]] and can be used in a [[lookup]] function to relate [[attributes|attribute]] to the new [[domain unit]], see the example.
+These [[data items|data item]] contain [[relations|relation]] to the original [[domain unit]] and can be used in a [[lookup]] function to relate [[attributes|attribute]] to the new [[domain unit]], see the example.
 
 Use the [[combine_data]] function to combine values of data items, resulting in a data item with the [[unit]] resulting from the combine function as  [[values unit]].
 
