@@ -30,8 +30,8 @@ In the evaluation of an iif function, both *then* and *else* subexpressions are 
 ## example
 
 <pre>
-attribute&lt;float32&gt; iifAgteB (ADomain) := <B>iif(</B>A &gt;= B, 1f, 0f<B>)</B>;
-attribute&lt;float32&gt; iifAgteB (ADomain) := A &gt;= B <B>?</B> 1f <B>:</B> 0f;
+1. attribute&lt;float32&gt; iifAgteB (ADomain) := <B>iif(</B>A &gt;= B, 1f, 0f<B>)</B>;
+2. attribute&lt;float32&gt; iifAgteB (ADomain) := A &gt;= B <B>?</B> 1f <B>:</B> 0f;
 </pre>
 
 | A(float32) | B(float32) | iifAgteB |
