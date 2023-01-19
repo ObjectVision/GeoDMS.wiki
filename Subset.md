@@ -59,7 +59,7 @@ unit&lt;uint32&gt; ZHCities := <B>subset(</B>City/RegionCode == 200<B>)</B>
 | 1                     | Rotterdam     |
 | 3                     | Den Haag      |
 
-*domain**ZHCities**, nr of rows = 2*
+*domain <B>ZHCities</B>, nr of rows = 2*
 
 ## example, selecting all attributes
 
