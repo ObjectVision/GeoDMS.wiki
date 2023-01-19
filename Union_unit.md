@@ -14,7 +14,8 @@ The number of elements of the new domain unit is the <B>sum of the number of ele
 
 Use the [[union_data]] function to union [[data items|data item]] for new domain units.
 
-The union_unit function results in a uint32 domain unit. Use a union_unit_uint8_16_32_64 function to configure a domain of another [[value type]].
+The union_unit function results in a uint32 domain unit. 
+Use a [[union_unit_uint8_16_32_64]] function to configure a domain of another [[value type]].
 
 ## applies to
 
