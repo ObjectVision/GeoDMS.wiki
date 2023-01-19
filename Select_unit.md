@@ -29,8 +29,9 @@ Use the [[select_data]] function to relate [[attributes|attribute]] to the new d
 <pre>
 unit<uint32> ZHCities := <B>select_unit(</B>City/RegionCode == 200<B>)</B>
 {
-   attribute<string> name := <B>select_data(</B>., City/RegionCode == 200, City/Name<B>)</B>;
+   attribute<string> name := select_data(., City/RegionCode == 200, City/Name);
 }
+</pre>
 
 | City/RegionCode | City/Name |
 |----------------:|----------:|
