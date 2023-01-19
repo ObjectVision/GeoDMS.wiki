@@ -27,9 +27,9 @@ The *Nr_OrgEntity* [[data item]] can be used in a [[lookup]] function to relate 
 
 - *condition* must be a boolean attribute or [[subexpression]] resulting in boolean values.
 
-## selecting all attributes of a table
+## selecting attributes of a table
 
-The Subset function results in a new domain unit. Attributes for this new domain need to be configured explicitly, see the example.
+The subset function results in a new domain unit. Attributes for this new domain need to be configured explicitly, see the example.
 
 It is possible to configure all attributes (e.g. read from a .csv file) for the Subset domain unit with a script example presented below in the example, selecting all attributes paragraph.
 
