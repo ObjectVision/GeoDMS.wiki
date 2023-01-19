@@ -12,7 +12,7 @@ If two values are identical in attribute *a*, the first occurring value receives
 
 ## applies to
 
-- attribute *a* with Numeric, Point, uint2,uint4, bool or string [[value type]]
+- attribute *a* with Numeric, Point, uint2, uint4, bool or string [[value type]]
 
 ## example
 
