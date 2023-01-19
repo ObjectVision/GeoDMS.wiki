@@ -30,7 +30,7 @@ The values unit of the arguments *foreign_key* and *primary_key* must match.
 ## example
 
 <pre>
-attribute&lt;Region&gt; Region_rel (City) := <B>rlookup(</B>City/RegionCode, <B>Region/RegionCode)</B>;
+attribute&lt;Region&gt; Region_rel (City) := <B>rlookup(</B>City/RegionCode, Region/RegionCode<B>)</B>;
 </pre>
 
 | City/RegionCode |**Region_rel**|
