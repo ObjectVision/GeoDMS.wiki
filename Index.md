@@ -1,37 +1,33 @@
-*[Relational functions](Relational_functions "wikilink") index*
+*[[Relational functions]] index*
 
 ## syntax
 
--   index(*a*)
+- index(*a*)
 
 ## definition
 
-index(*a*) results in an index [attribute](attribute "wikilink") based
-on the **sort order of the values in [attribute](attribute "wikilink")
-*a***.
+index(*a*) results in an index [[attribute]] based on the <B>sort order of the values in attribute *a*</B>.
 
-If two values are identical in [attribute](attribute "wikilink") *a*,
-the first occurring value receives the lowest [index
-number](index_numbers "wikilink").
+If two values are identical in attribute *a*, the first occurring value receives the lowest [[index number|index numbers]].
 
 ## applies to
 
--   [attribute](attribute "wikilink") *a* with Numeric, Point, uint2,
-    uint4, bool or string [value type](value_type "wikilink")
+- attribute *a* with Numeric, Point, uint2,uint4, bool or string [[value type]]
 
 ## example
 
-[`attribute`](attribute "wikilink")<Region>` indexTemp (Region) := `**`index`**`(Temperature)`
+<pre>
+attribute&lt;Region&gt; indexTemp (Region) := <B>index(</B>Temperature<B>)</B>;
+</pre>
 
-|             |       |               |
-|-------------|-------|---------------|
-| Temperature |       | **indexTemp** |
-| 12          | **3** |               |
-| 11          | **6** |               |
-| null        | **2** |               |
-| 11          | **4** |               |
-| 14          | **1** |               |
-| null        | **5** |               |
-| 14          | **7** |               |
+| Temperature |**indexTemp** |
+|------------:|-------------:|
+| 12          | **3**        |
+| 11          | **6**        |
+| null        | **2**        |
+| 11          | **4**        |
+| 14          | **1**        |
+| null        | **5**        |
+| 14          | **7**        |
 
 *domain Region, nr of rows = 7*
