@@ -6,7 +6,7 @@
 
 ## definition
 
-complement(*a*) results in the**logical negation** of the boolean or integer [[data item]] *a*. In this bitwise operation, a true or 1 value is returned if the original bit value was false or 0 and vice versa.
+complement(*a*) results in the **logical negation** of the boolean or integer [[data item]] *a*. In this bitwise operation, a true or 1 value is returned if the original bit value was false or 0 and vice versa.
 
 The [[values unit]] of the resulting data item is the values unit of data item *a*.
 
