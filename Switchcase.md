@@ -32,8 +32,8 @@ Use the [[iif]] function if only one case (and the case other) is needed.
 attribute&lt;string&gt; switchA (ADomain) :=
    <B>switch(
         case(</B>Source/floatA <  Source/floatB, 'A < B'<B>)
-      , case(</B>Source/floatA >  Source/floatB, 'A > B'<B>
-      , case(</B>Source/floatA == Source/floatB, 'A = B'<B>
+      , case(</B>Source/floatA >  Source/floatB, 'A > B'<B>)
+      , case(</B>Source/floatA == Source/floatB, 'A = B'<B>)
       ,</B> 'Missing'
    <B>)</B>;
 </pre>
