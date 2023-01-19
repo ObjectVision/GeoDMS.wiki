@@ -6,7 +6,7 @@
 
 ## definition
 
-unique(*a*) results in a new uint32 [[domain unit]] with the **unique occurences** of [[attribute] *a*.
+unique(*a*) results in a new uint32 [[domain unit]] with the **unique occurences** of [[attribute]] *a*.
 
 ## description
 
