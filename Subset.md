@@ -40,6 +40,7 @@ unit&lt;uint32&gt; ZHCities := <B>subset(</B>City/RegionCode == 200<B>)</B>
 {
    attribute&lt;string&gt; name := City/Name[Nr_OrgEntity];
 }
+</pre>
 
 | City/RegionCode | City/Name |
 |----------------:|-----------|
