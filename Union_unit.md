@@ -1,4 +1,4 @@
-*[Relational functions](Relational_functions "wikilink") union_unit*
+*[[Relational functions]] union_unit*
 
 ## syntax
 
