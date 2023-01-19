@@ -10,7 +10,7 @@ mapping(*SrcUnit*, *DstUnit*) results in a [[relation]] with the [[index numbers
 
 ## description
 
-mapping(*SrcUnit*, *DstUnit*) is equivalent with [[convert]]([[id]](*SrcUnit*), *DstUnit*), but requires less memory.
+mapping(*SrcUnit*, *DstUnit*) is equivalent with [[convert]]([[id]] (*SrcUnit*), *DstUnit*), but requires less memory.
 
 ## applies to
 
