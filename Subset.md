@@ -18,7 +18,7 @@ The explicit *subset_uint32*, *subset_uint16* and *subset_uint8* functions can b
 
 ## description
 
-The subset function generates a [[subitem]], named *Nr_OrgEntity*. This [[data item] contains the [[relation]] towards the domain unit of the *condition* 
+The subset function generates a [[subitem]], named *Nr_OrgEntity*. This [[data item]] contains the [[relation]] towards the domain unit of the *condition* 
  argument.
 
 The *Nr_OrgEntity* [[data item]] can be used in a [[lookup]] function to relate [[attributes|attribute]] to the new domain unit, see the example.
