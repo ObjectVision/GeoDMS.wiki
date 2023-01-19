@@ -22,9 +22,9 @@ The select_data is usually used together with the [[select unit]] function. This
 
 ## example
 <pre>
-unit<uint32> ZHCities := select_unit(City/RegionCode == 200)
+unit&lt;uint32&gt; ZHCities := select_unit(City/RegionCode == 200)
 {
-   attribute<string> name := <B>select_data(</B>., City/RegionCode == 200, City/Name<B>)</B>;
+   attribute&lt;string&gt; name := <B>select_data(</B>., City/RegionCode == 200, City/Name<B>)</B>;
 }
 </pre>
 
