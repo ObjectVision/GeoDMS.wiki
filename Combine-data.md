@@ -83,4 +83,4 @@ attribute&lt;NHCityYear&gt; NHCityYear_rel (Adomain) := <B>combine_data(</B>
 
 ## see also
 
-- full configuration example: [[Overlay versus Combine_data]]
+- full configuration example: [[Overlay versus Combine data]]
