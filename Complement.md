@@ -25,5 +25,5 @@ complement is a bitwise operation.
 ## example
 
 <pre>
-attribute<uint8> complementA (ADomain) := <B>complement(</B>A<B>)</B>;
+attribute&lt;uint8&gt; complementA (ADomain) := <B>complement(</B>A<B>)</B>;
 </pre>
