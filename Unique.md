@@ -1,42 +1,35 @@
-*[Relational functions](Relational_functions "wikilink") unique*
+*[[Relational functions]] unique*
 
 ## syntax
 
--   unique(*a*)
+- unique(*a*)
 
 ## definition
 
-unique(*a*) results in a new uint32 [domain
-unit](domain_unit "wikilink") with the **unique occurences** of
-[attribute](attribute "wikilink") *a*.
+unique(*a*) results in a new uint32 [[domain unit]] with the **unique occurences** of [[attribute] *a*.
 
 ## description
 
-The unique function generates a [subitem](subitem "wikilink"), named
-*Values*. This [data item](data_item "wikilink") contains the unique
-occurences of [attribute](attribute "wikilink") *a*, sorted ascending.
+The unique function generates a [[subitem]], named *Values*. This [[data item]] contains the unique occurences of attribute *a*, sorted ascending.
 
-The *Values* [data item](data_item "wikilink") can be used in a
-[lookup](lookup "wikilink") (in case attribute a is a relation) or a
-[rjoin](rjoin "wikilink") function, to relate
-[attributes](attribute "wikilink") to the new [domain
-unit](domain_unit "wikilink"), see the example.
+The *Values* data item can be used in a [[lookup]] (in case attribute a is a relation) or a [[rjoin]] function, to relate attributes to the new domain
+unit, see the example.
 
 ## applies to
 
--   [attribute](attribute "wikilink") *a* with Numeric, Point, uint2,
-    uint4, bool or string value type
+- attribute *a* with Numeric, Point, uint2, uint4, bool or string value type
 
 ## example
 
-[`unit`](unit "wikilink")<uint32>` Region := `**`unique`**`(City/RegionCode)`
-`{`
-`   `[`attribute`](attribute "wikilink")<string>` name := rjoin(Values, City/RegionCode, City/RegionName);`
-`}`
+<pre>
+unit&lt;uint32&gt; Region := <B>unique(</B>City/RegionCode<B>)</B>
+{
+   attribute&lt;string&gt; name := rjoin(Values, City/RegionCode, City/RegionName);
+}
+</pre>
 
-|                 |                 |
-|-----------------|-----------------|
 | City/RegionCode | City/RegionName |
+|----------------:|-----------------|
 | 100             | Noord Holland   |
 | 200             | Zuid Holland    |
 | 300             | Utrecht         |
@@ -47,13 +40,12 @@ unit](domain_unit "wikilink"), see the example.
 
 *domain City, nr of rows = 7*
 
-|                   |               |
-|-------------------|---------------|
 | **Region/Values** | Region/name   |
+|------------------:|---------------|
 | **100**           | Noord Holland |
 | **200**           | Zuid Holland  |
 | **300**           | Utrecht       |
 | **400**           | Noord Brabant |
 | **null**          | null          |
 
-*domain**Region**, nr of rows = 5*
+*domain <B>Region</B>, nr of rows = 5*
