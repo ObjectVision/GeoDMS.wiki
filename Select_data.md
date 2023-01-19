@@ -12,7 +12,7 @@ The select_data is usually used together with the [[select unit]] function. This
 
 ## applies to
 
-- unit domain unit with [[value type]] [[uint32]
+- unit domain unit with [[value type]] [[uint32]]
 - *condition* must be a boolean attribute or [[subexpression]] resulting in boolean values.
 - attribute: an attribute that must have matching value type and [[metric]] with the resulting attribute.
 
