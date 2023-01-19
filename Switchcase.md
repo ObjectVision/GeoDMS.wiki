@@ -1,4 +1,4 @@
-*[Logical functions] switchcase*
+*[[Logical functions]] switchcase*
 
 ## syntax
 
