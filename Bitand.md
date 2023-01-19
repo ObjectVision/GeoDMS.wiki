@@ -42,4 +42,4 @@ attribute&lt;uint8&gt; bitandAB (ADomain) := <B>bitand(</B>A, B<B>)</B>;
 
 - [[bitor]])
 - [[complement]]
-- [[or]] (\\)
+- [[or]] (||)
