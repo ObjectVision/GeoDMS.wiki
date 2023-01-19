@@ -7,7 +7,7 @@
 
 ## definition
 
-lookup(*relation*,*values*) or *values*[*relation*] results in a**[[data item]] with the values of the [[argument]] *values* for the [[domain unit]] of the *relation* [[attribute]]**.
+lookup(*relation*,*values*) or *values*[*relation*] results in a<B>[[data item]] with the values of the [[argument]] *values* for the [[domain unit]] of the *relation* [[attribute]]</B>.
 
 The *relation* argument defines which values are looked up in the domain unit of the *values* attribute.
 
