@@ -12,9 +12,7 @@ The resulting [[data item]] has the same [[values unit]] as the *values* argumen
 
 ## description
 
-The rjoin function is advised if an attribute is available to relate domain (e.g. a region code), not being a [[relation]] in GeoDMS terms.
-
-If a relation is available, use the faster [[lookup]] function.
+The rjoin function is advised if an attribute is available to relate domain (e.g. a region code), not being a [[relation]] in GeoDMS terms. If such a relation is available, use the faster [[lookup]] function.
 
 A rjoin function is rewritten to a [[rlookup]] function (to create a relation) and a lookup function (to use the relation), see the example.
 
