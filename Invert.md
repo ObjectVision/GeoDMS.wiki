@@ -1,33 +1,27 @@
-*[Relational functions](Relational_functions "wikilink") invert*
+*[[Relational functions]] invert*
 
 ## syntax
 
--   invert(*relation*)
+- invert(*relation*)
 
 ## definition
 
-invert(a) inverts the *[relation](relation "wikilink")*
-[argument](argument "wikilink").
+invert(a) inverts the *[[relation]]* [[argument]].
 
-Inverting means the resulting [attribute](attribute "wikilink") has
-**as [domain unit](domain_unit "wikilink") the [values
-unit](values_unit "wikilink") and as [values
-unit](values_unit "wikilink") the [domain
-unit](domain_unit "wikilink")** of the *relation*
-[argument](argument "wikilink").
+Inverting means the resulting [[attribute]] has <B>as [[domain unit]] the [[values unit]] and as values unit the domain unit</B> of the *relation* argument.
 
 ## applies to
 
--   [attribute](attribute "wikilink") *relation* with [value
-    type](value_type "wikilink") of the group CanBeDomainUnit
+- attribute *relation* with [[value type]] of the group CanBeDomainUnit
 
 ## example
 
-[`attribute`](attribute "wikilink")<Region>` invertRegion_rel (Region) := `**`invert`**`(City/Region_rel);`
+<pre>
+attribute&lt;Region&gt; invertRegion_rel (Region) := <B>invert(</B>City/Region_rel<B>)</B>;
+</pre>
 
-|                 |
-|-----------------|
 | City/Region_rel |
+|----------------:|
 | 0               |
 | 1               |
 | 2               |
@@ -38,9 +32,8 @@ unit](domain_unit "wikilink")** of the *relation*
 
 *domain City, nr of rows = 7*
 
-|                      |
-|----------------------|
 | **InvertRegion_rel** |
+|---------------------:|
 | **1**                |
 | **4**                |
 | **3**                |
