@@ -21,7 +21,7 @@ An id(*domain unit*, [[relation]]) function is not implemented. Use the [[cumula
 ## example
 
 <pre>
-unit&lt;uint32&gt; Region: [NrofRows](NrofRows "wikilink") = 5;
+unit&lt;uint32&gt; Region: NrofRows = 5;
 attribute&lt;Region&gt; idRegion (Region) := <B>id(</B>Region<B>)</B>;
 </pre>
 
