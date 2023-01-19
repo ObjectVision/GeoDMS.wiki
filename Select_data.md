@@ -2,7 +2,7 @@
 
 ## syntax
 
-- *select_data*([[domain unit]], *condition*, [[attribute]])
+- *select_data*(*[[domain unit]]*, *condition*, *[[attribute]]*)
 
 ## definition
 
