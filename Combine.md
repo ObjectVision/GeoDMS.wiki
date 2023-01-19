@@ -40,5 +40,5 @@ unit&lt;uint32&gt; NHCityYear := <B>combine(</B>NHCity, YearDomain<B>)</B>
 
 ## see also
 
-- [[combine_ uint8_16_32_64]]
+- [[combine_uint8_16_32_64]]
 - [[combine_data]]
