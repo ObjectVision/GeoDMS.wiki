@@ -23,7 +23,7 @@ Use the [[iif]] function if only one case (and the case other) is needed.
 
 ## conditions
 
-1.  The [[domain unit]] of the *conditions*, *values* and the resulting data item must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be combined with data items of any domain.
+1.  The [[domain unit]] of the *conditions*, *values* and the resulting data item must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be combined with data items of any domain).
 2.  The [[values unit]] of the *values* and the resulting data item must match.
 
 ## example
