@@ -18,11 +18,12 @@ This means the result of the centroid_or_mid is always located within the polygo
 
 ## applies to
 
-data item *polygon_dataitem* with fpoint or dpoint [[value type]] and [[composition|composition type]] polygon.
+data item *polygon_dataitem* with fpoint or dpoint [[value type]] and [[composition type|composition]] polygon.
 
 ## example
-
-attribute<point_rd> centroid_or_mid (district) := <B>centroid_or_mid(</B>district/geometry<B>)</B>;
+<pre>
+attribute&lt;point_rd&gt; centroid_or_mid (district) := <B>centroid_or_mid(</B>district/geometry<B>)</B>;
+</pre>
 
 | district/geometry      |**centroid_or_mid**   |
 |------------------------|----------------------|
