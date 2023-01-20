@@ -61,6 +61,7 @@ attribute&lt;ipoint&gt; building_inflated_4HV75 (polygon, source/bld) := <B>
 // angles are rounded off with 4 points per angle
 // inflates using a horizonal-vertical kernel (square shaped).</I>
 
+</pre>
 ## see also
 
 - [[bg_buffer_multi_polygon]]
