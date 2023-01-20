@@ -8,7 +8,7 @@
 
 ## definition
 
-bg_buffer_point(*point data item*, *size*, *nr_angles*) results in a [[polygon]] [[data item]] with buffer circles around each point in the *point data item*. The resulting data item has the same [[domain unit]] as the *point data item*.
+bg_buffer_point(*point data item*, *size*, *nr_angles*) results in a <B>[[polygon]] [[data item]] with buffer circles around each point</B> in the *point data item*. The resulting data item has the same [[domain unit]] as the *point data item*.
 
 The *size* argument indicates the buffer circle size.
 
