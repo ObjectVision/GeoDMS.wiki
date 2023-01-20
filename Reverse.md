@@ -19,7 +19,7 @@ attribute&lt;float32&gt; reverseA (ADomain) := reverse(A);
 </pre>
 
 | A    |**reverseA**|
-|------|------------|
+|-----:|-----------:|
 | 0    | **100**    |
 | 1    | **null**   |
 | 2.5  | **0**      |

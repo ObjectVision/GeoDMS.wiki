@@ -1,34 +1,33 @@
-*[Logical functions](Logical_functions "wikilink") not (!)*
+*[[Logical functions]] not (!)*
 
 ## syntax
 
--   not(*condition*)
--   !*condition*
+- not(*condition*)
+- !*condition*
 
 ## definition
 
-not(*condition*) or !*condition* results in **true values if *condition*
-is false and vice versa**.
+not(*condition*) or !*condition* results in **true values if *condition* is false and vice versa**.
 
 ## applies to
 
--   condition [data item](data_item "wikilink") with bool [value
-    type](value_type "wikilink")
+- condition [[data item]] with bool [[value type]]
 
 ## example
 
-[`attribute`](attribute "wikilink")<bool>` notA (LDomain) := `**`not`**`(condA);`
-[`attribute`](attribute "wikilink")<bool>` notA (LDomain) := `**`!`**`condA;`
+<pre>
+1. attribute&lt;bool&gt; notA (LDomain) := <B>not(</B>condA<B>)</B>;
+2. attribute&lt;bool&gt; notA (LDomain) := <B>!</B>condA;
+</pre>
 
-|       |           |          |
-|-------|-----------|----------|
-| condA |           | **notA** |
-| False | **True**  |          |
-| True  | **False** |          |
+| condA | **notA**  |
+|-------|-----------|
+| False | **True**  |
+| True  | **False** |
 
 *DDomain, nr of rows = 2*
 
 ## see also
 
--   [and](and "wikilink") (&&)
--   [or](or "wikilink") (\|\|)
+- [[and]] (&&)
+- [[or]] (||)

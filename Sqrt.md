@@ -23,7 +23,7 @@ attribute&lt;float32&gt; sqrtA (ADomain) := <B>sqrt(</B>A<B>)</B>;
 </pre>
 
 | A   |**sqrtA**  |
-|-----|-----------|
+|----:|----------:|
 | 0   | **0**     |
 | 1   | **1**     |
 | -2  | **null**  |

@@ -1,40 +1,32 @@
-*[Relational functions](Relational_functions "wikilink") id*
+*[[Relational functions]] id*
 
 ## syntax
 
--   id(*[domainunit](domain_unit "wikilink")*)
+- id(*[[domain unit]]*)
 
 ## definition
 
-id(*domainunit*) results in an [attribute](attribute "wikilink") with
-the [index numbers](index_numbers "wikilink") of the [domain
-unit](domain_unit "wikilink") *domainunit*.
+id(*domain unit*) results in an [[attribute]] with the [[index numbers]] of the domain unit *domain unit*.
 
-This *domainunit* argument is both [domain
-unit](domain_unit "wikilink") and [values
-unit](values_unit "wikilink") of the resulting
-[attribute](attribute "wikilink").
+This *domain unit* argument is both domain unit and [[values unit]] of the resulting [[attribute]].
 
 ## description
 
-An id(*domainunit*, [relation](relation "wikilink")) function is not
-implemented. Use the [cumulate](cumulate "wikilink") function to
-calculate [index numbers](index_numbers "wikilink") per
-[partitioning](partitioning "wikilink").
+An id(*domain unit*, [[relation]]) function is not implemented. Use the [[cumulate]] function to calculate index numbers per [[partitioning]].
 
 ## applies to
 
--   [unit](unit "wikilink") with [value type](value_type "wikilink")
-    of the group CanBeDomainUnit
+- [[unit]] with [[value type]] of the group CanBedomain unit
 
 ## example
 
-[`unit`](unit "wikilink")<uint32>` Region: `[`NrofRows`](NrofRows "wikilink")` = 5;`
-[`attribute`](attribute "wikilink")<Region>` idRegion (Region) := `**`id`**`(Region);`
+<pre>
+unit&lt;uint32&gt; Region: NrofRows = 5;
+attribute&lt;Region&gt; idRegion (Region) := <B>id(</B>Region<B>)</B>;
+</pre>
 
-|              |
-|--------------|
 | **idRegion** |
+|-------------:|
 | **0**        |
 | **1**        |
 | **2**        |

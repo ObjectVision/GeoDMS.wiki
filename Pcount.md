@@ -21,7 +21,7 @@ attribute&lt;uint32&gt; pcountReg (Region) := <B>pcount(</B>City/Region_rel<B>)<
 </pre>
 
 | City/Region_rel |
-|-----------------|
+|----------------:|
 | 0               |
 | 1               |
 | 2               |
@@ -34,7 +34,7 @@ attribute&lt;uint32&gt; pcountReg (Region) := <B>pcount(</B>City/Region_rel<B>)<
 
 
 | **pcountReg** |
-|---------------|
+|--------------:|
 | **1**         |
 | **2**         |
 | **1**         |

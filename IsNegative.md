@@ -1,36 +1,33 @@
-*[Predicates functions](Predicates_functions "wikilink") IsNegative*
+*[[Predicates functions]] IsNegative*
 
 ## syntax
 
--   IsNegative(*a*)
+- IsNegative(*a*)
 
 ## definition
 
-IsNegative(*a*) results in a boolean [data item](data_item "wikilink")
-with values **True for negative and False for postive and zero values**
-of [data item](data_item "wikilink") *a*.
+IsNegative(*a*) results in a boolean [[data item]] with values **True for negative and False for postive and zero values** of data item *a*.
 
 ## applies to
 
--   [data item](data_item "wikilink") with Numeric [value
-    type](value_type "wikilink")
+- data item with Numeric [[value type]]
 
 ## example
 
-[`attribute`](attribute "wikilink")<bool>` IsNegative (ADomain) := `**`IsNegative`**`(A);`
+<pre>
+attribute&lt;bool&gt; IsNegative (ADomain) := <B>IsNegative(</B>A<B>)</B>;
+</pre>
 
-|            |           |                 |
-|------------|-----------|-----------------|
-| A(float32) |           | **IsNegativeA** |
-| 0          | **False** |                 |
-| null       | **False** |                 |
-| 1000000    | **False** |                 |
-| -2.5       | **True**  |                 |
-| 99.9       | **False** |                 |
+| A(float32) |**IsNegativeA** |
+|-----------:|----------------|
+| 0          | **False**      |
+| null       | **False**      |
+| 1000000    | **False**      |
+| -2.5       | **True**       |
+| 99.9       | **False**      |
 
 *ADomain, nr of rows = 5*
 
 ## see also
-
--   [IsPositive](IsPositive "wikilink")
--   [IsZero](IsZero "wikilink")
+- [[IsPositive]]
+- [[IsZero]]

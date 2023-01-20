@@ -36,90 +36,18 @@ since 2008
 attribute&lt;uint32&gt; medianABC (ADomain) := <B>median(</B>A, B, C<B>)</B>;
 </pre>
 
-<table>
-<tbody>
-<tr class="odd">
-<td><p>A(int32),<br />
-</p></td>
-<td><p>B(int32),<br />
-</p></td>
-<td><p>C(int32),<br />
-</p></td>
-
-<td><p><strong>medianABC</strong></p></td>
-</tr>
-<tr class="even">
-<td><p>0</p></td>
-<td><p>1</p></td>
-<td><p>2</p></td>
-<td><p><strong>1</strong></p></td>
-
-</tr>
-<tr class="odd">
-<td><p>1</p></td>
-<td><p>-1</p></td>
-<td><p>4</p></td>
-<td><p><strong>1</strong></p></td>
-
-</tr>
-<tr class="even">
-<td><p>-2</p></td>
-<td><p>2</p></td>
-<td><p>2</p></td>
-<td><p><strong>2</strong></p></td>
-
-</tr>
-<tr class="odd">
-<td><p>4</p></td>
-<td><p>0</p></td>
-<td><p>7</p></td>
-<td><p><strong>4</strong></p></td>
-
-</tr>
-<tr class="even">
-<td><p>999</p></td>
-<td><p>111</p></td>
-<td><p>-5</p></td>
-<td><p><strong>111</strong></p></td>
-
-</tr>
-<tr class="odd">
-<td><p>null</p></td>
-<td><p>0</p></td>
-<td><p>0</p></td>
-<td><p><strong>0</strong></p></td>
-
-</tr>
-<tr class="even">
-<td><p>0</p></td>
-<td><p>null</p></td>
-<td><p>0</p></td>
-<td><p><strong>0</strong></p></td>
-
-</tr>
-<tr class="odd">
-<td><p>0</p></td>
-<td><p>0</p></td>
-<td><p>null</p></td>
-<td><p><strong>0</strong></p></td>
-
-</tr>
-<tr class="even">
-<td><p>null</p></td>
-<td><p>0</p></td>
-<td><p>null</p></td>
-<td><p><strong>0</strong></p></td>
-
-</tr>
-<tr class="odd">
-<td><p>null</p></td>
-<td><p>null</p></td>
-<td><p>null</p></td>
-<td><p><strong>null</strong></p></td>
-
-</tr>
-</tbody>
-</table>
+|A(int32)|B(int32)|C(int32)|medianABC |
+|-------:|-------:|-------:|---------:|
+|0       |1       |2       |**1**     |
+|1       |-1      |4       |**1**     |
+|-2      |2       |2       |**2**     |
+|4       |0       |7       |**4**     |
+|999     |111     |-5      |**111**   |
+|null    |0       |0       |**0**     |
+|0       |null    |0       |**0**     |
+|0       |0       |null    |**0**     |
+|null    |0       |null    |**0**     |
+|null    |null    |null    |**null**  |
 
 *ADomain, nr of rows = 10*
 

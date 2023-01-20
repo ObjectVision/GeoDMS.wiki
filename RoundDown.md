@@ -23,7 +23,7 @@ attribute&lt;int32&gt; roundDownA (ADomain) := <B>roundDown(</B>A<B>)</B>;
 </pre>
 
 | A     |**roundDownA**|
-|-------|--------------|
+|------:|-------------:|
 | 1.49  | **1**        |
 | 1.5   | **1**        |
 | -1.49 | **-2**       |

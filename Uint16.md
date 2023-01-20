@@ -41,7 +41,7 @@ uint16(*a*) results in a **16 bits(2 bytes) unsigned integer** [[item|tree item]
 </pre>
 
 | A(float32) | B(string)   |  **uint16A** | **uint16B** |
-|------------|-------------|--------------|-------------|
+|-----------:|-------------|-------------:|------------:|
 | 0          | 'Hello'     |     **0**    | **null**    |
 | 1          | 'Test'      |     **1**    | **null**    |
 | 1000000    | null        |     **null** | **null**    |

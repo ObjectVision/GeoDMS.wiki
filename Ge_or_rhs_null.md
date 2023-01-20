@@ -30,7 +30,7 @@ attribute<bool> geAB (CDomain) := <B>ge_or_rhs_null(</B>A, B<B>)</B>;
 </pre>
 
 | A    | B    | **AgeB**  |
-|------|------|-----------|
+|-----:|-----:|-----------|
 | 0    | 0    | **True**  |
 | 1    | 2    | **False** |
 | 2.5  | 2.5  | **True**  |

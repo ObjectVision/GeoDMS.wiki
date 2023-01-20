@@ -24,7 +24,7 @@ attribute&lt;m_5K&gt; classifyNrInh (DistrictDomain) := <B>classify(</B>NrInh, i
 </pre>
 
 | NrInh |ClassifyNrInh|
-|-------|-------------|
+|------:|         ---:|
 |550    |**2**        |
 |1025   |**3**        |
 |300    |**2**        |
@@ -44,7 +44,7 @@ attribute&lt;m_5K&gt; classifyNrInh (DistrictDomain) := <B>classify(</B>NrInh, i
 *Table District, nr of rows = 15*;
 
 | inh_4K/ClassBreaks |
-|--------------------|
+|-------------------:|
 | 0                  |
 | 100                |
 | 300                |

@@ -1,49 +1,35 @@
-*[Relational functions](Relational_functions "wikilink") select_data*
+*[[Relational functions]] select_data*
 
 ## syntax
 
--   *select_data*([domain unit](domain_unit "wikilink"), *condition*,
-    [attribute](attribute "wikilink"))
+- *select_data*(*[[domain unit]]*, *condition*, *[[attribute]]*)
 
 ## definition
 
-The select_data([domain unit](domain_unit "wikilink"), condition, [data
-item](data_item "wikilink")) function results relates the
-[*attribute*](attribute "wikilink") [argument](argument "wikilink") to
-the [*domain unit*](domain_unit "wikilink")
-[argument](argument "wikilink"), based on the *condition*
-[argument](argument "wikilink").
+The select_data(domain unit, condition, attribute) function results relates the attribute [[argument]] to the *domain unit* argument, based on the  *condition* argument.
 
-The select_data is usually used together with the [select
-unit](select_unit "wikilink") function. This [select
-unit](select_unit "wikilink") is used to make the [domain
-unit](domain_unit "wikilink").
+The select_data is usually used together with the [[select unit]] function. This select unit function is used to make the domain unit.
 
 ## applies to
 
--   unit [domain unit](domain_unit "wikilink") with [value
-    type](value_type "wikilink") [uint32](uint32 "wikilink")
--   *condition* must be a boolean [attribute](attribute "wikilink") or
-    [subexpression](Subexpressions "wikilink") resulting in boolean
-    values.
--   [attribute](attribute "wikilink"), an attribute that must have
-    matching [value type](value_type "wikilink") and
-    [metric](metric "wikilink") with the resulting attribute.
+- unit domain unit with [[value type]] [[uint32]]
+- *condition* must be a boolean attribute or [[subexpression]] resulting in boolean values.
+- attribute: an attribute that must have matching value type and [[metric]] with the resulting attribute.
 
 ## since version
 
 7.305
 
 ## example
+<pre>
+unit&lt;uint32&gt; ZHCities := select_unit(City/RegionCode == 200)
+{
+   attribute&lt;string&gt; name := <B>select_data(</B>., City/RegionCode == 200, City/Name<B>)</B>;
+}
+</pre>
 
-[`unit`](unit "wikilink")<uint32>` ZHCities := `[`select_unit`](select_unit "wikilink")`(City/RegionCode == 200)`
-`{`
-`    `[`attribute`](attribute "wikilink")` `<string>` name := `**`select_data`**`(., City/RegionCode == 200, City/Name);`
-`}`
-
-|                 |           |
-|-----------------|-----------|
 | City/RegionCode | City/Name |
+|----------------:|-----------|
 | 100             | Amsterdam |
 | 200             | Rotterdam |
 | 300             | Utrecht   |
@@ -54,15 +40,14 @@ unit](domain_unit "wikilink").
 
 *domain City, nr of rows = 7*
 
-|                   |
-|-------------------|
 | **ZHCities/name** |
+|------------------:|
 | **Rotterdam**     |
 | **Den Haag**      |
 
-*domain**ZHCities**, nr of rows = 2*
+*domain <B>ZHCities</B>, nr of rows = 2*
 
 ## see also
 
--   [subset](subset "wikilink")
--   [select_unit](select_unit "wikilink")
+- [[subset]]
+- [[select_unit]]

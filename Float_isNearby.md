@@ -34,7 +34,7 @@ attribute&lt;bool&gt; ANearByB (CDomain) := <B>float_isNearby(</B>A, B, 0.99f<B>
 </pre>
 
 | A    | B     | **AisB**  |
-|------|-------|-----------|
+|-----:|------:|-----------|
 | 0    | 0     | **True**  |
 | 1    | 2     | **False** |
 | 2.5  | 2.49  | **True**  |

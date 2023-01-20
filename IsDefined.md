@@ -1,37 +1,34 @@
-*[Predicates functions](Predicates_functions "wikilink") IsDefined*
+*[[Predicates functions]] IsDefined*
 
 ## syntax
 
--   IsDefined(*a*)
+- IsDefined(*a*)
 
 ## definition
 
-IsDefined(*a*) results in a boolean [data item](data_item "wikilink")
-with values **True for non [null](null "wikilink") and False for
-[null](null "wikilink") values** of [data item](data_item "wikilink")
-*a*.
+IsDefined(*a*) results in a boolean [[data item]] with values **True for non [[null]] and False for null values** of data item *a*.
 
 ## applies to
 
--   [data item](data_item "wikilink") with Numeric, Point or string
-    [value type](value_type "wikilink")
+- data item with Numeric, Point or string [[value type]]
 
 ## example
 
-[`attribute`](attribute "wikilink")<bool>` IsDefined (ADomain) := `**`IsDefined`**`(A);`
+<pre>
+attribute&lt;bool&gt; IsDefinedA (ADomain) := <B>IsDefined(</B>A<B>)</B>;
+</pre>
 
-|            |           |                |
-|------------|-----------|----------------|
-| A(float32) |           | **IsDefinedA** |
-| 0          | **True**  |                |
-| null       | **False** |                |
-| 1000000    | **True**  |                |
-| -2.5       | **True**  |                |
-| 99.9       | **True**  |                |
+| A(float32) |**IsDefinedA** |
+|-----------:|---------------|
+| 0          | **True**      |
+| null       | **False**     |
+| 1000000    | **True**      |
+| -2.5       | **True**      |
+| 99.9       | **True**      |
 
 *ADomain, nr of rows = 5*
 
 ## see also
 
--   [MakeDefined](MakeDefined "wikilink")
--   [isNull](isNull "wikilink")
+- [[MakeDefined]]
+- [[isNull]]

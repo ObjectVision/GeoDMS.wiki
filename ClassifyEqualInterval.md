@@ -1,43 +1,28 @@
-*[Classify functions](Classify_functions "wikilink")
-ClassifyEqualInterval*
+*[[Classify functions]] ClassifyEqualInterval*
 
 ## syntax
 
--   ClassifyEqualInterval(*a*, *[domain unit](domain_unit "wikilink")*)
+- ClassifyEqualInterval(*a*, *[[domain unit]]*)
 
 ## definition
 
-ClassifyEqualInterval(*a*, *[domain unit](domain_unit "wikilink")*)
-results in a [data item](data_item "wikilink") with **class breaks,
-based on a equal interval distribution of classes**. The resulting
-[values unit](values_unit "wikilink") is the [values
-unit](values_unit "wikilink") of [data item](data_item "wikilink")
-*a*, the resulting [domain unit](domain_unit "wikilink") is the*[domain
-unit](domain_unit "wikilink")* [argument](argument "wikilink").
+ClassifyEqualInterval(*a*, *domain unit*) results in a [[data item]] with **class breaks, based on a equal interval distribution of classes**. The resulting [[values unit]] is the values unit of data item *a*, the resulting domain unit is the*domain unit* [[argument]].
 
--   *a*: numeric [data item](data_item "wikilink") to be classified
--   *domain unit*: determining the number of class breaks.
+- *a*: numeric data item to be classified
+- *domain unit*: determining the number of class breaks.
 
 ## description
 
-An equal distribution of classes means the [data
-item](data_item "wikilink") to be classified is split up in classes
-with, as far as possible, an equal interval size of each class.
+An equal distribution of classes means the data item to be classified is split up in classes with, as far as possible, an equal interval size of each class.
 
-The same function can also be applied from the
-[GUI](GeoDMS_GUI "wikilink"), by requesting the Palette Editor of a map
-layer and activate the Classify \> Equal Interval classification (see
-also the [User Guide](User_Guide "wikilink")).
+The same function can also be applied from the [[GUI|GeoDMS GUI]], by requesting the Palette Editor of a map layer and activate the Classify > Equal Interval classification.
 
-The ClassifyEqualInterval results in a set of ClassBreaks that can be
-used in the [classify](classify "wikilink") function to classify a
-[data item](data_item "wikilink").
+The ClassifyEqualInterval results in a set of ClassBreaks that can be used in the [[classify]] function to classify a data item.
 
 ## applies to
 
--   [data item](data_item "wikilink") *a* with Numeric value type
--   *[domain unit](domain_unit "wikilink")* with [value
-    type](value_type "wikilink") from group CanBeDomainUnit
+- data item *a* with Numeric value type
+- *domain unit* with [[value type]] from group CanBeDomainUnit
 
 ## since version
 
@@ -45,11 +30,12 @@ used in the [classify](classify "wikilink") function to classify a
 
 ## example
 
-[`attribute`](attribute "wikilink")<nrPersons>` classifyEiNrInh (inh_4K) := `**`ClassifyEqualInterval`**`(NrInh, inh_4K);`
+<pre>
+attribute&lt;nrPersons&gt; classifyEiNrInh (inh_4K) := <B>ClassifyEqualInterval(</B>NrInh, inh_4K<B>)</B>;
+</pre>
 
-|                     |
-|---------------------|
 | **classifyEiNrInh** |
+|--------------------:|
 | **0**               |
 | **341**             |
 | **683**             |
@@ -57,9 +43,8 @@ used in the [classify](classify "wikilink") function to classify a
 
 *Table inh_4K, nr of rows = 4*
 
-|       |
-|-------|
 | NrInh |
+|------:|
 | 550   |
 | 1025  |
 | 300   |

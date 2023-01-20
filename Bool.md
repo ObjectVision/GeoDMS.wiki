@@ -31,7 +31,7 @@ bool(*a*) results in a **boolean (True or False)** [[item|tree item]] converted 
 </pre>
 
 | A(float32) | B(string)   | **boolA** | **boolB** |
-|------------|-------------|-----------|-----------|
+|-----------:|-------------|-----------|-----------|
 | 0          | 'Hello'     | **False** | **False** |
 | 1          | 'Test'      | **True**  | **True**  |
 | 1000000    | null        | **True**  | **False** |

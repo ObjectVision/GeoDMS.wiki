@@ -41,7 +41,7 @@ data item or unit with Numeric, uint2, uint4, bool or string value type
 </pre>
 
 | A(float32) | B(string)   | **float32A** | **float32B** |
-|------------|-------------|--------------|--------------|
+|-----------:|-------------|-------------:|-------------:|
 | 0          | 'Hello'     | **0**        | **null**     |
 | 1          | 'Test'      | **1**        | **null**     |
 | 1000000    | null        | **1000000**  | **null**     |

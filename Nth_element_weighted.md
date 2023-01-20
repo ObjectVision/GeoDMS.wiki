@@ -46,7 +46,7 @@
 </pre>
 
 | City/Ranking | City/NrInhabitants | City/Region_rel |
-|--------------|--------------------|-----------------|
+|-------------:|-------------------:|----------------:|
 | 1            | 550                | 0               |
 | 3            | 525                | 1               |
 | 6            | 300                | 2               |
@@ -57,29 +57,13 @@
 
 *domain City, nr of rows = 7*
 
-<table>
-<tbody>
-<tr class="odd">
-<td><p><strong>nth_element_weighted_NrInhRegion</strong></p></td>
-</tr>
-<tr class="even">
-<td><p><strong>1</strong></p></td>
-</tr>
-<tr class="odd">
-<td><p><strong>3</strong></p></td>
-</tr>
-<tr class="even">
-<td><p><strong>null (6 in versions before 7.022)<br />
-</strong></p></td>
-</tr>
-<tr class="odd">
-<td><p><strong>null</strong></p></td>
-</tr>
-<tr class="even">
-<td><p><strong>null</strong></p></td>
-</tr>
-</tbody>
-</table>
+|**nth_element_weighted_NrInhRegion** |
+|------------------------------------:|
+|**1**                                |
+|**3**                                |
+|**null (6 in versions before 7.022)**|
+|**null**                             |
+|**null**                             |
 
 *domain Region, nr of rows = 5*
 

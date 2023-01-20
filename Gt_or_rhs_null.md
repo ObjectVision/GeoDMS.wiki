@@ -31,7 +31,7 @@ attribute&lt;bool&gt; AgtB(CDomain) := <B>gt_or_rhs_null(</B>A, B<B>)</B>;
 </pre>
 
 | A    | B    | **AgtB**  |
-|------|------|-----------|
+|-----:|-----:|-----------|
 | 0    | 0    | **False** |
 | 1    | 2    | **False** |
 | 2.5  | 2.5  | **False** |

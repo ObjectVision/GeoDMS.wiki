@@ -34,7 +34,7 @@ This way of calculating the variance is different from e.g. the ms Excel VAR fun
 </pre>
 
 | City/NrInhabitants | City/Region_rel |
-|--------------------|-----------------|
+|-------------------:|----------------:|
 | 550                | 0               |
 | 525                | 1               |
 | 300                | 2               |
@@ -47,7 +47,7 @@ This way of calculating the variance is different from e.g. the ms Excel VAR fun
 
 
 | **varNrInhRegion** |
-|--------------------|
+|-------------------:|
 | **0**              |
 | **156.25**         |
 | **0**              |

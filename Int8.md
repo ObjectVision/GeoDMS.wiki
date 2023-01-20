@@ -41,7 +41,7 @@ int8(*a*) results in a **8 bits(1 byte) signed integer** [[item|tree item]] conv
 </pre>
 
 | A(float32) | B(string)   | **int8A**| **int8B** |
-|------------|-------------|----------|-----------|
+|-----------:|-------------|---------:|----------:|
 | 0          | 'Hello'     | **0**    | **null**  |
 | 1          | 'Test'      | **1**    | **null**  |
 | 1000000    | null        | **null** | **null**  |

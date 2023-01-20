@@ -36,7 +36,7 @@ The [[value type]] of the resulting [[data item]] is float32 or float64.
 </pre>
 
 | City/NrInhabitants | City/avgDailyTemperature | City/Region_rel |
-|--------------------|--------------------------|-----------------|
+|-------------------:|-------------------------:|----------------:|
 | 550                | 12                       | 0               |
 | 525                | 11                       | 1               |
 | 300                | null                     | 2               |
@@ -48,7 +48,7 @@ The [[value type]] of the resulting [[data item]] is float32 or float64.
 *domain City, nr of rows = 7*
 
 | **covNrInhabitantsTempRegion** |
-|--------------------------------|
+|-------------------------------:|
 | **0**                          |
 | **0**                          |
 | **null**                       |

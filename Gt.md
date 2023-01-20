@@ -32,7 +32,7 @@ Data items with Numeric, string or bool [[value type]]
 </pre>
 
 | A    | B    | **AgeB**  |
-|------|------|-----------|
+|-----:|-----:|-----------|
 | 0    | 0    | **False** |
 | 1    | 2    | **False** |
 | 2.5  | 2.5  | **False** |

@@ -35,7 +35,7 @@ attribute&lt;City&gt; max_index_NrInhRegion (Region) := <B>max_index(</B>City/Nr
 </pre>
 
 | City/NrInhabitants | City/Region_rel |
-|--------------------|-----------------|
+|-------------------:|----------------:|
 | 550                | 0               |
 | 525                | 1               |
 | 300                | 2               |
@@ -47,7 +47,7 @@ attribute&lt;City&gt; max_index_NrInhRegion (Region) := <B>max_index(</B>City/Nr
 *domain City, nr of rows = 7*
 
 | **max_index_NrInhRegion** |
-|---------------------------|
+|--------------------------:|
 | **0**                     |
 | **1**                     |
 | **2**                     |

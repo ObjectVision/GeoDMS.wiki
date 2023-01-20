@@ -37,7 +37,7 @@ attribute&lt;string&gt; minCityNameRegion (Region) := <B>min(</B>City/CityNa
 </pre>
 
 | City/NrInhabitants | City/CityName | City/Region_rel |
-|--------------------|---------------|-----------------|
+|-------------------:|---------------|----------------:|
 | 550                | Amsterdam     | 0               |
 | 525                | Rotterdam     | 1               |
 | 300                | Utrecht       | 2               |
@@ -49,7 +49,7 @@ attribute&lt;string&gt; minCityNameRegion (Region) := <B>min(</B>City/CityNa
 *domain City, nr of rows = 7*
 
 | **minNrInhRegion** | **minCityNameRegion** |
-|--------------------|-----------------------|
+|-------------------:|-----------------------|
 | **550**            | **Amsterdam**         |
 | **500**            | **DenHaag**           |
 | **300**            | **Utrecht**           |

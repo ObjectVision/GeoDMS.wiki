@@ -28,7 +28,7 @@ attribute&lt;uint32&gt; meanNrInhRegion (Region) := <B>mean(</B>City/NrInhabitan
 </pre>
 
 | City/NrInhabitants | City/Region_rel |
-|--------------------|-----------------|
+|-------------------:|----------------:|
 | 550                | 0               |
 | 525                | 1               |
 | 300                | 2               |

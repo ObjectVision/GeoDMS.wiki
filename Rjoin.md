@@ -1,92 +1,59 @@
-*[Relational functions](Relational_functions "wikilink") rjoin*
+*[[Relational functions]] rjoin*
 
 ## syntax
 
--   rjoin(*foreign_key*, *primary_key*, *values*)
+- rjoin(*foreign_key*, *primary_key*, *values*)
 
 ## definition
 
-rjoin(*foreign_key*, *primary_key*, *values*) results in an
-[attribute](attribute "wikilink") with the **values of
-[argument](argument "wikilink") *values* for the [domain
-unit](domain_unit "wikilink") of [argument](argument "wikilink")
-*foreign_key***.
+rjoin(*foreign_key*, *primary_key*, *values*) results in an [[attribute]] with the <B>values of [[argument]] *values* for the [[domain unit]] of argument *foreign_key*</B>.
 
-The resulting [data item](data_item "wikilink") has the same [values
-unit](values_unit "wikilink") as the *values*
-[argument](argument "wikilink") and the same [domain
-unit](domain_unit "wikilink") as the *foreign_key*
-[argument](argument "wikilink").
+The resulting [[data item]] has the same [[values unit]] as the *values* argument and the same domain unit as the *foreign_key* argument.
 
 ## description
 
-The rjoin function is advised if an attribute is available to relate
-domain (e.g. a region code), not being a
-[relation](relation "wikilink") in [GeoDMS](GeoDMS "wikilink") terms.
+The rjoin function is advised if an attribute is available to relate domain (e.g. a region code), not being a [[relation]] in GeoDMS terms. If such a relation is available, use the faster [[lookup]] function.
 
-If a [relation](relation "wikilink") is available, use the faster
-[lookup](lookup "wikilink") function.
+A rjoin function is rewritten to a [[rlookup]] function (to create a relation) and a lookup function (to use the relation), see the example.
 
-A rjoin function is rewritten to a [rlookup](rlookup "wikilink")
-function (to create a [relation](relation "wikilink")) and a
-[lookup](lookup "wikilink") function (to use the
-[relation](relation "wikilink")), see the example.
-
-We advise that the *primary_key* [argument](argument "wikilink") can be
-used as [primary key](https://en.wikipedia.org/wiki/Primary_key) for the
-[domain unit](domain_unit "wikilink") of this
-[argument](argument "wikilink"). If multiple instances of this
-[argument](argument "wikilink") occur, the resulting value will be
-based on the first [index number](index_numbers "wikilink") found.
+We advise that the *primary_key* argument can be used as [primary key](https://en.wikipedia.org/wiki/Primary_key) for the domain unit of this argument. If multiple instances of this argument occur, the resulting value will be based on the first [[index number|index numbers]] found.
 
 ## applies to
 
--   *foreign_key*: an [attribute](attribute "wikilink") which can serve
-    as [primary key](https://en.wikipedia.org/wiki/Primary_key) for the
-    [domain](domain_unit "wikilink") of the *primary_key*
-    [argument](argument "wikilink"), e.g. a region code.
--   *primary_key*: an [attribute](attribute "wikilink") which can serve
-    as [primary key](https://en.wikipedia.org/wiki/Primary_key) for it's
-    own [domain](domain_unit "wikilink") and with the the same [values
-    unit](values_unit "wikilink") as the *foreign_key*
-    [attribute](attribute "wikilink").
--   *values*: [attribute](attribute "wikilink") with the requested
-    values to be looked up.
+- *foreign_key*: an attribute which can serve as primary key for the domain unit of the *primary_key* argument, e.g. a region code.
+- *primary_key*: an attribute which can serve as primary key for it's own domain unit and with the same values unit as the *foreign_key* attribute.
+- *values*: attribute with the requested values to be looked up.
 
 ## conditions
 
-1.  The [values unit](values_unit "wikilink") of the
-    [arguments](argument "wikilink") *foreign_key* and *primary_key*
-    must match.
-2.  The [domain](domain_unit "wikilink") of
-    [arguments](argument "wikilink") *primary_key* and *values* must
-    match.
+1. The values unit of the arguments *foreign_key* and *primary_key* must match.
+2. The domain unit of the arguments *primary_key* and *values* must match.
 
 ## example
 
-[`attribute`](attribute "wikilink")<degrees>` rjoinTemperature (City) := `**`rjoin`**`(City/RegionCode, Region/RegionCode, Region/Temperature);`
+<pre>
+attribute&lt;degrees&gt; rjoinTemperature (City) := <B>rjoin(</B>City/RegionCode, Region/RegionCode, Region/Temperature<B>)</B>;
 
-This is rewritten within the [GeoDMS](GeoDMS "wikilink") to:
+This is rewritten within the GeoDMS to:
 
-[`attribute`](attribute "wikilink")<Region>`  Region_rel  (City) := rlookup(City/RegionCode, Region/RegionCode)`
-[`attribute`](attribute "wikilink")<degrees>` Temperature (City) := Region/Temperature[Region_rel];`
+attribute&lt;Region&gt;  Region_rel  (City) := rlookup(City/RegionCode, Region/RegionCode)
+attribute&lt;degrees&gt; Temperature (City) := Region/Temperature[Region_rel];;
+</pre>
 
-|                 |          |                      |
-|-----------------|----------|----------------------|
-| City/RegionCode |          | **rjoinTemperature** |
-| 100             | **12**   |                      |
-| 200             | **11**   |                      |
-| 300             | **null** |                      |
-| 200             | **11**   |                      |
-| 400             | **14**   |                      |
-| null            | **null** |                      |
-| 400             | **14**   |                      |
+| City/RegionCode |**rjoinTemperature**|
+|----------------:|-------------------:|
+| 100             | **12**             |
+| 200             | **11**             |
+| 300             | **null**           |
+| 200             | **11**             |
+| 400             | **14**             |
+| null            | **null**           |
+| 400             | **14**             |
 
 *domain City, nr of rows = 7*
 
-|                   |                    |
-|-------------------|--------------------|
 | Region/RegionCode | Region/Temperature |
+|------------------:|-------------------:|
 | 100               | 12                 |
 | 200               | 11                 |
 | 300               | null               |

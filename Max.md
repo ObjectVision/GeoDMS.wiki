@@ -36,7 +36,7 @@ attribute&lt;uint32&gt; maxCityNameRegion (Region) := <B>max(</B>City/CityNa
 </pre>
 
 | City/NrInhabitants | City/CityName | City/Region_rel |
-|--------------------|---------------|-----------------|
+|-------------------:|---------------|----------------:|
 | 550                | Amsterdam     | 0               |
 | 525                | Rotterdam     | 1               |
 | 300                | Utrecht       | 2               |
@@ -48,7 +48,7 @@ attribute&lt;uint32&gt; maxCityNameRegion (Region) := <B>max(</B>City/CityNa
 *domain City, nr of rows = 7*
 
 | **maxNrInhRegion** | **maxCityNameRegion** |
-|--------------------|-----------------------|
+|-------------------:|-----------------------|
 | **550**            | **Amsterdam**         |
 | **525**            | **Rotterdam**         |
 | **300**            | **Utrecht**           |
