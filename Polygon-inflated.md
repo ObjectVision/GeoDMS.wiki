@@ -65,3 +65,4 @@ attribute&lt;ipoint&gt; building_inflated_4HV75 (polygon, source/bld) := <B>
 ## see also
 
 - [[bg_buffer_multi_polygon]]
+- [[polygon deflated]]
