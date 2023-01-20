@@ -1,68 +1,36 @@
-*[Relational functions](Relational_functions "wikilink") overlay*
+*[[Relational functions]] overlay*
 
 ## syntax
 
--   overlay(*a*, *domainunit*, *container*)
--   overlay32(*a*, *domainunit*, *container*)
+- overlay(*a*, *domainunit*, *container*)
+- overlay32(*a*, *domainunit*, *container*)
 
 ## definition
 
-overlay(*a*, *domainunit*, *container*) results in a new uint16 [domain
-unit](domain_unit "wikilink"). overlay32(*a*, *domainunit*,
-*container*) results in a new uint32 [domain
-unit](domain_unit "wikilink")
+- overlay(*a*, *domainunit*, *container*) results in a new uint16 [[domain unit]]
+- overlay32(*a*, *domainunit*, *container*) results in a new uint32 domain unit
 
-The first [argument](argument "wikilink") *a* contains the names of the
-source [attributes](attribute "wikilink"). These
-[attributes](attribute "wikilink") need to be configured in the
-[container](container "wikilink") [argument](argument "wikilink") .
-Argument *domainunit* is the [domain unit](domain_unit "wikilink") of
-the source and the resulting [attributes](attribute "wikilink").
+The first [[argument]] *a* contains the names of the source [[attribute]]. These attributes need to be configured in the [[container]] argument. 
+Argument *domainunit* is the domain unit of the source and the resulting attributes.
 
 The overlay(32) functions results in the following subitems:
 
--   a [subitem](subitem "wikilink") UnionData is generated for this
-    [domain unit](domain_unit "wikilink"), containing different [index
-    numbers](index_numbers "wikilink") of this [domain
-    unit](domain_unit "wikilink") for each unique combinations of the
-    occurring values in the source [attributes](attribute "wikilink").
--   [subitems](subitem "wikilink") for each name of the source
-    [attributes](attribute "wikilink") from the argument *a*. These
-    subitems contain [relations](relation "wikilink") to the
-    [domain](domain "wikilink") of the
-    [attributes](attribute "wikilink") need configured in the
-    [container](container "wikilink") [argument](argument "wikilink").
+- a [[subitem]] UnionData is generated for this domain unit, containing different [[index numbers]] of this domain unit for each unique combinations of the occurring values in the source attributes.
+- subitems for each name of the source attributes from the argument *a*. These subitems contain [[relations|relation]] to the domain unit of the attributes need configured in the [[container]] argument.
 
 ## description
 
-The overlay(32) function is for example used to create unique regions in
-the [discrete allocation](Discrete_Allocation "wikilink") function. In
-the [GeoDMS](GeoDMS "wikilink") the [unique](unique "wikilink")
-function is used to find the unique values of one
-[attributes](attribute "wikilink"), the overlay(32) function can be
-used for multiple [attributes](attribute "wikilink").
+The overlay(32) function is for example used to create unique regions in the [[discrete allocation]] function. In the GeoDMS the [[unique]] function is used to find the unique values of one [[attribute]], the [[overlay32]] function can be used for multiple attributes.
 
 ## applies to
 
--   [attribute](attribute "wikilink") *a* with string [value
-    type](value_type "wikilink")
--   [domain unit](domain_unit "wikilink") *domainunit* with [value
-    type](value_type "wikilink") from group CanBeDomainUnit
--   [container](container "wikilink") *container* with as subitems the
-    [attributes](attribute "wikilink") to be overlayed. For each entry
-    in the [argument](argument "wikilink") *a* an
-    [attribute](attribute "wikilink") with the same name need to be
-    configured with a uint8 or unit16 [value
-    type](value_type "wikilink") and with *domainunit*
-    [argument](argument "wikilink") as their [domain
-    units](domain_unit "wikilink").
+- attribute *a* with string [[value type]]
+- domain unit *domainunit* with value type from group CanBeDomainUnit
+- container *container* with as subitems the attributes to be overlayed. For each entry in the argument *a* an attribute with the same name need to be configured with a uint8 or unit16 value type and with *domainunit* argument as their domain units.
 
 ## conditions
 
-The [domain unit](domain_unit "wikilink") of all
-[attributes](attribute "wikilink") to be overlayed need to match.
-[Null](null "wikilink") values are not allowed in the source
-[attributes](attribute "wikilink").
+The domain unit of all attributes to be overlayed need to match. [[Null]] values are not allowed in the source attributes.
 
 ## since version
 
@@ -70,16 +38,18 @@ The [domain unit](domain_unit "wikilink") of all
 
 ## example
 
-[`unit`](unit "wikilink")<uint8>` OverlayRegios: nrofrows = 2`
-`{`
-`   `[`attribute`](attribute "wikilink")<string>` names: ['NoordZuid', 'OostWest'];`
-`}`
-[`container`](container "wikilink")` OverlayGrids`
-`{`
-`   `[`attribute`](attribute "wikilink")<uint8>` NoordZuid (GridDomain): `[`StorageName`](StorageName "wikilink")` = "%projdir%/data/overlayNZ.asc";`
-`   `[`attribute`](attribute "wikilink")<uint8>` OostWest  (GridDomain): `[`StorageName`](StorageName "wikilink")` = "%projdir%/data/overlayOW.asc";`
-`}`
-[`unit`](unit "wikilink")<uint16>` NoordZuidOostWest := `**`overlay`**`(OverlayRegios/names, GridDomain, OverlayGrids);`
+<pre>
+unit&lt;uint8&gt; OverlayRegios: nrofrows = 2
+{
+   attribute&lt;string&gt; names: ['NoordZuid', 'OostWest'];
+}
+container OverlayGrids
+{
+  attribute&lt;uint8&gt; NoordZuid (GridDomain): StorageName = "%projdir%/data/overlayNZ.asc";
+  attribute&lt;uint8&gt; OostWest  (GridDomain): StorageName = "%projdir%/data/overlayOW.asc";
+}
+unit&lt;uint16&gt; NoordZuidOostWest := overlay(OverlayRegios/names, GridDomain, OverlayGrids);
+</pre>
 
 |     |
 |-----|
@@ -120,5 +90,4 @@ The [domain unit](domain_unit "wikilink") of all
 
 ## see also
 
-full configuration example: [Overlay versus
-Combine_data](Overlay_versus_Combine_data "wikilink")
+- full configuration example: [[Overlay versus combine_data]]
