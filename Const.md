@@ -35,7 +35,7 @@ attribute&lt;string&gt; stringAtt (ADomain) := <B>const(</B>'const', ADomain, st
 </pre>
 
 | **Uint8Att** | **stringAtt** |
-|-------------:|--------------:|
+|-------------:|---------------|
 | **1**        | **'const**'   |
 | **1**        | **'const**'   |
 | **1**        | **'const**'   |
