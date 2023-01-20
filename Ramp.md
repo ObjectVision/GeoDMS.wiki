@@ -1,24 +1,18 @@
-*[Rescale functions](Rescale_functions "wikilink") ramp*
+*[[Rescale functions]] ramp*
 
 ## syntax
 
--   ramp(*startvalue*, *endvalue*, *domainunit*)
+- ramp(*startvalue*, *endvalue*, *domain unit*)
 
 ## definition
 
-ramp(*startvalue*, *endvalue*, *domainunit*) **ramps values**, starting
-with the *startvalue* [argument](argument "wikilink") and ending with
-the *endvalue* [argument](argument "wikilink").
+ramp(*startvalue*, *endvalue*, *domainunit*) **ramps values**, starting with the *startvalue* [[argument]] and ending with the *endvalue* argument.
 
-The number of values is defined by the
-[cardinality](cardinality "wikilink") of the
-[*domainunit*](domain_unit "wikilink")
-[argument](argument "wikilink").
+The number of values is defined by the [[cardinality]] of the *[[domain unit]]* argument.
 
 ## applies to
 
-unit [*domainunit*](domain_unit "wikilink") with [value
-type](value_type "wikilink") from group CanBeDomainUnit
+unit *domain unit* with [[value type]] from group CanBeDomainUnit
 
 ## since version
 
@@ -26,11 +20,12 @@ type](value_type "wikilink") from group CanBeDomainUnit
 
 ## example
 
-`attribute`<uint32>` ramped (City) := `**`ramp`**`(0, 70, City);`
+<pre>
+attribute&lt;uint32&gt; ramped (City) := <B>ramp(</B>0, 70, City<B>)</B>;
+</pre>
 
-|            |
-|------------|
 | **ramped** |
+|-----------:|
 | **0**      |
 | **11**     |
 | **23**     |
@@ -43,4 +38,4 @@ type](value_type "wikilink") from group CanBeDomainUnit
 
 ## see also
 
--   [ramp_open](ramp_open "wikilink")
+- [[ramp_open]]
