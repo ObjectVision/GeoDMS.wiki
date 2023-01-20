@@ -2,11 +2,11 @@
 
 ## syntax
 
-- area(*feature attribute*, *valuesunit*)
+- area(*polygon_data_item*, *valuesunit*)
 
 ## definition
 
-area(*feature attribute*, *valuesunit*) calculates the **surface** of the feature attribute [[argument]].
+area(*polygon_data_item*, *valuesunit*) calculates the **surface** of the polygon_data_item [[argument]].
 
 The resulting [[values unit]] is configured as second argument.
 
@@ -18,7 +18,7 @@ The order of points in a sequence needs to be clockwise for exterior bounds and 
 
 ## applies to
 
-- [[polygon]] [[feature attribute]] with fpoint or dpoint [[value type]] and [[composition type|composition]] polygon.
+- [[polygon]] [[polygon_data_item]] with fpoint or dpoint [[value type]] and [[composition type|composition]] polygon.
 
 ## conditions
 
@@ -27,7 +27,7 @@ The [[metric]] of the [[values unit]] argument must match with the square of the
 ## example
 
 <pre>
-attribute<m2> surface (district) := <B>area(</B>district/geometry, m2<B>);</B>
+attribute&lt;m2&gt; surface (district) := <B>area(</B>district/geometry, m2<B>);</B>
 </pre>
 
 | district/geometry       | **surface** |
