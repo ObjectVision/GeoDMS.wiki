@@ -12,7 +12,7 @@ In the Dutch [RD coordinate system](https://nl.wikipedia.org/wiki/Rijksdriehoeks
 
 ## applies to
 
-data item *polygon_data_item* with fpoint or dpoint [[value type]] and [[composition|composition type]] polygon
+data item *polygon_data_item* with fpoint or dpoint [[value type]] and [[composition type|composition]] polygon
 
 ## example
 
