@@ -25,7 +25,7 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 -   [[polygon deflated]] - *decreases each polygon*
 -   [[polygon_connectivity]] - *domain unit with the connected polygons*
 -   [[sub (difference)]] - *a cutout of a polygon in another polygon*
--   [[mul (overlap)|mul_(overlap)]] - the *overlap of two arrays of polygons*
+-   [[mul (overlap)]] - the *overlap of two arrays of polygons*
 -   [[add (union)|add_(union)]] - *the element by element union of two polygons*
 -   [[union_polygon (dissolve)]] - *remove lines of adjacent polygons*
 -   [[partitioned_union_polygon (dissolve by attribute)]] -  *remove lines of adjacent polygons, grouped by a relation*
