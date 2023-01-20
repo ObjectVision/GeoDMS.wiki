@@ -6,7 +6,7 @@
 
 ## definition
 
-*True:* the logical value **true** defined for boolean [[data items|data item]].
+*True:* the logical value **true** defined for boolean [[data items|data item]]
 
 ## applies to
 
