@@ -51,7 +51,6 @@ container OverlayGrids
 unit&lt;uint16&gt; NoordZuidOostWest := <B>overlay(</B>OverlayRegios/names, GridDomain, OverlayGrids<B>)</B>;
 </pre>
 
-|-|-|
 |0|0|
 |0|0|
 |1|1|
