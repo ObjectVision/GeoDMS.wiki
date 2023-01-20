@@ -8,7 +8,7 @@
 ## definition
 
 - scalesum(*proxy*, *a*) **disaggregates** the values of [[parameter]] *a*, according to the distribution of the *proxy* [[attribute]]. The function results in a new attribute with the [[values unit]] of [[argument]] *a* and the [[domain unit] of argument *proxy*.
-- scalesum(*proxy*, *relation*, *a*) disaggregates the values of attribute *a*, according to the distribution of the *proxy* attribute, grouped by [[relation]]. The function results in a new attribute with the values unit of argument *a* and the domain unit of arguments *proxy* and *relation*.
+- scalesum(*proxy*, *relation*, *a*) **disaggregates** the values of attribute *a*, according to the distribution of the *proxy* attribute, grouped by [[relation]]. The function results in a new attribute with the values unit of argument *a* and the domain unit of arguments *proxy* and *relation*.
 
 ## description
 
