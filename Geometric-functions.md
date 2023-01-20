@@ -19,7 +19,7 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 -   [[lower_bound]] - *the lowest X and Y values of the points in each polygon*
 -   [[upper_bound]] - *the highest X and Y values of the points in each polygon*
 -   [[center_bound]] - *the center X and Y values of the points in each polygon*
--   [[overlay_polygon (intersect)|overlay_polygon_(intersect)]] - *domain unit with the intersecting part of each polygon*
+-   [[overlay_polygon (intersect)]] - *domain unit with the intersecting part of each polygon*
 -   [[split_polygon]] - *domain unit with all single polygons*
 -   [[polygon inflated]] - *increases each polygon*
 -   [[polygon deflated]] - *decreases each polygon*
