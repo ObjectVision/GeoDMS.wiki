@@ -2,29 +2,20 @@
 
 ## syntax
 
--   ramp_open_rgb(*startvalue*, *uptovalue*, *domainunit*)
+- ramp_open_rgb(*startvalue*, *uptovalue*, *domainunit*)
 
 ## definition
 
-ramp_open_rgb(*startvalue*, *uptovalue*, *domainunit*) **ramps rgb
-values**, starting with the *startvalue*
-[argument](argument "wikilink") up to the *uptovalue*
-[argument](argument "wikilink").
+ramp_open_rgb(*startvalue*, *uptovalue*, *domainunit*) **ramps rgb values**, starting with the *startvalue* [[argument]] up to the *uptovalue* argument.
 
-The *uptovalue* [argument](argument "wikilink") itself is not part of
-the resulting [attribute](attribute "wikilink").
+The *uptovalue* argument itself is not part of the resulting [[attribute]].
 
-The number of values is defined by the
-[cardinality](cardinality "wikilink") of the
-[domainunit](domain_unit "wikilink") [argument](argument "wikilink").
+The number of values is defined by the [[cardinality]] of the [[domain unit]] argument.
 
 ## applies to
 
--   [parameters](parameter "wikilink") *startvalue* and *uptovalue*
-    with [value type](value_type "wikilink") uint32 (often configured
-    with the [rgb](rgb "wikilink") function)
--   unit *domainunit* with [value type](value_type "wikilink") from
-    group CanBeDomainUnit
+- [[parameters|parameter]] *startvalue* and *uptovalue* with [[value type]] uint32 (often configured with the [[rgb]]
+- unit *domainunit* with value type from group CanBeDomainUnit
 
 ## since version
 
@@ -32,11 +23,12 @@ The number of values is defined by the
 
 ## example
 
-[`attribute`](attribute "wikilink")<uint32>` BrushColor (City) := `**`ramp_open_rgb`**`(rgb(255,255,0), rgb(0,255,0), City);`
+<pre>
+attribute&lt;uint32&gt; BrushColor (City) := <B>ramp_open_rgb(</B>rgb(255,255,0), rgb(0,255,0), City<B>)</B>;
+</pre>
 
-|                      |
-|----------------------|
 | **BrushColor**       |
+|----------------------|
 | **rgb(255, 255, 0)** |
 | **rgb(218, 255, 0)** |
 | **rgb(182, 255, 0)** |
@@ -49,5 +41,5 @@ The number of values is defined by the
 
 ## see also
 
--   [ramp_open](ramp_open "wikilink")
--   [ramp_rgb](ramp_rgb "wikilink")
+- [[ramp_open]]
+- [[ramp_rgb]]
