@@ -20,4 +20,4 @@ parameter&lt;bool&gt; paramTrue := <B>True</B>;
 
 ## see also
 
-[[False]]
+[[false]]
