@@ -7,7 +7,7 @@
 
 ## definition
 
-- scalesum(*proxy*, *a*) **disaggregates** the values of [[parameter]] *a*, according to the distribution of the *proxy* [[attribute]]. The function results in a new attribute with the [[values unit]] of [[argument]] *a* and the [[domain unit] of argument *proxy*.
+- scalesum(*proxy*, *a*) **disaggregates** the values of [[parameter]] *a*, according to the distribution of the *proxy* [[attribute]]. The function results in a new attribute with the [[values unit]] of [[argument]] *a* and the [[domain unit]] of argument *proxy*.
 - scalesum(*proxy*, *relation*, *a*) **disaggregates** the values of attribute *a*, according to the distribution of the *proxy* attribute, grouped by [[relation]]. The function results in a new attribute with the values unit of argument *a* and the domain unit of arguments *proxy* and *relation*.
 
 ## description
@@ -34,7 +34,7 @@ To avoid loosing parts of the quantity, check that for each partition the total 
 
 2. attribute&lt;uint32&gt;  ssum_NrInh_per_region (CityDomain) := 
    uint32(
-      <B>scalesum(<B>
+      <B>scalesum(</B>
           City/Area
          ,City/Region_rel &lt;span style="color:#008800"&gt; // relation from city to region 
          ,float32(Region/NrInhabitants)
