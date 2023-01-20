@@ -1,4 +1,4 @@
-Rescale [[functions|operators and functions]] are used to scale [[data items|data_item]] to new distributions.
+Rescale [[functions|operators and functions]] are used to scale [[data items|data item]] to new distributions.
 
 -   [[rescale]] - *rescales the distribution of an attribute, between a minimum and a maximum value*
 -   [[scalesum]] - *disaggregates the values of a [[parameter]] according to the distribution of a proxy [[attribute]]*
