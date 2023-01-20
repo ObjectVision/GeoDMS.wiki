@@ -89,4 +89,4 @@ unit&lt;uint16&gt; NoordZuidOostWest := <B>overlay(</B>OverlayRegios/names, Grid
 
 ## see also
 
-- full configuration example: [[overlay versus combine_data]]
+- full configuration example: [[Overlay versus Combine data]]
