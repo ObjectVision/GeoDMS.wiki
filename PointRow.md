@@ -1,4 +1,4 @@
-*[[Geometric functions] PointRow*
+*[[Geometric functions]] PointRow*
 
 ## syntax
 
