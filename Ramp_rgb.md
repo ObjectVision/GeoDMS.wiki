@@ -26,7 +26,7 @@ attribute&lt;uint32&gt; BrushColor (City) := <B>ramp_rgb(</B>rgb(0,255,0), rgb(0
 </pre>
 
 | **BrushColor**        |
-|----------------------:|
+|-----------------------|
 | **rgb( 0, 255, 0)**   |
 | **rgb( 0, 212, 42)**  |
 | **rgb( 0, 170, 85)**  |
