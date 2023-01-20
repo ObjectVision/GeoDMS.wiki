@@ -18,7 +18,7 @@ The order of points in a sequence needs to be clockwise for exterior bounds and 
 
 ## applies to
 
-- [[polygon]] *polygon_data_item* with fpoint or dpoint [[value type]] and [[composition type|composition]] polygon.
+- [[data item]] *polygon_data_item* with fpoint or dpoint [[value type]] and [[composition type|composition]] polygon.
 
 ## conditions
 
