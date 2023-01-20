@@ -38,6 +38,14 @@ unit&lt;float32&gt;  eur;
 attribute&lt;eur&gt; TransportCosts (ADomain) := <B>merge(</B>TransportOption, eur, car, public, bike<B>)</B>;
 </pre>
 
+Transport<BR>Option|car(eur),<BR>sequencenr: 0|public(eur),<BR>sequencenr: 1|bike(eur),<BR>sequencenr: 2|**Transport Costs**|
+|-----------------:|-------------------------:|----------------------------:|--------------------------:|------------------:|
+|0                 |18                        |15                           |12                         |**18**             |
+|2                 |28                        |25                           |22                         |**22**             |
+|1                 |38                        |35                           |32                         |**35**             |
+|null              |48                        |45                           |42                         |**null**           |
+|1                 |58                        |55                           |52                         |**55**             |
+
 <table>
 <tbody>
 <tr class="odd">
