@@ -28,15 +28,15 @@ To avoid loosing parts of the quantity, check that for each partition the total 
 <pre>
 1. attribute &lt;float32&gt; ssum_NrInh (CityDomain) := 
    <B>scalesum(</B>
-      City/Area &lt;span style="color:#008800"&gt; // proxy variable for distribution 
-     ,550f       &lt;span style="color:#008800"&gt;// amount to be distributed 
+      City/Area  <I>// proxy variable for distribution</I> 
+     ,550f       <I>// amount to be distributed</I> 
    <B>)</B>;
 
 2. attribute&lt;uint32&gt;  ssum_NrInh_per_region (CityDomain) := 
    uint32(
       <B>scalesum(</B>
           City/Area
-         ,City/Region_rel &lt;span style="color:#008800"&gt; // relation from city to region 
+         ,City/Region_rel  <I>// relation from city to region</I> 
          ,float32(Region/NrInhabitants)
       <B>)</B>
    );
