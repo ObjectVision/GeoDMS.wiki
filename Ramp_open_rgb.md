@@ -1,4 +1,4 @@
-*[Rescale functions](Rescale_functions "wikilink") ramp_open_rgb*
+*[[Rescale functions]] ramp_open_rgb*
 
 ## syntax
 
