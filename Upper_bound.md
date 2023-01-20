@@ -6,7 +6,7 @@
 
 ## definition
 
-upper_bound(*polygon_data_item*) results in a [[point]] [[data item]] with the **middle X and Y value** of the points in the *polygon_data_item*.
+upper_bound(*polygon_data_item*) results in a [[point]] [[data item]] with the **highest X and Y value** of the points in the *polygon_data_item*.
 
 In the Dutch [RD coordinate system](https://nl.wikipedia.org/wiki/Rijksdriehoekscoördinaten), the upper_bound is the top right coordinate.
 
