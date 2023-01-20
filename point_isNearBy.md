@@ -1,4 +1,4 @@
-* [[Geometric functions]] point_is_NearBy*
+*[[Geometric functions]] point_is_NearBy*
 
 ## syntax
 - point_isNearby(a, b, margin)
