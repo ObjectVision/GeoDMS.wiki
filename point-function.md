@@ -42,7 +42,7 @@ If this setting is configured, the order in all point functions of the configura
 
 ## example
 <pre>
-attribute<fpoint> pointXY (ADomain) := <B>point(</B>*Ycoord*, *Xcoord*, *fpoint* <B>)</B>;
+attribute<fpoint> pointXY (ADomain) := <B>point(</B>Ycoord, Xcoord, fpoint<B>)</B>;
 </pre>
 
 | Ycoord | Xcoord | **pointXY**          |
