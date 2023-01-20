@@ -10,7 +10,7 @@ center_bound(*polygon_data_item*) results in a [[point]] [[data item]] with the 
 
 ## applies to
 
-data item *polygon_data_item* with fpoint or dpoint [[value type]] and [[composition|composition type]] polygon
+data item *polygon_data_item* with fpoint or dpoint [[value type]] and [[composition type|composition]] polygon
 
 ## example
 
