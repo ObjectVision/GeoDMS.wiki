@@ -4,11 +4,11 @@
 
 ## syntax
 
-- bg_buffer_point(*feature attribute*, *size*, *nr_angles*)
+- bg_buffer_point(*point_data_item*, *size*, *nr_angles*)
 
 ## definition
 
-bg_buffer_point(*feature attribute*, *size*, *nr_angles*) results in a <B>[[polygon]] [[data item]] with buffer circles around each point</B> in the *feature attribute*. The resulting data item has the same [[domain unit]] as the *feature attribute*.
+bg_buffer_point(*point_data_item*, *size*, *nr_angles*) results in a <B>[[polygon]] [[data item]] with buffer circles around each point</B> in the *point_data_item*. The resulting data item has the same [[domain unit]] as the *point_data_item*.
 
 The *size* argument indicates the buffer circle size.
 
@@ -19,7 +19,7 @@ library, more specifically, the [buffer](https://www.boost.org/doc/libs/1_80_0/l
 
 ## applies to
 
-- [[data item]] *feature attribute* with a point [[value type]]
+- [[data item]] *point_data_item* with a point [[value type]]
 - [[parameter]] *size* with a [[float64]] value type
 - parameter *nr_angles* with a [[uint8]] value type
 
