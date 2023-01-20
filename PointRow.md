@@ -1,36 +1,33 @@
-*[Geometric functions](Geometric_functions "wikilink") PointRow*
+*[[Geometric functions] PointRow*
 
 ## syntax
 
--   PointRow(*point_dataitem*)
+- PointRow(*point data item*)
 
 ## definition
 
-PointRow(*point_dataitem*) results in a [data
-item](data_item "wikilink") with the **row numbers** of the
-*point_dataitem* [point](point "wikilink") [data
-item](data_item "wikilink").
+PointRow(*point data item*) results in a [[data item]] with the **row numbers** of the *point data item* [[point]] data item.
 
 ## applies to
 
-[point](point "wikilink") [data item](data_item "wikilink")
-*point_dataitem* with a Point [value type](value_type "wikilink")
+data item *point data item* with a Point [[value type]]
 
 ## example
 
-[`attribute`](attribute "wikilink")<float32>` PointRowXY (ADomain) := `**`PointRow`**`(pointXY);`
+<pre>
+attribute&lt;float32&gt; PointRowXY (ADomain) := <B>PointRow(</B>pointXY<B>)</B>;
+</pre>
 
-|                  |            |                |
-|------------------|------------|----------------|
-| pointXY          |            | **PointRowXY** |
-| {401331, 115135} | **401331** |                |
-| {399476, 111803} | **399476** |                |
-| {399289, 114903} | **399289** |                |
-| {401729, 111353} | **401729** |                |
-| {398696, 111741} | **398696** |                |
+| pointXY          | **PointRowXY** |
+|------------------|----------------|
+| {401331, 115135} | **401331**     |
+| {399476, 111803} | **399476**     |
+| {399289, 114903} | **399289**     |
+| {401729, 111353} | **401729**     |
+| {398696, 111741} | **398696**     |
 
 *ADomain, nr of rows = 5*
 
 ## see also
 
--   [PointCol](PointCol "wikilink")
+- [[PointCol]]
