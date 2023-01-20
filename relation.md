@@ -1,10 +1,10 @@
-An index attribute, a.k.a. relation or relational attribute, is an [[attribute]] containing as values the [ordinal numbers](wikipedia:Ordinal_number "wikilink") of the elements of another domain. It thereby defines a mapping from each element of the domain for which it is an attribute to that other [[domain unit]]. The following picture illustrates this:
+A relation or relational attribute is an [[attribute]] containing as values the [ordinal numbers](wikipedia:Ordinal_number "wikilink") of the elements of another domain. It thereby defines a mapping from each element of the domain for which it is an attribute to that other [[domain unit]]. The following picture illustrates this:
 
 [[images/Relation_small.gif]]
 
 A relation has the source domain as domain unit and the related/target domain as [[values unit]]. It's a mapping from the source towards the elated/target domain.
 
-Synonyms in use for relation: [[partitioning]], relational attribute;
+Synonyms in use for relation: [[partitioning]], [[index attribute]], relational attribute;
 
 ## naming convention
 
