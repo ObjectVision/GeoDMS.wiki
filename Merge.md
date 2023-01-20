@@ -46,66 +46,8 @@ Transport<BR>Option|car(eur),<BR>sequencenr: 0|public(eur),<BR>sequencenr: 1|bik
 |null              |48                        |45                           |42                         |**null**           |
 |1                 |58                        |55                           |52                         |**55**             |
 
-<table>
-<tbody>
-<tr class="odd">
-<td><p>Transport<br />
-Option</p></td>
-<td><p>car(eur),<br />
-sequencenr: 0</p></td>
-<td><p>public(eur),<br />
-sequencenr: 1</p></td>
-<td><p>bike(eur),<br />
-sequencenr: 2</p></td>
-<td></td>
-<td><p><strong>Transport<br />
-Costs</strong></p></td>
-</tr>
-<tr class="even">
-<td><p>0</p></td>
-<td><p>18</p></td>
-<td><p>15</p></td>
-<td><p>12</p></td>
-<td><p><strong>18</strong></p></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td><p>2</p></td>
-<td><p>28</p></td>
-<td><p>25</p></td>
-<td><p>22</p></td>
-<td><p><strong>22</strong></p></td>
-<td></td>
-</tr>
-<tr class="even">
-<td><p>1</p></td>
-<td><p>38</p></td>
-<td><p>35</p></td>
-<td><p>32</p></td>
-<td><p><strong>35</strong></p></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td><p>null</p></td>
-<td><p>48</p></td>
-<td><p>45</p></td>
-<td><p>42</p></td>
-<td><p><strong>null</strong></p></td>
-<td></td>
-</tr>
-<tr class="even">
-<td><p>1</p></td>
-<td><p>58</p></td>
-<td><p>55</p></td>
-<td><p>52</p></td>
-<td><p><strong>55</strong></p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-
 *ADomain, nr of rows = 5*
 
 ## See Also
 
-- [[Raster merge]]
+- [[Raster_merge]]
