@@ -14,7 +14,7 @@ The number of values is defined by the [[cardinality]] of the [[domain unit]] ar
 
 ## applies to
 
-- [[parameters|parameter]] *startvalue* and *uptovalue* with [[value type]] uint32 (often configured with the [[rgb]]
+- [[parameters|parameter]] *startvalue* and *uptovalue* with [[value type]] uint32 (often configured with the [[rgb]] function)
 - unit *domainunit* with value type from group CanBeDomainUnit
 
 ## since version
