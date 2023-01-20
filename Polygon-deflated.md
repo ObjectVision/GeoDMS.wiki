@@ -53,7 +53,7 @@ attribute&lt;ipoint&gt; building_deflated_i_8D75 (polygon, source/bld) := <
 // deflates using a diagonal kernel (diamond shaped).</I>
 
 attribute&lt;ipoint&gt; building_deflated_i_16D75 (polygon, source/bld) := <B>polygon_d16D(</B>bld/border, 75<B>)</B>;
-<I> // deflates building borders with 75 units in the coordinate system
+<I>// deflates building borders with 75 units in the coordinate system
 // angles are rounded off with 16 points per angle.
 // deflates using a diagonal kernel (diamond shaped).</I>
 
