@@ -34,7 +34,7 @@ If this setting is configured, the order in all point functions of the configura
    - int32 data items for ipoint units;
    - float32 data items for fpoint units;
    - float64 data items for dpoint units.
-2. The domain units of the *column*, *row* and resulting data items must match.
+2. The [[domain units|domain unit]] of the *column*, *row* and resulting data items must match.
 
 ## since version
 
