@@ -61,6 +61,7 @@ attribute&lt;ipoint&gt; building_deflated_4HV75(polygon, source/bld) := <B>p
 <I>// deflates building borders with 75 units in the coordinate system
 // angles are rounded off with 4 points per angle
 // deflates using a horizonal-vertical kernel (square shaped).`</I>
+</pre>
 
 ## see also
 - [[bg_buffer_multi_polygon]]
