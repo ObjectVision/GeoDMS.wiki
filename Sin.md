@@ -27,7 +27,7 @@ attribute&lt;float64&gt; Angle_rad    (ADomain) := Angle * pi() / 180.0;
 attribute&lt;float64&gt; sinAngle_rad (ADomain) := <B>sin(</B>Angle_rad<B>)</B>;
 </pre>
 
-| Angle(Â°) | Angle_rad(rad) |**sinAngle_radA**|
+| Angle(°)  | Angle_rad(rad) |**sinAngle_radA**|
 |---------- |----------------|-----------------|
 | 0         | 0              | **0**           |
 | 30        | 0.52           | **0.5**         |
