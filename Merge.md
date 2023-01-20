@@ -1,56 +1,42 @@
-*[Relational functions](Relational_functions "wikilink") merge*
+*[[Relational functions]] merge*
 
 ## syntax
 
--   merge(*option*,*valuesunit*, *option1values*, .. , *optionnvalues*)
+- merge(*option*,*valuesunit*, *option1values*, .. , *optionnvalues*)
 
 ## definition
 
-merge(*option*, *valuesunit*, *option1values*, .. , *optionnvalues*)
-results in a [data item](data_item "wikilink") with the
-[domain](domain_unit "wikilink") of [data
-items](data_item "wikilink"):
+merge(*option*, *valuesunit*, *option1values*, .. , *optionnvalues*) results in a [[data item]] with the [[domain unit]] of data items:
 
--   *option*, *option1values*, .. , *optionnvalues* and as
--   *[valuesunit](values_unit "wikilink")* the second
-    [argument](argument "wikilink"): *valuesunit*.
+- *option*, *option1values*, .. , *optionnvalues* and as
+- *[[valuesunit]]* the second [[argument]]: *valuesunit*.
 
 The resulting values are the one of the values of the set:
 *option1values*, .. , *optionnvalues*.
 
-The first [argument](argument "wikilink") (option) indicates from which
-*optionvalue* [attribute](attribute "wikilink") the values are
-selected. So an option of 0 means the values are selected from the
-option1values attribute and an option of 2 means they are selected from
-the option3values [attribute](attribute "wikilink").
+The first argument (*option*) indicates from which *optionvalue* [[attribute]] the values are selected. So an option of 0 means the values are selected from the option1values attribute and an option of 2 means they are selected from the option3values attribute.
 
 ## applies to
 
--   [data items](data_item "wikilink") with Numeric or value types
+- [[data items|data item]] with Numeric or value types
 
 ## conditions
 
-1.  option [attribute](attribute "wikilink") with uint8 [value
-    type](value_type "wikilink")
-2.  [domain units](domain_unit "wikilink") of all [data
-    items](data_item "wikilink") must match or be
-    [void](void "wikilink").
+1.  option attribute with uint8 [[value type]] 
+2.  domain units of all data items must match or be [[void]].
 3.  all *optionvalues* arguments must have matching:
-    -   [value type](value_type "wikilink")
-    -   [metric](metric "wikilink")
-
-## See Also
-
-[Raster merge](Raster_merge "wikilink")
+    - value type
+    - [[metric]]
 
 ## since version
 
 7.184
 
 ## example
-
-[`unit`](unit "wikilink")<float32>` eur;`
-[`attribute`](attribute "wikilink")<eur>` TransportCosts (ADomain) := `**`merge`**`(TransportOption, eur, car, public, bike);`
+<pre>
+unit&lt;float32&gt;  eur;
+attribute&lt;eur&gt; TransportCosts (ADomain) := <B>merge(</B>TransportOption, eur, car, public, bike<B>)</B>;
+</pre>
 
 <table>
 <tbody>
@@ -111,3 +97,7 @@ Costs</strong></p></td>
 </table>
 
 *ADomain, nr of rows = 5*
+
+## See Also
+
+- [[Raster merge]]
