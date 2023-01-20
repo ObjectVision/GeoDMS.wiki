@@ -2,6 +2,8 @@ A feature [[attribute]] is a an attribute referring to a [[geographic|geography]
 
 Feature attributes are in use for [[vector data]], referring to [[point]], [[arc]] or [[polygon]] geometries.
 
+Although the concept feature attribute contains the word attribute, it can also be used for [[parameters|parameter]]. 
+
 For feature attributes it is advised to use the name: [[geometry]]. If another name is used, the feature attribute need to be configured for the vector [[domain unit]] with the following syntax:
 
 <pre>
