@@ -1,8 +1,0 @@
-This page describes how to run gui unit tests and how to implement new
-gui unit tests.
-
-| test |     |     | test |
-|------|-----|-----|------|
-|      |     |     |      |
-| test |     |     |      |
-|      |     |     |      |

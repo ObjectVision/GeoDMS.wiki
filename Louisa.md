@@ -1,1 +1,0 @@
-[<File:EuClueScanner.jpg>](File:EuClueScanner.jpg "wikilink")
