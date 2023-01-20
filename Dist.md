@@ -1,52 +1,43 @@
-*[Geometric functions](Geometric_functions "wikilink") dist(ance)*
+*[[Geometric functions]] dist(ance)*
 
 ## syntax
 
--   dist(*destination*, *origin*)
+- dist(*destination*, *origin*)
 
 ## definition
 
-dist(*destination*, *origin*) calculates the **distance between *origin*
-and *destination* points** of the same [domain
-unit](domain_unit "wikilink").
+dist(*destination*, *origin*) calculates the **distance between *origin* and *destination* points** of the same [[domain unit]].
 
-The resulting [data item](data_item "wikilink") has a float32 [value
-type](value_type "wikilink") without [metric](metric "wikilink"). Use
-the [value](value "wikilink") function to convert the result to the
-requested [values unit](values_unit "wikilink").
+The resulting [[data item]] has a float32 [[value type]] without [[metric]]. Use the [[value]] function to convert the result to the requested [[values unit]].
 
 ## description
 
-Use the [sqrdist](sqrdist "wikilink") function if only the distance
-order is relevant as the [sqrdist](sqrdist "wikilink") calculates
-faster.
+Use the [[sqrdist]] function if only the distance order is relevant as the sqrdist function calculates faster.
 
 ## applies to
 
--   *destination* and *origin* are [data items](data_item "wikilink")
-    with Point [value type](value_type "wikilink")
+- *destination* and *origin* are [[data items|data item]] with Point value type
 
 ## conditions
 
-The [values unit](values_unit "wikilink") and [domain
-unit](domain_unit "wikilink") of the *destination* and *origin*
-[arguments](argument "wikilink") must match.
+The values unit and domain unit of the *destination* and *origin* [[arguments|argument]] must match.
 
 ## example
 
-[`attribute`](attribute "wikilink")<meter>` distOD (ADomain) := value(`**`dist`**`(destination, origin), meter);`
+<pre>
+attribute&lt;meter&gt; distOD (ADomain) := value(<B>dist(</B>destination, origin<B>)</B>, meter);
+</pre>
 
-|                  |                  |           |            |
-|------------------|------------------|-----------|------------|
-| destination      | origin           |           | **distOD** |
-| {401331, 115135} | {401331, 115135} | **0**     |            |
-| {399501, 111793} | {399476, 111803} | **26.9**  |            |
-| {399339, 114883} | {399289, 114903} | **53.9**  |            |
-| {401804, 111323} | {401729, 111353} | **80.8**  |            |
-| {398796, 111701} | {398696, 111741} | **107.7** |            |
+| destination      | origin           | **distOD** |
+|------------------|------------------|------------|
+| {401331, 115135} | {401331, 115135} |  **0**     |
+| {399501, 111793} | {399476, 111803} |  **26.9**  |
+| {399339, 114883} | {399289, 114903} |  **53.9**  |
+| {401804, 111323} | {401729, 111353} |  **80.8**  |
+| {398796, 111701} | {398696, 111741} |  **107.7** |
 
 *ADomain, nr of rows = 5*
 
 ## see also
 
--   [sqrdist](sqrdist "wikilink")
+- [[sqrdist]]
