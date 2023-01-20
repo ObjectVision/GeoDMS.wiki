@@ -35,7 +35,7 @@ combine_data can only be used to combine two indices
 When 3 (or more ) indices need to be combined, chain them:
 
 - unit<uint32>   BC               := combine_unit(B,  C);
-- unit<uint32>   ABC              := combine_unit(A, BC); `
+- unit<uint32>   ABC              := combine_unit(A, BC);
 - attribute<ABC> ABC_rel (domain) := combine_data(ABC, domain/A_rel, combine_data(BC, domain/B_rel, domain/C_rel));
 
 ## example
