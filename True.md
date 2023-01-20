@@ -16,7 +16,7 @@ data item with bool [[value type]]
 
 <pre>
 parameter&lt;bool&gt; paramTrue := <B>True</B>;
-<pre>
+</pre>
 
 ## see also
 
