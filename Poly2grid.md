@@ -59,4 +59,4 @@ attribute&lt;source/district&gt; DistrictGrid (gridunit/gridcel_10m) :=
 
 ## see also
 
-- example [[Polygon_to_grid]]
+- example [[Polygon to grid]]
