@@ -1,8 +1,8 @@
-*[Constant functions](Constant_functions "wikilink") pi*
+*[[Constant functions]] pi*
 
 ## syntax
 
--   pi()
+- pi()
 
 ## definition
 
@@ -10,11 +10,12 @@ pi() results in a float64 value: **pi (3.14159…)**.
 
 ## applies to
 
-[data item](data_item "wikilink") with float64 [value
-type](value_type "wikilink")
+[[data item]] with float64 [[value type]]
 
 ## example
 
-[`parameter`](parameter "wikilink")<float64>` paramPi := `**`pi`**`();`
+<pre>
+parameter&lt;float64&gt; paramPi := <B>pi()</B>;
+</pre>
 
 result: paramPi = 3.14159...
