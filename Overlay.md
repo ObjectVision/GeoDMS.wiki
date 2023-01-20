@@ -77,8 +77,8 @@ unit&lt;uint16&gt; NoordZuidOostWest := <B>overlay(</B>OverlayRegios/names, Grid
 
 *NoordZuidOostWest/UnionData:*
 
-| | | | | |
-|-|-|-|-|-|
+|     |     |     |     |     |
+|-----|-----|-----|-----|-----|
 |**0**|**0**|**0**|**2**|**2**|
 |**0**|**0**|**0**|**2**|**2**|
 |**1**|**1**|**1**|**3**|**3**|
@@ -89,4 +89,4 @@ unit&lt;uint16&gt; NoordZuidOostWest := <B>overlay(</B>OverlayRegios/names, Grid
 
 ## see also
 
-- full configuration example: [[Overlay versus combine_data]]
+- full configuration example: [[overlay versus combine_data]]
