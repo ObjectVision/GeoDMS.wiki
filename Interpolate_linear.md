@@ -1,4 +1,4 @@
-*[[Rescale function]] interpolate_linear*
+*[[Rescale functions]] interpolate_linear*
 
 ## syntax
 
