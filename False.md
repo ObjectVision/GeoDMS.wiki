@@ -1,22 +1,22 @@
-*[Constant functions](Constant_functions "wikilink") false*
+*[[Constant functions]] false*
 
 ## syntax
 
--   *false*
+- *false*
 
 ## definition
 
-*True:* the logical value **false** defined for boolean [data
-items](data_item "wikilink").
+*True:* the logical value **false** defined for boolean [[data items|data item]].
 
 ## applies to
 
-[data item](data_item "wikilink") with bool [value
-type](value_type "wikilink")
+data item with bool [[value type]]
 
 ## example
 
-[`parameter`](parameter "wikilink")<bool>` paramTrue := `*`True`*`;`
+<pre>
+parameter<bool> paramTrue := <B>False<B>;
+</pre>
 
 ## see also
 
