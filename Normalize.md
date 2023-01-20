@@ -27,7 +27,7 @@ attribute&lt;float32&gt; normalize_NrInh (City) := <B>normalize(</B>City/NrInhab
 </pre>
 
 | City/NrInhabitants | **normalize_nrInh** |
-|--------------------|---------------------|
+|-------------------:|--------------------:|
 | 550                |           **1.13**  |
 | 525                |           **0.96**  |
 | 300                |           **-0.48** |
