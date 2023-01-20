@@ -51,6 +51,8 @@ container OverlayGrids
 unit&lt;uint16&gt; NoordZuidOostWest := <B>overlay(</B>OverlayRegios/names, GridDomain, OverlayGrids<B>)</B>;
 </pre>
 
+*NoordZuid*
+
 | | | | | |
 |-|-|-|-|-|
 |0|0|0|0|0|
@@ -63,27 +65,25 @@ unit&lt;uint16&gt; NoordZuidOostWest := <B>overlay(</B>OverlayRegios/names, Grid
 
 *OostWest:*
 
-|     |
-|-----|
-|     |
-|     |
-| 0   |
-| 0   |
-| 0   |
-| 0   |
+| | | | | |
+|-|-|-|-|-|
+|0|0|0|1|1|
+|0|0|0|1|1|
+|0|0|0|1|1|
+|0|0|0|1|1|
+|0|0|0|1|1|
 
 *GridDomain, nr of rows = 5, nr of cols = 5*
 
 *NoordZuidOostWest/UnionData:*
 
-|       |
-|-------|
-|       |
-|       |
-| **0** |
-| **1** |
-| **1** |
-| **1** |
+| | | | | |
+|-|-|-|-|-|
+|**0**|**0**|**0**|**2**|**2**|
+|**0**|**0**|**0**|**2**|**2**|
+|**1**|**1**|**1**|**3**|**3**|
+|**1**|**1**|**1**|**3**|**3**|
+|**1**|**1**|**1**|**3**|**3**|
 
 *GridDomain, nr of rows = 5, nr of cols = 5*
 
