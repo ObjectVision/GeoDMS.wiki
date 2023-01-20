@@ -2,7 +2,7 @@
 
 ## syntax
 
-- area(*feauture attribute*, *valuesunit*)
+- area(*feature attribute*, *valuesunit*)
 
 ## definition
 
