@@ -43,7 +43,7 @@ The bg_buffer_multi_polygon does not always work correctly with holes and lakes 
 attribute&lt;fpoint&gt; polygon_buffer (arcset) := <B>bg_buffer_multi_polygon(</B>polyset/geometry, 10.0, 16b<B>)</B>;
 </pre>
 
-more examples of buffer functions can be found here: [Buffer processing](Buffer_processing_example)
+more examples of buffer functions can be found here: [[Buffer processing|Buffer processing example]]
 
 ## see also
 
