@@ -10,8 +10,8 @@ arc2segm(*arc_polygon_dataitem*) **divides** an [[arc]] or [[polygon]] [[data it
 
 The function results in a new [[domain unit]] with two [[subitems|subitem]]:
 
-1.  point: a [[point]] data item with the first point of each segment;
-2.  nextpoint: a point data item with the last point of each segment.
+1. point: a [[point]] data item with the first point of each segment;
+2. nextpoint: a point data item with the last point of each segment.
 
 ## description
 
@@ -24,7 +24,7 @@ data item *arc_polygon_dataitem* with fpoint or dpoint [[value type]] and [[comp
 ## example
 
 <pre>
-unit<uint32> segments := <B>arc2segm(</B>road/geometry<B>)</B>;
+unit&lt;uint32&gt; segments := <B>arc2segm(</B>road/geometry<B>)</B>;
 </pre>
 
 | road/geometry                                         |
