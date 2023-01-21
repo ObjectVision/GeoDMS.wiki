@@ -27,66 +27,11 @@ If you want to calculate the [perimeter](wikipedia:Perimeter "wikilink"), use a 
 <pre>
 attribute<meter> road_length (Road) := <B>arc_length(</B>road/geometry, meter<B>)</B>;
 </pre>
+
 |road/geometry                                       |road_length|
 |----------------------------------------------------|----------:|
 |{2 {399246, 112631}{398599, 111866}}                |1001.92    |
 |{3 {398599, 111866}{399495, 111924} {401801,111524}}|3238.31    |
 |{2 {401529, 114921}{398584, 114823}                 |2946.63    |
 
-<table class="wikitable" border="1">
-<tr class="c434">
-<td valign="top">
-
-road/geometry
-
-</td>
-<td class="c433" rowspan="4" valign="top">
-
- 
-
-</td>
-<td valign="top">
-
-<strong>road_length</strong>
-
-</td>
-</tr>
-<tr class="c437">
-<td valign="top">
-
-{2 {399246, 112631}{398599, 111866}}
-
-</td>
-<td style="text-align: right;" valign="top">
-
-<strong>1001.92</strong>
-
-</td>
-</tr>
-<tr class="c438">
-<td valign="top">
-
-{3 {398599, 111866}{399495, 111924} {401801,111524}}
-
-</td>
-<td style="text-align: right;" valign="top">
-
-<strong>3238.31</strong>
-
-</td>
-</tr>
-<tr class="c439">
-<td valign="top">
-
-{2 {401529, 114921}{398584, 114823}}
-
-</td>
-<td style="text-align: right;" valign="top">
-
-<strong>2946.63</strong>
-
-</td>
-</tr>
-</table>
-
-<em>domain Road, nr of rows = 3</em>
+*domain Road, nr of rows = 3*
