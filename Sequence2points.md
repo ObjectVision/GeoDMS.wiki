@@ -21,7 +21,7 @@ data item *arc_polygon_data_item* with fpoint or dpoint [[value type]] and compo
 ## example
 
 <pre>
-unit<uint32> RoadPointSet := sequence2points(road/geometry);`
+unit&lt;uint32&gt; RoadPointSet := sequence2points(road/geometry);
 </pre>
 
 | road/geometry                                        |
