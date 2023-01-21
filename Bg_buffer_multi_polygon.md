@@ -18,7 +18,7 @@ The *bg_* prefix of the function name indicates that the implementation of opera
 
 ## description
 
-The bg_buffer_multi_polygon function can be used as alternative for the [[polygon_inflated] and [[polygon_deflated]] functions. The
+The bg_buffer_multi_polygon function can be used as alternative for the [[polygon_inflated]] and [[polygon_deflated]] functions. The
 bg_buffer_multi_polygon is much faster, but for complex polygons it might be less accurate.
 
 - Use a positive *size* argument to increase polygons (outer rings including islands are increased, inner rings (lakes) are decreased).
