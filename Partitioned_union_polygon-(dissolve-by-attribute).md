@@ -1,4 +1,4 @@
-*[Geometric functions](Geometric_functions "wikilink") partitioned_union_polygon (dissolve by attribute)*
+*[[Geometric functions]] partitioned_union_polygon (dissolve by attribute)*
 
 [[images/Union_polygon_part_w320.png]]
 
