@@ -27,6 +27,11 @@ If you want to calculate the [perimeter](wikipedia:Perimeter "wikilink"), use a 
 <pre>
 attribute<meter> road_length (Road) := <B>arc_length(</B>road/geometry, meter<B>)</B>;
 </pre>
+|road/geometry                                       |road_length|
+|----------------------------------------------------|----------:|
+|{2 {399246, 112631}{398599, 111866}}                |1001.92    |
+|{3 {398599, 111866}{399495, 111924} {401801,111524}}|3238.31    |
+|{2 {401529, 114921}{398584, 114823}                 |2946.63    |
 
 <table class="wikitable" border="1">
 <tr class="c434">
