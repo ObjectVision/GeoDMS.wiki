@@ -36,15 +36,12 @@ They both have the following [[arguments|argument]]:
 ## applies to
 
 - data item *point* with a point value type
-- data item *SequenceNr* with as [values
-    unit](values_unit "wikilink") the [domain](domain_unit "wikilink")
-    of the resulting arcs/polygons.
--   [data item](data_item "wikilink") *ordinal* with uint32 [value
-    type](value_type "wikilink")
+- data item *SequenceNr* with as [[values unit]] the domain unit of the resulting arcs/polygons.
+- data item *ordinal* with uint32 value type
 
 ## conditions
 
-The [domain units](domain_unit "wikilink") of all arguments must match.
+The domain units of all arguments must match.
 
 ## since version
 
@@ -52,11 +49,12 @@ The [domain units](domain_unit "wikilink") of all arguments must match.
 
 ## example
 
-[`attribute`](attribute "wikilink")<fpoint>` roadgeometry (road, arc) := `**`points2sequence`**`(point, SequenceNr, ordinal);`
+<pre>
+attribute&lt;fpoint&gt; geometry (road, arc) := <B>points2sequence(</B>point, SequenceNr, ordinal<B>)</B>;
+</pre>
 
-|                  |            |         |
-|------------------|------------|---------|
 | point            | SequenceNr | Ordinal |
+|------------------|-----------:|--------:|
 | {399246, 112631} | 0          | 0       |
 | {398599, 111866} | 0          | 1       |
 | {398599, 111866} | 1          | 0       |
@@ -67,9 +65,8 @@ The [domain units](domain_unit "wikilink") of all arguments must match.
 
 *domain RoadPointSet, nr of rows = 7*
 
-|                                                          |
-|----------------------------------------------------------|
 | **roadgeometry**                                         |
+|----------------------------------------------------------|
 | **{2 {399246, 112631}{398599, 111866}}**                 |
 | **{3 {398599, 111866}{399495, 111924} {401801,111524}}** |
 | **{2 {401529, 114921}{398584, 114823}}**                 |
@@ -78,4 +75,4 @@ The [domain units](domain_unit "wikilink") of all arguments must match.
 
 ## see also
 
--   [sequence2points](sequence2points "wikilink")
+- [[sequence2points]]
