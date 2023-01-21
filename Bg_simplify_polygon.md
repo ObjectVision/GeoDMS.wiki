@@ -31,4 +31,4 @@ This function may result in losing the adjacency of polygons and in overlapping 
 ## example
 <pre>
 attribute&lt;fpoint&gt; geometry_simplified (polygon, city) := <B>bg_simplify_polygon(</B>city/geometry, 10.0<B>)</B>;
-<pre>
+</pre>
