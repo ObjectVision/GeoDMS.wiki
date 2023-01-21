@@ -8,7 +8,7 @@
 
 ## description
 
-partitioned_union_polygon(*polygon_data_item*, partioning) results in an attribute with all polygons from *polygon_data_item*, grouped by the [[argument]] [[relation]]*.
+partitioned_union_polygon(*polygon_data_item*, partioning) results in an attribute with all polygons from *polygon_data_item*, grouped by the [[argument]] *[[relation]]*.
 
 Lines between adjacent polygons within each group are removed.
 
