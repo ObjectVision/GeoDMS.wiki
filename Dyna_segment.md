@@ -66,4 +66,4 @@ unit&lt;uint32&gt; CalcSegment := <B>dyna_segment(</B>startpoint, endpoint,�
 | **{13762.4, 371365}** | **{13758.6, 371369}** | **3**          | **1**       |
 | **{13766.1, 371362}** | **{13762.4, 371365}** | **4**          | **0**       |
 
-*domain* *CalcSegment**, nr of rows = 9*
+*domain **CalcSegment**, nr of rows = 9*
