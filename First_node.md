@@ -1,20 +1,16 @@
-*[Network functions](Network_functions "wikilink") first node*
+*[[Network functions]] first node*
 
 ## syntax
 
--   first_node(*arc_polygon_dataitem*)
+- first_node(*arc_polygon_dataitem*)
 
 ## definition
 
-first_node(*arc_polygon_dataitem*) results in a
-[point](point "wikilink") [data item](data_item "wikilink") with the
-coordinates of the **first point of an arc or polygon** of
-[argument](argument "wikilink") *arc_polygon_dataitem*.
+first_node(*arc_polygon_dataitem*) results in a [[point]] [[data item]] with the coordinates of the **first point of an arc or polygon** of [[argument]] *arc_polygon_dataitem*.
 
 ## description
 
-Use the [arc2segm](arc2segm "wikilink") function to split an
-[arc](arc "wikilink") in [segments](segment "wikilink").
+Use the [[arc2segm]] function to split an [[arc]] in [[segments|segment]].
 
 ## applies to
 
