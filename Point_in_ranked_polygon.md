@@ -29,7 +29,9 @@ The *rank_data_item* argument is used to make an explicit choice for a polygon, 
 
 ## example
 
-attribute<district> district_rel (ADomain) := <B>point_in_ranked_polygon(</B>Adomain/point, district/geometry, district/rank<B>)</B>;
+<pre>
+attribute&lt;district&gt; district_rel (ADomain) := <B>point_in_ranked_polygon(</B>Adomain/point, district/geometry, district/rank<B>)</B>;
+</pre>
 
 | point            |**district_rel** |
 |------------------|----------------:|
