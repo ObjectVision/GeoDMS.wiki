@@ -42,4 +42,4 @@ attribute&lt;ipoint&gt; geometry (polygon, region): = <B>partitioned_union_
 
 ## see also
 
-- [union_polygon (dissolve)]]
+- [[union_polygon (dissolve)]]
