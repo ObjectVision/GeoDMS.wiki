@@ -52,5 +52,5 @@ attribute&lt;district&gt; district_rel (ADomain) := <B>point_in_polygon(</B>
 
 ## see also
 
-- [[point_in_ranked_polygon]
-- [[point_in_all_polygons]
+- [[point_in_ranked_polygon]]
+- [[point_in_all_polygons]]
