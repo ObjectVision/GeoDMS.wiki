@@ -40,7 +40,8 @@ The domain unit and [[values unit]] of the *startpoint* and *endpoint* [[argumen
 
 ## example
 <pre>
-uni&lt;uint32&gt; CalcPoint := <B>dyna_point(</B>startpoint, endpoint, 5f<B>)</B>;
+unit&lt;uint32&gt; CalcPoint := <B>dyna_point(</B>startpoint, endpoint, 5f<B>)</B>;
+</pre>
 
 | startpoint      | endpoint        |
 |-----------------|-----------------|
