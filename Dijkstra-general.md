@@ -11,7 +11,7 @@ destinations.
 
 ## dijkstra functions in the GeoDMS
 
-In the GeoDMS a [[family of functions](Dijkstra_functions]] is implemented using this algorithm to find the minimum impedance in a [network/graph](https://en.wikipedia.org/wiki/Graph_(abstract_data_type)).
+In the GeoDMS a [[family of functions|dijkstra_functions]] is implemented using this algorithm to find the minimum impedance in a [network/graph](https://en.wikipedia.org/wiki/Graph_(abstract_data_type)).
 
 These functions are used calculate shortest paths in directed/bidirectional graphs, OD matrices, multiple impedances, with or without filters.
 
