@@ -8,7 +8,7 @@
 
 ## definition
 
-bg_buffer_multi_point(*arc/polygon_data_item*, *size*, *nr_angles*) results in a multi [[[polygon]] [data item] with buffer circles around each coordinate in the *arc/polygon_data_item*. The resulting data item has the same [[domain unit]] as the *arc/polygon_data_item*.
+bg_buffer_multi_point(*arc/polygon_data_item*, *size*, *nr_angles*) results in a multi [[polygon]] [data item] with buffer circles around each coordinate in the *arc/polygon_data_item*. The resulting data item has the same [[domain unit]] as the *arc/polygon_data_item*.
 
 The *size* arguments indicates the buffer circle size.
 
@@ -32,6 +32,7 @@ function.
 
 <pre>
 attribute<fpoint> buffer_circles (polygon, district) := <B>bg_buffer_multi_point(</B>district/geometry, 10.0, 16b<B>)</B>;
+</pre>
 
 more examples of buffer functions can be found here: [[Buffer processing|buffer processing example]]
 
