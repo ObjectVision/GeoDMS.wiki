@@ -30,7 +30,7 @@ The *rank_data_item* argument is used to make an explicit choice for a polygon, 
 ## example
 
 <pre>
-attribute&lt;city&gt; city_rel (ADomain) := <B>point_in_ranked_polygon(</B>Adomain/point, city/geometry, district/rank<B>)</B>;
+attribute&lt;city&gt; city_rel (ADomain) := <B>point_in_ranked_polygon(</B>Adomain/point, city/geometry, city/rank<B>)</B>;
 </pre>
 
 | point            |**city_rel** |
