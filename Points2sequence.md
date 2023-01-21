@@ -65,7 +65,7 @@ attribute&lt;fpoint&gt; geometry (road, arc) := <B>points2sequence(</B>poin
 
 *domain RoadPointSet, nr of rows = 7*
 
-| **roadgeometry**                                         |
+| **geometry**                                         |
 |----------------------------------------------------------|
 | **{2 {399246, 112631}{398599, 111866}}**                 |
 | **{3 {398599, 111866}{399495, 111924} {401801,111524}}** |
