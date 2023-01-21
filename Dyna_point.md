@@ -66,4 +66,4 @@ unit&lt;uint32&gt; CalcPoint := <B>dyna_point(</B>startpoint, endpoint, 5f<
 | **{13762.4, 371365}** | **3**          | **1**       |
 | **{13766.1, 371362}** | **4**          | **0**       |
 
-*domain**CalcPoint**, nr of rows = 10*
+*domain **CalcPoint**, nr of rows = 10*
