@@ -1,62 +1,42 @@
-*[Geometric functions](Geometric_functions "wikilink") points2sequence*
+*[[Geometric functions]] points2sequence*
 
 ## syntax
 
--   points2sequence(*point*)
--   points2sequence(*point*, *SequenceNr*)
--   points2sequence(*point*, *SequenceNr*, *ordinal*)
--   points2sequence_p(*point*)
--   points2sequence_ps(*point*, *SequenceNr*)
--   points2sequence_pso(*point*, *SequenceNr*, *ordinal*)
--   points2sequence_po(*point*, *ordinal*)
+- points2sequence(*point*)
+- points2sequence(*point*, *SequenceNr*)
+- points2sequence(*point*, *SequenceNr*, *ordinal*)
+- points2sequence_p(*point*)
+- points2sequence_ps(*point*, *SequenceNr*)
+- points2sequence_pso(*point*, *SequenceNr*, *ordinal*)
+- points2sequence_po(*point*, *ordinal*)
 
 <!-- -->
 
--   points2polygon(*point*)
--   points2polygon(*point*, *SequenceNr*)
--   points2polygon(*point*, *SequenceNr*, *ordinal*)
--   points2polygon_p(*point*)
--   points2polygon_ps(*point*, *SequenceNr*)
--   points2polygon_pso(*point*, *SequenceNr*, *ordinal*)
--   points2polygon_po(*point*, *ordinal*)
+- points2polygon(*point*)
+- points2polygon(*point*, *SequenceNr*)
+- points2polygon(*point*, *SequenceNr*, *ordinal*)
+- points2polygon_p(*point*)
+- points2polygon_ps(*point*, *SequenceNr*)
+- points2polygon_pso(*point*, *SequenceNr*, *ordinal*)
+- points2polygon_po(*point*, *ordinal*)
 
 ## definition
 
--   points2sequence(*point*, *SequenceNr*, *ordinal*) and its variants
-    result in a [point](point "wikilink")
-    [attribute](attribute "wikilink") with
-    [composition](composition "wikilink") type arc or polygon.
--   points2polygon(*point*, *SequenceNr*, *ordinal*) and its variants
-    result in a new [point](point "wikilink")
-    [attribute](attribute "wikilink") with
-    [composition](composition "wikilink") type polygon:
+- points2sequence(*point*, *SequenceNr*, *ordinal*) and its variants result in a [[point]] [[attribute]] with [[composition type|composition]] arc or polygon.
+- points2polygon(*point*, *SequenceNr*, *ordinal*) and its variants result in a new point attribute with composition type polygon:
 
-Both function groups are used **to make
-[arcs](arc "wikilink")/[polygons](polygon "wikilink")**, based on a
-[data item](data_item "wikilink") with points, a
-[relation](relation "wikilink") from the point towards the
-[domain](domain_unit "wikilink") of the resulting arcs/polygons and a
-[data item](data_item "wikilink") indicating the order of the points in
-the resulting arcs/polygons.
+Both function groups are used **to make [[arcs|arc]] / [[polygons|polygon]]**, based on a [[data item]] with points, a [[relation]] from the point towards the [[domain unit]] of the resulting arcs/polygons and a data item indicating the order of the points in the resulting arcs/polygons.
 
-They both have the following [arguments](argument "wikilink"):
+They both have the following [[arguments|argument]]:
 
--   *point* = a [data item](data_item "wikilink") with the points for
-    the resulting arcs/polygons.
--   *SequenceNr* = an optional [relation](relation "wikilink") towards
-    the [domain](domain_unit "wikilink") of the resulting
-    arcs/polygons. If no *SequenceNr* is configured, the resulting [data
-    item](data_item "wikilink") with arc/polygons is a
-    [parameter](parameter "wikilink").
--   *ordinal* = an optional [data item](data_item "wikilink") with the
-    order of each point in the resulting arcs/polygons. If no ordinal is
-    specified, the configuration order is used.
+- *point* = a data item with the points for the resulting arcs/polygons.
+- *SequenceNr* = an optional relation towards the domain unit of the resulting arcs/polygons. If no *SequenceNr* is configured, the resulting data item with arc/polygons is a parameter.
+- *ordinal* = an optional data item with the order of each point in the resulting arcs/polygons. If no ordinal is specified, the configuration order is used.
 
 ## applies to
 
--   [data item](data_item "wikilink") *point* with a point [value
-    type](value_type "wikilink")
--   [data item](data_item "wikilink") *SequenceNr* with as [values
+- data item *point* with a point value type
+- data item *SequenceNr* with as [values
     unit](values_unit "wikilink") the [domain](domain_unit "wikilink")
     of the resulting arcs/polygons.
 -   [data item](data_item "wikilink") *ordinal* with uint32 [value
