@@ -1,69 +1,38 @@
-*[Network functions](Network_functions "wikilink") connect_eq*
+*[[Network functions]] connect_eq*
 
-[left](File:Connect_eq.png "wikilink")
+[[images/Connect_eq.png]]
 
 ## syntax
 
--   connect_eq(*arc_polygon_dataitem*, *arc_polygon_match_dataitem*,
-    *point_dataitem*, *point_match_dataitem*)
+- connect_eq(*arc_polygon_dataitem*, *arc_polygon_match_dataitem*, *point_dataitem*, *point_match_dataitem*)
 
 ## definition
 
-The connect_eq functions works in a similar way as the second variant of
-the **[connect](connect "wikilink")** function, with the extra
-condition that the values of the *arc_polygon_match_dataitem* **need to
-match** with the values of the *point_match_dataitem*.
+The connect_eq functions works in a similar way as the second variant of the **[[connect]]** function, with the extra condition that the values of the *arc_polygon_match_dataitem* **need to match** with the values of the *point_match_dataitem*.
 
 The figure shows an example of how this connect_eq function can be used.
 
-With the [connect](connect "wikilink") function the blue star location
-would be connected to the BRoad. But assume the actual address of the
-star location is AStreet. The connect_eq can be used to connect the blue
-star to the ARoad according to the blue dashed line.
+With the connect function the blue star location would be connected to the BRoad. But assume the actual address of the star location is AStreet. The connect_eq can be used to connect the blue star to the ARoad according to the blue dashed line.
 
 ## description
 
-The [ value type](_value_type "wikilink") of matching
-[arguments](argument "wikilink"): *arc_polygon_match_dataitem* and
-*point_match_dataitem* need to be uint32. This means street names (as in
-the example) first need to be converted to street [index
-numbers](index_numbers "wikilink"), see the example.
+The [[value type]] of matching [[arguments|argument]]: *arc_polygon_match_dataitem* and *point_match_dataitem* need to be uint32. This means street names (as in the example) first need to be converted to street [[index numbers]], see the example.
 
-Points with [null](null "wikilink") values for the
-*point_match_dataitem* will always be connected to the nearest road
-(even if the road has a [null](null "wikilink") value in the
-*arc_polygon_match_dataitem*).
+Points with [[null]] values for the *point_match_dataitem* will always be connected to the nearest road (even if the road has a null value in the *arc_polygon_match_dataitem*).
 
-To arcs/polygons with [null](null "wikilink") values for the
-*arc_polygon_match_dataitem*, no points will be connected (except for
-points that are nearest to these roads and have a
-[null](null "wikilink") value as *point_match_dataitem*).
+To arcs/polygons with null values for the *arc_polygon_match_dataitem*, no points will be connected (except for points that are nearest to these roads and have a null value as *point_match_dataitem*).
 
 ## applies to
 
--   [data item](data_item "wikilink") *arc_polygon_dataitem* with
-    [composition](composition "wikilink") type arc or polygon. Be
-    aware, if you connect points to polygons, always use a [split
-    polygon](split_polygon "wikilink") first of the polygon geometry to
-    get rid of the connection lines in polygons between islands and
-    lakes.
--   [data item](data_item "wikilink") *point_dataitem* with fpoint or
-    dpoint [value type](value_type "wikilink")
--   [data items](data_item "wikilink") *arc_polygon_match_dataitem* and
-    *point_match_dataitem* with uint32 [value
-    type](value_type "wikilink").
+- [[data item]] *arc_polygon_dataitem* with [[composition type|composition]] type arc or polygon. Be aware, if you connect points to polygons, always use a [[split polygon]] first of the polygon geometry to get rid of the connection lines in polygons between islands and lakes.
+- data item *point_dataitem* with fpoint or dpoint [[value type]]
+- data items *arc_polygon_match_dataitem* and *point_match_dataitem* with uint32 [[value type]].
 
 ## conditions
 
-1.  The [value type](value_type "wikilink") of the
-    *arc_polygon_dataitem* and *point_dataitem*
-    [arguments](argument "wikilink") must match.
-2.  The *arc_polygon_dataitem* and *arc_polygon_match_dataitem*
-    [arguments](argument "wikilink") need to have the same [domain
-    unit](domain_unit "wikilink")
-3.  The *point_dataitem* and *point_match_dataitem*
-    [arguments](argument "wikilink") need to have the same [domain
-    unit](domain_unit "wikilink")
+1. The value type of the *arc_polygon_dataitem* and *point_dataitem* [[arguments|argument]] must match.
+2. The *arc_polygon_dataitem* and *arc_polygon_match_dataitem* arguments need to have the same [[domain unit]].
+3. The *point_dataitem* and *point_match_dataitem* arguments need to have the same domain unit.
 
 ## since version
 
@@ -71,24 +40,26 @@ points that are nearest to these roads and have a
 
 ## example
 
-[`unit`](unit "wikilink")<uint32>` location : nrofrows = 5`
-`{`
-`   `[`attribute`](attribute "wikilink")<point_rd>` point      := src/location/point;`
-`   `[`attribute`](attribute "wikilink")<string>`   streetname : ['Astreet','CRoad','BStreet','DSquare','BStreet'];`
-`   `[`attribute`](attribute "wikilink")<street>`   street_rel := rlookup(streetname, street/values);`
-`} `
-[`unit`](unit "wikilink")<uint32>` road : nrofrows = 4`
-`{`
-`   `[`attribute`](attribute "wikilink")<point_rd>` line (arc) := src/road/line;`
-`   `[`attribute`](attribute "wikilink")<string>`   streetname : ['Astreet','BStreet','CRoad','DSquare'];`
-`   `[`attribute`](attribute "wikilink")<street>`   street_rel := rlookup(streetname, street/values);`
-`}`
-[`unit`](unit "wikilink")<uint32>` street := unique(roadarcs/street);`
+<pre>
+unit&lt;uint32> location : nrofrows = 5
+{
+   attribute&lt;point_rd&gt; point      := src/location/point;
+   attribute&lt;string&gt;   streetname : ['Astreet','CRoad','BStreet','DSquare','BStreet'];
+   attribute&lt;street&gt;   street_rel := rlookup(streetname, street/values);
+}
+unit&lt;uint32> road : nrofrows = 4
+{
+   attribute&lt;point_rd&gt; line (arc) := src/road/line;
+   attribute&lt;string&gt;   streetname : ['Astreet','BStreet','CRoad','DSquare'];
+   attribute&lt;street&gt;   street_rel := rlookup(streetname, street/values);
+}
+unit&lt;uint32&gt; street := unique(roadarcs/street);
 
-[`unit`](unit "wikilink")<uint32>` connect_eq := `**`connect_eq`**`(road/line, road/street_rel, location/point, location/street_rel); `
+unit&lt;uint32&gt; connect_eq := <B>connect_eq(</B>road/line, road/street_rel, location/point, location/street_rel<B>)</B>;
+</pre>
 
 ## see also
 
--   [connect](connect "wikilink")
--   [connect_ne](connect_ne "wikilink")
--   [connect_info](connect_info "wikilink")
+- [[connect]]
+- [[connect_ne]]
+- [[connect_info]]
