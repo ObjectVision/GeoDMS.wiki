@@ -24,7 +24,7 @@ To arcs/polygons with null values for the *arc_polygon_match_dataitem*, no point
 
 ## applies to
 
-- [[data item]] *arc_polygon_dataitem* with [[composition type|composition]] type arc or polygon. Be aware, if you connect points to polygons, always use a [[split polygon]] first of the polygon geometry to get rid of the connection lines in polygons between islands and lakes.
+- [[data item]] *arc_polygon_dataitem* with [[composition type|composition]] type arc or polygon. Be aware, if you connect points to polygons, always use a [[split_polygon]] first of the polygon geometry to get rid of the connection lines in polygons between islands and lakes.
 - data item *point_dataitem* with fpoint or dpoint [[value type]]
 - data items *arc_polygon_match_dataitem* and *point_match_dataitem* with uint32 [[value type]].
 
