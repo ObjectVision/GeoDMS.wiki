@@ -1,110 +1,66 @@
-*[Network functions](Network_functions "wikilink") connect*
+*[[Network functions]] connect*
 
-[left](File:Connect_w240.png "wikilink")
+[[images/Connect_w240.png]]
 
 ## syntax
 
-1.  connect(*point_dataitem_dest*, *point_dataitem_org*)
-2.  connect(*arc_polygon_dataitem*, *point_dataitem, \[optional\]
-    maxSqrDist*)
+1. connect(*point_dataitem_dest*, *point_dataitem_org*)
+2. connect(*arc_polygon_dataitem*, *point_dataitem, [optional]maxSqrDist*)
 
 ## definition
 
-The connect function **connects nearby geometries**. It has two
-variants:
+The connect function **connects nearby geometries**. It has two variants:
 
-1.  Both [arguments](argument "wikilink") are single
-    [point](point "wikilink") [data items](data_item "wikilink")
-    (syntax 1). This variant is used to find the nearest
-    *point_dataitem_dest* for each *point_dataitem_org*. The function
-    results in a [relation](relation "wikilink") for the [domain
-    unit](domain_unit "wikilink") of *point_dataitem_org* towards the
-    [domain](domain_unit "wikilink") of *point_geom_dest*.
-2.  The first [argument](argument "wikilink") is an
-    [arc](arc "wikilink") or [polygon](polygon "wikilink"), the second
-    [argument](argument "wikilink") is a [point](point "wikilink")
-    [data item](data_item "wikilink") (syntax 2). The points of
-    *point_dataitem* are connected to the nearest arc/polygon outline of
-    the *arc_polygon_dataitem*. Cut points are added as (intermediate)
-    points to the arc_polygon_dataitem The functions results in new
-    [domain unit](domain_unit "wikilink") with:
-    -   a UnionData [subitem](subitem "wikilink") containing a new
-        [geometry](geometry "wikilink"), combining the original
-        geometry of the *arc_polygon_dataitem* and the new connections
-        to the point_dataitem.
-    -   a nr_OrgEntity [subitem](subitem "wikilink") with a
-        [relation](relation "wikilink") to the domain of the
-        *arc_polygon_dataitem* ([null](null "wikilink") for the new
-        connections).
+1. Both [[arguments|argument]] are single [[point]] [[data items|data item]] (syntax 1). This variant is used to find the nearest     *point_dataitem_dest* for each *point_dataitem_org*. The function results in a [[relation]] for the [[domain unit]] of *point_dataitem_org* towards the
+ domain unit of *point_geom_dest*.
+2. The first argument is an [[arc]] or [[polygon]], the second argument is a point data item (syntax 2). The points of *point_dataitem* are connected to the nearest arc/polygon outline of the *arc_polygon_dataitem*. Cut points are added as (intermediate) points to the *arc_polygon_dataitem* The functions results in a new domain unit with:
+- a UnionData [[subitem]] containing a new [[geometry]], combining the original geometry of the *arc_polygon_dataitem* and the new connections to the *point_dataitem*.
+- a nr_OrgEntity subitem with a [[relation]] to the domain of the *arc_polygon_dataitem* ([[null]] for the new connections).
 
-Additionally, an optional maxSqrDist can be specified, with the squares
-of the maximum distance that each point of the 2nd argument is allowed
-to look around.
+Additionally, an optional maxSqrDist can be specified, with the squares of the maximum distance that each point of the 2nd argument is allowed to look around.
 
-The figure illustrates this second variant. The dark green houses
-represent the *point_dataitem*, the light green lines the
-*arc_polygon_dataitem*. The resulting UnionData
-[subitem](subitem "wikilink") of the connect function is presented with
-the blue lines.
+The figure illustrates this second variant. The dark green houses represent the *point_dataitem*, the light green lines the *arc_polygon_dataitem*. The resulting UnionData subitem of the connect function is presented with the blue lines.
 
 ## description
 
-The second variant is often used to build a
-[network](https://mathinsight.org/network_introduction) typology.
+The second variant is often used to build a [network](https://mathinsight.org/network_introduction) typology.
 
-If the distance in the precision of the [value
-type](value_type "wikilink") to the nearest point/arc/polygon is
-similar for multiple features, points are connected to the
-point/arc/polygon with the lowest [index
-number](index_numbers "wikilink").
+If the distance in the precision of the [[value type]] to the nearest point/arc/polygon is similar for multiple features, points are connected to the
+point/arc/polygon with the lowest [[index number|index numbers]].
 
-In both variants, the first [argument](argument "wikilink") should
-contain unique [geometries](geometry "wikilink"). Use the
-[unique](unique "wikilink") function to make a
-[domain](domain_unit "wikilink") with unique geometries.
+In both variants, the first argument should contain unique [[geometries|geometry]]. Use the [[unique]] function to make a domain unit with unique geometries.
 
-The [connect_info](connect_info "wikilink") function is used in the
-second variant to present information on the extra connections, e.g. the
-distance of each connection and the coordinates of the CutPoint on the
-connected arc/polygon.
+The [[connect_info]] function is used in the second variant to present information on the extra connections, e.g. the distance of each connection and the coordinates of the CutPoint on the connected arc/polygon.
 
 ## applies to
 
--   data items *point_dataitem_org*, *point_dataitem_dest*,
-    *arc_polygon_dataitem* and *point_dataitem* with fpoint or dpoint
-    [value type](value_type "wikilink")
--   data item *arc_polygon_dataitem* with
-    [composition](composition "wikilink") type arc or polygon. Be
-    aware, if you connect points to polygons, always use a [split
-    polygon](split_polygon "wikilink") first of the polygon geometry to
-    get rid of the connection lines in polygons between islands and
-    lakes.
+-   data items *point_dataitem_org*, *point_dataitem_dest*, *arc_polygon_dataitem* and *point_dataitem* with fpoint or dpoint value type
+-   data item *arc_polygon_dataitem* with [[composition type|composition]] type arc or polygon. Be aware, if you connect points to polygons, always use a [[split_polygon]] first of the polygon geometry to get rid of the connection lines in polygons between islands and lakes.
 
 ## conditions
 
-The [value type](value_type "wikilink") of all
-[arguments](argument "wikilink") must match.
+The value type of all arguments must match.
 
 ## example
 
 variant 1:
 
-[`attribute`](attribute "wikilink")` `<destination>` destination_rel  (origin) := `**`connect`**`(destination/geometry, origin/geometry);`
+<pre>
+attribute&lt;destination&gt; destination_rel  (origin) := <B>connect(</B>destination/geometry, origin/geometry<B>)</B>;
+</pre>
 
-|                  |       |                     |
-|------------------|-------|---------------------|
-| origin/geometry  |       | **destination_rel** |
-| {401331, 115135} | **0** |                     |
-| {399476, 111803} | **1** |                     |
-| {399289, 114903} | **2** |                     |
-| {401729, 111353} | **3** |                     |
-| {398696, 111741} | **1** |                     |
+| origin/geometry  |**destination_rel** |
+|------------------|-------------------:|
+| {401331, 115135} |              **0** |            
+| {399476, 111803} |              **1** |            
+| {399289, 114903} |              **2** |            
+| {401729, 111353} |              **3** |            
+| {398696, 111741} |              **1** |            
 
 *domain origin, nr of rows = 5*
 
-|                      |
-|----------------------|
 | destination/geometry |
+|----------------------|
 | {401331, 115131}     |
 | {399138, 112601}     |
 | {398600, 114903}     |
@@ -114,20 +70,20 @@ variant 1:
 
 variant 2:
 
-[`unit`](unit "wikilink")<uint32>` location2road := `**`connect`**`(road/geometry, location/geometry);`
+<pre>
+unit&lt;uint32&gt; location2road := <B>connect(</B>road/geometry, location/geometry<B>)</B>;
+</pre>
 
-|                                                       |
-|-------------------------------------------------------|
 | road/geometry                                         |
+|-------------------------------------------------------|
 | {2 {399246, 112631}{398599, 111866}}                  |
 | {3 {398599, 111866}{399495, 111924} {401801, 111524}} |
 | {2 {401529, 114921}{398584, 114823}}                  |
 
 *domain road, nr of rows = 3*
 
-|                   |
-|-------------------|
 | location/geometry |
+|-------------------|
 | {398600, 114903}  |
 | {398696, 111741}  |
 | {399138, 112601}  |
@@ -139,9 +95,8 @@ variant 2:
 
 *domain location, nr of rows = 8*
 
-|                                                             |
-|-------------------------------------------------------------|
 | **Location2Road/UnionData**                                 |
+|-------------------------------------------------------------|
 | **{2: {399246, 112631} {399186, 112560}}**                  |
 | **{2: {398599, 111866} {398688, 111872}}**                  |
 | **{2: {401529, 114921} {401338, 114915}}**                  |
@@ -166,8 +121,8 @@ variant 2:
 
 ## see also
 
--   [connect_eq](connect_eq "wikilink")
--   [connect_ne](connect_ne "wikilink")
--   [connect_neighbour](connect_neighbour "wikilink")
--   [connect_info](connect_info "wikilink")
--   [capacitated_connect](capacitated_connect "wikilink")
+- [[connect_eq]]
+- [[connect_ne]]
+- [[connect_neighbour]]
+- [[connect_info]]
+- [[capacitated_connect]]
