@@ -1,6 +1,4 @@
-`This page reflects the dijkstra functions since GeoDMS version 7.212.`
-
-*[Network functions](Network_functions "wikilink") dijkstra options*
+*[[Network functions]] dijkstra options*
 
 ## options specification
 
