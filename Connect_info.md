@@ -27,7 +27,7 @@ The *arcs* should contain unique geometries. Use the [[unique]] function to make
 
 ## applies to
 
-- [[data items|data item] *arcs* and *points* with fpoint or dpoint [[value type]]
+- [[data items|data item]] *arcs* and *points* with fpoint or dpoint [[value type]]
 - data item *arcs* with [[composition type|composition]] arc or polygon. Be ware, if you connect points to polygons, use a [[split_polygon]] to avoid connecting to segments that separate different rings (lakes or islands) in a polygon.
 
 ## conditions
