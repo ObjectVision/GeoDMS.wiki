@@ -2,7 +2,7 @@
 
 ## options specification
 
-The options parameter indicates how to calculate routes, which additional [[arguments](argument]] are given and which results are to be produced. Each section is separated by a ';', starts with a
+The options parameter indicates how to calculate routes, which additional [[arguments|argument]] are given and which results are to be produced. Each section is separated by a ';', starts with a
 label and indicates comma separated extra arguments between '(' and ')'. Optional results are specified by name after a ':'. All sections, extra arguments and products must be specified in the
 order of the following description. All labels and names are case-sensitive and no intermediate spaces are allowed.
 
