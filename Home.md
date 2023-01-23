@@ -1,3 +1,5 @@
+Welcome on the documentation section of the GeoDMS. Use the sidebar (at the right) to navigate to the relevant sections of the documentation.
+
 The GeoDMS is a software framework for (spatial) modelling, used for:
 
 -   [Land Use modelling](https://github.com/ObjectVision/LandUseModelling/wiki)
@@ -20,7 +22,7 @@ The GeoDMS has added value in:
 
 ## sections
 
-The sidebar (at the right) indicates the relevant sections of the documentation.
+
 
 Tools to process the BAG can be downloaded and are documented [[here|https://github.com/ObjectVision/BAG-Tools/wiki]].
 
