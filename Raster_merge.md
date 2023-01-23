@@ -1,113 +1,76 @@
-*[Grid functions](Grid_functions "wikilink") raster_merge*
+*[[Grid functions]] raster_merge*
 
 ## syntax
 
--   raster_merge(*target_grid_domain*, *valuesunit*,
-    *sub_grid_data_item_1*, ..., *sub_grid_data_item_n*)
--   raster_merge(*indexmap*, *valuesunit*, *valuesunit*,
-    *sub_grid_data_item_1*, ..., *sub_grid_data_item_n*)
+- raster_merge(*target_grid_domain*, *valuesunit*,*sub_grid_data_item_1*, ..., *sub_grid_data_item_n*)
+- raster_merge(*indexmap*, *valuesunit*, *valuesunit*,*sub_grid_data_item_1*, ..., *sub_grid_data_item_n*)
 
 ## definition
 
-raster_merge(*target_grid_domain*, *valuesunit*, *sub_grid_data_item_1*,
-..., *sub_grid_data_item_n*) results in raster-data merged from the
-given sub_grid_data_items.
+raster_merge(*target_grid_domain*, *valuesunit*, *sub_grid_data_item_1*,..., *sub_grid_data_item_n*) results in raster-data merged from the given sub_grid_data_items.
 
--   The [domain unit](domain_unit "wikilink") of the resulting [data
-    item](data_item "wikilink") is configured as first
-    [argument](argument "wikilink").
--   The [values unit](values_unit "wikilink") of the resulting [data
-    item](data_item "wikilink") is configured as second
-    [argument](argument "wikilink").
+- The [[domain unit]] of the resulting [[data item]] is configured as first [[argument]].
+- The [[values unit]] of the resulting data item is configured as second argument.
 
-This variant can be used if the projection information can be derived
-from the [domain units](domain_unit "wikilink") of the sub_grid domains
-and the cell size of the *target_grid_domain* equals the cell size of
-the sub_grid domains. This raster_merge variant can be used both to
-merge data from smaller sub_grid domains to a larger target grid domains
-or vice versa.
+This variant can be used if the projection information can be derived from the domain units of the sub_grid domains and the cell size of the *target_grid_domain* equals the cell size of the sub_grid domains. This raster_merge variant can be used both to merge data from smaller sub_grid domains to a larger target grid domains or vice versa.
 
-raster_merge(*indexmap*, *valuesunit*, *valuesunit*,
-*sub_grid_data_item_1*, ..., *sub_grid_data_item_n*) results in
-raster-data merged from the given sub_grid_data_items.
+raster_merge(*indexmap*, *valuesunit*, *valuesunit*, *sub_grid_data_item_1*, ..., *sub_grid_data_item_n*) results in raster-data merged from the given sub_grid_data_items.
 
--   The [domain unit](domain_unit "wikilink") of the resulting item is
-    equal to the domain unit of the first
-    [argument](argument "wikilink") *indexmap*. This *indexmap*
-    [argument](argument "wikilink") contains sequence numbers of the
-    configured sub_grid_data_items, 0 refers to *sub_grid_data_item_1*,
-    1 to *sub_grid_data_item_1*, ..., n-1 to*sub_grid_data_item_n*..
--   The [values unit](values_unit "wikilink") of the resulting [data
-    item](data_item "wikilink") is configured as second
-    [argument](argument "wikilink").
+- The domain unit of the resulting item is equal to the domain unit of the first argument *indexmap*. This *indexmap* argument contains sequence numbers of the configured sub_grid_data_items, 0 refers to *sub_grid_data_item_1*, 1 to *sub_grid_data_item_1*, ..., n-1 to*sub_grid_data_item_n*..
+- The values unit of the resulting data item is configured as second argument.
 
-At locations with *indexmap* values \>= n or outside the
-[domain](domain_unit "wikilink") of the indicated sub_grid, the result
-will be [null](null "wikilink").
+At locations with *indexmap* values >= n or outside the [[range]] of the domain unit of the indicated sub_grid, the result will be [[null]].
 
 ## applies to
 
--   [attribute](attribute "wikilink") *indexmap* with uint16 [value
-    type](value_type "wikilink")
--   *valuesunit* must have a numeric [value
-    type](value_type "wikilink")
--   *sub_grid_data_item_1*, ..., *sub_grid_data_item_n* must have the
-    same [values unit](values_unit "wikilink")
--   The [value type](value_type "wikilink") of the *target_grid_domain*
-    and the sub_grids must match.
+- [[attribute]] *indexmap* with uint16 [[value type]]
+- *valuesunit* must have a numeric value type
+- *sub_grid_data_item_1*, ..., *sub_grid_data_item_n* must have the same values unit
+- The value type of the *target_grid_domain* and the sub_grids must match.
 
 ## conditions
 
-1.  The *indexmap* [argument](argument "wikilink") must have a [domain
-    unit](domain_unit "wikilink") with a Point [value
-    type](value_type "wikilink") of the group CanBeDomainUnit.
-2.  all sub_grid_data_items must have a [domain
-    unit](domain_unit "wikilink") with a Point [value
-    type](value_type "wikilink") of the group CanBeDomainUnit.
-3.  all sub_grids must have a compatible projections as the
-    *target_grid_domain* and the [domain unit](domain_unit "wikilink")
-    of the *indexmap* [argument](argument "wikilink")
-
-## See also
-
-[Merge](Merge "wikilink")
+1. The *indexmap* argument must have a domain unit with a Point value type of the group CanBeDomainUnit.
+2. all sub_grid_data_items must have a domain unit with a Point value type of the group CanBeDomainUnit.
+3. all sub_grids must have a compatible projections as the *target_grid_domain* and the domain unit of the *indexmap* argument.
 
 ## since
 
--   raster_merge(target_domain, valuesunit, subgrid_1, ..., subgrid_n):
-    7.101
--   raster_merge(indexmap, valuesunit, subgrid_1, ..., subgrid_n): 7.013
+- raster_merge(target_domain, valuesunit, subgrid_1, ..., subgrid_n): 7.101
+- raster_merge(indexmap, valuesunit, subgrid_1, ..., subgrid_n): 7.013
 
 ## example
 
-[`attribute`](attribute "wikilink")<uint16>` indexmap (DomainM):=`
-`  switch(`
-`     case(pointRow(id(DomainM)) <  2s && pointCol(id(DomainM)) <  2s, 0)`
-`    ,case(pointRow(id(DomainM)) >= 2s && pointCol(id(DomainM)) <  2s, 1)`
-`    ,case(pointRow(id(DomainM)) >= 2s && pointCol(id(DomainM)) >= 2s, 2)`
-`    ,3`
-`  );`
-`    `
-[`container`](container "wikilink")` SubGrids`
-`{`
-`   `[`unit`](unit "wikilink")<spoint>` DomainA := range(DomainM, point(0s,0s), point(2s,2s));`
-`   `[`unit`](unit "wikilink")<spoint>` DomainB := range(DomainM, point(2s,0s), point(5s,2s));`
-`   `[`unit`](unit "wikilink")<spoint>` DomainC := range(DomainM, point(3s,2s), point(5s,5s));`
-`   `[`unit`](unit "wikilink")<spoint>` DomainD := range(DomainM, point(0s,2s), point(3s,5s));`
-`}`
+<pre>
+attribute&lt;uint16&gt; indexmap (DomainM):=
+  switch(
+     case(pointRow(id(DomainM)) &lt;  2s && pointCol(id(DomainM)) &lt;  2s, 0)
+    ,case(pointRow(id(DomainM)) &gt;= 2s && pointCol(id(DomainM)) &lt;  2s, 1)
+    ,case(pointRow(id(DomainM)) &gt;= 2s && pointCol(id(DomainM)) &gt;= 2s, 2)
+    ,3
+  );
 
-`unit`<uint8>` codes;`
+container SubGrids
+{
+   unit&lt;spoint&gt; DomainA := range(DomainM, point(0s,0s), point(2s,2s));
+   unit&lt;spoint&gt; DomainB := range(DomainM, point(2s,0s), point(5s,2s));
+   unit&lt;spoint&gt; DomainC := range(DomainM, point(3s,2s), point(5s,5s));
+   unit&lt;spoint&gt; DomainD := range(DomainM, point(0s,2s), point(3s,5s));
+}
 
-[`attribute`](attribute "wikilink")<codes>` ToBeMergedI   (SubGrids/DomainA) := const(10, SubGrids/DomainA, codes);`
-[`attribute`](attribute "wikilink")<codes>` ToBeMergedII  (SubGrids/DomainB) := const(20, SubGrids/DomainB, codes); `
-[`attribute`](attribute "wikilink")<codes>` ToBeMergedIII (SubGrids/DomainC) := const(30, SubGrids/DomainC, codes);`
-[`attribute`](attribute "wikilink")<codes>` ToBeMergedIV  (SubGrids/DomainD) := const(40, SubGrids/DomainD, codes);`
+unit&lt;uint8&gt; codes;
 
-`Example I: `
-[`attribute`](attribute "wikilink")<codes>` raster_merged (DomainM) := `**`raster_merge`**`(DomainM, codes, ToBeMergedI, ToBeMergedII, ToBeMergedIII, ToBeMergedIV);`
+attribute&lt;codes&gt; ToBeMergedI   (SubGrids/DomainA) := const(10, SubGrids/DomainA, codes);
+attribute&lt;codes&gt; ToBeMergedII  (SubGrids/DomainB) := const(20, SubGrids/DomainB, codes);
+attribute&lt;codes&gt; ToBeMergedIII (SubGrids/DomainC) := const(30, SubGrids/DomainC, codes);
+attribute&lt;codes&gt; ToBeMergedIV  (SubGrids/DomainD) := const(40, SubGrids/DomainD, codes);
 
-`Example II: `
-[`attribute`](attribute "wikilink")<codes>` raster_merged (DomainM) := `**`raster_merge`**`(indexmap,codes, ToBeMergedI, ToBeMergedII, ToBeMergedIII, ToBeMergedIV);`
+Example I:
+attribute&lt;codes&gt; raster_merged (DomainM) := <B>raster_merge(</B>DomainM, codes, ToBeMergedI, ToBeMergedII, ToBeMergedIII, ToBeMergedIV<B>)</B>;
+
+Example II:
+attribute&lt;codes&gt; raster_merged (DomainM) := <B>raster_merge(</B>indexmap,codes, ToBeMergedI, ToBeMergedII, ToBeMergedIII, ToBeMergedIV<B>)</B>;
+</pre>
 
 |          |
 |----------|
@@ -164,3 +127,7 @@ will be [null](null "wikilink").
 | **20**            |
 
 *DomainM, nr of rows = 5, nr of cols = 5*
+
+## See also
+
+[[merge]]
