@@ -68,7 +68,7 @@ The relations the to origin(originn_nr) and destination(destination_nr) domain u
 unit&lt;uint32&gt; od := <B>dijkstra_od(</B>dist, F1, F2
        , nr_OrgNode,  const(0, ODomain, m), id(ODomain)
        , nr_DestNode, const(0, DDomain, m), id(DDomain)
-   <B>);</B>
+   <B>)</B>;
 <I>// replace this obsolete syntax to</I>
 
 unit&lt;uint32&gt; odd := <B>dijkstra_m(</B>
@@ -79,7 +79,7 @@ unit&lt;uint32&gt; odd := <B>dijkstra_m(</B>
      , F2
      , network/nr_OrgNode
      , network/nr_DestNode
-   <B>);</B>
+   <B>)</B>;
 {
    attribute&lt;ODomain&gt; originn_nr      :=     id(OD) / #DDomain;
    attribute&lt;DDomain&gt; destination_rel := mod(id(OD) , #DDomain);
