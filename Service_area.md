@@ -40,7 +40,7 @@ attribute&lt;destination&gt; servicearea_ns (nodeset) := `
        , nr_DestNode
    ); 
 attribute&lt;destination&lt; servicearea (origin) := servicearea_ns[nr_OrgNode];
-<pre>
+</pre>
 
 | F1  | F2  |
 |----:|----:|
