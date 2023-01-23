@@ -24,7 +24,7 @@ Replacements are executed according to their configuration sequence, so in the e
 
 ## conditions
 
-The [[domain unit]] of all [[arguments|argument]] must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be compared to data items of any domain unit)
+The [[domain unit]] of all [[arguments|argument]] must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be compared to data items of any domain unit).
 
 ## example
 
