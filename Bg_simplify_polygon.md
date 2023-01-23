@@ -1,6 +1,6 @@
 *[[Geometric functions]] bg_simplify_polygon*
 
-[[images/bg_simplify_polygon_w320.png]]
+[[images/Bg_simplify_polygon_w320.png]]
 
 ## syntax
 - bg_simplify_polygon(*polygon_data_item*, *simplifyfactor*)
