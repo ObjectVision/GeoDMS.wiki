@@ -29,7 +29,7 @@ The [[domain unit]] of all [[arguments|argument]] must match or be [[void]] ([li
 ## example
 
 <pre>
-attribute&lt;string&gt; replaceA (ADomain) := replace<B>(</B>A, 'Tes', 'Taar'<B>)</B>;
+attribute&lt;string&gt; replaceA (ADomain) := <B>replace(</B>A, 'Tes', 'Taar'<B>)</B>;
 </pre>
 
 | A               |  **replaceA**        |
