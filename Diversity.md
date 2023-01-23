@@ -27,7 +27,7 @@ The domain unit of the *grid_data_item* argument must be a Point value type of t
 ## example
 
 <pre>
-attribute&lt;uint32&gt; diversity (GridDomain) := <B>diversity(</B>sourcegrid, 2w, 1w<B>)</B>;
+attribute&lt;uint32&gt; divgrid (GridDomain) := <B>diversity(</B>sourcegrid, 2w, 1w<B>)</B>;
 </pre>
 
 *sourcegrid*
@@ -41,7 +41,7 @@ attribute&lt;uint32&gt; diversity (GridDomain) := <B>diversity(</B>sourcegrid, 2
 
 *GridDomain, nr of rows = 5, nr of cols = 5*
 
-**diversitygrid**
+**divgrid**
 |          |       |       |       |       |
 |---------:|------:|------:|------:|------:|
 | **null** | **0** | **0** | **0** | **1** |
