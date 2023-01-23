@@ -71,7 +71,7 @@ unit&lt;uint32&gt; od := <B>dijkstra_od(</B>dist, F1, F2
    <B>)</B>
 <I>// replace this obsolete syntax to</I>
 
-<B>unit&lt;uint32&gt; odd := dijkstra_m(
+unit&lt;uint32&gt; odd := <B>dijkstra_m(</B>
       'bidirectional;startPoint(Node_rel);endPoint(Node_rel);od:impedance
       ,OrgZone_rel,DstZone_rel
      , dist
@@ -79,11 +79,12 @@ unit&lt;uint32&gt; od := <B>dijkstra_od(</B>dist, F1, F2
      , F2
      , network/nr_OrgNode
      , network/nr_DestNode
-   )
+   <B>)</B>
 {
    attribute&lt;ODomain&gt; originn_nr      :=     id(OD) / #DDomain;
    attribute&lt;DDomain&gt; destination_rel := mod(id(OD) , #DDomain);
 }
+</pre>
 
 | dist    | F1  | F2  |
 |--------:|----:|----:|
