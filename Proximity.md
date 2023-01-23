@@ -31,7 +31,7 @@ The domain unit of *grid_data_item* must be a Point value type of the group CanB
 
 ## example
 <pre>
-attribute&lt;float32&gt; potgrid (GridDomain) := <B>proximity(</B>float32(sourcegrid), pot3Range/RelWeight<B>)</B>;
+attribute&lt;float32&gt; proxgrid (GridDomain) := <B>proximity(</B>float32(sourcegrid), pot3Range/RelWeight<B>)</B>;
 </pre>
 
 *sourcegrid* 
@@ -45,7 +45,7 @@ attribute&lt;float32&gt; potgrid (GridDomain) := <B>proximity(</B>float32(so
 
 *GridDomain, nr of rows = 5, nr of cols = 5*
 
-**proximitygrid**
+**proxgrid **
 |          |          |          |          |          |
 |---------:|---------:|---------:|---------:|---------:|
 | **0**    | **0.18** | **0.23** | **0.18** | **0.18** |
