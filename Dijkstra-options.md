@@ -59,12 +59,12 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
 - the optional **DstZone_min** indicates an additional argument: **DstZone → Impedance2** which can also be a single value, indicating a minimum (alternative) impedance to be used for each origin to a void infinite auto interaction potential for each destination. Default value is 0.
 - the obligatory **v_i** indicates an additional argument: **OrgZone → Mass** which can also be a single value, indicating a trip generation weight per origin, aka *v*<sub>*i*</sub>.
 - the obligatory **w_j** indicates an additional argument: **DstZone → Mass** which can also be a single value, indicating a trip distribution weight per destination, aka *w*<sub>*j*</sub>.
-- the optional **dist_decay** indicates an additional argument *γ* : Float32 that indicates the rate of distance decay. The used interaction potential *t*<sub>*ij*</sub> is calculated as *t*<sub>*ij*</sub> := *d*<sub>*ij*</sub><sup>−*γ*</sup>.
-    - *γ* = 1.0 thus indicates *t*<sub>*i**j*</sub> = 1/*d*<sub>*ij*</sub>
-    - If no route exists from *i* to *j* (which can be visible in the results when no filtering was applied), *t*<sub>*ij*</sub> is set to 0.
-    - *γ* = 0.0 indicates *t*<sub>*ij*</sub> = 1, even when *d*<sub>*ij*</sub> ≤ 0, except when no route exists. 
-    - *γ* =  − 1.0 indicates *t*<sub>*i**j*</sub> = *d*<sub>*ij*</sub>
-    - when *d*<sub>*i**j*</sub> ≤ 0 and *γ* ≠ 0.0, *t*<sub>*ij*</sub> is set to zero, to a void incorporating infinite potentials when no minimum impedances nor departure or arrival impedances were specified. Auto-interaction is then excluded, but included when *γ* = 0.0.
+- the optional **dist_decay** indicates an additional argument *γ* : Float32 that indicates the rate of distance decay. The used interaction potential <B>*t*<sub>*ij*</sub></B> is calculated as <B>*t*<sub>*ij*</sub> := *d*<sub>*ij*</sub><sup>−*γ*</sup></B>.
+    - <B>*γ* = 1.0</B> thus indicates <B>*t*<sub>*ij*</sub> = 1/*d*<sub>*ij*</sub></B>
+    - If no route exists from *i* to *j* (which can be visible in the results when no filtering was applied), <B>*t*<sub>*ij*</sub></B> is set to 0.
+    - <B>*γ* = 0.0</B> indicates <B>*t*<sub>*ij*</sub> = 1</B>, even when <B>*d*<sub>*ij*</sub> ≤ 0</B>, except when no route exists. 
+    - <B>*γ* = − 1.0</B >indicates <B>*t*<sub>*ij*</sub> = *d*<sub>*ij*</sub></B>
+    - when <B>*d*<sub>*ij*</sub> ≤ 0</B> and <B>*γ* ≠ 0.0, *t*<sub>*ij*</sub></B> is set to zero, to a void incorporating infinite potentials when no minimum impedances nor departure or arrival impedances were specified. Auto-interaction is then excluded, but included when <B>*γ* = 0.0</B>.
 
 <!-- -->
 
