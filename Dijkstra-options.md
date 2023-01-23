@@ -46,10 +46,10 @@ The optional **limit(OrgZone_max_mass,DstZone_mass)** specifies that a maximum a
 
 The optional **alternative(link_imp):alt_imp** specifies that an alternative link impedance is to be used to calculate an impedance per od-pair for further use in the interaction potential calculation.
 
-- This requires an additional argument: Links → Impedance2, an alternative impedance per link, where Impedance2 must have the same value type as the original impedance, but may have a different [[metric]].
+- This requires an additional argument: **Links → Impedance2**, an alternative impedance per link, where Impedance2 must have the same value type as the original impedance, but may have a different [[metric]].
 - the optional product **alt_imp** indicates the production of an Impedance2 attribute of the resulting od-pair entity named **alt_imp** with the total alternative impedance of the found routes for each od-pair.
 - when this section is omitted, the original Impedance is used in the interaction calculation and the unit Impedance2 is set to be equal to Impedance.
-- when not filtering applies, some od-pairs may represent combinations without connecting route. The impedance is MAX_VALUE<ImpType> there but the alt_imp is [[null]] there. Both values will not be taken into account in an interaction distribution.
+- when not filtering applies, some od-pairs may represent combinations without connecting route. The impedance is MAX_VALUE&lt;ImpType&gt; there but the alt_imp is [[null]] there. Both values will not be taken into account in an interaction distribution.
 
 ## interaction
 
