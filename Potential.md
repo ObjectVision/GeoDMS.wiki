@@ -34,13 +34,14 @@ The domain unit of *grid_data_item* must be a Point value type of the group CanB
 attribute<float32> potgrid (GridDomain) := <B>potential(</B>float32(sourcegrid), pot3Range/RelWeight<B>)</B>;
 </pre>
 
-| sourcegrid |
-|-----------:|
-| null       |
-| 0          |
-| 0          |
-| 1          |
-| 0          |
+*sourcegrid*
+|       |  |
+|------:|-:|
+| null  | 0|
+| 0     | 0|
+| 0     | 2|
+| 1     | 1|
+| 0     | 1|
 
 *GridDomain, nr of rows = 5, nr of cols = 5*
 
