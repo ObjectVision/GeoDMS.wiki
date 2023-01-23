@@ -1,28 +1,21 @@
-*[String functions](String_functions "wikilink") repeat*
+*[[String functions]] repeat*
 
 ## syntax
 
--   repeat(*string_dataitem*, *number*)
+- repeat(*string_dataitem*, *number*)
 
 ## definition
 
-repeat(*string_dataitem*, *number*) **repeats** *number* (of) times the
-values of *string_dataitem*.
+repeat(*string_dataitem*, *number*) **repeats** *number* (of) times the values of *string_dataitem*.
 
 ## applies to
 
--   [data item](data_item "wikilink") *string_dataitem* with string
-    [value type](value_type "wikilink")
--   [data item](data_item "wikilink") *number* with uint32 [value
-    type](value_type "wikilink")
+- [[data item]] *string_dataitem* with string [[value type]]
+- data item *number* with uint32 value type
 
 ## conditions
 
-The [domain unit](domain_unit "wikilink") of [data
-items](data_item "wikilink") *string_dataitem* and *number* must match
-([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming))
-or [parameters](parameter "wikilink") can be compared to [data
-items](data_item "wikilink") of any [domain](domain_unit "wikilink")).
+The [[domain unit]] of data items *string_dataitem* and *number* must match ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be compared to data items of any domain unit).
 
 ## since version
 
@@ -30,15 +23,16 @@ items](data_item "wikilink") of any [domain](domain_unit "wikilink")).
 
 ## example
 
-[`attribute`](attribute "wikilink")<string>` repeatA (ADomain) := `**`repeat`**`(A, nr);`
+<pre>
+attribute&lt;string&gt; repeatA (ADomain) := repeat<B>(</B>A, nr<B>)</B>;
+</pre>
 
-|     |     |            |             |
-|-----|-----|------------|-------------|
-| A   | nr  |            | **repeatA** |
-| '0' | 0   |            |             |
-| '1' | 1   | **'1**'    |             |
-| '2' | 2   | **'22**'   |             |
-| '3' | 3   | **'333**'  |             |
-| '4' | 4   | **'4444**' |             |
+| A   | nr  |**repeatA** |
+|-----|----:|------------|
+| '0' | 0   |            |
+| '1' | 1   | **'1**'    |
+| '2' | 2   | **'22**'   |
+| '3' | 3   | **'333**'  |
+| '4' | 4   | **'4444**' |
 
 *ADomain, nr of rows = 5*
