@@ -1,5 +1,3 @@
-## definition
-
 A [grid](Grid "wikilink") domain is a two-dimensional domain, each cell is defined by a row and a column number.
 
 In the GeoDMS this means the [[value type]] of the [[domain|domain unit]] is of type PointGroup.
