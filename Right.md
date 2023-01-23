@@ -10,7 +10,7 @@ right(*string_dataitem*, *length*) results in a **substring** of *string_dataite
 
 ## description
 
-right(A, 3) is synonym for [[substr]](A, [[strlen]](A) - 3, 3).
+right(A, 3) is synonym for [[substr]](A, [[strlen(|strlen]]A) - 3, 3).
 
 ## applies to
 
