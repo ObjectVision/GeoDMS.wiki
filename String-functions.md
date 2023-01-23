@@ -1,4 +1,4 @@
-String [[functions|Operators and functions]] operate on [[data items|data item]] with string [[value types|value type like [[left]] or [[strcount]]
+String [[functions|Operators and functions]] operate on [[data items|data item]] with string [[value types|value type]] like [[left]] or [[strcount]]
 
 -   [[+ (concatenation)|concatenation (+)]] - *combine two or more string values*
 -   [[strlen (string length)|strlen]] - *get the amount of characters in a string value*
