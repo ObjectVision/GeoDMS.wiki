@@ -30,7 +30,7 @@ The [[domain units|domain unit]] of attributes *F1* and *F2* must match.
 ## example
 <pre>
 attribute&lt;meter&gt;       dist           (nodeset) := dijkstra(dist, F1, F2, nr_DestNode);
-attribute&lt;destination&gt; servicearea_ns (nodeset) := `
+attribute&lt;destination&gt; servicearea_ns (nodeset) := 
    rlookup(
       <B>service_area(</B>
           F1 
