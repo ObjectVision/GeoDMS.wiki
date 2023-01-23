@@ -1,4 +1,4 @@
-*[[Relational functions]] strlen(gth)*
+*[[String functions]] strlen(gth)*
 
 ## syntax
 
