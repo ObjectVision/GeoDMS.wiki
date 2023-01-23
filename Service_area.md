@@ -1,61 +1,49 @@
-*[Network functions](Network_functions "wikilink") service_area*
+*[[Network functions]] service_area*
 
 ## syntax
 
--   service_area(*F1,* *F2*, *dijkstra/traceback*)
+- service_area(*F1,* *F2*, *dijkstra/traceback*)
 
 ## definition
 
-service_area(*F1*, *F2*, *dijkstra/traceback*) calculates **service
-areas** for nodes in the network.
+service_area(*F1*, *F2*, *dijkstra/traceback*) calculates **service areas** for nodes in the network.
 
-A service area is defined as the [relation](relation "wikilink") to the
-nearest destination node for each node in the node set. The results are
-based on the results of [dijkstra](dijkstra_general "wikilink")
-calculations.
+A service area is defined as the [[relation]] to the nearest destination node for each node in the node set. The results are based on the results of [[dijkstra|dijkstra general]] calculations.
 
-The service_area function requests three arguments:
-
--   *F1*: [relation](relation "wikilink") to the first node of a link
-    set;
--   *F2*: [relation](relation "wikilink") to the last node of a link
-    set;
--   *dijkstra/traceback*: the traceback item, a generated subitem by the
-    dijkstra function.
+The service_area function requests three [[arguments|argument]]:
+- *F1*: [[relation]] to the first node of a linkset;
+- *F2*: relation to the last node of a linkset;
+- *dijkstra/traceback*: the traceback item, a generated subitem by the dijkstra function.
 
 ## description
 
-The function results in a [relation](relation "wikilink") to the nodes
-in the nodeset. Use the [lookup](lookup "wikilink") function to relate
-these numbers to the origin locations (see example).
+The function results in a relation to the nodes in the nodeset. Use the [[lookup]] function to relate these numbers to the origin locations (see example).
 
 ## applies to
 
-[attributes](attribute "wikilink") *F1*, *F2* and *dijkstra/traceback*
-with uint32 [value type](value_type "wikilink")
+[[attributes|attribute]] *F1*, *F2* and *dijkstra/traceback* with uint32 [[value type]]
 
 ## conditions
 
-The [domain units](domain_unit "wikilink") of
-[attributes](attribute "wikilink") *F1* and *F2* must match.
+The [[domain units|domain unit]] of attributes *F1* and *F2* must match.
 
 ## example
+<pre>
+attribute&lt;meter&gt;       dist           (nodeset) := dijkstra(dist, F1, F2, nr_DestNode);
+attribute&lt;destination&gt; servicearea_ns (nodeset) := `
+   rlookup(
+      <B>service_area(</B>
+          F1 
+         ,F2
+         ,dist/TraceBack
+       <B>)</B>
+       , nr_DestNode
+   ); 
+attribute&lt;destination&lt; servicearea (origin) := servicearea_ns[nr_OrgNode];
+<pre>
 
-[`attribute`](attribute "wikilink")<meter>`       dist           (nodeset) := dijkstra(dist, F1, F2, nr_DestNode); `
-[`attribute`](attribute "wikilink")<destination>` servicearea_ns (nodeset) := `
-`   rlookup(`
-`      `**`service_area`**`(`
-`          F1 `
-`         ,F2`
-`         ,dist/TraceBack`
-`       )`
-`       , nr_DestNode`
-`   ); `
-[`attribute`](attribute "wikilink")<destination>` servicearea (origin) := servicearea_ns[nr_OrgNode];`
-
-|     |     |
-|-----|-----|
 | F1  | F2  |
+|----:|----:|
 | 8   | 7   |
 | 1   | 4   |
 | 16  | 15  |
@@ -79,9 +67,8 @@ The [domain units](domain_unit "wikilink") of
 
 *domain linkset, nr of rows = 19*
 
-|             |
-|-------------|
 | nr_DestNode |
+|------------:|
 | 14          |
 | 6           |
 | 2           |
@@ -89,9 +76,8 @@ The [domain units](domain_unit "wikilink") of
 
 *domain destination, nr of rows = 5*
 
-|                 |
-|-----------------|
 | **servicearea** |
+|----------------:|
 | **0**           |
 | **1**           |
 | **2**           |
