@@ -6,7 +6,7 @@
 
 ## definition
 
-quote(*string_dataitem*) **single quotes** the values of [[data item] *string_dataitem*.
+quote(*string_dataitem*) **single quotes** the values of [[data item]] *string_dataitem*.
 
 ## applies to
 
