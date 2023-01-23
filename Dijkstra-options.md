@@ -39,8 +39,8 @@ The optional **cut(OrgZone_max_imp)** specifies that a maximum route impedance w
 
 The optional **limit(OrgZone_max_mass,DstZone_mass)** specifies that a maximum amount of destinations per origin zone will limit the route development, which requires 2 additional arguments:
 
-- OrgZone → Mass or {∅} → Mass (must have the same [[value type]] as **Impedance**), a Mass attribute of OrgZone or a single Mass parameter, that sets a maximum on the amount of Mass to be reached at the DstZones.
-- DstZone → Mass or {∅} → Mass (must have the same value type as **Impedance**), a Mass attribute of DstZone or a single Mass parameter, that indicates a Mass for each DstZone, which is accumulated until the limit is reached for each OrgZone.
+- **OrgZone → Mass or {∅} → Mass** (must have the same [[value type]] as **Impedance**), a Mass attribute of OrgZone or a single Mass parameter, that sets a maximum on the amount of Mass to be reached at the DstZones.
+- **DstZone → Mass or {∅}** → Mass (must have the same value type as **Impedance**), a Mass attribute of DstZone or a single Mass parameter, that indicates a Mass for each DstZone, which is accumulated until the limit is reached for each OrgZone.
 
 ## alternative impedance
 
