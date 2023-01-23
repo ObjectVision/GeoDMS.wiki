@@ -1,101 +1,62 @@
-*[Network functions](Network_functions "wikilink") dijkstra example: origin to nearest destination*
+*[[Network functions]] dijkstra example: origin to nearest destination*
 
 ## syntax
 
--   dijkstra_s(*bidirectional;startPoint(Node_rel)*, *Impedance*,
-    *Network/F1*, *Network/F2*, *nr_destnode*);
+-   dijkstra_s(*bidirectional;startPoint(Node_rel)*, *Impedance*, *Network/F1*, *Network/F2*, *nr_destnode*);
 
 ## definition
 
-This example describes how a [dijkstra
-functions](dijkstra_functions "wikilink") can be used to calculate the
-[impedance](impedance "wikilink") per origin to the nearest
-destination'''.
+This example describes how a [[dijkstra function|dijkstra functions]] can be used to calculate the [[impedance]] per origin to the nearest destination.
 
-The function results in an [attribute](attribute "wikilink") with the
-[values unit](values_unit "wikilink") of the
-*[impedance](impedance "wikilink")* argument and the [domain
-unit](domain_unit "wikilink") of the nodeset used.
+The function results in an [[attribute]] with the [[values unit]] of the *impedance* [[argument]] and the [[domain unit]] of the nodeset used.
 
 This variant requires four arguments:
 
-1.  *impedance*: a [data item](data_item "wikilink") with the
-    [impedance](impedance "wikilink") of the links in the linkset;
-2.  *F1*: [relation](relation "wikilink") to the first node of a link
-    set;
-3.  *F2*: [relation](relation "wikilink") to the last node of a link
-    set;
-4.  *nr_destnode*: [relation](relation "wikilink") to the destination
-    node in the destination [domain](domain_unit "wikilink").
+1.  *impedance*: a [[data item]] with the impedance of the links in the linkset;
+2.  *F1*: [[relation]] to the first node of a linkset;
+3.  *F2*: relation to the last node of a linkset;
+4.  *nr_destnode*: relation to the destination node in the destination domain unit.
 
 ## description
 
-The function results in an [impedance](impedance "wikilink") for the
-nodes in the nodeset. Use the [lookup](lookup "wikilink") function to
-relate these impedances to a set of destinations (see example).
+The function results in an impedance for the nodes in the nodeset. Use the [[lookup]] function to relate these impedances to a set of destinations (see example).
 
 ## options
 
-Different options are available for this dijkstra variant. They are
-configured with extra options in the first argument, for instance:
+Different options are available for this dijkstra variant. They are configured with extra options in the first argument, for instance:
 
-1.  **flow calculations**: Use as first
-    [argument](argument "wikilink"):
-    'bidirectional;startPoint(Node_rel);node:TraceBack'. The function
-    now also results in an [attribute](attribute "wikilink") named:
-    traceback, indicating for each node which link brings it back one
-    step further back towards the nearest start node, used to calculate
-    flows.
-2.  **directed graph**: The option bidirectional in the first
-    [argument](argument "wikilink") is used to apply the [dijkstra
-    algorithm](https://en.wikipedia.org/wiki/Dijkstra's_algorithm) in an
-    [undirected
-    graph](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph).
-    All links can be traversed in both directions. Use as first
-    argument: 'directed;startPoint(Node_rel); for [directed
-    graphs](https://en.wikipedia.org/wiki/Directed_graph).
-3.  **maximum impedance**: A maximum [impedance](impedance "wikilink")
-    can be configured if distances above a treshold are not relevant for
-    instance to increae the calculation speed. To configure a maximum
-    impance, configure as first argument:
-    'bidirectional;startPoint(Node_rel);cut(OrgZone_max_imp)' and as
-    fifth argument a parameter with the values unit of the impedance
-    argument and the cut value. All resulting values for the nodeset
-    above the maximum impedance will get the maxiximum value for the
-    value type of the impedance argument.
+1. **flow calculations**: Use as first argument: *'bidirectional;startPoint(Node_rel);node:TraceBack'*. The function now also results in an attribute named: <B>traceback</B>, indicating for each node which link brings it back one step further back towards the nearest start node, used to calculate flows.
+2. **directed graph**: The option bidirectional in the first argument is used to apply the [dijkstra algorithm](https://en.wikipedia.org/wiki/Dijkstra's_algorithm) in an [undirected graph](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph). All links can be traversed in both directions. Use as first argument: *'directed;startPoint(Node_rel)*; for [directed graphs](https://en.wikipedia.org/wiki/Directed_graph).
+3. **maximum impedance**: A maximum impedance can be configured if distances above a threshold are not relevant for instance to increase the calculation speed. To configure a maximum impedance, configure as first argument: *'bidirectional;startPoint(Node_rel);cut(OrgZone_max_imp)'* and as fifth argument a parameter with the values unit of the impedance argument and the cut value. All resulting values for the nodeset above the maximum impedance will get the maximum value for the value type of the impedance argument.
 
 ## applies to
 
--   [data item](data_item "wikilink") *impedance* with float32 or
-    float64 [value type](value_type "wikilink")
--   [data items](data_item "wikilink") *F1*, *F2* and *nr_destnode*
-    with unit32 [value type](value_type "wikilink")
+- data item *impedance* with float32 or float64 [[value type]]
+- data items *F1*, *F2* and *nr_destnode* with unit32 value type
 
 ## conditions
 
-The [domain](domain_unit "wikilink") of
-[attributes](attribute "wikilink") *impedance*, *F1* and *F2* must
-match.
+The [[domain unit]] of attributes *impedance*, *F1* and *F2* must match.
 
 ## since version
 
 7.115
 
 ## example
+<pre>
+attribute&lt;meter&gt; dist_nodeset (nodeset):= <B>dijkstra_s(</B>
+       'bidirectional;startPoint(node_rel)'
+      , LinkSet/length
+      , Network/F1
+      , Network/F2
+      , destnoder_rel
+   );
 
-[`attribute`](attribute "wikilink")<meter>` dist_nodeset (nodeset):= `**`dijkstra_s`**`(`
-`       'bidirectional;startPoint(node_rel)'`
-`      , LinkSet/length`
-`      , Network/F1`
-`      , Network/F2`
-`      , destnoder_rel`
-`   );`
+attribute&lt;meter&gt; distance (origin) := dist_nodeset[network/OrgNode_rel];
+</pre>
 
-[`attribute`](attribute "wikilink")<meter>` distance (origin) := dist_nodeset[network/OrgNode_rel];`
-
-|         |     |     |
-|---------|-----|-----|
 | length  | F1  | F2  |
+|--------:|----:|----:|
 | 92.66   | 8   | 7   |
 | 88.72   | 1   | 4   |
 | 190.76  | 16  | 15  |
@@ -120,9 +81,8 @@ match.
 *domain linkset, nr of rows = 19*
 
 
-|               |
-|---------------|
 | destnoder_rel |
+|--------------:|
 | 14            |
 | 6             |
 | 2             |
@@ -131,9 +91,8 @@ match.
 *domain Destination, nr of rows = 4*
 
 
-|                  |
-|------------------|
 | **dist_nodeset** |
+|-----------------:|
 | **98.09**        |
 | **972.34**       |
 | **0**            |
@@ -160,9 +119,8 @@ match.
 *domain nodeset, nr of rows = 21*
 
 
-|              |
-|--------------|
 | **distance** |
+|-------------:|
 | **0**        |
 | **1962.96**  |
 | **824.54**   |
