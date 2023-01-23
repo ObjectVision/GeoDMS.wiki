@@ -55,16 +55,16 @@ The optional **alternative(link_imp):alt_imp** specifies that an alternative lin
 
 The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit(alpha,beta,gamma),OrgZone_alpha):D_i,M_ix,C_j,M_xj,Link_flow** indicates the application of a free or origin constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus *β*<sub>*j*</sub> = 1.0; no constraint on the destination side).
 
-- the optional **OrgZone_min** indicates an additional argument: OrgZone → Impedance2 which can also be a single value ([[void]]), indicating a minimum (alternative) impedance to be used for each destination to a void infinite auto interaction potential for each origin. Default value is 0.
-- the optional **DstZone_min** indicates an additional argument: DstZone → Impedance2 which can also be a single value, indicating a minimum (alternative) impedance to be used for each origin to a void infinite auto interaction potential for each destination. Default value is 0.
-- the obligatory **v_i** indicates an additional argument: OrgZone → Mass which can also be a single value, indicating a trip generation weight per origin, aka *v*<sub>*i*</sub>.
-- the obligatory **w_j** indicates an additional argument: DstZone → Mass which can also be a single value, indicating a trip distribution weight per destination, aka *w*<sub>*j*</sub>.
-- the optional **dist_decay** indicates an additional argument *γ* : Float32 that indicates the rate of distance decay. The used interaction potential *t*<sub>*i**j*</sub> is calculated as *t*<sub>*i**j*</sub> := *d*<sub>*i**j*</sub><sup>−*γ*</sup>.
-    - *γ* = 1.0 thus indicates *t*<sub>*i**j*</sub> = 1/*d*<sub>*i**j*</sub>
-    - If no route exists from *i* to *j* (which can be visible in the results when no filtering was applied), *t*<sub>*i**j*</sub> is set to 0.
-    - *γ* = 0.0 indicates *t*<sub>*i**j*</sub> = 1, even when *d*<sub>*i**j*</sub> ≤ 0, except when no route exists. 
-    - *γ* =  − 1.0 indicates *t*<sub>*i**j*</sub> = *d*<sub>*i**j*</sub>
-    - when *d*<sub>*i**j*</sub> ≤ 0 and *γ* ≠ 0.0, *t*<sub>*i**j*</sub> is set to zero, to a void incorporating infinite potentials when no minimum impedances nor departure or arrival impedances were specified. Auto-interaction is then excluded, but included when *γ* = 0.0.
+- the optional **OrgZone_min** indicates an additional argument: **OrgZone → Impedance2** which can also be a single value ([[void]]), indicating a minimum (alternative) impedance to be used for each destination to a void infinite auto interaction potential for each origin. Default value is 0.
+- the optional **DstZone_min** indicates an additional argument: **DstZone → Impedance2** which can also be a single value, indicating a minimum (alternative) impedance to be used for each origin to a void infinite auto interaction potential for each destination. Default value is 0.
+- the obligatory **v_i** indicates an additional argument: **OrgZone → Mass** which can also be a single value, indicating a trip generation weight per origin, aka *v*<sub>*i*</sub>.
+- the obligatory **w_j** indicates an additional argument: **DstZone → Mass** which can also be a single value, indicating a trip distribution weight per destination, aka *w*<sub>*j*</sub>.
+- the optional **dist_decay** indicates an additional argument *γ* : Float32 that indicates the rate of distance decay. The used interaction potential *t*<sub>*ij*</sub> is calculated as *t*<sub>*ij*</sub> := *d*<sub>*ij*</sub><sup>−*γ*</sup>.
+    - *γ* = 1.0 thus indicates *t*<sub>*i**j*</sub> = 1/*d*<sub>*ij*</sub>
+    - If no route exists from *i* to *j* (which can be visible in the results when no filtering was applied), *t*<sub>*ij*</sub> is set to 0.
+    - *γ* = 0.0 indicates *t*<sub>*ij*</sub> = 1, even when *d*<sub>*ij*</sub> ≤ 0, except when no route exists. 
+    - *γ* =  − 1.0 indicates *t*<sub>*i**j*</sub> = *d*<sub>*ij*</sub>
+    - when *d*<sub>*i**j*</sub> ≤ 0 and *γ* ≠ 0.0, *t*<sub>*ij*</sub> is set to zero, to a void incorporating infinite potentials when no minimum impedances nor departure or arrival impedances were specified. Auto-interaction is then excluded, but included when *γ* = 0.0.
 
 <!-- -->
 
