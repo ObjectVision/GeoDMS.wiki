@@ -1,6 +1,6 @@
 *[[Geometric functions]] point_in_all_polygons*
 
-[[images/point_in_all_polygons.png]]
+[[images/Point_in_all_polygons.png]]
 
 ## syntax
 
