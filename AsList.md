@@ -23,8 +23,10 @@ The domain units of arguments *string_dataitem* and *relation* must match.
 ## example
 <pre>
 1. parameter&lt;string&gt; CityListParam := <B>AsList(</B>City/Name, ';'<B>)</B>;  
-<I> result = 'Groningen;Delfzijl;Winschoten;Leeuwarden;Dokkum;Bolsward;Emmen;Assen;Hoogeveen'
+<I> result = 'Groningen;Delfzijl;Winschoten;Leeuwarden;Dokkum;Bolsward;Emmen;Assen;Hoogeveen'</I>
+
 2. attribute&lt;string&gt; CityList (Region) := <B>AsList(</B>City/Name, ';', City/Region_rel<B>)</B>;
+</pre>
 
 | City/Name    | City/Region_rel |
 |--------------|----------------:|
