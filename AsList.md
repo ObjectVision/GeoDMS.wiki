@@ -1,48 +1,33 @@
-*[String functions](String_functions "wikilink") AsList*
+*[[String functions]] AsList*
 
 ## syntax
 
--   asList(*string_dataitem*, *separator*)
--   asList(*string_dataitem*, *separator*, *relation*)
+- asList(*string_dataitem*, *separator*)
+- asList(*string_dataitem*, *separator*, *relation*)
 
 ## definition
 
--   asList(*string_dataitem*, *separator*) results in a string
-    [parameter](parameter "wikilink") with **all values** of
-    *string_dataitem*, separated by the ***separator***
-    [argument](argument "wikilink").
--   asList(*string_dataitem*, *separator*, *relation*) results in a
-    string [attribute](parameter "wikilink") with all values of
-    *string_dataitem*, separated by the *separator*
-    [argument](argument "wikilink"), grouped by the
-    [relation](relation "wikilink") [data item](data_item "wikilink").
-    The [domain unit](domain_unit "wikilink") of the resulting
-    [attribute](attribute "wikilink") is the [values
-    unit](values_unit "wikilink") of the
-    *[relation](relation "wikilink")*
-    [attribute](attribute "wikilink").
+- asList(*string_dataitem*, *separator*) results in a string [[parameter]] with **all values** of *string_dataitem*, separated by the ***separator***     [[argument]].
+- asList(*string_dataitem*, *separator*, *relation*) results in a string [[attribute]] with all values of *string_dataitem*, separated by the *separator*
+argument, grouped by the *[[relation]]* argument. The [[domain unit]] of the resulting attribute is the [[values unit]] of the *relation*.
 
 ## applies to
 
--   [data items](data_item "wikilink") *string_dataitem* and
-    *separator* with string [value type](value_type "wikilink")
--   [relation](relation "wikilink") with [value
-    type](value_type "wikilink") of the group CanBeDomainUnit
+- [[data items|data item]] *string_dataitem* and *separator* with string [[value type]]
+- relation with value type of the group CanBeDomainUnit
 
 ## conditions
 
-The [domain units](domain_unit "wikilink") of
-[arguments](argument "wikilink") *string_dataitem* and *relation* must
-match.
+The domain units of arguments *string_dataitem* and *relation* must match.
 
 ## example
+<pre>
+1. parameter&lt;string&gt; CityListParam := <B>AsList(</B>City/Name, ';'<B>)</B>;  
+<I> result = 'Groningen;Delfzijl;Winschoten;Leeuwarden;Dokkum;Bolsward;Emmen;Assen;Hoogeveen'
+2. attribute&lt;string&gt; CityList (Region) := <B>AsList(</B>City/Name, ';', City/Region_rel<B>)</B>;
 
-[`parameter`](parameter "wikilink")<string>` CityListParam     := `**`AsList`**`(City/Name, ';');  result = 'Groningen;Delfzijl;Winschoten;Leeuwarden;Dokkum;Bolsward;Emmen;Assen;Hoogeveen' `
-[`attribute`](attribute "wikilink")<string>` CityList (Region) := `**`AsList`**`(City/Name, ';', City/Region_rel);`
-
-|              |                 |
-|--------------|-----------------|
 | City/Name    | City/Region_rel |
+|--------------|----------------:|
 | 'Groningen'  | 0               |
 | 'Delfzijl'   | 0               |
 | 'Winschoten' | 0               |
@@ -55,9 +40,8 @@ match.
 
 *domain City, nr of rows = 9*
 
-|                                     |
-|-------------------------------------|
 | **CityList**                        |
+|-------------------------------------|
 | **'Groningen;Delfzijl;Winschoten**' |
 | **'Leeuwarden;Dokkum;Bolsward**'    |
 | **'Emmen;Assen;Hoogeveen**'         |
@@ -66,6 +50,6 @@ match.
 
 ## **see also**
 
--   [AsExprList](AsExprList "wikilink")
--   [AsItemList](AsItemList "wikilink")
--   [AsDataString](AsDataString "wikilink")
+- [[AsExprList]]
+- [[AsItemList]]
+- [[AsDataString]]
