@@ -1,6 +1,6 @@
 [[images/logo_ov.png]]
 
-[[Home]]
+[[GeoDMS|Home]]
 
 - [[Software|Software]]
   * [Releases](https://github.com/ObjectVision/GeoDMS/releases "wikilink")
