@@ -6,17 +6,17 @@ The documentation of the old versions is still available for backward compatibil
 the old functions will become obsolete in future versions.
 </pre>
 
-== syntax ==
+## syntax
 
 - dijkstra_directed(*impedance*: *LinkSet->Measure*, *F1: LinkSet->NodeSet*, *F2: LinkSet->NodeSet*, *startNodes*: *startNode->NodeSet*)
 
-== definition ==
+## definition
 
 The dijkstra_directed function is a variant of the [[dijkstra obsolete: dijkstra|dijkstra functions]]. It is used to apply the [https://en.wikipedia.org/wiki/Dijkstra's_algorithm dijkstra algorithm] in a [https://en.wikipedia.org/wiki/Directed_graph directed graph]. [[Impedances|impedance]] are calculated taken into account the direction of the links. The *F1* [[argument]] defines the start index number for each link, the *F2* argument the end [[index numbers]]. To apply the [https://en.wikipedia.org/wiki/Dijkstra's_algorithm dijkstra algorithm] in an [https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph undirected graph], use the [[dijkstra obsolete: dijkstra|dijkstra functions]].
 
 See for the signature of the dijkstra_directed function the [[dijkstra obsolete: dijkstra|dijkstra function]].
 
-== description ==
+## description
 Undirected links in a directed graph should be added twice to the linkset, in both directions.
 
 The [[connect]] function to add new nodes to the network is at the moment not supported for directed graphs. 
