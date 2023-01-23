@@ -39,7 +39,7 @@ attribute&lt;destination&gt; servicearea_ns (nodeset) := `
        <B>)</B>
        , nr_DestNode
    ); 
-attribute&lt;destination&lt; servicearea (origin) := servicearea_ns[nr_OrgNode];
+attribute&lt;destination&gt; servicearea (origin) := servicearea_ns[nr_OrgNode];
 </pre>
 
 | F1  | F2  |
