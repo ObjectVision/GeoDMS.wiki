@@ -1,35 +1,33 @@
-*[String functions](String_functions "wikilink") unquote*
+*[[String functions]] unquote*
 
 ## syntax
 
--   unquote(*string_dataitem*)
+- unquote(*string_dataitem*)
 
 ## definition
 
-unquote(*string_dataitem*) **removes single quotes** from the values of
-[data item](data_item "wikilink") *string_dataitem*.
+unquote(*string_dataitem*) **removes single quotes** from the values of [[data item]] *string_dataitem*.
 
 ## applies to
 
-[data item](data_item "wikilink") *string_dataitem* with string [value
-type](value_type "wikilink")
+data item *string_dataitem* with string [[value type]]
 
 ## example
 
-[`attribute`](attribute "wikilink")<string>` unquoteA (ADomain) := `**`unquote`**`(A);`
+<pre>
+attribute&lt;string&gt; unquoteA (ADomain) := <B>unquote(</B>A<B>)</B>;
+</pre>
 
-|                          |                        |              |
-|--------------------------|------------------------|--------------|
-| A                        |                        | **unquoteA** |
-| ***'Test***'             | **'Test**'             |              |
-| ***'88hallo99***'        | **'88hallo99**'        |              |
-| ***'+)***'               | **'+)**'               |              |
-| ***'twee woorden***'     | **'twee woorden**'     |              |
-| ***' test met spatie***' | **' test met spatie**' |              |
+| A                        | **unquoteA**           |
+|--------------------------|------------------------|
+| ***'Test***'             | **'Test**'             |
+| ***'88hallo99***'        | **'88hallo99**'        |
+| ***'+)***'               | **'+)**'               |
+| ***'twee woorden***'     | **'twee woorden**'     |
+| ***' test met spatie***' | **' test met spatie**' |
 
 *ADomain nr of rows = 5*
 
 ## see also
-
--   [quote](quote "wikilink")
--   [undquote](undquote "wikilink")
+- [[quote]]
+- [[undquote]]
