@@ -10,7 +10,7 @@ The first section is obligatory and indicates the allowed traversal direction of
 
 - **directed**: only routes from a startPoint to an endPoint that traverses each link forward from node f1 to node f2 are considered and not vice versa.
 - **bidirectional**: also backward traversal is considered through each link, from node f2 to node f1.
-- **bidirectional(link_flag)**: indicates an additional argument Link → Bool, a boolean [[attribute]] of Link, that indicates for each link if it is to be considered as bidirectional. False indicates forward traversal only.
+- **bidirectional(link_flag)**: indicates an additional argument <B>Link → Bool</B>, a boolean [[attribute]] of <B>Link</B>, that indicates for each link if it is to be considered as bidirectional. False indicates forward traversal only.
 
 ## startPoints
 
