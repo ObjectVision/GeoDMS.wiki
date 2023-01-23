@@ -40,7 +40,7 @@ Not Yet Implemented:
 ## example
 
 <pre>
-attribute&lt;gridDomain&gt; GridDomain_rel (destination);
+attribute&lt;GridDomain&gt; GridDomain_rel (destination);
 attribute&lt;float64&gt;    griddist       (GridDomain) := <B>griddist(</B>resistance, GridDomain_rel, const(0.0, destination)<B>)</B>;
 </pre>
 
