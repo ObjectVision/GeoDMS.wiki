@@ -69,17 +69,15 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
 - the optional **dist_logit(alpha,beta,gamma)** indicate three additional arguments that can be used to alternatively define <B>*t*<sub>*ij*</sub></B> as a log-logistic distance decay function of <B>*d*<sub>*ij*</sub>: *t*<sub>*ij*</sub> := (1+*exp*(*α*+*β*⋅ln(*d*<sub>*ij*</sub>)+*γ*⋅*d*<sub>*ij*</sub>))<sup>−1</sup> = (1+*exp*(*α*)⋅*d*<sub>*ij*</sub><sup>*β*</sup>⋅*exp*(*d*<sub>*ij*</sub>)<sup>*γ*</sup>)<sup>−1</sup></B>.
     - note that either **dist_decay** or **dist_logit(alpha,beta,gamma)** must be specified in an interaction section.
 
-<!-- -->
-
 - the optional **OrgZone_alpha** indicates an additional argument: **OrgZone −  > Float32** which can also be a single value, indicating the elasticity of origin's supply for the amount of demand alternatives. ***α* = 1.0** indicates an elastic model; ***α* = 0.0** indicates a push model with fixed supply *v*<sub>*i*</sub> per origin. Default value is 0.
 
 Calculated products (at least one should be specified):
 
-- the optional **D_i**, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named **D_i**, aka <B>*D*<sub>*i*</sub></B>, defined as $D_i:= \\sum\\limits_{j} w_j \\cdot t_{ij}$.
-- the optional **M_ix**, indicates the production of a subitem OrgZone → Mass, a Mass attribute of OrgZone, named **M_ix**, aka *M*<sub>*i**x*</sub>, defined as $M_{ix} := v_i \\cdot\\ D_i^\\alpha = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$. Note that when *D*<sub>*i*</sub> = 0, *D*<sub>*i*</sub><sup>*α*</sup> and *M*<sub>*i**x*</sub> are assumed to be zero, even if *α* = 0, in order to respect the fact that if there is no demand potential at all, it cannot be raised to a set demand whatever the elasticity.
-- the optional **C_j**, indicates the production of a subitem DstZone → Mass, a Mass attribute of DstZone, named **C_j**, aka *C*<sub>*j*</sub>, defined as $C_j:= \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$.
-- the optional **M_xj**, indicates the production of a subitem DstZone → Mass, a Mass attribute of DstZone, named **M_xj**, aka *m*<sub>*x**j*</sub>, defined as $M_{xj}:= w_j \\cdot C_j = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$.
-- the optional **Link_flow**, indicates the production of a traffic flow network assignment, a subitem Link → Mass, a Mass attribute of Link, named **Link_flow**, aka *L**F*<sub>*l*</sub>, defined as $LF_l := \\sum\\limits_{l \\in i \\rightarrow j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$.
+- the optional **D_i**, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named **D_i**, aka <B>*D*<sub>*i*</sub></B>, defined as <B>$D_i:= \\sum\\limits_{j} w_j \\cdot t_{ij}$</B>.
+- the optional **M_ix**, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named **M_ix**, aka <B>*M*<sub>*ix*</sub></B>, defined as <B>$M_{ix} := v_i \\cdot\\ D_i^\\alpha = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$</B>. Note that when <B>*D*<sub>*i*</sub> = 0</B>, <B>*D*<sub>*i*</sub><sup>*α*</sup></B> and <B>*M*<sub>*ix*</sub></B> are assumed to be zero, even if <B>*α* = 0</B>, in order to respect the fact that if there is no demand potential at all, it cannot be raised to a set demand whatever the elasticity.
+- the optional **C_j**, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named **C_j**, aka <B>*C*<sub>*j*</sub></B>, defined as <B>$C_j:= \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$</B>.
+- the optional **M_xj**, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named **M_xj**, aka <B>*m*<sub>*xj*</sub></B>, defined as <B>$M_{xj}:= w_j \\cdot C_j = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$</B>.
+- the optional **Link_flow**, indicates the production of a traffic flow network assignment, a subitem <B>Link → Mass</B>, a Mass attribute of Link, named **Link_flow**, aka <B>*LF*<sub>*l*</sub></B>, defined as <B>$LF_l := \\sum\\limits_{l \\in i \\rightarrow j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$</B>.
 
 ## traceback production
 
