@@ -17,7 +17,9 @@ the old functions will become obsolete in future versions.
 The dijkstra_od functions apply the [dijkstra algorithm](https://en.wikipedia.org/wiki/Dijkstra's_algorithm) to calculate the shortest network impedance from a set of origin points to a set of destination points.**The result is an O(rigin) D(estination) matrix,** in Dutch: Herkomst/Bestemmingsmatrix.
 
 - dijkstra_od(*link_impedance,link_node1_rel, lin_node2_rel,originloc_node_rel, originloc_impedance, originloc_origin_rel,destloc_node, destloc_impedance, destloc_dest_rel*)
+
 or
+
 - dijkstra_od_maxdist(*link_impedance,link_node1_rel, lin_node2_rel,originloc_node_rel, originloc_impedance, originloc_origin_rel,destloc_node, destloc_impedance, destloc_dest_rel,origin_impedance_max*)
 
 with:
