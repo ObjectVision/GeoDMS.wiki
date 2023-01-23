@@ -1,7 +1,9 @@
 *[[Network functions]] obsolete: dijkstra*
 
 <pre>
-Starting from GeoDMS version 7.115, a new set of dijkstra functions replace the ones described below. The documentation of this old versions is still available for backward compatibility, the old function will become obsolete in future versions.
+Starting from GeoDMS version 7.115, a new set of dijkstra functions replace the ones described below. 
+The documentation of this old versions is still available for backward compatibility, 
+the old function will become obsolete in future versions.
 </pre>
 
 ## syntax
