@@ -1,4 +1,4 @@
-*[[String functions]] Ltrim*
+*[[String functions]] ltrim*
 
 ## syntax
 
