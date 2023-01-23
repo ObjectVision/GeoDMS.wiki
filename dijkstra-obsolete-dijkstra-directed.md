@@ -12,7 +12,7 @@ the old functions will become obsolete in future versions.
 
 ## definition
 
-The dijkstra_directed function is a variant of the [[dijkstra obsolete: dijkstra|dijkstra functions]]. It is used to apply the [https://en.wikipedia.org/wiki/Dijkstra's_algorithm dijkstra algorithm] in a [https://en.wikipedia.org/wiki/Directed_graph directed graph]. [[Impedances|impedance]] are calculated taken into account the direction of the links. The *F1* [[argument]] defines the start index number for each link, the *F2* argument the end [[index numbers]]. To apply the [https://en.wikipedia.org/wiki/Dijkstra's_algorithm dijkstra algorithm] in an [https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph undirected graph], use the [[dijkstra obsolete: dijkstra|dijkstra functions]].
+The dijkstra_directed function is a variant of the [[dijkstra obsolete: dijkstra|dijkstra functions]]. It is used to apply the [Dijkstra's_algorithm](https://en.wikipedia.org/wiki/Dijkstra's_algorithm dijkstra algorithm) in a [[directed graph|https://en.wikipedia.org/wiki/Directed_graph]]. [[Impedances|impedance]] are calculated taken into account the direction of the links. The *F1* [[argument]] defines the start index number for each link, the *F2* argument the end [[index numbers]]. To apply the [https://en.wikipedia.org/wiki/Dijkstra's_algorithm dijkstra algorithm] in an [https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph undirected graph], use the [[dijkstra obsolete: dijkstra|dijkstra functions]].
 
 See for the signature of the dijkstra_directed function the [[dijkstra obsolete: dijkstra|dijkstra function]].
 
