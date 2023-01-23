@@ -10,13 +10,13 @@
 
 ## applies to
 
-- [[data item] *string_dataitem* with string [[value type]]
+- [[data item]] *string_dataitem* with string [[value type]]
 
 ## example
 
 <pre>
 parameter&lt;string&gt; CityListParam := <B>AsDataString(</B>City/Name<B>)</B>;  
-<I> result = 'Groningen,Delfzijl,Winschoten,Leeuwarden,Dokkum,Bolsward,Emmen,Assen,Hoogeveen' `
+<I> result = 'Groningen,Delfzijl,Winschoten,Leeuwarden,Dokkum,Bolsward,Emmen,Assen,Hoogeveen'</I>
 </pre>
 
 | City/Name    | City/RegionNr |
