@@ -32,197 +32,23 @@ The from_utf function can be used in string comparisons, for instance to compare
 attribute&lt;string&gt; from_utf (TextDomain) := <B>from_utf(</B>a<B>)</B>;
 </pre>
 
-<table>
-<tbody>
-<tr class="odd">
-<td><p>a</p></td>
-<td><p>b</p></td>
-<td><p>c</p></td>
-<td><p>d</p></td>
-<td><p>e</p></td>
-<td><p>f</p></td>
-<td><p>g</p></td>g
-<td></td>
-<td><p><strong>from_utf</strong></p></td>
-</tr>
-<tr class="even">
-<td><p>À</p></td>
-<td><p>Á</p></td>
-<td><p>Â</p></td>
-<td><p>Ä</p></td>
-<td><p>Ã</p></td>
-<td><p>Å</p></td>
-<td><p>Æ</p></td>
-<td><p><strong>A</strong></p></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td><p>à</p></td>
-<td><p>á</p></td>
-<td><p>â</p></td>
-<td><p>ä</p></td>
-<td><p>ã</p></td>
-<td><p>å</p></td>
-<td><p>æ</p></td>
-<td><p><strong>a</strong></p></td>
-<td></td>
-</tr>
-<tr class="even">
-<td><p>Ç</p></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td><p><strong>C</strong></p></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td><p>ç</p></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td><p><strong>c</strong></p></td>
-<td></td>
-</tr>
-<tr class="even">
-<td><p>È</p></td>
-<td><p>É</p></td>
-<td><p>Ê</p></td>
-<td><p>Ë</p></td>
-<td></td>
-<td></td>
-<td></td>
-<td><p><strong>E</strong></p></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td><p>è</p></td>
-<td><p>é</p></td>
-<td><p>ê</p></td>
-<td><p>ë</p></td>
-<td></td>
-<td></td>
-<td></td>
-<td><p><strong>e<br />
-</strong></p></td>
-<td></td>
-</tr>
-<tr class="even">
-<td><p>Ì</p></td>
-<td><p>Í</p></td>
-<td><p>Î</p></td>
-<td><p>Ï</p></td>
-<td></td>
-<td></td>
-<td></td>
-<td><p><strong>I</strong></p></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td><p>ì</p></td>
-<td><p>í</p></td>
-<td><p>î</p></td>
-<td><p>ï</p></td>
-<td><p>ï</p></td>
-<td></td>
-<td></td>
-<td><p><strong>i</strong></p></td>
-<td></td>
-</tr>
-<tr class="even">
-<td><p>Ñ</p></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td><p><strong>N</strong></p></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td><p>ñ</p></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td><p><strong>n</strong></p></td>
-<td></td>
-</tr>
-<tr class="even">
-<td><p>Ò</p></td>
-<td><p>Ó</p></td>
-<td><p>Ô</p></td>
-<td><p>Ö</p></td>
-<td><p>Õ</p></td>
-<td><p>Ø</p></td>
-<td><p>Œ</p></td>
-<td><p><strong>O</strong></p></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td><p>ò</p></td>
-<td><p>ó</p></td>
-<td><p>ô</p></td>
-<td><p>ö</p></td>
-<td><p>õ</p></td>
-<td><p>ø</p></td>
-<td><p>œ</p></td>
-<td><p><strong>o</strong></p></td>
-<td></td>
-</tr>
-<tr class="even">
-<td><p>Ù</p></td>
-<td><p>Ú</p></td>
-<td><p>Û</p></td>
-<td><p>Ü</p></td>
-<td></td>
-<td></td>
-<td></td>
-<td><p><strong>U</strong></p></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td><p>ù</p></td>
-<td><p>ú</p></td>
-<td><p>û</p></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td><p><strong>u</strong></p></td>
-<td></td>
-</tr>
-<tr class="even">
-<td><p>Ý</p></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td><p><strong>Y</strong></p></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td><p>ý</p></td>
-<td><p>ÿ</p></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td><p><strong>y</strong></p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+|a|	b|	c|	d|	e|	f|	g| **from_utf**|
+|-|------|-------|-------|-------|-------|-------|-------------|
+|À|	Á|	Â|	Ä|	Ã|	Å|	Æ|        **A**|
+|à|	á|	â|	ä|	ã|	å|	æ|	  **a**|
+|Ç|	 |	 |	 |	 |	 |	 |        **C**|
+|ç|	 |	 |	 |	 |	 |	 |	  **c**|
+|È|	É|	Ê|	Ë|	 |	 |	 |	  **E**|
+|è|	é|	ê|	ë|	 |	 |	 |	  **e**|
+|Ì|	Í|	Î|	Ï|	 |	 |	 |	  **I**|
+|ì|	í|	î|	ï|	ï|	 |	 |	  **i**|
+|Ñ|      |	 |	 |	 |	 |	 |        **N**|
+|ñ|	 |	 |	 |	 |	 |	 |	  **n**|
+|Ò|	Ó|	Ô|	Ö|	Õ|	Ø|	Œ|	  **O**|
+|ò|	ó|	ô|	ö|	õ|	ø|	œ|	  **o**|
+|Ù|	Ú|	Û|	Ü|	 |	 |	 |	  **U**|
+|ù|	ú|	û|	 |	 |	 |	 |     	  **u**|
+|Ý|	 |	 |	 |	 |	 |	Y|             |
+|ý|	ÿ|	 |	 |	 |	 |	 |	  **y**|
 
 *TextDomain, nr of rows = 16*
