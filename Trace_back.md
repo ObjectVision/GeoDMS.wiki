@@ -1,84 +1,75 @@
-*[Network functions](Network_functions "wikilink") traceback*
+*[[Network functions]] traceback*
 
 ## syntax
 
--   trace_back(*F1*, *F2*, *dijkstra/traceback*, *capacity*)
+- trace_back(*F1*, *F2*, *dijkstra/traceback*, *capacity*)
 
 ## definition
 
-trace_back(*F1*, *F2*, *dijkstra/traceback*, *capacity*) calculates
-**flows in a network**.
+trace_back(*F1*, *F2*, *dijkstra/traceback*, *capacity*) calculates **flows in a network**.
 
-Based on the results of [dijkstra](dijkstra_general "wikilink")
-calculations, the trace_back function results in the amount of flow for
-each link in the network.
+Based on the results of [[dijkstra|dijkstra general]] calculations, the trace_back function results in the amount of flow for each link in the network.
 
 The trace_back function requests four arguments:
 
--   *F1*: [relation](relation "wikilink") to the from node of each
-    link;
--   *F2*: [relation](relation "wikilink") to the to node of each link;
--   *dijkstra/traceback*: the node to node traceback item, a generated
-    [subitem](subitem "wikilink") by the [dijkstra
-    function](Dijkstra_functions "wikilink")
--   *capacity*: capacity indicator for each node.
+- *F1*: [[relation]] to the from node of each link;
+- *F2*: relation to the to node of each link;
+- *dijkstra/traceback*: the node to node traceback item, a generated [[subitem]] by the [[dijkstra function|dijkstra functions]]
+- *capacity*: capacity indicator for each node.
 
 ## applies to
 
--   [attributes](attribute "wikilink") *F1*, *F2* and
-    *dijkstra/traceback* with uint32 [value
-    type](value_type "wikilink")
--   [attribute](attribute "wikilink") *capacity* with Numeric [value
-    type](value_type "wikilink")
+- [[attributes|attribute]] *F1*, *F2* and *dijkstra/traceback* with uint32 [[value type]]
+- attribute *capacity* with Numeric value type
 
 ## conditions
 
-The [domain unit](domain_unit "wikilink") of
-[attributes](attribute "wikilink") *F1* and *F2* must match.
+The [[domain unit]] of attributes *F1* and *F2* must match.
 
 ## example
 
-[`attribute`](attribute "wikilink")<meter>`   dist (NodeSet) := dijkstra(dist, F1, F2, nr_DestNode);`
-[`attribute`](attribute "wikilink")<nr_pers>` flow (LinkSet) :=`
-`   value(`
-`      `**`trace_back`**`(`
-`           F1`
-`         , F2`
-`         , dist/TraceBack`
-`         , pcount(nr_OrgNode)`
-`      )`
-`      , nr_pers`
-`   );`
+<pre>
+attribute&lt;meter&gt;   dist (NodeSet) := dijkstra(dist, F1, F2, nr_DestNode);
+attribute&lt;nr_pers&gt; flow (LinkSet) :=
+   value(
+      <B>trace_back(</B>
+           F1
+         , F2
+         , dist/TraceBack
+         , pcount(nr_OrgNode)
+      <B>)</B>
+      , nr_pers
+   );
+</pre>
 
-|     |     |       |          |
-|-----|-----|-------|----------|
-| F1  | F2  |       | **flow** |
-| 8   | 7   | **0** |          |
-| 1   | 4   | **2** |          |
-| 16  | 15  | **0** |          |
-| 2   | 3   | **1** |          |
-| 5   | 4   | **1** |          |
-| 6   | 7   | 2     |          |
-| 9   | 10  | **1** |          |
-| 12  | 11  | **1** |          |
-| 14  | 15  | **0** |          |
-| 18  | 20  | **1** |          |
-| 19  | 17  | **1** |          |
-| 3   | 0   | **0** |          |
-| 4   | 11  | **1** |          |
-| 7   | 1   | **2** |          |
-| 10  | 3   | 1     |          |
-| 11  | 13  | **0** |          |
-| 13  | 17  | **0** |          |
-| 15  | 10  | **0** |          |
-| 20  | 21  | **0** |          |
-| 17  | 20  | **1** |          |
+| F1  | F2  |**flow**|
+|----:|----:|-------:|
+| F1  | F2  |        |
+| 8   | 7   | **0**  |
+| 1   | 4   | **2**  |
+| 16  | 15  | **0**  |
+| 2   | 3   | **1**  |
+| 5   | 4   | **1**  |
+| 6   | 7   | 2      |
+| 9   | 10  | **1**  |
+| 12  | 11  | **1**  |
+| 14  | 15  | **0**  |
+| 18  | 20  | **1**  |
+| 19  | 17  | **1**  |
+| 3   | 0   | **0**  |
+| 4   | 11  | **1**  |
+| 7   | 1   | **2**  |
+| 10  | 3   | 1      |
+| 11  | 13  | **0**  |
+| 13  | 17  | **0**  |
+| 15  | 10  | **0**  |
+| 20  | 21  | **0**  |
+| 17  | 20  | **1**  |
 
 *domain Linkset, nr of rows = 19*
 
-|            |
-|------------|
 | nr_OrgNode |
+|-----------:|
 | 14         |
 | 12         |
 | 9          |
