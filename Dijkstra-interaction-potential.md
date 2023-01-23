@@ -7,7 +7,7 @@ In order to get tij and Mij, the calculated interaction potential and trip flow 
 - When no alternative link impedance is given, define as extra sub-item of the resulting od-pair unit:
 
 <pre>
-attribute&lt;loat32&gt; t_ij := impedance >= 1e+38f
+attribute&lt;float32&gt; t_ij := impedance >= 1e+38f
 ? 0f
 : distDecay == 0f
   ? 1f
