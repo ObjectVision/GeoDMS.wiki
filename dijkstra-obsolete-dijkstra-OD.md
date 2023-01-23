@@ -79,7 +79,7 @@ unit&lt;uint32&gt; odd := <B>dijkstra_m(</B>
      , F2
      , network/nr_OrgNode
      , network/nr_DestNode
-   <B>)</B>;
+   <B>)</B>
 {
    attribute&lt;ODomain&gt; originn_nr      :=     id(OD) / #DDomain;
    attribute&lt;DDomain&gt; destination_rel := mod(id(OD) , #DDomain);
