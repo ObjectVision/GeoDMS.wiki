@@ -132,4 +132,4 @@ attribute&lt;codes&gt; raster_merged (DomainM) :=
 
 ## See also
 
-[[merge]]
+- [[merge]]
