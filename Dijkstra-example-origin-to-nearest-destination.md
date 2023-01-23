@@ -50,7 +50,7 @@ attribute&lt;meter&gt; dist_nodeset (nodeset):= <B>dijkstra_s(</B>
       , Network/F1
       , Network/F2
       , destnoder_rel
-   );
+   <B>)</B>;
 
 attribute&lt;meter&gt; distance (origin) := dist_nodeset[network/OrgNode_rel];
 </pre>
