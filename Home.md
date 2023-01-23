@@ -1,4 +1,5 @@
-Welcome on the documentation section of the GeoDMS. Use the sidebar (at the right) to navigate to the relevant sections of the documentation.
+Welcome on the documentation section of the GeoDMS. 
+Use the sidebar (at the right) to navigate to the relevant sections of the documentation.
 
 The GeoDMS is a software framework for (spatial) modelling, used for:
 
