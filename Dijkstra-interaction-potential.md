@@ -1,4 +1,4 @@
-*[Network functions] dijkstra interaction potential*
+*[[Network functions]] dijkstra interaction potential*
 
 ## interaction potential
 
@@ -40,7 +40,7 @@ When OrgZone_min or DstZone_min were specified, replace the last impedance measu
 The Mij can then be calculated with
 
 <pre>
-attribute&lt;float32&gt;M_ij := D_i[OrgZone_rel] <= 0f
+attribute&lt;float32&gt; M_ij := D_i[OrgZone_rel] <= 0f
    ? 0f
    : t_ij * D_i[OrgZone_rel]^(demand_alpha - 1.0f);
 </pre>
