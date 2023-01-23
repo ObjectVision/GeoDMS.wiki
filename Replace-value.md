@@ -6,7 +6,7 @@
 
 ## definition
 
-replace_value(*source_string_dataitem*, *old_string*, *new_string*) **replace_values ''old_string***in the*source_string_dataitem'' **with *new_string***.
+replace_value(*source_string_dataitem*, *old_string*, *new_string*) **replace_values *old_string*** in the *source_string_dataitem* **with *new_string***.
 
 ## description
 
