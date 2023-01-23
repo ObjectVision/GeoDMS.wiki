@@ -46,12 +46,13 @@ The domain units of attributes *impedance*, *F1* and *F2* must match.
 
 ## example
 
+<pre>
 attribute&lt;meter&gt; dist_nodeset (nodeset) := <B>dijkstra(</B>dist ,F1 ,F2, DestNode_rel<B>)</B>;  
 <I>// replace this obsolete syntax for the new dijkstra functions to:   
    // dijkstra_s(  
    //    'bidirectional;startPoint(Node_rel);node:TraceBack'  
    //   , LinkSet/length, Network/F1, Network/F2, destnoder_rel  
-   //)</I>  
+   // )</I>  
   
 attribute&lt;meter&gt; distance (origin) := dist_nodeset[network/OrgNode_rel];
 </pre>
