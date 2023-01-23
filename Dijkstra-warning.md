@@ -2,7 +2,7 @@
 
 ## memory and disk issues
 
-The od variants of the dijkstra functions result in a [[domain uni]] which is a subset of the cartesian product of the origin and destination domain units.
+The od variants of the dijkstra functions result in a [[domain unit]] which is a subset of the cartesian product of the origin and destination domain units.
 
 Be aware that this could result in a very large array, causing memory and disk issues. Be aware of the [[cardinality]] of these resulting domain units, especially when a full od table is requested.
 
