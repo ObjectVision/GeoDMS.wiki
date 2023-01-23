@@ -28,17 +28,17 @@ The domain units of the arguments *string_dataitem* and *relation* must match.
 2. attribute&lt;string&gt; CityList (Region) := <B>AsItemList(</B>City/Name, City/Region_rel<B>)</B>;
 </pre>
 
-| City/Name    | City/RegionNr |
-|--------------|--------------:|
-| 'Groningen'  | 0             |
-| 'Delfzijl'   | 0             |
-| 'Winschoten' | 0             |
-| 'Leeuwarden' | 1             |
-| 'Dokkum'     | 1             |
-| 'Bolsward'   | 1             |
-| 'Emmen'      | 2             |
-| 'Assen'      | 2             |
-| 'Hoogeveen'  | 2             |
+| City/Name    | City/Region_rel |
+|--------------|----------------:|
+| 'Groningen'  | 0               |
+| 'Delfzijl'   | 0               |
+| 'Winschoten' | 0               |
+| 'Leeuwarden' | 1               |
+| 'Dokkum'     | 1               |
+| 'Bolsward'   | 1               |
+| 'Emmen'      | 2               |
+| 'Assen'      | 2               |
+| 'Hoogeveen'  | 2               |
 
 *domain City, nr of rows = 9*
 
