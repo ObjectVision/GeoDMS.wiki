@@ -32,4 +32,4 @@ parameter&lt;string&gt; ValidItemName := <B>AsItemName(</B>a<B>)</B>;
 
 | a              | **ValidItemName**     |
 |----------------|-----------------------|
-| '12&e @b naam' | **'_12_e_@b_naam**'   |
+| '12&e €b naam' | **'_12_e_€b_naam**'   |
