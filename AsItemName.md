@@ -1,4 +1,4 @@
-*[String functions](String_functions "wikilink") AsItemName*
+*[[String functions]] AsItemName*
 
 ## syntax
 
