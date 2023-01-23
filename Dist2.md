@@ -27,11 +27,11 @@ unit&lt;spoint&gt; pot3Range: range = "[{-1, -1}, {2, 2})"
    attribute&lt;uint32&gt; distMatr := <B>dist2(</B>point(0s, 0s, pot3Range), uint32<B>)</B>;
 };
 </pre>
-
-| **pot3Range/distMatr** |           | 
-|-----------------------:|----:|----:|
-| **2**                  |**1**|**2**|
-| **1**                  |**0**|**1**|
-| **2**                  |**1**|**2**|
+**pot3Range/distMatr**
+|        |     |     | 
+|-------:|----:|----:|
+| **2**  |**1**|**2**|
+| **1**  |**0**|**1**|
+| **2**  |**1**|**2**|
 
 *domain pot3Range, nr of rows = 3, nr of cols = 3*
