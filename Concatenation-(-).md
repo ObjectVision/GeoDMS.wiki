@@ -15,7 +15,7 @@ The [[+ operator|add]] is also in use for numeric additions. String concatenatio
 
 ## applies to
 
-- [[data items|data_item]] with string [[value type]]
+- [[data items|data item]] with string [[value type]]
 
 ## conditions
 
