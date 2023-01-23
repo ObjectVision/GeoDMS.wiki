@@ -48,7 +48,7 @@ attribute&lt;string&gt; from_utf (TextDomain) := <B>from_utf(</B>a<B>)</B>;
 |ò|	ó|	ô|	ö|	õ|	ø|	œ|	  **o**|
 |Ù|	Ú|	Û|	Ü|	 |	 |	 |	  **U**|
 |ù|	ú|	û|	 |	 |	 |	 |     	  **u**|
-|Ý|	 |	 |	 |	 |	 |	Y|             |
+|Ý|	 |	 |	 |	 |	 |	 |        **Y**|
 |ý|	ÿ|	 |	 |	 |	 |	 |	  **y**|
 
 *TextDomain, nr of rows = 16*
