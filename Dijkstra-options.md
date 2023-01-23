@@ -63,7 +63,7 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
     - <B>*γ* = 1.0</B> thus indicates <B>*t*<sub>*ij*</sub> = 1/*d*<sub>*ij*</sub></B>
     - If no route exists from *i* to *j* (which can be visible in the results when no filtering was applied), <B>*t*<sub>*ij*</sub></B> is set to 0.
     - <B>*γ* = 0.0</B> indicates <B>*t*<sub>*ij*</sub> = 1</B>, even when <B>*d*<sub>*ij*</sub> ≤ 0</B>, except when no route exists. 
-    - <B>*γ* = − 1.0</B >indicates <B>*t*<sub>*ij*</sub> = *d*<sub>*ij*</sub></B>
+    - <B>*γ* = − 1.0</B> indicates <B>*t*<sub>*ij*</sub> = *d*<sub>*ij*</sub></B>
     - when <B>*d*<sub>*ij*</sub> ≤ 0</B> and <B>*γ* ≠ 0.0, *t*<sub>*ij*</sub></B> is set to zero, to a void incorporating infinite potentials when no minimum impedances nor departure or arrival impedances were specified. Auto-interaction is then excluded, but included when <B>*γ* = 0.0</B>.
 
 <!-- -->
