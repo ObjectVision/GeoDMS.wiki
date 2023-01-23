@@ -28,7 +28,7 @@ unit&lt;spoint&gt; pot3Range: range = "[{-1, -1}, {2, 2})"
 };
 </pre>
 
-| **pot3Range/distMatr** |     |     | 
+| **pot3Range/distMatr** |           | 
 |-----------------------:|----:|----:|
 | **2**                  |**1**|**2**|
 | **1**                  |**0**|**1**|
