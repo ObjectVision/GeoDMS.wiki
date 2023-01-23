@@ -29,7 +29,7 @@ The from_utf function can be used in string comparisons, for instance to compare
 ## example
 
 <pre>
-attribute&lt;string&t; from_utf (TextDomain) := <B>from_utf(</B>a<B>)</B>;
+attribute&lt;string&gt; from_utf (TextDomain) := <B>from_utf(</B>a<B>)</B>;
 </pre>
 
 <table>
