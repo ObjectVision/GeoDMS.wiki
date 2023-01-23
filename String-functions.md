@@ -9,8 +9,7 @@ String [[functions|Operators and functions]] operate on [[data items|data item]]
 -   [[strpos (string position)|strpos]] - *get the first character position of a specific character*
 -   [[strrpos (string right position)|strrpos]] - *get the first character position of a specific character, starting from the right*
 -   [[strcount (string count)|strcount]] - *count the number a of occurrences of a substring in a string value*
--   [[sort_str (sort string)|sort_str]] - *sort string values in ascending order*
-
+-   [[sort_str (sort string)|sort_str]] - *sort string values in ascending order* <BR>
 -   [[quote]] - *add single quotes around a string value*
 -   [[unquote]] - *remove single quotes from a string value*
 -   [[dquote]] - *add double quotes around a string value*
