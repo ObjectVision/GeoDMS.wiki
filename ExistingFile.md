@@ -1,5 +1,4 @@
-*[File, Folder and Read
-functions](File,_Folder_and_Read_functions "wikilink") ExistingFile*
+*[[File, Folder and Read functions]] ExistingFile*
 
 ## syntax
 
