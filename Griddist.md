@@ -45,13 +45,13 @@ attribute&lt;float64&gt;    griddist       (GridDomain) := <B>gridd
 </pre>
 
 *resistance* 
-| | | 
-|:|:|
-|1|1|
-|2|3|
-|2|4|
-|5|6|
-|2|2|
+|  |  | 
+|-:|-:|
+| 1| 1|
+| 2| 3|
+| 2| 4|
+| 5| 6|
+| 2| 2|
 
 *GridDomain, nr of rows = 5, nr of cols = 5*
 
