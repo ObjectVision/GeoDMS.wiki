@@ -6,7 +6,7 @@
 
 ## definition
 
-replace(*source_string_dataitem*, *old_substring*, *new_substring*) **replaces ''old_substring***in the*source_string_dataitem'' **with *new_substring***.
+replace(*source_string_dataitem*, *old_substring*, *new_substring*) **replaces *old_substring*** in the *source_string_dataitem* **with *new_substring***.
 
 ## description
 
