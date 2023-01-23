@@ -1,4 +1,4 @@
-*[Grid functions](Grid_functions "wikilink") district*
+*[[Grid functions]] district*
 
 ## syntax
 
