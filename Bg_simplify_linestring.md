@@ -1,6 +1,6 @@
 *[[Geometric functions]] bg_simplify_linestring*
 
-[[images/bg_simplify_linestring.png]]
+[[images/Bg_simplify_linestring.png]]
 
 ## syntax
 
