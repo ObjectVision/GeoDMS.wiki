@@ -73,7 +73,7 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
 
 Calculated products (at least one should be specified):
 
-- the optional **D_i**, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named **D_i**, aka <B>*D*<sub>*i*</sub></B>, defined as $D_i:= \\sum\\limits_{j} w_j \\cdot t_{ij}$.
+- the optional **D_i**, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named **D_i**, aka <B>*D*<sub>*i*</sub></B>, defined as **$D_i:= \\sum\\limits_{j} w_j \\cdot t_{ij}$**.
 - the optional **M_ix**, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named **M_ix**, aka <B>*M*<sub>*ix*</sub></B>, defined as <B>$M_{ix} := v_i \\cdot\\ D_i^\\alpha = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$</B>. Note that when <B>*D*<sub>*i*</sub> = 0</B>, <B>*D*<sub>*i*</sub><sup>*α*</sup></B> and <B>*M*<sub>*ix*</sub></B> are assumed to be zero, even if <B>*α* = 0</B>, in order to respect the fact that if there is no demand potential at all, it cannot be raised to a set demand whatever the elasticity.
 - the optional **C_j**, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named **C_j**, aka <B>*C*<sub>*j*</sub></B>, defined as <B>$C_j:= \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$</B>.
 - the optional **M_xj**, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named **M_xj**, aka <B>*m*<sub>*xj*</sub></B>, defined as <B>$M_{xj}:= w_j \\cdot C_j = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$</B>.
