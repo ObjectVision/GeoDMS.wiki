@@ -81,7 +81,7 @@ Calculated products (at least one should be specified):
 
 ## traceback production
 
-the optional **node:TraceBack** (only available for **dijkstra_s**) produces a subitem TraceBack : Node → Link, a Node attribute of Node, indicating for each node which Link of the grown tree(s) traces back to the origin of startPoint Node(s).
+the optional **node:TraceBack** (only available for **dijkstra_s**) produces a subitem <B>TraceBack : Node → Link</B>, a Node attribute of Node, indicating for each node which Link of the grown tree(s) traces back to the origin of startPoint Node(s).
 
 For the **dijkstra_m** function, producing this info is complicated by the fact that a trace back would be available for each origin.
 
@@ -89,16 +89,16 @@ For the **dijkstra_m** function, producing this info is complicated by the fact 
 
 the optional **od:impedance,OrgZone_rel,DstZone_rel,LinkSet**, indicates the production of a specific kind of od-paid entity and related attributes.
 
-- the optional **impedance** indicates the production of a subitem impedance : OD → Impedance, an attribute with the lowest route impedance per found od-pair. This impedance includes startPoint(impedance) and endPoint(impedance) but not OrgZone_min nor DstZone_min.
-- the optional **OrgZone_rel** indicates the production of a subitem OrgZone_rel : OD → OrgZone, an attribute with the OrgZone of each od-pair.
-- the optional **DstZone_rel** indicates the production of a subitem DstZone_rel : OD → DstZone, an attribute with the DstZone of each od-pair.
-- the optional **LinkSet** indicates the production of a subitem LinkSet : OD → Link-sequence, an attribute with the sequence of Links of each od-pair route.
+- the optional **impedance** indicates the production of a subitem **impedance : OD → Impedance**, an attribute with the lowest route impedance per found od-pair. This impedance includes startPoint(impedance) and endPoint(impedance) but not OrgZone_min nor DstZone_min.
+- the optional **OrgZone_rel** indicates the production of a subitem **OrgZone_rel : OD → OrgZone**, an attribute with the OrgZone of each od-pair.
+- the optional **DstZone_rel** indicates the production of a subitem **DstZone_rel : OD → DstZone**, an attribute with the DstZone of each od-pair.
+- the optional **LinkSet** indicates the production of a subitem **LinkSet : OD → Link-sequence**, an attribute with the sequence of Links of each od-pair route.
 
 When no od-pair related products are requested (including no **alt_imp**), the memory footprint of the operation will be greatly reduced as intermediate potentials and route flows per od-pair are produced per OrgZone and directly aggregated to the OrgZone, DstZone, and/or Link level and no storage is required per od-pair simultaneously for different OrgZones.
 
-## production of *t*<sub>*i**j*</sub> and *M*<sub>*i**j*</sub>
+## production of *t*<sub>*ij*</sub> and *M*<sub>*ij*</sub>
 
-In order to get *t*<sub>*i**j*</sub> and *M*<sub>*i**j*</sub>, the calculated interaction potential and trip flow per od-pair, one can recalculate them from the results available from **od:impedance,OrgZone_rel,DstZone_rel**
+In order to get <B>*t*<sub>*ij*</sub></B> and <B>*M*<sub>*ij*</sub></B>, the calculated interaction potential and trip flow per od-pair, one can recalculate them from the results available from **od:impedance,OrgZone_rel,DstZone_rel**
 
 - When no alternative link impedance is given, define as extra subitem of the resulting od-pair unit:
 
@@ -106,7 +106,7 @@ In order to get *t*<sub>*i**j*</sub> and *M*<sub>*i**j*</sub>, the calculated in
 attribute&lt;float32&gt; t_ij := impedance >= 1e+38f ? 0.0f : distDecay == 0.0f ? 1.0f : impedance^-distDecay;
 </pre>
 
-Note that *t*<sub>*i**j*</sub> \>  = max_dist only for od-pairs without available route, which only appears in results when no filtering option was used. If filtering was used and it is known that distDecay is non-zero, the above can be simplified to
+Note that <B>*t*<sub>*ij*</sub> >= max_dist</B> only for od-pairs without available route, which only appears in results when no filtering option was used. If filtering was used and it is known that distDecay is non-zero, the above can be simplified to
 
 <pre>
 attribute&lt;float32&gt; t_ij := impedance^-distDecay;
@@ -123,14 +123,12 @@ attribute&lt;float32&gt; t_ij := !IsDefined(alt_imp) ? 0.0f : distDecay 
     - **max_elem(impedance, min_imp[DstZone_rel])** when **min_imp** is given per destination zone, or just
     - **max_elem(impedance, min_imp)** when it is a single value parameter, applied for all od-pairs.
 
-<!-- -->
-
--   The *M*<sub>*i**j*</sub> can then be calculated with
+- The </B>*M*<sub>*ij*</sub></B> can then be calculated with
 <pre>
 attribute&lt;float32&gt; M_ij := D_i[OrgZone_rel] <= 0.0f ? 0.0f : t_ij*D_i[OrgZone_rel]^(demand_alpha-1.0f);
 </pre>
 
--   if the demand for each zone i is assumed to be inelastic , i.e. demand_alpha == 0f, this can be simplified to
+- if the demand for each zone i is assumed to be inelastic , i.e. demand_alpha == 0f, this can be simplified to
 
 <pre>
 attribute&lt;float32&gt; M_ij := D_i[OrgZone_rel] <= 0.0f ? 0.0f : t_ij*(1.0f / D_i)[OrgZone_rel];
