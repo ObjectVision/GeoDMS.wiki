@@ -66,10 +66,12 @@ attribute&lt;codes&gt; ToBeMergedIII (SubGrids/DomainC) := const(30, SubGrids/Do
 attribute&lt;codes&gt; ToBeMergedIV  (SubGrids/DomainD) := const(40, SubGrids/DomainD, codes);
 
 Example I:
-attribute&lt;codes&gt; raster_merged (DomainM) := <B>raster_merge(</B>DomainM, codes, ToBeMergedI, ToBeMergedII, ToBeMergedIII, ToBeMergedIV<B>)</B>;
+attribute&lt;codes&gt; raster_merged (DomainM) := 
+   <B>raster_merge(</B>DomainM, codes, ToBeMergedI, ToBeMergedII, ToBeMergedIII, ToBeMergedIV<B>)</B>;
 
 Example II:
-attribute&lt;codes&gt; raster_merged (DomainM) := <B>raster_merge(</B>indexmap,codes, ToBeMergedI, ToBeMergedII, ToBeMergedIII, ToBeMergedIV<B>)</B>;
+attribute&lt;codes&gt; raster_merged (DomainM) := 
+   <B>raster_merge(</B>indexmap,codes, ToBeMergedI, ToBeMergedII, ToBeMergedIII, ToBeMergedIV<B>)</B>;
 </pre>
 
 |          |
