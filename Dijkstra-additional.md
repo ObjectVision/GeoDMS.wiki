@@ -14,7 +14,7 @@
 
 see: [Alonso's General Theory of Movement: Advances in Spatial Interaction Modeling, de Vries, Nijkamp and Rietveld](https://research.vu.nl/en/publications/alonsos-theory-of-movements-developments-in-spatial-interaction-m).
 
-The changed notation can be reverted by applying the following rewrite rules: **Tij -> Mij; Fij->tij; Oi -> Mix; Dj -> Mxj; Ai -> Di-1; Bj ->
+The changed notation can be reverted by applying the following rewrite rules:<BR> **Tij -> Mij; Fij->tij; Oi -> Mix; Dj -> Mxj; Ai -> Di-1; Bj ->
 Cj-1;Vi -> vi; Wj -> wj;cij -> dij; γ1 -> γ**
 
 ## see also
