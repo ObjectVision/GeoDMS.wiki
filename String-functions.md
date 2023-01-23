@@ -11,14 +11,10 @@ String [[functions|Operators and functions]] operate on [[data items|data item]]
 -   [[strcount (string count)|strcount]] - *count the number a of occurrences of a substring in a string value*
 -   [[sort_str (sort string)|sort_str]] - *sort string values in ascending order*
 
-<!-- -->
-
 -   [[quote]] - *add single quotes around a string value*
 -   [[unquote]] - *remove single quotes from a string value*
 -   [[dquote]] - *add double quotes around a string value*
 -   [[undquote]] - *remove double quotes from a string value*
-
-<!-- -->
 
 -   [[UpperCase]] - *convert a string value to uppercases*
 -   [[LowerCase]] - *convert a string value to lowercases*
@@ -29,14 +25,10 @@ String [[functions|Operators and functions]] operate on [[data items|data item]]
 -   [[ltrim (left trim)|ltrim]] - *remove spaces from the left until non-space characters in a string value*
 -   [[rtrim (right trim)|rtrim]] - *remove spaces from the right until non-space characters in a string value*
 
-<!-- -->
-
--   [[asList]] - *aggregates string values to a new string data item with a configurable character seperator*
+-   [[asList]] - *aggregates string values to a new string data item with a configurable character separator*
 -   [[asExprList]] - *aggregates string values to a new string data item, semicolon delimited and single quoted*
 -   [[asItemList]] - *aggregates string values to a new string data item, comma delimited*
 -   [[asDataString]] - *aggregates string values to a new string parameter, comma delimited and single quoted*
-
-<!-- -->
 
 -   [[expand]] - *expand a placeholder*
 -   [[from_utf]] - *convert a UTF-8 formatted string to ASCII characters*
