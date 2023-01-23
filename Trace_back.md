@@ -1,4 +1,4 @@
-*[[Network functions]] traceback*
+*[[Network functions]] trace_back*
 
 ## syntax
 
