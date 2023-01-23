@@ -45,7 +45,7 @@ attribute&lt;float32&gt; proxgrid (GridDomain) := <B>proximity(</B>float32(s
 
 *GridDomain, nr of rows = 5, nr of cols = 5*
 
-**proxgrid **
+**proxgrid**
 |          |          |          |          |          |
 |---------:|---------:|---------:|---------:|---------:|
 | **0**    | **0.18** | **0.23** | **0.18** | **0.18** |
