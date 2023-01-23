@@ -23,11 +23,13 @@ attribute&lt;float32&gt; t_ij := impedance^-distDecay;
 
 - When alternative(link_imp):alt_imp is used, use:
 
+<pre>
 attribute&lt;float32&gt; t_ij := !IsDefined(alt_imp)
    ? 0f
    : distDecay == 0f
       ? 1f
       : alt_imp^-distDecay;
+</pre>
 
 When OrgZone_min or DstZone_min were specified, replace the last impedance measure (impedance or alt_imp) by
 
