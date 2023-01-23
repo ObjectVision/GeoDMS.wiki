@@ -1,35 +1,34 @@
-*[String functions](String_functions "wikilink") rtrim*
+*[[String functions]] rtrim*
 
 ## syntax
 
--   rtrim(*string_dataitem*)
+- rtrim(*string_dataitem*)
 
 ## definition
 
-rtrim(*string_dataitem*) **removes space characters** after the last non
-space character in *string_dataitem*.
+rtrim(*string_dataitem*) **removes space characters** after the last non space character in *string_dataitem*.
 
 ## applies to
 
-[data item](data_item "wikilink") *string_dataitem* with string [value
-type](value_type "wikilink")
+[[data item]] *string_dataitem* with string [[value type]]
 
 ## example
 
-[`attribute`](attribute "wikilink")<string>` rtrimA (ADomain) := `**`rtrim`**`(A);`
+<pre>
+attribute&lt;string&gt; rtrimA (ADomain) := <B>rtrim(</B>A<B>)</B>;
+</pre>
 
-|                    |                        |            |
-|--------------------|------------------------|------------|
-| A                  |                        | **rtrimA** |
-| 'Test '            | **'Test**'             |            |
-| '88hallo99'        | **'88hallo99**'        |            |
-| '+)'               | **'+)**'               |            |
-| 'twee woorden'     | **'twee woorden**'     |            |
-| ' test met spatie' | ' **test met spatie**' |            |
+| A                  | **rtrimA**             |
+|--------------------|------------------------|
+| 'Test '            | **'Test**'             |
+| '88hallo99'        | **'88hallo99**'        |
+| '+)'               | **'+)**'               |
+| 'twee woorden'     | **'twee woorden**'     |
+| ' test met spatie' | ' **test met spatie**' |
 
 *ADomain, nr of rows = 5*
 
 ## see also
 
--   [trim](trim "wikilink")
--   [ltrim](ltrim "wikilink")
+- [[trim]]
+- [[ltrim]]
