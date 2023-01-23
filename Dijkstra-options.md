@@ -27,9 +27,9 @@ The optional **startPoint(Node_rel,impedance,OrgZone_rel):max_imp** specifies a 
 
 The optional **endPoint(Node_rel,impedance,DstZone_rel)** specifies a set of destination zones.
 
-- the optional **Node_rel** indicates the presence of an additional argument endPoint → Node, a Node attribute of endPoint in order to select a subset of nodes as endPoints. Default: all Nodes are considered as separate endPoints
-- the optional **impedance** indicates the presence of an additional argument endPoint → MeasureType, an arrival impedance attribute of endPoint, useful mainly for when Destination Zones contain multiple endPoints.
-- the optional **DstZone_rel** indicates the presence of an additional argument endPoint → DstZone, a destination zone per endPoint, in order to define multiple endPoints per DstZone. Default: each endPoint is considered as a separate destination.
+- the optional **Node_rel** indicates the presence of an additional argument **endPoint → Node**, a Node attribute of endPoint in order to select a subset of nodes as endPoints. Default: all Nodes are considered as separate endPoints
+- the optional **impedance** indicates the presence of an additional argument **endPoint → MeasureType**, an arrival impedance attribute of endPoint, useful mainly for when Destination Zones contain multiple endPoints.
+- the optional **DstZone_rel** indicates the presence of an additional argument **endPoint → DstZone**, a destination zone per endPoint, in order to define multiple endPoints per DstZone. Default: each endPoint is considered as a separate destination.
 - when no additional arguments are indicated, this section should be omitted; **endPoint()** is non-allowed syntax.
 - when no endPoints are specified, all Nodes are considered as separate destination zones.
 
