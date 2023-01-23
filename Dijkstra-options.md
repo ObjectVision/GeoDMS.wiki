@@ -68,7 +68,7 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
 
 <!-- -->
 
-- the optional **dist_logit(alpha,beta,gamma)** indicate three additional arguments that can be used to alternatively define *t*<sub>*i**j*</sub> as a log-logistic distance decay function of *d*<sub>*i**j*</sub>: *t*<sub>*i**j*</sub> := (1+*e**x**p*(*α*+*β*⋅ln(*d*<sub>*i**j*</sub>)+*γ*⋅*d*<sub>*i**j*</sub>))<sup>−1</sup> = (1+*e**x**p*(*α*)⋅*d*<sub>*i**j*</sub><sup>*β*</sup>⋅*e**x**p*(*d*<sub>*i**j*</sub>)<sup>*γ*</sup>)<sup>−1</sup>.
+- the optional **dist_logit(alpha,beta,gamma)** indicate three additional arguments that can be used to alternatively define <B>*t*<sub>*ij*</sub></B> as a log-logistic distance decay function of <B>*d*<sub>*ij*</sub>: *t*<sub>*ij*</sub> := (1+*exp*(*α*+*β*⋅ln(*d*<sub>*ij*</sub>)+*γ*⋅*d*<sub>*ij*</sub>))<sup>−1</sup> = (1+*exp*(*α*)⋅*d*<sub>*ij*</sub><sup>*β*</sup>⋅*exp*(*d*<sub>*ij*</sub>)<sup>*γ*</sup>)<sup>−1</sup></B>.
     - note that either **dist_decay** or **dist_logit(alpha,beta,gamma)** must be specified in an interaction section.
 
 <!-- -->
