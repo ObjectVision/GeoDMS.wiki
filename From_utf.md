@@ -16,7 +16,7 @@ The from_utf function can be used in string comparisons, for instance to compare
 
 ## applies to
 
-[[data items|data_item]] with string [[value type]]
+[[data items|data item]] with string [[value type]]
 
 ## conditions
 
