@@ -19,17 +19,17 @@ parameter&lt;string&gt; CityListParam := <B>AsDataString(</B>City/Name<B>)</B
 <I> result = 'Groningen,Delfzijl,Winschoten,Leeuwarden,Dokkum,Bolsward,Emmen,Assen,Hoogeveen'</I>
 </pre>
 
-| City/Name    | City/RegionNr |
-|--------------|--------------:|
-| 'Groningen'  | 0             |
-| 'Delfzijl'   | 0             |
-| 'Winschoten' | 0             |
-| 'Leeuwarden' | 1             |
-| 'Dokkum'     | 1             |
-| 'Bolsward'   | 1             |
-| 'Emmen'      | 2             |
-| 'Assen'      | 2             |
-| 'Hoogeveen'  | 2             |
+| City/Name    | 
+|--------------|
+| 'Groningen'  |
+| 'Delfzijl'   |
+| 'Winschoten' |
+| 'Leeuwarden' |
+| 'Dokkum'     |
+| 'Bolsward'   |
+| 'Emmen'      |
+| 'Assen'      |
+| 'Hoogeveen'  |
 
 *domain City, nr of rows = 9*
 
