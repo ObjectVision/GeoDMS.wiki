@@ -16,7 +16,7 @@ The Districts [[attribute]] has the the same domain unit as the *grid_data_item*
 
 ## description
 
-In earlier versions of the GeoDMS adjacency was also defined in diagonal directions, the [[district_8] function defines adjacent also in diagonal directions.
+In earlier versions of the GeoDMS adjacency was also defined in diagonal directions, the [[district_8]] function defines adjacent also in diagonal directions.
 
 ## applies to
 
