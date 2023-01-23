@@ -8,85 +8,56 @@ the old function will become obsolete in future versions.
 
 ## syntax
 
--   dijkstra(*impedance*: LinkSet-\>Measure, *F1*: LinkSet-\>NodeSet,
-    *F2*: LinkSet-\>NodeSet, *startNodes*: startNode-\>NodeSet)
+- dijkstra(*impedance*: LinkSet-\>Measure, *F1*: LinkSet-\>NodeSet, *F2*: LinkSet-\>NodeSet, *startNodes*: startNode-\>NodeSet)
 
 ## definition
 
-The dijkstra(*impedance*, *F1*, *F2*, *startNodes*) function results in
-the minimum [impedance](impedance "wikilink") for each node with which a
-route is available from any of the given startNodes through a network
-that is defined by the dual link to node relations: F1 and F2. For this,
-the [dijkstra
-algorithm](https://en.wikipedia.org/wiki/Dijkstra's_algorithm) is
-applied.
+The dijkstra(*impedance*, *F1*, *F2*, *startNodes*) function results in the minimum [[impedance]] for each node with which a route is available from any of the given startNodes through a network that is defined by the dual link to node relations: F1 and F2. For this, the [dijkstra algorithm](https://en.wikipedia.org/wiki/Dijkstra's_algorithm) is applied.
 
-To apply the dijkstra function, first configure a nodeset (based on the
-origin and destination points) and a linkset (usually based on the
-segments in an arc set, usually with roads).
+To apply the dijkstra function, first configure a nodeset (based on the origin and destination points) and a linkset (usually based on the segments in an arc set, usually with roads).
 
-The dijkstra function requires four [arguments](argument "wikilink"):
+The dijkstra function requires four [[arguments|argument]]:
 
-1.  *impedance*: a [data item](data_item "wikilink") with the
-    [impedance](impedance "wikilink") of the links in the linkset;
-2.  *F1*: relation to the first node of a link set;
-3.  *F2*: relation to the last node of a link set;
-4.  *nr_destnode*: relation to the destination node in the destination
-    [domain](domain_unit "wikilink").
+1. *impedance*: a [[data item]] with the impedance of the links in the linkset;
+2. *F1*: relation to the first node of a link set;
+3. *F2*: relation to the last node of a link set;
+4. *nr_destnode*: relation to the destination node in the destination domain unit.
 
 ## description
 
-The function results in an [impedance](impedance "wikilink") for the
-nodes in the nodeset.
+The function results in an impedance for the nodes in the nodeset.
 
-Use the [lookup](lookup "wikilink") function to relate these impedances
-to a set of destinations (see example).
+Use the [[lookup]] function to relate these impedances to a set of destinations (see example).
 
-The dijkstra function result also contains a
-[subitem](subitem "wikilink") named traceback which indicates for each
-node which link brings it back one step further back towards the nearest
-start-node. This traceback item can be used to calculate a flow. Use the
-[trace_back](trace_back "wikilink") function for this purpose.
+The dijkstra function result also contains a [[subitem]]] named traceback which indicates for each node which link brings it back one step further back towards the nearest start-node. This traceback item can be used to calculate a flow. Use the [[trace_back]] function for this purpose.
 
-The dijkstra function is used to apply the [dijkstra
-algorithm](https://en.wikipedia.org/wiki/Dijkstra's_algorithm) in a
-[undirected
+The dijkstra function is used to apply the [dijkstra algorithm](https://en.wikipedia.org/wiki/Dijkstra's_algorithm) in a [undirected
 graph](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph).
-All links can be traversed in both directions. Use the dijkstra_directed
-function for directed
-[graphs](https://en.wikipedia.org/wiki/Directed_graph).
+All links can be traversed in both directions. Use the dijkstra_directed function for directed [graphs](https://en.wikipedia.org/wiki/Directed_graph).
 
 ## applies to
 
--   [data item](data_item "wikilink") *impedance* with float32 or
-    float64 [value type](value_type "wikilink")
--   [data items](data_item "wikilink") *F1*, *F2* and *nr_destnode* with
-    unit32 [value type](value_type "wikilink")
+- data item *impedance* with float32 or float64 [[value type]]
+- data items *F1*, *F2* and *nr_destnode* with unit32 value type
 
 ## conditions
 
-The [domain units](domain_unit "wikilink") of
-[attributes](attribute "wikilink") *impedance*, *F1* and *F2* must
-match.
-
-## since version
-
-5.15
+The domain units of attributes *impedance*, *F1* and *F2* must match.
 
 ## example
 
-[`attribute`](attribute "wikilink")` `<meter>` dist_nodeset (nodeset) := `**`dijkstra`**`(dist ,F1 ,F2, DestNode_rel);`  
-<span style="color:#008800">`// replace this obsolete syntax for the new dijkstra functions to: `</span>  
-`   dijkstra_s(`  
-`       'bidirectional;startPoint(Node_rel);node:TraceBack'`  
-`      , LinkSet/length, Network/F1, Network/F2, destnoder_rel`  
-`   )`  
+attribute&lt;meter&gt; dist_nodeset (nodeset) := <B>dijkstra(</B>dist ,F1 ,F2, DestNode_rel<B>)</B>;  
+<I>// replace this obsolete syntax for the new dijkstra functions to:   
+   // dijkstra_s(  
+   //    'bidirectional;startPoint(Node_rel);node:TraceBack'  
+   //   , LinkSet/length, Network/F1, Network/F2, destnoder_rel  
+   //)</I>  
   
-[`attribute`](attribute "wikilink")<meter>` distance (origin) := dist_nodeset[network/OrgNode_rel];`
+attribute&lt;meter&gt; distance (origin) := dist_nodeset[network/OrgNode_rel];
+</pre>
 
-|         |     |     |
-|---------|-----|-----|
 | length  | F1  | F2  |
+|---------|----:|----:|
 | 92.66   | 8   | 7   |
 | 88.72   | 1   | 4   |
 | 190.76  | 16  | 15  |
@@ -110,9 +81,8 @@ match.
 
 *domain linkset, nr of rows = 19*  
 
-|               |
-|---------------|
 | destnoder_rel |
+|--------------:|
 | 14            |
 | 6             |
 | 2             |
@@ -120,9 +90,8 @@ match.
 
 *domain destination, nr of rows = 4*  
 
-|                  |
-|------------------|
 | **dist_nodeset** |
+|-----------------:|
 | **98.09**        |
 | **972.34**       |
 | **0**            |
@@ -148,14 +117,12 @@ match.
 
 *domain nodeset, nr of rows = 21*  
 
-|              |
-|--------------|
 | **distance** |
+|-------------:|
 | **0**        |
 | **1962.96**  |
 | **824.54**   |
 | **928.43**   |
 | **1192.06**  |
 
-*domain origin, nr of rows = 5*
-pandoc version 3.0
+*domain origin, nr of rows = 5* 
