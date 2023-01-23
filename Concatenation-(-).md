@@ -7,7 +7,7 @@
 
 ## definition
 
-add(*string_dataitem_a*,*string_dataitem_b*) or *string_dataitem_a* + *string_dataitem_b* + ... results in the element-by-element [**concatenation**](https://en.wikipedia.org/wiki/Concatenation) of corresponding string values of [[arguments|argument]: *string_dataitem_a* and *string_dataitem_b*.
+add(*string_dataitem_a*,*string_dataitem_b*) or *string_dataitem_a* + *string_dataitem_b* + ... results in the element-by-element [**concatenation**](https://en.wikipedia.org/wiki/Concatenation) of corresponding string values of [[arguments|argument]]: *string_dataitem_a* and *string_dataitem_b*.
 
 ## description
 
