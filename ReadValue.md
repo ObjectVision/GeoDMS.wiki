@@ -26,7 +26,7 @@ Use the [[ReadArray]] function to read whole rows from a text file.
 
 - parameter *source* with string value type
 - *valuetype* can be any value type
-- parameter]] *startposition* with uint32 value type
+- parameter *startposition* with uint32 value type
 
 ## example
 
