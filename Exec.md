@@ -20,5 +20,5 @@ container calc := <B>exec(</B>'calc.exe'<B>)</B>;
 
 ## see also
 
-- [[exec ec]]
+- [[exec_ec]]
 - [[execDll]]
