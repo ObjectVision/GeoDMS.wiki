@@ -8,7 +8,7 @@ Unit [[functions|Operators and functions]] are used to define and get informatio
 
 <!-- -->
 
--   [[nrofrows]] - *set the number of elements of a domain unit*
+-   [[NrofRows]] - *set the number of elements of a domain unit*
 -   [[range]] - *sets the range for a unit*
 -   [[gridset]] - *configures a grid domain with a projection to a coordinate system*
 
