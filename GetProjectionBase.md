@@ -27,7 +27,7 @@ unit&lt;spoint&gt; rdc_100 :=
          ,point(  -100f,   100f), rdc_meter)
          ,point(625000f, 10000f), rdc_meter)
          ,'spoint'
-      ), point(0s,0s), point((3250s, 2700s)
+      ), point(0s,0s), point(3250s, 2700s)
    );
 
 unit&lt;fpoint&gt; projBase := <B>GetProjectionBase(</B>rdc_100<B>)</B>;
