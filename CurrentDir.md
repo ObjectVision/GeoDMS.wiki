@@ -1,23 +1,15 @@
-*[File, Folder and Read
-functions](File,_Folder_and_Read_functions "wikilink")
-CurrentDir(ectory)*
+*[[File, Folder and Read functions]] CurrentDir(ectory)*
 
 ## syntax
 
--   CurrentDir()
+- CurrentDir()
 
 ## definition
 
--   CurrentDir() results in a string [parameter](parameter "wikilink")
-    with the **folder of the root file of the loaded configuration**.
-
-## description
-
-CurrentDir() is a [session-specific](session-specific "wikilink")
-function.
+- CurrentDir() results in a string [[parameter]] with the **folder of the root file of the loaded configuration**.
 
 ## example
 
-[`parameter`](parameter "wikilink")<string>` cdir := `**`CurrentDir`**`();`
+parameter<string> cdir := <B>CurrentDir()</B>;
 
 *result: cdir = 'c:/data/dev/prj/tst/Operator/cfg*'
