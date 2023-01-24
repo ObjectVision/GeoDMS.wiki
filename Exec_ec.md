@@ -30,8 +30,8 @@ container folderinfo
   container impl
   {
      parameter&lt;string&gt; FileNameDirInfo := '%LocalDataProjDir%/dirinfo_' + date +'.str';
-     parameter&lt;string&gt; DirCmdOrg       := [[Expand]](., 'Dir '+ XmlDir +'/*.xml > ' + FileNameDirInfo);
-     parameter&lt;string&gt; DirCmd          := [[Replace]](DirCmdOrg, '/', '\\') + ' /B';
+     parameter&lt;string&gt; DirCmdOrg       := Expand(., 'Dir '+ XmlDir +'/*.xml > ' + FileNameDirInfo);
+     parameter&lt;string&gt; DirCmd          := Replace(DirCmdOrg, '/', '\\') + ' /B';
    }
 
    parameter&lt;uint32&gt; writeFileList     := 
