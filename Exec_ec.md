@@ -6,7 +6,7 @@
 
 ## definition
 
-exec_ec(*command*) **executes** the *command* [[argument]] and returns it's ExitCode,
+exec_ec(*command*) **executes** the *command* [[argument]] and returns it's [ExitCode](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-),
 
 This enables a modeller to use that result in for example the construction of a storage name of a source that can only be read after completion of that process.
 
