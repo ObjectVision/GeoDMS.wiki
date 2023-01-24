@@ -2,10 +2,10 @@
 
 ## concept
 
-- NrofRows is a property used to configure the number of elements of a [[domain unit]]
-- NrofRows() is a function resulting in the number of elements of a domain unit.
+- NrofRows() is a function resulting in the number of elements of a [[domain unit]].
+- NrofRows is a [[property]] used to configure the number of elements of a domain unit
 
-The first part of this page describes the nrofrows() function, the last paragraph describes the NrofRows property
+The first part of this page describes the NrofRows() function, the last paragraph describes the NrofRows property
 
 ## syntax
 
@@ -44,7 +44,7 @@ nrofrows(*domainunit*) or \#*domainunit* results in a uint32 [[parameter]] with 
 
 # property
 
-NrofRows is a [[property] configured for a domain unit, to inform the GeoDMS about the number of elements/entries of the domain. This number is also called the [[cardinality]].
+NrofRows is a property configured for a domain unit, to inform the GeoDMS about the number of elements/entries of the domain. This number is also called the [[cardinality]].
 
 For domain units with data read from external [[storages|StorageManager]] or with an[[ expression]], the number of elements is read/calculated. So for these domain units this NrOfRows property does not have to be configured.
 
