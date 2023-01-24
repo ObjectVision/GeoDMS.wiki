@@ -10,9 +10,9 @@ GetProjectionOffset(*gridunit*) results in a [[parameter]] with a dpoint [[value
 
 ## description
 
-The GetProjectionOffset function, in combination with [[GetProjectionFactor]] was used to calculate [[grid]] [[relations|relation]] for a point [[vector]] domain.
+The GetProjectionOffset function, in combination with [[GetProjectionFactor]] was used to calculate [[grid]] [[relations|relation]] for a point [[vector|vector data]] domain.
 
-Since GeoDMS version 7.015 this is done with the [[value]] function, see [[Configuration examples]] Grid
+Since GeoDMS version 7.015 this is done with the [[value]] function, see [[Configuration examples]] Grid.
 
 ## applies to
 
@@ -37,6 +37,7 @@ unit&lt;spoint&gt; rdc_100 :=
    );
 
 unit&lt;fpoint&gt; projBase := <B>GetProjectionOffset(</B>rdc_100<B>)</B>;
+</pre>
 
 *result: projOffSet = [(625000.0, 10000.0)]*.
 
