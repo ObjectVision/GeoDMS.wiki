@@ -21,9 +21,10 @@ If not, the lowerbound results in the default minimum value for the [[value type
 <pre>
 unit&lt;float32&gt; unit_defined            := range(float32, 2.0, 7.5);
 unit&lt;float32&gt; lowerbound_unit_defined := <B>lowerbound(</B>unit_defined<B>)</B>;
+</pre>
 
 *result lowerbound_unit_defined = 2.0*
-</pre>
+
 
 ## see also
 
