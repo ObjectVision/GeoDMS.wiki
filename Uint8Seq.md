@@ -22,7 +22,7 @@ The first number (10) indicates the number of elements of the sequence followed 
 
 7.130
 
-## example;
+## example
 
 | Elements/points | Elements/SequenceNr | Elements/ordinal |
 |-----------------|---------------------|------------------|
