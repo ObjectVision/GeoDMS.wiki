@@ -1,33 +1,30 @@
-*[Unit functions](Unit_functions "wikilink") GetMetricFactor*
+*[[Unit functions]] GetMetricFactor*
 
 ## syntax
 
--   GetMetricFactor(*valuesunit*)
+- GetMetricFactor(*values unit*)
 
 ## definition
 
-GetMetricFactor(*valuesunit*) results in a float64 [data
-item](data_item "wikilink") with the **factor in the
-[metric](metric "wikilink")** of the *valuesunit*
-[argument](argument "wikilink").
+GetMetricFactor(*values unit*) results in a float64 [[data item]] with the **factor in the [[metric]]** of the *[[values unit]]* [[argument]].
 
 ## applies to
 
--   [argument](argument "wikilink") *valuesunit* with Numeric or Point
-    [value type](value_type "wikilink")
+- argument *values unit* with Numeric or Point [[value type]]
 
 ## since version
 
 5.44
 
 ## example
-
-[`unit`](unit "wikilink")<float32>`      ha           := 10000.0 * m * m; `
-[`unit`](unit "wikilink")<float32>`      per_ha       := 1.0 / ha;`
-[`parameter`](parameter "wikilink")<float64>` MetricFactor := `**`GetMetricFactor`**`(per_ha);`
+<pre>
+unit&lt;float32&gt;      ha           := 10000.0 * m * m;
+unit&lt;float32&gt;      per_ha       := 1.0 / ha;
+parameter&lt;float64&gt; MetricFactor := <B>GetMetricFactor(</B>per_ha<B>)</B>;
+</pre>
 
 *result: MetricFactor = 0.0001*
 
 ## see also
 
--   [PropValue](PropValue "wikilink")
+- [[PropValue]]
