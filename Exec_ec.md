@@ -1,4 +1,4 @@
-*[File, Folder and Read functions] exec(ute)_ec(errorcode)*
+*[[File, Folder and Read functions]] exec(ute)_ec(errorcode)*
 
 ## syntax
 
