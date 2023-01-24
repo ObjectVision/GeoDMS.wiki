@@ -22,7 +22,7 @@ The first number (10) indicates the number of elements of the sequence followed 
 
 7.130
 
-## example;
+## example
 
 | Elements/points | Elements/SequenceNr | Elements/ordinal |
 |-----------------|---------------------|------------------|
@@ -41,7 +41,7 @@ The first number (10) indicates the number of elements of the sequence followed 
 
 <pre>
 parameter&lt;string&gt; param               :=  '{10:  41  9999  42  10  600  1  7  116  0  110}';
-parameter&lt;uint16&gt; param_uint16 (poly) :=  **uint16Seq(**source/param**)**;
+parameter&lt;uint16&gt; param_uint16 (poly) :=  <B>uint16Seq(</B>source/param<B>)</B>;
 
 unit&lt;uint32&gt; posListUnit := range(uint32,  0,  1);
 unit&lt;uint32&gt; Elements    := sequence2points(union_data(posListUnit,  param_uint16));
