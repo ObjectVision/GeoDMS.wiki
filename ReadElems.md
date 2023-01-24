@@ -1,85 +1,54 @@
-*[File, Folder and Read
-functions](File,_Folder_and_Read_functions "wikilink") ReadElems*
+*[[File, Folder and Read functions]] ReadElems*
 
 ## syntax
 
--   ReadElems(*sourceLines*, *valuesunit*, *startpositions*,
-    *flagsvalue*)
+- ReadElems(*sourceLines*, *valuesunit*, *startpositions*, *flagsvalue*)
 
 ## definition
 
-ReadElems(*sourceLines*, *valuesunit*, *startpositions*, f*lagsValue*)
-results in an [attribute](attribute "wikilink"), with **column(s) of
-values** of the *sourceLines* [argument](argument "wikilink"), for the
-[domain unit](domain_unit "wikilink") of the first and third
-[argument](argument "wikilink").
+ReadElems(*sourceLines*, *valuesunit*, *startpositions*, *flagsValue*) results in an [[attribute]], with **column(s) of values** of the *sourceLines* [[argument]], for the [[domain unit]] of the first and third argument.
 
-The resulting [data item](data_item "wikilink") contains the values of
-the *sourceLines* [argument](argument "wikilink"), starting at the
-*startpositions* that need to be configured for each element of the
-[domain](domain_unit "wikilink").
+The resulting [[data item]] contains the values of the *sourceLines* argument, starting at the *startpositions* that need to be configured for each element of the domain unit.
 
-Spaces, tabs, comma's(if comma is not configured as decimal separator)
-and semicolons are used as field delimiters.
+Spaces, tabs, comma's(if comma is not configured as decimal separator) and semicolons are used as field delimiters.
 
-This function also generates an uint32
-[attribute](attribute "wikilink") for the same
-[domain](domain_unit "wikilink"), called readPos, containing the read
-positions after parsing a value from each line.
+This function also generates an uint32 attribute for the same domain unit, called readPos, containing the read positions after parsing a value from each line.
 
-The position is after reading the delimiter that ended the scanning of
-the read element, so this can be directly used to read the next field
-form a set of lines.
+The position is after reading the delimiter that ended the scanning of the read element, so this can be directly used to read the next field form a set of lines.
 
 ## applies to
 
--   [attribute](attribute "wikilink") *sourceLines* with string [value
-    type](value_type "wikilink")
--   *valuesunit* is the [unit](unit "wikilink") that is attributed to
-    the resulting values and their [value type](value_type "wikilink").
-    This type determines how characters are scanned, ie. integer are
-    read until a non integer character is scanned, floating points can
-    contain a decimal separator (default is the period) and can be in
-    scientific notation (i.e. 1.23e+4). Strings can be quoted and quotes
-    (single or double) will be removed during reading.
--   *startpositions* is a an [attribute](attribute "wikilink") with
-    uint32 [value type](value_type "wikilink")
--   *flagsValue* is an optional uint32
-    [parameter](parameter "wikilink") that indicates reading flags,
-    which can be an additive combination of any of the following values
-    -   1: commaAsDecimalSeparator: indicates a comma is interpreted as
-        decimal separator, without this flag, the point is assumed to be
-        the decimal-separator.
-    -   2: noNegatives: indicates that a hyphen will be interpreted as a
-        separate single character punctuation token and not as the start
-        of a numeric value (starting from 7.411)
-    -   4: noScientific: indicates that scientific number representation
-        (with 'e') is not an option when reading a number (starting from
-        7.411)
-    -   8: noTabAsValueSeparator (starting from 7.411)
-    -   16: noSpaceAsStringTerminator (starting from 7.411)
+- attribute *sourceLines* with string [[value type]]
+- *valuesunit* is the [[unit]] that is attributed to the resulting values and their value type. This type determines how characters are scanned, ie. integer are read until a non integer character is scanned, floating points can contain a decimal separator (default is the period) and can be in scientific notation (i.e. 1.23e+4). Strings can be quoted and quotes (single or double) will be removed during reading.
+- *startpositions* is a an attribute with uint32 value type
+- *flagsValue* is an optional uint32 parameter that indicates reading flags, which can be an additive combination of any of the following values:
+    - 1: commaAsDecimalSeparator: indicates a comma is interpreted as decimal separator, without this flag, the point is assumed to be the decimal-separator.
+    - 2: noNegatives: indicates that a hyphen will be interpreted as a separate single character punctuation token and not as the start of a numeric value (starting from 7.411)
+    - 4: noScientific: indicates that scientific number representation (with 'e') is not an option when reading a number (starting from version 7.411)
+    - 8: noTabAsValueSeparator (starting from version 7.411)
+    - 16: noSpaceAsStringTerminator (starting from version 7.411)
 
 ## conditions
 
--   The [domain unit](domain_unit "wikilink") of the *sourceLines* and
-    *startpositions* [arguments](argument "wikilink") must match.
+- The domain unit of the *sourceLines* and *startpositions* arguments must match.
 
 ## example
 
-[`container`](container "wikilink")` ReadElems`
-`{`
-`   `[`parameter`](parameter "wikilink")<string>`  file: StorageName = "%projDir%/data/text.txt",  StorageType = "str";`
+<pre>
+container ReadElems
+{
+   parameter&lt;string&gt;  file: StorageName = "%projDir%/data/text.txt",  StorageType = "str";
 
-`   `[`unit`](unit "wikilink")<uint32>`       BDomain: nrofrows = 6;`
-`   `[`parameter`](parameter "wikilink")<float32>` Body:= ReadLines(File, BDomain, 0);`
+   unit&lt;uint32&gt;       BDomain: nrofrows = 6;
+   parameter&lt;float32&gt; Body:= ReadLines(File, BDomain, 0);
 
-`   `[`attribute`](attribute "wikilink")<uint32>` FirstColumn (ReadLine/BDomain) := `**`ReadElems`**`(Body, uint32, const(0, BDomain));`
-`   `[`attribute`](attribute "wikilink")<uint32>` LastColumn  (ReadLine/BDomain) := `**`ReadElems`**`(Body, uint32, FirstColumn/readPos);`
-`}`
+   attribute&lt;uint32&gt; FirstColumn (ReadLine/BDomain) := <B>ReadElems(</B>Body, uint32, const(0, BDomain)<B>)</B>;
+   attribute&lt;uint32&gt; LastColumn  (ReadLine/BDomain) := <B>ReadElems(</B>Body, uint32, FirstColumn/readPos<B>)</B>;
+};
+</pre>
 
 |       |       |       |      |       |     |     |
-|-------|-------|-------|------|-------|-----|-----|
-|       |       |       |      |       |     |     |
+|------:|------:|------:|-----:|------:|----:|----:|
 | 25000 | 27500 | 11000 | 6100 | 14400 | 300 | 70  |
 | 30000 | 32500 | 12000 | 6200 | 14500 | 320 | 72  |
 | 35000 | 37500 | 13000 | 6300 | 14600 | 340 | 74  |
@@ -89,9 +58,8 @@ form a set of lines.
 
 *text.txt*
 
-|                 |                |
-|-----------------|----------------|
 | **FirstColumn** | **LastColumn** |
+|----------------:|---------------:|
 | **25000**       | **70**         |
 | **30000**       | **72**         |
 | **35000**       | **74**         |
@@ -103,8 +71,7 @@ form a set of lines.
 
 ## see also
 
--   [ReadValue](ReadValue "wikilink")
--   [ReadArray](ReadArray "wikilink")
--   [ReadLines](ReadLines "wikilink")
--   [TableChopper (read ascii
-    file)](TableChopper_(read_ascii_file) "wikilink")
+- [[ReadValue]]
+- [[ReadArray]]
+- [[ReadLines]]
+- [[TableChopper (read ascii file)]]
