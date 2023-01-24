@@ -6,7 +6,7 @@
 
 ## definition
 
-gridset(*coordinate_unit*, *size*, *offset*, *valuetype*) configures a [[grid domain]] with a [[projection]] to a [wikipedia:Geographic_coordinate_system|coordinate system (e.g. Lat long or RD [EPSG:28992])]].
+gridset(*coordinate_unit*, *size*, *offset*, *valuetype*) configures a [[grid domain]] with a [[projection]] to a [https://en.wikipedia.org/wiki/Geographic_coordinate_system].
 
 The gridset function has the following arguments:
 
