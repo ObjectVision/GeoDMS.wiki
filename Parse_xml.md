@@ -18,7 +18,8 @@ parse_xml(*string_dataitem*, *xml_scheme*) **parses** the contents of the [[argu
 The template used as second argument of the xml_parse function may not contain any [[expression]]. If calculations are needed, configure them outside the scope of the template.
 
 ## example
-&lt;pre&gt;
+
+<pre>
 attribute&lt;string&gt; FileName(File): ['9999OPR08012016-000001.xml','9999OPR08012016-000003.xml'];
 attribute&lt;string&gt; XmlData(File
 :   StorageType = "strfiles"
