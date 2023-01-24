@@ -1,11 +1,9 @@
-*[File, Folder and Read
-functions](File,_Folder_and_Read_functions "wikilink") CreateFile*
+*[[File, Folder and Read functions]] CreateFile*
 
 ## syntax
 
--   CreateFile(*source_filename*, *target_filename*)
+- CreateFile(*source_filename*, *target_filename*)
 
 ## definition
 
-CreateFile(*source_filename*, *target_filename*) is synonym for
-[InitFile](InitFile "wikilink")(*source_filename*, *target_filename*),
+CreateFile(*source_filename*, *target_filename*) is synonym for [[InitFile]](*source_filename*, *target_filename*),
