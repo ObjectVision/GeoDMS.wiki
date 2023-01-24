@@ -50,7 +50,7 @@ template scheme
    }
 }
 
-container ParsedXML := parse_xml(XmlData, scheme);
+container ParsedXML := <B>parse_xml(</B>XmlData, scheme<B>)</B>;
 
 unit&lt;uint32&gt; gerelateerdeWoonplaats := ParsedXML/bag_LVC_OpenbareRuimte/bag_LVC_gerelateerdeWoonplaats
 {
