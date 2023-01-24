@@ -24,6 +24,7 @@ This example shows how to use the *exec_ec* function to make a list of files in 
 
 The CanGenerate parameter can be used in your expression to process all files, making sure the list of files or an error code is generated first.
 
+<pre>
 container folderinfo
 {
   container impl
@@ -37,6 +38,7 @@ container folderinfo
       <B>exec_ec(</B>Expand(., '%env:ComSpec%'), '/c ' + impl/DirCmd, Expand(., '%LocalDataProjDir%')<B>)</B>;
    parameter&lt;bool&gt;   CanGenerate       := writeObjectenlijst == 0;
 }
+</pre>
 
 ## see also
 
