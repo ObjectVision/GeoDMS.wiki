@@ -1,5 +1,4 @@
-*[File, Folder and Read
-functions](File,_Folder_and_Read_functions "wikilink") ReadValue*
+*[[File, Folder and Read functions]] ReadValue*
 
 ## syntax
 
