@@ -32,5 +32,5 @@ Functions express dependences between items. A function associates a single outp
 -   **[[Matrix|Matrix functions]]**: to perform [matrix](https://en.wikipedia.org/wiki/Matrix_(mathematics)) calculations, like [[matrix     multiplication]] or [[matrix inverse]]
 -   **[[Sequence|Sequence functions]]**: process data items with one-dimensional [sequences](https://en.wikipedia.org/wiki/Sequence).
 -   **[[MetaScript|MetaScript functions]]**:to generate script (like [[for_each]]) or request information on [[tree items|tree item]] like [[SubItem_PropValues]]
--   **[[Allocation|Allocation functions]]**: mainly used for [[Land Use Allocation|Allocation]]
+-   **[[Allocation|Allocation functions]]**: mainly used for [Land Use Allocation|(https://github.com/ObjectVision/LandUseModelling/wiki/Allocation)
 -   **[[Miscellaneous|Miscellaneous functions]]**: remaining functions not categorized in other groups, like [[rnd_uniform]] or [[PropValue]]
