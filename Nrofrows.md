@@ -1,39 +1,34 @@
-*[Unit functions](Unit_functions "wikilink") nrofrows*
+*[[Unit functions]] nrofrows*
 
 ## concept
 
--   [NrofRows](NrofRows "wikilink") is a property used to configure the
-    number of elements of a [domain unit](domain_unit "wikilink")
--   nrofrows() is a function resulting in the number of elements of a
-    [domain unit](domain_unit "wikilink")
+- NrofRows is a property used to configure the number of elements of a [[domain unit]]
+- NrofRows() is a function resulting in the number of elements of a domain unit.
 
-The next topics on this page describe the nrofrows() function.
+The first part of this page describes the nrofrows() function, the last paragraph describes the NrofRows property
 
 ## syntax
 
--   nrofrows(*domainunit*)
--   \#*domainunit*
+- nrofrows(*domainunit*)
+- \#*domainunit*
 
 ## definition
 
-nrofrows(*domainunit*) or \#*domainunit* results in a uint32
-[parameter](parameter "wikilink") with the **number of entries/elements
-([cardinality](cardinality "wikilink"))** of the
-[argument](argument "wikilink") *domainunit*.
+nrofrows(*domainunit*) or \#*domainunit* results in a uint32 [[parameter]] with the **number of entries/elements ([[cardinality]])** of the [[argument]] *domainunit*.
 
 ## applies to
 
--   [domain unit](domain_unit "wikilink") *domainunit* with [value
-    type](value_type "wikilink") of the group CanBeDomainUnit
+- domain unit *domainunit* with [[value type]] of the group CanBeDomainUnit
 
 ## example
 
-[`parameter`](parameter "wikilink")<uint32>` rowsRegions := `**`nrofrows`**`(Region); `*`result`` ``=`` ``5`*
-[`parameter`](parameter "wikilink")<uint32>` rowsRegions := `**`#`**`RegionDomain;    `*`result`` ``=`` ``5`*
+<pre>
+1. parameter&lt;uint32&gt; rowsRegions := <B>nrofrows(</B>Region<B>)</B>; *result = 5*
+2. parameter&lt;uint32&gt; rowsRegions := <B>#</B>RegionDomain;    *result = 5*;
+</pre>
 
-|              |
-|--------------|
 | RegionDomain |
+|-------------:|
 | 0            |
 | 1            |
 | 2            |
@@ -44,37 +39,24 @@ nrofrows(*domainunit*) or \#*domainunit* results in a uint32
 
 ## see also
 
--   [range](range "wikilink")
+- [range](range "wikilink")
 
 
+# property
 
-## property
+NrofRows is a [[property] configured for a domain unit, to inform the GeoDMS about the number of elements/entries of the domain. This number is also called the [[cardinality]].
 
-NrofRows is a [property](property "wikilink") configured for a [domain
-unit](domain_unit "wikilink"), to inform the
-[GeoDMS](GeoDMS "wikilink") about the number of elements/entries of the
-domain. This number is also called the
-[cardinality](cardinality "wikilink").
+For domain units with data read from external [[storages|StorageManager]] or with an[[ expression]], the number of elements is read/calculated. So for these domain units this NrOfRows property does not have to be configured.
 
-For [domain units](domain_unit "wikilink") with data read from external
-[storages](StorageManager "wikilink") or with an
-[expression](expression "wikilink"), the number of elements is
-read/calculated. So for these [domain units](domain_unit "wikilink")
-this NrOfRows [property](property "wikilink") does not have to be
-configured.
-
-The [range](range "wikilink") function can be used as alternative for
-the NrOfRows [property](property "wikilink") and offers more
-functionality, for example to non zero based [domain
-units](domain_unit "wikilink").
+The [[range]] function can be used as alternative for the NrOfRows property and offers more functionality, for example to non zero based domain units).
 
 ## configuration
 
-The NrofRows [property](property "wikilink"), due to historical
-reasons, has a little different syntax (no double quotes) as a normal
-[property](property "wikilink"), see the example
+The NrofRows [property](property "wikilink"), due to historical reasons, has a little different syntax (no double quotes) as a normal [property](property "wikilink"), see the example
 
-[`unit`](unit "wikilink")<uint8>`WeekDays: NrofRows = 7`
-`{`
-`    `[`attribute`](attribute "wikilink")<string>` label : ['sunday','Monday','Tuesday','Wednesday','Thursday','Friday','saturday'];`
-`}`
+<pre>
+unit&lt;uint8&gt; WeekDays: <B>NrofRows = 7</B>
+{
+   attribute&lt;string&gt; name : ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+}
+</pre>
