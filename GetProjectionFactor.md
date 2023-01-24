@@ -38,7 +38,7 @@ unit&lt;spoint&gt; rdc_100 :=
       ), point(0s,0s), point(3250s, 2700s)
    );
 
-unit&lt;fpoint&gt; projBase := <B>GetProjectionFactor(</B>rdc_100<B>)</B>;
+unit&lt;fpoint&gt; projFactor := <B>GetProjectionFactor(</B>rdc_100<B>)</B>;
 </pre>
 
 *result: projFactor = [(-100.0, 100.0)]*.
