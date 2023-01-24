@@ -66,7 +66,7 @@ unit&lt;spoint&gt; GridDomain := <B>range(</B>spoint, point(10s, 14s), point(1
 }
 </pre>
 
-| GridDomain/id |
+GridDomain/id
 
 |         |         |          |         |         |
 |--------:|--------:|---------:|--------:|--------:|
