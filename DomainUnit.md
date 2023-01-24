@@ -1,29 +1,27 @@
-*[Unit functions](Unit_functions "wikilink") DomainUnit*
+*[[Unit functions]] DomainUnit*
 
 ## concept
 
-1.  [DomainUnit](domain_unit "wikilink") is a [unit](unit "wikilink")
-    with as role to define an entity.
-2.  DomainUnit() is a function to get the DomainUnit of an
-    [attribute](attribute "wikilink")
+1. [[domain unit]] is a [[unit]] with as role to define an entity.
+2. DomainUnit() is a function to get the DomainUnit of an [[attribute]].
 
-The next topics on this page describe the DomainUnit() function.
+This page describes the DomainUnit() function.
 
 ## syntax
 
--   DomainUnit(*a*)
+- DomainUnit(*a*)
 
 ## definition
 
-DomainUnit(*a*) results in a [unit](unit "wikilink") with a reference
-to the **[domain unit](domain_unit "wikilink")** of
-[attribute](attribute "wikilink") *a*.
+DomainUnit(*a*) results in a unit with a reference to the **domain unit** of attribute *a*.
 
 ## example
 
-`uint`<uint32>` RefADomain := `**`DomainUnit`**`(A);`
+<pre>
+unit&lt;uint32&gt; RefADomain := <B>DomainUnit(</B>A<B>)</B>;
+</pre>
 
 ## see also
 
--   [ValuesUnit](ValuesUnit "wikilink")
--   [PropValue](PropValue "wikilink")
+- [[ValuesUnit]]
+- [[PropValue]]
