@@ -1,4 +1,4 @@
-*[[Unit functions]] nrofrows*
+*[[Unit functions]] NrofRows*
 
 ## concept
 
