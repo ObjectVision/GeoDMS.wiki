@@ -10,6 +10,6 @@
 
 ## example
 
-parameter<string> cdir := <B>CurrentDir()</B>;
+parameter&lt;string&gt; cdir := <B>CurrentDir()</B>;
 
 *result: cdir = 'c:/data/dev/prj/tst/Operator/cfg*'
