@@ -35,11 +35,11 @@ container ReadValue
 {
    parameter&lt;string&gt;  file: StorageName = "%projDir%/data/text.txt",  StorageType = "str";
 
-   parameter&lt;uint32&gt;  Value1 := <B>ReadValue(</B>file, uint32,  0<B>)</B>;              *result = 6*
-   parameter&lt;float32&gt; Value2 := <B>ReadValue(</B>file, float32, Value1/ReadPos<B>)</B>; *result = 9.02*
-   parameter&lt;string&gt;  Value3 := <B>ReadValue(</B>file, string,  Value2/ReadPos<B>)</B>; *result = Test*
-   parameter&lt;bool&gt;    Value4 := <B>ReadValue(</B>file, bool,    Value3/ReadPos<B>)</B>; *result = True*
-   parameter&lt;uint32&gt;  Value5 := <B>ReadValue(</B>file, uint32,  Value4/ReadPos<B>)</B>; *result = 25000*
+   parameter&lt;uint32&gt;  Value1 := <B>ReadValue(</B>file, uint32,  0<B>)</B>;              <I>result = 6</I>
+   parameter&lt;float32&gt; Value2 := <B>ReadValue(</B>file, float32, Value1/ReadPos<B>)</B>; <I>result = 9.02</I>
+   parameter&lt;string&gt;  Value3 := <B>ReadValue(</B>file, string,  Value2/ReadPos<B>)</B>; <I>result = Test</I>
+   parameter&lt;bool&gt;    Value4 := <B>ReadValue(</B>file, bool,    Value3/ReadPos<B>)</B>; <I>result = True</I>
+   parameter&lt;uint32&gt;  Value5 := <B>ReadValue(</B>file, uint32,  Value4/ReadPos<B>)</B>; <I>result = 25000</I>
 };
 </pre>
 
