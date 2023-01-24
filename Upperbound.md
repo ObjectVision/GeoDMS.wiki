@@ -1,34 +1,32 @@
-*[Unit functions](Unit_functions "wikilink") upperbound*
+*[[Unit functions]] upperbound*
 
 ## syntax
 
--   upperbound(*unit*)
+- upperbound(*unit*)
 
 ## definition
 
-upperbound(*unit*) results in **the maximum allowed value** for the
-*unit* [argument](argument "wikilink").
+upperbound(*unit*) results in **the maximum allowed value** for the *unit* [[argument]].
 
-If a range is configured for a *unit*, the upperbound function results
-in the maximum value of this range.
+If a range is configured for a *unit*, the upperbound function results in the maximum value of this range.
 
-If not, the upperbound results in the default maximum value for the
-[value type](value_type "wikilink") of the *unit*.
+If not, the upperbound results in the default maximum value for the [[value type]] of the *unit*.
 
 ## applies to
 
--   [unit](unit "wikilink") *unit* with Numeric or Point [value
-    type](value_type "wikilink")
+- [[unit]] *unit* with Numeric or Point value type
 
 ## example
 
-[`unit`](unit "wikilink")<float32>` unit_defined            := range(float32,2.0, 7.5);`
-[`unit`](unit "wikilink")<float32>` upperbound_unit_defined := `**`upperbound`**`(unit_defined);`
+<pre>
+unit&lt;float32&gt; unit_defined            := range(float32, 2.0, 7.5);
+unit&gt;float32&gt; upperbound_unit_defined := <B>upperbound(</B>unit_defined<B>)</B>;
+</pre>
 
 *result upperbound_unit_defined = 7.5*
 
 ## see also
 
--   [lowerbound](lowerbound "wikilink")
--   [boundcenter](boundcenter "wikilink")
--   [boundrange](boundrange "wikilink")
+- [[lowerbound]]
+- [[boundcenter]]
+- [[boundrange]]
