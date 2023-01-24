@@ -1,34 +1,30 @@
-*[Unit functions](Unit_functions "wikilink") lowerbound*
+*[[Unit functions]] lowerbound*
 
 ## syntax
 
--   lowerbound(*unit*)
+- lowerbound(*unit*)
 
 ## definition
 
-lowerbound(*unit*) results in **the minimum allowed value** for the
-*unit* [argument](argument "wikilink").
+lowerbound(*unit*) results in **the minimum allowed value** for the *unit* [[argument]].
 
-If a range is configured for a *unit*, the lowerbound function results
-in the minimum value of this range.
+If a range is configured for a *[[unit]]*, the lowerbound function results in the minimum value of this range.
 
-If not, the lowerbound results in the default minimum value for the
-[value type](value_type "wikilink") of the *unit*.
+If not, the lowerbound results in the default minimum value for the [[value type]] of the *unit*.
 
 ## applies to
 
--   [unit](unit "wikilink") *unit* with Numeric or Point [value
-    type](value_type "wikilink")
+- unit *unit* with Numeric or Point value type
 
 ## example
 
-[`unit`](unit "wikilink")<float32>` unit_defined            := range(float32,2.0, 7.5);`
-[`unit`](unit "wikilink")<float32>` lowerbound_unit_defined := `**`lowerbound`**`(unit_defined);`
+unit&lt;float32&gt; unit_defined            := range(float32, 2.0, 7.5);
+unit&lt;float32&gt; lowerbound_unit_defined := <B>lowerbound(</B>unit_defined<B>)</B>;
 
 *result lowerbound_unit_defined = 2.0*
 
 ## see also
 
--   [upperbound](upperbound "wikilink")
--   [boundcenter](boundcenter "wikilink")
--   [boundrange](boundrange "wikilink")
+- [[upperbound]]
+- [[boundcenter]]
+- [[boundrange]]
