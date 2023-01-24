@@ -9,12 +9,12 @@ The first part of this page describes the NrofRows() function, the last paragrap
 
 ## syntax
 
-- nrofrows(*domainunit*)
+- NrofRows(*domainunit*)
 - \#*domainunit*
 
 ## definition
 
-nrofrows(*domainunit*) or \#*domainunit* results in a uint32 [[parameter]] with the **number of entries/elements ([[cardinality]])** of the [[argument]] *domainunit*.
+NrofRows(*domainunit*) or \#*domainunit* results in a uint32 [[parameter]] with the **number of entries/elements ([[cardinality]])** of the [[argument]] *domainunit*.
 
 ## applies to
 
@@ -23,7 +23,7 @@ nrofrows(*domainunit*) or \#*domainunit* results in a uint32 [[parameter]] with 
 ## example
 
 <pre>
-1. parameter&lt;uint32&gt; rowsRegions := <B>nrofrows(</B>Region<B>)</B>; *result = 5*
+1. parameter&lt;uint32&gt; rowsRegions := <B>NrofRows(</B>Region<B>)</B>; *result = 5*
 2. parameter&lt;uint32&gt; rowsRegions := <B>#</B>RegionDomain;    *result = 5*;
 </pre>
 
