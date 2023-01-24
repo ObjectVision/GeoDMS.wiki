@@ -1,38 +1,31 @@
-*[Sequence functions](Sequence_functions "wikilink") Uint8Seq*
+*[[Sequence functions]] Uint8Seq*
 
 ## syntax
 
--   uint8Seq(*a*)
+- uint8Seq(*a*)
 
 ## definition
 
-uint8Seq(*a*) results in a **sequence of 8 bits unsigned integers**
-derived from string [data item](data_item "wikilink") *a*.
+uint8Seq(*a*) results in a **sequence of 8 bits unsigned integers** derived from string [[data item]] *a*.
 
-The syntax for string [argument](argument "wikilink") *a* need to be:
-{10: 41 9999 42 10 600 1 7 116 0 110} .
+The syntax for string [[argument]] *a* need to be: {10: 41 9999 42 10 600 1 7 116 0 110} .
 
-In this string the curly brackets {..} indicate the start and end of the
-sequence.
+In this string the curly brackets {..} indicate the start and end of the sequence.
 
-The first number (10) indicates the number of elements of the sequence
-followed by a colon. The elements of the sequence follow this colon,
-separated by spaces.
+The first number (10) indicates the number of elements of the sequence followed by a colon. The elements of the sequence follow this colon, separated by spaces.
 
 ## applies to
 
--   [data item](data_item "wikilink") *a* with a string [value
-    type](value_type "wikilink")
+- [[data item]] *a* with a string [[value type]]
 
 ## since version
 
 7.130
 
-## example
+## example;
 
-|                 |                     |                  |
-|-----------------|---------------------|------------------|
 | Elements/points | Elements/SequenceNr | Elements/ordinal |
+|-----------------|---------------------|------------------|
 | 41              | 0                   | 0                |
 | null            | 0                   | 1                |
 | 42              | 0                   | 2                |
@@ -46,8 +39,10 @@ separated by spaces.
 
 *domain Elements, nr of rows = 10*
 
-[`parameter`](parameter "wikilink")<string>` param              := '{10: 41 9999 42 10 600 1 7 116 0 110}'; `
-[`parameter`](parameter "wikilink")<uint8>`  param_uint8 (poly) := `**`uint8Seq`**`(source/param);`
+<pre>
+parameter&lt;string&gt; param              :=  '{10:  41  9999  42  10  600  1  7  116  0  110}';
+parameter&lt;uint8&gt;  param_uint8 (poly) :=  **uint8Seq(**source/param**)**;
 
-[`unit`](unit "wikilink")<uint32>` posListUnit := range(uint32, 0, 1); `
-[`unit`](unit "wikilink")<uint32>` Elements    := sequence2points(union_data(posListUnit, param_uint8));`
+unit&lt;uint32&gt; posListUnit := range(uint32,  0,  1);  
+unit&lt;uint32&gt; Elements    := sequence2points(union_data(posListUnit,  param_uint8));
+</pre>
