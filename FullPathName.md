@@ -17,7 +17,7 @@ In the GeoDMS use forward slashes(/) in path names in stead of backward slashes.
 
 ## example
 <pre>
-parameter&lt;string&gt; rootfile := <B>fullPathName(</B>., '%projDir%\cfg\test.dms<B>)</B>
+parameter&lt;string&gt; rootfile := <B>fullPathName(</B>., '%projDir%\cfg\test.dms'<B>)</B>
 </pre>
 
 *result: rootfile= 'C:/prj/test/cfg/test.dms' (if C:/prj/test is the projdir)*
