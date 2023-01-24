@@ -1,69 +1,47 @@
-*[Unit functions](Unit_functions "wikilink") range*
+*[[Unit functions]] range*
 
 ## syntax
 
--   range(*valuetype*, *startvalue*, *endvalue*)
+- range(*valuetype*, *startvalue*, *endvalue*)
 
 ## definition
 
-range(*valuetype*, *startvalue*, *endvalue*) **sets the range for a
-unit** with [arguments](argument "wikilink"):
+range(*valuetype*, *startvalue*, *endvalue*) **sets the range for a unit** with [[arguments|argument]]:
 
--   *valuetype*, the [value type](value_type "wikilink") for the
-    configured [unit](unit "wikilink")
--   *startvalue*, the lowest value of the allowed range
--   *endvalue*, the highest value of the allowed range
+- *valuetype*, the [[value type]] for the configured [[unit]]
+- *startvalue*, the lowest value of the allowed range
+- *endvalue*, the highest value of the allowed range
 
-The range function configures a half open range. This means the value of
-[argument](argument "wikilink"): *startvalue* is the first value that
-is part of the range. [Argument](Argument "wikilink") endvalue is the
-first value that falls outside the given range.
+The range function configures a half open range. This means the value of argument: *startvalue* is the first value that is part of the range. Argument endvalue is the first value that falls outside the given range.
 
 ## description
 
-The number of entries/elements of a [domain
-unit](domain_unit "wikilink") can be configured with this range
-function or with the [NrofRows](NrofRows "wikilink")
-[property](property "wikilink"). The range function is more flexible
-as:
+The number of entries/elements of a [[domain unit]] can be configured with this range function or with the [[NrofRows]] [[property]]. The range function is more flexible as:
 
--   It can also be used for two-dimensional [domain
-    units](domain_unit "wikilink"), [grid
-    domains](Grid_Domain "wikilink"), with a [value
-    type](value_type "wikilink") of the pointGroup;
--   all [arguments](argument "wikilink") can be configured explicitly,
-    but can also be the results of calculations.
--   the *startvalue* [argument](argument "wikilink") can be different
-    than the default value of 0.
+- It can also be used for two-dimensional domain units, [[grid domains|grid domain]], with a [[value type]] of the pointGroup;
+- all arguments can be configured explicitly, but can also be the results of calculations.
+- the *startvalue* argument can be different than the default value of 0.
 
-In earlier [GeoDMS](GeoDMS "wikilink") version also a range
-[property](property "wikilink") was in use. This
-[property](property "wikilink") was used to specify the range a unit
-with two [arguments](argument "wikilink"), a *startvalue* and
-*endvalue*. This [property](property "wikilink") is nog longer
-supported.
+In earlier GeoDMS versions also a range property was in use. This property was used to specify the range a unit with two arguments, a *startvalue* and *endvalue*. This property is nog longer supported.
 
 ## applies to
 
--   [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))
-    or [parameter](parameter "wikilink") *valuetype* can be any [value
-    type](value_type "wikilink").
--   [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))s
-    or [parameters](parameter "wikilink") *startvalue* and *endvalue*
-    of the configured *valuetype* [argument](argument "wikilink")
+- [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameter]] *valuetype* can be any value type.
+- literals or parameters *startvalue* and *endvalue* of the configured *valuetype* argument
 
 ## example
 
-1\. uint32 [domain unit](domain_unit "wikilink")
+1. uint32 domain unit
 
-[`unit`](unit "wikilink")<uint32>` Province := `**`range`**`(uint32, 1, 13)`
-`{ `
-`   `[`attribute`](attribute "wikilink")`<.> id := id(.); `
-`}`
+<pre>
+unit&lt;uint32&gt; Province := <B>range(</B>uint32, 1, 13<B>)</B>
+{
+   attribute&lt;.&gt; id := id(.);
+};
+</pre>
 
-|             |
-|-------------|
 | Province/id |
+|------------:|
 | 1           |
 | 2           |
 | 3           |
@@ -78,20 +56,24 @@ supported.
 | 12          |
 
 *domain Province, nr of rows = 12*
-2. spoint [domain unit](domain_unit "wikilink")
 
-[`unit`](unit "wikilink")<spoint>` GridDomain := `**`range`**`(spoint, point(10s, 14s), point(15s, 19s))`
-`{ `
-`   `[`attribute`](attribute "wikilink")`<.> id := id(.);  `
-`}`
+2. spoint domain unit
 
-|               |
-|---------------|
+<pre>
+unit&lt;spoint&gt; GridDomain := <B>range(</B>spoint, point(10s, 14s), point(15s, 19s)<B>)</B>
+{ 
+   attribute&lt;.&gt; id := id(.); 
+}
+</pre>
+
 | GridDomain/id |
-| (10,14)       |
-| (11,14)       |
-| (12,14)       |
-| (13,14)       |
-| (14,14)       |
+
+|         |         |          |         |         |
+|--------:|--------:|---------:|--------:|--------:|
+| (10,14) | (10,15) | (10,16)  | (10,17) | (10,18) |
+| (11,14) | (11,15) | (11,16)  | (11,17) | (11,18) |
+| (12,14) | (12,15) | (12,16)  | (12,17) | (12,18) |
+| (13,14) | (13,15) | (13,16)  | (13,17) | (13,18) |
+| (14,14) | (14,15) | (14,16)  | (14,17) | (14,18) |
 
 *GridDomain, nr of rows = 6, nr of cols = 5*
