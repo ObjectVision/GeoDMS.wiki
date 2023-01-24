@@ -21,7 +21,7 @@ storage_name(*item_with_storage*) results in a string [[parameter]] with the **v
 2. parameter&lt;string&gt; storage_name := <B>storage_name(</B>griddata<B>)</B>;
 </pre>
 
-*result: storage_name = 'c:/geodms/tst/operator/data/testgrid.asc'*
+*result: storage_name = 'c:/prj/tst/data/testgrid.asc'*
 
 ## see also
 
