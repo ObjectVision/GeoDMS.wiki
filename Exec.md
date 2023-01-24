@@ -1,29 +1,24 @@
-''[File, Folder and Read
-functions](File,_Folder_and_Read_functions "wikilink") exec(ute)
+*[[File, Folder and Read functions]] exec(ute)*
 
 ## syntax
 
--   exec(*command*)
+- exec(*command*)
 
 ## definition
 
-exec(*command*) **executes** the *command*
-[argument](argument "wikilink").
+exec(*command*) **executes** the *command* [[argument]].
 
-if the results of the exec command (for instance a list of files to be
-imported) are used further in the process, use the [Exec
-ec](Exec_ec "wikilink") function to make sure the command is executed
-or an error code is generated.
+if the results of the exec command (for instance a list of files to be imported) are used further in the process, use the [[exec_ec]] function to make sure the command is executed or an error code is generated.
 
 ## applies to
 
--   *command* with string [value type](value_type "wikilink")
+- *command* with string [[value type]]
 
 ## example
 
-[`container`](container "wikilink")` calc := `**`exec`**`('calc.exe');`
+container calc := <B>exec(</B>'calc.exe'<B>)</B>;
 
 ## see also
 
--   [exec ec](exec_ec "wikilink")
--   [execDll](execDll "wikilink")
+- [[exec ec]]
+- [[execDll]]
