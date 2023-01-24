@@ -21,7 +21,7 @@ The value type of the new unit is configured as second argument.
 
 ## applies to
 
-- [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming)) * metric* as string value
+- [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming)) *metric* as string value
 - *valuetype* with any value type, although usually only value types of the NumericGroup are used in base units.
 
 ## example
