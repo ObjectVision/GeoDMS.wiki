@@ -18,6 +18,8 @@ if the results of the exec command (for instance a list of files to be imported)
 
 container calc := <B>exec(</B>'calc.exe'<B>)</B>;
 
+<I>result: runs the Windows calculator</I>
+
 ## see also
 
 - [[exec_ec]]
