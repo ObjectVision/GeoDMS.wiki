@@ -37,7 +37,7 @@ In earlier GeoDMS versions also a range property was in use. This property was u
 unit&lt;uint32&gt; Province := <B>range(</B>uint32, 1, 13<B>)</B>
 {
    attribute&lt;.&gt; id := id(.);
-};
+}
 </pre>
 
 | Province/id |
