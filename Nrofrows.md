@@ -2,8 +2,8 @@
 
 ## concept
 
-- NrofRows() is a function resulting in the number of elements of a [[domain unit]].
-- NrofRows is a [[property]] used to configure the number of elements of a domain unit
+- NrofRows() is a function **resulting in the number of elements** of a [[domain unit]].
+- NrofRows is a [[property]] used to **configure the number of elements** of a domain unit
 
 The first part of this page describes the NrofRows() function, the last paragraph describes the NrofRows property
 
