@@ -41,7 +41,7 @@ The first number (10) indicates the number of elements of the sequence followed 
 
 <pre>
 parameter&lt;string&gt; param              :=  '{10:  41  9999  42  10  600  1  7  116  0  110}';
-parameter&lt;uint8&gt;  param_uint8 (poly) :=  **uint8Seq(**source/param**)**;
+parameter&lt;uint8&gt;  param_uint8 (poly) :=  <B>uint8Seq(</B>source/param<B>)</B>;
 
 unit&lt;uint32&gt; posListUnit := range(uint32,  0,  1);  
 unit&lt;uint32&gt; Elements    := sequence2points(union_data(posListUnit,  param_uint8));
