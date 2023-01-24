@@ -1,59 +1,44 @@
-*[Unit functions](Unit_functions "wikilink") gridset*
+*[[Unit functions]] gridset*
 
 ## syntax
 
--   gridset(*coordinate_unit*, *size*, *offset*, *valuetype*)
+- gridset(*coordinate_unit*, *size*, *offset*, *valuetype*)
 
 ## definition
 
-gridset(*coordinate_unit*, *size*, *offset*, *valuetype*) configures a
-[grid domain](Grid_Domain "wikilink") with a
-[projection](projection "wikilink") to a
-\[\[/wikipedia:Geographic_coordinate_system\|coordinate system (e.g. Lat
-long or RD \[EPSG:28992\])\]\].
+gridset(*coordinate_unit*, *size*, *offset*, *valuetype*) configures a [[grid domain]] with a [[projection]] to a [wikipedia:Geographic_coordinate_system|coordinate system (e.g. Lat long or RD [EPSG:28992])]].
 
 The gridset function has the following arguments:
 
--   the *baseunit* in which the [coordinates of the coordinate
-    system](How_to_configure_a_coordinate_system "wikilink") are
-    expressed;
--   the *size* of the grid cells in both X and Y directions, expressed
-    in the [base unit](BaseUnit "wikilink");
--   the *offset*, the coordinates of the top left coordinate, expressed
-    in the [base unit](BaseUnit "wikilink");
--   the *[value type](value_type "wikilink")* of the resulting [domain
-    unit](domain_unit "wikilink") (in earlier versions the [value
-    type](value_type "wikilink") was configured as string, this is not
-    supported anymore).
+- the *baseunit* in which the [[coordinates of the coordinatesystem|how to configure a coordinate system]] are expressed;
+- the *size* of the grid cells in both X and Y directions, expressed in the [[base unit]];
+- the *offset*, the coordinates of the top left coordinate, expressed in the base unit;
+- the *[[value type]]* of the resulting [[domain unit]] (in earlier versions the value type was configured as string, this is not supported anymore).
 
 ## applies to
 
--   [unit](unit "wikilink") *baseunit* with a Point [value
-    type](value_type "wikilink")
--   [parameter](parameter "wikilink") or literal *size* is with a Point
-    [value type](value_type "wikilink")
--   [parameter](parameter "wikilink") or literal *offset* is with a
-    Point [value type](value_type "wikilink")
--   *valuetype* with a Point [value type](value_type "wikilink") of the
-    group CanBeDomainUnit
+- [[unit]] *baseunit* with a Point value type
+- [[parameter]] or literal *size* is with a Point value type
+- parameter or literal *offset* is with a Point value type
+- *valuetype* with a Point value type of the group CanBeDomainUnit
 
 ## conditions
 
-The [values unit](values_unit "wikilink") of the *baseunit*, *size* and
-*offset* [arguments](argument "wikilink") must match.
+The [[values unit]] of the *baseunit*, *size* and *offset* [[arguments|argument]] must match.
 
 ## example
+<pre>
+unit&lt;fpoint&gt; rdc_m := range(fpoint, point(300000f,0f), point(625000f,280000f))
+,  label = "rijksdriehoekmeting in meters";
 
-[`unit`](unit "wikilink")<fpoint>` rdc_m := range(fpoint, point(300000f,0f), point(625000f,280000f))`
-`,  label = "rijksdriehoekmeting in meters";`
-
-[`unit`](unit "wikilink")<spoint>` rdc_100 := range(`
-`      `**`gridset`**`(`
-`          rdc_m`
-`         ,point(     -100f,     100f, rdc_m)`
-`         ,point(625000f, 10000f, rdc_m)`
-`         ,spoint`
-`      )`
-`      ,point(      0s,       0s)`
-`      ,point(3250s, 2700s)`
-`   );`
+unit&lt;spoint&gt; rdc_100 := range(
+      <B>gridset(</B>
+          rdc_m
+         ,point(  -100f,   100f, rdc_m)
+         ,point(625000f, 10000f, rdc_m)
+         ,spoint
+      <B>)</B>
+      ,point(   0s,    0s)
+      ,point(3250s, 2700s)
+   );
+</pre>
