@@ -1,31 +1,22 @@
-*[Unit functions](Unit_functions "wikilink") GetProjectionOffset*
+*[[Unit functions]] GetProjectionOffset*
 
 ## syntax
 
--   *GetProjectionOffset(*gridunit*)*
+- *GetProjectionOffset(*gridunit*)*
 
 ## definition
 
-GetProjectionOffset(*gridunit*) results in a
-[parameter](parameter "wikilink") with a dpoint [value
-type](value_type "wikilink"), indicating the coordinate of the top left
-grid cell in the [coordinate system](Grid_Domain "wikilink")'''.
+GetProjectionOffset(*gridunit*) results in a [[parameter]] with a dpoint [[value type]], indicating the coordinate of the top left grid cell in the [[coordinate system|grid domain]].
 
 ## description
 
-The GetProjectionOffset function, in combination with
-[GetProjectionFactor](GetProjectionFactor "wikilink") was used to
-calculate [grid](grid "wikilink") [relations](relation "wikilink") for
-a point [vector](vector_data "wikilink") domain.
+The GetProjectionOffset function, in combination with [[GetProjectionFactor]] was used to calculate [[grid]] [[relations|relation]] for a point [[vector]] domain.
 
-Since GeoDMS version 7.015 this is done with the
-[value](value "wikilink") function, see [Configuration
-examples](Configuration_examples "wikilink") Grid
+Since GeoDMS version 7.015 this is done with the [[value]] function, see [[Configuration examples]] Grid
 
 ## applies to
 
--   [unit](unit "wikilink") *gridunit* with Point [value
-    type](value_type "wikilink") of the group CanBeDomainUnit
+- [[unit]] *gridunit* with Point value type of the group CanBeDomainUnit
 
 ## since version
 
@@ -33,22 +24,23 @@ examples](Configuration_examples "wikilink") Grid
 
 ## example
 
-[`unit`](unit "wikilink")<fpoint>` rdc_meter: range = "[{300000, 0}, {625000, 280000})"; `
-[`unit`](unit "wikilink")<spoint>` rdc_100 := `
-`   range(`
-`      gridset(`
-`          rdc_meter`
-`         ,point(     -100f,     100f), rdc_meter)`
-`         ,point(625000f, 10000f), rdc_meter)`
-`         ,'spoint'`
-`      ), point(0s,0s), point((3250s, 2700s)`
-`   );`
+<pre>
+unit&lt;fpoint&gt; rdc_meter: range = "[{300000, 0}, {625000, 280000})";
+unit&lt;spoint&gt; rdc_100 :=
+   range(
+      gridset(
+          rdc_meter
+         ,point(  -100f,   100f), rdc_meter)
+         ,point(625000f, 10000f), rdc_meter)
+         ,'spoint'
+      ), point(0s,0s), point(3250s, 2700s)
+   );
 
-[`unit`](unit "wikilink")<fpoint>` projBase := `**`GetProjectionOffset`**`(rdc_100);`
+unit&lt;fpoint&gt; projBase := <B>GetProjectionOffset(</B>rdc_100<B>)</B>;
 
-*result: projOffSet = \[(625000.0, 10000.0)\]*.
+*result: projOffSet = [(625000.0, 10000.0)]*.
 
 ## see also
 
--   [GetProjectionBase](GetProjectionBase "wikilink")
--   [GetProjectionFactor](GetProjectionFactor "wikilink")
+- [[GetProjectionBase]]
+- [[GetProjectionFactor]]
