@@ -1,4 +1,4 @@
-*[[Sequence functions]] Uint8Seq*
+*[[Sequence functions]] Uint16Seq*
 
 ## syntax
 
