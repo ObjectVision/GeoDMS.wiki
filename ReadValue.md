@@ -3,61 +3,49 @@ functions](File,_Folder_and_Read_functions "wikilink") ReadValue*
 
 ## syntax
 
--   ReadValue(*source*, *valuetype*, *startposition*)
+- ReadValue(*source*, *valuetype*, *startposition*)
 
 ## definition
 
-ReadValue(*source*, *valuetype*, *startposition*) results in a **single
-[parameter](parameter "wikilink") value**, read from the *source*
-[argument](argument "wikilink").
+ReadValue(*source*, *valuetype*, *startposition*) results in a **single [[parameter]] value**, read from the *source* [[argument]].
 
-The second [argument](argument "wikilink") *valuetype* configures the
-[value type](value_type "wikilink") of the resulting
-[parameter](parameter "wikilink")
+The second argument *valuetype* configures the [[value type]] of the resulting parameter.
 
-The third [argument](argument "wikilink") *startposition* configures
-the read position in the *source*. Spaces/tabs are used as delimiter.
+The third argument *startposition* configures the read position in the *source*. Spaces/tabs are used as delimiter.
 
-The numbering of the positions is counted from left to right, meaning
-position two is the position of the second character in the first row.
+The numbering of the positions is counted from left to right, meaning position two is the position of the second character in the first row.
 
-The ReadValue function also generates a uint32
-[parameter](parameter "wikilink") [subitem](subitem "wikilink"),
-called ReadPos. This [parameter](parameter "wikilink") indicates the
-position of the next value after the value being read by the ReadValue
-function, see the example.
+The ReadValue function also generates a uint32 parameter [[subitem]], called ReadPos. This parameter indicates the position of the next value after the value being read by the ReadValue function, see the example.
 
 ## description
 
-The ReadValue function is used to read a specific value from a text
-file, like an ini file.
+The ReadValue function is used to read a specific value from a text file, like an ini file.
 
-Use the [ReadArray](ReadArray "wikilink") function to read whole rows
-from a text file.
+Use the [[ReadArray]] function to read whole rows from a text file.
 
 ## applies to
 
--   [parameter](parameter "wikilink") *source* with string [value
-    type](value_type "wikilink")
--   *valuetype* can be any [value type](value_type "wikilink")
--   [parameter](parameter "wikilink") *startposition* with uint32
-    [value type](value_type "wikilink")
+- parameter *source* with string value type
+- *valuetype* can be any value type
+- parameter]] *startposition* with uint32 value type
 
 ## example
 
-[`container`](container "wikilink")` ReadValue`
-`{`
-`   `[`parameter`](parameter "wikilink")<string>`  file: StorageName = "%projDir%/data/text.txt",  StorageType = "str";`
+<pre>
+container ReadValue
+{
+   parameter&lt;string&gt;  file: StorageName = "%projDir%/data/text.txt",  StorageType = "str";
 
-`   `[`parameter`](parameter "wikilink")<uint32>`  Value1 := `**`ReadValue`**`(file, uint32,  0);              `*`result`` ``=`` ``6`*
-`   `[`parameter`](parameter "wikilink")<float32>` Value2 := `**`ReadValue`**`(file, float32, Value1/ReadPos); `*`result`` ``=`` ``9.02`*
-`   `[`parameter`](parameter "wikilink")<string>`  Value3 := `**`ReadValue`**`(file, string,  Value2/ReadPos); `*`result`` ``=`` ``Test`*
-`   `[`parameter`](parameter "wikilink")<bool>`    Value4 := `**`ReadValue`**`(file, bool,    Value3/ReadPos); `*`result`` ``=`` ``True`*
-`   `[`parameter`](parameter "wikilink")<uint32>`  Value5 := `**`ReadValue`**`(file, uint32,  Value4/ReadPos); `*`result`` ``=`` ``25000`*
-`}`
+   parameter&lt;uint32&gt;  Value1 := <B>ReadValue(</B>file, uint32,  0<B>)</B>;              *result = 6*
+   parameter&lt;float32&gt; Value2 := <B>ReadValue(</B>file, float32, Value1/ReadPos<B>)</B>; *result = 9.02*
+   parameter&lt;string&gt;  Value3 := <B>ReadValue(</B>file, string,  Value2/ReadPos<B>)</B>; *result = Test*
+   parameter&lt;bool&gt;    Value4 := <B>ReadValue(</B>file, bool,    Value3/ReadPos<B>)</B>; *result = True*
+   parameter&lt;uint32&gt;  Value5 := <B>ReadValue(</B>file, uint32,  Value4/ReadPos<B>)</B>; *result = 25000*
+};
+</pre>
 
 |       |       |       |      |       |     |     |
-|-------|-------|-------|------|-------|-----|-----|
+|------:|------:|------:|-----:|------:|----:|----:|
 | 6     | 9.02  | Test  | True |       |     |     |
 | 25000 | 27500 | 11000 | 6100 | 14400 | 300 | 70  |
 | 30000 | 32500 | 12000 | 6200 | 14500 | 320 | 72  |
@@ -70,6 +58,6 @@ from a text file.
 
 ## see also
 
--   [ReadArray](ReadArray "wikilink")
--   [ReadElems](ReadElems "wikilink")
--   [ReadLines](ReadLines "wikilink")
+- [[ReadArray]]
+- [[ReadElems]]
+- [[ReadLines]]
