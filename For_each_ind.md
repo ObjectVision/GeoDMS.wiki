@@ -58,7 +58,7 @@ Starting from 7.163 the [[for_each]] function is in a process of being substitut
 1: 
 container regions := <B>for_each_ind(</B> 
        'nedvld'                                <I>// options </I>
-      ,Relational/Region/Name                 <I>// name</I>
+      ,Relational/Region/Name                  <I>// name</I>
       ,'Relational/Region/NrInhabitants[rel]'  <I>// expression</I>
       ,[void](void "wikilink")                 <I>// domain unit</I>
       ,uint32                                  <I>// values unit</I>
@@ -96,7 +96,7 @@ container FactorData := <B>for_each_ind(</B> 
 3: 
 container RegionGrids := <B>for_each_ind(</B>
        'nedvn'                                           <I>// options</I>
-      , UniqueRegionRefs/Values                          <I>// name</I>
+      ,UniqueRegionRefs/Values                           <I>// name</I>
       ,'JrcFactorData/'+URR/Values+'[domain/grid_rel]'   <I>// expression</I>
       ,domain                                            <I>// domain unit</I>
       ,Geography/Regions                                 <I>// container with configuration of values units</I>
@@ -109,14 +109,14 @@ container RegionGrids := <B>for_each_ind(</B>
 <pre>
 4:
 container RegionGrids := <B>for_each_ind(</B>
-      'ndvdatru'                                       <I>// options</I>
-     , period/Name                                     <I>// name</I>
-     , griddomain                                      <I>// domain unit</I>
-     , nrpersons                                       <I>// values unit</I>
-     , 'urban population per cell'                     <I>// description</I>
-     , '%SourceDataDir%/pop/' + period/name + '.tif'   <I>// storage name (name of tiff files)</I>
-     , gdal.grid                                       <I>// storage type</I>
-     , true                                            <I>// StorageReadOnly status</I>
+      'ndvdatru'                                      <I>// options</I>
+     ,period/Name                                     <I>// name</I>
+     ,griddomain                                      <I>// domain unit</I>
+     ,nrpersons                                       <I>// values unit</I>
+     ,'urban population per cell'                     <I>// description</I>
+     ,'%SourceDataDir%/pop/' + period/name + '.tif'   <I>// storage name (name of tiff files)</I>
+     ,gdal.grid                                       <I>// storage type</I>
+     ,true                                            <I>// StorageReadOnly status</I>
      , '%SourceDataDir%/meta/' + period/name + '.html' <I>// url, name of html files</I>
    <B>)</B>; 
 </pre>
