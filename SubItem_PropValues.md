@@ -24,7 +24,6 @@
 
 <pre>
 1.
-
 container PropValueSource
 {
    parameter&lt;string&gt; label:['ABC'];
@@ -44,7 +43,6 @@ unit&lt;uint32&gt; expr := <B>SubItem_PropValues(</B>PropValueSource,'expr'<B>)<
 
 <pre>
 2.
-
 unit&lt;uint32&gt; property : nrofrows = 2
 {
    parameter&lt;string&gt; name: ['name','expr'];
