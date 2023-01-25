@@ -30,7 +30,7 @@ They represent:
 - **a**: **[[storagename]]** for each new item, with an optional t for the storage type;
 - **s**: **[[sqlstring]]** for each new item.
 - **c**: **[[cdf]]** for each new item
-- **u**: **[[url]]**[[Property]] for each new item
+- **u**: **[[url]]** [[Property]] for each new item
 
 ## description
 
