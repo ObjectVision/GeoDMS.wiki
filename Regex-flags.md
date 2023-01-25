@@ -1,4 +1,4 @@
-[[argument]] of [[regex_match]], [[regex_search]] and [[regex_replace]] [[Operators and functions]]
+*[[argument]] of [[regex_match]], [[regex_search]] and [[regex_replace]] [[Operators and functions]]*
 
 In the regex_match, regex_search and regex_replace functions an optional flag parameter can be configured to control how a source string is matched against the configured expression syntax. More information on this flag argument can be found here.
 
