@@ -26,7 +26,7 @@ The [[composition type|composition]] need to be configured to poly. The [[Sequen
 
 ## example
 <pre>
-parameter&lt;string&gt; param              :=  '{10:  41  9999  42  10  600  1  7  116  0  110}';
+parameter&lt;string&gt; param              :=  '{10: 41 9999 42 10 600 1 7 116 0 110}';
 parameter&lt;uint8&gt;  param_uint8 (poly) :=  <B>uint8Seq(</B>source/param<B>)</B>;
 </pre>
 
