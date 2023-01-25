@@ -89,9 +89,8 @@ unit&lt;uint32&gt; name_and_expr := <B>Inherited_PropValues(</B>PropValueSource,
 
 *domain expr, nr of rows = 10*
 
-|                  |                       |
-|------------------|-----------------------|
 | name             | expr                  |
+|------------------|-----------------------|
 | label            |                       |
 | sumNrInhabitants |                       |
 | domainA          |                       |
