@@ -1,54 +1,35 @@
-*[Sequence functions](Sequence_functions "wikilink") float32Seq*
+*[[Sequence functions]] float32Seq*
 
 ## syntax
 
--   float32Seq(*a*)
+- float32Seq(*a*)
 
 ## definition
 
-float32Seq(*a*) results in a **sequence of 32 bits floating points [data
-item](data_item "wikilink")** derived from string [data
-item](data_item "wikilink") *a*.
+float32Seq(*a*) results in a **sequence of 32 bits floating points** derived from string [[data item]] *a*.
 
-The syntax for string [argument](argument "wikilink") *a* need to be:
-{10: 41 9999 42 10 600 1 7 116 0 110} .
+The syntax for string [[argument]] *a* need to be: {10: 41 9999 42 10 600 1 7 116 0 110}.
 
-In this string the curly brackets {..} indicate the start and end of the
-sequence.
+In this string:
+- The curly brackets {..} indicate the start and end of the sequence.
+- The first number (10) indicates the number of elements of the sequence followed by a colon. The elements of the sequence follow this colon, separated by spaces.
 
-The first number (10) indicates the number of elements of the sequence
-followed by a colon. The elements of the sequence follow this colon,
-separated by spaces.
+The [[composition type|composition]] need to be configured to poly. The [[Sequence2Points]] function can be used to make a pointset domain.
 
 ## applies to
 
--   [data item](data_item "wikilink") *a* with a string [value
-    type](value_type "wikilink")
+- [[data item]] *a* with a string [[value type]]
 
 ## since version
 
 7.130
 
 ## example
+<pre>
+parameter&lt;string&gt;  param                := '{10: 41 9999 42 10 600 1 7 116 0 110}';
+parameter&lt;float32&gt; param_float32 (poly) := <B>float32Seq(</B>source/param<B>)</B>;
+</pre>
 
-|                 |                     |                  |
-|-----------------|---------------------|------------------|
-| Elements/points | Elements/SequenceNr | Elements/ordinal |
-| 41              | 0                   | 0                |
-| 9999            | 0                   | 1                |
-| 42              | 0                   | 2                |
-| 10              | 0                   | 3                |
-| 600             | 0                   | 4                |
-| 1               | 0                   | 5                |
-| 7               | 0                   | 6                |
-| 116             | 0                   | 7                |
-| 0               | 0                   | 8                |
-| 110             | 0                   | 9                |
-
-*domain Elements, nr of rows = 10*
-
-[`parameter`](parameter "wikilink")<string>`  param                := '{10: 41 9999 42 10 600 1 7 116 0 110}'; `
-[`parameter`](parameter "wikilink")<float32>` param_float32 (poly) := `**`float32Seq`**`(source/param);`
-
-[`unit`](unit "wikilink")<uint32>` posListUnit := range(uint32, 0, 1); `
-[`unit`](unit "wikilink")<uint32>` Elements    := sequence2points(union_data(posListUnit, param_uint8));`
+| param_float32                            |
+|------------------------------------------|
+| **{10: 41 9999 42 10 600 7 116 0 110}**  |
