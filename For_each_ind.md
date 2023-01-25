@@ -60,7 +60,7 @@ container regions := <B>for_each_ind(</B> 
        'nedvld'                                <I>// options </I>
       ,Relational/Region/Name                  <I>// name</I>
       ,'Relational/Region/NrInhabitants[rel]'  <I>// expression</I>
-      ,[void](void "wikilink")                 <I>// domain unit</I>
+      ,void                                    <I>// domain unit</I>
       ,uint32                                  <I>// values unit</I>
       ,Relational/Region/Label                 <I>// label</I>
       ,Relational/Region/Descr                 <I>// description</I>
