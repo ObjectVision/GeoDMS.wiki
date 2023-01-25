@@ -63,11 +63,11 @@ unit&lt;uint32&gt; name_and_expr := <B>SubItem_PropValues(</B>PropValueSource, p
 
 | expr                  |
 |-----------------------|
-| Â                     |
-| Â                     |
-| Â                     |
+|                       |
+|                       |
+|                       |
 | baseunit('b',float64) |
-| Â                     |
+|                       |
 
 *domain expr, nr of rows = 5*
 
