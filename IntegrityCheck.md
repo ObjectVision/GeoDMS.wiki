@@ -2,7 +2,7 @@
 
 In modelling, especially when complexity rises, errors are easily made.
 
-The GeoDMS contains ways of assisting modeller's on tracking down and solving errors, think for instance on [[unit_metric consistency]].
+The GeoDMS contains ways of assisting modeller's on tracking down and solving errors, think for instance on [[unit metric consistency]].
 
 Another useful feature is the configuration of integrity checks for [[data items|data item]].
 
