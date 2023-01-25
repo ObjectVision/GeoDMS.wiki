@@ -90,7 +90,7 @@ container FactorData := <B>for_each_ndvnda(</B> 
 
 <pre>
 3:
-container RegionGrids := <B>for_each_nedvn(<B>
+container RegionGrids := <B>for_each_nedvn(</B>
        UniqueRegionRefs/Values                           <I>// name</I>
       ,'JrcFactorData/'+URR/Values+'[domain/grid_rel]'   <I>// expression</I>
       ,domain                                            <I>// domain unit</I>
