@@ -1,53 +1,35 @@
-*[Sequence functions](Sequence_functions "wikilink") int8Seq*
+*[[Sequence functions]] int8Seq*
 
 ## syntax
 
--   int8Seq(*a*)
+- int8Seq(*a*)
 
 ## definition
 
-int8Seq(*a*) results in a **sequence of 8 bits signed integers** derived
-from string [data item](data_item "wikilink") *a*.
+int8Seq(*a*) results in a **sequence of 8 bits signed integers** derived from string [[data item]] *a*.
 
-The syntax for string [argument](argument "wikilink") *a* need to be:
-{10: 41 9999 42 10 600 1 7 116 0 110} .
+The syntax for string [[argument]] *a* need to be: {10: 41 9999 42 10 600 1 7 116 0 110}.
 
-In this string the curly brackets {..} indicate the start and end of the
-sequence.
+In this string:
+- The curly brackets {..} indicate the start and end of the sequence.
+- The first number (10) indicates the number of elements of the sequence followed by a colon. The elements of the sequence follow this colon, separated by spaces.
 
-The first number (10) indicates the number of elements of the sequence
-followed by a colon. The elements of the sequence follow this colon,
-separated by spaces.
+The [[composition type|composition]] need to be configured to poly. The [[Sequence2Points]] function can be used to make a pointset domain.
 
 ## applies to
 
--   [data item](data_item "wikilink") *a* with a string [value
-    type](value_type "wikilink")
+- [[data item]] *a* with a string [[value type]]
 
 ## since version
 
 7.130
 
 ## example
+<pre>
+parameter&lt;string&gt; param             := '{10: 41 9999 42 10 600 1 7 116 0 110}';
+parameter&lt;int8&gt;   param_int8 (poly) := <B>int8Seq(</B>source/param<B>)</B>;
+</pre>
 
-|                 |                     |                  |
-|-----------------|---------------------|------------------|
-| Elements/points | Elements/SequenceNr | Elements/ordinal |
-| 41              | 0                   | 0                |
-| null            | 0                   | 1                |
-| 42              | 0                   | 2                |
-| 10              | 0                   | 3                |
-| null            | 0                   | 4                |
-| 1               | 0                   | 5                |
-| 7               | 0                   | 6                |
-| 116             | 0                   | 7                |
-| 0               | 0                   | 8                |
-| 110             | 0                   | 9                |
-
-*domain Elements, nr of rows = 10*
-
-[`parameter`](parameter "wikilink")<string>` param             := '{10: 41 9999 42 10 600 1 7 116 0 110}'; `
-[`parameter`](parameter "wikilink")<int8>`   param_int8 (poly) := `**`int8Seq`**`(source/param);`
-
-[`unit`](unit "wikilink")<uint32>` posListUnit := range(uint32, 0, 1); `
-[`unit`](unit "wikilink")<uint32>` Elements    := sequence2points(union_data(posListUnit, param_uint8));`
+| param_int8                              |
+|-----------------------------------------|
+| **{10: 41 null 42 10 null 7 116 0 110}**|
