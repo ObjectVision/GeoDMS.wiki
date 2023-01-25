@@ -30,46 +30,23 @@ They represent:
 - **a**: **[[storagename]]** for each new item, with an optional t for the storage type;
 - **s**: **[[sqlstring]]** for each new item.
 - **c**: **[[cdf]]** for each new item
-- **u**: **[[url]]** [[Property]] for each new item
+- **u**: **url** [[Property]] for each new item
 
 ## description
 
-A for_each_ind function is used to derive a set of new tree items, based
-on the occuring values of [data items](data_item "wikilink") in a
-[domain](domain_unit "wikilink").
+A for_each_ind function is used to derive a set of new tree items, based on the occurring values of [[data items|data item]] in a domain unit.
 
-Different [data items](data_item "wikilink") of this same
-[domain](domain_unit "wikilink") can be used to specify the name,
-label, description etc. for the new set of [tree
-items](tree_item "wikilink").
+Different data items of the same domain unit can be used to specify the name, label, description etc. for the new set of tree items.
 
-A [template](template "wikilink") is used if the new items also request
-[subitems](subitem "wikilink"). Often an
-[expression](expression "wikilink") is configured for the new items, in
-case for this expression elements from the origin
-[domain](domain_unit "wikilink") are needed, the expression is usually
-[indirect](indirect_expressions "wikilink").
+A [[template]] is used if the new items also request [[subitems|subitem]]. Often an expression is configured for the new items, in case for this expression elements from the origin domain are needed, the expression is usually [[indirect|indirect expression]].
 
-If a [domain unit](domain_unit "wikilink")
-[parameter](parameter "wikilink") is configured, a [values
-unit](values_unit "wikilink") is also obligatory and vice versa.
+If as domain unit a [[parameter]] is configured, a values unit is also obligatory and vice versa.
 
-If a [template](template "wikilink") is ONLY used to configure the
-[domain](domain_unit "wikilink") and [values
-unit](values_unit "wikilink") for the resulting [tree
-items](tree_item "wikilink"), it is advised to use the
-[domain](domain_unit "wikilink") and [values
-unit](values_unit "wikilink") [arguments](argument "wikilink") in
-stead of a template (as in the example).
+If a template is ONLY used to configure the domain and values unit for the resulting tree items, it is advised to use the domain and values unit [[arguments|argument]] in stead of a template (as in the example).
 
-The attribute used for naming the new items should contain values that
-are allowed as [item names](Tree_item_name "wikilink"). If not, an
-error is generated.
+The attribute used for naming the new items should contain values that are allowed as item names. If not, an error is generated. Use the [[AsItemName]] function if your item names do not meet this condition. 
 
-Starting from 7.163 the for_each function is in a process of being
-substituted by the [for_each_ind](for_each_ind "wikilink") function,
-more variants of the for_each function group will become obsolete with
-the new [GeoDMS](GeoDMS "wikilink") versions
+Starting from 7.163 the [[for_each]] function is in a process of being substituted by this for_each_ind function, more variants of the for_each function group will become obsolete with the new GeoDMS versions
 
 ## since version
 
