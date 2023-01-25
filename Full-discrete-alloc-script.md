@@ -1,5 +1,9 @@
 *[[Allocation functions]] full script example*
 
+The discrete [[allocation]] is used to allocate [[land Use Types|land use types]] to [[grid]] cells with the [[allocation functions]].
+
+The example presents how to configure all [[arguments|argument]] and the function itself.
+
 ## script
 <pre>
 container allocation
