@@ -55,9 +55,10 @@ Starting from 7.163 the [[for_each]] function is in a process of being substitut
 ## examples
 
 <pre>
-1: container regions := <B>for_each_ind(</B> 
-       'nedvld'                                <I>// options </I>
-      , Relational/Region/Name                 <I>// name</I>
+1: 
+container regions := <B>for_each_ind(</B> 
+       'nedvld'                                <I>// options </I>
+      ,Relational/Region/Name                 <I>// name</I>
       ,'Relational/Region/NrInhabitants[rel]'  <I>// expression</I>
       ,[void](void "wikilink")                 <I>// domain unit</I>
       ,uint32                                  <I>// values unit</I>
@@ -77,7 +78,8 @@ Starting from 7.163 the [[for_each]] function is in a process of being substitut
 *result: Container regions with a parameter for each province, with as value the NrInhabitants for this province. The name, expression, domain and values unit, label and description for these parameters are determined by the for_each_nedvld function.*
 
 <pre>
-2: container FactorData := <B>for_each_ind(</B> 
+2: 
+container FactorData := <B>for_each_ind(</B> 
        'ndvndacu'                                 <I>// options</I>
       ,MetaData/Factors/Name                      <I>// name</I>
       ,Geography/Albers1kmGrid                    <I>// domain unit</I>
@@ -91,7 +93,8 @@ Starting from 7.163 the [[for_each]] function is in a process of being substitut
 *result: container Factordata with an attribute for each factor. These factors are read from .asc storages. The name, domain and values unit, description, storagename and cdf for these attributes are determined by the for_each_ndvndacu function. The values units read from the data item: MetaData/Factors/ValuesUnit(fourth argument) need to be direct subitems of the Units(third argument) container.*
 
 <pre>
-3: container RegionGrids := <B>for_each_ind(</B>
+3: 
+container RegionGrids := <B>for_each_ind(</B>
        'nedvn'                                           <I>// options</I>
       , UniqueRegionRefs/Values                          <I>// name</I>
       ,'JrcFactorData/'+URR/Values+'[domain/grid_rel]'   <I>// expression</I>
@@ -104,7 +107,8 @@ Starting from 7.163 the [[for_each]] function is in a process of being substitut
 *result: container RegionGrids with an attribute for each UniqueRegionRefs. The name, expression, domain and values unit for these attributes are determined by the for_each_nedvn function. The values units read from the data item: UniqueRegionRefs/Values(fifth argument) need to be direct subitems of the Geography/Regions(fourth argument) container.*
 
 <pre>
-4:container RegionGrids := <B>for_each_ind(</B>
+4:
+container RegionGrids := <B>for_each_ind(</B>
       'ndvdatru'                                       <I>// options</I>
      , period/Name                                     <I>// name</I>
      , griddomain                                      <I>// domain unit</I>
