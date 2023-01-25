@@ -55,12 +55,12 @@ Starting from 7.163 the for_each function is in a process of being substituted b
 <pre>
 1:
 container regions := <B>for_each_nedvld(</B> 
-       Relational/Region/Name                 <I>// name</I>
-      ,'Relational/Region/NrInhabitants[rel]' <I>// expression</I>
-      ,void                                   <I>// domain unit</I>
-      ,uint32                                 <I>// values unit</I>
-      ,Relational/Region/Label                <I>// label</I>
-      ,Relational/Region/Descr                <I>// description</I>
+       Relational/Region/Name                <I>// name</I>
+      ,'Relational/Region/NrInhabitants[rel] <I>// expression</I>
+      ,void                                  <I>// domain unit</I>
+      ,uint32                                <I>// values unit</I>
+      ,Relational/Region/Label               <I>// label</I>
+      ,Relational/Region/Descr               <I>// description</I>
    <B>)</B>;
 </pre>
 
