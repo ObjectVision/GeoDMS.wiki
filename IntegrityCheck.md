@@ -2,37 +2,29 @@
 
 In modelling, especially when complexity rises, errors are easily made.
 
-The [GeoDMS](GeoDMS "wikilink") contains ways of assisting modeller's
-on tracking down and solving errors, think for instance on [Unit_metric
-consistency](Unit_metric_consistency "wikilink").
+The GeoDMS contains ways of assisting modeller's on tracking down and solving errors, think for instance on [[unit_metric consistency]].
 
-Another useful feature is the configuration of integrity checks for
-[data items](data_item "wikilink")
+Another useful feature is the configuration of integrity checks for [[data items|data item]].
 
-An IntegrityCheck is used to check if an (intermediate) result meets
-certain requirements, for instance that all values need to be within a
-certain range or that no missing data may occur.
+An IntegrityCheck is used to check if an (intermediate) result meets certain requirements, for instance that all values need to be within a certain range or that no missing data may occur.
+
+if an IntegrityCheck fails, the data of the resulting items can usually still be requested in a table view, in order to find out what is wrong. The data can not be exported.
 
 ## examples
 
 ### No missing data
 
-[`attribute`](attribute "wikilink")<city>` city_rel (neighborhood) := rlookup(city_code, regions/city/city_code), `**`IntegrityCheck`**` = "`**`isDefined(city_rel)`**`";`
+<pre>
+attribute&lt;city&gt; city_rel (neighborhood) := rlookup(city_code, regions/city/city_code)
+, <B>IntegrityCheck</B> = "isDefined(city_rel)";
 
-The [attributes](attribute "wikilink") uses the
-[lookup](lookup "wikilink") function to find the [index
-numbers](index_numbers "wikilink") of the regions/city [domain
-unit](domain_unit "wikilink"), the configured IntegrityCheck checks if
-for each neighborhood a city is found.
+The [[attribute]] uses the [[rlookup]] function to find the [[relation]] to the regions/city [[domain unit]].<BR> 
+The configured IntegrityCheck checks if for each neighborhood a city is found.
 
-In such an IntegrityCheck it is allowed to refer to the item for which
-the IntegrityCheck is configured, the [GeoDMS](GeoDMS "wikilink") has a
-workaround to work with such self references.
+In such an IntegrityCheck it is allowed to refer to the item for which the IntegrityCheck is configured, the GeoDMS has a workaround to work with such self references.
 
 ### Recent version
 
-`container root: IntegrityCheck = "GeoDmsVersion() >= 7.123"`
+container root: IntegrityCheck = "GeoDmsVersion() >= 7.123"
 
-This IntegrityCheck at the root container of the configuration checks if
-the configuration is opened in a [GeoDMS](GeoDMS "wikilink") version
-7.123 or later.
+This IntegrityCheck at the root container of the configuration checks if the configuration is opened in a GeoDMS version 7.123 or later.
