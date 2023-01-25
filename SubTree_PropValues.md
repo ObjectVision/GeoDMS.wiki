@@ -88,5 +88,5 @@ unit&lt;uint32&gt; name_and_expr := <B>SubTree_PropValues(</B>PropValueSource, p
 ## see also
 
 - [[PropValue]]
-- [[SubItem PropValues]]
+- [[SubItem_PropValues]]
 - [[Inherited_PropValues]]
