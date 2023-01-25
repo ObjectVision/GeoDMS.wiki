@@ -31,7 +31,8 @@ match_perl             = match_all << 1, /* 0x00020000 Use p
 match_posix            = match_perl << 1, /* 0x00040000 Use POSIX matching rules */
 match_nosubs           = match_posix << 1, /* 0x00080000 don't trap marked subs */
 match_extra            = match_nosubs << 1, /* 0x00100000 include full capture information for repeated captures */
-match_single_line      = match_extra << 1, /* 0x00200000 treat text as single line and ignor any \n's when  matching ^ and $. */
+match_single_line      = match_extra << 1, /* 0x00200000 
+                                            treat text as single line and ignor any \n's when  matching ^ and $. */
 match_unused1          = match_single_line << 1, /* unused */
 match_unused2          = match_unused1 << 1, /* unused */
 match_unused3          = match_unused2 << 1, /* unused */
