@@ -1,0 +1,119 @@
+*[[MetaScript functions]] for_each*
+
+## syntax
+
+- for_each_n[e][i][t][d[n]v[n]|x[n]][l][d][a[t]][s][c][u]
+
+## definition
+
+The for_each group represents a family of functions, used to **generate a set of [[items|tree item]]** for each element of a [[domain unit]].
+
+The specific function name is dependent on the postfixes used in the for_each function name.
+
+The possible names for the specific function are derived from the following notation:<BR>
+for_each_n[e|t][d[n]v[n]][l][d][a[t]][s][c][u].
+
+In this notation the name characters within brackets are optional.
+
+The | character indicates one of the two namecharacters split by this | character need to be selected.
+
+The namecharacters specified need to match with the relevant postfixes.
+They represent:
+
+- **n**: **[[name|tree item name]] for each new item;
+- **e:** **[[expression]** for each new item;
+- **i**: **[[IntegrityCheck])** for each new item;
+- **t**: **[[template]]** instantiated for each new item;
+- **d**\[n\]: **domain unit** for each item, with optional a n for the name of the [[container]] where the domain units can be found, in case a set of different domain units are requested;
+- **v**\[n\]: **[[values unit]]** for each item, with optional a n for the name of the container where the values units can be found, in case a set of different values units are requested;
+- **x**\[n\]: **[[value type]]** for the creating [[units]].
+- **l**: **label** [[property]] for each new item;
+- **d**: **description** property for each new item;
+- **a**: **[[storagename]]** for each new item, with an optional t for the storage type;
+- **s**: **[[sqlstring]]** for each new item.
+- **c**: **[[cdf]]** for each new item(this property can since version 7.163 only be configured using the [[for_each_ind]] function
+- **u**: **url** property for each new item(this property can since version 7.163 only be configured using the for_each_ind function
+
+## description
+
+A for_each function is used to derive a set of new tree items, based on the occuring values of [[data items|data item]] in a domain unit.
+
+Different data items of this same domain unit can be used to specify the name, label, description etc. for the new set of tree items.
+
+A template is used if the new items also request [[subitems|subitem]]. Often an expression is configured for the new items, in case for this expression elements from the origin domain unit are needed, the expression is usually [[indirect|indirect expression]].
+
+If as domain unit a [[parameter]] is configured, a values unit is also obligatory and vice versa.
+
+If a template is ONLY used to configure the domain unit and values unit for the resulting tree items, it is advised to use the domain unit and values unit [[arguments|argument]] in stead of a template (as in the example).
+
+The [[attribute]] used for naming the new items should contain values that are allowed as item names. If not, an error is generated. Use the [[AsItemName]] function if your item names do not meet this condition.
+
+Starting from 7.163 the for_each function is in a process of being substituted by the [[for_each_ind]] function, more variants of the for_each function group will become obsolete with the new GeoDMS versions.
+
+## examples
+
+<pre>
+1:
+container regions := <B>for_each_nedvld(</B> 
+       Relational/Region/Name                 <I>// name</I>
+      ,'Relational/Region/NrInhabitants[rel]' <I>// expression</I>
+      ,[void](void "wikilink")                <I>// domain unit</I>
+      ,uint32                                 <I>// values unit</I>
+      ,Relational/Region/Label                <I>// label</I>
+      ,Relational/Region/Descr                <I>// description</I>
+   <B>)</B>;
+</pre>
+
+| Name         | rel | NrInhabitants | Label | Descr |
+|--------------|----:|--------------:|-------|-------|
+| NoordHolland | 0   | 550           |       |       |
+| ZuidHolland  | 1   | 1025          |       |       |
+| Utrecht      | 2   | 300           |       |       |
+| NoordBrabant | 3   | 300           |       |       |
+| Gelderland   | 4   | 0             |       |       |
+
+*result: Container regions with a parameter for each province, with as value the NrInhabitants for this province. The name, expression, domain and values unit, label and description for these parameters are determined by the for_each_nedvld function.*
+
+<pre>
+2:
+container FactorData := <B>for_each_ndvnda(</B> 
+       MetaData/Factors/Name                      <I>// name</I>
+      ,Geography/Albers1kmGrid                    <I>// domain unit</I>
+      ,Units                                      <I>// container with configuration of values units</I>
+      ,MetaData/Factors/ValuesUnit                <I>// values units</I>
+      ,MetaData/Factors/Descr                     <I>// description</I>
+      ,'%sourceDataProjDir%.ASC/'+FileName+'.asc' <I>// storage name</I>
+  <B>)</B>;   
+</pre>
+
+*result: container Factordata with an attribute for each factor. These factors are read from .asc storages. The name, domain and values unit, description, storagename and cdf for these attributes are determined by the for_each_ndvndacu function. The values units read from the data item: MetaData/Factors/ValuesUnit(fourth argument) need to be direct subitems of the Units(third argument) container.*
+
+<pre>
+3:
+container RegionGrids := <B>for_each_nedvn(<B>
+       UniqueRegionRefs/Values                           <I>// name</I>
+      ,'JrcFactorData/'+URR/Values+'[domain/grid_rel]'   <I>// expression</I>
+      ,domain                                            <I>// domain unit</I>
+      ,Geography/Regions                                 <I>// container with configuration of values units</I>
+      ,UniqueRegionRefs/Values                           <I>// values units</I>
+<B>)</B>; 
+</pre>
+
+*result: container RegionGrids with an attribute for each UniqueRegionRefs. The name, expression, domain and values unit for these attributes are determined by the for_each_nedvn function. The values units read from the data item: UniqueRegionRefs/Values(fifth argument) need to be direct subitems of the Geography/Regions(fourth argument) container.*
+
+4:
+
+container Distmatrices_100m := **for_each_nex**(
+   Matrix/name
+   , 'Distmatrices/Impl_100m/'+Matrix/name+'/PotRange'
+   , spoint
+);
+
+5:
+
+container Read_Shapefiles:= **for_each_nxat**(
+   Classifications/Services/name
+   , uint32
+   , '%ProjDir%/Data/PerCorridor/'+Corridor_name+'/src/'+Classifications/Services/name+'_'+Corridor_name+'_epsg_102022_bb_200km.shp'
+   , "gdal.vect"
+);
