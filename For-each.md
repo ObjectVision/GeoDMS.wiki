@@ -20,7 +20,7 @@ The | character indicates one of the two namecharacters split by this | characte
 The namecharacters specified need to match with the relevant postfixes.
 They represent:
 
-- **n**: **[[name|tree item name]] for each new item;
+- **n**: **[[name|tree item name]]** for each new item;
 - **e**: **[[expression]]** for each new item;
 - **i**: **[[IntegrityCheck]]** for each new item;
 - **t**: **[[template]]** instantiated for each new item;
