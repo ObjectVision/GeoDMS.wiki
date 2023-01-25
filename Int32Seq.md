@@ -6,7 +6,7 @@
 
 ## definition
 
-int32Seq(*a*) results in a **sequence of 16 bits signed integers** derived from string [[data item]] *a*.
+int32Seq(*a*) results in a **sequence of 32 bits signed integers** derived from string [[data item]] *a*.
 
 The syntax for string [[argument]] *a* need to be: {10: 41 9999 42 10 600 1 7 116 0 110}.
 
