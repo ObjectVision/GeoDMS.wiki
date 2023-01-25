@@ -78,7 +78,7 @@ Starting from 7.163 the [[for_each]] function is in a process of being substitut
 
 <pre>
 2: container FactorData := <B>for_each_ind(</B> 
-       'ndvndacu'                                 <I>// options</I>
+       'ndvndacu'                                 <I>// options</I>
       ,MetaData/Factors/Name                      <I>// name</I>
       ,Geography/Albers1kmGrid                    <I>// domain unit</I>
       ,Units                                      <I>// container with configuration of values units</I>
@@ -92,7 +92,7 @@ Starting from 7.163 the [[for_each]] function is in a process of being substitut
 
 <pre>
 3: container RegionGrids := <B>for_each_ind(</B>
-        'nedvn'                                          <I>// options</I>
+       'nedvn'                                           <I>// options</I>
       , UniqueRegionRefs/Values                          <I>// name</I>
       ,'JrcFactorData/'+URR/Values+'[domain/grid_rel]'   <I>// expression</I>
       ,domain                                            <I>// domain unit</I>
