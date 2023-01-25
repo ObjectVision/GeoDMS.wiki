@@ -149,7 +149,7 @@ container allocation
       container FeasibleSolution;
   }
   container allocate_discrete := 
-     discrete_alloc(
+     <B>discrete_alloc(</B>
          source/lu_type/name
         ,source/Compacted/ADomain
         ,source/Compacted/SuitabilityMaps
@@ -161,7 +161,7 @@ container allocation
         ,source/claims_max
         ,source/treshold
         ,source/FeasibleSolution
-        )
+        <B>)</B>
    {
      attribute&lt;Source/lu_type&gt; alloc (DomainGrid) := landuse[Source/Compacted/BaseGrid];
    }
