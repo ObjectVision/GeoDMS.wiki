@@ -1,65 +1,36 @@
-*[MetaScript functions](MetaScript_functions "wikilink") for_each_ind*
+*[[MetaScript functions]] for_each_ind*
 
 ## syntax
 
--   for_each_ind(*options*, *other_arguments*)
+- for_each_ind(*options*, *other_arguments*)
 
 ## definition
 
-The for_each_ind(*options*, *other_arguments*) group, the successor of
-the [for_each](for_each "wikilink") function group, represents a family
-of functions, used to **generate a set of
-[items](tree_item "wikilink")** for each element of a
-[domain](domain_unit "wikilink")
+The for_each_ind(*options*, *other_arguments*) group, the successor of the [[for_each]] function group, represents a family of functions, used to **generate a set of [[items|tree item]]** for each element of a [[domain unit]].
 
-The suffix _ind indicates the for_each_ind is an indirect variant, in
-which the first [argument](argument "wikilink") *options* is a string
-of characters with the following options:
-n\[e\|t\]\[d\[n\]v\[n\]\]\[l\]\[d\]\[a\[t\]\[r\]\]\[s\]\[c\]\[u\].
+The suffix _ind indicates the for_each_ind is an indirect variant, in which the first [[argument]] *options* is a string of characters with the following options:<B>
+n[e|t][d[n]v[n]][l][d][a[t][r]][s][c][u].
 
 In this notation the name characters within brackets are optional.
 
-The \| character indicates one of the two namecharacters split by this
-\| character need to be selected.
+The | character indicates one of the two namecharacters split by this | character need to be selected.
 
 The namecharacters specified need to match with the relevant postfixes.
 They represent:
 
--   **n**: [**name**](tree_item_name "wikilink") for each new
-    [item](tree_item "wikilink");
--   **e:** **[expression](expression "wikilink")** for each new
-    [item](tree_item "wikilink");
--   **i**: **[integrity check](IntegrityCheck "wikilink")** for each
-    new [item](tree_item "wikilink");
--   **t**: **[template](template "wikilink")** instantiated for each
-    new [item](tree_item "wikilink");
--   **d**\[n\]: **[domain unit](domain_unit "wikilink")** for each
-    [item](tree_item "wikilink"), with optional a n for the
-    [name](tree_item_name "wikilink") of the
-    [container](container "wikilink") where the [domain
-    unit](domain_unit "wikilink")s can be found, in case a set of
-    different [domain units](domain_unit "wikilink") are requested;
--   **v**\[n\]: **[values unit](values_unit "wikilink")** for each
-    [item](tree_item "wikilink"), with optional a n for the
-    [name](tree_item_name "wikilink") of the
-    [container](container "wikilink") where the [values
-    units](values_unit "wikilink") can be found, in case a set of
-    different [values unit](values_unit "wikilink") s are requested;
--   **x**\[n\]: **[unit](unit "wikilink")** spec for creating
-    [units](unit "wikilink").
--   **l**: [**label**](Property "wikilink") for each new
-    [item](tree_item "wikilink");
--   **d**: [**description**](Property "wikilink") for each new
-    [item](tree_item "wikilink");
--   **a**: [**storagename**](StorageName "wikilink") for each new
-    [item](tree_item "wikilink"), with an optional t for the storage
-    type;
--   **s**: [**sqlstring**](SqlString "wikilink") for each new
-    [item](tree_item "wikilink").
--   **c**: **[cdf](cdf "wikilink")** for each new
-    [item](tree_item "wikilink")
--   **u**: [**url**](Property "wikilink") for each new
-    [item](tree_item "wikilink")
+- **n**: **[[name|tree item name]]** for each new item;
+- **e:** **[[expression]]** for each new item;
+- **i**: **[[integrity check]]** for each new item;
+- **t**: **[[template]]** instantiated for each new item;
+- **d**\[n\]: **domain unit** for each item, with optional a n for the name of the [[container]] where the domain units can be found, in case a set of different domain units are requested;
+- **v**\[n\]: **[[values unit]]** for each item, with optional a n for the name of the container where the values units can be found, in case a set of different values units are requested;
+- **x**\[n\]: **[[unit]]** spec for creating units.
+- **l**: **label** for each new item;
+- **d**: **description** for each new item;
+- **a**: **[[storagename]]** for each new item, with an optional t for the storage type;
+- **s**: **[[sqlstring]]** for each new item.
+- **c**: **[[cdf]]** for each new item
+- **u**: **[[url]]**[[Property]] for each new item
 
 ## description
 
