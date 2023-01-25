@@ -38,8 +38,8 @@ container PropValueSource
    }
 }
 
-unit&lt;uint32&gt; name := SubItem_PropValues(PropValueSource,'name');
-unit&lt;uint32&gt; expr := SubItem_PropValues(PropValueSource,'expr');
+unit&lt;uint32&gt; name := <B>SubItem_PropValues(</B>PropValueSource,'name'<B>)</B>;
+unit&lt;uint32&gt; expr := <B>SubItem_PropValues(</B>PropValueSource,'expr'<B>)</B>;
 </pre>
 
 <pre>
@@ -50,7 +50,7 @@ unit&lt;uint32&gt; property : nrofrows = 2
    parameter&lt;string&gt; name: ['name','expr'];
 }
 
-unit&lt;uint32&gt; name_and_expr := SubItem_PropValues(PropValueSource, property/name);
+unit&lt;uint32&gt; name_and_expr := <B>SubItem_PropValues(</B>PropValueSource, property/name<B>)</B>;
 </pre>
 
 | name             |
