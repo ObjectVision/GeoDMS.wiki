@@ -57,7 +57,7 @@ Starting from 7.163 the for_each function is in a process of being substituted b
 container regions := <B>for_each_nedvld(</B> 
        Relational/Region/Name                 <I>// name</I>
       ,'Relational/Region/NrInhabitants[rel]' <I>// expression</I>
-      ,[void](void "wikilink")                <I>// domain unit</I>
+      ,void                                   <I>// domain unit</I>
       ,uint32                                 <I>// values unit</I>
       ,Relational/Region/Label                <I>// label</I>
       ,Relational/Region/Descr                <I>// description</I>
@@ -100,20 +100,21 @@ container RegionGrids := <B>for_each_nedvn(<B>
 </pre>
 
 *result: container RegionGrids with an attribute for each UniqueRegionRefs. The name, expression, domain and values unit for these attributes are determined by the for_each_nedvn function. The values units read from the data item: UniqueRegionRefs/Values(fifth argument) need to be direct subitems of the Geography/Regions(fourth argument) container.*
-
+<pre>
 4:
+container Distmatrices_100m := <B>for_each_nex(</B>
+    Matrix/name
+   ,'Distmatrices/Impl_100m/'+Matrix/name+'/PotRange'
+   ,spoint
+<B>)</B>;
+</pre>
 
-container Distmatrices_100m := **for_each_nex**(
-   Matrix/name
-   , 'Distmatrices/Impl_100m/'+Matrix/name+'/PotRange'
-   , spoint
-);
-
+<pre>
 5:
-
-container Read_Shapefiles:= **for_each_nxat**(
+container Read_Shapefiles:= <B>for_each_nxat(</B>
    Classifications/Services/name
    , uint32
    , '%ProjDir%/Data/PerCorridor/'+Corridor_name+'/src/'+Classifications/Services/name+'_'+Corridor_name+'_epsg_102022_bb_200km.shp'
    , "gdal.vect"
-);
+<B>)</B>;
+<pre>
