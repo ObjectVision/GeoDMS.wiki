@@ -1,4 +1,4 @@
-*[MetaScript functions](MetaScript_functions "wikilink") Inherited_PropValues*
+*[[MetaScript functions]] Inherited_PropValues*
 
 ## syntax
 
