@@ -54,84 +54,67 @@ Starting from 7.163 the [[for_each]] function is in a process of being substitut
 
 ## examples
 
-1:
+<pre>
+1: container regions := <B>for_each_ind(</B> 
+       'nedvld'                                <I>// options </I>
+      , Relational/Region/Name                 <I>// name</I>
+      ,'Relational/Region/NrInhabitants[rel]'  <I>// expression</I>
+      ,[void](void "wikilink")                 <I>// domain unit</I>
+      ,uint32                                  <I>// values unit</I>
+      ,Relational/Region/Label                 <I>// label</I>
+      ,Relational/Region/Descr                 <I>// description</I>
+   <B>)</B>;
+</pre>
 
-[`container`](container "wikilink")` regions := `**`for_each_ind`**`( `
-`       'nedvld'                                  `<span style="color:#008800">`// options `</span>
-`      ,Relational/Region/Name                    `<span style="color:#008800">`// name`</span>
-`      ,'Relational/Region/NrInhabitants[rel]'  `<span style="color:#008800">`  // expression`</span>
-`      ,`[`void`](void "wikilink")`                                      `<span style="color:#008800">`// domain unit`</span>
-`      ,uint32                                    `<span style="color:#008800">`// values unit`</span>
-`      ,Relational/Region/Label                   `<span style="color:#008800">`// label`</span>
-`      ,Relational/Region/Descr                   `<span style="color:#008800">`// description`</span>
-`   );`
-
-|              |     |               |       |       |
-|--------------|-----|---------------|-------|-------|
 | Name         | rel | NrInhabitants | Label | Descr |
+|--------------|----:|--------------:|-------|-------|
 | NoordHolland | 0   | 550           |       |       |
 | ZuidHolland  | 1   | 1025          |       |       |
 | Utrecht      | 2   | 300           |       |       |
 | NoordBrabant | 3   | 300           |       |       |
 | Gelderland   | 4   | 0             |       |       |
 
-*result: Container regions with a parameter for each province, with as
-value the NrInhabitants for this province. The name, expression, domain
-and values unit, label and description for these parameters are
-determined by the for_each_nedvld function.*
+*result: Container regions with a parameter for each province, with as value the NrInhabitants for this province. The name, expression, domain and values unit, label and description for these parameters are determined by the for_each_nedvld function.*
 
-2:
+<pre>
+2: container FactorData := <B>for_each_ind(</B> 
+       'ndvndacu'                                 <I>// options</I>
+      ,MetaData/Factors/Name                      <I>// name</I>
+      ,Geography/Albers1kmGrid                    <I>// domain unit</I>
+      ,Units                                      <I>// container with configuration of values units</I>
+      ,MetaData/Factors/ValuesUnit                <I>// values units</I>
+      ,MetaData/Factors/Descr                     <I>// description</I>
+      ,'%sourceDataProjDir%.ASC/'+FileName+'.asc' <I>// storage name</I>
+  <B>)</B>;   
+</pre>
 
-[`container`](container "wikilink")` FactorData := `**`for_each_ind`**`( `
-`       'ndvndacu'                                  `<span style="color:#008800">`// options`</span>
-`      ,MetaData/Factors/Name                       `<span style="color:#008800">`// name`</span>
-`      ,Geography/Albers1kmGrid                   `<span style="color:#008800">`  // domain unit`</span>
-`      ,Units                                       `<span style="color:#008800">`// container with configuration of values units`</span>
-`      ,MetaData/Factors/ValuesUnit              `<span style="color:#008800">`   // values units`</span>
-`      ,MetaData/Factors/Descr                     `<span style="color:#008800">` // description`</span>
-`      ,'%sourceDataProjDir%.ASC/'+FileName+'.asc' `<span style="color:#008800">` // storage name`</span>
-`  );   `
+*result: container Factordata with an attribute for each factor. These factors are read from .asc storages. The name, domain and values unit, description, storagename and cdf for these attributes are determined by the for_each_ndvndacu function. The values units read from the data item: MetaData/Factors/ValuesUnit(fourth argument) need to be direct subitems of the Units(third argument) container.*
 
-*result: container Factordata with an attribute for each factor. These
-factors are read from .asc storages. The name, domain and values unit,
-description, storagename and cdf for these attributes are determined by
-the for_each_ndvndacu function. The values units read from the data
-item: MetaData/Factors/ValuesUnit(fourth argument) need to be direct
-subitems of the Units(third argument) container.*
+<pre>
+3: container RegionGrids := <B>for_each_ind(</B>
+        'nedvn'                                          <I>// options</I>
+      , UniqueRegionRefs/Values                          <I>// name</I>
+      ,'JrcFactorData/'+URR/Values+'[domain/grid_rel]'   <I>// expression</I>
+      ,domain                                            <I>// domain unit</I>
+      ,Geography/Regions                                 <I>// container with configuration of values units</I>
+      ,UniqueRegionRefs/Values                           <I>// values units</I>
+  <B>)</B>; 
+</pre>
 
-3:
+*result: container RegionGrids with an attribute for each UniqueRegionRefs. The name, expression, domain and values unit for these attributes are determined by the for_each_nedvn function. The values units read from the data item: UniqueRegionRefs/Values(fifth argument) need to be direct subitems of the Geography/Regions(fourth argument) container.*
 
-[`container`](container "wikilink")` RegionGrids := `**`for_each_ind(`**
-`        'nedvn'                                           `<span style="color:#008800">`// options`</span>
-`      , UniqueRegionRefs/Values                           `<span style="color:#008800">`// name`</span>
-`      ,'JrcFactorData/'+URR/Values+'[domain/grid_rel]'   `<span style="color:#008800">` // expression`</span>
-`      ,domain                                             `<span style="color:#008800">`// domain unit`</span>
-`      ,Geography/Regions                                  `<span style="color:#008800">`// container with configuration of values units`</span>
-`      ,UniqueRegionRefs/Values                            `<span style="color:#008800">`// values units`</span>
-`); `
+<pre>
+4:container RegionGrids := <B>for_each_ind(<B>
+      'ndvdatru'                                       <I>// options</I>
+     , period/Name                                     <I>// name</I>
+     , griddomain                                      <I>// domain unit</I>
+     , nrpersons                                       <I>// values unit</I>
+     , 'urban population per cell'                     <I>// description</I>
+     , '%SourceDataDir%/pop/' + period/name + '.tif'   <I>// storage name (name of tiff files)</I>
+     , gdal.grid                                       <I>// storage type</I>
+     , true                                            <I>// StorageReadOnly status</I>
+     , '%SourceDataDir%/meta/' + period/name + '.html' <I>// url, name of html files</I>
+   <B>)</B>; 
+</pre>
 
-*result: container RegionGrids with an attribute for each
-UniqueRegionRefs. The name, expression, domain and values unit for these
-attributes are determined by the for_each_nedvn function. The values
-units read from the data item: UniqueRegionRefs/Values(fifth argument)
-need to be direct subitems of the Geography/Regions(fourth argument)
-container.*
-
-4:
-
-`container RegionGrids := `**`for_each_ind(`**
-`      'ndvdatru'                                          `<span style="color:#008800">`// options `</span>
-`     , period/Name                                        `<span style="color:#008800">`// name `</span>
-`     , griddomain                                         `<span style="color:#008800">`// domain unit `</span>
-`     , nrpersons                                          `<span style="color:#008800">`// values unit    `</span>
-`     , 'urban population per cell'                        `<span style="color:#008800">`// description   `</span>
-`     , '%SourceDataDir%/pop/' + period/name + '.tif'      `<span style="color:#008800">`// storage name (name of tiff files)`</span>
-`     , gdal.grid                                          `<span style="color:#008800">`// storage type`</span>
-`     , true                                               `<span style="color:#008800">`// StorageReadOnly status`</span>
-`     , '%SourceDataDir%/meta/' + period/name + '.html'   `<span style="color:#008800">` // url, name of html files// values unit`
-`   ); `
-
-*result: container RegionGrids with an attribute for each period, read
-from a tif file per period. The StorageReadOnly property is set to True
-for each file. Furthermore descriptions and urls are configured for each
-subitem.*
+*result: container RegionGrids with an attribute for each period, read from a tif file per period. The StorageReadOnly property is set to True for each file. Furthermore descriptions and urls are configured for each subitem.*
