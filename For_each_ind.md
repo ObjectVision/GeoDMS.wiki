@@ -104,7 +104,7 @@ Starting from 7.163 the [[for_each]] function is in a process of being substitut
 *result: container RegionGrids with an attribute for each UniqueRegionRefs. The name, expression, domain and values unit for these attributes are determined by the for_each_nedvn function. The values units read from the data item: UniqueRegionRefs/Values(fifth argument) need to be direct subitems of the Geography/Regions(fourth argument) container.*
 
 <pre>
-4:container RegionGrids := <B>for_each_ind(<B>
+4:container RegionGrids := <B>for_each_ind(</B>
       'ndvdatru'                                       <I>// options</I>
      , period/Name                                     <I>// name</I>
      , griddomain                                      <I>// domain unit</I>
