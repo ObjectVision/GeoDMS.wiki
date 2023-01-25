@@ -1,5 +1,4 @@
-*[Miscellaneous functions](Miscellaneous_functions "wikilink")
-regex_match*
+*[[Miscellaneous functions]] regex_match*
 
 ## syntax
 
