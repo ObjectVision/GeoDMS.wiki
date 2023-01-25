@@ -14,7 +14,7 @@ In this string:
 - The curly brackets {..} indicate the start and end of the sequence.
 - The first number (10) indicates the number of elements of the sequence followed by a colon. The elements of the sequence follow this colon, separated by spaces.
 
-The [[composition type|composition]] need to be configured to poly. the [[Sequence2Points]] function can be used to make a pointset domain.
+The [[composition type|composition]] need to be configured to poly. The [[Sequence2Points]] function can be used to make a pointset domain.
 
 ## applies to
 
@@ -30,6 +30,6 @@ parameter&lt;string&gt; param              :=  '{10:  41  9999  42  10  60
 parameter&lt;uint8&gt;  param_uint8 (poly) :=  <B>uint8Seq(</B>source/param<B>)</B>;
 </pre>
 
-| param_uint8                                  |
-|----------------------------------------------|
-| {10: 41 null 42  10  null 1  7  116  0  110} |
+| param_uint8                                     |
+|-------------------------------------------------|
+| **{10: 41 null 42  10  null 1  7  116  0  110}**|
