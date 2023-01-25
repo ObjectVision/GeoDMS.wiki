@@ -1,4 +1,4 @@
-Metascript [[functions|Operators and functions]] are used to generate script (like [[for_each]]) or request information on [[tree items|tree item]]) like [[SubItem_PropValues]]
+Metascript [[functions|Operators and functions]] are used to generate script (like [[for_each]]) or request information on [[tree items|tree item]] like [[SubItem_PropValues]]
 
 -   [[for_each_ind]] - *generate a set of items for each element of a domain, new variant*
 -   [[for_each]] - *generate a set of items for each element of a domain*
