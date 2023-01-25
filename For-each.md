@@ -111,10 +111,10 @@ container Distmatrices_100m := <B>for_each_nex(</B>
 
 <pre>
 5:
-container Read_Shapefiles:= <B>for_each_nxat(</B>
-   Classifications/Services/name
-   , uint32
-   , '%ProjDir%/Data/PerCorridor/'+Corridor_name+'/src/'+Classifications/Services/name+'_'+Corridor_name+'_epsg_102022_bb_200km.shp'
-   , "gdal.vect"
+container Read_Shapefiles := <B>for_each_nxat(</B>
+    Classifications/Services/name
+   ,uint32
+   ,'%ProjDir%/Data/cor/'+ Corridor_name +'/src/' + Services/name +'_' + Corridor_name +'_bb_200km.shp'
+   ,"gdal.vect"
 <B>)</B>;
-<pre>
+</pre>
