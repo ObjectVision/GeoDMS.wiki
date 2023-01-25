@@ -1,5 +1,3 @@
-## introduction
-
 In modelling, especially when complexity rises, errors are easily made.
 
 The GeoDMS contains ways of assisting modeller's on tracking down and solving errors, think for instance on [[unit metric consistency]].
