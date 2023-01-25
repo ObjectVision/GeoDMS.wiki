@@ -21,8 +21,8 @@ The namecharacters specified need to match with the relevant postfixes.
 They represent:
 
 - **n**: **[[name|tree item name]] for each new item;
-- **e:** **[[expression]** for each new item;
-- **i**: **[[IntegrityCheck])** for each new item;
+- **e**: **[[expression]]** for each new item;
+- **i**: **[[IntegrityCheck]]** for each new item;
 - **t**: **[[template]]** instantiated for each new item;
 - **d**\[n\]: **domain unit** for each item, with optional a n for the name of the [[container]] where the domain units can be found, in case a set of different domain units are requested;
 - **v**\[n\]: **[[values unit]]** for each item, with optional a n for the name of the container where the values units can be found, in case a set of different values units are requested;
