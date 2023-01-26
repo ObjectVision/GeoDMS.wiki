@@ -63,5 +63,5 @@ Not: FailReasons, as they are accessible at the failed items or displayed in an 
 10. Clear function (Alt 22)
 11. Markup functions: bold, links to items: requires new GUI framework or intensification of TWebBrowser.
 12. NOT: Resource usage: design which targets to trace, how to trace them and how to present a snapshot of linked resources in a separate lemma.
-13. Do not [[display errors|Error_dialog_improvements]] that came from evaluating the calculation rule of items.
-14. Do not [[display errors|Error_dialog_improvements]] that disable the calculation of an item due to item not found, value type or domain ncompatibility error etc.
+13. Do not [[display errors|Error dialog improvements]] that came from evaluating the calculation rule of items.
+14. Do not [[display errors|Error dialog improvements]] that disable the calculation of an item due to item not found, value type or domain ncompatibility error etc.
