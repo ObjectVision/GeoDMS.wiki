@@ -9,6 +9,6 @@ Values units describe [[data items|data item]] with a similar range of values. T
 
 Values units can be split up into:
 
-1.  **[[base units|base_unit]]** : units for which the [[metric]] is explicitly configured with the [[BaseUnit]] function,
-2.  **derived units** : units configured with [[expressions|expression]], combining other [[units|unit]], [[parameters|parameter]] and [literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)). The metric results from the configured expression.
-3.  **[[value types]]**: value types can also be used als values unit. For [[numerical]] data, this is not advised as the metric of values units is useful in interpreting your data and in preventing illogical calculations.
+1.  **[[base units|base unit]]** : units for which the [[metric]] is explicitly configured with the [[BaseUnit]] function,
+2.  **[[derived units|derived unit]]** : units configured with [[expressions|expression]], combining other [[units|unit]], [[parameters|parameter]] and [literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)). The metric results from the configured expression.
+3.  **[[value types|value type]]**: value types can also be used als values unit. For [[numerical]] data, this is not advised as the metric of values units is useful in interpreting your data and in preventing illogical calculations.
