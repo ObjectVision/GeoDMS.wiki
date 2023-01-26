@@ -13,7 +13,7 @@ mul(*a*,*b*, ...) or *a* \* *b* \* ... results in the element-by-element [**mult
 
 Data items with Numeric or Point [[Value Type]]
 
-[Units](unit "wikilink") with Numeric Value Type
+[[Units|unit]] with Numeric Value Type
 
 ## conditions
 
