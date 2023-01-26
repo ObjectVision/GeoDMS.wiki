@@ -7,10 +7,10 @@
 ## definition
 
 ClassifyNonzeroJenksFisher(*a*, *domain unit*) results in a [[data item]] with class breaks, based on the method described in [[Fisher's Natural Breaks Classification complexity proof]].
-The resulting [[values unit]] is the values unit of data item *a*, the resulting domain unit is the *domain unit* [[argument]].
+The resulting [[values unit]] is the values unit of data item *a*, the resulting [[domain unit]] is the *domain unit* [[argument]].
 
 - *a*: numeric data item to be classified
-- *[domain unit](domain_unit "wikilink")*: determining the number of class breaks.
+- *domain unit*: determining the number of class breaks.
 
 This Nonzero version of this function classifies the positive and negative values separately. The value 0 is a treated as a special value, it is a compulsory class break. The number of classes for the positive and the negative values, within the total number of classes, are chosen in a manner that minimalizes the sum of the square deviations from the class means.
 
