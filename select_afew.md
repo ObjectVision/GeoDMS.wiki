@@ -6,7 +6,7 @@
 
 ## definition
 
-select_afew(*condition*) results in a new [[domain unit]] with a [[relation]] to the entries of the domain unit of the *condition* [[argument]], for which the values of the *condition* [[argument]] are true. Additionally, all [[subitems|subitem]] from the *tree_item* argument with the same domain unit as the *condition* become subitems of the resulting select_afew [[unit]] and with this resulting unit as new domain unit.        
+select_afew(*condition*) results in a **new [[domain unit]] with a [[relation]] to the entries of the domain unit of the *condition* [[argument]]**, for which the values of the *condition* [[argument]] are true. **Additionally, all [[subitems|subitem]] from the *tree_item* argument with the same domain unit as the *condition* become subitems of the resulting select_afew [[unit]]** and with this resulting unit as new domain unit.        
 
 The resulting [[value type]] of the domain unit is derived from the domain unit of the *condition* argument:
 - uint32 for conditions with uint32, boolean, spoint or wpoint [[value type]]
