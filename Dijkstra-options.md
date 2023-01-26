@@ -12,7 +12,7 @@ The first section is obligatory and indicates the allowed traversal direction of
 - **bidirectional**: also backward traversal is considered through each link, from node f2 to node f1.
 - **bidirectional(link_flag)**: indicates an additional argument <B>Link → Bool</B>, a boolean [[attribute]] of <B>Link</B>, that indicates for each link if it is to be considered as bidirectional. False indicates forward traversal only. </details>
 
-## startPoints
+<details><summary><H2> startPoints</H2></summary>
 
 The optional **startPoint(Node_rel,impedance,OrgZone_rel):max_imp** specifies a set of origin zones.
 
@@ -21,7 +21,7 @@ The optional **startPoint(Node_rel,impedance,OrgZone_rel):max_imp** specifies a 
 - the **OrgZone_rel**, optional for **dijkstra_m** and not allowed for **dijkstra_s**, indicates the presence of an additional argument: startPoint → OrgZone, an origin zone attribute of startPoint, in order to define multiple startPoints per origin zone. Default for the **dijkstra_m** function when omitted: all startPoints are considered as separate origin zones. This option is not allowed with the **dijkstra_s**, where all startPoints are assumed to belong to the same origin zone.
 - the optional **max_imp**, indicates the production of a [[subitem]] <B>OrgZone → Imp</B>, an Imp attribute of OrgZone, named **MaxImp** that contains the maximum impedance for each OrgZone for all connected DstZones. This is especially useful in combination with the **limit(OrgZone_max_mass,DstZone_mass)** option with which one can produce the distance to the n-th unit of a DstZone specific quantity. When all Nodes are considered as separate OrgZones, one can specify **startPoints:max_imp**. This option is available in GeoDMS 7.168 and later versions.
 - when no additional arguments are indicated, this section should be omitted; **startPoint()** is non-allowed syntax.
-- when no startPoints are specified (not allowed with **dijkstra_s**), all Nodes are considered as separate origin zones.
+- when no startPoints are specified (not allowed with **dijkstra_s**), all Nodes are considered as separate origin zones. </details>.
 
 ## endPoints
 
