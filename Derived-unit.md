@@ -1,26 +1,18 @@
-Derived units are units expressed in [base](base_unit "wikilink")
-and/or other derived units. The [expressions](expression "wikilink") of
-derived units contain multiplications and/or divisions with :
+Derived units are units expressed in [[base|base unit]] and/or other derived units. The [[expressions|expression]] of derived units contain multiplications and/or divisions with :
 
--   scale factor(s), constants (1 cm is expressed as 0.01 \* meter).
--   other base or derived units (meter per seconde is expressed as meter
-    / sec).
+- scale factor(s), constants (1 cm is expressed as 0.01 * meter).
+- other base or derived units (meter per seconde is expressed as meter / sec).
 
-Always configure derived units with as
-[expression](expression "wikilink") how they are derived (do not
-configure them as base unit). This is necessary to make the
-[GeoDMS](GeoDMS "wikilink") aware of the [metric](metric "wikilink")
-of the unit, needed to check inconsistencies in calculations with [data
-items](Data_item "wikilink"), using these [values
-unit](values_unit "wikilink").
+Always configure derived units with as expression how they are derived (do not configure them as base unit). This is necessary to make the GeoDMS aware of the [[metric]] of the unit, needed to check inconsistencies in calculations with [[data items|data item]], using these [[values unit]].
 
 ## examples
 
-`unit`<float64>` kilometer      := 1000 `[`*`](mul "wikilink")` meter;`
-`unit`<float64>` MeterPerSecondd:= meter `[`/`](div "wikilink")` `[`float64`](float64 "wikilink")`(second);`
+<pre>
+unit&lt;float64&gt; kilometer      := 1000 * meter;
+unit&lt;float64&gt; MeterPerSecondd:= meter / float64(second);
+</pre>
 
-In this example two new [values units](values_unit "wikilink") are
-configured, both with [value type](value_type "wikilink"): float64.
+In this example two new values units are configured, both with value type: float64.
 
 The kilometer unit is derived from the [base
 unit](base_unit "wikilink") meter. A scale factor of 1000 is used
