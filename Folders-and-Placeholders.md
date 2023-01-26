@@ -56,7 +56,7 @@ The last column in the next table presents the expanded values for a project fol
 </tr>
 <tr class="odd">
 <td><sup><strong>%configDir%</strong></sup></td>
-<td><sup>The directory in which the <a href="/config.ini" title="wikilink">config.ini</a> and a set of configuration files are located. By default this is a subfolder of the projDir with as name the project name.</sup></td>
+<td><sup>The directory in which the [[config.ini]] and a set of configuration files are located. By default this is a subfolder of the projDir with as name the project name.</sup></td>
 <td><sup>%currentDir%\%projName%</sup></td>
 <td><sup>C:/prj/nl_later/cfg/nl_later</sup></td>
 </tr>
@@ -106,30 +106,19 @@ CalcCache</sup></td>
 </tbody>
 </table>
 
-Documentation files are often placed in a doc folder of the project
-folder. There is no placeholder for this folder and can be referred at
-by '/doc'.
+Documentation files are often placed in a doc folder of the project folder. There is no placeholder for this folder and can be referred at by 'doc'.
 
-When a configuration is opened, the GeoDMS
-considers the folder that containing the root configuration file as
-currentDir. The physical paths for the other logical folders in the
-configuration are derived from this path, but can be overruled by
-entries in the ConfigSettings container. Since the must be known before
-the configuration is opened(because the /bin/DmsProject.dll must be
-loaded) and the , , and must be known before any calculation starts
-(including derivation of ConfigSettings values), these placeholders are
-only overridable in the [config.ini](config.ini "wikilink") file.
+When a configuration is opened, the GeoDMS considers the folder that containing the root configuration file as currentDir. The physical paths for the other logical folders in the configuration are derived from this path, but can be overruled by entries in the ConfigSettings container. Since the must be known before the configuration is opened and the , , and must be known before any calculation starts (including derivation of ConfigSettings values), these placeholders are only overridable in the [[config.ini]] file.
 
-There are also other placeholders that refer to other parts of the
-execution environment and sometimes based on the context of usage:
+There are also other placeholders that refer to other parts of the execution environment and sometimes based on the context of usage:
 
 | Placeholder           | Description   |
-|-----------------------|---------------|                                                                                                                                                                                                                                                                                                                                             
-| **%projName%**        | folder name of %projName%                                                                                                                                                                                                                                                                                                                                   
-| **%env:xxx%**         | is expanded to the value of environment variable with the name xxx.                                                                                                                                                                                                                                                                                         
-| **%storageBaseName%** | is expanded to the base name of a storage (excluding the filename extension)                                                                                                                                                                                                                                                                                
-| **%geoDmsVersion%**   |                                                                                                                                                                                                                                                                                                                                                             
-| **%osversion%**       |                                                                                                                                                                                                                                                                                                                                                             
-| **%username%**        |                                                                                                                                                                                                                                                                                                                                                             
-| **%computername%**    |                                                                                                                                                                                                                                                                                                                                                             
-| %XXX%                 | (for XXX not matching any of the above) if XXX is defined as parameter<string> in /ConfigSettings/Overridable, take the value of that parameter. If the user override that value in the GUI in Tools->Options->Config Settings, the override value is taken (which is stored as machine specific registry setting under Software/ObjectVision/Overridable). |
+|-----------------------|---------------|
+| **%projName%**        | folder name of %projName%|
+| **%env:xxx%**         | is expanded to the value of environment variable with the name xxx.|
+| **%storageBaseName%** | is expanded to the base name of a storage (excluding the filename extension)|
+| **%geoDmsVersion%**   ||
+| **%osversion%**       ||
+| **%username%**        ||
+| **%computername%**    ||
+| %XXX%                 | (for XXX not matching any of the above) if XXX is defined as parameter<string> in /ConfigSettings/Overridable, take the value of that parameter. If the user override that value in the GUI in Tools->Options->Config Settings, the override value is taken (which is stored as machine specific registry setting under Software/ObjectVision/Overridable).|
