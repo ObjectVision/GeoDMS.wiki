@@ -28,6 +28,10 @@ The *org_rel* [[data item]] can be used in a [[lookup]] function to relate [[att
 
 - *condition* must be a boolean attribute or [[subexpression]] resulting in boolean values.
 
+## since version
+
+8.6.0
+
 ## example
 
 <pre>
