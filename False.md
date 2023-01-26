@@ -20,4 +20,4 @@ parameter&lt;bool&gt; paramTrue := <B>False<B>;
 
 ## see also
 
-[true](true "wikilink")
+- [[true]]
