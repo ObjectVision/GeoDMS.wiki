@@ -160,8 +160,8 @@ P.M.
 ## related issues
 
 -   [Issue: 1064](http://mantis.objectvision.nl/view.php?id=1064)
--   [code cleanup actions](code_cleanup_actions "wikilink")
--   [SAWEC 2.0 WP3 IT-infra](SAWEC_2.0_WP3_IT-infra "wikilink")
+-   [[code cleanup actions]]
+-   [[SAWEC 2.0 WP3 IT-infra]]
 
 ## breaking changes of GeoDMS 8
 
