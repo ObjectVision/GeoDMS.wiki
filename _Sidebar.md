@@ -23,14 +23,13 @@
 - [[Value Type|Value type]]
 - [[Configuration examples|Configuration examples]]
 - [[Known Issues|Known Issues]]
-- [[Operators|Operator]] and [[Functions|Operators and functions]]<BR>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<details><summary>[[Arithmetic|Arithmetic functions]]</summary> 
-
-* [[Add]] 
-* [[Sub]] 
-* [[Mul]]
-
+- [[Operators|Operator]] and [[Functions|Operators and functions]]
+<details>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<summary>[[Arithmetic|Arithmetic functions]]</summary> 
+   * [[Add]] 
+   * [[Sub]] 
+   * [[Mul]]
 </details>
+
 <details><summary>   [[Ordering|Ordering functions]]</summary> - [[equals|eq]] (==)<BR> - [[equals or both values null|Eq_or_both_null]]<BR> - [float_isNearby]]</details>
 
   * [[Aggregation|Aggregation functions]]
