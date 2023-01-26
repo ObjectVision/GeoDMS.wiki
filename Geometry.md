@@ -8,7 +8,7 @@ As gdal.vect is our advised [[StorageManager]] for vector data, we advice to use
 
 ## DialogType/DialogData
 
-For vector data domains, the properties [[DialogType]] and [[DialogData]]] are in use to make the GeoDMS aware of the feature attribute for the [[domain unit]].
+For vector data domains, the properties [[DialogType]] and [[DialogData]] are in use to make the GeoDMS aware of the feature attribute for the [[domain unit]].
 
 - The DialogType property is configured to *Map*
 - The DialogData property is configured to the name of the feature attribute.
