@@ -1,9 +1,9 @@
-To run the [GeoDMSRun](GeoDMSRun "wikilink"), activate the Command Prompt Window. The GeoDMSRun.exe can then be activated from the [command line](https://en.wikipedia.org/wiki/Command-line_interface). The following parameters can/need to be specified:
+To run the [[GeoDMSRun]], activate the Command Prompt Window. The GeoDMSRun.exe can then be activated from the [command line](https://en.wikipedia.org/wiki/Command-line_interface). The following parameters can/need to be specified:
 
 -   (Optional) */Llogfilename* (since version 5.55)
 -   (Optional) any combination of /C1 /S1 /C2 /S2 /C3 /S3 to Clear or Set Multiple Threading level 1, 2, or 3. If these parameters are not     configured, the default settings (see the GUI, Tools> Options> Advanced dialog) are used. S3 will be used for tile pipelining in the near future, at the moment this setting this parameter has no effect.
 -   (Required) *ConfigFileName*
--   zero or more [tree item](tree_item "wikilink") names (space separated) to be calculated. Multiple item names can be specified, calculated results will be saved in storage's were configured.
+-   zero or more [[tree items|tree item]] names (space separated) to be calculated. Multiple item names can be specified, calculated results will be saved in storage's were configured.
 
 ### examples
 
@@ -45,7 +45,7 @@ Commands can also be combined in a [batch file](https://en.wikipedia.org/wiki/Ba
 
 ### statistics
 
-With the [GeoDMS](GeoDMS "wikilink") run it is also possible to get similar statistics as the Statistics detail page of a [data item](data_item "wikilink"), presented in a command box or written to a file.
+With the GeoDMS run it is also possible to get similar statistics as the Statistics detail page of a [[data item]], presented in a command box or written to a file.
 
 -   use the command **@statistics** after the name of the configuration and before the item name to get the statistics in the command box
 -   use the command **@file** after the item name with a **filename** to store the statistics in a file
