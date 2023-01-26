@@ -8,21 +8,21 @@ Other formats may also work, but are not (yet) supported.
 
 ## Formats
 
-| format                                                    | read | write |
-|-----------------------------------------------------------|------|-------|
-| [gdal.vect](gdal.vect "wikilink")                         |      |       |
-| [csv](csv "wikilink")                                     | x    | x     |
-| [dbf](dbf "wikilink")                                     | x    | x     |
-| [file geodatabase](FileGeoDatabase "wikilink")            | x    |       |
-| [GeoJSON](GeoJSON "wikilink")                             | x    | x     |
-| [geopackage](geopackage "wikilink")                       | x    | x     |
-| [gml](gml "wikilink")                                     | x    | x     |
-| [pbf](Pbf "wikilink") (OSM)                               | x    |       |
-| [shapefile](ESRI_Shapefile "wikilink") (point, arc, poly) | x    | x     |
-| [gdal.grid](gdal.grid "wikilink")                         |      |       |
-| [GeoTiff](GeoTiff "wikilink")                             | x    | x     |
-| [bmp](bmp "wikilink")                                     | x    | x     |
-| [png](png "wikilink")                                     | x    | x     |
+| format                           | read | write |
+|----------------------------------|------|-------|
+| [[gdal.vect]]                    |      |       |
+| [[csv]]                          | x    | x     |
+| [[dbf]]                          | x    | x     |
+| [[file geodatabase]]             | x    |       |
+| [[GeoJSON]]                      | x    | x     |
+| [[geopackage]]                   | x    | x     |
+| [[gml]]                          | x    | x     |
+| [[pbf]] (OSM)                    | x    |       |
+| [[shapefile]] (point, arc, poly) | x    | x     |
+| [[gdal.grid]]                    |      |       |
+| [[GeoTiff]]                      | x    | x     |
+| [[bmp]]                          | x    | x     |
+| [[png]]                          | x    | x     |
 
 We are aware of the following issues related to these formats:
 
