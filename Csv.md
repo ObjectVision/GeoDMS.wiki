@@ -77,8 +77,7 @@ We advice to use different containers for configuring csv files with different o
 The GeoDMS supports two ways of writing csv files:
 
 -   [[gdalwrite.vect]]: since GeoDMS version 7408, we advice to use the gdalwrite.vect StorageManager to write most csv files.
--   [[TableComposer|TableComposer_(write_ascii_file)]]: we advice to use the TableComposer to
-    write csv files.
+-   [[TableComposer|TableComposer (write_ascii_file)]]: we advice to use the TableComposer to write csv files.
     -   If you need more flexibility in the contents of the header line(s) and/or body text, or
     -   If you want another separator as semicolon or comma, or 
     -   If your csv is very large (for performance reasons)
