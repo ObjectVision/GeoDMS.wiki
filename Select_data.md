@@ -8,7 +8,7 @@
 
 The select_data(domain unit, condition, attribute) function results relates the attribute [[argument]] to the *domain unit* argument, based on the  *condition* argument.
 
-The select_data is usually used together with the [[select unit]] function. This select unit function is used to make the domain unit.
+The select_data is mostly used together with the [[select_many]] function.
 
 ## applies to
 
@@ -22,7 +22,7 @@ The select_data is usually used together with the [[select unit]] function. This
 
 ## example
 <pre>
-unit&lt;uint32&gt; ZHCities := select_unit(City/RegionCode == 200)
+unit&lt;uint32&gt; ZHCities := select_many(City, City/RegionCode == 200)
 {
    attribute&lt;string&gt; name := <B>select_data(</B>., City/RegionCode == 200, City/Name<B>)</B>;
 }
@@ -49,5 +49,4 @@ unit&lt;uint32&gt; ZHCities := select_unit(City/RegionCode == 200)
 
 ## see also
 
-- [[subset]]
-- [[select_unit]]
+- [[select_many]]
