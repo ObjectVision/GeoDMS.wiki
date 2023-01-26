@@ -21,7 +21,7 @@ The first semantic version number is 8.5.0 in order to order well with earlier v
 ## example
 
 <pre>
-parameter<float64> GeoDMSVersion := <B>GeoDMSVersion()</B>;
+parameter&lt;float64&gt; GeoDMSVersion := <B>GeoDMSVersion()</B>;
 </pre>
 
 *result: GeoDMSVersion = 5.61*
