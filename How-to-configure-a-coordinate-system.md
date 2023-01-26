@@ -1,4 +1,4 @@
-[[Geographic|Geography]] [coordinate systems](coordinate_system "wikilink") are configured with a set of related [[units|unit]].
+[[Geographic|Geography]] coordinate systems are configured with a set of related [[units|unit]].
 
 The following example shows how to configure the Dutch coordinate system ([Rijksdriehoekmeting](https://nl.wikipedia.org/wiki/Rijksdriehoekscoördinaten)):
 
