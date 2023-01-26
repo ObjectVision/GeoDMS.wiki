@@ -24,7 +24,13 @@
 - [[Configuration examples|Configuration examples]]
 - [[Known Issues|Known Issues]]
 - [[Operators|Operator]] and [[Functions|Operators and functions]]<BR>
-<details><summary>   [[Arithmetic|Arithmetic functions]]</summary> - [[Add]]<BR> - [[Sub]]<BR> - [[Mul]]</details>
+<details><summary>  [[Arithmetic|Arithmetic functions]]</summary> 
+
+* [[Add]] 
+* [[Sub]] 
+* [[Mul]]
+
+</details>
 <details><summary>   [[Ordering|Ordering functions]]</summary> - [[equals|eq]] (==)<BR> - [[equals or both values null|Eq_or_both_null]]<BR> - [float_isNearby]]</details>
 
   * [[Aggregation|Aggregation functions]]
