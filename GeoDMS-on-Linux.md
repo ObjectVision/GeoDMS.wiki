@@ -87,7 +87,9 @@ Its best to primarily test with the GeoDmsRun.exe, to make sure that runtime-pro
 
 Wine supports extensive debugging features. These can be activated using the following command-line syntax:
 
+<pre>
 $ WINEDEBUG=+relay,+seh,+tid,+loaddll wine GeoDmsRun.exe [/LLogFileName] {ConfigFileName} {ItemNames} > {DebugLogFile} 2>&1
+</pre>
 
 Notes:
 
