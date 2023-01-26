@@ -85,4 +85,4 @@ In case you are still unable to install GeoDMS, this might be related to anti-vi
 
 ### missing dlls
 
-After installing and starting the [GeoDMS](GeoDMS "wikilink"), errors relating to missing dlls may occur, see: [Known Issues](Known_Issues "wikilink").
+After installing and starting the GeoDMS, errors relating to missing dlls may occur, see: [[Known Issues]].
