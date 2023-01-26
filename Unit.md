@@ -1,6 +1,6 @@
 ## data items and units
 
-The GeoDMS calculates with [[data items|data_item]]. A data item represents a mapping between a [[domain unit]] set and a value set. These sets are represented in the GeoDMS by unit items. For configured data items, the domain unit ([[attribute]] only) and [[values unit]] need to be configured
+The GeoDMS calculates with [[data items|data item]]. A data item represents a mapping between a [[domain unit]] set and a value set. These sets are represented in the GeoDMS by unit items. For configured data items, the domain unit ([[attribute]] only) and [[values unit]] need to be configured
 explicitly. The units are used to [[check consistencies|Unit metric consistency]] in calculations.
 
 Unit consistency checks are an important feature of the GeoDMS to improve the quality of models, as modelling errors are often related with incorrect use of units and related conversion factors. See also <http://en.wikipedia.org/wiki/Units_conversion_by_factor-label>.
