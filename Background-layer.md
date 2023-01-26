@@ -2,7 +2,7 @@ One or a set of [[data items|data item]] can be configured as background layer. 
 
 The background layer usually consists of a (set of) reference layers, they can be scale dependent. In the legend of the map view they are combined to one entry called Background.
 
-The background layerset is configured with the [[DialogData]] property for the [unit for the coordinate system](How_to_configure_a_coordinate_system "wikilink").
+The background layerset is configured with the [[DialogData]] property for the [[unit for the coordinate system|How to configure a coordinate system]].
 
 *Example:*
 
