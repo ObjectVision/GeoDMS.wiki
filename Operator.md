@@ -69,7 +69,7 @@ Use brackets to overrule the precedence rules.
 <td>1</td>
 <td>left to right</td>
 <td>id(<B>.</B>) means id(parent item)</td>
-<td>[</a></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>[..] or -> </td>
