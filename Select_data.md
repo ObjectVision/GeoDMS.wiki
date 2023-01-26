@@ -29,15 +29,15 @@ unit&lt;uint32&gt; ZHCities := select_many(City, City/RegionCode == 200)
 }
 </pre>
 
-| City/RegionCode | City/Name |
-|----------------:|-----------|
-| 100             | Amsterdam |
-| 200             | Rotterdam |
-| 300             | Utrecht   |
-| 200             | Den Haag  |
-| 400             | Eindhoven |
-| null            | Haarlem   |
-| 400             | Tilburg   |
+| City/RegionCode | CityLabels/Name |
+|----------------:|-----------------|
+| 100             | Amsterdam       |
+| 200             | Rotterdam       |
+| 300             | Utrecht         |
+| 200             | Den Haag        |
+| 400             | Eindhoven       |
+| null            | Haarlem         |
+| 400             | Tilburg         |
 
 *domain City, nr of rows = 7*
 
