@@ -32,6 +32,8 @@ After extracting and or downloading, the project directory consists of subdirect
 
 Telling MS Windows what to do and not to do with SourceData and LocalData can make a significant difference in performance.
 
+<details><summary>read more</summary>
+
 MsMpEng.exe and other virus protection programs are known to scan intermediate data files stored in LocalData and therewith spending more CPU time than the GeoDMS that produced them and sometimes even cause data-missing errors by quarantaining data files during a calculation process.
 
 SouceData, such as _C:\SourceData_
@@ -56,6 +58,8 @@ To avoid memory allocation errors during calculations, set the initial size of t
 Furthermore,
 
 -   Go to GeoDmsGui -> Main Menu ->Tools->Options->Advanced and set "Minimum size for ... swapfiles in CalcCache" to 2000000000 bytes (2\*10^9) and Threshold for Memory Flushing wait to 95%.
+
+</details>
 
 ## Installation Issues
 
