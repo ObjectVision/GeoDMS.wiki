@@ -6,9 +6,8 @@ In polygon layers, polygons might overlap. This can cause issues for instance wi
 
 It can be useful, before working with a polygon layer, to first find out if in the layer polygons do overlap. For that purpose the following script shows two options.
 
-1.  grid approach. This gives a fast indication for substantial overlap. By reducing the grid size, the approach becomes more precise. The grid approach uses the [[poly2grid]] function     for all polygon geometries in the order of the src file and the
-    reverse order. If these approaches result in different outcomes, there must be overlap. The resulting boolean parameter: anyOverlap indicates if overlap does occur.
-2.  vector approach.This apporach is more time consuming, but give an exact area of overlap for the overlapping polygons. The [[polygon_connectivity]] function is used to find out which polygons are connected. For this set the multiplication function result in the overlap between these polygons. With the [area](area "wikilink") function, the surface of the overlap is calculated.
+1.  grid approach. This gives a fast indication for substantial overlap. By reducing the grid size, the approach becomes more precise. The grid approach uses the [[poly2grid]] function for all polygon geometries in the order of the src file and the reverse order. If these approaches result in different outcomes, there must be overlap. The resulting boolean parameter: anyOverlap indicates if overlap does occur.
+2.  vector approach.This apporach is more time consuming, but give an exact area of overlap for the overlapping polygons. The [[polygon_connectivity]] function is used to find out which polygons are connected. For this set the multiplication function result in the overlap between these polygons. With the [[area]] function, the surface of the overlap is calculated.
 
 ## script
 <pre>
