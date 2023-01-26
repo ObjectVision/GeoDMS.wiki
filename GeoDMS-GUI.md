@@ -15,4 +15,4 @@ is part of the GeoDMS software to be installed from the [releases](https://githu
 
 ## how to use
 
-See [User Guide](User_Guide "wikilink") section GeoDMS GUI.
+See [[User Guide]] section GeoDMS GUI.
