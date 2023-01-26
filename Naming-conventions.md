@@ -8,9 +8,9 @@ The conventions are often not binding, the GeoDMS will not generate syntax error
 
 ## general
 
--   **Limit the length of tree item names:** 
+- **Limit the length of tree item names:** 
     Use the label, description or url [[property]] for longer names and/or extra descriptions and prevent redundancy in [[naming|tree item name]] of tree items (see next dot).
--   **Prevent redundancy in full tree item names:** An item is defined by it's full name, not only by the direct name in it's parent container. Don't absorb information in a name which is already part of a direct or indirect [[parent item]], see example:
+- **Prevent redundancy in full tree item names:** An item is defined by it's full name, not only by the direct name in it's parent container. Don't absorb information in a name which is already part of a direct or indirect [[parent item]], see example:
 
 <pre>
 container InhabitantsPerRegion
@@ -26,8 +26,8 @@ container InhabitantsPerRegion
 
 In this example two types of redundancies occur:
 
-1.  The characters: Inh (number inhabitants) are part of each attribute name, but number of inhabitants is already the name of an indirect parent.
-2.  The year 1999 is repeated in each attribute name.
+1. The characters: Inh (number inhabitants) are part of each attribute name, but number of inhabitants is already the name of an indirect parent.
+2. The year 1999 is repeated in each attribute name.
 
 The preferable configuration is:
 
@@ -58,30 +58,30 @@ container LandUse
 
 The abbreviation lu means land use and is as redundant with the parent container name. Tree item names 1990, 2000, 2010 are however no valid tree item names, this type of redundancy is acceptable.
 
--   **Use the postfix: _rel** in naming [[relations|Index attribute]], e.g. region_rel as attribute name for the relation of a building to a region
--   **Name objects singular**, e.g. airport in stead of airports and road in stead of roads
--   **Use capitals for acronyms**, e.g. NIP (for Nederland in Plannen)
--   **Use for abbreviation lower-case letters**, e.g. lu for land use 
--   **Limit tree item names to the most relevant information,**e.g.: heather instead of heathland
--   **In conjunctions, name first the generic followed by more specific information**, e.g.: agr_cattle, lu_labour_office. The information after the hyphen _ indicates a further specification or limiting condition. In case no alternatives are available, a liberal approach is allowed, e.g. wet_highpeatsoil or wet_peatsoil_high. As an alternative, the conjunction can also be composed with the first elements in lower-case letters and the next elements starting with a capital, e.g. luModel, luLumos
--   **Combinations of concepts can be combined in one name,**e.g. SocCultural.
--   **Don't use [[operators and functions|Operators_and_functions]] names for [[templates|template]].
+- **Use the postfix: _rel** in naming [[relations|Index attribute]], e.g. region_rel as attribute name for the relation of a building to a region
+- **Name objects singular**, e.g. airport in stead of airports and road in stead of roads
+- **Use capitals for acronyms**, e.g. NIP (for Nederland in Plannen)
+- **Use for abbreviation lower-case letters**, e.g. lu for land use 
+- **Limit tree item names to the most relevant information,**e.g.: heather instead of heathland
+- **In conjunctions, name first the generic followed by more specific information**, e.g.: agr_cattle, lu_labour_office. The information after the hyphen _ indicates a further specification or limiting condition. In case no alternatives are available, a liberal approach is allowed, e.g. wet_highpeatsoil or wet_peatsoil_high. As an alternative, the conjunction can also be composed with the first elements in lower-case letters and the next elements starting with a capital, e.g. luModel, luLumos
+- **Combinations of concepts can be combined in one name,**e.g. SocCultural.
+- **Don't use [[operators and functions|Operators_and_functions]] names for [[templates|template]].
 
 ## units
 
 In a GeoDMS configuration three types of units are distinguished:
 
-1.  Quantity units for quantity [[data items|data item]] expressed in [[values units|values unit]] like meter or euro.
-2.  Class units for classified data (like soil types, region keys) or for data to be classified.
-3.  Geographical domains as municipality or NlGrid100m.
+1. Quantity units for quantity [[data items|data item]] expressed in [[values units|values unit]] like meter or euro.
+2. Class units for classified data (like soil types, region keys) or for data to be classified.
+3. Geographical domains as municipality or NlGrid100m.
 
 These different unit types are configured in different containers, often called Units, Classifications and Geography.
 
 ## quantity units
 
--   **Configure quantity units in a units container**, preferably as one of the first configured containers.
--   **Use as much as possible si units or monetary units as base units**. Derive other units as square meter from base units with expressions.
--   **Use the following naming conventions for si units and factors**:
+- **Configure quantity units in a units container**, preferably as one of the first configured containers.
+- **Use as much as possible si units or monetary units as base units**. Derive other units as square meter from base units with expressions.
+- **Use the following naming conventions for si units and factors**:
 
 | *Quantity*       | *Unit*   | *Symbol* |
 |------------------|----------|----------|
@@ -116,15 +116,15 @@ These different unit types are configured in different containers, often called 
 | 10<sup>21</sup>  | Zetta  | Z        |
 | 10<sup>24</sup>  | Yotta  | Y        |
 
--   **Use the prefix Nr for numbers**, like NrInhabitants, NrResidences.
--   **Use the range property** to specify the range of floating point units, if known and different from the default range of the value type, see [[value type|value types]] for the range of the value types.
--   **Use the NrOfRows property** to specify the range of integer units, if known.
+- **Use the prefix Nr for numbers**, like NrInhabitants, NrResidences.
+- **Use the range property** to specify the range of floating point units, if known and different from the default range of the value type, see [[value type|value types]] for the range of the value types.
+- **Use the NrOfRows property** to specify the range of integer units, if known.
 
 ## class units
 
--   Configure class units in a **Classifications** container.
--   Use the **NrOfRows** property to indicate the number or classes.
--   As subitems of a class unit, the following attributes are often configured:
+- Configure class units in a **Classifications** container.
+- Use the **NrOfRows** property to indicate the number or classes.
+- As subitems of a class unit, the following attributes are often configured:
 
 * A **ClassBreaks** item, with the class boundaries translated into class numbers. The DialogType property for this attribute need to be configured with the value: *Classification*. Example:
 
