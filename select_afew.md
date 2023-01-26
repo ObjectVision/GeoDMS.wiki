@@ -31,7 +31,7 @@ The *org_rel* [[data item]] can be used in a [[lookup]] function to relate [[att
 ## example
 
 <pre>
-unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
+unit&lt;uint32&gt; City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
 {
    attribute&lt;string&gt; name
    attribute&lt;uint32&gt; RegionCode;
