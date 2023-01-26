@@ -39,10 +39,10 @@ container reg_count
 {
    container units
    {
-      unit&lt;uint32&gt; Domain: [nrofrows](NrofRows "wikilink") = 10;
-      unit&lt;uint8&gt;  RegioA: [nrofrows](NrofRows "wikilink") = 5;
-      unit&lt;uint8&gt;  RegioB: [nrofrows](NrofRows "wikilink") = 3;
-      unit&lt;uint8&gt;  Class:  [nrofrows](NrofRows "wikilink") = 4
+      unit&lt;uint32&gt; Domain: nrofrows = 10;
+      unit&lt;uint8&gt;  RegioA: nrofrows = 5;
+      unit&lt;uint8&gt;  RegioB: nrofrows = 3;
+      unit&lt;uint8&gt;  Class:  nrofrows = 4
       {
          attribute&lt;string&gt; label: ['Class1','Class2','Class3','Class4'];
       }
