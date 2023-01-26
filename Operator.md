@@ -64,7 +64,7 @@ Use brackets to overrule the precedence rules.
 <td>[[subitem]]</a></td>
 </tr>
 <tr class="odd">
-<td>[..]</td>
+<td>[..] or -> </td>
 <td>array access</td>
 <td>1</td>
 <td>left to right</td>
