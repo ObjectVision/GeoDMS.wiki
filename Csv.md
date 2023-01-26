@@ -38,7 +38,7 @@ Data can be read from comma and semicolon separated csv files with the gdal.vect
 
 Since GeoDMS version 7408, GDAL options (GDAL_Options) can be configured for reading different csv files. See: <https://gdal.org/drivers/vector/csv.html?highlight=csv> for a full list of all open options.
 
-Some examples on how to use these options are presented here:
+<details><summary>Some examples on how to use these options are presented here:<summary>
 
 <pre>
 container noheader
@@ -71,6 +71,8 @@ The second example configures how empty cells are treated. By default the become
 Multiple GDAL_Options can be configured in your optionSet, use a comma as separator.
 
 We advice to use different containers for configuring csv files with different open options.
+
+</details>
 
 ## Writing csv files
 
