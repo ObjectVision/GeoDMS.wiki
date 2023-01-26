@@ -1,10 +1,9 @@
-Since version 7.400, GeoDMS uses the latest GDAL version shipped with Microsoft's vcpkg package manager, see [Here](https://vcpkg.io/en/packages.html) for version details. This leads to new capabilities in terms of reading and writing. And more flexibility and control for the GeoDMS user to interact with the ever growing available set of dataset formats. These new capabilities mostly follow from the added raster and vector drivers used to open various data formats such as GeoPackage (.gpkg), Geography Markup Language (.gml) and OSM Database Format (.pbf) amongst others. GDAL provides
+Since version 7.400, GeoDMS uses the latest GDAL version shipped with Microsoft's vcpkg package manager, see [here](https://vcpkg.io/en/packages.html) for version details. This leads to new capabilities in terms of reading and writing. And more flexibility and control for the GeoDMS user to interact with the ever growing available set of dataset formats. These new capabilities mostly follow from the added raster and vector drivers used to open various data formats such as GeoPackage (.gpkg), Geography Markup Language (.gml) and OSM Database Format (.pbf) amongst others. GDAL provides
 lists of available [raster drivers](https://gdal.org/drivers/raster/) and [vector drivers](https://gdal.org/drivers/vector/). The driver that GDAL uses and the open and read options can be specified by the user or the user can rely on default behavior.
 
 ### Driver selection
 
-The driver that GDAL uses to open a dataset can be determined in two ways: default behavior and user specified. In the default behavior GDAL tries to open the dataset given by the user by sequentially going over the available drivers. The first driver that successfully manages to open the given dataset is used for further reading. In the user
-specified way, the user determines the driver as a [[string|String]] [[parameter|Parameter]] called "GDAL_Driver"; if you want to open a dataset specifically with the netCDF driver use:
+The driver that GDAL uses to open a dataset can be determined in two ways: default behavior and user specified. In the default behavior GDAL tries to open the dataset given by the user by sequentially going over the available drivers. The first driver that successfully manages to open the given dataset is used for further reading. In the user specified way, the user determines the driver as a [[string|String]] [[parameter|Parameter]] called "GDAL_Driver"; if you want to open a dataset specifically with the netCDF driver use:
 
 <pre>
 parameter&lt;string&gt; GDAL_Driver : ['netCDF'];
@@ -13,8 +12,7 @@ parameter&lt;string&gt; GDAL_Driver : ['netCDF'];
 ### Open/write options
 
 Now we know how to control the driver selection, there are various open options and read options available to modify the behavior of the driver. The available options are mostly driver specific, and users should consult the [raster drivers](https://gdal.org/drivers/raster/) and
-[vector drivers](https://gdal.org/drivers/vector/) specification of the driver they are interested in to see what options are supported. For instance when opening a GTiff that is compressed using DEFLATE or LZMA we see in the [GTiff Open Options section](https://gdal.org/drivers/raster/gtiff.html#open-options) that it may be worth to use a multi-threading approach when opening this type
-of compression. In order to use all threads for opening we can specify the Open options in GeoDMS as follows:
+[vector drivers](https://gdal.org/drivers/vector/) specification of the driver they are interested in to see what options are supported. For instance when opening a GTiff that is compressed using DEFLATE or LZMA we see in the [GTiff Open Options section](https://gdal.org/drivers/raster/gtiff.html#open-options) that it may be worth to use a multi-threading approach when opening this type of compression. In order to use all threads for opening we can specify the Open options in GeoDMS as follows:
 
 <pre>
 parameter&lt;string&gt; GDAL_Options: ['NUM_THREADS=ALL_CPUS'];
@@ -74,7 +72,7 @@ unit&lt;uint32&gt; grid_uint8_nth_band
 
 ### write
 
-The syntax for writing [Grid Data](Grid_Data "wikilink") to a storage with optional driver and write options specification you must use the gdalwrite.grid storage manager:
+The syntax for writing [[Grid Data]] to a storage with optional driver and write options specification you must use the gdalwrite.grid storage manager:
 
 <pre>
 parameter&lt;string&gt; GDAL_Driver : ['GTiff'];
