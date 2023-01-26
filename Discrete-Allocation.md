@@ -5,7 +5,7 @@ In the context of the GeoDMS and its applications it is defined as finding the *
 \\(\\max \\sum\\limits_{ij}{X_{ij} S_{ij}}\\) subject to
 for each claim *j*: $ClaimMin_j \\le \\sum\\limits_{i}{X_{ij}} \\le ClaimMax_j$ and for each land unit *i*: $\\sum\\limits_{j}{X_{ij}} = 1$
 
-Thus *X*<sub>*i**j*</sub> represents whether land unit i is allocated to land use type j and only one single allocation per land unit is allowed.
+Thus *X*<sub>*ij*</sub> represents whether land unit i is allocated to land use type j and only one single allocation per land unit is allowed.
 
 It is used to find the allocation of land use to land units that maximizes total suitability when endogenous interactions are disregarded.
 
