@@ -65,7 +65,7 @@ The abbreviation lu means land use and is as redundant with the parent container
 - **Limit tree item names to the most relevant information**, e.g.: heather instead of heathland
 - **In conjunctions, name first the generic followed by more specific information**, e.g.: agr_cattle, lu_labour_office. The information after the hyphen _ indicates a further specification or limiting condition. In case no alternatives are available, a liberal approach is allowed, e.g. wet_highpeatsoil or wet_peatsoil_high. As an alternative, the conjunction can also be composed with the first elements in lower-case letters and the next elements starting with a capital, e.g. luModel, luLumos
 - **Combinations of concepts can be combined in one name**, e.g. SocCultural.
-- **Don't use [[operators and functions|Operators_and_functions]] names for [[templates|template]]**.
+- **Don't use [[operators and functions|Operators and functions]] names for [[templates|template]]**.
 
 ## units
 
