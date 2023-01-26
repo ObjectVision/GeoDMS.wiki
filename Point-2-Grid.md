@@ -1,4 +1,4 @@
-*[Configuration examples](Configuration_examples "wikilink") Point 2 Grid*
+*[[Configuration examples]] Point 2 Grid*
 
 ## since version 7.015
 
