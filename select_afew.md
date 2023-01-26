@@ -22,7 +22,7 @@ The select_afew function generates a [[subitem]], named *org_rel*. This [[data i
 
 The select_afew function is efficient for small selections, think about selection with less than 3% of the entries of the original domain. For larger selections, the [[select_many]] function is advised.
 
-The *org_rel* [[data item]] can be used in a [[lookup]] function to relate [[attributes|attribute]] to the new domain unit, see the example.
+The *org_rel* [[data item]] can be used in a [[lookup]] function to relate [[attributes|attribute]] to the new domain unit.
 
 ## applies to
 
