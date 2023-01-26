@@ -16,13 +16,13 @@ Other formats may also work, but are not (yet) supported.
 | [[FileGeoDatabase]]                   | x    |       |
 |  GeoJSON                              | x    | x     |
 | [[geopackage]]                        | x    | x     |
-| [[gml]]                               | x    | x     |
+| gml                                   | x    | x     |
 | pbf (OSM)                             | x    |       |
 | [[ESRI shapefile]] (point, arc, poly) | x    | x     |
 | [[gdal.grid]]                         |      |       |
 | [[GeoTiff]]                           | x    | x     |
-| [[bmp]]                               | x    | x     |
-| [[png]]                               | x    | x     |
+| bmp                                   | x    | x     |
+| png                                   | x    | x     |
 
 We are aware of the following issues related to these formats:
 
