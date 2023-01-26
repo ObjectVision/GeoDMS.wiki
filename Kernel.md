@@ -38,9 +38,9 @@ The next example shows the configuration of an weight attribute with a [distance
 attribute&lt;float32&gt; AbsWeightDistDecay := distMatr <= 2500 ? 1f / float32(distMatr) : 0f;
 </pre>
 
-As the distMatr [attribute](attribute "wikilink") calculates square distances, this function models a [distance decay function](https://en.wikipedia.org/wiki/Distance_decay) with an exponent of 2. Like the basic kernel, all cells with a distance of more than 50 cells towards the center cell will get a zero value.
+As the distMatr [[attribute]] calculates square distances, this function models a [distance decay function](https://en.wikipedia.org/wiki/Distance_decay) with an exponent of 2. Like the basic kernel, all cells with a distance of more than 50 cells towards the center cell will get a zero value.
 
-This AbsWeightDistDecay [attribute](attribute "wikilink") is shown in the next figure:
+This AbsWeightDistDecay attribute is shown in the next figure:
 
 [[images/Kernel_dd_w200.png]]
 
