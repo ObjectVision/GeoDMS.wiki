@@ -132,7 +132,7 @@ These different unit types are configured in different containers, often called 
 attribute&lt;km&gt; ClassBreaks: DialogType = "Classification", [0,200,400,800]; 
 </pre>
 
-The [values unit](values_unit "wikilink") of this classes item (in the example km) should correspond with the values unit of the data to be classified. The first class gets the value 0, the second class a value 1 etc.
+The [[values unit]] of this classes item (in the example km) should correspond with the values unit of the data to be classified. The first class gets the value 0, the second class a value 1 etc.
 
 For classified data no classes item need to be configured (think e.g. about region keys).
 
@@ -143,7 +143,7 @@ attribute&lt;string&gt; Label: DialogType = "LabelText",
     ['0 - 200','200 - 400','400 - 800','> 800']; 
 </pre>
 
-The [values unit](values_unit "wikilink") of this Label item is of the string values unit.
+The values unit of this Label item is of the string values unit.
 
 *  A set of possible style items for the visualisation of the classes in a map view. These are attributes configuring the [[visualisation styles|Visualisation Style]] for each class. Example:
 
