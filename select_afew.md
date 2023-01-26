@@ -6,7 +6,7 @@
 
 ## definition
 
-select_afew(*src_tree_item*, *condition*) results in a **new [[domain unit]] with a [[relation]] to the entries of the domain unit of the *condition* [[argument]]**, for which the values of the *condition* [[argument]] are true. **Additionally, all [[subitems|subitem]] from the *src_tree_item* argument with the same domain unit as the *condition* become subitems of the resulting select_afew [[unit]]** and with this resulting unit as new domain unit.        
+select_afew(*src_tree_item*, *condition*) results in a **new [[domain unit]] with a [[relation]] to the entries of the domain unit of the *condition* [[argument]]**, for which the values of the *condition* [[argument]] are true. **Additionally, all [[subitems|subitem]] from the *src_tree_item* argument with the same domain unit as the *condition* become subitems of the resulting select_afew [[unit]]** and with this resulting unit as new domain unit.
 
 The resulting [[value type]] of the domain unit is derived from the domain unit of the *condition* argument:
 - uint32 for conditions with uint32, boolean, spoint or wpoint [[value type]]
@@ -20,7 +20,7 @@ The explicit *select_afew_uint32*, *select_afew_uint16* and *select_afew_uint8* 
 
 The select_afew function generates a [[subitem]], named *org_rel*. This [[data item]] contains the [[relation]] towards the domain unit of the *condition* argument.
 
-The select_afew function is efficient for small selections, think about selection with less than 3% of the entries of the original domain. For larger selections, the [[select_many]] function is advised.    
+The select_afew function is efficient for small selections, think about selection with less than 3% of the entries of the original domain. For larger selections, the [[select_many]] function is advised.
 
 The *org_rel* [[data item]] can be used in a [[lookup]] function to relate [[attributes|attribute]] to the new domain unit, see the example.
 
