@@ -8,9 +8,8 @@ The options parameter indicates how to calculate routes, which additional [[argu
 
 The first section is obligatory and indicates the allowed traversal direction of each link ([directed](https://en.wikipedia.org/wiki/Directed_graph) versus [indirected graphs](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph)). 
 
-<details><summary>read more</summary>
+<details><summary>It can be:</summary>
 
-It can be:
 - **directed**: only routes from a startPoint to an endPoint that traverses each link forward from node f1 to node f2 are considered and not vice versa.
 - **bidirectional**: also backward traversal is considered through each link, from node f2 to node f1.
 - **bidirectional(link_flag)**: indicates an additional argument <B>Link → Bool</B>, a boolean [[attribute]] of <B>Link</B>, that indicates for each link if it is to be considered as bidirectional. False indicates forward traversal only. </details>
@@ -19,7 +18,7 @@ It can be:
 
 The optional **startPoint(Node_rel,impedance,OrgZone_rel):max_imp** specifies a set of origin zones.
 
-<details><summary>read more</summary>
+<details><summary>It can be:</summary>
 - the **Node_rel**, optional for **dijkstra_m**, indicates the presence of an additional argument: <B>startPoint → Node</B>, a Node attribute of startPoint in order to select a subset of nodes as startPoints. Required for the **dijkstra_s** function. Default: when omitted with the **dijkstra_m** function, all Nodes are considered as startPoints and **startPoint** := **Node**.
 - the optional **impedance** indicates the presence of an additional argument: <B>startPoint → Impedance</B>, as departure impedance attribute of startPoint, useful mainly when origin zones contain multiple startPoints with specific departure impedances. Default value when omitted: zero.
 - the **OrgZone_rel**, optional for **dijkstra_m** and not allowed for **dijkstra_s**, indicates the presence of an additional argument: startPoint → OrgZone, an origin zone attribute of startPoint, in order to define multiple startPoints per origin zone. Default for the **dijkstra_m** function when omitted: all startPoints are considered as separate origin zones. This option is not allowed with the **dijkstra_s**, where all startPoints are assumed to belong to the same origin zone.
