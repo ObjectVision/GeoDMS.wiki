@@ -14,7 +14,7 @@ There is group of functions that explicitly use the two-dimensional structure of
 
 ## geographic grids
 
-The GeoDMS can calculate with and visualize [[Geographic]] grid data.
+The GeoDMS can calculate with and visualize [[geographic|geography]] grid data.
 
 To combine grids with other grid or vector data, they need refer to the same [geographical coordinate system](https://en.wikipedia.org/wiki/Geographic_coordinate_system).
 
