@@ -29,7 +29,7 @@ The optional **startPoint(Node_rel,impedance,OrgZone_rel):max_imp** specifies a 
 - when no additional arguments are indicated, this section should be omitted; **startPoint()** is non-allowed syntax.
 - when no startPoints are specified (not allowed with **dijkstra_s**), all Nodes are considered as separate origin zones. 
 
-</details>.
+</details>
 
 ## endPoints
 
