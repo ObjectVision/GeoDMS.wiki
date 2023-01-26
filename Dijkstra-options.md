@@ -124,6 +124,7 @@ the optional **od:impedance,OrgZone_rel,DstZone_rel,LinkSet**, indicates the pro
 When no od-pair related products are requested (including no **alt_imp**), the memory footprint of the operation will be greatly reduced as intermediate potentials and route flows per od-pair are produced per OrgZone and directly aggregated to the OrgZone, DstZone, and/or Link level and no storage is required per od-pair simultaneously for different OrgZones.
 
 </details>
+
 ## production of *t*<sub>*ij*</sub> and *M*<sub>*ij*</sub>
 
 In order to get <B>*t*<sub>*ij*</sub></B> and <B>*M*<sub>*ij*</sub></B>, the calculated interaction potential and trip flow per od-pair, one can recalculate them from the results available from **od:impedance,OrgZone_rel,DstZone_rel**
