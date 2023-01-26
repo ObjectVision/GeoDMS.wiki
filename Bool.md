@@ -2,7 +2,7 @@
 
 ## concept
 
-1. bool is a 1 bits [sub byte](Sub_Byte_Element "wikilink") [[value type]], with as possible values: True and False.
+1. bool is a 1 bits [[sub byte]] [[value type]], with as possible values: True and False.
 2. bool() is a function converting [[data items|data item]] or [[units|unit]] of other value types to the bool value type.
 
 This page describes the bool() function.
