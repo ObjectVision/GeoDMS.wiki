@@ -1,6 +1,6 @@
 Discrete Allocation is the [Allocation](Allocation "wikilink") of resources to a set of categories.
 
-In the context of the GeoDMS and its applications it is defined as finding the *X*<sub>*i**j*</sub> \>  = 0 for each land unit *i* and land use type *j* that solve the following [[Semi Assignment Problem]] for given suitabilities *S*<sub>*i**j*</sub>:
+In the context of the GeoDMS and its applications it is defined as finding the *X*<sub>*i**j*</sub> \>  = 0 for each land unit *i* and land use type *j* that solve the following [Semi Assignment Problem](https://github.com/ObjectVision/LandUseModelling/wiki/Semi-assignment-problem) for given suitabilities *S*<sub>*i**j*</sub>:
 
 \\(\\max \\sum\\limits_{ij}{X_{ij} S_{ij}}\\) subject to
 for each claim *j*: $ClaimMin_j \\le \\sum\\limits_{i}{X_{ij}} \\le ClaimMax_j$ and for each land unit *i*: $\\sum\\limits_{j}{X_{ij}} = 1$
