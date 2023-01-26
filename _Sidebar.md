@@ -24,7 +24,7 @@
 - [[Configuration examples|Configuration examples]]
 - [[Known Issues|Known Issues]]
 - [[Operators|Operator]] and [[Functions|Operators and functions]]
-  * <details><summary>[[Arithmetic|Arithmetic functions]]</summary>- [[Add]] - [[Sub]] - [[Mul]]</details>
+  * <details><summary>[[Arithmetic|Arithmetic functions]]</summary>- [[Add]]<B> - [[Sub]]<B> - [[Mul]]<B></details>
   * [[Ordering|Ordering functions]]
   * [[Aggregation|Aggregation functions]]
   * [[Conversion|Conversion functions]]
