@@ -34,11 +34,12 @@ The *org_rel* data item can be used in a [[lookup]] function to relate [[attribu
 The select_orgrel function results in a new domain unit. Attributes for this new domain need to be configured explicitly, see the example.
 
 ## example
-
-unit<uint32> ZHCities := <B>select_orgrel(</B>City/RegionCode == 200<B>)</B>
+<pre>
+unit&lt;uint32&gt; ZHCities := <B>select_orgrel(</B>City/RegionCode == 200<B>)</B>
 {
-   attribute<string> name := org_rel -> Name;
+   attribute&lt;string&gt; name := org_rel -> Name;
 }
+</pre>
 
 | City/RegionCode | City/Name |
 |----------------:|-----------|
@@ -59,20 +60,7 @@ unit<uint32> ZHCities := <B>select_orgrel(</B>City/RegionCode == 200<B>)</B>
 
 *domain**ZHCities**, nr of rows = 2*
 
-## example, selecting all attributes
-
-unit<uint32> BronData: StorageName = "xxx.csv", StorageType = "gdal.vect", StorageReadOnly = "True";`  
-  
-[`unit`](unit "wikilink")<uint32>` AttrList := `[`SubItem_PropValues`](SubItem_PropValues "wikilink")`(BronData, 'Name');`  
-  
-[`unit`](unit "wikilink")<uint32>` select_orgrel_base := `[`select_orgrel`](select_orgrel "wikilink")`(BronData/conditie) `  
-`{`  
-`   `[`container`](container "wikilink")` SelectedData := `[`for_each_nedv`](For_each "wikilink")`(AttrList/name, 'org_rel -> ' + AttrList/name, ., string);`  
-`}`  
-  
-[`unit`](unit "wikilink")<uint32>` select_orgrel := select_orgrel_base, `[`using`](using "wikilink")` = "select_orgrel_base/SelectedData";`
-
 ## see also
 
--   [select_unit](select_unit "wikilink")
--   [select_data](select_data "wikilink")
+- [[select_unit]]
+- [[select_data]]
