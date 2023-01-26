@@ -28,7 +28,7 @@ MT1 requires data items to be partitioned into multiple [[tiles|Tile]]. Both opt
 
 # dedicated libraries
 
--   IPP 7.0, see <http://software.intel.com/en-us/intel-ipp>: used for FFT based [convolution](convolution "wikilink"), which uses multiple cores internally.
+-   IPP 7.0, see <http://software.intel.com/en-us/intel-ipp>: used for FFT based [[convolution]], which uses multiple cores internally.
 -   GDAL offers an alternative for [[poly2grid]], but this will not utilize any multi-threading or hardware acceleration.
 -   Bolt: a C++ Template Library for HSA with functions such as bolt::amp::sort and bolt::amp::translate, see:      <http://twimgs.com/ddj/images/article/2012/1212/DrDobbsHeterogeneousComputing.pdf>; requires MSVC 2012.
 
