@@ -29,7 +29,7 @@ With the ODBC text driver data can also be read from ASCII files, but we advise 
 
 ## Value Types
 
-The [[values types|value type]] of the [[values units|values_unit]] in the GeoDMS should match with regard to their type (not their size) with the data
+The [[values types|value type]] of the [[values units|values unit]] in the GeoDMS should match with regard to their type (not their size) with the data
 types of the [[attributes|attribute]] in the database. The following values types are allowed for the ODBC data types:
 -   (u)int8/16/32/64 for byte, integer and long Integer;
 -   float32/64 for single/double;
