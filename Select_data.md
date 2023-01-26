@@ -24,7 +24,8 @@ The select_data is mostly used together with the [[select_many]] function.
 <pre>
 unit&lt;uint32&gt; ZHCities := select_many(City, City/RegionCode == 200)
 {
-   attribute&lt;string&gt; name := <B>select_data(</B>., City/RegionCode == 200, City/Name<B>)</B>;
+   attribute&lt;string&gt; name := 
+      <B>select_data(</B>., City/RegionCode == 200, CityLabels/Name<B>)</B>;
 }
 </pre>
 
