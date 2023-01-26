@@ -24,6 +24,7 @@ attribute&lt;meter&gt; A (ADomain) := B + C,  descr = "A is the sum
    parameter&lt;string&gt; expr       := <B>PropValue(</B>A, 'expr'<B>)</B>;       <I>result = 'B + C'</I>
    parameter&lt;string&gt; descr      := <B>PropValue(</B>A, 'descr<B>)</B>;       <I>result = 'A is the sum of B and C'</I>
 }
+</pre>
 
 ## see also
 
