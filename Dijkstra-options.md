@@ -71,7 +71,7 @@ The optional **alternative(link_imp):alt_imp** specifies that an alternative lin
 
 ## interaction
 
-The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit(alpha,beta,gamma),OrgZone_alpha):D_i,M_ix,C_j,M_xj,Link_flow** indicates the application of a free or origin constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus *β*<sub>*j*</sub> = 1.0; no constraint on the destination side).
+The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit(alpha,beta,gamma),OrgZone_alpha): D_i,M_ix,C_j,M_xj,Link_flow** indicates the application of a free or origin constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus *β*<sub>*j*</sub> = 1.0; no constraint on the destination side).
 
 <details><summary>options:</summary>
 
@@ -103,13 +103,17 @@ Calculated products (at least one should be specified):
 
 ## traceback production
 
-the optional **node:TraceBack** (only available for **dijkstra_s**) produces a subitem <B>TraceBack : Node → Link</B>, a Node attribute of Node, indicating for each node which Link of the grown tree(s) traces back to the origin of startPoint Node(s).
+<details><summary>options:</summary>
 
+- The optional **node:TraceBack** (only available for **dijkstra_s**) produces a subitem <B>TraceBack : Node → Link</B>, a Node attribute of Node, indicating for each node which Link of the grown tree(s) traces back to the origin of startPoint Node(s).
 For the **dijkstra_m** function, producing this info is complicated by the fact that a trace back would be available for each origin.
 
+</details>
 ## od-pair specification and attribute production
 
 the optional **od:impedance,OrgZone_rel,DstZone_rel,LinkSet**, indicates the production of a specific kind of od-paid entity and related attributes.
+
+<details><summary>options:</summary>
 
 - the optional **impedance** indicates the production of a subitem **impedance : OD → Impedance**, an attribute with the lowest route impedance per found od-pair. This impedance includes startPoint(impedance) and endPoint(impedance) but not OrgZone_min nor DstZone_min.
 - the optional **OrgZone_rel** indicates the production of a subitem **OrgZone_rel : OD → OrgZone**, an attribute with the OrgZone of each od-pair.
@@ -118,6 +122,7 @@ the optional **od:impedance,OrgZone_rel,DstZone_rel,LinkSet**, indicates the pro
 
 When no od-pair related products are requested (including no **alt_imp**), the memory footprint of the operation will be greatly reduced as intermediate potentials and route flows per od-pair are produced per OrgZone and directly aggregated to the OrgZone, DstZone, and/or Link level and no storage is required per od-pair simultaneously for different OrgZones.
 
+</details>
 ## production of *t*<sub>*ij*</sub> and *M*<sub>*ij*</sub>
 
 In order to get <B>*t*<sub>*ij*</sub></B> and <B>*M*<sub>*ij*</sub></B>, the calculated interaction potential and trip flow per od-pair, one can recalculate them from the results available from **od:impedance,OrgZone_rel,DstZone_rel**
