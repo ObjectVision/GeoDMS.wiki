@@ -10,7 +10,7 @@ The first part of this page describes the NrofRows() function, the last paragrap
 ## syntax
 
 - NrofRows(*domainunit*)
-- \#*domainunit*
+- #*domainunit*
 
 ## definition
 
@@ -46,13 +46,13 @@ NrofRows(*domainunit*) or \#*domainunit* results in a uint32 [[parameter]] with 
 
 NrofRows is a property configured for a domain unit, to inform the GeoDMS about the number of elements/entries of the domain. This number is also called the [[cardinality]].
 
-For domain units with data read from external [[storages|StorageManager]] or with an[[ expression]], the number of elements is read/calculated. So for these domain units this NrOfRows property does not have to be configured.
+For domain units with data read from external [[storages|StorageManager]] or with an [[expression]], the number of elements is read/calculated. So for these domain units this NrOfRows property does not have to be configured.
 
 The [[range]] function can be used as alternative for the NrOfRows property and offers more functionality, for example to non zero based domain units).
 
 ## configuration
 
-The NrofRows [property](property "wikilink"), due to historical reasons, has a little different syntax (no double quotes) as a normal [property](property "wikilink"), see the example
+The NrofRows [[property]], due to historical reasons, has a little different syntax (no double quotes) as a normal property, see the example
 
 <pre>
 unit&lt;uint8&gt; WeekDays: <B>NrofRows = 7</B>
