@@ -54,7 +54,7 @@ container aggregation
 ## explanation
 
 -   The [[attributes|attribute]] <I>nr_inhabitants</I> and <I>perc_0_14_yr</I> are aggregated from the neighborhood towards the  municipality domain.
--   For that reason a *municipality_rel* [[relational attribute|relation]] is configured with as domain unit : <I>neighborhood</I> and as [[values unit]] : <I>municipality</I>. The data is     calculated with the [rlookup](rlookup "wikilink") function.
+-   For that reason a *municipality_rel* [[relational attribute|relation]] is configured with as domain unit : <I>neighborhood</I> and as [[values unit]] : <I>municipality</I>. The data is calculated with the [[rlookup]] function.
 -   For the nr_inhabitants attribute the actual aggregation is configured with the [[sum]] function, resulting in the <I>sum_nr_inhabitants</I> attribute.
 -   For the perc_0_14_yr attribute two aggregations are configured:
 
