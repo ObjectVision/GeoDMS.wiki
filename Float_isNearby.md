@@ -6,7 +6,7 @@
 
 ## definition
 
-float_isNearby(*a*, *b*, *margin*) results in a boolean [data item](data_item "wikilink") indicating if the values of data item *a* are **within the margin** *margin* of the corresponding values of data item *b*.
+float_isNearby(*a*, *b*, *margin*) results in a boolean [[data item]] indicating if the values of data item *a* are **within the margin** *margin* of the corresponding values of data item *b*.
 
 ## description
 
