@@ -1,44 +1,44 @@
 Relational [[functions|Operators and functions]] are used to relate [[data items|data item]] of different [[domain units|domain unit]] like [[lookup]] or [[rjoin]] or create new domain units like [[subset]] or [[unique]]
 
--   [[id]] - *index numbers*
--   [[mapping]] - *to map attributes between domain units*
+- [[id]] - *index numbers*
+- [[mapping]] - *to map attributes between domain units*
 
 <!-- -->
 
--   [[lookup]] - *using a relation to find the relevant entries*
--   [[rlookup]] - *using a foreign key attribute to make a relation*
--   [[rjoin]] - *using a foreign key to find the relevant entries, combining lookup and rlookup*
--   [[join_equal_values]] - *find all combinations of A and B wherfe A.x_rel is equal to B.x_rel*
+- [[lookup]] - *using a relation to find the relevant entries*
+- [[rlookup]] - *using a foreign key attribute to make a relation*
+- [[rjoin]] - *using a foreign key to find the relevant entries, combining lookup and rlookup*
+- [[join_equal_values]] - *find all combinations of A and B wherfe A.x_rel is equal to B.x_rel*
 
 <!-- -->
 
--   [[index]] - *an index number based on a sort order*
--   [[direct_index]]
+- [[index]] - *an index number based on a sort order*
+- [[direct_index]]
 
 <!-- -->
 
--   [[invert]] - *inverts a relation*
+- [[invert]] - *inverts a relation*
 
 <!-- -->
 
--   [[subset]] and [[select_orgrel]] - *configures a new unit, based on a condition*
--   [[select_unit]] and [[select_data]] similar to subset, but faster and less memory intensive in case of dense subsets.
--   [[select_afew]] - *similar to [[subset]], resulting in a unit and a set of attributes*
--   [[select_many]] - *similar to [[select_unit]], resulting in a unit and a set of attributes*
--   [[unique]] - *configures a new unit, based on the unique values*
--   [[union]] - *obsolete, only in use for backward compatibility*
--   [[union_unit]] - *configures a new unit, based on the union of other units*
--   [[union_unit_uint8_16_32_64]] - *configures a new unit, based on the union of other units, with a uint8_16_32_64 values unit*
--   [[union_data]] - *configures a new attribute, based on the union of other data items*
--   [[combine]] - *configures a new unit, based on the Cartesian product of other units*
--   [[combine_uint8_16_32_64]] - *configures a new unit, based on the Cartesian product of other units, with a uint8_16_32_64 values unit*
--   [[combine_data]] - *configures a new attribute, based on the Cartesian product of other data items*
+- [[subset]] and [[select_orgrel]] - *configures a new unit, based on a condition*
+- [[select_unit]] and [[select_data]] similar to subset, but faster and less memory intensive in case of dense subsets.
+- [[select_afew]] - *similar to [[subset]], resulting in a unit and a set of attributes*
+- [[select_many]] - *similar to [[select_unit]], resulting in a unit and a set of attributes*
+- [[unique]] - *configures a new unit, based on the unique values*
+- [[union]] - *obsolete, only in use for backward compatibility*
+- [[union_unit]] - *configures a new unit, based on the union of other units*
+- [[union_unit_uint8_16_32_64]] - *configures a new unit, based on the union of other units, with a uint8_16_32_64 values unit*
+- [[union_data]] - *configures a new attribute, based on the union of other data items*
+- [[combine]] - *configures a new unit, based on the Cartesian product of other units*
+- [[combine_uint8_16_32_64]] - *configures a new unit, based on the Cartesian product of other units, with a uint8_16_32_64 values unit*
+- [[combine_data]] - *configures a new attribute, based on the Cartesian product of other data items*
 
 <!-- -->
 
--   [[merge]] - *merges the values of a data item, based on an option data item*
+- [[merge]] - *merges the values of a data item, based on an option data item*
 
 <!-- -->
 
--   [[overlay]] *- an uint16 domain unit with the unique values of multiple grid attributes*
--   [[overlay32]] *- an uint32 domain unit with the unique values of multiple grid attributes*
+- [[overlay]] *- an uint16 domain unit with the unique values of multiple grid attributes*
+- [[overlay32]] *- an uint32 domain unit with the unique values of multiple grid attributes*
