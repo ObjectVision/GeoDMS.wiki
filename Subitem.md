@@ -12,10 +12,10 @@ Indirect subitems are subitems at lower levels.
 
 The subitem function can be used to refer to a [[tree item]], see the example:
 
-# example
+### example
 
 <pre>
-attribute&lt;uint32&lt att (ADomain) := subitem(unique/Regions,'Values');
+attribute&lt;uint32&lt att (ADomain) := <B>subitem(</B>unique/Regions,'Values'<B>)</B>;
 </pre>
 
 results in a reference to the values subitem of unique/Regions
