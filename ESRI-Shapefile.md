@@ -58,7 +58,7 @@ The shp file is configured as [[StorageName]] for the [[domain unit]].
 The dbf and shx files are not configured, but need to be available in the same folder as the shp file. For the domain unit, the DialogType [[property]] is configured to *Map* and the DialogData property to the [[feature attribute]] (*geometry*) to inform the [[GeoDMS GUI]] which features are used to
 visualise [[attributes|attribute]] of this domain unit in a map view.
 
-The gdal.vect StorageManager supports [segmented](segment "wikilink") data. If the file has more than 50.000 records, the StorageManager results in a
+The gdal.vect StorageManager supports [[segmented|segment]] data. If the file has more than 50.000 records, the StorageManager results in a
 [[tiled domain]] with segments of maximum 50.000 entries.
 
 If your dbf file already contains an attribute named geometry, use another attribute name for the data from the .shp file, for instance geom.
@@ -67,7 +67,7 @@ If your dbf file already contains an attribute named geometry, use another attri
 
 Shapefiles can also be read from or written to with the GeoDMS specific Shapefile StorageManager. This  StorageManager is only advised for writing data (reading is supported for backward compatibility).
 
-### examples (for [point](point "wikilink") and [polygon](polygon "wikilink"))
+### examples (for [[point]] and [[polygon]])
 
 <pre>
 unit&lt;uint32&gt; location: StorageName = "%projDir%/data/location.dbf"
