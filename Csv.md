@@ -74,7 +74,7 @@ We advice to use different containers for configuring csv files with different o
 
 ## Writing csv files
 
-The [GeoDMS](GeoDMS "wikilink") supports two ways of writing csv files:
+The GeoDMS supports two ways of writing csv files:
 
 -   [[gdalwrite.vect]]: since GeoDMS version 7408, we advice to use the gdalwrite.vect StorageManager to write most csv files.
 -   [[TableComposer|TableComposer_(write_ascii_file)]]: we advice to use the TableComposer to
