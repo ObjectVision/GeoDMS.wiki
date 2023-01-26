@@ -1,8 +1,6 @@
 ## introduction
 
-The [[current update model]] is limited in its support for GUIs. For example, it does not support postponing
-updates of operations to ensure quick redrawing of all GUI components, and it does not support incremental updates (e.g. tiling) for a view. As
-a result feedback to the user is less than optimal, and may lead to the user thinking that his actions have no effect.
+The current update model is limited in its support for GUIs. For example, it does not support postponing updates of operations to ensure quick redrawing of all GUI components, and it does not support incremental updates (e.g. tiling) for a view. As a result feedback to the user is less than optimal, and may lead to the user thinking that his actions have no effect.
 
 To improve the support of GUIs the current update model has to be changed, or a new one has to be designed. The requirements for the new version are listed below. Below the requirements are links to pages with design proposals with their pros and cons.
 
