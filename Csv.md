@@ -111,7 +111,8 @@ The resulting file will contain one header line with the name of each attribute.
 
 Since GeoDMS version 7408, GDAL options (GDAL_LayerCreationOptions) can be configured for writing different csv files. See: <https://gdal.org/drivers/vector/csv.html?highlight=csv> for a full list of all creation options.
 
-Some examples on how to use these options are presented here:
+<details><summary>Some examples on how to use these options are presented here:</summary>
+
 <pre>
 container comma
 {
@@ -156,3 +157,4 @@ The second option in this examples configures the name in the csv file with the 
 with exported attribute names.
 
 We advice to use different containers for configuring csv files with different creation options.
+</details>
