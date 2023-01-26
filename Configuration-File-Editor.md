@@ -1,4 +1,4 @@
-GeoDMS [[configuration files|configuration file]] can be viewed or editted with an [ASCII editor](https://en.wikipedia.org/wiki/Text_editor). We advice to use an editor supporting parameters for opening a file and positioning a cursor. This makes editing easy, the menu option: edit configuration source in the [GeoDMS GUI](GeoDMS_GUI "wikilink") can immediately show the relevant part of the code (if the setting in the Tools \> Options is correctly configured).
+GeoDMS [[configuration files|configuration file]] can be viewed or editted with an [ASCII editor](https://en.wikipedia.org/wiki/Text_editor). We advice to use an editor supporting parameters for opening a file and positioning a cursor. This makes editing easy, the menu option: edit configuration source in the [[GeoDMS GUI]] can immediately show the relevant part of the code (if the setting in the Tools > Options is correctly configured).
 
 We have experience and made language definition files available (highlighting the GeoDMS grammar in different colors) for two editors.
 
@@ -8,12 +8,12 @@ As the development of Crimson Editor is stopped, we advice to use Notepad ++.
 
 The Notepad ++ editor can be downloaded from: [<https://notepad-plus-plus.org>.](https://notepad-plus-plus.org/downloads/)
 
-The language definition file can be found in the same folder as the installed [GeoDMS](GeoDMS "wikilink") software (%programfiles%/ObjectVision/GeoDms*Version*).
+The language definition file can be found in the same folder as the installed GeoDMS software (%programfiles%/ObjectVision/GeoDms*Version*).
 
-In Notepad ++ activate the menu option language \> user defined language \> define your language and in this dialog the import button to import
+In Notepad ++ activate the menu option language > user defined language > define your language and in this dialog the import button to import
 this language definition file: GeoDMS_npp_def.xml.
 
-For working with this editor, the [GeoDMS GUI](GeoDMS_GUI "wikilink") setting for Tools > Options > Advanced > DMS <span><u>E</u></span>ditor should be:
+For working with this editor, the [[GeoDMS GUI]] setting for Tools > Options > Advanced > DMS <span><u>E</u></span>ditor should be:
 
 <code>C:\Program Files\Notepad++\Notepad++.exe "%F" -n%L</code>
 
@@ -30,7 +30,7 @@ downloaded here: [CE_syntax_files](https://geodms.nl/downloads/CE/CE_syntax_file
 
 Copy the contents of the zip file in the indicated folders in the Crimson Editor program files folder.
 
-In the [GeoDMS GUI](GeoDMS_GUI "wikilink") the setting for Tools > Options > Advanced > DMS <span><u>E</u></span>ditor should be:
+In the [[GeoDMS GUI]] the setting for Tools > Options > Advanced > DMS <span><u>E</u></span>ditor should be:
 
 <code>%ProgramFiles32%\Crimson Editor\cedt.exe /L:%L "%F"</code>
 
