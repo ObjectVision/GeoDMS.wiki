@@ -54,8 +54,8 @@ unit&lt;uint32&gt; ZHCities := <B>select_afew(</B>City, City/RegionCode == 
 
 |ZHCities/name|ZHCities/regionCode|ZHCities/org_rel|
 |-------------|------------------:|---------------:|
-|Rotterdam    |200                |               1|
-|Den Haag     |200                |               3|
+|**Rotterdam**|**200**            |**1**           |
+|**Den Haag** |**200**            |**3**           |
 
 *domain <B>ZHCities</B>, nr of rows = 2*
 
