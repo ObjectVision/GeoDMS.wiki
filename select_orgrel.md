@@ -31,10 +31,6 @@ The *org_rel* data item can be used in a [[lookup]] function to relate [[attribu
 
 8.044
 
-## selecting all attributes of a table
-
-The select_orgrel function results in a new domain unit. Attributes for this new domain need to be configured explicitly, see the example.
-
 ## example
 <pre>
 unit&lt;uint32&gt; ZHCities := <B>select_orgrel(</B>City/RegionCode == 200<B>)</B>
