@@ -1,4 +1,4 @@
-[Arc Info Binary Grid](https://en.wikipedia.org/wiki/Esri_grid) Files can be read with the GDAL [StorageManager](StorageManager "wikilink").
+[Arc Info Binary Grid](https://en.wikipedia.org/wiki/Esri_grid) Files can be read with the GDAL [[StorageManager]].
 
 ## example
 <pre>
@@ -14,7 +14,7 @@ unit&lt;wpoint&gt; aig
 }
 </pre>
 
-The [[StorageName]] property refers to the folder with the grid data. The [[projection]] information is also read from this folder.
+The StorageName property refers to the folder with the grid data. The [[projection]] information is also read from this folder.
 
 The [[DialogData]] property needs to refer to the base unit for the coordinate system to inform the GeoDMS on how to relate the
 projection information from the grid file to the [[coordinate system of the configuration|How to configure a coordinate system]], in this case WorldBaseUnit.
