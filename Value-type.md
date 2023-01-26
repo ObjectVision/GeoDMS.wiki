@@ -44,7 +44,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup></sup></td>
 </tr>
 <tr class="even">
-<td><sup><a href="/uint2" title="wikilink">uint2</a></sup></td>
+<td><sup>[[uint2]]</sup></td>
 <td><sup>unsigned integer</sup></td>
 <td><sup>2 bits</sup></td>
 <td><sup>0</sup></td>
@@ -57,7 +57,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup>u2</sup></td>
 </tr>
 <tr class="odd">
-<td><sup><a href="/uint4" title="wikilink">uint4</a></sup></td>
+<td><sup>[[uint4]]</sup></td>
 <td><sup>unsigned integer</sup></td>
 <td><sup>4 bits</sup></td>
 <td><sup>0</sup></td>
@@ -70,7 +70,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup>u4</sup></td>
 </tr>
 <tr class="even">
-<td><sup><a href="/uint8" title="wikilink">uint8</a></sup></td>
+<td><sup>[[uint8]]</sup></td>
 <td><sup>unsigned integer</sup></td>
 <td><sup>1 byte</sup></td>
 <td><sup>0</sup></td>
@@ -83,7 +83,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup>b</sup></td>
 </tr>
 <tr class="odd">
-<td><sup><a href="/uint16" title="wikilink">uint16</a></sup></td>
+<td><sup>[[uint16]]</sup></td>
 <td><sup>unsigned integer</sup></td>
 <td><sup>2 bytes</sup></td>
 <td><sup>0</sup></td>
@@ -96,7 +96,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup>w</sup></td>
 </tr>
 <tr class="even">
-<td><sup><a href="/uint32" title="wikilink">uint32</a></sup></td>
+<td><sup>[[uint32]]</sup></td>
 <td><sup>unsigned integer</sup></td>
 <td><sup>4 bytes</sup></td>
 <td><sup>0</sup></td>
@@ -109,7 +109,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup>u</sup></td>
 </tr>
 <tr class="odd">
-<td><sup><a href="/uint64" title="wikilink">uint64</a></sup></td>
+<td><sup>[[uint64]]</sup></td>
 <td><sup>unsigned long integer</sup></td>
 <td><sup>8 bytes</sup></td>
 <td><sup>0x0000000<BR>000000000</sup></td>
@@ -122,7 +122,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup>u64</sup></td>
 </tr>
 <tr class="even">
-<td><sup><a href="/int8" title="wikilink">int8</a></sup></td>
+<td><sup>[[int8]]</sup></td>
 <td><sup>signed integer</sup></td>
 <td><sup>1 byte</sup></td>
 <td><sup>0x81 (-127)</sup></td>
@@ -135,7 +135,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup>c</sup></td>
 </tr>
 <tr class="odd">
-<td><sup><a href="/int16" title="wikilink">int16</a></sup></td>
+<td><sup>[[int16]]</sup></td>
 <td><sup>signed integer</sup></td>
 <td><sup>2 bytes</sup></td>
 <td><sup>0x8001 (-32767)</sup></td>
@@ -148,7 +148,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup>s</sup></td>
 </tr>
 <tr class="even">
-<td><sup><a href="/int32" title="wikilink">int32</a></sup></td>
+<td><sup>[[int32]]</sup></td>
 <td><sup>signed integer</sup></td>
 <td><sup>4 bytes</sup></td>
 <td><sup>-2147483647 (0x80000001)</sup></td>
@@ -162,7 +162,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup>i</sup></td>
 </tr>
 <tr class="odd">
-<td><sup><a href="/int64" title="wikilink">int64</a></sup></td>
+<td><sup>[[int64]]</sup></td>
 <td><sup>signed long integer</sup></td>
 <td><sup>8 bytes</sup></td>
 <td><sup>0x8000000<BR>000000001</sup></td>
@@ -175,7 +175,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup>i64</sup></td>
 </tr>
 <tr class="even">
-<td><sup><a href="/float32" title="wikilink">float32</a></sup></td>
+<td><sup>[[float32]]</sup></td>
 <td><sup>floating point</sup></td>
 <td><sup>4 bytes</sup></td>
 <td><sup>-3.4E+38 (7 digits)</sup></td>
@@ -188,7 +188,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup>f</sup></td>
 </tr>
 <tr class="odd">
-<td><sup><a href="/float64" title="wikilink">float64</a></sup></td>
+<td><sup>[[float64]]</sup></td>
 <td><sup>floating point</sup></td>
 <td><sup>8 bytes</sup></td>
 <td><sup>-1.7E+308 (15 digits)</sup></td>
@@ -201,7 +201,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup>d</sup></td>
 </tr>
 <tr class="even">
-<td><sup><a href="/spoint" title="wikilink">spoint</a></sup></td>
+<td><sup>[[spoint]]</sup></td>
 <td><sup>two int16 coördinates (row, col)</sup></td>
 <td><sup>4 bytes</sup></td>
 <td><sup>(MinValue of int16)^2</sup></td>
@@ -214,7 +214,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup></sup></td>
 </tr>
 <tr class="odd">
-<td><sup><a href="/wpoint" title="wikilink">wpoint</a></sup></td>
+<td><sup>[[wpoint]]</sup></td>
 <td><sup>two uint16 coördinates (row, col)</sup></td>
 <td><sup>8 bytes</sup></td>
 <td><sup>(MinValue of uint16)^2</sup></td>
@@ -227,7 +227,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup></sup></td>
 </tr>
 <tr class="even">
-<td><sup><a href="/ipoint" title="wikilink">ipoint</a></sup></td>
+<td><sup>[[ipoint]]</sup></td>
 <td><sup>two int32 coördinates (row, col)</sup></td>
 <td><sup>8 bytes</sup></td>
 <td><sup>(MinValue of int32)^2</sup></td>
@@ -240,7 +240,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup></sup></td>
 </tr>
 <tr class="odd">
-<td><sup><a href="/upoint" title="wikilink">upoint</a></sup></td>
+<td><sup>[[upoint]]</sup></td>
 <td><sup>two uint32 coördinates (row, col)</sup></td>
 <td><sup>8 bytes</sup></td>
 <td><sup>(MinValue of uint32)^2</sup></td>
@@ -253,7 +253,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup></sup></td>
 </tr>
 <tr class="even">
-<td><sup><a href="/fpoint" title="wikilink">fpoint</a></sup></td>
+<td><sup>[[fpoint]]</sup></td>
 <td><sup>two float32 coördinates (x, y)</sup></td>
 <td><sup>8 bytes</sup></td>
 <td><sup>(MinValue of Float32)^2</sup></td>
@@ -266,7 +266,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup></sup></td>
 </tr>
 <tr class="odd">
-<td><sup><a href="/dpoint" title="wikilink">dpoint</a></sup></td>
+<td><sup>[[dpoint]]</sup></td>
 <td><sup>two float64 coördinates (x, y)</sup></td>
 <td><sup>16 bytes</sup></td>
 <td><sup>(MinValue of Float64)^2</sup></td>
@@ -279,7 +279,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <td><sup></sup></td>
 </tr>
 <tr class="even">
-<td><sup><a href="/string" title="wikilink">string</a></sup></td>
+<td><sup>[[string]]</sup></td>
 <td><sup>sequence of chars</sup></td>
 <td><sup>2*sizeof<br>(UInt32)<br>+n*sizeof<br>(uint8)</sup></td>
 <td><sup></sup></td>
