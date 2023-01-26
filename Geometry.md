@@ -1,4 +1,4 @@
-The data item name: **geometry** is used as [[naming convention]] for [[feature attributes|feature attribute]] of [[vector data]].
+The data item name: **geometry** is used as [[naming convention|naming conventions]] for [[feature attributes|feature attribute]] of [[vector data]].
 
 ## origin
 
