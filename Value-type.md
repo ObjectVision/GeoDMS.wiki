@@ -6,10 +6,10 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 
 ## examples of the usage of the value type float32
 <pre>
-1. unit&lt;float32&gt;      meter             := [[baseunit]] ('m', &lt;float32&gt;);
+1. unit&lt;float32&gt;      meter             := baseunit('m', &lt;float32&gt;);
 2. parameter&lt;meter&gt;   RealWagonLength   := 22[meter];
-3. parameter&lt;float32&gt; MarklinHO         := [[float32]] (1.0 [[/|div]] 87.0);
-4. parameter&lt;meter&gt;   ScaledWagonLength := MarklinHO [[*|mul]] RealWagonLength;
+3. parameter&lt;float32&gt; MarklinHO         := float32(1.0 / 87.0);
+4. parameter&lt;meter&gt;   ScaledWagonLength := MarklinHO * RealWagonLength;
 </pre>
 
 ### Available value types
