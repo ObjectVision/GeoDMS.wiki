@@ -10,7 +10,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 2. parameter&lt;meter&gt;   RealWagonLength   := 22[meter];
 3. parameter&lt;float32&gt; MarklinHO         := [[float32]] (1.0 [[/|div]] 87.0);
 4. parameter&lt;meter&gt;   ScaledWagonLength := MarklinHO [[*|mul]] RealWagonLength;
-<pre>
+</pre>
 
 ### Available value types
 <table>
