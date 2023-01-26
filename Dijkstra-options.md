@@ -4,7 +4,7 @@
 
 The options parameter indicates how to calculate routes, which additional [[arguments|argument]] are given and which results are to be produced. Each section is separated by a ';', starts with a label and indicates comma separated extra arguments between '(' and ')'. Optional results are specified by name after a ':'. All sections, extra arguments and products must be specified in the order of the following description. All labels and names are case-sensitive and no intermediate spaces are allowed.
 
-#<details><summary> link direction</summary>
+<details><summary><H2>link direction</H2></summary>
 
 The first section is obligatory and indicates the allowed traversal direction of each link ([directed](https://en.wikipedia.org/wiki/Directed_graph) versus [indirected graphs](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph)). It can be
 
