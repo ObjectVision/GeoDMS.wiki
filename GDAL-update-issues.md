@@ -13,7 +13,7 @@ Other formats may also work, but are not (yet) supported.
 | [[gdal.vect]]                         |      |       |
 | [[csv]]                               | x    | x     |
 | [[dbf]]                               | x    | x     |
-| [[file geodatabase|FileGeoDatabase]]  | x    |       |
+| [[FileGeoDatabase]]                   | x    |       |
 |  GeoJSON                              | x    | x     |
 | [[geopackage]]                        | x    | x     |
 | [[gml]]                               | x    | x     |
