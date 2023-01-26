@@ -1,20 +1,12 @@
-*[Miscellaneous functions](Miscellaneous_functions "wikilink")
-GeoDmsPlatform*
+*[[Miscellaneous functions]] GeoDmsPlatform*
 
 ## syntax
 
--   GeoDmsPlatform()
+- GeoDmsPlatform()
 
 ## definition
 
-GeoDmsPlatform() results in a string [parameter](parameter "wikilink")
-indicating if the running [GeoDMS](GeoDMS "wikilink") executable is a
-**Win32 or X64 version**.
-
-## description
-
-GeoDmsPlatform() is a [session-specific](session-specific "wikilink")
-function.
+GeoDmsPlatform() results in a string [[parameter]] indicating if the running GeoDMS executable is a **Win32 or X64 version**.
 
 ## since version
 
@@ -22,6 +14,7 @@ function.
 
 ## example
 
-[`parameter`](parameter "wikilink")<string>` GeoDmsPlatform := `**`GeoDmsPlatform`**`();`
-
+<pre>
+parameter&lt;string&gt; GeoDmsPlatform := <B>GeoDmsPlatform();</B>
+</pre>
 *result: GeoDmsPlatform = Win32 or GeoDmsPlatform = X64*
