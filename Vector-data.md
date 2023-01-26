@@ -5,20 +5,19 @@ Vector data is data with a one-dimensional [[domain units|domain unit]], with at
 A feature attribute can contain one ([[point]] data) or a sequence of elements ([[arc]] / [[polygon]] data) per entry.
 
 The GeoDMS supports:
--   point: point data, the feature attribute contains one coordinate per entry.
--   arc: arc data, the feature attribute contains at least two coordinates per entry.
--   polygon: polygon data, the feature attribute contains at least three coordinates per entry.
+- point: point data, the feature attribute contains one coordinate per entry.
+- arc: arc data, the feature attribute contains at least two coordinates per entry.
+- polygon: polygon data, the feature attribute contains at least three coordinates per entry.
 
-It is important to know the [[coordinate system]] of your vector data, as they may effect the results of functions like [[arc_length]] and 
-[[connect_info]].
+It is important to know the [[coordinate system]] of your vector data, as they may effect the results of functions like [[arc_length]] and [[connect_info]].
 
 ## Vector StorageManagers
 
 Vector data in GeoDMS applications is read from the following formats:
 
--   [[ESRI Shapefile]] (point, arc, polygon)
--   [[PostgreSQL PostGIS|PostGis]] (point, arc, polygon, ODBC(point) or [[FileGeoDatabase]] (point, arc, polygon) or [[GeoPackage]] (point, arc, polygon)
--   [[ASCII Files]] : [[CSV]] (point) and [[XML]] (point, arc, polygon)
+- [[ESRI Shapefile]] (point, arc, polygon)
+- [[PostgreSQL PostGIS|PostGis]] (point, arc, polygon, ODBC(point) or [[FileGeoDatabase]] (point, arc, polygon) or [[GeoPackage]] (point, arc, polygon)
+- [[ASCII Files]] : [[CSV]] (point) and [[XML]] (point, arc, polygon)
 
 ### Gdal.vect StorageManager
 
@@ -27,7 +26,7 @@ StorageManager also supports also reading other formats, but they are not tested
 
 The gdal.vect StorageManager always names the feature attribute **geometry**.
 
-The gdal.vect StorageManager automatically [segments](tile "wikilink") large arrays in segments of maximum 50.000 entries.
+The gdal.vect StorageManager automatically [[segments|tile]] large arrays in segments of maximum 50.000 entries.
 
 ### GeoDMS StorageManagers
 
