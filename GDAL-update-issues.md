@@ -14,11 +14,11 @@ Other formats may also work, but are not (yet) supported.
 | [[csv]]                          | x    | x     |
 | [[dbf]]                          | x    | x     |
 | [[file geodatabase]]             | x    |       |
-| [[GeoJSON]]                      | x    | x     |
+|  GeoJSON                        | x    | x     |
 | [[geopackage]]                   | x    | x     |
 | [[gml]]                          | x    | x     |
-| [[pbf]] (OSM)                    | x    |       |
-| [[shapefile]] (point, arc, poly) | x    | x     |
+| pbf (OSM)                    | x    |       |
+| [[ESRI shapefile]] (point, arc, poly) | x    | x     |
 | [[gdal.grid]]                    |      |       |
 | [[GeoTiff]]                      | x    | x     |
 | [[bmp]]                          | x    | x     |
