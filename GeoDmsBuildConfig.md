@@ -1,21 +1,12 @@
-*[Miscellaneous functions](Miscellaneous_functions "wikilink")
-GeoDmsBuildConfig*
+*[[Miscellaneous functions]] GeoDmsBuildConfig*
 
 ## syntax
 
--   GeoDmsBuildConfig()
+- GeoDmsBuildConfig()
 
 ## definition
 
-GeoDmsBuildConfig() results in a string
-[parameter](parameter "wikilink") indicating if the running
-[GeoDMS](GeoDMS "wikilink") executable is a **Release** or **Debug**
-version.
-
-## description
-
-GeoDmsBuildConfig() is a
-[session-specific](session-specific "wikilink") function.
+GeoDmsBuildConfig() results in a string [[parameter]] indicating if the running GeoDMS executable is a **Release** or **Debug** version.
 
 ## since version
 
@@ -23,6 +14,8 @@ GeoDmsBuildConfig() is a
 
 ## example
 
-[`parameter`](parameter "wikilink")<string>` GeoDmsBuildConfig := `**`GeoDmsBuildConfig`**`();`
+<pre>
+parameter&lt;string&gt; GeoDmsBuildConfig := <B>GeoDmsBuildConfig()</B>;
+</pre>
 
 *result: GeoDmsBuildConfig = Release or GeoDmsBuildConfig = Debug*
