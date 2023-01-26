@@ -25,4 +25,3 @@ Miscellaneous [[functions|Operators and functions]] are functions not categorize
 -   [[GeoDMSVersion]] - *parameter with the GeoDMS version number*
 -   [[GeoDmsBuildConfig]] - *parameter indicating if the running GeoDMS executable is a Release or Debug version*
 -   [[GeoDmsPlatform]]- *parameter indicating if the running GeoDMS executable is a Win32 or X64 version*
--   [[GeoDmsTypeModel]] - *parameter indicating if the running GeoDMS executable is compiled with a complete or express edition*
