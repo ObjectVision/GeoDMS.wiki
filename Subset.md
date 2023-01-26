@@ -1,5 +1,12 @@
 *[[Relational functions]] subset*
 
+<pre>
+Starting form version 8.6.0, we advice to use the select_afew or select_many functions in stead of the subset function, for 2 reasons:
+- it is easier to configure new attributes for the resulting domain.
+- the select_afew function results in a subitem org_rel which meets our naming convention.
+In the future the subset function becomes obsolete.
+<pre>
+
 ## syntax
 
 - subset(*condition*)
