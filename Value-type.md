@@ -1,17 +1,16 @@
 A Value Type indicates the kind of values that can be stored in parameters and attributes.
 
--   A unit determines a set of comparable values (= domain in the terminology of C.J. Date) and must be related to a specific Value Type.
--   A parameter stores one element value, for which the value type is determined by the values unit of the parameter.
--   An attribute is implemented as an array of elements of a specific value type. The value type of these elements is determined by the
-    values unit of the attribute.The location of these elements is implicitly determined by their position in the array.The set of
-    valid locations and the type of these location elements is determined by it's domain unit.
+- A [[unit]] determines a set of comparable values (= domain in the terminology of C.J. Date) and must be related to a specific Value Type.
+- A [[parameter]] stores one element value, for which the value type is determined by the [[values unit]] of the parameter.
+- An [[attribute]] is implemented as an array of elements of a specific value type. The value type of these elements is determined by the values unit of the attribute. The location of these elements is implicitly determined by their position in the array. The set of valid locations and the type of these location elements is determined by it's [[domain unit]].
 
 ## examples of the usage of the value type float32
-
-1. _[[unit]]&lt;float32&gt; meter := [[baseunit]] ('m', &lt;float32&gt;);_
-1. _[[parameter]]&lt;meter&gt; RealWagonLength := 22[meter];_
-1. _[[parameter]]&lt;float32&gt; MarklinHO := [[float32]] (1.0 [[/|div]] 87.0);_          
-1. _[[parameter]]&lt;meter&gt; ScaledWagonLength := MarklinHO [[*|mul]] RealWagonLength;_
+<pre>
+1. unit&lt;float32&gt;      meter             := [[baseunit]] ('m', &lt;float32&gt;);
+2. parameter&lt;meter&gt;   RealWagonLength   := 22[meter];
+3. parameter&lt;float32&gt; MarklinHO         := [[float32]] (1.0 [[/|div]] 87.0);
+4. parameter&lt;meter&gt;   ScaledWagonLength := MarklinHO [[*|mul]] RealWagonLength;
+<pre>
 
 ### Available value types
 <table>
@@ -32,7 +31,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 </thead>
 <tbody>
 <tr class="odd">
-<td><sup><a href="/bool" title="wikilink">bool</a></sup></td>
+<td><sup>[[bool]]</sup></td>
 <td><sup>boolean</sup></td>
 <td><sup>1 bit</sup></td>
 <td><sup>false</sup></td>
