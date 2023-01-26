@@ -1,11 +1,9 @@
-## introduction
-
 Categorical data represent characteristics such as a person's gender, municipality or political party. Often numeric values are used to represent categories (such as 1 for male 2 for female).
 
-Categorical data in the GeoDMS is represented by [[values units|values_unit]] with the following characteristics:
+Categorical data in the GeoDMS is represented by [[values units|values unit]] with the following characteristics:
 
--   value type used for categorical data. If the number of categories exceeds 256, a uint16/32 value type can be used. The value type uint4/uint2 can also be used for categories with maximum 16 or 4 options, but not all functions in the GeoDMS work on data items with these value types.
--   [[metric]]: Categorical data items in the GeoDMS are usually configured without metric.
+- value type used for categorical data. If the number of categories exceeds 256, a uint16/32 value type can be used. The value type uint4/uint2 can also be used for categories with maximum 16 or 4 options, but not all functions in the GeoDMS work on data items with these value types.
+- [[metric]]: Categorical data items in the GeoDMS are usually configured without metric.
 
 Two types of categorical data are distinguished:
 
