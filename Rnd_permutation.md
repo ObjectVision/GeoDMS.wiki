@@ -23,7 +23,7 @@ rnd_permutation(*seed*, *domainunit*) results in a **random [permutation](https:
 ## example
 
 <pre>
-attribute&lt;float32&gt; rand_order (ADomain) := <B>rnd_permutation(</B>0, ADomain<B>)</B>;
+attribute&lt;ADomain&gt; rand_order (ADomain) := <B>rnd_permutation(</B>0, ADomain<B>)</B>;
 </pre>
 
 | **rand_order** |
