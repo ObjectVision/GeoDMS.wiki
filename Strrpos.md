@@ -14,7 +14,7 @@ The strrpos function is [case sensitive](https://en.wikipedia.org/wiki/Case_sens
 
 ## condition
 
-The [domain unit](domain_unit "wikilink") of both arguments must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be combined with [[data items|data item]] of any domain unit).
+The [[domain unit]] of both arguments must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be combined with [[data items|data item]] of any domain unit).
 
 ## example
 
