@@ -17,6 +17,6 @@ In the GeoDms, discrete allocation can be done with the [[discrete_alloc functio
 
 In [[Luisa]], the suitabilities for discrete allocation are called [[Transition Potentials]] and there  are three [[ModelTraits]] for calculating them:
 
--   [Mnl100](Mnl100 "wikilink") (the default and mostly used)
--   [Split100](Split100 "wikilink")
--   [Linear100](Linear100 "wikilink")
+- [[Mnl100]] (the default and mostly used)
+- [[Split100]]
+- [[Linear100]]
