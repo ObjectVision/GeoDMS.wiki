@@ -17,7 +17,7 @@ It can be:
 
 The optional **startPoint(Node_rel,impedance,OrgZone_rel):max_imp** specifies a set of origin zones.
 
-<details><summary>read more:</summary>
+<details><summary>options:</summary>
 
 - the **Node_rel**, optional for **dijkstra_m**, indicates the presence of an additional argument: <B>startPoint → Node</B>, a Node attribute of startPoint in order to select a subset of nodes as startPoints. Required for the **dijkstra_s** function. Default: when omitted with the **dijkstra_m** function, all Nodes are considered as startPoints and **startPoint** := **Node**.
 - the optional **impedance** indicates the presence of an additional argument: <B>startPoint → Impedance</B>, as departure impedance attribute of startPoint, useful mainly when origin zones contain multiple startPoints with specific departure impedances. Default value when omitted: zero.
@@ -32,7 +32,7 @@ The optional **startPoint(Node_rel,impedance,OrgZone_rel):max_imp** specifies a 
 
 The optional **endPoint(Node_rel,impedance,DstZone_rel)** specifies a set of destination zones.
 
-<details><summary>read more:</summary>
+<details><summary>options:</summary>
 
 - the optional **Node_rel** indicates the presence of an additional argument **endPoint → Node**, a Node attribute of endPoint in order to select a subset of nodes as endPoints. Default: all Nodes are considered as separate endPoints
 - the optional **impedance** indicates the presence of an additional argument **endPoint → MeasureType**, an arrival impedance attribute of endPoint, useful mainly for when Destination Zones contain multiple endPoints.
@@ -44,9 +44,9 @@ The optional **endPoint(Node_rel,impedance,DstZone_rel)** specifies a set of des
 
 ## filters
 
-optional **filters** can be applied to limit the resulting set.
+Optional **filters** can be applied to limit the resulting set.
 
-<details><summary>read more:</summary>
+<details><summary>options:</summary>
 
 - The optional **cut(OrgZone_max_imp)** specifies that a maximum route impedance will limit the route search, which requires as additional argument: OrgZone → Impedance, an impedance attribute of the origin zones or a single impedance limit parameter that is applied for all origin zones.
 
