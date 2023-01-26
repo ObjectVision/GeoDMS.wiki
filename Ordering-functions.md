@@ -17,11 +17,9 @@ Ordering [[functions|operators and functions]] are used to compare or order [[da
 <!-- -->
 
 - [[argmax]] - *the order number of the argument with the highest value*
-- argmax_uint16 - *a version of the [[argmax]] function resulting in a uint16 data item*
-- argmax_uint8 - *a version of the [[argmax]] function resulting in a uint8 data item*
+- argmax_uint8_16 - *versions of the [[argmax]] function resulting in a uint8_16 data item*
 - [[argmin]] - *the order number of the argument with the lowest value*
-- argmin_uint16 - *a version of the [[argmin]] function resulting in a uint16 data item*
-- argmin_uint8 - *a version of the [[argmin]] function resulting in a uint8 data item*
+- argmin_uint8_16 - *versions of the [[argmin]] function resulting in a uint8_16 data item*
 - [[max_elem]] = *the highest value of the arguments*
 - [[min_elem]] - *the lowest values of the arguments*
 
