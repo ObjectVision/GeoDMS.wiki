@@ -1,38 +1,31 @@
-*[Miscellaneous functions](Miscellaneous_functions "wikilink")
-PropValue*
+*[[Miscellaneous functions]] PropValue*
 
 ## syntax
 
--   PropValue(*item*, *property*)
+- PropValue(*item*, *property*)
 
 ## definition
 
-PropValue(*item*, *property*) results in a string
-[parameter](parameter "wikilink") with the **value** of the
-***[property](property "wikilink")*** [argument](argument "wikilink")
-for the [*item*](tree_item "wikilink")
-[argument](argument "wikilink").
+PropValue(*item*, *property*) results in a string [[parameter]] with the **value** of the ***[[property]]*** [[argument]] for the *[[item|tree item]]* argument.
 
 ## applies to
 
-*item* can be any [tree item](tree_item "wikilink"), not being itself
-or one of it's [subitems](subitem "wikilink") (an invalid recursion
-error is generated)
+*item* can be any tree item, not being itself or one of it's [[subitems|subitem]] (an invalid recursion error is generated)
 
-There is a list of all [properties](property "wikilink").
+There is a list of all [[properties|property]].
 
 ## example
 
-[`attribute`](attribute "wikilink")<meter>` A (ADomain) := B + C`
-`,  descr = "A is the sum of B and C";`
-`{`
-`   `[`parameter`](parameter "wikilink")<string>` name       := `**`PropValue`**`(A, 'name');       result = 'A'`
-`   `[`parameter`](parameter "wikilink")<string>` valuesunit := `**`PropValue`**`(A, 'ValuesUnit'); result = 'meter'`
-`   `[`parameter`](parameter "wikilink")<string>` expr       := `**`PropValue`**`(A, 'expr');       result = 'B + C'`
-`   `[`parameter`](parameter "wikilink")<string>` descr      := `**`PropValue`**`(A, 'descr);       result = 'A is the sum of B and C'`
-`}`
+<pre>
+attribute<meter> A (ADomain) := B + C,  descr = "A is the sum of B and C";
+{
+   parameter<string> name       := <B>PropValue(</B>A, 'name'<B>)</B>;       <I>result = 'A'</I>
+   parameter<string> valuesunit := <B>PropValue(</B>A, 'ValuesUnit'<B>)</B>; <I>result = 'meter'</I>
+   parameter<string> expr       := <B>PropValue(</B>A, 'expr'<B>)</B>;       <I>result = 'B + C'</I>
+   parameter<string> descr      := <B>PropValue(</B>A, 'descr<B>)</B>;       <I>result = 'A is the sum of B and C'</I>
+}
 
 ## see also
 
--   [SubItem_PropValues](SubItem_PropValues "wikilink")
--   [Inherited_PropValues](Inherited_PropValues "wikilink")
+- [[SubItem_PropValues]]
+- [[Inherited_PropValues]]
