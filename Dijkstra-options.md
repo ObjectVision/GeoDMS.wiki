@@ -60,14 +60,20 @@ Optional **filters** can be applied to limit the resulting set.
 
 The optional **alternative(link_imp):alt_imp** specifies that an alternative link impedance is to be used to calculate an impedance per od-pair for further use in the interaction potential calculation.
 
+<details><summary>options:</summary>
+
 - This requires an additional argument: **Links → Impedance2**, an alternative impedance per link, where Impedance2 must have the same value type as the original impedance, but may have a different [[metric]].
 - the optional product **alt_imp** indicates the production of an Impedance2 attribute of the resulting od-pair entity named **alt_imp** with the total alternative impedance of the found routes for each od-pair.
 - when this section is omitted, the original Impedance is used in the interaction calculation and the unit Impedance2 is set to be equal to Impedance.
 - when not filtering applies, some od-pairs may represent combinations without connecting route. The impedance is MAX_VALUE&lt;ImpType&gt; there but the alt_imp is [[null]] there. Both values will not be taken into account in an interaction distribution.
 
+</details>
+
 ## interaction
 
 The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit(alpha,beta,gamma),OrgZone_alpha):D_i,M_ix,C_j,M_xj,Link_flow** indicates the application of a free or origin constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus *β*<sub>*j*</sub> = 1.0; no constraint on the destination side).
+
+<details><summary>options:</summary>
 
 - the optional **OrgZone_min** indicates an additional argument: **OrgZone → Impedance2** which can also be a single value ([[void]]), indicating a minimum (alternative) impedance to be used for each destination to a void infinite auto interaction potential for each origin. Default value is 0.
 - the optional **DstZone_min** indicates an additional argument: **DstZone → Impedance2** which can also be a single value, indicating a minimum (alternative) impedance to be used for each origin to a void infinite auto interaction potential for each destination. Default value is 0.
@@ -92,6 +98,8 @@ Calculated products (at least one should be specified):
 - the optional **C_j**, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named **C_j**, aka <B>*C*<sub>*j*</sub></B>, defined as **$C_j:= \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$**.
 - the optional **M_xj**, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named **M_xj**, aka <B>*m*<sub>*xj*</sub></B>, defined as **$M_{xj}:= w_j \\cdot C_j = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$**.
 - the optional **Link_flow**, indicates the production of a traffic flow network assignment, a subitem <B>Link → Mass</B>, a Mass attribute of Link, named **Link_flow**, aka <B>*LF*<sub>*l*</sub></B>, defined as **$LF_l := \\sum\\limits_{l \\in i \\rightarrow j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$**.
+
+</details>
 
 ## traceback production
 
