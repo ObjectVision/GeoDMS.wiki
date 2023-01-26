@@ -1,6 +1,5 @@
 An Operator is a symbolic representation of a function to be applied on [operands](https://en.wikipedia.org/wiki/Operand). This application is
-called an operation. [Operands](https://en.wikipedia.org/wiki/Operand) can be [data items](data_item "wikilink") or
-[literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)).
+called an operation. [Operands](https://en.wikipedia.org/wiki/Operand) can be [[data items|data item]] or [literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)).
 
 In [[expressions|expression]] with multiple operators, the precedence of the evaluation is based on the precedence order and the associativity within this order. Operators with lower orders are evaluated first.
 
