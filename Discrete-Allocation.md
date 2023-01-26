@@ -6,7 +6,7 @@ use type *j* that solve the following [Semi Assignment
 Problem](Semi_Assignment_Problem "wikilink") for given suitabilities
 *S*<sub>*i**j*</sub>:
 
-\\\max \sum\limits\_{ij}{X\_{ij} S\_{ij}}\\ subject to
+$max \sum\limits\_{ij}{X\_{ij} S\_{ij}} \ subject to
 
 for each claim *j*:
 $ClaimMin_j \le \sum\limits\_{i}{X\_{ij}} \le ClaimMax_j$ and for each
