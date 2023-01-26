@@ -195,7 +195,7 @@ GitHub Repository, look for the function [ClassifyJenksFisher()](https://github.
 
 # acknowledgements
 
-This algorithm and proof of its validity and complexity is found by Maarten Hilferink, also being the author of this page. © Object Vision BV. The work for developing this method has partly been made possible by a software development request from the [<http://www.pbl.nl> PBL Netherlands Environmental Assessment Agency](http://www.pbl.nl_PBL_Netherlands_Environmental_Assessment_Agency "wikilink").
+This algorithm and proof of its validity and complexity is found by Maarten Hilferink, also being the author of this page. © Object Vision BV. The work for developing this method has partly been made possible by a software development request from the [<http://www.pbl.nl> PBL Netherlands Environmental Assessment Agency](http://www.pbl.nl_PBL_Netherlands_Environmental_Assessment_Agency).
 
 # references
 
