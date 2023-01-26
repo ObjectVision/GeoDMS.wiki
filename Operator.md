@@ -63,6 +63,14 @@ Use brackets to overrule the precedence rules.
 <td>a<B>!</B>b means subitem(a, b)</td>
 <td>[[subitem]]</a></td>
 </tr>
+<tr class="even">
+<td>.</td>
+<td>parent item</td>
+<td>1</td>
+<td>left to right</td>
+<td>id(<B>.</B>) means id(parent item)</td>
+<td>[</a></td>
+</tr>
 <tr class="odd">
 <td>[..] or -> </td>
 <td>array access</td>
