@@ -6,11 +6,11 @@ roundDown(*a*)
 
 ## definition
 
-roundDown(*a*) results in a **integer data item rounded off downwards** from [[data item]] *a*. Float32/64 [data items](data_item "wikilink") are rouded off to the int32 [value type](value_type "wikilink"), f/dpoint [data items](data_item "wikilink") to the ipoint [value type](value_type "wikilink").
+roundDown(*a*) results in a **integer data item rounded off downwards** from [[data item]] *a*. Float32/64 data items are rouded off to the int32 [[value type]], f/dpoint data items to the ipoint value type.
 
 ## applies to
 
-- [[data item]] with float32, float64, fpoint or dpoint [[value type]]
+- data item with float32, float64, fpoint or dpoint value type
 
 ## since version
 
