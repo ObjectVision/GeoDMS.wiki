@@ -9,7 +9,7 @@ Other formats may also work, but are not (yet) supported.
 ## Formats
 
 | format                                | read | write |
-|---------------------------------------|--:---|---:---|
+|---------------------------------------|------|-------|
 | [[gdal.vect]]                         |      |       |
 | [[csv]]                               | x    | x     |
 | [[dbf]]                               | x    | x     |
