@@ -7,6 +7,6 @@ The GeoDMS calculates with memory arrays. These arrays can be split up in a set 
 
 For one-dimensional [[domain units|domain unit]], the resulting data is called **segmented**.
 
-For two-dimensional [[domain units|domain unit]] (grid) the resulting data is called **tiled**.
+For two-dimensional domain units (grid) the resulting data is called **tiled**.
 
 The resulting domain unit is called a tiled domain. Use The [[TiledUnit]] function to configure an explicit tiled domain.
