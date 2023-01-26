@@ -6,7 +6,7 @@
 
 ## definition
 
-DefaultUnit(valuetype) results in a unit with as [value type](value_type "wikilink") the **[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming)) *valuetype***
+DefaultUnit(valuetype) results in a unit with as [[value type]] the **[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming)) *valuetype***
 
 ## example
 
