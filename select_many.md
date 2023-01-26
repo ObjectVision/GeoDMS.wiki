@@ -28,6 +28,10 @@ The [[select_data]] function can be used in to relate [[attributes|attribute]] t
 
 - *condition* must be a boolean attribute or [[subexpression]] resulting in boolean values.
 
+## since version
+
+8.6.0
+
 ## example
 
 <pre>
