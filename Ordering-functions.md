@@ -1,35 +1,35 @@
 Ordering [[functions|operators and functions]] are used to compare or order [[data items|data item]]:
 
--   [[equals|eq]] (==)
--   [[equals or both values null|Eq_or_both_null]]
--   [[float_isNearby]]
--   [[less than|lt]] (\<)
--   [[less than or left side has null values|lt_or_lhs_null]]
--   [[less than or equals to|le]] (\<=)
--   [[less than or equals to or left side has null values|le_or_lhs_null]]
--   [[greater than|gt]] (>)
--   [[greater than or right side has null values|gt_or_rhs_null]]
--   [[greater than or equals to|ge]] (>=)
--   [[greater than or equal to or right side has null values|ge_or_rhs_null]]
--   [[not equals|ne]] (\<\>)
--   [[not equals or one side has null values|ne_or_one_null]]
+- [[equals|eq]] (==)
+- [[equals or both values null|Eq_or_both_null]]
+- [[float_isNearby]]
+- [[less than|lt]] (\<)
+- [[less than or left side has null values|lt_or_lhs_null]]
+- [[less than or equals to|le]] (\<=)
+- [[less than or equals to or left side has null values|le_or_lhs_null]]
+- [[greater than|gt]] (>)
+- [[greater than or right side has null values|gt_or_rhs_null]]
+- [[greater than or equals to|ge]] (>=)
+- [[greater than or equal to or right side has null values|ge_or_rhs_null]]
+- [[not equals|ne]] (\<\>)
+- [[not equals or one side has null values|ne_or_one_null]]
 
 <!-- -->
 
--   [[argmax]] - *the order number of the argument with the highest value*
--   argmax_uint16 - *a version of the [[argmax]] function resulting in a uint16 data item*
--   argmax_uint8 - *a version of the [[argmax]] function resulting in a uint8 data item*
--   [[argmin]] - *the order number of the argument with the lowest value*
--   argmin_uint16 - *a version of the [[argmin]] function resulting in a uint16 data item*
--   argmin_uint8 - *a version of the [[argmin]] function resulting in a uint8 data item*
--   [[max_elem]] = *the highest value of the arguments*
--   [[min_elem]] - *the lowest values of the arguments*
+- [[argmax]] - *the order number of the argument with the highest value*
+- argmax_uint16 - *a version of the [[argmax]] function resulting in a uint16 data item*
+- argmax_uint8 - *a version of the [[argmax]] function resulting in a uint8 data item*
+- [[argmin]] - *the order number of the argument with the lowest value*
+- argmin_uint16 - *a version of the [[argmin]] function resulting in a uint16 data item*
+- argmin_uint8 - *a version of the [[argmin]] function resulting in a uint8 data item*
+- [[max_elem]] = *the highest value of the arguments*
+- [[min_elem]] - *the lowest values of the arguments*
 
 See also: [[Aggregation functions]] for [[min]] and [[max]]
 
--   [[median]]
+- [[median]]
 
 <!-- -->
 
--   [[sort]] - *order the values*
--   [[reverse]] - *reverse the order of values*
+- [[sort]] - *order the values*
+- [[reverse]] - *reverse the order of values*
