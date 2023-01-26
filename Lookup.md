@@ -29,6 +29,7 @@ The [[rjoin]] function can be used to relate on foreign key attributes, without 
 <pre>
 attribute&lt;degrees&gt; LTemp (City) := <B>lookup(</B>City/Region_rel, Region/Temp<B>)</B>;
 attribute&lt;degrees&gt; LTemp (City) := Region/Temp<B>[</B>City/Region_rel<B>]</B>;
+attribute&lt;degrees&gt; LTemp (City) := City/Region_rel <B>-><B> Region/Temp;
 </pre>
 
 | City/Region_rel |**LTemp** |
