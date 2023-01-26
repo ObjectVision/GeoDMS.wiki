@@ -4,13 +4,13 @@
 
 The options parameter indicates how to calculate routes, which additional [[arguments|argument]] are given and which results are to be produced. Each section is separated by a ';', starts with a label and indicates comma separated extra arguments between '(' and ')'. Optional results are specified by name after a ':'. All sections, extra arguments and products must be specified in the order of the following description. All labels and names are case-sensitive and no intermediate spaces are allowed.
 
-## link direction
+<details><summary># link direction</summary>
 
 The first section is obligatory and indicates the allowed traversal direction of each link ([directed](https://en.wikipedia.org/wiki/Directed_graph) versus [indirected graphs](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph)). It can be
 
 - **directed**: only routes from a startPoint to an endPoint that traverses each link forward from node f1 to node f2 are considered and not vice versa.
 - **bidirectional**: also backward traversal is considered through each link, from node f2 to node f1.
-- **bidirectional(link_flag)**: indicates an additional argument <B>Link → Bool</B>, a boolean [[attribute]] of <B>Link</B>, that indicates for each link if it is to be considered as bidirectional. False indicates forward traversal only.
+- **bidirectional(link_flag)**: indicates an additional argument <B>Link → Bool</B>, a boolean [[attribute]] of <B>Link</B>, that indicates for each link if it is to be considered as bidirectional. False indicates forward traversal only. </details>
 
 ## startPoints
 
