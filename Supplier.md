@@ -1,5 +1,2 @@
-A supplier in [GeoDMS](GeoDMS "wikilink") terms is an
-[argument](argument "wikilink")/[(sub)expression](Subexpressions "wikilink")
-that needs to be calculated first, in order to calculate the
-[expression](expression "wikilink") of a [tree
-item](tree_item "wikilink").
+A supplier in GeoDMS terms is an [[argument]] / [[subexpression]] that needs to be calculated first, in order to calculate the [[expression]] of a [[tree
+item]].
