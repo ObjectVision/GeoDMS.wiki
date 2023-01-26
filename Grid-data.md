@@ -1,6 +1,6 @@
 Grid data are numeric or boolean one-dimensional attributes for a two-dimensional [[domain unit]]. In GeoDMS applications, grid data is often spatial, meaning they describe a rectangle of the earth surface.
 
-The spatial reference of grid data is derived from the [projection](projection "wikilink") information of the domain unit.
+The spatial reference of grid data is derived from the [projection]] information of the domain unit.
 
 Grid data in GeoDMS projects can be read from the following formats:
 
@@ -36,7 +36,7 @@ container Nuts2
 }
 </pre>
 
-The GridData [[attribute]] reads the whole GeoTiff file, the [[projection]] information is read from the Nuts2All.tifw file. This information need to match with the configured projection of the Geography/Lambert100mGrid.
+The GridData [[attribute]] reads the whole GeoTiff file, the projection information is read from the Nuts2All.tifw file. This information need to match with the configured projection of the Geography/Lambert100mGrid.
 
 The ReadData attribute reads a selection of the GeoTiff file, based on the configured domain_grid. If ony data for a selection is needed, use this  attribute, as it reads much faster.
 
