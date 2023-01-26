@@ -8,8 +8,8 @@ Always configure derived units with as expression how they are derived (do not c
 ## examples
 
 <pre>
-unit&lt;float64&gt; kilometer      := 1000 * meter;
-unit&lt;float64&gt; MeterPerSecondd:= meter / float64(second);
+unit&lt;float64&gt; kilometer       := 1000 * meter;
+unit&lt;float64&gt; MeterPerSecondd := meter / float64(second);
 </pre>
 
 In this example two new values units are configured, both with value type: float64.
