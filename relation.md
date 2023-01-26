@@ -1,4 +1,4 @@
-A relation or relational attribute is an [[attribute]] containing as values the [ordinal numbers](wikipedia:Ordinal_number) of the elements of another domain. It thereby defines a mapping from each element of the domain for which it is an attribute to that other [[domain unit]]. The following picture illustrates this:
+A relation or relational attribute is an [[attribute]] containing as values the [ordinal numbers](wikipedia:Ordinal_number wikilink) of the elements of another domain. It thereby defines a mapping from each element of the domain for which it is an attribute to that other [[domain unit]]. The following picture illustrates this:
 
 [[images/Relation_small.gif]]
 
