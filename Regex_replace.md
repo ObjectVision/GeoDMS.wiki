@@ -28,7 +28,7 @@ In the GeoDMS this argument is passed as a uint32 [[parameter]], see the [enumer
 
 7.011
 
-<details open> 
+<details> 
     <summary> 
       What is Lorem Ipsum?
     </summary>
