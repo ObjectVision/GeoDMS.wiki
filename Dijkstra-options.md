@@ -8,13 +8,10 @@ The options parameter indicates how to calculate routes, which additional [[argu
 
 The first section is obligatory and indicates the allowed traversal direction of each link ([directed](https://en.wikipedia.org/wiki/Directed_graph) versus [indirected graphs](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph)). 
 
-<details><summary>It can be:</summary>
-
+It can be:
 - **directed**: only routes from a startPoint to an endPoint that traverses each link forward from node f1 to node f2 are considered and not vice versa.
 - **bidirectional**: also backward traversal is considered through each link, from node f2 to node f1.
 - **bidirectional(link_flag)**: indicates an additional argument <B>Link → Bool</B>, a boolean [[attribute]] of <B>Link</B>, that indicates for each link if it is to be considered as bidirectional. False indicates forward traversal only. 
-
-</details>
 
 ## startPoints
 
@@ -35,11 +32,15 @@ The optional **startPoint(Node_rel,impedance,OrgZone_rel):max_imp** specifies a 
 
 The optional **endPoint(Node_rel,impedance,DstZone_rel)** specifies a set of destination zones.
 
+<details><summary>It can be:</summary>
+
 - the optional **Node_rel** indicates the presence of an additional argument **endPoint → Node**, a Node attribute of endPoint in order to select a subset of nodes as endPoints. Default: all Nodes are considered as separate endPoints
 - the optional **impedance** indicates the presence of an additional argument **endPoint → MeasureType**, an arrival impedance attribute of endPoint, useful mainly for when Destination Zones contain multiple endPoints.
 - the optional **DstZone_rel** indicates the presence of an additional argument **endPoint → DstZone**, a destination zone per endPoint, in order to define multiple endPoints per DstZone. Default: each endPoint is considered as a separate destination.
 - when no additional arguments are indicated, this section should be omitted; **endPoint()** is non-allowed syntax.
 - when no endPoints are specified, all Nodes are considered as separate destination zones.
+
+</details>
 
 ## filters
 
