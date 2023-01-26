@@ -28,27 +28,20 @@ In the GeoDMS this argument is passed as a uint32 [[parameter]], see the [enumer
 
 7.011
 
-<details> 
-    <summary> 
-      What is Lorem Ipsum?
-    </summary>
-      Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
-</details>
-
 ## example
 <pre>
-parameter<string> Text := dquote('Corop') + ';' +dquote('CoropLabel')";`
+parameter&lt;string&gt; Text := dquote('Corop') + ';' + dquote('CoropLabel')";
 
-<span style="color:#008800">`// the following regex_replace function replaces double quoted headers`</span>
-<span style="color:#008800">`// by the newvalue: 'NewLabel'`</span>
+<I>// the following regex_replace function replaces double quoted headers</I>
+<I>// by the newvalue: 'NewLabel'</I>
 
-[`parameter`](parameter "wikilink")<bool>` NewLabels := `**`regex_replace`**`(Text, '\"[^\"]*+\"',quote('NewLabel'));`
+parameter&lt;bool&gt; NewLabels := <B>regex_replace(</B>Text, '\"[^\"]*+\"',quote('NewLabel'));
 </pre>
 
 *result = 'NewLabel';'NewLabel*'
 
 ## see also
 
--   [regex_match](regex_match "wikilink")
--   [regex_search](regex_search "wikilink")
--   [replace](replace "wikilink")
+- [[regex_match]]
+- [[regex_search]]
+- [[replace]]
