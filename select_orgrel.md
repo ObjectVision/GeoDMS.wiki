@@ -58,7 +58,7 @@ unit&lt;uint32&gt; ZHCities := <B>select_orgrel(</B>City/RegionCode == 200<B>)</
 | 1                | Rotterdam     |
 | 3                | Den Haag      |
 
-*domain**ZHCities**, nr of rows = 2*
+*domain **ZHCities**, nr of rows = 2*
 
 ## see also
 
