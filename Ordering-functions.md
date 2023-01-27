@@ -36,7 +36,7 @@ Ordering [[functions|operators and functions]] are used to compare or order [[da
 
 - [[max_elem]] - *the highest value of the arguments*
 - [[max_elem_alldefined]] - *variant of the [[max_elem]] with defined values for all defined arguments*
-- [[max_elem_isdefined]] - *variant of the [[max_elem]] with defined values for any defined arguments*
+- [[max_elem_ifdefined]] - *variant of the [[max_elem]] with defined values for any defined arguments*
 
 <!-- -->
 
