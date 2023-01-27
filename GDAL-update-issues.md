@@ -1,5 +1,3 @@
-## Introduction
-
 Since version 7.400 GeoDMS uses GDAL 3.
 
 GDAL offers a generic interface to reading/writing data sources to a number of data formats. In the following paragraph is described which formats are tested/documented by us.
