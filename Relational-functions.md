@@ -27,6 +27,9 @@ Relational [[functions|Operators and functions]] are used to relate [[data items
 - select_afew_uint32_16_8 - *versions of the [[select_afew]] function, resulting in a unit with the explicit value type*
 - [[select_many]] - *similar to [[select_unit]], resulting in a unit and a set of attributes*
 - select_many_uint32_16_8 - *versions of the [[select_many]] function, resulting in a unit with the explicit value type*
+
+<!-- -->
+- [[relate_attr]] *relates a set of attributes to a new domain unit, using a relation (lookup)*
 - [[unique]] - *configures a new unit, based on the unique values*
 - [[union]] - *obsolete, only in use for backward compatibility*
 - [[union_unit]] - *configures a new unit, based on the union of other units*
