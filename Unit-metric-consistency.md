@@ -40,8 +40,6 @@ container UnitConsistencies
 </pre>
 ## metric consistency
 
-### introduction
-
 The [[metric]] indicates how the values of a data item need to be interpreted. A parameter e.g. does not only have a value 300, but a value of 300 meter (in which meter is the metric for this item).
 
 The GeoDMS is aware for each [[operator & function|operators and functions]] if and how [[data items|data_item]] with a different metric can be combined. The parameter in meters can for instance not be summed with a parameter in seconds, but it can be divided by a parameter with as metric: seconds.
