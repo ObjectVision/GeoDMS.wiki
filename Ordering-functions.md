@@ -41,6 +41,10 @@ Ordering [[functions|operators and functions]] are used to compare or order [[da
 <!-- -->
 
 - [[min_elem]] - *the lowest values of the arguments*
+- [[min_elem_alldefined]] - *variant of the [[min_elem]] with defined values for all defined arguments*
+- [[min_elem_isdefined]] - *variant of the [[min_elem]] with defined values for any defined arguments*
+
+<!-- -->
 
 See also: [[Aggregation functions]] for [[min]] and [[max]]
 
