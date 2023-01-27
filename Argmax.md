@@ -2,7 +2,7 @@
 
 ## syntax
 
-argmax(*a*, *b*, .. , *n*)
+- argmax(*a*, *b*, .. , *n*)
 
 ## definition
 
