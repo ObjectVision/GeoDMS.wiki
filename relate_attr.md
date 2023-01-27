@@ -12,8 +12,8 @@ The resulting [[attributes|attribute]] have the same values units and [[composit
 ## applies to
 
 - *tree_item* can by any [[tree item]], but usually a [[unit]] or [[container]]
-- *domain unit*, a [[unit]] with [[value type]] of the group CanbeDomainUnit
-- *org_rel*: a [[relation]] from the *domain unit* argument toward the domain unit of the attributes to be related.  
+- *domain unit* a [[unit]] with [[value type]] of the group CanbeDomainUnit
+- *org_rel* a [[relation]] from the *domain unit* argument toward the domain unit of the attributes to be related.  
 
 ## since version
 
