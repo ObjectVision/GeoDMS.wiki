@@ -1,8 +1,8 @@
-*[[Ordering functions]] argmin_isdefined*
+*[[Ordering functions]] argmin isdefined*
 
 ## syntax
 
-argmin_isdefined(*a*, *b*, .. , *n*)
+- argmin_isdefined(*a*, *b*, .. , *n*)
 
 ## definition
 
