@@ -1,5 +1,3 @@
-## introduction
-
 A grid is a two-dimensional data structure. A grid contains cells, defined by a row and a column number.
 
 For images/pictures (think e.g. of bitmaps) only local row and column numbers are relevant.
