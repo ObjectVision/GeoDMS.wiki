@@ -1,7 +1,5 @@
 *[[Configuration examples]]: Aggregation*
 
-## introduction
-
 In modelling, data often need to be [aggregated](https://en.wikipedia.org/wiki/Aggregate_function). This example presents how to aggregate data with the GeoDMS from the [CBS](http://www.cbs.nl) neighborhood level towards the municipality level.
 
 ## domain units and relation
