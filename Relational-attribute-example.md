@@ -1,7 +1,5 @@
 *[[Configuration examples]] Relational attribute*
 
-## introduction
-
 [[Relational attributes|relation]] are used to relate [[domains|domain unit]]. They are use in many calculations, especially in [[aggregation|aggregation functions]] and  [[relational functions]].
 
 Relational attributes can be made in different ways, two examples that occur often are presented here
