@@ -2,7 +2,7 @@
 
 ## syntax
 
-min_elem_isdefined(*a*, *b*, .. , *n*)
+- min_elem_isdefined(*a*, *b*, .. , *n*)
 
 ## definition
 
