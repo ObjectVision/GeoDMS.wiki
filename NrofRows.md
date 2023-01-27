@@ -39,7 +39,7 @@ NrofRows(*domainunit*) or \#*domainunit* results in a uint32 [[parameter]] with 
 
 ## see also
 
-- [range](range "wikilink")
+- [[range]]
 
 
 # property
