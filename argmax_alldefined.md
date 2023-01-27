@@ -6,7 +6,7 @@ argmax_alldefined(*a*, *b*, .. , *n*)
 
 ## definition
 
-argmax_alldefined(*a*, *b*, .. , *n*)is a variant of the [[argmax]] function resulting in defined values if **all values** of the [[argument|arguments]] 
+argmax_alldefined(*a*, *b*, .. , *n*)is a variant of the [[argmax]] function resulting in defined values if **all values** of the [[arguments|argument]] 
  for an entry in the [[domain unit]] are defined. If any argument contains a [[null]] value, the resulting value for that entry will be become null.
 
 ## since version
