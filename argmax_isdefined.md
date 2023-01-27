@@ -2,7 +2,7 @@
 
 ## syntax
 
-argmax_isdefined(*a*, *b*, .. , *n*)
+- argmax_isdefined(*a*, *b*, .. , *n*)
 
 ## definition
 
