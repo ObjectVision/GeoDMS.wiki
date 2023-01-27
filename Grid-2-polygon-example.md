@@ -1,7 +1,5 @@
 *[[Configuration examples]] Grid 2 polygon*
 
-## introduction
-
 Calculating with [[grid data]] is usually much faster as with [[vector data]].
 
 If it is still useful to transform grid data into [[polygons|polygon]], see the following example:
