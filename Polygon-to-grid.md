@@ -4,7 +4,7 @@ This example is used to read an [[attribute]] from a [[polygon]] [[shapefile|ESR
 
 ## example
 <pre>
-uni&lt;uint16&gt; earthquake
+unit&lt;uint16&gt; earthquake
 :  StorageName      = "%SourceDataDir%/physics/earthquakes.shp"
 ,  StorageType      = "gdal.vect"
 ,  StorageReadOnly  = "True"
