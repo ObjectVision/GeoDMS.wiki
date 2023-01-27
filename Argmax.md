@@ -51,7 +51,9 @@ attribute&lt;uint32&gt; argmaxABC (DomDomain) := <B>argmax(</B>A, B, C<B>)
 
 ## see also
 
--   argmax_uint16, a version of the argmax function resulting in a uint16 data item
--   argmax_uint8, a version of the argmax function resulting in a uint8 data item
--   [[argmin|argmin]] 
--   [[maximum element|max_elem]]
+- argmax_uint16, a version of the argmax function resulting in a uint16 data item
+- argmax_uint8, a version of the argmax function resulting in a uint8 data item
+- [[argmax_alldefined]]
+- [[argmax_isdefined]]
+- [[argmin|argmin]] 
+- [[maximum element|max_elem]]
