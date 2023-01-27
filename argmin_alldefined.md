@@ -1,4 +1,4 @@
-*[[Ordering functions]] argmin_alldefined*
+*[[Ordering functions]] argmin alldefined*
 
 ## syntax
 
