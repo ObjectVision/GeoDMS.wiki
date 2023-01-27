@@ -1,8 +1,6 @@
 *[[Configuration examples]] Discrete Allocation*
 
-## introduction
-
-The discrete [[allocation]] is used to allocate land use types to [[grid]] cells with the [[discrete_alloc|Allocation functions]] function.
+The discrete allocation is used to allocate land use types to [[grid]] cells with the [[discrete_alloc|Allocation functions]] function.
 
 The example presents how to configure all [[arguments|argument]] and the function itself.
 
