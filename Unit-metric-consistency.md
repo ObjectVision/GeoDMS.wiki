@@ -58,8 +58,6 @@ This error is generated because the metric of both [[units|unit]] does not match
 
 ## domain unit consistency
 
-### introduction
-
 Tthe GeoDMS checks the consistency of the domain unit in calculations. Most operators and functions can only combine data items of the same domain
 unit , except e.g. the relational functions
 
@@ -76,8 +74,6 @@ This error indicates an inconsistency as the two domain units (Country and EU15 
 Domain inconsistencies do not occur for data items combined with [[parameters|parameter]].
 
 ## value type consistency
-
-### introduction
 
 Within the GeoDMS multiple value types are used. We advice to use a value type with the smallest size that fits to your data. This make calculations faster and less memory consuming.
 
