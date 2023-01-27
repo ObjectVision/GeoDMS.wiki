@@ -2,7 +2,7 @@
 
 ## syntax
 
-argmin(*a*, *b*, .. , *n*)
+- argmin(*a*, *b*, .. , *n*)
 
 ## definition
 
