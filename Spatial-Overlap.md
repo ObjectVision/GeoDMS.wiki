@@ -1,7 +1,5 @@
 *[[Configuration examples]] Spatial Overlap*
 
-## introduction
-
 In polygon layers, polygons might overlap. This can cause issues for instance with the [[point_in_polygon]] function in the GeoDMS (the sequence of polygons then defines the result, which is often undesired).
 
 It can be useful, before working with a polygon layer, to first find out if in the layer polygons do overlap. For that purpose the following script shows two options.
