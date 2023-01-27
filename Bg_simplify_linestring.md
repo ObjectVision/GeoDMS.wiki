@@ -20,8 +20,8 @@ library, more specifically, the [simplify](https://www.boost.org/doc/libs/1_80_0
 
 ## conditions
 
-1.  The [[composition type|composition]] type of the *arc_data_item* item needs to be arc.
-2.  The order of points in the *arc_data_item* needs to be clockwise for exterior bounds and counter clockwise for holes in polygons (right-hand-rule).
+1. The [[composition type|composition]] type of the *arc_data_item* item needs to be arc.
+2. The order of points in the *arc_data_item* needs to be clockwise for exterior bounds and counter clockwise for holes in polygons (right-hand-rule).
 
 ## since version
 
