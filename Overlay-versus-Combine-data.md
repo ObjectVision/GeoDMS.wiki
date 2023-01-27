@@ -1,7 +1,5 @@
 *[[Configuration examples]] Overlay versus Combine_data*
 
-## introduction
-
 This script explains the difference between the [[overlay]] and the [[combine_data]] operator.
 
 The overlay operator makes values depending on the occurence of a unique combination in multiple [[data items|data item]]. The [[unique]] operator
@@ -19,10 +17,10 @@ Use the combine_data function if the number of possible combinations is limited 
 
 ## download
 
--   [configuration/data](https://www.geodms.nl/downloads/GeoDMS_Academy/concepts_overlay_versus_combine_data.zip)
+- [configuration/data](https://www.geodms.nl/downloads/GeoDMS_Academy/concepts_overlay_versus_combine_data.zip)
 
 ## functions
 
--   [[overlay]]
--   [[combine]]
--   [[combine_data]]
+- [[overlay]]
+- [[combine]]
+- [[combine_data]]
