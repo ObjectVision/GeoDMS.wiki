@@ -7,8 +7,7 @@
 ## definition
 relate_attr(*tree_item*, *domain unit*, *org_rel*) results in a container with the attributes from the *tree_item* [[argument]], that have as [[domain unit]] the [[values unit]] of the *org_rel* argument, for the *domain unit* argument.    
 
-The resulting [[attributes|attribute]] have the same values units and [[composition types|composition]] as the source attributes, [[expressions|expression]] are made with the [[lookup]] function for each new attribute. 
-This works similar to the [[select_afew]] function, with as difference that the relate_attr does not create a new domain unit. 
+The resulting [[attributes|attribute]] have the same values units and [[composition types|composition]] as the source attributes, [[expressions|expression]] are made with the [[lookup]] function for each new attribute. This works similar to the [[select_afew]] function, with as difference that the relate_attr does not create a new domain unit. 
 
 ## applies to
 
@@ -48,8 +47,8 @@ container attributes_ZHCities := <B>relate_attr(<B>City, ZHCities, ZHCities/org_
 
 |attributes_ZHCities/name|attributes_ZHCities/regionCode|
 |------------------------|-----------------------------:|
-|**Rotterdam**           |**200**                      :|
-|**Den Haag**            |**200**                      :|
+|**Rotterdam**           |**200**                       |
+|**Den Haag**            |**200**                       |
 
 *domain <B>ZHCities</B>, nr of rows = 2*
 
