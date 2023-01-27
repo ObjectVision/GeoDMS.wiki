@@ -1,5 +1,3 @@
-## Introduction
-
 The GeoDMS calculates with data items, which are arrays of values that map ordinals of a specific domain to values that are mostly assumed to be quantities or measures with a specific unit of a metric system.
 
 When applying operations, the arguments are mostly checked for domain-consistency and consistency of the metric specification of the values, such as with the addition operator; also for some operations, the values unit of one argument is checked on domain-consistency with another argument, such as with the lookup operator.
