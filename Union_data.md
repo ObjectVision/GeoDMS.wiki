@@ -1,58 +1,43 @@
-*[Relational functions](Relational_functions "wikilink") union_data*
+*[[Relational functions]] union_data*
 
 ## syntax
 
--   union_data(*[domainunit](domain_unit "wikilink")*, *a*, *b*, ..
-    *n*)
+- union_data(*[[domain unit]]*, *a*, *b*, .. *n*)
 
 ## definition
 
-union_data(*[domainunit](domain_unit "wikilink")*, *a*, *b*, .. *n*)
-results in a new [attribute](attribute "wikilink") with as [domain
-unit](domain_unit "wikilink") the first
-[argument](argument "wikilink"): *domainunit*.
+union_data(*domain unit*, *a*, *b*, .. *n*) results in a new [[attribute]] with as [[domain unit]] the first [[argument]]: *domainunit*.
 
-The resulting [attribute](attribute "wikilink") contains **the values
-of the [data items](data_item "wikilink") *a*, *b*, .., *n***.
+The resulting attribute contains **the values of the [[data items|data item]] *a*, *b*, .., *n***.
 
 ## description
 
-The first [argument](argument "wikilink") *domainunit*, is often made
-with the [union_unit](union_unit "wikilink") function.
+The first argument *domainunit*, is often made with the [[union_unit]] function.
 
-The union_data function results in an attribute with as [values
-unit](values_unit "wikilink") the [values
-units](values_unit "wikilink") of [data items](data_item "wikilink")
-*a*, *b*, ..*n* and as [domain unit](domain_unit "wikilink") the first
-[argument](argument "wikilink") of the function (*domainunit*).
+The union_data function results in an attribute with as [[values unit]] the values units of data items *a*, *b*, ..*n* and as [[domain unit]] the first argument of the function (*domainunit*).
 
-union_data(*newdomain*, *att_old_domain*) can be used to convert
-[attributes](attribute "wikilink") from a source to a target [domain
-unit](domain_unit "wikilink").
+union_data(*newdomain*, *att_old_domain*) can be used to convert attributes from a source to a target domain unit.
 
 ## applies to
 
--   [unit](unit "wikilink") *domainunit* with [value
-    type](value_type "wikilink") from the group CanBeDomainUnit
--   [data items](data_item "wikilink") *a*, *b*, ... *n* with Numeric,
-    Point, uint2, uint4, bool or string [value
-    type](value_type "wikilink")
+- [[unit]] *domainunit* with [[value type]] from the group CanBeDomainUnit
+- data items *a*, *b*, ... *n* with Numeric, Point, uint2, uint4, bool or string value type
 
 ## conditions
 
--   The [values unit](values_unit "wikilink") of [data
-    items](data_item "wikilink") *a*, *b*, ... *n* must match.
+- The values unitd of data items *a*, *b*, ... *n* must match.
 
 ## example
 
-[`unit`](unit "wikilink")<uint32>` HollandCity := union_unit(NHCity, ZHCity)`
-`{ `
-`   `[`attribute`](attribute "wikilink")<string>` name := `**`union_data`**`(., NHCity/name, ZH/City/name); `
-`}`
+<pre>
+unit&lt;uint32&gt; HollandCity := union_unit(NHCity, ZHCity)
+{
+   attribute&lt;string&gt; name := <B>union_data(</B>., NHCity/name, ZH/City/name<B>)</B>;
+};
+</pre>
 
-|                      |
-|----------------------|
 | **HollandCity/name** |
+|----------------------|
 | **Amsterdam**        |
 | **Haarlem**          |
 | **Alkmaar**          |
@@ -64,18 +49,16 @@ unit](domain_unit "wikilink").
 
 *domain HollandCity, nr of rows = 8*
 
-|             |
-|-------------|
 | NHCity/name |
+|-------------|
 | Amsterdam   |
 | Haarlem     |
 | Alkmaar     |
 
 *domain NHCity, nr of rows = 3*
 
-|             |
-|-------------|
 | ZHCity/name |
+|-------------|
 | Rotterdam   |
 | DenHaag     |
 | Leiden      |
@@ -86,4 +69,4 @@ unit](domain_unit "wikilink").
 
 ## see also
 
--   [union_unit](union_unit "wikilink")
+- [[union_unit]]
