@@ -26,7 +26,7 @@ Only a reference need to be configured to the .xdb file. The accompanying .txt f
 
 Writing data to non-delimited fixed length ASCII files with the XDB storage manager is not supported.
 
-Use the [[gdal_vect StorageManager|gdal_vect]] to read data from and write data to delimited ASCII files. 
+Use the [[gdal_vect StorageManager|gdal.vect]] to read data from and write data to delimited ASCII files. 
 
 Example: XDB.xdb:
 
