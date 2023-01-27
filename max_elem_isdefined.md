@@ -2,7 +2,7 @@
 
 ## syntax
 
-max_elem_isdefined(*a*, *b*, .. , *n*)
+- max_elem_isdefined(*a*, *b*, .. , *n*)
 
 ## definition
 
