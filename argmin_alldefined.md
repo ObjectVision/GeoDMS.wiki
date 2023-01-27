@@ -7,7 +7,7 @@ argmin_alldefined(*a*, *b*, .. , *n*)
 ## definition
 
 argmin_alldefined(*a*, *b*, .. , *n*) is a variant of the [[argmin]] function resulting in defined values if **all values** of the [[arguments|argument]] 
- for an entry in the [[domain unit]] are defined. If any argument contains [[null]] values, the resulting value for that entry will be becomes null.
+ for an entry in the [[domain unit]] are defined. If any argument contains [[null]] values, the resulting value for that entry will be null.
 
 ## since version
 8.6.5
