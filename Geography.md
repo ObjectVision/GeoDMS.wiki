@@ -1,5 +1,3 @@
-## introduction
-
 The GeoDMS is developed for [geographic (spatial)](https://en.wikipedia.org/wiki/Geography) calculations, modeling and visualization.
 [[Operators and Functions]] are available to calculate with geographic data and the [[GUI|GeoDMS GUI]] contains a map view to visualize this type of data. More information on this map view can be found in the [[User Guide]].
 
