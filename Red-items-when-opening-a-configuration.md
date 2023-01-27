@@ -6,7 +6,7 @@ This usually indicates the [[placeholder|Folders and Placeholders]] [[SourceData
 
 ## solution
 
-Open the Options dialog with the Tools \> Options menu item in the [[GeoDMS GUI]]. Activate the Advanced tab.
+Open the Options dialog with the Tools > Options menu item in the [[GeoDMS GUI]]. Activate the Advanced tab.
 
 [[images/Geodms_options_general.png]]
 
@@ -15,6 +15,4 @@ The SourceDataDir control indicates to which folder on your local machine the So
 1.  Move (or copy) the source data of your project on your local machine to the folder indicated in this control.
 2.  Or adjust the value in the control, click OK, close the application and restart it to activate the new value.
 
-Check also if the [LocalDataDir](LocalDataDir "wikilink") control
-refers to an existing folder on your local machine with enough space. Do
-not configure a network drive as LocalDataDir.
+Check also if the [[LocalDataDir]] control refers to an existing folder on your local machine with enough space. Do not configure a network drive as LocalDataDir.
