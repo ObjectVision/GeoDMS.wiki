@@ -1,7 +1,5 @@
 *[[Configuration examples]] Unique Values*
 
-## introduction
-
 This example shows how to read data from a .csv file and make a [[domain unit]] with the unique values of an [[attribute]].
 
 ## example
