@@ -1,7 +1,5 @@
 *[[Relational model versus Semantic arrays]] DDL*
 
-## introduction
-
 In the relation model a [DDL (Data Definition Language)](https://en.wikipedia.org/wiki/Data_definition_language) is used to define, modify and delete database objects. [SQL](https://en.wikipedia.org/wiki/SQL) is one of the most used DDL(Data Definition Language) (as well as [DML (Data Manipulation
 Language)](https://en.wikipedia.org/wiki/Data_manipulation_language) language.
 
