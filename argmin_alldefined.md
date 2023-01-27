@@ -36,5 +36,5 @@ attribute&lt;uint32&gt; argmin_alldefinedABC (DomDomain) := <B>argmin_alldef
 
 - argmin_alldefined_uint16, a version of the argmin_alldefined function resulting in a uint16 data item
 - argmin_alldefined_uint8, a version of the argmin_alldefined function resulting in a uint8 data item
-- [[argmin_isdefined]]
+- [[argmin_ifdefined]]
 - [[argmin]] 
