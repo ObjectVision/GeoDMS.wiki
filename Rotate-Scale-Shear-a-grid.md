@@ -1,7 +1,5 @@
 *[[Configuration examples]] Rotate Scale Shear a grid*
 
-## introduction
-
 The script presents an example how you can rotate, stretch and shear a raster domain.
 
 ## example
