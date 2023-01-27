@@ -48,5 +48,7 @@ attribute&lt;uint32&gt; min_elemABC (MDomain) := <B>min_elem(</B>A, B, C<B>
 
 ## see also
 
+- [[min_elem_alldefined]]
+- [[min_elem_isdefined]]
 - [[argmin]]
 - [[max_elem]]
