@@ -1,7 +1,5 @@
 *[[Configuration examples]] Distances in LatLong coordinate system*
 
-## introduction
-
 [Great-circle distances](wikipedia:Great-circle_distance "wikilink") between two points on a sphere given their [longitudes](wikipedia:Longitude "wikilink") and [latitudes](wikipedia:Latitude "wikilink") can be calculated with the [haversine formula.](wikipedia:Haversine_formula "wikilink")
 
 The following example shows an implementation in the GeoDMS configuration. We thank [PBL](https://www.pbl.nl/) for making this example available.
