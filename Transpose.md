@@ -1,7 +1,5 @@
 *[[Configuration examples]] Transpose*
 
-## introduction
-
 Transposing a table means changing the rows to columns and columns to rows.
 
 ## example
