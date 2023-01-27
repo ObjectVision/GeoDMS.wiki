@@ -102,4 +102,4 @@ template Simplify
 
 ## see also:
 
-- [[[bg_simplify_polygon]]
+- [[bg_simplify_polygon]]
