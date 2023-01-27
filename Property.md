@@ -63,13 +63,12 @@ Be aware, not all properties apply to all item types.
     -   If ParamType is configured to Numeric, ParamData indicates the values unit of the numeric value.
     -   If ParamType is configured to ItemList, ParamData describes the container which subitems are presented in the combo box.
     -   If ParamType is configured to ExprList, ParamData contains the expression resulting in a set of items, presented in the combo box.
-    -   If ParamType is configured to SimilarList, ParamData describes the container that must match with ohter 'similar' containers based on their subitems. Furthermore the property is used for case [containers](container "wikilink") to indicate in which
-        subcontainer of the cases container the resulting cases will be available.
+    -   If ParamType is configured to SimilarList, ParamData describes the container that must match with ohter 'similar' containers based on their subitems. Furthermore the property is used for case [[containers|container]] to indicate in which subcontainer of the cases container the resulting cases will be available.
 -   **ParamType**: This property is used for case parameters. The following options are available:
     -   NumericList : A textbox is shown to specify a numeric value, the values unit need to be configured in the ParamData property.
     -   ItemList : a combobox is shown to select from the list of subitems from the container configured in the ParamData property.
     -   ExprList : a combobox is shown to select from the options resulting from the expression, comma separated (expressions for this property are usually configured with the asexprList operator).
-    -   SimilarList : a comboxbox is shown to select from the containers that match the configured container for the ParamData property. The match must be on the number of items, [values units](values_unit "wikilink") and domain units of the items. If the "$AllValues" condition is configured in the
+    -   SimilarList : a comboxbox is shown to select from the containers that match the configured container for the ParamData property. The match must be on the number of items, values units and domain units of the items. If the "$AllValues" condition is configured in the
 -   **ParamData** property (; separated), the condition about matching values unit does not apply. This also applies to the condition "$AllDomains" with regard to the configured domain units. Default, cases are not expanded so Similarlist does not result in matches within not yet expanded case. By adding the condition "$ExpandCases" all configured cases are first expanded and also searched through.
 -   **Password**: Password that needs to be specified for a connection string towards an odbc source
 -   *SortByName*: Property used to indicate if the GeoDMS GUI  should present all subitems in a alphabetic sequence instead of the sequence of the items in the configuration file. The default value = false (no alphabetic order).
@@ -94,5 +93,5 @@ Be aware, not all properties apply to all item types.
 -   **Using**: The Using statement is used to refer to other branches in the tree in order to find tree items in expressions, without having to specify a full name.
 -   **[[ValueComposition|composition]]**: This property describes is used for data items with point [[value types|value type]]. It describes if each instance of the data item consits of one (single) point, for point data like
     dwellings, services, or a set of points (poly), for lines or polygons like roads or administrative areas.
--   **[[ValuesUnit]]**: The values unit describes in which unit a data item is expressed  (meter, second, Euro etc). Values units are configured between \< and > brackets after the keywords attribute or parameter.
+-   **[[ValuesUnit]]**: The values unit describes in which unit a data item is expressed  (meter, second, Euro etc). Values units are configured between < and > brackets after the keywords attribute or parameter.
 -   **ViewAction**: If a case is specified with the case generator in the GeoDMS GUI , a resulting data item can be viewed in mapview, datagrid dynacube etc. This item and the type need to be configured in the ViewAction property.
