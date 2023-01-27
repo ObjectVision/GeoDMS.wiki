@@ -1,5 +1,3 @@
-## introduction
-
 With the ASCII grid storage manager the GeoDMS can read data from and write data to the [ASCII grid](https://en.wikipedia.org/wiki/Esri_grid#ASCII) format. Especially for larger grids it is not an advised format as reading and writing ASCII data is slow (we advice to use the [[GeoTiff]] format).
 
 ## configuration
