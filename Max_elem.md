@@ -48,6 +48,6 @@ attribute&lt;uint32&gt; max_elemABC (MDomain) := <B>max_elem(</B>A, B, C<B
 ## see also
 
 - [[max_elem_alldefined]]
-- [[max_elem_isdefined]]
+- [[max_elem_ifdefined]]
 - [[min_elem]]
 - [[argmin]]
