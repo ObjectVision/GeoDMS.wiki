@@ -1,7 +1,5 @@
 *[[Configuration examples]]: TableComposer*
 
-## introduction
-
 The TableComposer is a scriptblock using the [[Str StorageManager]] and a set of GeoDMS functions to **write** data from a delimited 
 [[ASCII file|ASCII Files]].
 
@@ -9,8 +7,8 @@ The TableComposer is used to write data, use the [[TableChopper|TableChopper (re
 
 ## example
 1) container for exporting header with names and values in .csv file
-<pre>
 
+<pre>
 container TableComposer
 {
    // assume ExportDomain is a configured domain unit with two attributes as subitems: id & dist</I>
