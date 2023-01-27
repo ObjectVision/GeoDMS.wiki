@@ -16,17 +16,12 @@ The following lemma's require initial discussion.
 
 Here follows some test code for installation of MathJax.
 
-I added a code-link by using document.write on
-<http://wiki.objectvision.nl/index.php/MediaWiki:Common.js> and that
-works (on my version of Chrome).
+I added a code-link by using document.write on <http://wiki.objectvision.nl/index.php/MediaWiki:Common.js> and that works (on my version of Chrome).
 
-I started with the following expression, redered by PhpMathPublisher:
-<m>Accessibility_{i} = sum{j}{}{ Attraction_{j} \* f(C_{ij}) }</m>
+I started with the following expression, redered by PhpMathPublisher: <m>Accessibility_{i} = sum{j}{}{ Attraction_{j} \* f(C_{ij}) }</m>
 
 Which is in LaTeX:
-
-$$Accessibility_{i} = \\sum\\limits_{j} { Attraction_{j} \\times
-f(C_{ij}) }$$
+$$Accessibility_{i} = \\sum\\limits_{j} { Attraction_{j} \\times f(C_{ij}) }$$
 
 Inlined LaTeX:
 $Accessibility_{i}  = \\sum\\limits_j { Attraction_{j} \\times f(C_{ij})  }$
@@ -35,13 +30,12 @@ $Accessibility_{i}  = \\sum\\limits_j { Attraction_{j} \\times f(C_{ij})  }$
 
 Useful links: For specifying sqlString:
 
--   <http://www.gdal.org/ogr/classOGRDataSource.html#aa6acc228db6513784a56ce12334a8c33>
+- <http://www.gdal.org/ogr/classOGRDataSource.html#aa6acc228db6513784a56ce12334a8c33>
 
 For FileGDB:
 
--   <http://www.data.gov.bc.ca/local/dbc/docs/geo/services/standards-procedures/file_geodatabase_standards.pdf>
+- <http://www.data.gov.bc.ca/local/dbc/docs/geo/services/standards-procedures/file_geodatabase_standards.pdf>
 
 # new pages
 
--   [Skinning](Skinning "wikilink")
--   [config.ini](config.ini "wikilink")
+- [Skinning](Skinning "wikilink")
