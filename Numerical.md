@@ -1,5 +1,3 @@
-## Introduction
-
 Numerical data has meaning as a [measurement](https://en.wikipedia.org/wiki/Measurement), such as a the surface of an area or the length of a road. It can also be a count, such as the number of inhabitants in a municipality or the number of cattle of a farmer.
 
 Two types of numerical data are distinguished:
