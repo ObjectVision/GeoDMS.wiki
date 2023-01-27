@@ -6,7 +6,7 @@
 
 ## definition
 
-max_elem_alldefined(*a*, *b*, .. , *n*) is a variant of the [[max_elem]] function resulting in defined values if **all values** of the [[arguments|argument]] for an entry in the [[domain unit]] are defined. If any argument contains a [[null]] value, the resulting value for that entry will be become null.
+max_elem_alldefined(*a*, *b*, .. , *n*) is a variant of the [[max_elem]] function resulting in defined values if **all values** of the [[arguments|argument]] for an entry in the [[domain unit]] are defined. If any argument contains [[null]] values, the resulting value for that entry will be become null.
 
 
 ## example
