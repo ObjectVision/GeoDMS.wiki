@@ -1,7 +1,5 @@
 Disambiguation: see also [[Polygon Convolution]]
 
-## introduction
-
 Convolution (see [wikipedia](http://en.wikipedia.org/wiki/Convolution)) is used in the GeoDms to calculate a [[Neighbourhood Potential]] using an input grid with n\*m elements and a kernel of k\*j elements, see the description of the [[Potential]] function.
 
 The GeoDms utilizes the IPP 7.0 library convolution functions ippsConv_16s_Sfs, ippsConv_32f, ippsConv_64f in the OperPot.cpp code unit as default implementation for potential calculations. These functions perform an FFT on both their input arrays of size N, then multiply the spectra element-wize and then reverse-FFT the product to generate the requested result. The IPP 7.0 library also utilizes multiple cores when present and available, still available as potentialSlow for comparison. This results in a O(N\*log(N)) operation, whereas the classical naive implementation with four nested loops
