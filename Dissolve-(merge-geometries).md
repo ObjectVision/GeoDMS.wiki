@@ -1,7 +1,5 @@
 *[[Configuration examples]] Dissolve*
 
-## introduction
-
 Dissolving is the process of merging detailed [[polygon]] geometries in larger polygon geometries by removing interior segments.
 
 In the GeoDMS this can also be done based on a [[relational attribute|relation]] to make polygons for each entry of the [[domain unit]] of this  relational attribute.
