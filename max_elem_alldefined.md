@@ -17,17 +17,17 @@ max_elem_alldefined(*a*, *b*, .. , *n*) is a variant of the [[max_elem]] functio
 attribute&lt;uint32&gt; max_elem_alldefinedABC (MDomain) := <B>max_elem_alldefined(</B>A, B, C<B>)</B>;
 </pre>
 
-|A(int32),<BR>sequencenr: 0|B(int32),<BR>sequencenr: 1|C(int32),<BR>sequencenr: 2|max_elem_alldefinedABC|
-|-------------------------:|-------------------------:|-------------------------:|---------------------:|
-|0                         |1                         |2                         |**2**                 |
-|1                         |-1                        |4                         |**4**                 |
-|-2                        |2                         |2                         |**2**                 |
-|4                         |0                         |7                         |**7**                 |
-|999                       |111                       |-5                        |**999**               |
-|2                         |null                      |1                         |**null**              |
-|0                         |1                         |null                      |**null**              |
-|null                      |1                         |2                         |**null**              |
-|null                      |null                      |null                      |**null**              |
+|A(int32|B(int32)|C(int32)|max_elem_alldefinedABC|
+|------:|-------:|-------:|---------------------:|
+|0      |1       |2       |**2**                 |
+|1      |-1      |4       |**4**                 |
+|-2     |2       |2       |**2**                 |
+|4      |0       |7       |**7**                 |
+|999    |111     |-5      |**999**               |
+|2      |null    |1       |**null**              |
+|0      |1       |null    |**null**              |
+|null   |1       |2       |**null**              |
+|null   |null    |null    |**null**              |
 
 *MDomain, nr of rows = 9*
 
