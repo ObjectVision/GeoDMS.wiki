@@ -1,8 +1,6 @@
 *[[Configuration examples]] Simplify geometry*
 
-## introduction
-
-The script presents an example how you can simplify the geometry of a polygon. It will delete convex points from the geometry. Compare it with putting a rubber band around the shape, see also [convex hull](https://en.wikipedia.org/wiki/Convex_hull)
+The script presents an example how you can **simplify the geometry of a polygon**. It will delete convex points from the geometry. Compare it with putting a rubber band around the shape, see also [convex hull](https://en.wikipedia.org/wiki/Convex_hull)
 
 To what extent the simplifying is executed depends on the amount of iterations implemented.
 
@@ -102,6 +100,6 @@ template Simplify
 }
 </pre>
 
-see also:
+## see also:
 
 - [[[bg_simplify_polygon]]
