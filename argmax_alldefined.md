@@ -6,8 +6,7 @@ argmax_alldefined(*a*, *b*, .. , *n*)
 
 ## definition
 
-argmax_alldefined(*a*, *b*, .. , *n*)is a variant of the [[argmax]] function resluting in defined values if all values of the arguments for an entry in the [[domain unit]] are defined.
-If any argument contains a [[null]] value, the resulting value for that entry will be become null.
+argmax_alldefined(*a*, *b*, .. , *n*)is a variant of the [[argmax]] function resulting in defined values if all values of the arguments for an entry in the [[domain unit]] are defined. If any argument contains a [[null]] value, the resulting value for that entry will be become null.
 
 ## since version
 8.6.5
@@ -32,11 +31,9 @@ attribute&lt;uint32&gt; argmax_alldefinedABC (DomDomain) := <B>argmax_alldef
 
 *DomDomain, nr of rows = 10*
 
-*In earlier versions (before 7.202) a null value in one of the arguments could result in a null value of the resulting data item.*
-
 ## see also
 
--   argmax_alldefined_uint16, a version of the argmax_alldefined function resulting in a uint16 data item
--   argmax_alldefined_uint8, a version of the argmax_alldefined function resulting in a uint8 data item
--   [[argmin|argmin]] 
--   [[maximum element|max_elem]]
+- argmax_alldefined_uint16, a version of the argmax_alldefined function resulting in a uint16 data item
+- argmax_alldefined_uint8, a version of the argmax_alldefined function resulting in a uint8 data item
+- [[argmax_isdefined]]
+- [[argmax]] 
