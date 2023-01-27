@@ -2,7 +2,7 @@
 
 ## syntax
 
-max_elem(*a*, *b*, .. , *n*)
+- max_elem(*a*, *b*, .. , *n*)
 
 ## definition
 
