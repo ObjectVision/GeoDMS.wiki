@@ -54,5 +54,7 @@ attribute&lt;uint32&gt; argminABC (DomDomain) := <B>argmin(</B>A, B, C<B>)
 
 - argmin_uint16, a version of the argmin function resulting in a uint16 data item
 - argmin_uint8, a version of the argmin function resulting in a uint8 data item
+- [[argmin_alldefined]]
+- [[argmin_ifdefined]]
 - [[argmax]]
 - [[minimum element|min_elem]]
