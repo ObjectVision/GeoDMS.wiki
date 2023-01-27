@@ -1,7 +1,5 @@
 [*BAG Toolkit*](BAG_Toolkit_2.2 "wikilink") GeoCode
 
-## introduction
-
 The GeoCode tool is used to add point geometry information ([RD
 coordinates](https://nl.wikipedia.org/wiki/Rijksdriehoeksco%C3%B6rdinaten))
 from the [BAG](Basis_Registratie_Adressen_en_Gebouwen,_BAG "wikilink")
