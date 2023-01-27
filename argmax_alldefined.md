@@ -1,4 +1,4 @@
-*[[Ordering functions]] argmax_alldefined*
+*[[Ordering functions]] argmax alldefined*
 
 ## syntax
 
