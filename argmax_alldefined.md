@@ -36,5 +36,5 @@ attribute&lt;uint32&gt; argmax_alldefinedABC (DomDomain) := <B>argmax_alldef
 
 - argmax_alldefined_uint16, a version of the argmax_alldefined function resulting in a uint16 data item
 - argmax_alldefined_uint8, a version of the argmax_alldefined function resulting in a uint8 data item
-- [[argmax_isdefined]]
+- [[argmax_ifdefined]]
 - [[argmax]] 
