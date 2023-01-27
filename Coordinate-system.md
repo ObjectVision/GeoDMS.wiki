@@ -1,5 +1,3 @@
-## Introduction
-
 [[Geographic|Geography]] data describes objects/subjects/processes on the earth surface for which the location on this surface is relevant. As the earth is a [sphere/ellips](wikipedia:Sphere "wikilink"), a [map projection](wikipedia:Map_projection "wikilink") is needed to project these locations in a two-dimensional plane. This two-dimensional plane can be described by a [geographic coordinate system](wikipedia:Geographic_coordinate_system "wikilink").  
 
 The coordinate system of a GeoDMS project is defined by it's [[coordinate unit|How to configure a coordinate system]], defining how the coordinates need to be interpreted, in terms of their [[metric]] (meters, degrees) and their origin.
