@@ -1,7 +1,5 @@
 *[[Configuration examples]] Cut out polygon from other polygon*
 
-## introduction
-
 The script presents an example to cut out a [[polygon]] from another polygon.
 
 ## example
