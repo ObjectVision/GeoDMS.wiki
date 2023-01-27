@@ -8,4 +8,4 @@ is processed with the example [[TableChopper|TableChopper (read ascii file)]] sc
 
 [[images/TableChopperTable.png]]
 
-With this ASCII file the **LinesAreSignedIntegerStringOrEmpy** [data item] will result in True values for each row, except for the Corop area 2 (Delfzijl e.o) as this row contains floating point values.
+With this ASCII file the **LinesAreSignedIntegerStringOrEmpy** [[data item]] will result in True values for each row, except for the Corop area 2 (Delfzijl e.o) as this row contains floating point values.
