@@ -33,6 +33,6 @@ attribute&lt;uint32&gt; max_elem_alldefinedABC (MDomain) := <B>max_elem_alld
 
 ## see also
 
-- [[max_elem_isdefined]]
+- [[max_elem_ifdefined]]
 - [[max_elem]]
 - [[argmax]]
