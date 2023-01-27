@@ -32,3 +32,6 @@ This function may result in losing the adjacency of polygons and in overlapping 
 <pre>
 attribute&lt;fpoint&gt; geometry_simplified (polygon, city) := <B>bg_simplify_polygon(</B>city/geometry, 10.0<B>)</B>;
 </pre>
+
+## see also:
+- [[bg_simplify_linestring]]
