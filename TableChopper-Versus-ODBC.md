@@ -1,4 +1,4 @@
-A third (except from [[gdal.vect]] and the [[TableChopper|TableChopper (read ascii file)]) alternative for reading ASCII files is the
+A third (except from [[gdal.vect]] and the [[TableChopper|TableChopper (read ascii file)]]) alternative for reading ASCII files is the
 [ODBC](https://en.wikipedia.org/wiki/Open_Database_Connectivity) text driver, but this is not is advised for the following reasons:
 
 - With ODBC the decimal separator is based on the regional settings of the system, which causes problems if the application is used on multiple systems with different regional settings.
