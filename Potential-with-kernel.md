@@ -1,7 +1,5 @@
 *[[Configuration examples]] Potential with Kernel*
 
-## introduction
-
 The potential function performs a [neighborhood operation](https://geogra.uah.es/patxi/gisweb/NOModule/NOtheorylesson.htm).
 It computes an output grid where the resulting value for each cell is the sum of the values of all the input cells within a specified neighborhood around that cell.
 
