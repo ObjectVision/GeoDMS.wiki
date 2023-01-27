@@ -1,4 +1,4 @@
-*[[Ordering functions]] argmax_isdefined*
+*[[Ordering functions]] argmax isdefined*
 
 ## syntax
 
