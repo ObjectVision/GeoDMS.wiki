@@ -1,7 +1,5 @@
 [[Configuration examples]] WMS background layer
 
-## introduction
-
 Since version 7.163 the GeoDMS supports web mapping services ([<https://en.wikipedia.org/wiki/Web_Map_Service> WMS](https://en.wikipedia.org/wiki/Web_Map_Service_WMS "wikilink")) as alternative [[background layer]].
 
 Since version 7.326 the GeoDMS supports (only) the https protocol, using openssl.
