@@ -44,15 +44,15 @@ container TableChopper
 </pre>
 ## explanation
 
--   The *filename* [[parameter]] refers to the ASCII file being read.
--   The uint8 configured [[domain unit]] *domain* is used as domain_unit for the resulting attributes, in the example with a [[cardinality]] of 5.
--   The *fieldseparator* parameter configures the separator used in the ASCII file between the fields.
+- The *filename* [[parameter]] refers to the ASCII file being read.
+- The uint8 configured [[domain unit]] *domain* is used as domain_unit for the resulting attributes, in the example with a [[cardinality]] of 5.
+- The *fieldseparator* parameter configures the separator used in the ASCII file between the fields.
 
 When the TableChopper is used as a template to read multiple files, these first three items are often used as [[case parameter|Case_parameter]].
 
--   The *filedata* string parameter refers to all the data from the ASCII file. It is read with the Str StorageManager.
--   The parameter *headerline* will read the first line from the filedata parameter.
--   The domain unit *field* is configured with as [[subitem]] *name*. This name attribute contains the names of the fields read from the header of the ASCII file.
--   The *bodylines* attribute will read the other (none header) lines from the filedata parameter.
+- The *filedata* string parameter refers to all the data from the ASCII file. It is read with the Str StorageManager.
+- The parameter *headerline* will read the first line from the filedata parameter.
+- The domain unit *field* is configured with as [[subitem]] *name*. This name attribute contains the names of the fields read from the header of the ASCII file.
+- The *bodylines* attribute will read the other (none header) lines from the filedata parameter.
 
-The resulting data container will result in a subitem for each field. The bodylines attribute is split up in the separate values per field. The resulting [[items|tree_item]] are all string attributes. Use conversion functions to convert the string values to desired [[values units|values unit]] / [[value types|value type]].
+The resulting data container will result in a subitem for each field. The bodylines attribute is split up in the separate values per field. The resulting [[items|tree item]] are all string attributes. Use conversion functions to convert the string values to desired [[values units|values unit]] / [[value types|value type]].
