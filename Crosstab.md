@@ -1,7 +1,5 @@
 *[[Configuration examples]] Crosstab*
 
-## introduction
-
 A [crosstab](https://en.wikipedia.org/wiki/Contingency_table) is a type of table in a matrix format that displays the (multivariate) frequency distribution of variables.
 
 ## example
@@ -9,7 +7,7 @@ A [crosstab](https://en.wikipedia.org/wiki/Contingency_table) is a type of table
 ### SourceData
 
 | **districtname** | **nr_inhabitants** | **avg_temperature** | **statename** | **year** |
-|------------------|--------------------|---------------------|---------------|----------|
+|------------------|-------------------:|--------------------:|---------------|---------:|
 | RegA             | 100                | 17°                 | StateI        | 2000     |
 | RegB             | 200                | 22°                 | StateII       | 2000     |
 | RegC             | 150                | 25°                 | StateII       | 2000     |
