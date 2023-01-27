@@ -2,7 +2,7 @@
 
 ## syntax
 
-argmin_alldefined(*a*, *b*, .. , *n*)
+- argmin_alldefined(*a*, *b*, .. , *n*)
 
 ## definition
 
