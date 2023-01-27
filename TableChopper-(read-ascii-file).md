@@ -7,7 +7,7 @@ The TableChopper is a scriptblock using the [[Str StorageManager]] and a set of 
 
 Delimited ASCII_Files are often [[csv]] files. The [[gdal.vect]] [[StorageManager]] is advised to read these files, use the TableChopper for very large files or for files with other separators as comma or semicolon.
 
-To write data to delimited ASCII Files, use the [[TableComposer|TableComposer_(write_ascii_file)]].
+To write data to delimited ASCII Files, use the [[TableComposer|TableComposer (write ascii file)]].
 
 ## example
 <pre>
