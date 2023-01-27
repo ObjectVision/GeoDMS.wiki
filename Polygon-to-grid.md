@@ -1,7 +1,5 @@
 *[[Configuration examples]] Polygon to grid*
 
-## introduction
-
 This example is used to read an [[attribute]] from a [[polygon]] [[shapefile|ESRI Shapefile]], make a [[relation]] from the polygons to a [[grid]] and calculate the attribute for the [[grid domain]].
 
 ## example
