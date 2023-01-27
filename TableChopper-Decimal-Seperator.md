@@ -21,7 +21,7 @@ container data := 
 To read files with a comma as separator, edit the following code:
 
 <pre>
-container "wikilink") data :=
+container data :=
    for_each_nedv(
         Field/Name
        ,'ReadElems(
