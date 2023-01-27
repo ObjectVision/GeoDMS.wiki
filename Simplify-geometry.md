@@ -14,6 +14,7 @@ We advice to use these functions, the following example can still be used but is
 
 ## example
 
+<pre>
 container Simplified := Simplify(iter_domain, 50);  <I>// domain and number of iterations </I>
  
 template Simplify
@@ -99,3 +100,8 @@ template Simplify
       }
    }
 }
+</pre>
+
+see also:
+
+- [[[bg_simplify_polygon]]
