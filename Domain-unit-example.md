@@ -1,7 +1,5 @@
 [[Configuration examples]] Domain unit/Table
 
-## introduction
-
 The one-dimensional (table) [[domain unit]] corresponds to what in a database usually is called a table. The domain unit unit defines the table and the **number** [[cardinality]] and **order** of entries. [[Attributes|attribute]] of this table have the configured unit as domain unit.
 
 ## configuration
@@ -21,8 +19,8 @@ unit&lt;uint8&gt; direction: nrofrows = 4
 
 In this example the domain unit direction is configured with 4 entries (rows).
 
--   The attribute *name* is used to name each entry in the table (it is advised to use name for an attribute, of which the values can be used as [[tree item]] names, see also [[naming conventions]].
--   An attribute with as name: *label* is configured. This is advised, as these labels are presented every time the id of the domain or a [[relation]] towards this domain is requested in a table. The label is presented after each [[index numbers]] between normal brackets. The labels are not copied to the clipboard or exported.
+- The attribute *name* is used to name each entry in the table (it is advised to use name for an attribute, of which the values can be used as [[tree item]] names, see also [[naming conventions]].
+- An attribute with as name: *label* is configured. This is advised, as these labels are presented every time the id of the domain or a [[relation]] towards this domain is requested in a table. The label is presented after each [[index numbers]] between normal brackets. The labels are not copied to the clipboard or exported.
 
 For domain units with a small number of elements, this way of configuring is fine. If the number of entries/rows and/or attributes increases, a configuration for a more user friendly way of editing the data is presented in the: [[tabular data|configuration file]] paragraph of the page.
 as [[data source]].
