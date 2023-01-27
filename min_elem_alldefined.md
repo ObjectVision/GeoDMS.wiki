@@ -33,6 +33,6 @@ attribute&lt;uint32&gt; min_elem_alldefinedABC (MDomain) := <B>min_elem_alld
 
 ## see also
 
-- [[min_elem_isdefined]]
+- [[min_elem_ifdefined]]
 - [[min_elem]]
 - [[argmin]]
