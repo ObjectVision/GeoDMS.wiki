@@ -29,8 +29,8 @@ Ordering [[functions|operators and functions]] are used to compare or order [[da
 - argmin_uint8_16 - *versions of the [[argmin]] function resulting in a uint8/16 data item*
 - [[argmin_alldefined]] - *variant of the [[argmin]] with defined values for all defined arguments*
 - argmin_alldefined_uint8_16 - *versions of the [[argmin_alldefined]] function resulting in a uint8/16 data item*
-- [[argmin_isdefined]] - *variant of the [[argmin]] with defined values for any defined arguments*
-- argmin_isdefined_uint8_16 - *versions of the [[argmin_isdefined]] function resulting in a uint8/16 data item*
+- [[argmin_ifdefined]] - *variant of the [[argmin]] with defined values for any defined arguments*
+- argmin_ifdefined_uint8_16 - *versions of the [[argmin_ifdefined]] function resulting in a uint8/16 data item*
 
 <!-- -->
 
