@@ -1,12 +1,12 @@
-*[[Ordering functions]] argmax isdefined*
+*[[Ordering functions]] argmax ifdefined*
 
 ## syntax
 
-- argmax_isdefined(*a*, *b*, .. , *n*)
+- argmax_ifdefined(*a*, *b*, .. , *n*)
 
 ## definition
 
-argmax_isdefined(*a*, *b*, .. , *n*) is a variant of the [[argmax]] function resulting in defined values if **any value** of the [[arguments|argument]] 
+argmax_ifdefined(*a*, *b*, .. , *n*) is a variant of the [[argmax]] function resulting in defined values if **any value** of the [[arguments|argument]] 
  for an entry in the [[domain unit]] is defined. If all arguments contain [[null]] values, the resulting value for that entry will be null.
 
 ## since version
@@ -14,10 +14,10 @@ argmax_isdefined(*a*, *b*, .. , *n*) is a variant of the [[argmax]] function res
 
 ## example
 <pre>
-attribute&lt;uint32&gt; argmax_isdefinedABC (DomDomain) := <B>argmax_isdefined(</B>A, B, C<B>)</B>;
+attribute&lt;uint32&gt; argmax_ifdefinedABC (DomDomain) := <B>argmax_ifdefined(</B>A, B, C<B>)</B>;
 </pre>
 
-|A(int32),<BR>sequencenr: 0|B(int32),<BR>sequencenr: 1|C(int32),<BR>sequencenr: 2|argmax_isdefinedABC|
+|A(int32),<BR>sequencenr: 0|B(int32),<BR>sequencenr: 1|C(int32),<BR>sequencenr: 2|argmax_ifdefinedABC|
 |-------------------------:|-------------------------:|-------------------------:|------------------:|
 |0                         |1                         |2                         |**2**              |
 |1                         |-1                        |4                         |**2**              |
@@ -34,7 +34,7 @@ attribute&lt;uint32&gt; argmax_isdefinedABC (DomDomain) := <B>argmax_isdefin
 
 ## see also
 
-- argmax_isdefined_uint16, a version of the argmax_isdefined function resulting in a uint16 data item
-- argmax_isdefined_uint8, a version of the argmax_isdefined function resulting in a uint8 data item
+- argmax_ifdefined_uint16, a version of the argmax_ifdefined function resulting in a uint16 data item
+- argmax_ifdefined_uint8, a version of the argmax_ifdefined function resulting in a uint8 data item
 - [[argmax_alldefined]]
 - [[argmax]]
