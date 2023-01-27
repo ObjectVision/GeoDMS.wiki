@@ -22,6 +22,6 @@ Meta Info level Failures that disable the proper evaluation of a template instan
 - repeat part of the syntax that probably causes the error, where possible
 - context information only visible after clicking on a show-context button
 
-## See also:
+## See also
 
 - [[Event log improvements]]
