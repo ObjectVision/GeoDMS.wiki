@@ -29,7 +29,6 @@ Data items with Numeric or string value type
 attribute&lt;uint32&gt; min_elemABC (MDomain) := <B>min_elem(</B>A, B, C<B>)</B>;
 </pre>
 
-
 |A(int32)|B(int32)|C(int32)|min_elemABC|
 |-------:|-------:|-------:|----------:|
 |0       |1       |2       |**0**      |
@@ -49,6 +48,6 @@ attribute&lt;uint32&gt; min_elemABC (MDomain) := <B>min_elem(</B>A, B, C<B>
 ## see also
 
 - [[min_elem_alldefined]]
-- [[min_elem_isdefined]]
+- [[min_elem_ifdefined]]
 - [[argmin]]
 - [[max_elem]]
