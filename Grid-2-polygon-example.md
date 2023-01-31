@@ -5,7 +5,7 @@ Calculating with [[grid data]] is usually much faster as with [[vector data]].
 If it is still useful to transform grid data into [[polygons|polygon]], see the following example:
 
 <pre>
-parameter<meter> gridsize := 100[meter];
+parameter&lt;meter&gt; gridsize := 100[meter];
 
 unit&lt;spoint&gt; griddomain
 : StorageName = "%SourceDataDir%/src_grid.tif"
