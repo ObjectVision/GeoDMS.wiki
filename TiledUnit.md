@@ -59,7 +59,7 @@ unit&lt;spoint&gt; gridunit_untiled := range(gridset(
      ),point( 0s, 0s), point(500s, 400s)
   );
 
-unit<spoint> gridunit := <B>TiledUnit</B>(point(100s, 200s, gridunit_untiled));
+unit&lt;spoint&gt; gridunit := <B>TiledUnit</B>(point(100s, 200s, gridunit_untiled));
 </pre>
 
 *result: a tiled grid unit, called TiledUnit with 10 tiles of 100 * 200 cells each.*
