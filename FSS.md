@@ -13,7 +13,7 @@ We therefore advice to use the FSS as exchange format between GeoDMS projects.
 ### Writing FSS:
 
 <pre>
-unit<uint32> place := XML/woonplaats/ParsedXML/bag_LVC_Woonplaats
+unit&lt;uint32&gt; place := XML/woonplaats/ParsedXML/bag_LVC_Woonplaats
 ,   StorageName = "= FSSDir + '/place.fss'"
 {
    attribute&lt;rdc_mm&gt; geom (polygon) := XML/woonplaats/geoBuilder/result;
