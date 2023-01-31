@@ -16,12 +16,12 @@ We therefore advice to use the FSS as exchange format between GeoDMS projects.
 unit<uint32> place := XML/woonplaats/ParsedXML/bag_LVC_Woonplaats
 ,   StorageName = "= FSSDir + '/place.fss'"
 {
-   attribute<rdc_mm> geom (polygon) := XML/woonplaats/geoBuilder/result;
-   attribute<string> id             := bag_LVC_identificatie;
-   attribute<string> name           := bag_LVC_woonplaatsNaam;
+   attribute&lt;rdc_mm&gt; geom (polygon) := XML/woonplaats/geoBuilder/result;
+   attribute&lt;string&gt; id             := bag_LVC_identificatie;
+   attribute&lt;string&gt; name           := bag_LVC_woonplaatsNaam;
    container meta
    {
-      attribute<string> status (..) := bag_LVC_woonplaatsStatus;
+      attribute&lt;string&gt; status (..) := bag_LVC_woonplaatsStatus;
    }
 }
 </pre>
