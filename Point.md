@@ -13,7 +13,7 @@ Vector data if often read from a [[shape|ESRI Shapefile]] file, but x and y [[at
 attributes from other data sources and combined with a point function to a feature attribute, as in the next example.
 
 <pre>
-unit<uint32> residence
+unit&lt;uint32&gt; residence
 :   StorageName = "=System/DbName"
 ,   SqlString   = "SELECT * FROM Residences ORDER BY id"
 {
