@@ -46,27 +46,27 @@ attribute&lt;meter&gt; distOD (ADomain) := value(<B>dist(</B>destination, origin
 
 If you want to calculate the distance to the nearest point between to different domain, the following example script can be used.
 
-```
-unit<uint32> from_domain := plannen 
+<pre>
+unit&lt;uint32&gt; from_domain := plannen 
 {
-	attribute<rdc_meter>        geometry       := plannen/geometry;
-	attribute<to_domain>        to_rel         := connect(to_domain/geometry, from_domain/geometry);
+   attribute&lt;rdc_meter&gt;        geometry       := plannen/geometry;
+   attribute&lt;to_domain&gt;        to_rel         := connect(to_domain/geometry, from_domain/geometry);
 
-	attribute<float32>          from_x         := PointCol(to_domain/geometry)[to_rel];
-	attribute<float32>          from_y         := PointRow(to_domain/geometry)[to_rel];
-	attribute<float32>          target_x       := PointCol(from_domain/geometry);
-	attribute<float32>          target_y       := PointRow(from_domain/geometry);
+   attribute&lt;float32&gt;          from_x         := PointCol(to_domain/geometry)[to_rel];
+   attribute&lt;float32&gt;          from_y         := PointRow(to_domain/geometry)[to_rel];
+   attribute&lt;float32&gt;          target_x       := PointCol(from_domain/geometry);
+   attribute&lt;float32&gt;          target_y       := PointRow(from_domain/geometry);
 	
-	attribute<float32>          delta_x        := abs(from_x - target_x)^2f;
-	attribute<float32>          delta_y        := abs(from_y - target_y)^2f;
+   attribute&lt;float32&gt;          delta_x        := abs(from_x - target_x)^2f;
+   attribute&lt;float32&gt;          delta_y        := abs(from_y - target_y)^2f;
 
-	attribute<meter>            dist           := sqrt(delta_x + delta_y)[meter];
+   attribute&lt;meter&gt;            dist           := sqrt(delta_x + delta_y)[meter];
 }
 
-unit<uint32> to_domain   := Buurt2020 
+unit&lt;uint32&gt; to_domain   := Buurt2020 
 {
-	attribute<rdc_meter>        geometry       := Buurt2020/geometry;
-	attribute<float32>          x              := PointCol(geometry);
-	attribute<float32>          y              := PointRow(geometry);
+   attribute&lt;rdc_meter&gt;        geometry       := Buurt2020/geometry;
+   attribute&lt;float32&gt;          x              := PointCol(geometry);
+   attribute&lt;float32&gt;          y              := PointRow(geometry);
 }
-```
+</pre>
