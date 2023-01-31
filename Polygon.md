@@ -28,7 +28,7 @@ container administrative
    ,   DialogData = "ProvinceShapes/prvnr"
    ,   DialogType = "Map"
    {
-      attribute &lt;string&gt; label: 
+      attribute&lt;string&gt; label: 
          ['Abroad','Groningen','Friesland','Drenthe','Overijssel','Gelderland','Utrecht',
           'Noord-Holland','Zuid-Holland','Zeeland','Noord-Brabant','Limburg','Flevoland'];`
    }
