@@ -41,7 +41,7 @@ unit&lt;uint32&gt; ZHCities := <B>select_unit(</B>City/RegionCode == 200<B>)
 </pre>
 
 | City/RegionCode | City/Name |
-|----------------:|----------:|
+|----------------:|-----------|
 | 100             | Amsterdam |
 | 200             | Rotterdam |
 | 300             | Utrecht   |
@@ -53,7 +53,7 @@ unit&lt;uint32&gt; ZHCities := <B>select_unit(</B>City/RegionCode == 200<B>)
 *domain City, nr of rows = 7*
 
 | **ZHCities/name** |
-|------------------:|
+|-------------------|
 | **Rotterdam**     |
 | **Den Haag**      |
 
