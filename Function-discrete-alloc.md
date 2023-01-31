@@ -1,11 +1,4 @@
----
-title: Function:discrete alloc
-permalink: /Function:discrete_alloc/
----
-
-The discrete_alloc [function](Operators_and_functions "wikilink") is
-used to let the GeoDms to [Discrete
-Allocation](Discrete_Allocation "wikilink").
+The discrete_alloc [function](Operators_and_functions "wikilink") is used to let the GeoDms to [Discrete Allocation](Discrete_Allocation "wikilink").
 
 See also: [Discrete_alloc in operators & Functions of the GeoDms
 modellers
