@@ -42,7 +42,7 @@ attribute&lt;meter&gt; distOD (ADomain) := value(<B>dist(</B>destination, origin
 
 - [[sqrdist]]
 
-## dist between points of different domains
+## extra: distance between points of different domains
 
 If you want to calculate the distance to the nearest point between to different domain, the following example script can be used.
 
