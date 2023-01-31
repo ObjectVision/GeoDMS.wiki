@@ -23,7 +23,7 @@ container result
 *example 2:*
 
 <pre>
-unit<uint32> resultdomain := src/Appartment
+unit&lt;uint32&gt; resultdomain := src/Appartment
 {
    attribute&lt;string&gt; Street  := src/Appartment/Street;
    attribute&lt;uint32&gt; Number  := src/Appartment/Number;
