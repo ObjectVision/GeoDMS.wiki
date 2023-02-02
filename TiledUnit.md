@@ -44,7 +44,7 @@ domains.
 unit&lt;uint32&gt; building_untiled: nrofrows = 100000000
 unit&lt;uint32&gt; building := <B>TiledUnit</B>(25000[building])
 {
-   attribute&lt;float32&gt; a_attribute := building_untiled/a_attribute [id(.)[building_untiled]];
+   attribute&lt;float32&gt; a_attribute := union_data(.,building_untiled/a_attribute);
 }
 </pre>
 *result: a tiled/segmented domain of buildings, with tiles of 25000 entries each.*
