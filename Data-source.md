@@ -18,6 +18,6 @@ For spatial data a distinction is made in:
 -   [[Vector data]]: [[point]], [[arc]] or [[polygon]] geometry data for [[one-dimensional domains|one dimensional domain]]
 -   [[Grid data]]: [[attributes|attribute]] for [[two-dimensional domains|two dimensional domain]]
 
-In GDAL this same distinction is used, [[gdal.vect]] is used for vector data, [[gdal.grid]] for grid data.
+In [[GDAL]] this same distinction is used, [[gdal.vect]] is used for vector data, [[gdal.grid]] for grid data.
 
 Non spatial data can be also partly be read with the gdal.vect StorageManager, but also by some other StorageManagers.
