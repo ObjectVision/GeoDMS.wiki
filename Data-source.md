@@ -5,10 +5,7 @@ A typical workflow for a GeoDMS project is to
 
 To read data from and to write data to files/databases, so-called [[StorageManagers|StorageManager]] are used.
  
-## GDAL
 
-Since version 6.045 The GeoDMS includes the [GDAL](https://en.wikipedia.org/wiki/GDAL) library as a [[StorageManager]] collection to read multiple
-(spatial) data formats. To write data to and for some specific read functions, a set of GeoDMS specific StorageManagers can be used.
 
 It is advised to configure source data items in one source data container, these data items can be referred to from any other location in the configuration.
 
