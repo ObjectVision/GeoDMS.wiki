@@ -1,4 +1,4 @@
-A normal workflow for a GeoDMS project is to
+A typical workflow for a GeoDMS project is to
 - [[read data]] from a set of sourcefiles/databases
 - calculate results in memory, using [arrays](https://en.wikipedia.org/wiki/Array_data_structure)
 - view results and or [[write data]] to files/databases.
