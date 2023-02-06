@@ -9,7 +9,7 @@ Requesting data in a view triggers the GeoDMS to update items, as well as the su
 
 ## example
 
-The following example show the configuration of the [[dbf]] StorageManager for reading data form a region.dbf file.  
+The following example show the configuration of the [[dbf]] StorageManager for reading data form a _region.dbf_ file.  
 
 <pre>
 unit&lt;uint32&gt; Table
