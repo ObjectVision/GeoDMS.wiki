@@ -1,4 +1,4 @@
-A StorageManager is part of the GeoDMS software used to read or write data from and to files or geodatabases.
+A StorageManager is part of the GeoDMS software used to read or write data from and to files or databases.
 
 If a StorageManager is configured, data is
 
