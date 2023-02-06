@@ -3,7 +3,7 @@ A StorageManager is part of the GeoDMS software used to read or write data from 
 If a StorageManager is configured, data is
 
 - [[read from|read data]] the storage when requested in a view or calculation.
-- [[written to|write_data]] the storage when a [[data item]] is updated (results of the [[expression]] are calculated).
+- [[written to|write data]] the storage when a [[data item]] is updated (results of the [[expression]] are calculated).
 
 Requesting data in a view triggers the GeoDMS to update items, as well as the submenu items Update Treeitem and Update Subtree in the [[GeoDMS GUI]].
 
