@@ -46,27 +46,18 @@ attribute&lt;meter&gt; distOD (ADomain) := value(<B>dist(</B>destination, origin
 
 If you want to calculate the distance to the nearest point between to different domain, the following example script can be used.
 
-<pre>
-unit&lt;uint32&gt; from_domain := plannen 
+```
+unit<uint32> from_domain  := plan 
 {
-   attribute&lt;rdc_meter&gt; geometry := plannen/geometry;
-   attribute&lt;to_domain&gt; to_rel   := connect(to_domain/geometry, from_domain/geometry);
+   attribute<rdc_meter> geometry      := plan/geometry;
+   attribute<to_domain> to_domain_rel := connect(to_domain/geometry, geometry);
+   attribute<rdc_meter> geometry_to   := to_domain/geometry[to_domain_rel];
 
-   attribute&lt;float32&gt;   from_x   := PointCol(to_domain/geometry)[to_rel];
-   attribute&lt;float32&gt;   from_y   := PointRow(to_domain/geometry)[to_rel];
-   attribute&lt;float32&gt;   target_x := PointCol(from_domain/geometry);
-   attribute&lt;float32&gt;   target_y := PointRow(from_domain/geometry);
-	
-   attribute&lt;float32&gt;   delta_x  := abs(from_x - target_x)^2f;
-   attribute&lt;float32&gt;   delta_y  := abs(from_y - target_y)^2f;
-
-   attribute&lt;meter&gt;     dist     := sqrt(delta_x + delta_y)[meter];
+   attribute<meter> dist              := value(dist(geometry_to, geometry), meter);
 }
 
-unit&lt;uint32&gt; to_domain := buurt2020 
+unit<uint32> to_domain  := city
 {
-   attribute&lt;rdc_meter&gt; geometry := buurt2020/geometry;
-   attribute&lt;float32&gt;   x        := PointCol(geometry);
-   attribute&lt;float32&gt;   y        := PointRow(geometry);
-}
-</pre>
+   attribute<rdc_meter> geometry := city/geometry;
+}  
+```
