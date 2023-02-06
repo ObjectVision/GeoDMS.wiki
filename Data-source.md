@@ -1,10 +1,10 @@
-The GeoDMS calculates with [memory arrays](https://en.wikipedia.org/wiki/Array_data_structure), to:
+A normal workflow for a GeoDMS project is to
+- [[read data]] from a set of sourcefiles/databases
+- calculate results in memory, using [arrays](https://en.wikipedia.org/wiki/Array_data_structure)
+- view results and or [write data]] to files/databases.
 
--   [[read data]] from and
--   [[write data]] to
-
-(external) sources, [[StorageManagers|StorageManager]] are used.
-
+To read data from and to write data to files/databases, so-called [[StorageManagers|StorageManager]] are used.
+ 
 ## GDAL
 
 Since version 6.045 The GeoDMS includes the [GDAL](https://en.wikipedia.org/wiki/GDAL) library as a [[StorageManager]] collection to read multiple
