@@ -18,7 +18,7 @@ In the GeoDMS the following GDAL StorageManagers are in use:
 GDAL provides
 lists of available [raster drivers](https://gdal.org/drivers/raster/) and [vector drivers](https://gdal.org/drivers/vector/). The driver that GDAL uses and the open and read options can be specified by the user or the user can rely on default behavior.
 
-### Driver selection
+### driver selection
 
 As it is possible to read multiple data formats with GDAL, a specific driver needs to be chosen to open a dataset.
 
