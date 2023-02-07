@@ -1,5 +1,3 @@
-## GDAL
-
 Since version 6.045 The GeoDMS includes the [GDAL](https://en.wikipedia.org/wiki/GDAL) library as a [[StorageManager]] collection to read multiple
 (spatial) data formats. 
 
