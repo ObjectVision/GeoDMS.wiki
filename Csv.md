@@ -90,9 +90,9 @@ The following example shows how to write a .csv file with the gdalwrite.vect Sto
 
 <pre>
 unit &lt;uint32&gt; pc6_export := src/pc6
-, StorageName     = "%localDataProjDir%/export_semicolon.csv"
-, <B>StorageType     = "gdalwrite.vect"</B>
-, StorageReadOnly = "false"
+,  StorageName     = "%localDataProjDir%/export_semicolon.csv"
+,  <B>StorageType     = "gdalwrite.vect"</B>
+,  StorageReadOnly = "false"
 {
    attribute&lt;uint32&gt;  IntegerAtt := const(1, .);
    attribute&lt;float32&gt; FloatAtt   := const(1f, .);
@@ -120,9 +120,9 @@ container comma
    attribute&lt;string> GDAL_LayerCreationOptions (optionSet) : <B>["SEPARATOR=COMMA"]</B>;
 
    uni&lt;<uint32> pc6_export := src/pc6
-   , StorageName     = "%localDataProjDir%/export_comma.csv"
-   , StorageType     = "gdalwrite.vect"
-   , StorageReadOnly = "false"
+   ,  StorageName     = "%localDataProjDir%/export_comma.csv"
+   ,  StorageType     = "gdalwrite.vect"
+   ,  StorageReadOnly = "false"
    {
       attribute&lt;uint32&gt;  IntegerAtt := const(1, .);
       attribute&lt;float32&gt; FloatAtt   := const(1f, .);
@@ -138,9 +138,9 @@ container geometry_as_wkt
       <B>["GEOMETRY=AS_WKT", "GEOMETRY_NAME=GEOMETRY", "CREATE_CSVT=YES"]</B>;
 
    unit&lt;uint32&gt; poly := EsriShape/Polygon
-   , StorageName     = "%localDataProjDir%/poly.csv"
-   , StorageType     = "gdalwrite.vect"`
-   , StorageReadOnly = "false"`
+   ,  StorageName     = "%localDataProjDir%/poly.csv"
+   ,  StorageType     = "gdalwrite.vect"`
+   ,  StorageReadOnly = "false"`
    {
       attribute&lt;fpoint&gt; geometry (poly) := EsriShape/Polygon/Geometry;
       attribute&lt;string&gt; label           := EsriShape/Polygon/Label;
