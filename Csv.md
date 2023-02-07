@@ -1,4 +1,6 @@
-A comma-separated values (csv) file stores tabular data (numbers and text) in plain text. It is a common data exchange format that is widely supported.
+A comma-separated values (csv) file stores tabular data (numbers and text) in plain text. 
+
+It is a common data exchange format that is widely supported.
 
 ## read
 
