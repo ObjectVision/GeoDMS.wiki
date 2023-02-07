@@ -13,8 +13,25 @@ In the GeoDMS the following GDAL StorageManagers are in use:
 
 ## formats
 
-GDAL provides
-lists of available [raster drivers](https://gdal.org/drivers/raster/) and [vector drivers](https://gdal.org/drivers/vector/). The driver that GDAL uses and the open and read options can be specified by the user or the user can rely on default behavior.
+GDAL support the following [raster drivers](https://gdal.org/drivers/raster/) and [vector drivers](https://gdal.org/drivers/vector/).
+
+In the following table is described which formats are tested/documented by us. Other formats may also work, but are not (yet) supported.
+
+## Formats
+
+| format                                | read | write |
+|---------------------------------------|------|-------|
+| [[gdal.vect]]                         |      |       |
+| [[csv]]                               | x    | x     |
+| [[dbf]]                               | x    | x     |
+| [[FileGeoDatabase]]                   | x    |       |
+|  GeoJSON                              | x    | x     |
+| [[geopackage]]                        | x    | x     |
+| gml                                   | x    | x     |
+| pbf (OSM)                             | x    |       |
+| [[ESRI shapefile]] (point, arc, poly) | x    | x     |
+| [[gdal.grid]]                         |      |       |
+| [[GeoTiff]]                           | x    | x     |
 
 ### driver selection
 
