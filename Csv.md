@@ -26,7 +26,7 @@ attributes will be string. Use [[conversion functions]] to cast the data to requ
 
 In case a [.csvt](https://gdal.org/drivers/vector/csv.html) file is available, values that match the value types of the data van be directly configured. A .csvt can be written with [[GDAL|GDAL update]], see the write examples.
 
-In earlier GeoDMS versions a _geometry_ attribute was added, usually containing null values. This attribute can be ignored for csv files.
+In earlier GeoDMS versions a _geometry_ attribute was added, usually containing null values. This attribute can be ignored.
 
 Gdal.vect supports comma and semicolon separated csv files.
 
