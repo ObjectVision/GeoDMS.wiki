@@ -40,7 +40,7 @@ Since GeoDMS version 7408, GDAL options (GDAL_Options) can be configured for rea
 
 See: <https://gdal.org/drivers/vector/csv.html?highlight=csv> for a full list of all open options.
 
-<details><summary>Examples on how to use these options:</summary>
+<details><summary>Examples on how to configure read options:</summary>
 
 <pre>
 container noheader
@@ -113,7 +113,7 @@ The resulting file will contain one header line with the name of each attribute.
 
 Since GeoDMS version 7408, GDAL options (GDAL_LayerCreationOptions) can be configured for writing different csv files. See: <https://gdal.org/drivers/vector/csv.html?highlight=csv> for a full list of all creation options.
 
-<details><summary>Examples on how to use these options:</summary>
+<details><summary>Examples on how to configure write options:</summary>
 
 <pre>
 container comma
