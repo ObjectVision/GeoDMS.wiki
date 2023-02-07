@@ -42,29 +42,29 @@ See: <https://gdal.org/drivers/vector/csv.html?highlight=csv> for a full list of
 
 <details><summary>Some examples on how to use these options are presented here:</summary>
 
-```
+<pre>
 container noheader
 {
-   unit<int32>       optionSet := range(uint32, 0, 1);
-   **attribute<string> GDAL_Options (optionSet) : ['HEADERS=NO'];**
+   <B>unit&lt;int32&gt;       optionSet := range(uint32, 0, 1);
+   attribute&lt;string&gt; GDAL_Options (optionSet) : ['HEADERS=NO'];</B>
 
-   unit<uint32> pc6_ignore_header
+   unit&lt;uint32&gt; pc6_ignore_header
    :  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
-   ,  **StorageType     = "gdal.vect"**;
+   ,  StorageType     = "gdal.vect";
    ,  StorageReadOnly = "True";
 }
 
 container emptyvalues
 {
-   unit<int32>      optionSet := range(uint32, 0, 1);
-   **attribute<string> GDAL_Options (optionSet) : ['EMPTY_STRING_AS_NULL=YES'];**
+   <B>unit&lt;int32&gt;      optionSet := range(uint32, 0, 1);
+   attribute&lt;string&gt; GDAL_Options (optionSet) : ['EMPTY_STRING_AS_NULL=YES'];</B>
 
-   unit<int32> pc6_empty_string_as_null
+   unit&lt;int32&gt; pc6_empty_string_as_null
    :  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
-   ,  **StorageType     = "gdal.vect"**;
+   ,  StorageType     = "gdal.vect";
    ,  StorageReadOnly = "True";
 }
-```
+</PRE>
 
 The first example configures a source file in which the header is ignored. The resulting field names will then be: *field_1, field_2.. field_n*.
 
