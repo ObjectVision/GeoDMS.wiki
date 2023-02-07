@@ -17,3 +17,11 @@ In the GeoDMS the following GDAL StorageManagers are in use:
 
 GDAL provides
 lists of available [raster drivers](https://gdal.org/drivers/raster/) and [vector drivers](https://gdal.org/drivers/vector/). The driver that GDAL uses and the open and read options can be specified by the user or the user can rely on default behavior.
+
+### Driver selection
+
+The driver that GDAL uses to open a dataset can be determined in two ways: default behavior and user specified. In the default behavior GDAL tries to open the dataset given by the user by sequentially going over the available drivers. The first driver that successfully manages to open the given dataset is used for further reading. In the user specified way, the user determines the driver as a [[string|String]] [[parameter|Parameter]] called "GDAL_Driver"; if you want to open a dataset specifically with the netCDF driver use:
+
+<pre>
+parameter&lt;string&gt; GDAL_Driver : ['netCDF'];
+</pre>
