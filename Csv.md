@@ -11,7 +11,7 @@ The GeoDMS supports two ways of reading csv files:
 
 ### gdal.vect
 
-The following example shows how to read a .csv file with the gdal.vect StorageManager.
+The following example shows how to read a .csv file with the gdal.vect [[StorageManager]].
 
 #### example
 <pre>
