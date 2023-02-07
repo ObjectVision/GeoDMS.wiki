@@ -1,28 +1,6 @@
 Since version 7.400 GeoDMS uses GDAL 3.
 
-GDAL offers a generic interface to reading/writing data sources to a number of data formats. In the following paragraph is described which formats are tested/documented by us.
-
-Other formats may also work, but are not (yet) supported.
-
-## Formats
-
-| format                                | read | write |
-|---------------------------------------|------|-------|
-| [[gdal.vect]]                         |      |       |
-| [[csv]]                               | x    | x     |
-| [[dbf]]                               | x    | x     |
-| [[FileGeoDatabase]]                   | x    |       |
-|  GeoJSON                              | x    | x     |
-| [[geopackage]]                        | x    | x     |
-| gml                                   | x    | x     |
-| pbf (OSM)                             | x    |       |
-| [[ESRI shapefile]] (point, arc, poly) | x    | x     |
-| [[gdal.grid]]                         |      |       |
-| [[GeoTiff]]                           | x    | x     |
-| bmp                                   | x    | x     |
-| png                                   | x    | x     |
-
-We are aware of the following issues related to these formats:
+We are aware of the following issues related to the following formats:
 
 ## [[gdal.vect]]
 
