@@ -13,7 +13,7 @@ The GeoDMS supports two ways of reading csv files:
 
 ### gdal.vect
 
-The following example shows how to read a .csv file with the gdal.vect [[StorageManager]].
+The following example shows how to read a .csv file with the [[gdal.vect]] [[StorageManager]].
 
 #### example
 <pre>
@@ -86,7 +86,7 @@ The GeoDMS supports two ways of writing csv files:
 
 ### gdalwrite.vect
 
-The following example shows how to write a .csv file with the gdalwrite.vect StorageManager.
+The following example shows how to write a .csv file with the [[gdalwrite.vect]] StorageManager.
 
 #### example
 
