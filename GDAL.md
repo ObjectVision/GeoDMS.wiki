@@ -2,34 +2,24 @@ Since version 6.045 The GeoDMS includes the [GDAL](https://en.wikipedia.org/wiki
 
 Since version 7.400, GeoDMS uses GDAL 3 (regular updates, with [Microsoft's vcpkg package manager](https://vcpkg.io/en/packages.html)). Data can now both be read as well as written to with GDAL.   
 
-## GDAL in the GeoDMS
-
-In the GeoDMS the following GDAL StorageManagers are in use:
-
-- [[gdal.vect]] to read [[vector data]] and non-spatial data
-- [[gdal.grid]] to read [[grid data]]
-- [[gdalwrite.vect]] to write vector data and non-spatial data
-- [[gdalwrite.grid]] to write grid data
-
 ## formats
 
 GDAL support the following [raster drivers](https://gdal.org/drivers/raster/) and [vector drivers](https://gdal.org/drivers/vector/).
 
 In the following table is described which formats are tested/documented by us. Other formats may also work, but are not (yet) supported.
+The second and third column indicates which StorageManager to use for the format.
 
-| format                                | read | write |
-|---------------------------------------|------|-------|
-| [[gdal.vect]]                         |      |       |
-| [[csv]]                               | x    | x     |
-| [[dbf]]                               | x    | x     |
-| [[FileGeoDatabase]]                   | x    |       |
-|  GeoJSON                              | x    | x     |
-| [[geopackage]]                        | x    | x     |
-| gml                                   | x    | x     |
-| pbf (OSM)                             | x    |       |
-| [[ESRI shapefile]] (point, arc, poly) | x    | x     |
-| [[gdal.grid]]                         |      |       |
-| [[GeoTiff]]                           | x    | x     |
+| format                                | read          | write              |
+|---------------------------------------|---------------|--------------------|
+| [[csv]]                               | [[gdal.vect]] | [[gdalwrite.vect]] |
+| [[dbf]]                               | [[gdal.vect]] | [[gdalwrite.vect]] |
+| [[FileGeoDatabase]]                   | [[gdal.vect]] |                    |
+|  GeoJSON                              | [[gdal.vect]] | [[gdalwrite.vect]] |
+| [[geopackage]]                        | [[gdal.vect]] | [[gdalwrite.vect]] |
+| gml                                   | [[gdal.vect]] | [[gdalwrite.vect]] |
+| pbf (OSM)                             | [[gdal.vect]] |                    |
+| [[ESRI shapefile]] (point, arc, poly) | [[gdal.vect]] | [[gdalwrite.vect]] |
+| [[GeoTiff]]                           | [[gdal.grid]] | [[gdalwrite.grid]] |
 
 
 ### driver selection
