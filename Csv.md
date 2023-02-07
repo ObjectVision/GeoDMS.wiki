@@ -4,7 +4,7 @@ A comma-separated values (csv) file stores tabular data (numbers and text) in pl
 
 The GeoDMS supports two ways of reading csv files:
 
-- [[gdal.vect]]: for most csv files, we advice to use gdal.vect to read csv files.
+- gdal.vect: for most csv files, we advice to use gdal.vect to read csv files, see next subparagraph.
 - [[TableChopper|TableChopper (read ascii file)]]: we advice to use the TableChopper to read csv files:
     - If your csv file contains other separators than comma or semicolon, or
     - If your csv is very large (for performance reasons)
@@ -76,7 +76,7 @@ We advice to use different containers for configuring csv files with different o
 
 The GeoDMS supports two ways of writing csv files:
 
-- [[gdalwrite.vect]]: since GeoDMS version 7408, we advice to use the gdalwrite.vect StorageManager to write most csv files.
+- gdalwrite.vect: since GeoDMS version 7408, we advice to use the gdalwrite.vect to write most csv files, see next subparagraph.
 - [[TableComposer|TableComposer (write ascii file)]]: we advice to use the TableComposer to write csv files.
     - If you need more flexibility in the contents of the header line(s) and/or body text, or
     - If you want another separator as semicolon or comma, or 
