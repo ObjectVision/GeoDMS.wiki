@@ -1,4 +1,4 @@
-## Versions
+## history
 
 Since version 6.045 The GeoDMS includes the [GDAL](https://en.wikipedia.org/wiki/GDAL) library as a [[StorageManager]] collection to read multiple (spatial) data formats.
 
@@ -20,7 +20,9 @@ lists of available [raster drivers](https://gdal.org/drivers/raster/) and [vecto
 
 ### Driver selection
 
-The driver that GDAL uses to open a dataset can be determined in two ways: default behavior and user specified. In the default behavior GDAL tries to open the dataset given by the user by sequentially going over the available drivers. The first driver that successfully manages to open the given dataset is used for further reading. In the user specified way, the user determines the driver as a [[string|String]] [[parameter|Parameter]] called "GDAL_Driver"; if you want to open a dataset specifically with the netCDF driver use:
+As it is possible to read multiple data formats with GDAL, a specific driver needs to be chosen to open a dataset.
+
+The default behavior is that GDAL tries to open the dataset based on the the file/database extension. The first driver that successfully manages to open the given dataset is used for further reading. It is possible to overrule this driver, e.g. if you want to open a dataset specifically with the netCDF driver use:
 
 <pre>
 parameter&lt;string&gt; GDAL_Driver : ['netCDF'];
