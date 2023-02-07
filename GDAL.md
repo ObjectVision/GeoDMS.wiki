@@ -17,8 +17,6 @@ GDAL support the following [raster drivers](https://gdal.org/drivers/raster/) an
 
 In the following table is described which formats are tested/documented by us. Other formats may also work, but are not (yet) supported.
 
-## Formats
-
 | format                                | read | write |
 |---------------------------------------|------|-------|
 | [[gdal.vect]]                         |      |       |
@@ -32,6 +30,7 @@ In the following table is described which formats are tested/documented by us. O
 | [[ESRI shapefile]] (point, arc, poly) | x    | x     |
 | [[gdal.grid]]                         |      |       |
 | [[GeoTiff]]                           | x    | x     |
+
 
 ### driver selection
 
