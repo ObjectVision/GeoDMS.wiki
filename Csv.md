@@ -14,12 +14,12 @@ The GeoDMS supports two ways of reading csv files:
 The following example shows how to read a .csv file with the gdal.vect StorageManager.
 
 #### example
-```
-unit<uint32> pc6
-: StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
-, StorageType     = "gdal.vect";
-, StorageReadOnly = "True";
-```
+<pre>
+unit&lt;uint32&gt; pc6
+:  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
+,  <B>StorageType     = "gdal.vect"</B>;
+,  StorageReadOnly = "True";
+</pre>
 
 All [[attributes|attribute]] from the csv files are read. The name is default derived from the first (header) row, the default [[value type]] for all
 attributes will be string. Use [[conversion functions]] to cast the data to requested values units.
@@ -45,8 +45,8 @@ See: <https://gdal.org/drivers/vector/csv.html?highlight=csv> for a full list of
 <pre>
 container noheader
 {
-   <B>unit&lt;int32&gt;       optionSet := range(uint32, 0, 1);
-   attribute&lt;string&gt; GDAL_Options (optionSet) : ['HEADERS=NO'];</B>
+   unit&lt;int32&gt;       optionSet := range(uint32, 0, 1);
+   attribute&lt;string&gt; GDAL_Options (optionSet) : <B>['HEADERS=NO']</B>;
 
    unit&lt;uint32&gt; pc6_ignore_header
    :  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
@@ -56,8 +56,8 @@ container noheader
 
 container emptyvalues
 {
-   <B>unit&lt;int32&gt;      optionSet := range(uint32, 0, 1);
-   attribute&lt;string&gt; GDAL_Options (optionSet) : ['EMPTY_STRING_AS_NULL=YES'];</B>
+   unit&lt;int32&gt;       optionSet := range(uint32, 0, 1);
+   attribute&lt;string&gt; GDAL_Options (optionSet) : <B>['EMPTY_STRING_AS_NULL=YES']</B>;
 
    unit&lt;int32&gt; pc6_empty_string_as_null
    :  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
