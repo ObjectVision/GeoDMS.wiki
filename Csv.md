@@ -14,21 +14,21 @@ The GeoDMS supports two ways of reading csv files:
 The following example shows how to read a .csv file with the gdal.vect StorageManager.
 
 #### example
-<pre>
-unit&lt;uint32&gt; pc6
+```
+unit<uint32> pc6
 : StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
 , StorageType     = "gdal.vect";
 , StorageReadOnly = "True";
-</pre>
+```
 
 All [[attributes|attribute]] from the csv files are read. The name is default derived from the first (header) row, the default [[value type]] for all
 attributes will be string. Use [[conversion functions]] to cast the data to requested values units.
 
 In case a .csvt file is available, values that match the value types of the data van be directly configured. A .csvt can be written with [[GDAL|GDAL update]], with the configuration:
 
-<pre>
-attribute&lt;string&gt; GDAL_LayerCreationOptions (optionSet) : ["CREATE_CSVT=YES"];
-</pre>
+```
+attribute<string> GDAL_LayerCreationOptions (optionSet) : ["CREATE_CSVT=YES"];
+```
 
 In earlier GeoDMS versions a geometry attribute was added, usually containing null values. This attribute can be ignored for csv files.
 
@@ -42,29 +42,29 @@ See: <https://gdal.org/drivers/vector/csv.html?highlight=csv> for a full list of
 
 <details><summary>Some examples on how to use these options are presented here:</summary>
 
-<pre>
+```
 container noheader
 {
-   unit&lt;int32&gt;       optionSet := range(uint32, 0, 1);
-   attribute&lt;string&gt; GDAL_Options (optionSet) : ['HEADERS=NO'];
+   unit<int32>       optionSet := range(uint32, 0, 1);
+   **attribute<string> GDAL_Options (optionSet) : ['HEADERS=NO'];**
 
-   unit&lt;uint32&gt; pc6_ignore_header
+   unit<uint32> pc6_ignore_header
    :  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
-   ,  StorageType     = "gdal.vect";
+   ,  **StorageType     = "gdal.vect"**;
    ,  StorageReadOnly = "True";
 }
 
 container emptyvalues
 {
-   unit&lt;uint32&gt;      optionSet := range(uint32, 0, 1);
-   attribute&lt;string&gt; GDAL_Options (optionSet) : ['EMPTY_STRING_AS_NULL=YES'];
+   unit<int32>      optionSet := range(uint32, 0, 1);
+   **attribute<string> GDAL_Options (optionSet) : ['EMPTY_STRING_AS_NULL=YES'];**
 
-   unit&lt;uint32&gt; pc6_empty_string_as_null
+   unit<int32> pc6_empty_string_as_null
    :  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
-   ,  StorageType     = "gdal.vect";
+   ,  **StorageType     = "gdal.vect"**;
    ,  StorageReadOnly = "True";
 }
-</pre>
+```
 
 The first example configures a source file in which the header is ignored. The resulting field names will then be: *field_1, field_2.. field_n*.
 
