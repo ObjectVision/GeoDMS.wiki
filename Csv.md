@@ -32,7 +32,7 @@ attribute&lt;string&gt; GDAL_LayerCreationOptions (optionSet) : ["CREATE_CSV
 
 In earlier GeoDMS versions a geometry attribute was added, usually containing null values. This attribute can be ignored for csv files.
 
-Data can be read from comma and semicolon separated csv files with the gdal.vect StorageManager.
+Gdal.vect supports comma and semicolon separated csv files.
 
 #### options
 
