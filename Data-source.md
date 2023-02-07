@@ -7,9 +7,9 @@ To read data from and to write data to files/databases, so-called [[StorageManag
  
 
 
-It is advised to configure source data items in one source data container, these data items can be referred to from any other location in the configuration.
+It is advised to configure source [[data items|data item]] in one source data container, these data items can be referred to from any other location in the configuration.
 
-Data can also be explicitly exported with the [[GeoDMS GUI]] to Ascii Grid, Bitmap/Tiff of Ascii Table or Shape File format with the File > Export Primary Data menu options.
+Data can also be explicitly exported with the [[GeoDMS GUI]] with the File > Export Primary Data menu options.
 
 ## vector, grid and non spatial data
 
