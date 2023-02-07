@@ -4,7 +4,7 @@ Since version 7.400, GeoDMS uses GDAL 3 (regular updates, with [Microsoft's vcpk
 
 ## formats
 
-GDAL support the following [raster drivers](https://gdal.org/drivers/raster/) and [vector drivers](https://gdal.org/drivers/vector/).
+GDAL support the following [raster](https://gdal.org/drivers/raster/) and [vector](https://gdal.org/drivers/vector/) drivers.
 
 The following table shows which formats are tested/documented. Other formats may also work, but are not (yet) supported.
 The second and third column indicates which StorageType to use for the format.
