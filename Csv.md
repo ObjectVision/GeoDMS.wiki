@@ -28,7 +28,7 @@ In case a [.csvt](https://gdal.org/drivers/vector/csv.html) file is available, v
 
 In earlier GeoDMS versions a _geometry_ attribute was added, usually containing null values. This attribute can be ignored.
 
-Gdal.vect supports comma and semicolon separated csv files.
+Gdal.vect supports comma and semicolon separated csv files, for reading data no separator has to be configured.
 
 #### options
 
