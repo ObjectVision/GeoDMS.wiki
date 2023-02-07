@@ -95,7 +95,7 @@ The following example shows how to write a .csv file with the gdalwrite.vect Sto
 <pre>
 unit &lt;uint32&gt; pc6_export := src/pc6
 , StorageName     = "%localDataProjDir%/export_semicolon.csv"
-, StorageType     = "gdalwrite.vect"
+, <B>StorageType     = "gdalwrite.vect"</B>
 , StorageReadOnly = "false"
 {
    attribute&lt;uint32&gt;  IntegerAtt := const(1, .);
@@ -119,7 +119,7 @@ Since GeoDMS version 7408, GDAL options (GDAL_LayerCreationOptions) can be confi
 container comma
 {
    unit&lt;uint32> optionSet := range(uint32, 0, 1);
-   attribute&lt;string> GDAL_LayerCreationOptions (optionSet) : ["SEPARATOR=COMMA"];
+   attribute&lt;string> GDAL_LayerCreationOptions (optionSet) : <B>["SEPARATOR=COMMA"]</B>;
 
    uni&lt;<uint32> pc6_export := src/pc6
    , StorageName     = "%localDataProjDir%/export_comma.csv"
@@ -137,7 +137,7 @@ container geometry_as_wkt
 {
    unit&lt;uint32&gt; optionSet := range(uint32, 0, 3);
    attribute&lt;string> GDAL_LayerCreationOptions (optionSet) : 
-      ["GEOMETRY=AS_WKT", "GEOMETRY_NAME=GEOMETRY", "CREATE_CSVT=YES"];
+      <B>["GEOMETRY=AS_WKT", "GEOMETRY_NAME=GEOMETRY", "CREATE_CSVT=YES"]</B>;
 
    unit&lt;uint32&gt; poly := EsriShape/Polygon
    , StorageName     = "%localDataProjDir%/poly.csv"
