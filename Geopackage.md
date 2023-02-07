@@ -2,13 +2,12 @@ A [GeoPackage(GPKG)](https://en.wikipedia.org/wiki/GeoPackage) is an open, non-p
 
 The format has become popular lately and is for instance used for basisregistraties such as the [BRT](https://www.pdok.nl/downloads/-/article/basisregistratie-topografie-brt-topnl).
 
-## GeoDMS
+Geopackages can be read and written to with the GeoDMS, using [[GDAL]]. 
+An example is the snapshot from the [[BAG]] that we make available as geopakacge for the <https://geoparaat.nl> project.
 
-Geopackages can be read and written to with the GeoDMS. An example is the snapshot from the [[BAG]] that we make available as geopakacge for the <https://geoparaat.nl> project.
+Since GeoDMS version 7408, such a geopackage can be made with the GeoDMS software.
 
-Since GeoDMS version 7408, this geopackage is fully made with the GeoDMS software.
-
-## Reading geopackages
+## Read
 
 Since GeoDMS version 7408, the [[gdal.vect]] [[StorageManager]] can be used to read geopackages.
 
@@ -16,7 +15,7 @@ Since GeoDMS version 7408, the [[gdal.vect]] [[StorageManager]] can be used to r
 <pre>
 container snapshot_result
 :  StorageName     = "%LocalDataProjDir%/snapshot_gpkg_20220101.gpkg"
-,  StorageType     = "gdal.vect"
+,  <B>StorageType     = "gdal.vect"</B>
 ,  StorageReadOnly = "True"
 ,  SyncMode        = "allTables",
 ,  DialogData      = "geography/point_rd";
@@ -24,9 +23,10 @@ container snapshot_result
 
 This configures a whole geopackage. All tables become [[domain units|domain unit]] and all attributes are read with default [[value types|Value type]].
 
-The configuration of the [[DialogData]] [[property]] informs the GeoDMS all [[geometry]] items use *geography/point_rd* coordinates.
+The configuration of the [[DialogData]] [[property]] informs the GeoDMS the [[values unit]] for all [[geometry]] items will be: *geography/point_rd*. 
 
-## Writing geopackages
+
+## Write
 
 Since GeoDMS version 7408, the [[gdalwrite.vect]] [[StorageManager]] can be used to write geopackages.
 
@@ -34,7 +34,7 @@ Since GeoDMS version 7408, the [[gdalwrite.vect]] [[StorageManager]] can be used
 <pre>
 container snapshot_result
 :  StorageName     = "%LocalDataProjDir%/snapshot_gpkg_20220101.gpkg"
-,  StorageType     = "gdalwrite.vect"
+,  <B>StorageType     = "gdalwrite.vect"</B>
 ,  StorageReadOnly = "False"
 {
    unit&lt;uint32> ligplaats := selectie/ligplaats
