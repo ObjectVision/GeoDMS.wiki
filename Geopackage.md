@@ -5,8 +5,6 @@ The format has become popular lately and is for instance used for basisregistrat
 Geopackages can be read and written to with the GeoDMS, using [[GDAL]]. 
 An example is the snapshot from the [[BAG]] that we make available as geopakacge for the <https://geoparaat.nl> project.
 
-Since GeoDMS version 7408, such a geopackage can be made with the GeoDMS software.
-
 ## Read
 
 Since GeoDMS version 7408, the [[gdal.vect]] [[StorageManager]] can be used to read geopackages.
