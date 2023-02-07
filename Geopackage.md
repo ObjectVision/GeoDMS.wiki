@@ -1,4 +1,4 @@
-A [GeoPackage(GPKG)](wikipedia:GeoPackage "wikilink") is an open, non-proprietary, platform-independent and standards-based data format for geographic information system implemented as a [SQLite database](wikipedia:SQLite "wikilink") container.
+A [GeoPackage(GPKG)](https://en.wikipedia.org/wiki/GeoPackage) is an open, non-proprietary, platform-independent and standards-based data format for geographic information system implemented as a [SQLite database](wikipedia:SQLite "wikilink") container.
 
 The format has become popular lately and is for instance used for basisregistraties such as the [BRT](https://www.pdok.nl/downloads/-/article/basisregistratie-topografie-brt-topnl).
 
