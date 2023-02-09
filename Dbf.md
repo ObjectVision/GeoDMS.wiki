@@ -8,7 +8,7 @@ The following value types can be used for dbf data:
 - bool for boolean
 - string for string
 
-Other data types can not be read from (e.g. date) or (e.g. all Point Group types) written to dbf storages.
+Other data types can not be read from (e.g. date) or written to (e.g. all Point Group types) dbf storages.
 
 ## read
 The GeoDMS supports two ways of reading dbf files:
