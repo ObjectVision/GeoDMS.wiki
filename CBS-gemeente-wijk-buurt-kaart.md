@@ -5,7 +5,7 @@ In many applications the CBS gemeente/wijk/buurt maps are used to visualise data
 The data can de downloaded from the CBS website, e.g. for the year 2022 from the downloads paragraph of: 
 https://www.cbs.nl/nl-nl/dossier/nederland-regionaal/geografische-data/wijk-en-buurtkaart-2022
 
-After downloading, unzip the files to a folder, e.g. %SourceDataDir%/CBS/2022. 
+After downloading, unzip the files to a folder, e.g. _%SourceDataDir%/CBS/2022_. 
 
 The data is available in [[ESRI Shapefile]] (example 1) and in [[Geopackage]] format (example 2).
 
