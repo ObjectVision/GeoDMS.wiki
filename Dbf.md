@@ -13,7 +13,7 @@ example:
 <pre>
 unit&lt;uint32&gt; table
 : StorageName = "%projDir%/data/DBF.dbf",
-, StorageType = "gdal.vect"
+<B>, StorageType = "gdal.vect"</B>
 {
   attribute&lt;int32&gt;   IntegerAtt;
   attribute&lt;float32&gt; FloatAtt;
@@ -24,7 +24,7 @@ unit&lt;uint32&gt; table
 
 ### dbf storagemanager
 
-Example:
+example:
 <pre>
 unit&lt;uint32&gt; table: StorageName = "%projDir%/data/DBF.dbf",
 {
