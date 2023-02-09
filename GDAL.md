@@ -13,12 +13,12 @@ The second and third column indicates which StorageType to use for the format.
 |---------------------------------------|---------------|--------------------|
 | [[csv]]                               | [[gdal.vect]] | [[gdalwrite.vect]] |
 | [[dbf]]                               | [[gdal.vect]] | [[gdalwrite.vect]] |
-| [[FileGeoDatabase]]                   | [[gdal.vect]] |                    |
-|  GeoJSON                              | [[gdal.vect]] | [[gdalwrite.vect]] |
-| [[geopackage]]                        | [[gdal.vect]] | [[gdalwrite.vect]] |
-| gml                                   | [[gdal.vect]] | [[gdalwrite.vect]] |
-| pbf (OSM)                             | [[gdal.vect]] |                    |
 | [[ESRI shapefile]] (point, arc, poly) | [[gdal.vect]] | [[gdalwrite.vect]] |
+| [[geopackage]]                        | [[gdal.vect]] | [[gdalwrite.vect]] |
+| GeoJSON                               | [[gdal.vect]] | [[gdalwrite.vect]] |
+| gml                                   | [[gdal.vect]] | [[gdalwrite.vect]] |
+| [[FileGeoDatabase]]                   | [[gdal.vect]] |                    |
+| pbf (OSM)                             | [[gdal.vect]] |                    |
 | [[GeoTiff]]                           | [[gdal.grid]] | [[gdalwrite.grid]] |
 
 
