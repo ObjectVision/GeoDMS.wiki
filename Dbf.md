@@ -23,6 +23,7 @@ The following example shows how to read a .dbf file with the [[gdal.vect]] [[Sto
 <pre>
 unit&lt;uint32&gt; table: StorageName = "%projDir%/data/DBF.dbf"
 ,  <B>StorageType = "gdal.vect"</B>
+,  StorageReadOnly = "True";
 {
   attribute&lt;int32&gt;   IntegerAtt;
   attribute&lt;float32&gt; FloatAtt;
@@ -36,6 +37,7 @@ unit&lt;uint32&gt; table: StorageName = "%projDir%/data/DBF.dbf"
 #### example:
 <pre>
 unit&lt;uint32&gt; table: StorageName = "%projDir%/data/DBF.dbf"
+,  StorageReadOnly = "True";
 {
    attribute&lt;int32&gt;    IntegerAtt;
    attribute&lt;float32&gt;  FloatAtt;
