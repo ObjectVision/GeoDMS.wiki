@@ -1,6 +1,28 @@
-DBF files can be read and written with with the gdal.vect & gdalwrite.vect [[StorageManager]] and the DBF StorageManager.
+DBF Files are dbase files, used as part of the [[ESRI shapefile]] or as seperate data file.
 
-## DBF StorageManager
+## read
+The GeoDMS supports two ways of reading dbf files:
+
+- gdal.vect: we advice to use [[gdal.vect]] to read dbf files as it supports [[tile|segmented]] data.
+- DBF StorageManager
+
+## gdal.vect
+The following example shows how to read a .dbf file with the gdal.vect [[StorageManager]].
+
+example:
+<pre>
+unit&lt;uint32&gt; Table
+: StorageName = "%projDir%/data/DBF.dbf",
+, StorageType = "gdal.vect"
+{
+  attribute&lt;int32&gt;   IntegerAtt;
+  attribute&lt;float32&gt; FloatAtt;
+  attribute&lt;bool&gt;    BoolAtt;
+  attribute&lt;string&gt;  StringAtt;
+}
+</pre>
+
+## dbf storagemanager
 
 Example:
 <pre>
@@ -13,7 +35,7 @@ unit&lt;uint32&gt; Table: StorageName = "%projDir%/data/DBF.dbf",
 }
 </pre>
 
-## Gdal.vect StorageManager
+
 
 It is advised to use the gdal.vect StorageManager for reading large DBF files as it supports segmented data.
 
