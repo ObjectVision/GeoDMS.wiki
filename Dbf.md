@@ -1,6 +1,6 @@
 Dbf files are [dBase](https://nl.wikipedia.org/wiki/DBASE) files, used as part of the [[ESRI shapefile]] or as separate data file.
 
-In reading and writing dbf files, the [[value types|value type]] of the [[values units|values unit]] should match with the data types of the attributes in the dbf file.
+In reading and writing dbf files, the [[value types|value type]] of the [[values units|values unit]] of the [[attributes|attribute]] should match with the data types of the attributes in the dbf file.
 
 The following value types can be used for dbf data:
 - (u)int8/16/32/64 for byte, integer and long integer
