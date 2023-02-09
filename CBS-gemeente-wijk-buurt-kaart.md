@@ -9,7 +9,7 @@ After downloading, unzip the files to a folder, e.g. %SourceDataDir%/CBS/2022.
 
 The data is available in [[ESRI Shapefile]] (example 1) and in [[Geopackage]] format (example 2).
 
-## Example 1: Shapefiles
+## example 1: Shapefiles
 
 <pre>
 unit&lt;float32&gt; m             := baseunit('meter', float32);
@@ -42,3 +42,15 @@ container SourceData
       }
    }
 }
+</pre>
+
+## example 2: GeoPackage
+<pre>
+   container CBS_2022_gpkg: StorageName = "%SourceDataDir%/CBS/2022/wijkenbuurten_2022_v1.gpkg"
+   ,  StorageType     = "gdal.vect"
+   ,  StorageReadOnly = "True"
+   ,  SyncMode        = "AllTables"
+   ,  DialogData      = "point_rd";
+</pre>
+
+In this GeoPackage, the gemeente, wijk & buurt data is available. Use the _SyncMode = "AllTables"_ configuration to read all items from the geopackage. The [[DialogData]] [[property]] is used to inform the GeoDMS that all geographic coordinates of the polygons have as [[values unit]] point_rd (rijksdriehoekmeting).  
