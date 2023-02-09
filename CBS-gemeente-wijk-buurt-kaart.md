@@ -9,7 +9,7 @@ After downloading, unzip the files to a folder, e.g. %SourceDataDir%/CBS/2022.
 
 The data is available in [[ESRI Shapefile]] (example 1) and in [[Geopackage]] format (example 2).
 
-## Example 1, Shapefiles
+## Example 1: Shapefiles
 
 <pre>
 unit&lt;float32&gt; m            := baseunit('meter', float32);
