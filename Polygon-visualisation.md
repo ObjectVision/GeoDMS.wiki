@@ -1,5 +1,5 @@
 Available [[visualisation style]] [[subitems|subitem]] for [[polygon]] data: For the outline of the polygon the same styles can be configured as for
-[[arcs|arc]]).
+[[Arc visualisation|Arc visualisation]]).
 
 Available visualisation style subitems for the interior of the polygon:
 
