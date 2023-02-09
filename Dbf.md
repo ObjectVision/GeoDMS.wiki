@@ -11,7 +11,7 @@ The following example shows how to read a .dbf file with the [[gdal.vect]] [[Sto
 
 example:
 <pre>
-unit&lt;uint32&gt; Table
+unit&lt;uint32&gt; table
 : StorageName = "%projDir%/data/DBF.dbf",
 , StorageType = "gdal.vect"
 {
@@ -26,7 +26,7 @@ unit&lt;uint32&gt; Table
 
 Example:
 <pre>
-unit&lt;uint32&gt; Table: StorageName = "%projDir%/data/DBF.dbf",
+unit&lt;uint32&gt; table: StorageName = "%projDir%/data/DBF.dbf",
 {
    attribute&lt;int32&gt;    IntegerAtt;
    attribute&lt;float32&gt;  FloatAtt;
