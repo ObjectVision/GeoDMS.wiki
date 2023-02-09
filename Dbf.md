@@ -48,18 +48,33 @@ unit&lt;uint32&gt; table: StorageName = "%projDir%/data/DBF.dbf"
 
 ## write
 The GeoDMS supports two ways of writing dbf files:
-
 - gdalwrite.vect: we advice to use the gdalwrite.vect StorageManager to write dbf files see the next subparagraph.
 - dbf StorageManager
 
 ### gdal.vect
-The following example shows how to write a .dbf file with the [[gdalwrite.vect]] [[StorageManager]].
+The following example shows how to write a .dbf file with the [[gdalwrite.vect]] StorageManager.
 
 #### example:
 <pre>
 unit &lt;uint32&gt; pc6_export := src/pc6
 ,  StorageName     = "%localDataProjDir%/export_table.dbf"
 ,  <B>StorageType     = "gdalwrite.vect"</B>
+,  StorageReadOnly = "false"
+{
+   attribute&lt;uint32&gt;  IntegerAtt := const(1, .);
+   attribute&lt;float32&gt; FloatAtt   := const(1f, .);
+   attribute&lt;string&gt;  StringAtt  := const('A', .);
+   attribute&lt;bool&gt;    BoolAtt    := const(true, .);
+}
+</pre>
+
+### dbf storagemanager
+The following example shows how to write a .dbf file with the [[gdalwrite.vect]] [[StorageManager]].
+
+#### example:
+<pre>
+unit &lt;uint32&gt; pc6_export := src/pc6
+,  StorageName     = "%localDataProjDir%/export_table.dbf"
 ,  StorageReadOnly = "false"
 {
    attribute&lt;uint32&gt;  IntegerAtt := const(1, .);
