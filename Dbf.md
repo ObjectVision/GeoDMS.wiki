@@ -1,4 +1,4 @@
-Dbf files are dbase files, used as part of the [[ESRI shapefile]] or as seperate data file.
+Dbf files are dbase files, used as part of the [[ESRI shapefile]] or as separate data file.
 
 ## read
 The GeoDMS supports two ways of reading dbf files:
