@@ -1,6 +1,6 @@
 Dbf files are [dBase](https://nl.wikipedia.org/wiki/DBASE) files, used as part of the [[ESRI shapefile]] or as separate data file.
 
-[[Value types|value type]] for dbf storages the value types of the [[values units|values unit]] in the GeoDMS should match with regard to the data types of the attributes in the dbf file.
+In reading and writing dbf files, the [[value types|value type]] of the [[values units|values unit]] should match with the data types of the attributes in the dbf file.
 
 The following value types can be used for dbf data:
 - (u)int8/16/32/64 for byte, integer and long integer
@@ -8,7 +8,7 @@ The following value types can be used for dbf data:
 - bool for boolean
 - string for string
 
-Other data types can not be read from (e.g. date) or written to (e.g. all Point Group types) dbf storages.
+Other data/value types can not be read from (e.g. date) or written to (e.g. all Point Group types) dbf storages.
 
 ## read
 The GeoDMS supports two ways of reading dbf files:
