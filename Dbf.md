@@ -17,7 +17,7 @@ The GeoDMS supports two ways of reading dbf files:
 - dbf StorageManager
 
 ### gdal.vect
-The following example shows how to read a .dbf file with the [[gdal.vect]] [[StorageManager]] .
+The following example shows how to read a .dbf file with the [[gdal.vect]] [[StorageManager]].
 
 example:
 <pre>
@@ -45,3 +45,8 @@ unit&lt;uint32&gt; table: StorageName = "%projDir%/data/DBF.dbf",
 }
 </pre>
 
+## read
+The GeoDMS supports two ways of writing dbf files:
+
+- gdalwrite.vect: we advice to use the gdalwrite.vect StorageManager to write dbf files see the next subparagraph.
+- dbf StorageManager
