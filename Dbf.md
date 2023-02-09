@@ -3,11 +3,11 @@ Dbf files are [dBase](https://nl.wikipedia.org/wiki/DBASE) files, used as part o
 ## read
 The GeoDMS supports two ways of reading dbf files:
 
-- gdal.vect: we advice to use the [[gdal.vect]] [[StorageManager]] to read dbf files as it supports [[tile|segmented]] data.
+- gdal.vect: we advice to use the gdal.vect StorageManager to read dbf files as it supports [[tile|segmented]] data, see the next subparagraph.
 - DBF StorageManager
 
-## gdal.vect
-The following example shows how to read a .dbf file with the gdal.vect [[StorageManager]].
+### gdal.vect
+The following example shows how to read a .dbf file with the [[gdal.vect]] [[StorageManager]] .
 
 example:
 <pre>
@@ -22,7 +22,7 @@ unit&lt;uint32&gt; Table
 }
 </pre>
 
-## dbf storagemanager
+### dbf storagemanager
 
 Example:
 <pre>
