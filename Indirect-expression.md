@@ -22,7 +22,7 @@ An indirect expression is processed in two steps:
 1. First the indirect expression is evaluated to a direct expression. In the example this evaluation results in the expression: _"or(woon_bc, woon_cd,..., agr_kweekerij)"_. Evaluated expressions are visible in the [[GeoDMS GUI]], Detail Page > General > CalculationRule.
 2. The direct expression is calculated.
 
-Indirect expressions are a powerful feature for the configuration of generic modelling logic. But be cautious with the indirect expressions, as they tend to make configurations more difficult to understand.
+Indirect expressions are a powerful feature for the configuration of generic modelling logic. But be cautious with the indirect expressions, as they tend to make configurations more difficult to understand and to debug (see also [[Error-tracking-in-indirect-expressions|Error-tracking-in-indirect-expressions]])
 
 ## use in conditions
 
