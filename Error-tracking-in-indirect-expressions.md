@@ -1,4 +1,4 @@
-If there is an error in evaluating an indirect expression, it is difficult to find what the error is, especially in complex long expressions.
+If there is an error in evaluating an [[indirect expression|indirect expression]], it is difficult to find what the error is, especially in complex long expressions.
 
 For example the following error from evaluating the indirect expression displayed below.
 
