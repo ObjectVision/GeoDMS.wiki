@@ -33,6 +33,7 @@ unit&lt;uint32&gt; table: StorageName = "%projDir%/data/DBF.dbf"
 </pre>
 
 ### dbf storagemanager
+The following example shows how to read a .dbf file with the dbf storagemanager.
 
 #### example:
 <pre>
@@ -69,7 +70,7 @@ unit &lt;uint32&gt; pc6_export := src/pc6
 </pre>
 
 ### dbf storagemanager
-The following example shows how to write a .dbf file with the [[gdalwrite.vect]] [[StorageManager]].
+The following example shows how to write a .dbf file with the dbf storagemanager.
 
 #### example:
 <pre>
