@@ -7,7 +7,7 @@ If a StorageManager is configured, data is
 
 Requesting data in a view triggers the GeoDMS to update items, as well as the submenu items Update Treeitem and Update Subtree in the [[GeoDMS GUI]].
 
-Since 6.045 (read) and 7.408 (write) we use the [[GDALL]] library to read data from and write data to multiple formats, additional to the GeoDMS StorageManagers that are also still useful in specific cases.
+Since 6.045 (read) and 7.408 (write) we use the [[GDAL]] library to read data from and write data to multiple formats, additional to the GeoDMS StorageManagers that are also still useful in specific cases.
 
 ## example
 
