@@ -20,7 +20,7 @@ The GeoDMS supports two ways of reading ESRI Shapefiles:
     - is shorter to configure
     - supports open options 
     - supports segmented data (If the file has more than 50.000 records, [[tiled domain]] with segments of maximum 50.000 entries will be made)
-- shapefile/dbf [[StorageManager]]
+- shapefile/[[dbf]] [[StorageManager]]
 
 ### gdal.vect
 
