@@ -20,7 +20,7 @@ container snapshot_result
 ,  DialogData      = "geography/point_rd";
 </pre>
 
-This configures a whole geopackage. The SyncMode [[property]] indicates all tables are read from the geopackage. All tables become [[domain units|domain unit]] and all attributes are read with a default [[value types]].
+This configures a whole geopackage. The SyncMode [[property]] indicates all tables are read from the geopackage. All tables become [[domain units|domain unit]] and all attributes are read with a default [[value type]].
 
 The configuration of the [[DialogData]] [[property]] informs the GeoDMS the [[values unit]] for all [[geometry]] items will be: *geography/point_rd*. 
 
