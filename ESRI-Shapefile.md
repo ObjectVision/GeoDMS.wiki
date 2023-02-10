@@ -144,7 +144,7 @@ unit&lt;uint32&gt; road
 }
 </pre>
 
-The [[feature attribute]] is written to the .shp file.
+The [[feature attribute]] is written to the .shp file (in the examples _geometry_).
 
 All other attributes (with supported .[[dbf]] [[value types|value type]]) are written to a filename with the same name and a .dbf extension. This applies to both the direct as the indirect [[subitems|Subitem]]. If multiple subitems with a PoinGroup [[value type]] occur, an error is generated. Set the [[DisableStorage]] [[property]] to True for the attributes you do not want to be written to the.dbf file.
 
