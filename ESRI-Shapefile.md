@@ -101,3 +101,91 @@ The feature attribute with the coordinates is configured as subitem of the domai
 
 The difference between the configuration of points, arcs and polygons is the configured [[composition type|composition]].
 </details>
+
+## Write
+
+The GeoDMS supports two ways of writing ESRI Shapefiles:
+
+- gdalwrite.vect: for most shape files, we advice to use gdalwrite.vect (see next subparagraph) to write csv files as it:
+    - is faster
+    - is more generic 
+    - is shorter to configure
+    - supports open options 
+- shapefile/dbf [[StorageManager]]
+
+### gdalwrite.vect
+
+The following example shows how to write an ESRI Shapefile with the [[gdalwrite.vect]] StorageManager.
+
+#### example
+
+<pre>
+unit &lt;uint32&gt; pc6_export := src/pc6
+,  StorageName     = "%localDataProjDir%/export_semicolon.csv"
+,  <B>StorageType     = "gdalwrite.vect"</B>
+,  StorageReadOnly = "false"
+{
+   attribute&lt;uint32&gt;  IntegerAtt := const(1, .);
+   attribute&lt;float32&gt; FloatAtt   := const(1f, .);
+   attribute&lt;string&gt;  StringAtt  := const('A', .);
+   attribute&lt;bool&gt;    BoolAtt    := const(true, .);
+}
+</pre>
+
+Attributes of all value types, except for values types of the point group, are written to a csv file. This applies to both the direct as the indirect [[subitems|Subitem]].
+
+The resulting file will contain one header line with the name of each attribute. By default a semicolon is used as seperator and all attributes will be double quoted.
+
+#### options
+
+[[GDAL Options]] can be configured for writing different csv files. 
+
+See: <https://gdal.org/drivers/vector/csv.html?highlight=csv> for a full list of all creation options.
+
+<details><summary>Examples on how to configure write options:</summary>
+
+<pre>
+container comma
+{
+   unit&lt;uint32> optionSet := range(uint32, 0, 1);
+   attribute&lt;string> GDAL_LayerCreationOptions (optionSet) : <B>["SEPARATOR=COMMA"]</B>;
+
+   uni&lt;<uint32> pc6_export := src/pc6
+   ,  StorageName     = "%localDataProjDir%/export_comma.csv"
+   ,  StorageType     = "gdalwrite.vect"
+   ,  StorageReadOnly = "false"
+   {
+      attribute&lt;uint32&gt;  IntegerAtt := const(1, .);
+      attribute&lt;float32&gt; FloatAtt   := const(1f, .);
+      attribute&lt;string&gt;  StringAtt  := const('A', .);
+      attribute&lt;bool&gt;    BoolAtt    := const(true, .);
+   }
+}
+
+container geometry_as_wkt
+{
+   unit&lt;uint32&gt; optionSet := range(uint32, 0, 3);
+   attribute&lt;string> GDAL_LayerCreationOptions (optionSet) : 
+      <B>["GEOMETRY=AS_WKT", "GEOMETRY_NAME=GEOMETRY", "CREATE_CSVT=YES"]</B>;
+
+   unit&lt;uint32&gt; poly := EsriShape/Polygon
+   ,  StorageName     = "%localDataProjDir%/poly.csv"
+   ,  StorageType     = "gdalwrite.vect"`
+   ,  StorageReadOnly = "false"`
+   {
+      attribute&lt;fpoint&gt; geometry (poly) := EsriShape/Polygon/Geometry;
+      attribute&lt;string&gt; label           := EsriShape/Polygon/Label;
+   }
+}
+</pre>
+
+The first example show how to configure a csv file with a comma as separator.
+
+The second example shows how you can also write a [[vector|Vector]] [[geometry]] to a csv file (point, line and polygon). The data will be written als
+well-known textformat (WKT).
+
+The second option in this examples configures the name in the csv file with the WKT. The third option indicates that a .csvt is also written 
+with exported attribute names.
+
+We advice to use different containers for configuring csv files with different creation options.
+</details>
