@@ -1,4 +1,4 @@
-A feature [[attribute]] is a an attribute referring to a [[geographic|geography]] location. It refers to one or a sequence of coordinates.
+A feature [[attribute]] is a an attribute referring to a [[geographic|geography]] location. It refers to <B>one or a sequence of coordinates</B>.
 
 Feature attributes are in use for [[vector data]], referring to [[point]], [[arc]] or [[polygon]] geometries.
 
