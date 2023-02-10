@@ -54,7 +54,7 @@ unit&lt;fpoint&gt; rdc_meter: Range = "[{0, 300000}, {280000, 625000})";
 parameter&lt;rdc_meter&gt; TopLeftCoord := point(float32(10000), float32(625000), rdc_meter);
 
 parameter&lt;int16&gt; nrofrows := int16(3250);
-parameter&lt;int16&gt; nrofcols  := int16(2700);
+parameter&lt;int16&gt; nrofcols := int16(2700);
 
 unit&lt;spoint&gt; rdc_100m
  :=  range(
