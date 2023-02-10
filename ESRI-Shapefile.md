@@ -1,30 +1,28 @@
-ESRI Shapefile contain [[vector data]] and related attribute data.
+ESRI Shapefile are used to store [[vector data]] and related attribute data.
 
 The ESRI Shapefile format always consists of (at least) three accompanying files, with the extensions:
+- .shp: containing the geographical coordinates([[feature attribute]]).
+- .shx: containing a spatial index.
+- .dbf: containing tabular information describing the shapes. If a logical entity (like countries) consists of multiple shapes, the relation between the shapes and the logical entity is usually stored in this .dbf file.
 
--   shp: containing the geographical information ([[feature attribute]]).
--   shx. containing a spatial index.
--   dbf. containing tabular information describing the shapes. If a logical entity (like countries) consists of multiple shapes, the relation between the shapes and the logical entity is usually stored in this dbf file.
-
-Often also a file with the extension prj is als available, container the [projection](https://en.wikipedia.org/wiki/Map_projection) information.
-This file is at the moment not (yet) used by the GeoDMS (projection information is configured explicitly in the GeoDMS)
+Optionally a .prj file is als available, containing the [projection](https://en.wikipedia.org/wiki/Map_projection) information.
+This file is at the moment not (yet) used by the GeoDMS (projection information is configured explicitly in the GeoDMS).
 
 The GeoDMS supports at the moment (multi)[[point]], [[arc]] and [[polygon]] types ([Shape types](https://en.wikipedia.org/wiki/Shapefile): 1,3, 5 and 8).
 
-## StorageManagers
+## Read
+- gdal.vect: for most shape files, we advice to use gdal.vect to read csv files, see next subparagraph.
+- Shapefile/dbf StorageManager
 
-Shapefiles can be read with the gdal.vect [[StorageManager]] and read and written to with the ShapeFile StorageManager.
+### gdal.vect
+We advise to use the gdal.vect StorageManager for reading Shapefiles as it :
+- is a litte faster
+- is more generic
+- is shorter to configure
+- supports segmented data.
 
-## Gdal.vect StorageManager
-
-It is advised to use the gdal.vect StorageManager for reading Shapefiles as (in comparison to the ShapeFile StorageManager) as it is :
-
--   a litte faster
--   more generic
--   shorter to configure
--   supports segmented data.
-
-### Examples (for point, polygon and arc data)
+### examples 
+<details><summary>Examples on how to configure point, polygon and arc data:</summary>
 
 <pre>
 unit&lt;uint32&gt; location
@@ -52,11 +50,12 @@ unit&lt;uint32&gt; road
 }
 </pre>
 
-
 The shp file is configured as [[StorageName]] for the [[domain unit]].
 
 The dbf and shx files are not configured, but need to be available in the same folder as the shp file. For the domain unit, the DialogType [[property]] is configured to *Map* and the DialogData property to the [[feature attribute]] (*geometry*) to inform the [[GeoDMS GUI]] which features are used to
 visualise [[attributes|attribute]] of this domain unit in a map view.
+
+</details>
 
 The gdal.vect StorageManager supports [[segmented|segment]] data. If the file has more than 50.000 records, the StorageManager results in a
 [[tiled domain]] with segments of maximum 50.000 entries.
