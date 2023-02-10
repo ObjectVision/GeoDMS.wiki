@@ -23,8 +23,7 @@ The GeoDMS supports two ways of reading ESRI Shapefiles:
 
 ### gdal.vect
 
-
-### examples 
+#### examples 
 <details><summary>Examples on how to configure point, polygon and arc data:</summary>
 
 <pre>
@@ -63,6 +62,12 @@ The difference between the configuration of points, arcs and polygons is the con
 Gdal.vect StorageManager supports [[segmented|segment]] data. If the file has more than 50.000 records, [[tiled domain]] with segments of maximum 50.000 entries will be made.
 
 If your dbf file already contains an attribute named geometry, use another attribute name for the data from the .shp file, for instance geom.
+
+#### options
+
+Since GeoDMS version 7408, GDAL options (GDAL_Options) can be configured for reading different ESRI Shapefiles. 
+
+See: <https://gdal.org/drivers/vector/shapefile.html#vector-shapefile> for a full list of all open options.
 
 ## Shapefile StorageManager
 
