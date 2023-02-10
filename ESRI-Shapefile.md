@@ -12,7 +12,7 @@ The GeoDMS supports at the moment (multi)[[point]], [[arc]] and [[polygon]] type
 
 ## Read
 - gdal.vect: for most shape files, we advice to use gdal.vect to read csv files, see next subparagraph.
-- Shapefile/dbf StorageManager
+- shapefile/dbf [[StorageManager]]
 
 ### gdal.vect
 We advise to use the gdal.vect StorageManager for reading Shapefiles as it :
