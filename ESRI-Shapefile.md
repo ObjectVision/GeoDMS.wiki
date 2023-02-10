@@ -181,8 +181,8 @@ unit&lt;uint32> region: StorageName = "<B>%projDir%/data/region.dbf</B>"
 
 unit&lt;uint32&gt; road:  StorageName = "<B>%projDir%/data/road.dbf</B>"
 {
-   attribute&lt;point_rd&gt; geometry (<B>arc</B>):= SourceData/road/geometry, StorageName = "<B>%projDir%/data/road.shp</B>";
-   attribute&lt;string&gt;   name             := SourceData/road/name;
+   attribute&lt;point_rd&gt; geometry (<B>arc</B>) := SourceData/road/geometry, StorageName = "<B>%projDir%/data/road.shp</B>";
+   attribute&lt;string&gt;   name            := SourceData/road/name;
 }
 </pre>
 
