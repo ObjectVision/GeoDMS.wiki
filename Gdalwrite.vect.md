@@ -2,5 +2,6 @@ gdalwrite.vect is the part of [[GDAL]], used to write [[vector data]] and non sp
 
 We test and support (options for) the following formats:
 - [[csv]]
-- [[geopackage]]
 - [[dbf]]
+- [[ESRI Shapefile]]
+- [[geopackage]]
