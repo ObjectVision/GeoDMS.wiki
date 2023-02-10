@@ -11,15 +11,15 @@ This file is at the moment not (yet) used by the GeoDMS (projection information 
 The GeoDMS supports at the moment (multi)[[point]], [[arc]] and [[polygon]] types ([Shape types](https://en.wikipedia.org/wiki/Shapefile): 1,3, 5 and 8).
 
 ## Read
-- gdal.vect: for most shape files, we advice to use gdal.vect to read csv files, see next subparagraph.
+- gdal.vect: for most shape files, we advice to use gdal.vect (see next subparagraph) to read csv files as it:
+    - is faster
+    - is more generic
+    - is shorter to configure
+    - supports segmented data.
 - shapefile/dbf [[StorageManager]]
 
 ### gdal.vect
-We advise to use the gdal.vect StorageManager for reading Shapefiles as it :
-- is a litte faster
-- is more generic
-- is shorter to configure
-- supports segmented data.
+
 
 ### examples 
 <details><summary>Examples on how to configure point, polygon and arc data:</summary>
