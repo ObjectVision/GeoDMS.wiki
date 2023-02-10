@@ -70,7 +70,7 @@ See: <https://gdal.org/drivers/vector/shapefile.html#vector-shapefile> for a ful
 
 ### shapefile/dbf StorageManager
 
-Shapefiles can also still be read from or written to with the GeoDMS specific shapefile/dbf StorageManagers (mainly for backward compatibility).
+Shapefiles can also still be read with the GeoDMS specific shapefile/dbf StorageManagers (mainly for backward compatibility).
 
 #### examples 
 <details><summary>how to configure reading point, polygon and arc data with shapefile/dbf StorageManager:</summary>
@@ -97,7 +97,7 @@ unit&lt;uint32&gt; road:  StorageName = "<B>%projDir%/data/road.dbf</B>"
 
 The dbf file is configured as StorageName of the domain unit. The number of elements is read from this file. 
 
-The feature attribute with the coordinates is configured as subitem of the domain unit. This attribute is read from or written to the explicitly configured .shp file. The .shx file is not configured, the file needs to be available in the same folder as the .shp file.
+The feature attribute with the coordinates is configured as subitem of the domain unit. This attribute is read from the explicitly configured .shp file. The .shx file is not configured, the file needs to be available in the same folder as the .shp file.
 
 The difference between the configuration of points, arcs and polygons is the configured [[composition type|composition]].
 </details>
@@ -148,7 +148,9 @@ The [[feature attribute]] is written to the .shp file (in the examples _geometry
 
 All other attributes (with supported .[[dbf]] [[value types|value type]]) are written to a filename with the same name and a .dbf extension. This applies to both the direct as the indirect [[subitems|Subitem]]. If multiple subitems with a PoinGroup [[value type]] occur, an error is generated. Set the [[DisableStorage]] [[property]] to True for the attributes you do not want to be written to the.dbf file.
 
-A index file is also written together with the .shp file, with the same name but with the .shx extension.  
+A index file is also written together with the .shp file, with the same name but with the .shx extension.
+
+The difference between the configuration of points, arcs and polygons is the configured [[composition type|composition]].
 </details>
 
 #### options
@@ -156,3 +158,40 @@ A index file is also written together with the .shp file, with the same name but
 [[GDAL options]] can be configured for writing different ESRI Shapefiles. 
 
 See: <https://gdal.org/drivers/vector/shapefile.html#vector-shapefile> for a full list of all creation options.
+
+### shapefile/dbf StorageManager
+
+Shapefiles can also still be written with the GeoDMS specific shapefile/dbf StorageManagers (mainly for backward compatibility).
+
+#### examples 
+<details><summary>how to configure writing point, polygon and arc data with shapefile/dbf StorageManager:</summary>
+
+<pre>
+unit&lt;uint32&gt; location := SourceData/Location, StorageName = "<B>%projDir%/data/location.dbf</B>"
+{
+   attribute&lt;point_rd&gt; geometry := SourceData/Location/geometry, StorageName = "<B>%projDir%/data/location.shp</B>";
+   attribute&lt;string&gt;   name     := SourceData/Location/name;
+}
+
+unit&lt;uint32> region: StorageName = "<B>%projDir%/data/region.dbf</B>"
+{
+   attribute&lt;point_rd&gt; region (<B>polygon</B>) := SourceData/region/geometry,  StorageName = "<B>%projDir%/data/region.shp</B>";
+   attribute&lt;string&gt;   name             := SourceData/region/name;
+}
+
+unit&lt;uint32&gt; road:  StorageName = "<B>%projDir%/data/road.dbf</B>"
+{
+   attribute&lt;point_rd&gt; geometry (<B>arc</B>):= SourceData/road/geometry, StorageName = "<B>%projDir%/data/road.shp</B>";
+   attribute&lt;string&gt;   name             := SourceData/road/name;
+}
+</pre>
+
+The dbf file is configured as StorageName of the domain unit. The attributes (with supported .[[dbf]] [[value types|value type]]) are written to the .dbf file with this filename.
+
+The feature attribute is written to the explicitly configured .shp file. 
+
+An index file is also written together with the .shp file, with the same name but with the .shx extension.
+
+The difference between the configuration of points, arcs and polygons is the configured [[composition type|composition]].
+</details>
+
