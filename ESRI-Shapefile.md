@@ -71,26 +71,31 @@ See: <https://gdal.org/drivers/vector/shapefile.html#vector-shapefile> for a ful
 
 ### shapefile/dbf StorageManager
 
-Shapefiles can also be read from or written to with the GeoDMS specific shapefile/dbf StorageManagers.
+Shapefiles can also still be read from or written to with the GeoDMS specific shapefile/dbf StorageManagers (mainly for backward compatibility).
 
 ### examples (for [[point]] and [[polygon]])
 
 <pre>
-unit&lt;uint32&gt; location: StorageName = "%projDir%/data/location.dbf"
+unit&lt;uint32&gt; location: StorageName = "<B>%projDir%/data/location.dbf</B>"
 {
-   attribute&lt;point_rd&gt; location : StorageName = "%projDir%/data/location.shp";
+   attribute&lt;point_rd&gt; geometry: StorageName = "<B>%projDir%/data/location.shp</B>";
    attribute&lt;string&gt;   name;
 }
 
-unit&lt;uint32> region: StorageName = "%projDir%/data/region.dbf"
+unit&lt;uint32> region: StorageName = "<B>%projDir%/data/region.dbf</B>"
 {
-   attribute&lt;point_rd&gt; region (polygon) : StorageName = "%projDir%/data/region.shp";
+   attribute&lt;point_rd&gt; region (<B>polygon</B>): StorageName = "<B>%projDir%/data/region.shp</B>";
+   attribute&lt;string&gt;   name;
+}
+
+unit&lt;uint32&gt; road:  StorageName = "<B>%projDir%/data/road.dbf</B>"
+{
+   attribute&lt;point_rd&gt; geometry (<B>arc</B>): StorageName = "<B>%projDir%/data/road.shp</B>";
    attribute&lt;string&gt;   name;
 }
 </pre>
 
-With this StorageManager the dbf file is configured as StorageName of the domain unit. The number of elements is read from this
-file. As with the gdal.vect StorageManager, the DialogType property is configured to *Map* and The DialogData property to the [[feature
-attribute]].
+The dbf file is configured as StorageName of the domain unit. The number of elements is read from this file. 
 
-The feature attribute with the coordinates is configured as subitem of the domain_unit. This attribute is read from or written to the explicitly configured .shp file. The shx file is not explicitly configured, but the file needs to be available in the same folder as the shp file.
+The feature attribute with the coordinates is configured as subitem of the domain_unit. This attribute is read from or written to the explicitly configured .shp file. The .shx file is not explicitly configured, but the file needs to be available in the same folder as the shp file.
+</details>
