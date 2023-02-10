@@ -19,13 +19,11 @@ unit&lt;uint32&gt; house
 
 In this example the name location is used as feature attribute. As this is not the default name geometry, the configuration with the [[DialogType]] and DialogData properties is necessary.
 
-The [[value type]] of a feature attribute is a value type from the PointGroup.
-
 If the feature attribute is called (G)(g)eometry, the properties: DialogType and DialogData do not have to be configured (since version 7.206).
 
 ## composition type
 
 The [[composition]] type is
 
--   not configured for point data items and
--   _arc_ or _poly(gon)_ for these types.
+- not configured for point data items and
+- _arc_ or _poly(gon)_ for these types.
