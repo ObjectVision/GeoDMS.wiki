@@ -24,7 +24,7 @@ The GeoDMS supports two ways of reading ESRI Shapefiles:
 ### gdal.vect
 
 #### examples 
-<details><summaryhow to configure point, polygon and arc data with gdal.vect:</summary>
+<details><summary>how to configure point, polygon and arc data with gdal.vect:</summary>
 
 <pre>
 unit&lt;uint32&gt; location
