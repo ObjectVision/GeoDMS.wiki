@@ -64,7 +64,7 @@ If your dbf file already contains an attribute named geometry, use another attri
 
 #### options
 
-Since GeoDMS version 7408, GDAL options (GDAL_Options) can be configured for reading different ESRI Shapefiles. 
+[[GDAL options]] can be configured for reading different ESRI Shapefiles. 
 
 See: <https://gdal.org/drivers/vector/shapefile.html#vector-shapefile> for a full list of all open options.
 
