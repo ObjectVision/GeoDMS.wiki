@@ -11,6 +11,9 @@ This file is at the moment not (yet) used by the GeoDMS (projection information 
 The GeoDMS supports at the moment (multi)[[point]], [[arc]] and [[polygon]] types ([Shape types](https://en.wikipedia.org/wiki/Shapefile): 1,3, 5 and 8).
 
 ## Read
+
+The GeoDMS supports two ways of reading ESRI Shapefiles:
+
 - gdal.vect: for most shape files, we advice to use gdal.vect (see next subparagraph) to read csv files as it:
     - is faster
     - is more generic
