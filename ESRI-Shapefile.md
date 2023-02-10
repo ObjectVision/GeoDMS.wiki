@@ -115,7 +115,7 @@ The GeoDMS supports two ways of writing ESRI Shapefiles:
 
 ### gdalwrite.vect
 
-#### examples 
+#### examples
 <details><summary>how to configure writing point, polygon and arc data with gdal.vect:</summary>
 
 <pre>
@@ -159,7 +159,7 @@ The difference between the configuration of points, arcs and polygons is the con
 
 See: <https://gdal.org/drivers/vector/shapefile.html#vector-shapefile> for a full list of all creation options.
 
-<details><summary>Examples on how to configure write options:</summary>
+<details><summary>examples on how to configure a write option:</summary>
 
 <pre>
 container with_index
