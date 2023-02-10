@@ -146,9 +146,9 @@ unit&lt;uint32&gt; road
 
 The [[feature attribute]] is written to the .shp file.
 
-All other attributes (with supported [[value types|value type]]) for a .[[dbf]] file. This applies to both the direct as the indirect [[subitems|Subitem]]. If multiple subitems with a PoinGroup [[value type]] occur, an error is generated. Set the [[DisableStorage]] [[property]] to True for the attributes you do not want to be written to the.dbf file.
+All other attributes (with supported .[[dbf]] [[value types|value type]]) are written to a filename with the same name and a .dbf extension. This applies to both the direct as the indirect [[subitems|Subitem]]. If multiple subitems with a PoinGroup [[value type]] occur, an error is generated. Set the [[DisableStorage]] [[property]] to True for the attributes you do not want to be written to the.dbf file.
 
-A .shx file is written together with the .shp file.
+A index file is also written together with the .shp file, with the same name but with the .shx extension.  
 </details>
 
 #### options
