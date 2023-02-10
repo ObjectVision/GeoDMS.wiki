@@ -116,89 +116,39 @@ The GeoDMS supports two ways of writing ESRI Shapefiles:
 ### gdalwrite.vect
 
 #### examples 
-<details><summary>how to configure reading point, polygon and arc data with gdal.vect:</summary>
+<details><summary>how to configure writing point, polygon and arc data with gdal.vect:</summary>
 
 <pre>
-unit&lt;uint32&gt; location
-:  StorageName = "%projDir%/vectordata/points.shp"
-,  <B>StorageType = "gdal.vect"</B>
+unit&lt;uint32&gt; location := SourceData/location
+,  StorageName = "%LocalalDataProjDir%/export/points.shp"
+,  <B>StorageType = "gdalwrite.vect"</B>
 {
-   attribute&lt;point_rd&gt; geometry;
-   attribute&lt;string&gt;   name;
+   attribute&lt;point_rd&gt; geometry := SourceData/location/geometry;
+   attribute&lt;string&gt;   name     := SourceData/location/name;
 }
 
-unit&lt;uint32&gt; region
+unit&lt;uint32&gt; region := SourceData/region
 :  StorageName = "%projDir%/vectordata/region.shp"
 ,  <B>StorageType = "gdal.vect"</B>
 {
-   attribute&lt;point_rd&gt; geometry (<B>polygon</B>);
-   attribute&lt;string&gt;   name;
+   attribute&lt;point_rd&gt; geometry (<B>polygon</B>) := SourceData/region/geometry;
+   attribute&lt;string&gt;   name                      := SourceData/region/name;
 }
 
 unit&lt;uint32&gt; road
 :  StorageName = "%projDir%/vectordata/road.shp"
 ,  <B>StorageType = "gdal.vect"</B>
 {
-   attribute&lt;point_rd&gt; geometry (<B>arc</B>);
-   attribute&lt;string&gt;   name;
+   attribute&lt;point_rd&gt; geometry (<B>arc</B>):= SourceData/road/geometry;
+   attribute&lt;string&gt;   name                 := SourceData/road/name;
 }
 </pre>
 
-Attributes of all value types, except for values types of the point group, are written to a csv file. This applies to both the direct as the indirect [[subitems|Subitem]].
-
-The resulting file will contain one header line with the name of each attribute. By default a semicolon is used as seperator and all attributes will be double quoted.
+The [[feature attribute]] is written to the .shp file, all other attributes (with supported [[value types|value types]]) are written to the .dbf file. This applies to both the direct as the indirect [[subitems|Subitem]]. If multiple subitems with a PoinGroup [[value type]] occur, an error is generated. Set the [[DisableStorage]] [[property]] to True for the attributes you do not want to be written to the.dbf file.  
 </details>
 
 #### options
 
-[[GDAL Options]] can be configured for writing different csv files. 
+[[GDAL options]] can be configured for reading different ESRI Shapefiles. 
 
-See: <https://gdal.org/drivers/vector/csv.html?highlight=csv> for a full list of all creation options.
-
-<details><summary>Examples on how to configure write options:</summary>
-
-<pre>
-container comma
-{
-   unit&lt;uint32> optionSet := range(uint32, 0, 1);
-   attribute&lt;string> GDAL_LayerCreationOptions (optionSet) : <B>["SEPARATOR=COMMA"]</B>;
-
-   uni&lt;<uint32> pc6_export := src/pc6
-   ,  StorageName     = "%localDataProjDir%/export_comma.csv"
-   ,  StorageType     = "gdalwrite.vect"
-   ,  StorageReadOnly = "false"
-   {
-      attribute&lt;uint32&gt;  IntegerAtt := const(1, .);
-      attribute&lt;float32&gt; FloatAtt   := const(1f, .);
-      attribute&lt;string&gt;  StringAtt  := const('A', .);
-      attribute&lt;bool&gt;    BoolAtt    := const(true, .);
-   }
-}
-
-container geometry_as_wkt
-{
-   unit&lt;uint32&gt; optionSet := range(uint32, 0, 3);
-   attribute&lt;string> GDAL_LayerCreationOptions (optionSet) : 
-      <B>["GEOMETRY=AS_WKT", "GEOMETRY_NAME=GEOMETRY", "CREATE_CSVT=YES"]</B>;
-
-   unit&lt;uint32&gt; poly := EsriShape/Polygon
-   ,  StorageName     = "%localDataProjDir%/poly.csv"
-   ,  StorageType     = "gdalwrite.vect"`
-   ,  StorageReadOnly = "false"`
-   {
-      attribute&lt;fpoint&gt; geometry (poly) := EsriShape/Polygon/Geometry;
-      attribute&lt;string&gt; label           := EsriShape/Polygon/Label;
-   }
-}
-</pre>
-
-The first example show how to configure a csv file with a comma as separator.
-
-The second example shows how you can also write a [[vector|Vector]] [[geometry]] to a csv file (point, line and polygon). The data will be written als
-well-known textformat (WKT).
-
-The second option in this examples configures the name in the csv file with the WKT. The third option indicates that a .csvt is also written 
-with exported attribute names.
-
-We advice to use different containers for configuring csv files with different creation options.
-</details>
+See: <https://gdal.org/drivers/vector/shapefile.html#vector-shapefile> for a full list of all open options.
