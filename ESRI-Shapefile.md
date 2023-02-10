@@ -153,6 +153,6 @@ A index file is also written together with the .shp file, with the same name but
 
 #### options
 
-[[GDAL options]] can be configured for reading different ESRI Shapefiles. 
+[[GDAL options]] can be configured for writing different ESRI Shapefiles. 
 
-See: <https://gdal.org/drivers/vector/shapefile.html#vector-shapefile> for a full list of all open options.
+See: <https://gdal.org/drivers/vector/shapefile.html#vector-shapefile> for a full list of all creation options.
