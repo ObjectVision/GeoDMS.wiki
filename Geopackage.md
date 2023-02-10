@@ -29,8 +29,9 @@ The configuration of the [[DialogData]] [[property]] informs the GeoDMS the [[va
 Since GeoDMS version 7408, [[gdalwrite.vect]] can be used to write geopackages.
 
 #### examples:
-1. single layer:
 <pre>
+1. single layer:
+
 unit&lt;uint32&gt; location := SourceData/location 
 , StorageName     = "%localDataProjDir%/regr_results/test.gpkg"
 , <B>StorageType     = "gdalwrite.vect"</B>
@@ -39,10 +40,9 @@ unit&lt;uint32&gt; location := SourceData/location
    attribute<dpoint> geometry := SourceData/location/geometry;
    attribute<string> name     := SourceData/location/name;
 }
-<pre>
 
 2. multiple layers:
-<pre>
+
 container snapshot_result
 :  StorageName     = "%LocalDataProjDir%/snapshot_gpkg_20220101.gpkg"
 ,  <B>StorageType     = "gdalwrite.vect"</B>
