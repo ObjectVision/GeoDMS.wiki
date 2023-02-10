@@ -8,7 +8,7 @@ Open/read options are configured as [[parameter]] (1 option) or [[attribute]] (1
 
 If configured as attribute the [[domain unit]] is usually named: optionSet.  
 
-The following examples show how to configure the option for a [[csv]] file that a does <B>not</B> contain a header:
+The following examples show how to configure the option for a [[csv]] file that it does <B>not</B> contain a header:
 
 <pre>
 1. parameter&lt;string&gt; GDAL_Options: [ 'HEADERS=NO'];
