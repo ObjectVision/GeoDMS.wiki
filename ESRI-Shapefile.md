@@ -159,7 +159,7 @@ The difference between the configuration of points, arcs and polygons is the con
 
 See: <https://gdal.org/drivers/vector/shapefile.html#vector-shapefile> for a full list of all creation options.
 
-<details><summary>examples on how to configure a write option:</summary>
+<details><summary>example on how to configure a write option:</summary>
 
 <pre>
 container with_index
