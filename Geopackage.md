@@ -4,7 +4,7 @@ The format has become popular lately and is for instance used for basisregistrat
 
 Geopackages can be read and written to with the GeoDMS, an example is the snapshot from the [[BAG]] that we make available as geopakacge for the <https://geoparaat.nl> project.
 
-See https://gdal.org/drivers/vector/gpkg.html#vector-gpkg for a full list of all open and creation options.
+See https://gdal.org/drivers/vector/gpkg.html#vector-gpkg for a full list of all open and creation [[GDAL options]].
 
 ## Read
 
