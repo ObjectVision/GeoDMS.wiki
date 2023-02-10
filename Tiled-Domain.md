@@ -6,11 +6,11 @@ A tiled domain can be configured with the [[TiledUnit]] function.
 
 Domain units with [[value types|value type]] of more that **2** bytes can be tiled, so:
 
--   all Points Type value types: [[spoint]], [[ipoint]], [[wpoint]], [[upoint]]
--   [[uint32]]
--   [[int32]]
--   [[uint64]]
--   [[int64]]
+- all Points Type value types: [[spoint]], [[ipoint]], [[wpoint]], [[upoint]]
+- [[uint32]]
+- [[int32]]
+- [[uint64]]
+- [[int64]]
 
 thus not (u)int16, (u)int8, nor [[uint4]], [[uint2]] or [[bool]] can be tiled.
 
