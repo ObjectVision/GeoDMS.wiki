@@ -167,19 +167,19 @@ Shapefiles can also still be written with the GeoDMS specific shapefile/dbf Stor
 <details><summary>how to configure writing point, polygon and arc data with shapefile/dbf StorageManager:</summary>
 
 <pre>
-unit&lt;uint32&gt; location := SourceData/Location, StorageName = "<B>%projDir%/data/location.dbf</B>"
+unit&lt;uint32&gt; location := SourceData/location, StorageName = "<B>%projDir%/data/location.dbf</B>"
 {
    attribute&lt;point_rd&gt; geometry := SourceData/Location/geometry, StorageName = "<B>%projDir%/data/location.shp</B>";
    attribute&lt;string&gt;   name     := SourceData/Location/name;
 }
 
-unit&lt;uint32> region: StorageName = "<B>%projDir%/data/region.dbf</B>"
+unit&lt;uint32> region := SourceData/region, StorageName = "<B>%projDir%/data/region.dbf</B>"
 {
    attribute&lt;point_rd&gt; region (<B>polygon</B>) := SourceData/region/geometry,  StorageName = "<B>%projDir%/data/region.shp</B>";
    attribute&lt;string&gt;   name             := SourceData/region/name;
 }
 
-unit&lt;uint32&gt; road:  StorageName = "<B>%projDir%/data/road.dbf</B>"
+unit&lt;uint32&gt; road := SourceData/road,  StorageName = "<B>%projDir%/data/road.dbf</B>"
 {
    attribute&lt;point_rd&gt; geometry (<B>arc</B>) := SourceData/road/geometry, StorageName = "<B>%projDir%/data/road.shp</B>";
    attribute&lt;string&gt;   name           := SourceData/road/name;
