@@ -30,7 +30,7 @@ Since GeoDMS version 7408, [[gdalwrite.vect]] can be used to write geopackages.
 
 #### examples:
 <pre>
-1. single layer:
+<I>1. single layer:</I>
 
 unit&lt;uint32&gt; location := SourceData/location 
 , StorageName     = "%localDataProjDir%/regr_results/test.gpkg"
@@ -41,7 +41,7 @@ unit&lt;uint32&gt; location := SourceData/location
    attribute<string> name     := SourceData/location/name;
 }
 
-2. multiple layers:
+<I>2. multiple layers:</I>
 
 container snapshot_result
 :  StorageName     = "%LocalDataProjDir%/snapshot_gpkg_20220101.gpkg"
