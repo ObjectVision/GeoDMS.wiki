@@ -1,6 +1,6 @@
 ## default
 
-By default the orientation of point items in the GeoDMS [[Geometric_functions]] is Y, X (column/row). This originates from the fact that the GeoDMS was developed to calculate mainly with [[grid data]], in which the orientation is usually colum / row.
+By default the orientation of point items in the GeoDMS [[Geometric functions]] is Y, X (column/row). This originates from the fact that the GeoDMS was developed to calculate mainly with [[grid data]], in which the orientation is usually colum / row.
 
 ## setting
 
