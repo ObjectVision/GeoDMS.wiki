@@ -5,7 +5,8 @@ An important distinction is made between open/read options for reading data with
 ## open/read options
 
 Open/read options are configured as [[parameter]] (1 option) or [[attribute]] (1 or more options) with as [[tree item name]]: _GDAL_Options_.  
-If configured as attribute the [[domain unit]] will be named e.g. optionSet.  
+
+If configured as attribute the [[domain unit]] is usually named: optionSet.  
 
 The following examples show how to configure the option for a [[csv]] file that a does <B>not</B> contain a header:
 
