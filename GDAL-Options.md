@@ -1,4 +1,5 @@
-Each [[GDAL]] driver has a set of specific options to modify the behavior of the driver. 
+Each [[GDAL]] driver has a set of specific options to modify the behavior of the driver. Since version 7.408 these options can be configured in the GeoDMS.
+
 Consult the [vector drivers](https://gdal.org/drivers/vector) and/or [raster drivers](https://gdal.org/drivers/raster/) specification of the driver to see what options are supported.
 
 An important distinction is made between open/read options for reading data with GDAL and creations options for writing data with GDAL.
