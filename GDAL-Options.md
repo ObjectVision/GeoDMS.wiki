@@ -8,7 +8,7 @@ Open/read options are configured as [[parameter]] (1 option) or [[attribute]] (1
 
 If configured as attribute the [[domain unit]] is usually named: optionSet.  
 
-The following examples show how to configure the option for a [[csv]] file that it does <B>not</B> contain a header:
+The following examples show how to configure the option for reading a [[csv]] file without a header:
 
 <pre>
 1. parameter&lt;string&gt; GDAL_Options: [ 'HEADERS=NO'];
@@ -17,10 +17,26 @@ The following examples show how to configure the option for a [[csv]] file that 
    attribute&lt;string&gt; GDAL_Options (optionSet) : [ 'HEADERS=NO'];
 </pre>
 
-GDAL_Options can be combined, e.g. example the configuration of a geoTiff with LZW compression, predictor level 2 and multithreading, the configuration looks as follows:
+## create/write options
 
-```
-unit<uint32> optionSet := range(uint32, 0, 3);
-attribute<string> GDAL_Options (optionSet): ['NUM_THREADS=ALL_CPUS', 'COMPRESS=LZW', 'PREDICTOR=2'];
-```
+Create/write options are configured as [[parameter]] (1 option) or [[attribute]] (1 or more options) with as [[tree item name]]: _GDAL_LayerCreationOptions_.  
 
+If configured as attribute the [[domain unit]] is usually named: optionSet.  
+
+The following examples show how to configure the option for writing a [[csv]] file with a comma as separator:
+
+<pre>
+1. parameter&lt;string&gt; _GDAL_LayerCreationOptions_: [ 'SEPARATOR=COMMA'];
+
+2. unit&lt;uint32&gt; optionSet := range(uint32, 0, 1);
+   attribute&lt;string&gt; _GDAL_LayerCreationOptions_ (optionSet) : [ 'SEPARATOR=COMMA'];
+</pre>
+
+
+## combining options
+Options can be combined, for multiple options always use an [[attribute]]. The following example shows the configuration of reading a geoTiff with LZW compression, predictor level 2 and multithreading:
+
+<pre>
+unit&lt;uint32&gt; optionSet := range(uint32, 0, 3);
+attribute&lt;string&gt; GDAL_Options (optionSet): ['NUM_THREADS=ALL_CPUS', 'COMPRESS=LZW', 'PREDICTOR=2'];
+</pre>
