@@ -13,10 +13,10 @@ Open/read options are configured with [[tree item name]]: _GDAL_Options_.
 The following examples show how to configure the option for reading a [[csv]] file without a header:
 
 <pre>
-1. parameter&lt;string&gt; GDAL_Options: [ 'HEADERS=NO'];
+1. parameter&lt;string&gt; <B>GDAL_Options</B>: [ 'HEADERS=NO'];
 
 2. unit&lt;uint32&gt; optionSet := range(uint32, 0, 1);
-   attribute&lt;string&gt; GDAL_Options (optionSet) : [ 'HEADERS=NO'];
+   attribute&lt;string&gt; <B>GDAL_Options</B> (optionSet) : [ 'HEADERS=NO'];
 </pre>
 
 ## create/write options
@@ -26,10 +26,10 @@ Create/write options are configured with [[tree item name]]: _GDAL_LayerCreation
 The following examples show how to configure the option for writing a [[csv]] file with a comma as separator:
 
 <pre>
-1. parameter&lt;string&gt; _GDAL_LayerCreationOptions_: [ 'SEPARATOR=COMMA'];
+1. parameter&lt;string&gt; <B>GDAL_LayerCreationOptions</B>: [ 'SEPARATOR=COMMA'];
 
 2. unit&lt;uint32&gt; optionSet := range(uint32, 0, 1);
-   attribute&lt;string&gt; _GDAL_LayerCreationOptions_ (optionSet) : [ 'SEPARATOR=COMMA'];
+   attribute&lt;string&gt; <B>GDAL_LayerCreationOptions</B> (optionSet) : [ 'SEPARATOR=COMMA'];
 </pre>
 
 
