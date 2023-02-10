@@ -25,7 +25,7 @@ The GeoDMS supports two ways of reading ESRI Shapefiles:
 ### gdal.vect
 
 #### examples 
-<details><summary>how to configure point, polygon and arc data with gdal.vect:</summary>
+<details><summary>how to configure reading point, polygon and arc data with gdal.vect:</summary>
 
 <pre>
 unit&lt;uint32&gt; location
@@ -73,7 +73,7 @@ See: <https://gdal.org/drivers/vector/shapefile.html#vector-shapefile> for a ful
 Shapefiles can also still be read from or written to with the GeoDMS specific shapefile/dbf StorageManagers (mainly for backward compatibility).
 
 #### examples 
-<details><summary>how to configure point, polygon and arc data with shapefile/dbf StorageManager:</summary>
+<details><summary>how to configure reading point, polygon and arc data with shapefile/dbf StorageManager:</summary>
 
 <pre>
 unit&lt;uint32&gt; location: StorageName = "<B>%projDir%/data/location.dbf</B>"
