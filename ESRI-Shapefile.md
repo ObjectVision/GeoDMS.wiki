@@ -106,7 +106,7 @@ The difference between the configuration of points, arcs and polygons is the con
 
 The GeoDMS supports two ways of writing ESRI Shapefiles:
 
-- gdalwrite.vect: for most shape files, we advice to use gdalwrite.vect (see next subparagraph) to write csv files as it:
+- gdalwrite.vect: for most shape files, we advice to use [[gdalwrite.vect]] (see next subparagraph) to write csv files as it:
     - is faster
     - is more generic 
     - is shorter to configure
@@ -115,26 +115,39 @@ The GeoDMS supports two ways of writing ESRI Shapefiles:
 
 ### gdalwrite.vect
 
-The following example shows how to write an ESRI Shapefile with the [[gdalwrite.vect]] StorageManager.
-
-#### example
+#### examples 
+<details><summary>how to configure reading point, polygon and arc data with gdal.vect:</summary>
 
 <pre>
-unit &lt;uint32&gt; pc6_export := src/pc6
-,  StorageName     = "%localDataProjDir%/export_semicolon.csv"
-,  <B>StorageType     = "gdalwrite.vect"</B>
-,  StorageReadOnly = "false"
+unit&lt;uint32&gt; location
+:  StorageName = "%projDir%/vectordata/points.shp"
+,  <B>StorageType = "gdal.vect"</B>
 {
-   attribute&lt;uint32&gt;  IntegerAtt := const(1, .);
-   attribute&lt;float32&gt; FloatAtt   := const(1f, .);
-   attribute&lt;string&gt;  StringAtt  := const('A', .);
-   attribute&lt;bool&gt;    BoolAtt    := const(true, .);
+   attribute&lt;point_rd&gt; geometry;
+   attribute&lt;string&gt;   name;
+}
+
+unit&lt;uint32&gt; region
+:  StorageName = "%projDir%/vectordata/region.shp"
+,  <B>StorageType = "gdal.vect"</B>
+{
+   attribute&lt;point_rd&gt; geometry (<B>polygon</B>);
+   attribute&lt;string&gt;   name;
+}
+
+unit&lt;uint32&gt; road
+:  StorageName = "%projDir%/vectordata/road.shp"
+,  <B>StorageType = "gdal.vect"</B>
+{
+   attribute&lt;point_rd&gt; geometry (<B>arc</B>);
+   attribute&lt;string&gt;   name;
 }
 </pre>
 
 Attributes of all value types, except for values types of the point group, are written to a csv file. This applies to both the direct as the indirect [[subitems|Subitem]].
 
 The resulting file will contain one header line with the name of each attribute. By default a semicolon is used as seperator and all attributes will be double quoted.
+</details>
 
 #### options
 
