@@ -29,39 +29,38 @@ The GeoDMS supports two ways of reading ESRI Shapefiles:
 
 <pre>
 unit&lt;uint32&gt; location
-:   StorageName = "%projDir%/vectordata/points.shp"
-,   StorageType = "gdal.vect"
+:  StorageName = "%projDir%/vectordata/points.shp"
+,  <B>StorageType = "gdal.vect"</B>
 {
    attribute&lt;point_rd&gt; geometry;
    attribute&lt;string&gt;   name;
 }
 
 unit&lt;uint32&gt; region
-:  StorageName = "%projDir%/vectordata/region.shp"
-,  StorageType = "gdal.vect"
+:  StorageName = "%projDir%/vectordata/region.shp"
+,  <B>StorageType = "gdal.vect"</B>
 {
-   attribute&lt;point_rd&gt; geometry (polygon);
+   attribute&lt;point_rd&gt; geometry (<B>polygon</B>);
    attribute&lt;string&gt;   name;
 }
 
 unit&lt;uint32&gt; road
 :  StorageName = "%projDir%/vectordata/road.shp"
-,  StorageType = "gdal.vect"
+,  <B>StorageType = "gdal.vect"</B>
 {
-   attribute&lt;point_rd&gt; geometry (arc);
+   attribute&lt;point_rd&gt; geometry (<B>arc</B>);
    attribute&lt;string&gt;   name;
 }
 </pre>
 
-The shp file is configured as [[StorageName]] for the [[domain unit]].
+The .shp file is configured as [[StorageName]] for the [[domain unit]].
 
-The dbf and shx files are not configured, but need to be available in the same folder as the shp file. For the domain unit, the DialogType [[property]] is configured to *Map* and the DialogData property to the [[feature attribute]] (*geometry*) to inform the [[GeoDMS GUI]] which features are used to
-visualise [[attributes|attribute]] of this domain unit in a map view.
+The .dbf and .shx files are not explicitly configured, but need to be available in the same folder as the .shp file. 
 
+The difference between the configuration of points, arcs and polygons is the configured [[composition type|composition]].
 </details>
 
-The gdal.vect StorageManager supports [[segmented|segment]] data. If the file has more than 50.000 records, the StorageManager results in a
-[[tiled domain]] with segments of maximum 50.000 entries.
+Gdal.vect StorageManager supports [[segmented|segment]] data. If the file has more than 50.000 records, [[tiled domain]] with segments of maximum 50.000 entries will be made.
 
 If your dbf file already contains an attribute named geometry, use another attribute name for the data from the .shp file, for instance geom.
 
