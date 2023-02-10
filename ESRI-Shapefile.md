@@ -99,4 +99,6 @@ unit&lt;uint32&gt; road:  StorageName = "<B>%projDir%/data/road.dbf</B>"
 The dbf file is configured as StorageName of the domain unit. The number of elements is read from this file. 
 
 The feature attribute with the coordinates is configured as subitem of the domain_unit. This attribute is read from or written to the explicitly configured .shp file. The .shx file is not explicitly configured, but the file needs to be available in the same folder as the shp file.
+
+The difference between the configuration of points, arcs and polygons is the configured [[composition type|composition]].
 </details>
