@@ -69,9 +69,9 @@ Since GeoDMS version 7408, GDAL options (GDAL_Options) can be configured for rea
 
 See: <https://gdal.org/drivers/vector/shapefile.html#vector-shapefile> for a full list of all open options.
 
-## Shapefile StorageManager
+### shapefile/dbf StorageManager
 
-Shapefiles can also be read from or written to with the GeoDMS specific Shapefile StorageManager. This  StorageManager is only advised for writing data (reading is supported for backward compatibility).
+Shapefiles can also be read from or written to with the GeoDMS specific shapefile/dbf StorageManagers.
 
 ### examples (for [[point]] and [[polygon]])
 
