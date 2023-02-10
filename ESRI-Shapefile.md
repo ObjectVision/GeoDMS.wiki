@@ -111,7 +111,7 @@ The GeoDMS supports two ways of writing ESRI Shapefiles:
     - is more generic 
     - is shorter to configure
     - supports open options 
-- shapefile/dbf [[StorageManager]]
+- shapefile/dbf StorageManager
 
 ### gdalwrite.vect
 
