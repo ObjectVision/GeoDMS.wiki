@@ -26,7 +26,7 @@ The configuration of the [[DialogData]] [[property]] informs the GeoDMS the [[va
 
 ## Write
 
-Since GeoDMS version 7408, the [[gdalwrite.vect]] [[StorageManager]] can be used to write geopackages.
+Since GeoDMS version 7408, [[gdalwrite.vect]] can be used to write geopackages.
 
 #### example:
 <pre>
