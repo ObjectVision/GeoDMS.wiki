@@ -2,13 +2,13 @@ Each [[GDAL]] driver has a set of specific options to modify the behavior of the
 
 Consult the [vector drivers](https://gdal.org/drivers/vector) and/or [raster drivers](https://gdal.org/drivers/raster/) specification of the driver to see what options are supported.
 
+Options are configured as [[parameter]] (1 option) or [[attribute]] (1 or more options). If configured as attribute the [[domain unit]] is usually named: optionSet.   
+
 An important distinction is made between open/read options for reading data with GDAL and creations options for writing data with GDAL.
 
 ## open/read options
 
-Open/read options are configured as [[parameter]] (1 option) or [[attribute]] (1 or more options) with as [[tree item name]]: _GDAL_Options_.  
-
-If configured as attribute the [[domain unit]] is usually named: optionSet.  
+Open/read options are configured with [[tree item name]]: _GDAL_Options_.  
 
 The following examples show how to configure the option for reading a [[csv]] file without a header:
 
@@ -21,9 +21,7 @@ The following examples show how to configure the option for reading a [[csv]] fi
 
 ## create/write options
 
-Create/write options are configured as [[parameter]] (1 option) or [[attribute]] (1 or more options) with as [[tree item name]]: _GDAL_LayerCreationOptions_.  
-
-If configured as attribute the [[domain unit]] is usually named: optionSet.  
+Create/write options are configured with [[tree item name]]: _GDAL_LayerCreationOptions_.  
 
 The following examples show how to configure the option for writing a [[csv]] file with a comma as separator:
 
