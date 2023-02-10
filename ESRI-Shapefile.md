@@ -165,12 +165,14 @@ See: <https://gdal.org/drivers/vector/shapefile.html#vector-shapefile> for a ful
 container with_index
 {
    unit&lt;uint32> optionSet := range(uint32, 0, 1);
-   attribute&lt;string> GDAL_LayerCreationOptions (optionSet) : <B>["SPATIAL_INDEX=YES"]</B>;
+   attribute&lt;string> <B>GDAL_LayerCreationOptions (optionSet) : ["SPATIAL_INDEX=YES"]</B>;
 
-   unit&lt;uint32&gt; location := SourceData/location, StorageName = "<B>%projDir%/data/location.dbf</B>"
+   unit&lt;uint32&gt; location := SourceData/location
+   ,  StorageName = "%LocalalDataProjDir%/export/points.shp"
+   ,  StorageType = "gdalwrite.vect"
    {
-      attribute&lt;point_rd&gt; geometry := SourceData/Location/geometry, StorageName = "<B>%projDir%/data/location.shp</B>";
-      attribute&lt;string&gt;   name     := SourceData/Location/name;
+      attribute&lt;point_rd&gt; geometry := SourceData/location/geometry;
+      attribute&lt;string&gt;   name     := SourceData/location/name;
    }
 }
 </pre> 
