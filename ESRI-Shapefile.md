@@ -18,7 +18,7 @@ The GeoDMS supports two ways of reading ESRI Shapefiles:
     - is faster
     - is more generic
     - is shorter to configure
-    - supports segmented data.
+    - supports segmented data (If the file has more than 50.000 records, [[tiled domain]] with segments of maximum 50.000 entries will be made)
 - shapefile/dbf [[StorageManager]]
 
 ### gdal.vect
@@ -59,7 +59,7 @@ The .dbf and .shx files are not explicitly configured, but need to be available 
 The difference between the configuration of points, arcs and polygons is the configured [[composition type|composition]].
 </details>
 
-Gdal.vect StorageManager supports [[segmented|segment]] data. If the file has more than 50.000 records, [[tiled domain]] with segments of maximum 50.000 entries will be made.
+Gdal.vect StorageManager supports [[segmented|segment]] data. 
 
 If your dbf file already contains an attribute named geometry, use another attribute name for the data from the .shp file, for instance geom.
 
