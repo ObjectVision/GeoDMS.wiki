@@ -20,7 +20,7 @@ container snapshot_result
 ,  DialogData      = "geography/point_rd";
 </pre>
 
-This configures a whole geopackage. The SyncMode [[property]] indicates all tables are read from the geopackage. All tables become [[domain units|domain unit]] and parent items for all attributes. These attributes can be configured explicitly or are read with a default [[value type]].
+This configures a whole geopackage. The SyncMode [[property]] indicates all tables are read from the geopackage. All tables become [[domain units|domain unit]] and [[parent items|parent item]] for all [[attributes|attribute]]. These attributes can be configured explicitly or are read with a default [[value type]].
 
 The configuration of the [[DialogData]] [[property]] informs the GeoDMS the [[values unit]] for all [[geometry]] items will be: *geography/point_rd*. 
 
@@ -76,4 +76,4 @@ This example shows a part of the configuration of a BAG snapshot written to a ge
 
 All domain units configured become tables in the geopackage, and all direct or indirect [[subitems|Subitem]] with the same domain unit are stored as attributes in these tables.
 
-By configuring the [[DisableStorage]] = "True" property for the meta status [[attribute]], the attribute is not written to the geopackage.
+By configuring the [[DisableStorage]] = "True" property for the meta status attribute, the attribute is not written to the geopackage.
