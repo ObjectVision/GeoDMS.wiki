@@ -132,7 +132,7 @@ unit&lt;uint32&gt; region := SourceData/region
 ,  <B>StorageType = "gdal.vect"</B>
 {
    attribute&lt;point_rd&gt; geometry (<B>polygon</B>) := SourceData/region/geometry;
-   attribute&lt;string&gt;   name                      := SourceData/region/name;
+   attribute&lt;string&gt;   name                := SourceData/region/name;
 }
 
 unit&lt;uint32&gt; road
@@ -140,7 +140,7 @@ unit&lt;uint32&gt; road
 ,  <B>StorageType = "gdal.vect"</B>
 {
    attribute&lt;point_rd&gt; geometry (<B>arc</B>):= SourceData/road/geometry;
-   attribute&lt;string&gt;   name                 := SourceData/road/name;
+   attribute&lt;string&gt;   name           := SourceData/road/name;
 }
 </pre>
 
