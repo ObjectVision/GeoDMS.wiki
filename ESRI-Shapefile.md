@@ -16,8 +16,9 @@ The GeoDMS supports two ways of reading ESRI Shapefiles:
 
 - gdal.vect: for most shape files, we advice to use gdal.vect (see next subparagraph) to read csv files as it:
     - is faster
-    - is more generic
+    - is more generic 
     - is shorter to configure
+    - supports open options 
     - supports segmented data (If the file has more than 50.000 records, [[tiled domain]] with segments of maximum 50.000 entries will be made)
 - shapefile/dbf [[StorageManager]]
 
