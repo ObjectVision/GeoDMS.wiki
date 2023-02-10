@@ -1,4 +1,4 @@
-ESRI Shapefile are used to store [[vector data]] and related attribute data.
+ESRI Shapefiles are used to store [[vector data]] and related attribute data.
 
 The ESRI Shapefile format always consists of (at least) three accompanying files, with the extensions:
 - .shp: containing the geographical coordinates([[feature attribute]]).
