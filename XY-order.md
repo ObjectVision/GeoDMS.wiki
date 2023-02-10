@@ -22,7 +22,7 @@ ConfigPointColRow=1
 
 The following two examples show how to configure a geographic [[Grid Domain]], based on the setting for the X,Y order:
 
-**I** (default order of **Y,X**):
+**I** (default order of **Y, X**):
 
 <pre>
 unit&lt;fpoint&gt; rdc_meter: Range = "[{300000, 0}, {625000, 280000})";
