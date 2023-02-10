@@ -1,7 +1,7 @@
 [ESRI Shapefiles](https://en.wikipedia.org/wiki/Shapefile) are used to store [[vector data]] and related [[attribute]] data.
 
 The ESRI Shapefile format always consists of (at least) three accompanying files, with the extensions:
-- .shp: containing the geographical coordinates([[feature attribute]]).
+- .shp: containing the geographical coordinates ([[feature attribute]]).
 - .shx: containing a spatial index.
 - .dbf: containing tabular information describing the shapes. If a logical entity (like countries) consists of multiple shapes, the relation between the shapes and the logical entity is usually stored in this .dbf file.
 
