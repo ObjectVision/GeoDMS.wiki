@@ -23,7 +23,7 @@ If the feature attribute is called (G)(g)eometry, the properties: DialogType and
 
 ## composition type
 
-The [[composition]] type is
-
-- not configured for point data items and
-- _arc_ or _poly(gon)_ for these types.
+The distinction between point, arc or polygon data is made by configuring the [[composition type]]. The [[composition]] type options are:
+- not configured for point coordinates
+- _arc_ for arc coordinates
+- _poly(gon)_ for coordinates
