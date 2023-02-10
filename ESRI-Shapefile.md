@@ -159,6 +159,25 @@ The difference between the configuration of points, arcs and polygons is the con
 
 See: <https://gdal.org/drivers/vector/shapefile.html#vector-shapefile> for a full list of all creation options.
 
+<details><summary>Examples on how to configure write options:</summary>
+
+<pre>
+container with_index
+{
+   unit&lt;uint32> optionSet := range(uint32, 0, 1);
+   attribute&lt;string> GDAL_LayerCreationOptions (optionSet) : <B>["SPATIAL_INDEX=YES"]</B>;
+
+   unit&lt;uint32&gt; location := SourceData/location, StorageName = "<B>%projDir%/data/location.dbf</B>"
+   {
+      attribute&lt;point_rd&gt; geometry := SourceData/Location/geometry, StorageName = "<B>%projDir%/data/location.shp</B>";
+      attribute&lt;string&gt;   name     := SourceData/Location/name;
+   }
+}
+</pre> 
+
+This example shows how to export an ESRI Shapefile with a spatial index file (.qix) extensie.
+</details> 
+
 ### shapefile/dbf StorageManager
 
 Shapefiles can also still be written with the GeoDMS specific shapefile/dbf StorageManagers (mainly for backward compatibility).
