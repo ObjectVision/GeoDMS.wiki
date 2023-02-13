@@ -12,7 +12,7 @@ The GeoDMS supports two ways of reading csv files:
 - tiff StorageManager
 
 ### gdal.grid
-The following example shows how to read a (Geo)Tiff file with the [[gdal.grid]]
+The following example shows how to read a (Geo)Tiff file with [[gdal.grid]].
 
 #### example
 Examples for reading [AHN data](https://www.ahn.nl) from the file 26az2.tiff:
