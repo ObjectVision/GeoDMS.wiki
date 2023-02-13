@@ -1,7 +1,7 @@
-The [pbf](https://gdal.org/drivers/vector/osm.html) format is used for OSM data.
-The GeoDMS supports reading pbf data.
+The [pbf](https://gdal.org/drivers/vector/osm.html) format is used for OSM data. The GeoDMS supports reading pbf data.
 
 See [open options](https://gdal.org/drivers/vector/osm.html#open-options) for a full list of all open [GDAL options] for .pbf data.
+
 ## Read
 
 Since GeoDMS version 7408, [gdal.vect](https://github.com/ObjectVision/GeoDMS/wiki/Gdal.vect) can be used to read geopackages.
@@ -22,7 +22,7 @@ This configures a .pbf file. The SyncMode [property](https://github.com/ObjectVi
 
 #### options
 
-The following examples shows how to configure an open option to allow for in memory filesize of 500MB instead of the default 100MB, following the OSM driver.
+The following example shows how to configure an open option to allow for in memory filesize of 500MB instead of the default 100MB, following the OSM driver.
 
 <pre>
 unit&lt;uint32&gt; optionSet := range(uint32, 0, 1);
