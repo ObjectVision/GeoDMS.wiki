@@ -16,10 +16,10 @@ Together with the [[DialogData]] property, this property defines how data is vis
 -   ***PenStyle***: Defines the style for arc data in the GeoDMS map view.See [[Visualisation Style]] or [[Visualisation Style for Arc visualisation|Arc visualisation]].
 -   ***BrushColor***: Defines the color in rgb values for the interior of polyon data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Polygon visualisation|Polygon visualisation]].
 -   ***HatchStyle***: Defines the style for the interior of polyon data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Polygon visualisation|Polygon visualisation]].
--   ***LabelText***: Defines the labels as strings for point and polygon data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Polygon visualisation|Label visualisation]].
--   ***LabelSize***: Defines the size in pixels for labels in the GeoDMS map view. See [[Visualisation Style]] for labels
--   ***LabelWorldSize***: Defines the worldsize in the coordinate system unit for labels in the GeoDMS map view. See [[Visualisation Style]] for labels
--   ***LabelColor***: Defines the color in rgb values for labels in the GeoDMS map view. See [[Visualisation Style]] for labels
--   ***LabelFont***: Defines the font for labels in the GeoDMS map view. See [[Visualisation Style]] for labels
+-   ***LabelText***: Defines the labels as strings for point and polygon data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Label visualisation|Label visualisation]].
+-   ***LabelSize***: Defines the size in pixels for labels in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Label visualisation|Label visualisation]].
+-   ***LabelWorldSize***: Defines the worldsize in the coordinate system unit for labels in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Label visualisation|Label visualisation]].
+-   ***LabelColor***: Defines the color in rgb values for labels in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Label visualisation|Label visualisation]].
+-   ***LabelFont***: Defines the font for labels in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Label visualisation|Label visualisation]].
 -   ***MinPixSize***: Defines the lower limit of the scale range to visualise a layer. See Scale dependent visualisation
 -   ***MaxPixSize***: Defines the upper limit of the scale range to visualise a layer. See Scale dependent visualisation
