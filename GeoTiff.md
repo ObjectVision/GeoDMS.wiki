@@ -101,7 +101,7 @@ The property DialogType = "BrushColor" is configured for the palette subitem of 
 
 Other palettes (not directly read from the Tiff file) can also be used, e.g. defined explicitly in the GeoDMS configuration.
 
-A## aggregations
+### aggregations
 
 Aggregations can be made from the GeoTiff file by using the [[SqlString]] property.
 
