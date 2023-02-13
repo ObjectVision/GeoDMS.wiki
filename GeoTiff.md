@@ -39,6 +39,12 @@ The _ReadData_ attribute reads a subset of the data for another domain unit, in 
 
 Data read from a GeoTiff is automatically [[tiled|tile]] in the GeoDMS.
 
+#### options
+
+[[GDAL options]] can be configured for reading (Geo)Tiff. 
+
+See: <https://gdal.org/drivers/raster/gtiff.html> for a full list of all open options.
+
 ### Tiff StorageManager
 
 #### example 
