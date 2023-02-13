@@ -41,7 +41,7 @@ Data read from a GeoTiff is automatically [[tiled|tile]] in the GeoDMS.
 
 #### options
 
-[[GDAL options]] can be configured for reading (Geo)Tiff. 
+[[GDAL options]] can be configured for reading (Geo)Tiff files with gdal.grid. 
 
 See: <https://gdal.org/drivers/raster/gtiff.html> for a full list of all open options.
 
