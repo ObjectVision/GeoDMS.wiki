@@ -48,7 +48,9 @@ See: <https://gdal.org/drivers/raster/gtiff.html> for a full list of all open op
 ### tiff StorageManager
 
 #### example 
-The following example shows how to read a (Geo)Tiff file with the Tiff [[StorageManager]]. The (GeoTiff) file is one tile of the [AHN](https://www.ahn.nl), in this case: 26az2.tiff.
+The following example shows how to read a (Geo)Tiff file with the tiff [[StorageManager]].
+
+The (GeoTiff) file is one tile of the [AHN](https://www.ahn.nl), in this case: 26az2.tiff.
 
 <pre>
 unit&lt;spoint&gt; AHNTile
@@ -60,11 +62,13 @@ unit&lt;spoint&gt; AHNTile
 }
 </pre>
 
-The configuration is quite similar to the [[gdal.grid]] variant, only the StorageType does not have to be configured. As [[GDAL]] does not support [[Sub Byte Element]] GeoTiff files, we advice to use the Tiff StorageManager to read boolean, uint2 and uint4 data.  
+The configuration is quite similar to the [[gdal.grid]] variant, only the StorageType does not have to be configured. 
+
+As [[GDAL]] does not support [[Sub Byte Element]] GeoTiff files, we advice to use the Tiff StorageManager to read boolean, uint2 and uint4 data. 
 
 ### TrueColor
 
-Both the gdal.vect and the tiff StorageManager can read TrueColor (Geo)Tiff files. 
+Both the gdal.vect and the tiff StorageManager can read TrueColor (Geo)Tiff files.
 
 The essence of a TrueColor Tiff is that the GridData contains a color value (rgb code) for each grid cell. The GeoDMS supports TrueColor Bitmap/GeoTiff images with 24 bits per pixel (1 byte for red, green and blue values). The [[value type]] for the grid data values in the GeoDMS needs to be: uint32.
 
@@ -72,8 +76,8 @@ The essence of a TrueColor Tiff is that the GridData contains a color value (rgb
 
 <pre>
 unit&lt;spoint&gt; referentie_tiff
-:   StorageName = "%projDir%/data/tif/kaart.tif"
-,   DialogData  = "Geography/point_rd"
+:  StorageName = "%projDir%/data/tif/kaart.tif"
+,  DialogData  = "Geography/point_rd"
 {
    attribute&lt;uint32&gt; GridData: DialogType ="BrushColor";
 }
@@ -83,7 +87,7 @@ The property DialogType = "BrushColor" is configured to inform the GeoDMS the gr
 
 ### palette based
 
-In this variant The (Geo)Tiff GridData contain an index number for each grid cell. These index numbers are related to colors in a palette. The palette is also stored in the GeoTiff file. Based on the number of entries in the palette (related to the number of different colors in the file), the griddata of a palette based GeoTiff is usually configured with value type uint4 (for 16 colors) or uint8 (for a maximum of 255 colors).
+In this variant the GridData [[attribute]] contain index numbers for each grid cell. These index numbers are related to colors in a palette. The palette is also stored in the GeoTiff file. Based on the number of entries in the palette (related to the number of different colors in the file), the griddata of a palette based GeoTiff is usually configured with value type uint4 (for 16 colors) or uint8 (for a maximum of 255 colors).
 
 Palette based can at the moment only be read with the tiff StorageManager.
 
@@ -141,7 +145,7 @@ The GeoDMS supports two ways of writing (Geo)Tiff files:
 - tiff StorageManager
 
 ### gdalwrite.grid
-The following example shows how to write a (Geo)Tiff file with [[gdalwrite.grid]]. 
+The following example shows how to write a (Geo)Tiff file with [[gdalwrite.grid]].
 
 #### example
 <pre>
@@ -152,3 +156,55 @@ unit&lt;spoint&gt; Export_AHNTile := AHNTile
    attribute&lt;float32&gt; GridData := AHNTile/Export_AHNTile;
 }
 </pre>
+
+#### options
+
+[[GDAL options]] can be configured for writing (Geo)Tiff files with gdal.grid.
+
+See: <https://gdal.org/drivers/raster/gtiff.html> for a full list of all creation options.
+
+### tiff StorageManager
+
+The following example shows how to write a (Geo)Tiff file with the tiff.
+
+#### example 
+<pre>
+unit&lt;spoint&gt; AHNTile
+: StorageName = "%LocalDataProjDir%/AHN/26az2.tif" 
+{
+   attribute&lt;float32&gt; GridData:= AHNTile/Export_AHNTile;
+}
+</pre>
+
+In the same way as with reading, the configuration for writing GeoTiff files is quite similar to the [[gdalwrite.grid]] variant, only the StorageType does not have to be configured.
+
+As [[GDAL]] does not support [[Sub Byte Element]] GeoTiff files, we advice to use the Tiff StorageManager to write boolean, uint2 and uint4 data. 
+
+### palette based
+
+In this variant the GridData [[attribute]] contain index numbers for each grid cell. These index numbers are related to colors in a palette. The palette is also stored in the GeoTiff file. Based on the number of entries in the palette (related to the number of different colors in the file), the griddata of a palette based GeoTiff is usually configured with value type uint4 (for 16 colors) or uint8 (for a maximum of 255 colors).
+
+Palette based can at the moment only be written with the tiff StorageManager.
+
+#### example:
+
+<pre>
+unit&lt;uint4&gt; colorindex
+{
+	attribute&lt;units/color&gt; palette := Grid/PaletteData, DialogType = "BrushColor";
+}
+unit&lt;spoint&gt; Read:
+	StorageName     = "%projdir%/data/tiff_pa.tif", 
+	DialogData      = "units/point_rd",
+	StorageReadOnly = "True"
+{
+	attribute&lt;colorindex&gt;  GridData;
+	attribute&lt;units/color&gt; PaletteData (colorindex);
+}
+container Write: StorageName = "%localDataProjDir%/regr_results/tiff_pa.tif", ExplicitSuppliers = "Read"
+{
+	attributee&lt;colorindex&gt; GridData    (Grid)       := Grid/GridData;
+	attribute&lt;units/color&gt; PaletteData (colorindex) := Grid/PaletteData;
+}
+</pre>
+
