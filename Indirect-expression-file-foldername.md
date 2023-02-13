@@ -7,11 +7,13 @@ container indirect_expressions
    parameter&ltstring&gt; folder_direct_expression   :=   isDate2022 ? '20220101' : '20230101';
    parameter&ltstring&gt; folder_indirect_expression := = isDate2022 ? '''20220101''' : '''20230101''';
 
-   unit&ltuint32&gt; bag_pand_direct_expression   : StorageName = "= 'D:/SourceData/BAG20/snapshots/' + folder_direct_expression + '/pand.fss'"
+   unit&ltuint32&gt; bag_pand_direct_expression
+   : StorageName = "= 'D:/SourceData/BAG20/snapshots/' + folder_direct_expression + '/pand.fss'"
    {
       attribute&ltstring&gt; identificatie;
    }
-   unit&ltuint32&gt; bag_pand_indirect_expression : StorageName = "= 'D:/SourceData/BAG20/snapshots/' + folder_indirect_expression + '/pand.fss'"
+   unit&ltuint32&gt; bag_pand_indirect_expression
+   : StorageName = "= 'D:/SourceData/BAG20/snapshots/' + folder_indirect_expression + '/pand.fss'"
    {
       attribute&ltstring&gt; identificatie;
    }
