@@ -12,11 +12,9 @@ The GeoDMS supports two ways of reading csv files:
 - tiff StorageManager
 
 ### gdal.grid
-The following example shows how to read a (Geo)Tiff file with [[gdal.grid]].
+The following example shows how to read a (Geo)Tiff file with [[gdal.grid]]. The (GeoTiff) file is one tile of the [AHN](https://www.ahn.nl), in this case: 26az2.tiff.
 
 #### example
-Examples for reading [AHN data](https://www.ahn.nl) from the file 26az2.tiff:
-
 <pre>
 unit&lt;spoint&gt; AHNTile
 :   StorageName = "%SourceDataDir%/AHN/26az2.tif" 
@@ -39,7 +37,10 @@ The _ReadData_ attribute reads a subset of the data for another domain unit, in 
 
 Data read from a GeoTiff is automatically [[tiled|tile]] in the GeoDMS.
 
-## Tiff StorageManager
+### Tiff StorageManager
+
+#### example 
+The following example shows how to read a (Geo)Tiff file with the Tiff [[StorageManager]]. The (GeoTiff) file is one tile of the [AHN](https://www.ahn.nl), in this case: 26az2.tiff.
 
 <pre>
 unit&lt;spoint&gt; AHNTile
@@ -51,6 +52,7 @@ unit&lt;spoint&gt; AHNTile
 }
 </pre>
 
+The configuration is quite similar to the [[gdal.grid]] variant, only the StorageType does not have to be configured. As [[GDAL]] does not support  [[subbyte]] GeoTiff files, we advice to use the Tiff storageManager to read boolean, uint2 and uint4 data.  
 
 ## tiles
 
