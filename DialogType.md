@@ -14,7 +14,7 @@ Together with the [[DialogData]] property, this property defines how data is vis
 -   ***PenWorldWidth***: Defines the worldwidth in the coordinate system unit for arc data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Arc visualisation|Arc visualisation]].
 -   ***PenColor***: Defines the color in rgb values for arc data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Arc visualisation|Arc visualisation]].
 -   ***PenStyle***: Defines the style for arc data in the GeoDMS map view.See [[Visualisation Style]] or [[Visualisation Style for Arc visualisation|Arc visualisation]].
--   ***BrushColor***: Defines the color in rgb values for the interior of polyon data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Polygon visualisation|Arc Polygon]].
+-   ***BrushColor***: Defines the color in rgb values for the interior of polyon data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Polygon visualisation|Polygon visualisation]].
 -   ***HatchStyle***: Defines the style for the interior of polyon data in the GeoDMS map view. See [[Visualisation Style]] for polygon data
 -   ***LabelText***: Defines the labels as strings for point and polygon data in the GeoDMS map view. See [[Visualisation Style]] for labels
 -   ***LabelSize***: Defines the size in pixels for labels in the GeoDMS map view. See [[Visualisation Style]] for labels
