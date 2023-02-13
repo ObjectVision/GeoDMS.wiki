@@ -1,4 +1,4 @@
-[[Configuration examples]] In_Direct expression file/foldername
+_[[Configuration examples]] In_Direct expression file/foldername_
 
 The following example shows how to configure a direct or [[indirect expression]] to make a foldername, that can be used to read e.g. multiple files from a data source like the BAG. 
 
