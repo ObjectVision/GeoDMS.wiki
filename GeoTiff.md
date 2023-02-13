@@ -4,11 +4,18 @@ The [(Geo)Tiff](https://en.wikipedia.org/wiki/GeoTIFF) format is our advised for
 
 (Geo)Tiff files can be read and written to with the GeoDMS.
 
-To read GeoTiff files we advice to use the gdal.grid [[StorageManager]], except for uint2, uint4 and boolean data. To read data for these [[value types|value type]] or to write data (of any numeric or boolean value type) to GeoTiff files, use the GeoDMS specific Tiff StorageManager.
+## Read
+The GeoDMS supports two ways of reading csv files:
+- gdal.grid: for most (Geo)Tiff files, we advice to use gdal.grid, except for:
+    - uint2, uint4 and boolean data.
+    - palette based (Geo)Tiff files
 
-Examples for reading [AHN data](https://www.ahn.nl) from the file 26az2.tiff :
+### gdal.grid
+The following example shows how to read a (Geo)Tiff file with the [[gdal.grid]]
 
-## Gdal.grid StorageManager
+#### example
+Examples for reading [AHN data](https://www.ahn.nl) from the file 26az2.tiff:
+
 <pre>
 unit&lt;spoint&gt; AHNTile
 :   StorageName = "%SourceDataDir%/AHN/26az2.tif" 
@@ -19,6 +26,17 @@ unit&lt;spoint&gt; AHNTile
    attribute&lt;float32&gt; ReadData (subdomain); 
 }
 </pre>
+
+The primary data is read from the 26az2.tif file. The [[projection]] information can also be read from this file, or from a 26az2.tfw file in the same folder. The DialogData property needs to refer to the [[unit for the coordinate system|how to configure a coordinate system]] (RD, LatLong
+etc) to inform the GeoDMS on how to relate the projection information from the GeoTiff to the coordinate system of the configuration.
+
+The [[geographic grid domain]] AHNTile is implicitly defined by the projection information and the number of rows/columns of the GeoTiff. 
+
+The GridData [[attribute]] has this AHNTile as [[domain unit]] and is read for the whole grid.
+
+The ReadData attribute reads a subset of the data for another domain unit, in the example subdomain. This geographic domain unit needs to be configured and can be used to read for example the AHN data for a building or the land use for a country from a European land use file. If only a (small) selection of a GeoTiff file is needed, using such a ReadData attribute as it is much faster than reading the GridData and making the selection afterwards.
+
+Data read from a GeoTiff is automatically [[tiled|tile]] in the GeoDMS.
 
 ## Tiff StorageManager
 
@@ -32,13 +50,6 @@ unit&lt;spoint&gt; AHNTile
 }
 </pre>
 
-See [[StorageManager]] for a description of the StorageName and StorageType properties.The DialogData property needs to refer to the [[unit for the coordinate system|how to configure a coordinate system]] (RD, LatLong
-etc) to inform the GeoDMS on how to relate the [[projection]] information from the GeoTiff to the base coordinate system of the configuration.
-
-The geographic grid domain AHNTile is implicity defined by the projection information and the number of rows/columns of the GeoTiff and/or accompanying .tfw world file. The GridData [[attribute]] has this AHNTile as 
-[[domain unit]] and is read for the whole grid.
-
-The ReadData attribute is read for another domain unit, in the example subdomain. This geographic domain unit needs to be configured and can be used to read for example the AHN data for a building or the land use for a country from a European land use file. If only a (small) selection of a GeoTiff file is needed, using such a ReadData attribute as it is much faster than reading the GridData and making the selection afterwards.
 
 ## tiles
 
