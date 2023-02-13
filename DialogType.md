@@ -10,11 +10,11 @@ Together with the [[DialogData]] property, this property defines how data is vis
 -   ***SymbolColor***: Defines the color in rgb values for point data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Point visualisation|Point visualisation]].
 -   ***SymbolIndex***: Defines the index value in the font for point data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Point visualisation|Point visualisation]].
 -   ***SymbolFont***: Defines the font for point data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Point visualisation|Point visualisation]].
--   ***PenWidth***: Defines the width in pixels for arc data in the GeoDMS map view. See See [[Visualisation Style]] or [[Visualisation Style for Arc visualisation|Arc visualisation]].
--   ***PenWorldWidth***: Defines the worldwidth in the coordinate system unit for arc data in the GeoDMS map view. See [[Visualisation Style]] for arc data
--   ***PenColor***: Defines the color in rgb values for arc data in the GeoDMS map view. See [[Visualisation Style]] for arc data
--   ***PenStyle***: Defines the style for arc data in the GeoDMS map view. See [[Visualisation Style]] for arc data
--   ***BrushColor***: Defines the color in rgb values for the interior of polyon data in the GeoDMS map view. See [[Visualisation Style]] for polygon data
+-   ***PenWidth***: Defines the width in pixels for arc data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Arc visualisation|Arc visualisation]].
+-   ***PenWorldWidth***: Defines the worldwidth in the coordinate system unit for arc data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Arc visualisation|Arc visualisation]].
+-   ***PenColor***: Defines the color in rgb values for arc data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Arc visualisation|Arc visualisation]].
+-   ***PenStyle***: Defines the style for arc data in the GeoDMS map view.See [[Visualisation Style]] or [[Visualisation Style for Arc visualisation|Arc visualisation]].
+-   ***BrushColor***: Defines the color in rgb values for the interior of polyon data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Polygon visualisation|Arc Polygon]].
 -   ***HatchStyle***: Defines the style for the interior of polyon data in the GeoDMS map view. See [[Visualisation Style]] for polygon data
 -   ***LabelText***: Defines the labels as strings for point and polygon data in the GeoDMS map view. See [[Visualisation Style]] for labels
 -   ***LabelSize***: Defines the size in pixels for labels in the GeoDMS map view. See [[Visualisation Style]] for labels
