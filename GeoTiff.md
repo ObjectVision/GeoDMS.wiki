@@ -191,20 +191,20 @@ Palette based can at the moment only be written with the tiff StorageManager.
 <pre>
 unit&lt;uint4&gt; colorindex
 {
-	attribute&lt;units/color&gt; palette := Grid/PaletteData, DialogType = "BrushColor";
+   attribute&lt;units/color&gt; palette := Grid/PaletteData, DialogType = "BrushColor";
 }
 unit&lt;spoint&gt; Read:
-	StorageName     = "%projdir%/data/tiff_pa.tif", 
-	DialogData      = "units/point_rd",
-	StorageReadOnly = "True"
+   StorageName     = "%projdir%/data/tiff_pa.tif", 
+   DialogData      = "units/point_rd",
+   StorageReadOnly = "True"
 {
-	attribute&lt;colorindex&gt;  GridData;
-	attribute&lt;units/color&gt; PaletteData (colorindex);
+   attribute&lt;colorindex&gt;  GridData;
+   attribute&lt;units/color&gt; PaletteData (colorindex);
 }
 container Write: StorageName = "%localDataProjDir%/regr_results/tiff_pa.tif", ExplicitSuppliers = "Read"
 {
-	attributee&lt;colorindex&gt; GridData    (Grid)       := Grid/GridData;
-	attribute&lt;units/color&gt; PaletteData (colorindex) := Grid/PaletteData;
+   attributee&lt;colorindex&gt; GridData    (Grid)       := Grid/GridData;
+   attribute&lt;units/color&gt; PaletteData (colorindex) := Grid/PaletteData;
 }
 </pre>
 
