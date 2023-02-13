@@ -5,7 +5,7 @@ The [(Geo)Tiff](https://en.wikipedia.org/wiki/GeoTIFF) format is our advised for
 (Geo)Tiff files can be read and written to with the GeoDMS.
 
 ## Read
-The GeoDMS supports two ways of reading csv files:
+The GeoDMS supports two ways of reading (Geo)Tiff files:
 - gdal.grid: for most (Geo)Tiff files, we advice to use gdal.grid (see next subparagraph), except for:
     - uint2, uint4 and boolean data.
     - palette based (Geo)Tiff files
@@ -45,7 +45,7 @@ Data read from a GeoTiff is automatically [[tiled|tile]] in the GeoDMS.
 
 See: <https://gdal.org/drivers/raster/gtiff.html> for a full list of all open options.
 
-### Tiff StorageManager
+### tiff StorageManager
 
 #### example 
 The following example shows how to read a (Geo)Tiff file with the Tiff [[StorageManager]]. The (GeoTiff) file is one tile of the [AHN](https://www.ahn.nl), in this case: 26az2.tiff.
@@ -64,7 +64,7 @@ The configuration is quite similar to the [[gdal.grid]] variant, only the Storag
 
 ### TrueColor
 
-Both the gdal.vect and the Tiff StorageManager can read TrueColor (Geo)Tiff files. 
+Both the gdal.vect and the tiff StorageManager can read TrueColor (Geo)Tiff files. 
 
 The essence of a TrueColor Tiff is that the GridData contains a color value (rgb code) for each grid cell. The GeoDMS supports TrueColor Bitmap/GeoTiff images with 24 bits per pixel (1 byte for red, green and blue values). The [[value type]] for the grid data values in the GeoDMS needs to be: uint32.
 
@@ -85,7 +85,7 @@ The property DialogType = "BrushColor" is configured to inform the GeoDMS the gr
 
 In this variant The (Geo)Tiff GridData contain an index number for each grid cell. These index numbers are related to colors in a palette. The palette is also stored in the GeoTiff file. Based on the number of entries in the palette (related to the number of different colors in the file), the griddata of a palette based GeoTiff is usually configured with value type uint4 (for 16 colors) or uint8 (for a maximum of 255 colors).
 
-Palette based can at the moment only be read with the Tiff StorageManager.
+Palette based can at the moment only be read with the tiff StorageManager.
 
 #### example:
 
@@ -129,5 +129,28 @@ unit&lt;uint32&gt; grid_uint8_nth_band
    attribute&lt;uint8&gt; Blue    : SqlString="BANDS=2";
    attribute&lt;uint8&gt; Green   : SqlString="BANDS=3";
    attribute&lt;uint8&gt; Magenta : SqlString="BANDS=4";
+}
+</pre>
+
+## Write
+
+The GeoDMS supports two ways of writing (Geo)Tiff files:
+- gdalwrite.grid: for most (Geo)Tiff files, we advice to use gdalwrite.grid (see next subparagraph), except for:
+    - uint2, uint4 and boolean data.
+    - palette based (Geo)Tiff files
+- tiff StorageManager
+
+### gdalwrite.grid
+The following example shows how to write a (Geo)Tiff file with [[gdalwrite.grid]]. 
+
+#### example
+<pre>
+unit&lt;spoint&gt; AHNTile
+:   StorageName = "%SourceDataDir%/AHN/26az2.tif" 
+,   StorageType = "gdal.grid" 
+,   DialogData  = "Geografie/rdc" 
+{    
+   attribute&lt;float32&gt; GridData;    
+   attribute&lt;float32&gt; ReadData (subdomain); 
 }
 </pre>
