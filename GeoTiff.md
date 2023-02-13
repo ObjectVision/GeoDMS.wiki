@@ -77,7 +77,7 @@ The property DialogType = "BrushColor" is configured to inform the GeoDMS the gr
 
 ### palette based
 
-In this variant The (Geo)Tiff GridData contain an [[index number]] for each grid cell. These index numbers are related to colors in a palette. The palette is also stored in the GeoTiff file. Based on the number of entries in the palette (related to the number of different colors in the file), the griddata of a palette based GeoTiff is usually configured with value type uint4 (for 16 colors) or uint8 (for a maximum of 255 colors).
+In this variant The (Geo)Tiff GridData contain an index number for each grid cell. These index numbers are related to colors in a palette. The palette is also stored in the GeoTiff file. Based on the number of entries in the palette (related to the number of different colors in the file), the griddata of a palette based GeoTiff is usually configured with value type uint4 (for 16 colors) or uint8 (for a maximum of 255 colors).
 
 Palette based can at the moment only be read with the Tiff StorageManager.
 
