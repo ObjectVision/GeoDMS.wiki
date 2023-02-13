@@ -103,8 +103,25 @@ The property DialogType = "BrushColor" is configured for the palette subitem of 
 
 Other palettes (not directly read from the Tiff file) can also be used, e.g. defined explicitly in the GeoDMS configuration.
 
-### aggregations
+### SqlString
 
-Aggregations can be made from the GeoTiff file by using the [[SqlString]] property.
+the SqlString [[property]] is in use for (Geo)Tiff files for 2 purposes:
 
+1) Aggregations
 If a SqlString = "number" is configured, a relation is made (if possible) between the grid data domain and the result domain based on the configured projection. This relation is used to count the number of occurrences of the configured class number in the original Tiff file for the new desired grid cell.
+
+2) Multiple bands
+The following example shows how to read multiple bands (only with gdal.grid)
+<pre> 
+unit&lt;uint32&gt; grid_uint8_nth_band
+:  StorageName     = "%SourceDataDir%/intput/tiff_uint32.tif"
+,  StorageType     = "gdal.grid"
+,  DialogData      = "units/point_rd"
+,  StorageReadOnly = "True"
+{
+   attribute&lt;uint8&gt; Red     : SqlString="BANDS=1";
+   attribute&lt;uint8&gt; Blue    : SqlString="BANDS=2";
+   attribute&lt;uint8&gt; Green   : SqlString="BANDS=3";
+   attribute&lt;uint8&gt; Magenta : SqlString="BANDS=4";
+}
+</pre>
