@@ -1,7 +1,8 @@
 The [(Geo)Tiff](https://en.wikipedia.org/wiki/GeoTIFF) format is our advised format for [[grid data]], as it:
+- is open, widely used, binary(fast) and supports multiple compression types.
+- allows geo-referencing projection information to be embedded with (in an accompanying .tfw world file in the same folder) or within the GeoTiff file.
 
--   is open, widely used, binary(fast) and supports multiple compression types.
--   allows geo-referencing projection information to be embedded with (in an accompanying .tfw world file in the same folder) or within the GeoTiff file.
+(Geo)Tiff files can be read and written to with the GeoDMS.
 
 To read GeoTiff files we advice to use the gdal.grid [[StorageManager]], except for uint2, uint4 and boolean data. To read data for these [[value types|value type]] or to write data (of any numeric or boolean value type) to GeoTiff files, use the GeoDMS specific Tiff StorageManager.
 
