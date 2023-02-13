@@ -54,7 +54,7 @@ unit&lt;spoint&gt; AHNTile
 
 The configuration is quite similar to the [[gdal.grid]] variant, only the StorageType does not have to be configured. As [[GDAL]] does not support [[Sub Byte Element]] GeoTiff files, we advice to use the Tiff StorageManager to read boolean, uint2 and uint4 data.  
 
-## TrueColor
+### TrueColor
 
 Both the gdal.vect and the Tiff StorageManager can read TrueColor (Geo)Tiff files. 
 
@@ -73,18 +73,18 @@ unit&lt;spoint&gt; referentie_tiff
 
 The property DialogType = "BrushColor" is configured to inform the GeoDMS the grid values are interpreted as colors and can be used directly to visualise grid cells in the map view.
 
-## palette based
+### palette based
 
-In this variant GeoTiff files contain an index number for each grid cell. These index numbers are related to colors in a palette. The palette is also stored in the GeoTiff file. Based on the number of entries in the palette (related to the number of different colors in the file), the griddata of a palette based GeoTiff is usually configured
-with value type uint4 (for 16 colors) or uint8 (for a maximum of 255 colors).
+In this variant The (Geo)Tiff GridData contain an [[index number]] for each grid cell. These index numbers are related to colors in a palette. The palette is also stored in the GeoTiff file. Based on the number of entries in the palette (related to the number of different colors in the file), the griddata of a palette based GeoTiff is usually configured with value type uint4 (for 16 colors) or uint8 (for a maximum of 255 colors).
 
-Example:
+Palette based can at the moment only be read with the Tiff StorageManager.
+
+#### example:
 
 <pre>
 unit&lt;uint4&gt; colorindex;
 {
-   attribute&lt;uint32&gt; palette := Grid/PaletteData
-  ,  DialogType = "BrushColor";
+   attribute&lt;uint32&gt; palette := Grid/PaletteData,  DialogType = "BrushColor";
 }
 unit&lt;spoint&gt; referentie_tiff
 :   StorageName = "%projdir%/data/tiff_pa.tif"
@@ -101,7 +101,7 @@ The property DialogType = "BrushColor" is configured for the palette subitem of 
 
 Other palettes (not directly read from the Tiff file) can also be used, e.g. defined explicitly in the GeoDMS configuration.
 
-## aggregations
+A## aggregations
 
 Aggregations can be made from the GeoTiff file by using the [[SqlString]] property.
 
