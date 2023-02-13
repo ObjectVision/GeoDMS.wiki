@@ -10,7 +10,7 @@ container indirect_expressions
    unit&lt;uint32&gt; bag_pand_direct_expression
    : StorageName = "= 'D:/SourceData/BAG20/snapshots/' + folder_direct_expression + '/pand.fss'"
    {
-      attribute&ltstring&gt; identificatie;
+      attribute&lt;string&gt; identificatie;
    }
    unit&lt;uint32&gt; bag_pand_indirect_expression
    : StorageName = "= 'D:/SourceData/BAG20/snapshots/' + folder_indirect_expression + '/pand.fss'"
