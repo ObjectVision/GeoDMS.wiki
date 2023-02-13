@@ -203,7 +203,7 @@ unit&lt;spoint&gt; Read:
 }
 container Write: StorageName = "%localDataProjDir%/regr_results/tiff_pa.tif", ExplicitSuppliers = "Read"
 {
-   attributee&lt;colorindex&gt; GridData    (Grid)       := Grid/GridData;
+   attribute&lt;colorindex&gt; GridData    (Grid)       := Grid/GridData;
    attribute&lt;units/color&gt; PaletteData (colorindex) := Grid/PaletteData;
 }
 </pre>
