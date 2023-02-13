@@ -21,5 +21,5 @@ Together with the [[DialogData]] property, this property defines how data is vis
 -   ***LabelWorldSize***: Defines the worldsize in the coordinate system unit for labels in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Label visualisation|Label visualisation]].
 -   ***LabelColor***: Defines the color in rgb values for labels in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Label visualisation|Label visualisation]].
 -   ***LabelFont***: Defines the font for labels in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Label visualisation|Label visualisation]].
--   ***MinPixSize***: Defines the lower limit of the scale range to visualise a layer. See Scale dependent visualisation
--   ***MaxPixSize***: Defines the upper limit of the scale range to visualise a layer. See Scale dependent visualisation
+-   ***MinPixSize***: Defines the lower limit of the scale range to visualise a layer. See [[Scale dependent visualisation]]
+-   ***MaxPixSize***: Defines the upper limit of the scale range to visualise a layer. See [[Scale dependent visualisation]]
