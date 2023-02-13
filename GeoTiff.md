@@ -145,12 +145,10 @@ The following example shows how to write a (Geo)Tiff file with [[gdalwrite.grid]
 
 #### example
 <pre>
-unit&lt;spoint&gt; AHNTile
-:   StorageName = "%SourceDataDir%/AHN/26az2.tif" 
-,   StorageType = "gdal.grid" 
-,   DialogData  = "Geografie/rdc" 
-{    
-   attribute&lt;float32&gt; GridData;    
-   attribute&lt;float32&gt; ReadData (subdomain); 
+unit&lt;spoint&gt; Export_AHNTile := AHNTile
+: StorageName = "%LocalDataProjDir%/AHN/26az2.tif" 
+, StorageType = "gdal.grid"
+{
+   attribute&lt;float32&gt; GridData := AHNTile/Export_AHNTile;
 }
 </pre>
