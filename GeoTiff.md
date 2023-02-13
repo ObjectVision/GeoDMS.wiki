@@ -9,6 +9,7 @@ The GeoDMS supports two ways of reading csv files:
 - gdal.grid: for most (Geo)Tiff files, we advice to use gdal.grid, except for:
     - uint2, uint4 and boolean data.
     - palette based (Geo)Tiff files
+- tiff StorageManager
 
 ### gdal.grid
 The following example shows how to read a (Geo)Tiff file with the [[gdal.grid]]
