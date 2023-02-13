@@ -33,9 +33,9 @@ etc) to inform the GeoDMS on how to relate the projection information from the G
 
 The [[geographic grid domain]] AHNTile is implicitly defined by the projection information and the number of rows/columns of the GeoTiff. 
 
-The GridData [[attribute]] has this AHNTile as [[domain unit]] and is read for the whole grid.
+The _GridData _[[attribute]] has this AHNTile as [[domain unit]] and is read for the whole grid.
 
-The ReadData attribute reads a subset of the data for another domain unit, in the example subdomain. This geographic domain unit needs to be configured and can be used to read for example the AHN data for a building or the land use for a country from a European land use file. If only a (small) selection of a GeoTiff file is needed, using such a ReadData attribute as it is much faster than reading the GridData and making the selection afterwards.
+The _ReadData _attribute reads a subset of the data for another domain unit, in the example subdomain. This geographic domain unit needs to be configured and can be used to read for example the AHN data for a building or the land use for a country from a European land use file. If only a (small) selection of a GeoTiff file is needed, using such a ReadData attribute as it is much faster than reading the GridData and making the selection afterwards.
 
 Data read from a GeoTiff is automatically [[tiled|tile]] in the GeoDMS.
 
