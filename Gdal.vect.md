@@ -8,7 +8,7 @@ We test and support (options for) the following formats:
 - [[FileGeoDatabase]]
 - GeoJSON 
 - gml
-- pbf (OSM)
+- [[pbf (OSM)]]
 
 ## see also
 - [[gdalwrite.vect]]
