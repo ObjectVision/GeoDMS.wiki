@@ -54,28 +54,13 @@ unit&lt;spoint&gt; AHNTile
 
 The configuration is quite similar to the [[gdal.grid]] variant, only the StorageType does not have to be configured. As [[GDAL]] does not support [[Sub Byte Element]] GeoTiff files, we advice to use the Tiff StorageManager to read boolean, uint2 and uint4 data.  
 
-## tiles
-
-Grids can be split up in tiles. The following example shows how a grid is split up in a Tiled Domain with tiles of 1024 * 1024 grid cells.
-
-<pre>
-unit&lt;spoint&gt; AHNTile
-:   StorageName = "%SourceDataDir%/AHN/26az2.tif" 
-,   StorageType = "gdal.grid" 
-,   DialogData  = "Geografie/rdc" 
-{   
-   unit&lt;wpoint&gt;       AHNSubTile := TileUnit(point(1024w,1024w,AHNTile); 
-   attribute&lt;float32&gt; ReadData (AHNSubTile); 
-}
-</pre>
-
-The ReadData attribute reads the data of the whole grid file for the TiledDomain: AHNSubTile.
-
 ## TrueColor
 
-In this variant GeoTiff files contain a color value (rgb code) for each grid cell. The GeoDMS supports TrueColor Bitmap/Tiff images with 24 bits per pixel (1 byte for red, green and blue values). The value type for the grid data values in the GeoDMS needs to be: uint32.
+Both the gdal.vect and the Tiff StorageManager can read TrueColor (Geo)Tiff files. 
 
-Example:
+The essence of a TrueColor Tiff is that the GridData contains a color value (rgb code) for each grid cell. The GeoDMS supports TrueColor Bitmap/GeoTiff images with 24 bits per pixel (1 byte for red, green and blue values). The [[value type]] for the grid data values in the GeoDMS needs to be: uint32.
+
+#### example:
 
 <pre>
 unit&lt;spoint&gt; referentie_tiff
