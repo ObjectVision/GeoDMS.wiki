@@ -2,7 +2,7 @@ A comma-separated values (csv) file stores tabular data (numbers and text) in pl
 
 It is a common data exchange format that is widely supported.
 
-## read
+## Read
 
 The GeoDMS supports two ways of reading csv files:
 
@@ -74,7 +74,7 @@ We advice to use different containers for configuring csv files with different o
 
 </details>
 
-## write
+## Write
 
 The GeoDMS supports two ways of writing csv files:
 
