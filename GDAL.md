@@ -18,7 +18,7 @@ The second and third column indicates which StorageType to use for the format.
 | GeoJSON                               | [[gdal.vect]] | [[gdalwrite.vect]] |
 | gml                                   | [[gdal.vect]] | [[gdalwrite.vect]] |
 | [[FileGeoDatabase]]                   | [[gdal.vect]] |                    |
-| pbf (OSM)                             | [[gdal.vect]] |                    |
+| [[pbf (OSM)]]                         | [[gdal.vect]] |                    |
 | [[GeoTiff]]                           | [[gdal.grid]] | [[gdalwrite.grid]] |
 
 
