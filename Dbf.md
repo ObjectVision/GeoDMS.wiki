@@ -17,7 +17,7 @@ The GeoDMS supports two ways of reading dbf files:
 - dbf StorageManager
 
 ### gdal.vect
-The following example shows how to read a .dbf file with the [[gdal.vect]] [[StorageManager]].
+The following example shows how to read a .dbf file with [[gdal.vect]].
 
 #### example:
 <pre>
