@@ -10,10 +10,10 @@ Since GeoDMS version 7408, [gdal.vect](https://github.com/ObjectVision/GeoDMS/wi
 
 <pre>
 container osm
-: StorageName     = "%projdir%/data/flevoland-latest.osm.pbf"
-, StorageType     = "gdal.vect"
-, StorageReadOnly = "True"
-, SyncMode        = "AllTables"
+:  StorageName     = "%projdir%/data/flevoland-latest.osm.pbf"
+,  StorageType     = "gdal.vect"
+,  StorageReadOnly = "True"
+,  SyncMode        = "AllTables"
 {
 }
 </pre>
