@@ -52,7 +52,7 @@ unit&lt;spoint&gt; AHNTile
 }
 </pre>
 
-The configuration is quite similar to the [[gdal.grid]] variant, only the StorageType does not have to be configured. As [[GDAL]] does not support  [[subbyte]] GeoTiff files, we advice to use the Tiff storageManager to read boolean, uint2 and uint4 data.  
+The configuration is quite similar to the [[gdal.grid]] variant, only the StorageType does not have to be configured. As [[GDAL]] does not support [[Sub Byte Element]] GeoTiff files, we advice to use the Tiff storageManager to read boolean, uint2 and uint4 data.  
 
 ## tiles
 
