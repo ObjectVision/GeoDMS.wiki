@@ -10,7 +10,7 @@ The following value types can be used for dbf data:
 
 Other data/value types can not be read from (e.g. date) or written to (e.g. all Point Group types) dbf storages.
 
-## read
+## Read
 The GeoDMS supports two ways of reading dbf files:
 
 - gdal.vect: we advice to use the gdal.vect StorageManager to read dbf files as it supports [[tile|segmented]] data, see the next subparagraph.
@@ -47,7 +47,7 @@ unit&lt;uint32&gt; table: StorageName = "%projDir%/data/DBF.dbf"
 }
 </pre>
 
-## write
+## Write
 The GeoDMS supports two ways of writing dbf files:
 - gdalwrite.vect: we advice to use the gdalwrite.vect StorageManager to write dbf files see the next subparagraph.
 - dbf StorageManager
