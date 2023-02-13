@@ -53,7 +53,7 @@ The GeoDMS supports two ways of writing dbf files:
 - dbf StorageManager
 
 ### gdal.vect
-The following example shows how to write a .dbf file with the [[gdalwrite.vect]] StorageManager.
+The following example shows how to write a .dbf file with the [[gdalwrite.vect]].
 
 #### example:
 <pre>
