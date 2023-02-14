@@ -157,7 +157,7 @@ The difference between the configuration of points, arcs and polygons is the con
 
 [[GDAL options]] can be configured for writing different ESRI Shapefiles. 
 
-See: <https://gdal.org/drivers/vector/shapefile.html#vector-shapefile> for a full list of all creation options.
+See: <https://gdal.org/drivers/vector/shapefile.html#layer-creation-options> for a full list of all creation options.
 
 <details><summary>example on how to configure a write option:</summary>
 
