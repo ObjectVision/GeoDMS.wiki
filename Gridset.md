@@ -26,6 +26,12 @@ The gridset function has the following arguments:
 
 The [[values unit]] of the *baseunit*, *size* and *offset* [[arguments|argument]] must match.
 
+## be aware
+
+The evaluation of a gridset, like the [[BaseUnit]] is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes times consuming. Expanding tree items in the treeview becomes slow. Therefor we advice to use the contents of large primary data file (or complex calculations) as little as possible in configuring gridsets.
+
+If multiple [[grid domains]] are needed, use the [[range]] function with variable arguments and a gridset with fixed arguments (see example 2). The variable arguments of the range are not part of the meta/scheme information and do not influence the speed in expanding tree items in the GUI. 
+
 ## example
 <pre>
 unit&lt;fpoint&gt; rdc_m := range(fpoint, point(300000f,0f), point(625000f,280000f))
