@@ -50,6 +50,11 @@ The [[attribute]] used for naming the new items should contain values that are a
 
 Starting from 7.163 the for_each function is in a process of being substituted by the [[for_each_ind]] function, more variants of the for_each function group will become obsolete with the new GeoDMS versions.
 
+
+## be aware
+
+The evaluation of a for_each is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes times consuming. Expanding tree items in the treeview becomes slow. Therefor we advice to use the contents of large primary data file (or complex calculations) as little as possible in the arguments of a for_each function.   
+
 ## examples
 
 <pre>
