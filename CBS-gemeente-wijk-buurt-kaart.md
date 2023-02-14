@@ -20,7 +20,7 @@ container SourceData
 {
    container CBS_2022
    {
-      unit&lt;uint32&gt; gemeente: StorageName = "%SourceDataDir%/CBS/2022/gemeente_2022_v1.shp"
+      unit&lt;uint32&gt; gemeenten: StorageName = "%SourceDataDir%/CBS/2022/gemeente_2022_v1.shp"
       ,  StorageType     = "gdal.vect"
       ,	 StorageReadOnly = "True"
       {
@@ -54,3 +54,4 @@ container SourceData
 </pre>
 
 In this GeoPackage, the gemeente, wijk & buurt data is available. Use the _SyncMode = "AllTables"_ configuration to read all items from the geopackage. The [[DialogData]] [[property]] is used to inform the GeoDMS that all geographic coordinates of the polygons have as [[values unit]] point_rd (rijksdriehoekmeting).  
+Note that the naming in the gpkg differs from the names of the shape files: In this GeoPackage, the plural names are used: gemeenten, wijken & buurten, and other descriptive field names are used, e.g. Gemeentenaam instead of GM_NAAM.
