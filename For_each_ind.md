@@ -52,6 +52,10 @@ Starting from 7.163 the [[for_each]] function is in a process of being substitut
 
 7.163
 
+## be aware
+
+The evaluation of a for_each_ind is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes times consuming. Expanding tree items in the treeview becomes slow. Therefor we advice to use the contents of large primary data file (or complex calculations) as little as possible in the arguments of a for_each_ind function.   
+
 ## examples
 
 <pre>
