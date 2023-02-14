@@ -187,23 +187,31 @@ Shapefiles can also still be written with the GeoDMS specific shapefile/dbf Stor
 #### examples 
 <details><summary>how to configure writing point, polygon and arc data with shapefile/dbf StorageManager:</summary>
 
+The example shows how to export an ESRI Shapefile with a spatial index file (.qix) extensie. Furthermore the resulting .dbf file is resized to an optimal size, this we advice especially for all ESRI Shapefiles to keep the size of the .dbf file limited. 
+
 <pre>
-unit&lt;uint32&gt; location := SourceData/location, StorageName = "<B>%projDir%/data/location.dbf</B>"
+container export
 {
-   attribute&lt;point_rd&gt; geometry := SourceData/Location/geometry, StorageName = "<B>%projDir%/data/location.shp</B>";
-   attribute&lt;string&gt;   name     := SourceData/Location/name;
-}
+   unit<uint32> optionSet := range(uint32, 0, 2);
+   attribute<string> GDAL_LayerCreationOptions (optionSet) : ["SPATIAL_INDEX=YES","RESIZE=YES"];
 
-unit&lt;uint32> region := SourceData/region, StorageName = "<B>%projDir%/data/region.dbf</B>"
-{
-   attribute&lt;point_rd&gt; region (<B>polygon</B>) := SourceData/region/geometry,  StorageName = "<B>%projDir%/data/region.shp</B>";
-   attribute&lt;string&gt;   name             := SourceData/region/name;
-}
+   unit&lt;uint32&gt; location := SourceData/location, StorageName = "<B>%projDir%/data/location.dbf</B>"
+   {
+      attribute&lt;point_rd&gt; geometry := SourceData/Location/geometry, StorageName = "<B>%projDir%/data/location.shp</B>";
+      attribute&lt;string&gt;   name     := SourceData/Location/name;
+   }
+   
+   unit&lt;uint32> region := SourceData/region, StorageName = "<B>%projDir%/data/region.dbf</B>"
+   {
+      attribute&lt;point_rd&gt; region (<B>polygon</B>) := SourceData/region/geometry,  StorageName = "<B>%projDir%/data/region.shp</B>";
+      attribute&lt;string&gt;   name             := SourceData/region/name;
+   }
 
-unit&lt;uint32&gt; road := SourceData/road,  StorageName = "<B>%projDir%/data/road.dbf</B>"
-{
-   attribute&lt;point_rd&gt; geometry (<B>arc</B>) := SourceData/road/geometry, StorageName = "<B>%projDir%/data/road.shp</B>";
-   attribute&lt;string&gt;   name           := SourceData/road/name;
+   unit&lt;uint32&gt; road := SourceData/road,  StorageName = "<B>%projDir%/data/road.dbf</B>"
+   {
+      attribute&lt;point_rd&gt; geometry (<B>arc</B>) := SourceData/road/geometry, StorageName = "<B>%projDir%/data/road.shp</B>";
+      attribute&lt;string&gt;   name           := SourceData/road/name;
+   }
 }
 </pre>
 
