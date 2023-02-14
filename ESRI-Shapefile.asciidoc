@@ -192,8 +192,8 @@ The example shows how to export an ESRI Shapefile with a spatial index file (.qi
 <pre>
 container export
 {
-   unit<uint32> optionSet := range(uint32, 0, 2);
-   attribute<string> GDAL_LayerCreationOptions (optionSet) : ["SPATIAL_INDEX=YES","RESIZE=YES"];
+   unit&lt;uint32&gt optionSet := range(uint32, 0, 2);
+   attribute&lt;string&gt; GDAL_LayerCreationOptions (optionSet) : ["SPATIAL_INDEX=YES","RESIZE=YES"];
 
    unit&lt;uint32&gt; location := SourceData/location, StorageName = "<B>%projDir%/data/location.dbf</B>"
    {
