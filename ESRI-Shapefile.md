@@ -66,7 +66,7 @@ If your dbf file already contains an attribute named geometry, use another attri
 
 [[GDAL options]] can be configured for reading different ESRI Shapefiles. 
 
-See: <https://gdal.org/drivers/vector/shapefile.html#vector-shapefile> for a full list of all open options.
+See: <https://gdal.org/drivers/vector/shapefile.html#open-options> for a full list of all open options.
 
 ### shapefile/dbf StorageManager
 
