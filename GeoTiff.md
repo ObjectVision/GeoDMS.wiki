@@ -43,7 +43,7 @@ Data read from a GeoTiff is automatically [[tiled|tile]] in the GeoDMS.
 
 [[GDAL options]] can be configured for reading (Geo)Tiff files with gdal.grid. 
 
-See: <https://gdal.org/drivers/raster/gtiff.html> for a full list of all open options.
+See: <https://gdal.org/drivers/raster/gtiff.html#open-options> for a full list of all open options.
 
 ### tiff StorageManager
 
@@ -161,7 +161,7 @@ unit&lt;spoint&gt; Export_AHNTile := AHNTile
 
 [[GDAL options]] can be configured for writing (Geo)Tiff files with gdal.grid.
 
-See: <https://gdal.org/drivers/raster/gtiff.html> for a full list of all creation options.
+See: <https://gdal.org/drivers/raster/gtiff.html#layer-creation-options> for a full list of all creation options.
 
 ### tiff StorageManager
 
