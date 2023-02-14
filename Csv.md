@@ -36,7 +36,7 @@ Gdal.vect supports comma and semicolon separated csv files, for reading data no 
 
 [[GDAL Options]] can be configured for reading different csv files. 
 
-See: <https://gdal.org/drivers/vector/csv.html?highlight=csv> for a full list of all open options.
+See: <https://gdal.org/drivers/vector/csv.html#open-options> for a full list of all open options.
 
 <details><summary>Examples on how to configure read options:</summary>
 
@@ -111,7 +111,7 @@ The resulting file will contain one header line with the name of each attribute.
 
 [[GDAL Options]] can be configured for writing different csv files. 
 
-See: <https://gdal.org/drivers/vector/csv.html?highlight=csv> for a full list of all creation options.
+See: <https://gdal.org/drivers/vector/csv.html#layer-creation-options> for a full list of all creation options.
 
 <details><summary>Examples on how to configure write options:</summary>
 
