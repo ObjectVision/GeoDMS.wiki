@@ -37,7 +37,7 @@ If multiple [[grid domains|grid domain]] are needed, use the [[range]] function 
 unit&lt;fpoint&gt; rdc_m := range(fpoint, point(300000f,0f), point(625000f,280000f))
 ,  label = "rijksdriehoekmeting in meters";
 
-unit&lt;spoint&gt; rdc_100 := range(
+1. unit&lt;spoint&gt; rdc_100 := range(
       <B>gridset(</B>
           rdc_m
          ,point(  -100f,   100f, rdc_m)
@@ -47,4 +47,18 @@ unit&lt;spoint&gt; rdc_100 := range(
       ,point(   0s,    0s)
       ,point(3250s, 2700s)
    );
+
+2. unit&lt;ipoint&gt; ahn_tiles_gridset :=
+      gridset(
+               point_rd
+              ,point(0.5[m], 0.5[m], point_rd)
+              ,point(0f, 0f, point_rd)
+              ,ipoint
+      );
+   unit&lt;ipoint&gt; ahn_tile_I:=
+      range(
+            ahn_tiles_gridset
+    	   ,point(bbox/x_min, bbox/y_max, point_rd)[domain_gridset]
+	   ,point(bbox/x_min, bbox/y_max, point_rd)[domain_gridset] + point(nr_cols_int32, nr_rows_int32, domain_gridset)
+      );
 </pre>
