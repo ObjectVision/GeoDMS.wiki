@@ -58,8 +58,8 @@ unit&lt;fpoint&gt; rdc_m := range(fpoint, point(300000f,0f), point(625000f,2
    unit&lt;ipoint&gt; ahn_tile_I:=
       range(
             ahn_tiles_gridset
-    	   ,point(bbox/x_min, bbox/y_max, point_rd)[domain_gridset]
-	   ,point(bbox/x_min, bbox/y_max, point_rd)[domain_gridset] 
-            + point(nr_cols_int32, nr_rows_int32, domain_gridset)
+    	   ,point(bbox/x_min, bbox/y_max, point_rd)[ahn_tiles_gridset]
+	   ,point(bbox/x_min, bbox/y_max, point_rd)[ahn_tiles_gridset] 
+            + point(nr_cols_int32, nr_rows_int32, ahn_tiles_gridset)
       );
 </pre>
