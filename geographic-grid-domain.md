@@ -45,11 +45,11 @@ example (default order of Y,X in point functions, see [[XY order]]]):
 </summary>
 <pre>
 // configure the units for the coordinate system
-   unit&lt;float32&gt; m:               = baseunit('m', float32)
-   unit&lt;fpoint&gt;  point_rd_base
+unit&lt;float32&gt; m:= baseunit('m', float32)
+unit&lt;fpoint&gt;  point_rd_base
    : DialogData = "ngr_layer" 
    , Format     = "EPSG:28992";
-   unit&lt;fpoint&gt; point_rd      := range(point_rd_base, point(300000[m], 0[m]), point(625000[m],280000[m]));
+unit&lt;fpoint&gt; point_rd := range(point_rd_base, point(300000[m], 0[m]), point(625000[m],280000[m]));
 
 parameter&lt;int16&gt; nrofrows := int16(3250);
 parameter&lt;int16&gt; nrofcols := int16(2700);
