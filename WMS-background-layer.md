@@ -1,4 +1,4 @@
-[[Configuration examples]] WMS background layer
+_[[Configuration examples]] WMS background layer_
 
 Since version 7.163 the GeoDMS supports web mapping services ([<https://en.wikipedia.org/wiki/Web_Map_Service> WMS](https://en.wikipedia.org/wiki/Web_Map_Service_WMS "wikilink")) as alternative [[background layer]].
 
