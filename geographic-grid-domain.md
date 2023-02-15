@@ -8,9 +8,9 @@ The GeoDMS supports two ways of configuring geographic grid domain units:
 
 ## projection and cardinility read from data source
 
-The projection information and cardinality of the geographical domain unit can be read from a data source with a GeoDMS [[StorageManager]], see for example GeoTiff data.The relation towards the [[unit]] for the coordinate system is in these cases configured with the DialogData property.
+The projection information and cardinality of a geographical domain unit can be read from a data source with a GeoDMS raster [[StorageManager]], see for example [[GeoTiff]]. Use the [[DialogData]] [[property]] to relate the [[unit]] to the used coordinate system.
 
-This way of configuring is easier and less error-prone as the explicit configuration with GeoDMS functions (2). Therefore it is advised (and used) for most geographical domain units.
+This way of configuring is easier and less error-prone as the explicit configuration with GeoDMS functions (2). 
 
 ## explicit configuration with GeoDMS functions
 
