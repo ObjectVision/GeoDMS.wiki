@@ -2,7 +2,7 @@ A geographic domain unit is a [[grid domain]] unit related to a a part of the wo
 
 [[projection]] information is used to relate the grid coordinates to world coordinates, in a specific [[coordinate system]].
 
-Each geographic grid domain is defined by it's [[coordinate system|How to configure a coordinate system]], it's [[projection]] information and (as each other domain unit it's [[cardinality]].
+Each geographic grid domain is defined by it's [[coordinate system|How to configure a coordinate system]], it's [[projection]] information and (as each other [[domain unit]])) it's [[cardinality]].
 
 The GeoDMS supports two ways of configuring geographic grid domain units:
 
