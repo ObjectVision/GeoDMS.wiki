@@ -41,7 +41,7 @@ In two cases it is needed to configure the projection information and cardinalit
 The following examples present the configuration of the geographic grid domain for the example.
 
 <details><summary>
-example (default order of Y,X in point functions, see [[XY order]]]):
+example (default order of Y, X in point functions, see [[XY order]]]):
 </summary>
 
 <pre>
@@ -49,7 +49,7 @@ example (default order of Y,X in point functions, see [[XY order]]]):
 unit&lt;float32&gt; m:= baseunit('m', float32)
 unit&lt;fpoint&gt;  rdc_meter_base
    : DialogData = "ngr_layer" 
-   , Format     = "EPSG:28992";
+   , SpatialReference<sup>1</sup> = "EPSG:28992";
 unit&lt;fpoint&gt; rdc_meter := range(rdc_meter_base, point(300000[m], 0[m]), point(625000[m],280000[m]));
 
 // configure the cardinality for the grid domain
@@ -69,6 +69,8 @@ unit&lt;spoint&gt; rdc_100m
       ,point(nrofrows, nrofcols)
    )
 ,  Descr = "rdCoords/100m van NW naar SE (3250 rows, 2700 cols)";
+
+1) before version 8.70, use the property Rormat in stead of SpatialReference.
 </pre>
 </details>
 
