@@ -64,7 +64,7 @@ container grid
          gridset(
             rdc_meter
            ,point(float32(-100), float32(100), rdc_meter)
-           ,TopLeftCoord
+           ,point(float32(625000), float32(10000), rdc_meter)
            ,spoint
          )
          ,point(int16(0), int16(0))
