@@ -6,11 +6,16 @@ For images/pictures (think e.g. of bitmaps or png files) usually only local row 
 In a [GIS](https://en.wikipedia.org/wiki/Geographic_information_system) environment, a grid often represents a part of the world. 
 [[Projection information|projection]] is needed on how to relate grid rows and columns to world coordinates, see paragraph: Geographic grids.
 
+In the GeoDMS a grid is defined by a [[grid domain]]. Attributes with characteristics for the cells of the grid are called [[grid data]]. 
+
 ## grid functions
 
 Most [[functions|operators and functions]] in the GeoDMS work on [[data items|data item]] of one (table) of two (grid) dimensional domains.
 
 There is group of functions that explicitly use the two-dimensional structure of data in grids, for instance to calculate nearby relations. This group is called [[grid functions]].
+
+
+
 
 ## geographic grids
 
