@@ -1,4 +1,4 @@
-*[[Configuration examples]]: TableChopper*
+*[[Configuration examples]] TableChopper*
 
 The TableChopper is a scriptblock using the [[Str StorageManager]] and a set of GeoDMS functions to  **read** data from a delimited 
 [[ASCII File|ASCII Files]].
