@@ -15,7 +15,7 @@ The following picture shows the relevant parameters for the configuration or a g
 [[images/Grid_domain.png]]
 
 The following information is needed to configure the grid domain for this example:  
-- the values unit for the coordinate system is [rdc_m](https://nl.wikipedia.org/wiki/Rijksdriehoeksco%C3%B6rdinaten), expressing coordinates in meters 
+- the [[values unit]] for the coordinate system is [rdc_m](https://nl.wikipedia.org/wiki/Rijksdriehoeksco%C3%B6rdinaten), expressing coordinates in meters 
 - the cardinality is defined by the number or rows (3.250) and number of columns (2.700)
 - the projection information:
     - pixel size in the x-direction (in meter): 100
