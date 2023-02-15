@@ -14,9 +14,11 @@ Each geographic grid domain is defined by it's [[coordinate system|How to config
 
 ## example
 
-The GeoDMS supports two ways of configuring geographic grid domain units:
+The following picture shows the relevant parameters for the configuration or a geopgraphic grid domain.
 
-## projection and cardinility read from data source
+[[images/Grid_domain.png]]
+
+## projection and cardinality read from data source
 
 The projection information and cardinality of a geographical domain unit can be read from a data source with a GeoDMS raster [[StorageManager]], see for example [[GeoTiff]]. Use the [[DialogData]] [[property]] to relate the [[unit]] to the used coordinate system.
 
