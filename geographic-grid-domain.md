@@ -1,4 +1,14 @@
-A geographic domain unit is a [[grid domain]] unit related to a a part of the world.
+Introduction
+The GeoDMS can calculate with and visualize [geographic](https://github.com/ObjectVision/GeoDMS/wiki/Geography) data.
+
+To combine grids with other [[grid|grid data]] or [[vector data]], they need refer to the same [geographical coordinate system](https://en.wikipedia.org/wiki/Geographic_coordinate_system).
+
+Grid data is related to a [geographical coordinate system](https://en.wikipedia.org/wiki/Geographic_coordinate_system) by it's domain unit([[grid domain]]). A geopgraphic grid domain therefore needs to be aware of:
+
+- the unit of the geographical coordinate system
+- [[projection information]] on how to interpret the relation of the grid domain (local coordinates) with the geographical coordinate system.
+
+_A geographic domain unit is a [[grid domain]] unit related to a a part of the world._
 
 [[projection]] information is used to relate the grid coordinates to world coordinates, in a specific [[coordinate system]].
 
