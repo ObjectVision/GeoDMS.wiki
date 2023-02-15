@@ -1,4 +1,4 @@
-[[Configuration examples]] Domain unit/Table
+_[[Configuration examples]] Domain unit/Table_
 
 The one-dimensional (table) [[domain unit]] corresponds to what in a database usually is called a table. The domain unit unit defines the table and the **number** [[cardinality]] and **order** of entries. [[Attributes|attribute]] of this table have the configured unit as domain unit.
 
