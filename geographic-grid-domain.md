@@ -10,9 +10,18 @@ _A geographic domain unit is a [[grid domain]] related to a a rectangle part of 
 
 ## example
 
-The following picture shows the relevant parameters for the configuration or a geopgraphic grid domain.
+The following picture shows the relevant parameters for the configuration or a geographic grid domain.
 
 [[images/Grid_domain.png]]
+
+The following information is needed for the grid domain to be configured:  
+- the values unit for the coordinate system is rdc_m(https://nl.wikipedia.org/wiki/Rijksdriehoeksco%C3%B6rdinaten)
+- the cardinality is defined by the number or rows (3250) and number of columns (2700)
+- the projection information:
+    - pixel size in the x-direction in map units: 100
+    - pixel size in the y-direction in map units: -100
+    - x-coordinate (in rdc_m) of the center of the upper left pixel: 10.000
+    - y-coordinate (in rdc_m) of the center of the upper left pixel: 625.000
 
 ## projection and cardinality read from data source
 
