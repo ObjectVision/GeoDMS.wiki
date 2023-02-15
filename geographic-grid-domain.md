@@ -41,7 +41,7 @@ In two cases it is needed to configure the projection information and cardinalit
 The following examples present the configuration of the geographic grid domain for the example.
 
 <details><summary>
-example (default order of Y, X in point functions, see [[XY order]]]):
+example (default order of Y, X in point functions, see [[XY order]]):
 </summary>
 
 <pre>
@@ -76,7 +76,7 @@ container grid
 </details>
 
 <details><summary>
-example (X, Y order in point functions, see [[XY order]]]):
+example (X, Y order in point functions, see [[XY order]]):
 </summary>
 
 <pre>
