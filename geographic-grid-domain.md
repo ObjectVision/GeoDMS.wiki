@@ -52,11 +52,9 @@ unit&lt;fpoint&gt;  rdc_meter_base
    , Format     = "EPSG:28992";
 unit&lt;fpoint&gt; rdc_meter := range(rdc_meter_base, point(300000[m], 0[m]), point(625000[m],280000[m]));
 
-
 // configure the cardinality for the grid domain
 parameter&lt;int16&gt; nrofrows := int16(3250);
 parameter&lt;int16&gt; nrofcols := int16(2700);
-
 
 // configure the grid domain
 unit&lt;spoint&gt; rdc_100m
