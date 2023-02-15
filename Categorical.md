@@ -13,4 +13,4 @@ Ordinal data is categorial data for which the values have a meaningful ordering.
 
 ### non-ordinal
 
-Non-ordinal categorial data use numeric data values without logical order. Representation gender information with a 1 for male and 2 for female is an example of this type of data. Mathematical/statistical operations on this type of data usually results in meaningless output.
+Non-ordinal categorial data use numeric data values without logical order. Representation gender information with a 1 for male and 2 for female is an example of this type of data. Be cautions with mathematical/statistical operations on this type of data.
