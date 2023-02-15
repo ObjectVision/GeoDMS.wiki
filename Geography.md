@@ -6,10 +6,10 @@ To work with geographic data, coordinates are used expressed in a [[coordinate s
 ## type of geographic data
 
 The GeoDMS supports both working with
--   [[grid/raster data|grid]]
--   [[vector data]]
+- [[grid/raster data|grid data]]
+- [[vector data]]
 
 ## coordinate ordering
 
--   [[XY order]]
--   [[point order in polygons]]
+- [[XY order]]
+- [[point order in polygons]]
