@@ -112,15 +112,14 @@ container grid
 
 #### explanation:
 
-- The rdc_meter unit defines the unit for the coordinate system, in this example RDC coordinates.
-- The TopLeftCoord [[parameter]] defines the coordinate of the TopLeft cell, the origin of the grid in world coordinates.
-- The [[expression]] of the geographic grid domain unit rdc_100m configures the relation from the grid coordinates towards the rdc_meter coordinates. The expression consists of two components:
+- The rdc_meter unit defines the unit for the coordinate system (rijksdriehoek coordinates).
+- The [[expression]] for the geographic grid domain consists of two components:
 
 1. a [[range]] function resulting in a range of rdc_meter coordinates. The range function has three [[arguments|argument]]:
     1. the result of the configured [[gridset]] function.
     2. the origin coordinate of the grid, expressed in the local grid coordinates.
     3. the number of columns and number of rows, expressed in the values type of the local grid coordinates.
-2. a gridset function, defining the relation. This function has four arguments
+2. a gridset function, defining the relation from the geographic coordinates to the local grid coordinates. This function has four arguments:
     1. the unit of the coordinate system, in this example rdc_meter. 
     2. the gridsize, in this case 100 meter in both X and Y directions.
        The gridsize in both directions is configured with a point function in the values typeof the rdc_meter coordinates.
