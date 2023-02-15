@@ -3,7 +3,7 @@ The GeoDMS calculates visualises [geographic](https://github.com/ObjectVision/Ge
 
 To combine grids with other [[grid|grid data]] or [[vector data]], they need refer to the same [geographical coordinate system](https://en.wikipedia.org/wiki/Geographic_coordinate_system).
 
-Grid data is related to a [geographical coordinate system](https://en.wikipedia.org/wiki/Geographic_coordinate_system) by it's domain unit([[grid domain]]). A geopgraphic grid domain needs to be aware of:
+Grid data is related to a [geographical coordinate system](https://en.wikipedia.org/wiki/Geographic_coordinate_system) by it's domain unit ([[grid domain]]). A geopgraphic grid domain needs to be aware of:
 
 - the [[values unit]] of the geographical [[coordinate system]]
 - [[projection information]] on how to relate the local grid coordinates to world coordinates, in a specific coordinate system.
