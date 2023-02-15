@@ -1,4 +1,4 @@
-*[[Configuration examples]]: TableComposer*
+*[[Configuration examples]] TableComposer*
 
 The TableComposer is a scriptblock using the [[Str StorageManager]] and a set of GeoDMS functions to **write** data from a delimited 
 [[ASCII file|ASCII Files]].
