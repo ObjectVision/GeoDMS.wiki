@@ -8,33 +8,9 @@ In a [GIS](https://en.wikipedia.org/wiki/Geographic_information_system) environm
 
 In the GeoDMS a grid is defined by a [[grid domain]]. Attributes with characteristics for the cells of the grid are called [[grid data]]. 
 
+## see also
 
-## geographic grids
-
-The GeoDMS can calculate with and visualize [[geographic|geography]] grid data.
-
-To combine grids with other grid or vector data, they need refer to the same [geographical coordinate system](https://en.wikipedia.org/wiki/Geographic_coordinate_system).
-
-Grid data is related to a [geographical coordinate system](https://en.wikipedia.org/wiki/Geographic_coordinate_system) by  it's domain_unit (grid domain). This grid domain therefore needs to be aware of:
-
--   the unit of the geographical coordinate system
--   the projection information on how to interpret the relation of the grid domain (local coordinates) with the geographical coordinate system.
-
-The following picture shows the relevant parameters of the [[projection]] information:
-
-[[images/Grid_domain.png]]
-
-This projection information need to be configured as [[expression]] of the geographic grid domain unit. The parameters needed for this relation are (example values from grid domain in the RuimteScanner):
-
--   pixel size in the x-direction in map units: 100
--   pixel size in the y-direction in map units: -100
--   x-coordinate of the center of the upper left pixel: 10.000
--   y-coordinate of the center of the upper left pixel: 625.000
-
-See [[Configuration examples]] grid for more information on how to relate grids with other projections or vector data to a grid domain and vice versa.
-
-## topics
-
-1.  [[Grid Domain]]
-2.  [[Grid Data]]
-3.  [[Base Grid]]
+1. [[grid domain]]
+2. [[geographic grid domain]]
+2. [[grid data]]
+3. [[base grid]]
