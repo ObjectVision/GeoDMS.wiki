@@ -129,3 +129,5 @@ container grid
     4. the values type of the resulting gridset, in this case spoint.
 
 Each attribute configured with this rdc_100m unit as domain unit should always have 3,250 rows and 2,700 columns.
+
+In the [[gridset]] functions, do not use arguments that are read from large primary data files, see the [[gridset]] documentation. 
