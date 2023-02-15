@@ -46,7 +46,7 @@ example (default order of Y, X in point functions, see [[XY order]]]):
 
 <pre>
 // configure the units for the coordinate system
-unit&lt;float32&gt; m:= baseunit('m', float32)
+unit&lt;float32&gt; m:= baseunit('m', float32);
 unit&lt;fpoint&gt;  rdc_meter_base
    : DialogData = "ngr_layer" 
    , SpatialReference<sup>1</sup> = "EPSG:28992";
@@ -68,7 +68,7 @@ unit&lt;spoint&gt; rdc_100m
       ,point(int16(0), int16(0))
       ,point(nrofrows, nrofcols)
    )
-,  Descr = "rdCoords/100m van NW naar SE (3250 rows, 2700 cols)";
+,  Descr = "coordinates from NW to SE (3250 rows, 2700 cols)";
 
 1) before version 8.70, use the property Rormat in stead of SpatialReference.
 </pre>
