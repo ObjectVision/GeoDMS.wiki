@@ -35,6 +35,7 @@ parameter&lt;string&gt; GDAL_Driver : ['netCDF'];
 ### options
 There are various driver specific [[options|GDAL Options]] available to modify the behavior of a driver. 
 
-
+### development
+As GDAL (especially GDAL3 and writing data with GDAL) is relatively new, there might be some issues. See [[gdal update issues]] for the latest information.      
 
 
