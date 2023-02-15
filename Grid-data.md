@@ -1,4 +1,4 @@
-Grid data are numeric or boolean [[attributes|attribute]] for a two-dimensional [[domain unit]]. 
+Grid data are numeric or boolean [[attributes|attribute]] for a [[grid domain]]. 
 In GeoDMS applications, grid data is often spatial, meaning they describe a rectangle of the earth surface.
 
 The spatial reference of grid data is derived from the [[projection]] information of the domain unit.
