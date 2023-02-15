@@ -69,7 +69,7 @@ container grid
          )
          ,point(int16(0), int16(0))
          ,point(nrofrows, nrofcols)
-      )
+      );
 }
 1) before version 8.70, use the property Format in stead of SpatialReference.
 </pre>
