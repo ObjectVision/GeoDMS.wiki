@@ -14,29 +14,31 @@ The following picture shows the relevant parameters for the configuration or a g
 
 [[images/Grid_domain.png]]
 
-The following information is needed for the grid domain to be configured:  
-- the values unit for the coordinate system is rdc_m(https://nl.wikipedia.org/wiki/Rijksdriehoeksco%C3%B6rdinaten)
-- the cardinality is defined by the number or rows (3250) and number of columns (2700)
+The following information is needed to configure the grid domain for this example:  
+- the values unit for the coordinate system is rdc_m(https://nl.wikipedia.org/wiki/Rijksdriehoeksco%C3%B6rdinaten), expressing coordinates in meters 
+- the cardinality is defined by the number or rows (3.250) and number of columns (2700)
 - the projection information:
-    - pixel size in the x-direction in map units: 100
-    - pixel size in the y-direction in map units: -100
-    - x-coordinate (in rdc_m) of the center of the upper left pixel: 10.000
-    - y-coordinate (in rdc_m) of the center of the upper left pixel: 625.000
+    - pixel size in the x-direction (in meter): 100
+    - pixel size in the y-direction (in meter): -100
+    - x-coordinate (in meter) of the center of the upper left pixel: 10.000
+    - y-coordinate (in meter) of the center of the upper left pixel: 625.000
 
-## projection and cardinality read from data source
+The GeoDMS supports two ways of configuring this information:
+
+### projection and cardinality read from data source
 
 The projection information and cardinality of a geographical domain unit can be read from a data source with a GeoDMS raster [[StorageManager]], see for example [[GeoTiff]]. Use the [[DialogData]] [[property]] to relate the [[unit]] to the used coordinate system.
 
 This way of configuring is easier and less error-prone as the explicit configuration with GeoDMS functions (2). 
 
-## explicit configuration with GeoDMS functions
+### explicit configuration with GeoDMS functions
 
 In two cases it is needed to configure the projection information and cardinality explicitly (2):
 
 1.  if another geographic domain unit is needed as for which the data is stored in the data source, a selection that can be read from a Tiff source with a ReadData attribute.
 2.  if a fixed domain is needed and the source files need to be checked if their projection information and cardinality corresponds with this    configured domain.
 
-The following example presents the configuration of a geographic domain unit: rdc_100m.
+The following example presents the configuration of the geographic domain unit from the example: rdc_100m.
 
 *Example (default order of Y,X in point functions, see [[XY order]]]):*
 
