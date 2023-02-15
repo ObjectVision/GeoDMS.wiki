@@ -30,12 +30,7 @@ set VCPKG_DEFAULT_TRIPLET=x64-windows
 </pre>
 
 <pre>
-vcpkg install openssl-windows --triplet x64-windows
-vcpkg install sqlite3[rtree] --triplet x64-windows
-vcpkg install gdal --triplet x64-windows
-vcpkg install boost --triplet x64-windows
-vcpkg install boost-locale --triplet x64-windows
-vcpkg install ms-gsl --triplet x64-windows
+vcpkg install boost boost-locale openssl-windows sqlite3[rtree] gdal ms-gsl --triplet x64-windows
 </pre>
 
 The vcpkg triplet you use may vary depending on the platform specifics.
@@ -58,11 +53,7 @@ From setup select the latest Integrated Performance Primitives (IPP) library. Op
 Additional to the above dependencies, for building the imGui based new GeoDmsGUI executable (still under development):
 
 <pre>
-vcpkg install imgui[docking-experimental] --triplet x64-windows
-vcpkg install glfw3 --triplet x64-windows
-vcpkg install opengl --triplet x64-windows
-vcpkg install stb --triplet x64-windows
-vcpkg install glew --triplet x64-windows
+vcpkg install imgui[docking-experimental] glfw3 opengl stb glew --triplet x64-windows
 </pre>
 
 ## building the GeoDMS DLLs
