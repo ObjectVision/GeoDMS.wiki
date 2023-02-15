@@ -71,7 +71,7 @@ container grid
          ,point(nrofrows, nrofcols)
       )
    ,  Descr = "coordinates from NW to SE (3250 rows, 2700 cols)";
-
+}
 1) before version 8.70, use the property Format in stead of SpatialReference.
 </pre>
 </details>
