@@ -43,14 +43,14 @@ The following examples present the configuration of the geographic grid domain f
 <details><summary>
 example (default order of Y,X in point functions, see [[XY order]]]):
 </summary>
+
 <pre>
 // configure the units for the coordinate system
 unit&lt;float32&gt; m:= baseunit('m', float32)
-unit&lt;fpoint&gt;  point_rd_base
+unit&lt;fpoint&gt;  rdc_meter_base
    : DialogData = "ngr_layer" 
    , Format     = "EPSG:28992";
-unit&lt;fpoint&gt; point_rd 
-:= range(point_rd_base, point(300000[m], 0[m]), point(625000[m],280000[m]));
+unit&lt;fpoint&gt; rdc_meter := range(rdc_meter_base, point(300000[m], 0[m]), point(625000[m],280000[m]));
 
 
 // configure the cardinality for the grid domain
