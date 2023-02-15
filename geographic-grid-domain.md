@@ -1,3 +1,65 @@
 A geographic domain unit is a [[grid domain]] unit related to a a part of the world.
 
 [[projection]] information is used to relate the grid coordinates to world coordinates, in a specific [[coordinate system]].
+
+Each geographic grid domain is defined by it's [[coordinate system|How to configure a coordinate system]], it's [[projection]] information and (as each other domain unit it's [[cardinality]].
+
+The GeoDMS supports two ways of configuring geographic grid domain units:
+
+## projection and cardinility read from data source
+
+The projection information and cardinality of the geographical domain unit can be read from a data source with a GeoDMS [[StorageManager]], see for example GeoTiff data.The relation towards the [[unit]] for the coordinate system is in these cases configured with the DialogData property.
+
+This way of configuring is easier and less error-prone as the explicit configuration with GeoDMS functions (2). Therefore it is advised (and used) for most geographical domain units.
+
+## explicit configuration with GeoDMS functions
+
+In two cases it is needed to configure the projection information and cardinality explicitly (2):
+
+1.  if another geographic domain unit is needed as for which the data is stored in the data source, a selection that can be read from a Tiff source with a ReadData attribute.
+2.  if a fixed domain is needed and the source files need to be checked if their projection information and cardinality corresponds with this    configured domain.
+
+The following example presents the configuration of a geographic domain unit: rdc_100m.
+
+*Example (default order of Y,X in point functions, see [[XY order]]]):*
+
+<pre>
+unit&lt;fpoint&gt; rdc_meter: Range = "[{300000, 0}, {625000, 280000})";
+
+parameter&lt;rdc_meter&gt; TopLeftCoord :=  point(float32(625000), float32(10000), rdc_meter);
+
+parameter&lt;int16&gt; nrofrows := int16(3250);
+parameter&lt;int16&gt; nrofcols := int16(2700);
+
+unit&lt;spoint&gt; rdc_100m
+:= range(
+      gridset(
+         rdc_meter
+        ,point(float32(-100), float32(100), rdc_meter)
+        ,TopLeftCoord
+        ,spoint
+      )
+      ,point(int16(0), int16(0))
+      ,point(nrofrows, nrofcols)
+   )
+,  Descr = "rdCoords/100m van NW naar SE (3250 rows, 2700 cols)";
+</pre>
+
+-   The rdc_meter unit defines the unit for the coordinate system, in this example RDC coordinates.
+-   The TopLeftCoord [[parameter]] defines the coordinate of the TopLeft cell, the origin of the grid in world coordinates.
+-   The [[expression]] of the geographic grid domain unit rdc_100m configures the relation from the grid coordinates towards the rdc_meter coordinates. The expression consists of two components:
+
+1.  a [[range]] function resulting in a range of rdc_meter coordinates. The range function has three [[arguments|argument]]:
+    1.  the result of the configured [[gridset]] function.
+    2.  the origin coordinate of the grid, expressed in the local grid coordinates.
+    3.  the number of columns and number of rows, expressed in the values type of the local grid coordinates.
+2.  a gridset function, defining the relation. This function has four arguments
+    1.  the unit of the coordinate system, in this example rdc_meter. 
+    2.  the gridsize, in this case 100 meter in both X and Y directions.
+        The gridsize in both directions is configured with a point function in the values typeof the rdc_meter coordinates.
+        1.  In X direction, the coordinate values are increasing so a positive value of 100 is configured in this direction.
+        2.  In Y direction, the coordinates values are decreasing so a negative value of -100 is configured in this direction.
+    3.  the LeftTop(origin) coordinate in in the values type of the rdc_meter.
+    4.  the values type of the resulting gridset, in this case spoint.
+
+Each attribute configured with this rdc_100m unit as domain unit should always have 3,250 rows and 2,700 columns.
