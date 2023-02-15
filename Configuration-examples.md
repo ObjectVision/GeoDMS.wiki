@@ -22,8 +22,9 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 
 ### Grids
 <table>
-<tr><td>[[Potential with kernel]]</td><td>[[Point 2 Grid]]</td><td>[[Grid 2 Point]]</td></tr>
-<tr><td>[[Explicit Tiling]]</td><td>[[Rotate Scale Shear a grid]]</td><td>[[Grid 2 polygon|Grid 2 polygon example]]</td></tr>
+<tr><td>[[Geographic grid domain]]</td><td>[[Potential with kernel]]</td><td>[[Point 2 Grid]]</td></tr>
+<tr><td>[[Grid 2 Point]]</td><td>[[Explicit Tiling]]</td><td>[[Rotate Scale Shear a grid]]</td>
+<tr><td>[[Grid 2 polygon|Grid 2 polygon example]]</td></tr>
 </table>
 
 ### Data sources
