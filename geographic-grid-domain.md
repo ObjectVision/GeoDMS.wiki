@@ -44,8 +44,7 @@ The following examples present the configuration of the geographic grid domain f
 example (default order of Y,X in point functions, see [[XY order]]]):
 </summary>
 <pre>
-unit&lt;fpoint&gt; rdc_meter: Range = "[{300000, 0}, {625000, 280000})";
-
+unit&lt;fpoint&gt;         rdc_meter    : Range = "[{300000, 0}, {625000, 280000})";
 parameter&lt;rdc_meter&gt; TopLeftCoord :=  point(float32(625000), float32(10000), rdc_meter);
 
 parameter&lt;int16&gt; nrofrows := int16(3250);
@@ -66,21 +65,23 @@ unit&lt;spoint&gt; rdc_100m
 </pre>
 </details>
 
--   The rdc_meter unit defines the unit for the coordinate system, in this example RDC coordinates.
--   The TopLeftCoord [[parameter]] defines the coordinate of the TopLeft cell, the origin of the grid in world coordinates.
--   The [[expression]] of the geographic grid domain unit rdc_100m configures the relation from the grid coordinates towards the rdc_meter coordinates. The expression consists of two components:
+#### explanation:
 
-1.  a [[range]] function resulting in a range of rdc_meter coordinates. The range function has three [[arguments|argument]]:
-    1.  the result of the configured [[gridset]] function.
-    2.  the origin coordinate of the grid, expressed in the local grid coordinates.
-    3.  the number of columns and number of rows, expressed in the values type of the local grid coordinates.
-2.  a gridset function, defining the relation. This function has four arguments
-    1.  the unit of the coordinate system, in this example rdc_meter. 
-    2.  the gridsize, in this case 100 meter in both X and Y directions.
-        The gridsize in both directions is configured with a point function in the values typeof the rdc_meter coordinates.
-        1.  In X direction, the coordinate values are increasing so a positive value of 100 is configured in this direction.
-        2.  In Y direction, the coordinates values are decreasing so a negative value of -100 is configured in this direction.
-    3.  the LeftTop(origin) coordinate in in the values type of the rdc_meter.
-    4.  the values type of the resulting gridset, in this case spoint.
+- The rdc_meter unit defines the unit for the coordinate system, in this example RDC coordinates.
+- The TopLeftCoord [[parameter]] defines the coordinate of the TopLeft cell, the origin of the grid in world coordinates.
+- The [[expression]] of the geographic grid domain unit rdc_100m configures the relation from the grid coordinates towards the rdc_meter coordinates. The expression consists of two components:
+
+1. a [[range]] function resulting in a range of rdc_meter coordinates. The range function has three [[arguments|argument]]:
+    1. the result of the configured [[gridset]] function.
+    2. the origin coordinate of the grid, expressed in the local grid coordinates.
+    3. the number of columns and number of rows, expressed in the values type of the local grid coordinates.
+2. a gridset function, defining the relation. This function has four arguments
+    1. the unit of the coordinate system, in this example rdc_meter. 
+    2. the gridsize, in this case 100 meter in both X and Y directions.
+       The gridsize in both directions is configured with a point function in the values typeof the rdc_meter coordinates.
+        1. In X direction, the coordinate values are increasing so a positive value of 100 is configured in this direction.
+        2. In Y direction, the coordinates values are decreasing so a negative value of -100 is configured in this direction.
+    3. the LeftTop(origin) coordinate in in the values type of the rdc_meter.
+    4. the values type of the resulting gridset, in this case spoint.
 
 Each attribute configured with this rdc_100m unit as domain unit should always have 3,250 rows and 2,700 columns.
