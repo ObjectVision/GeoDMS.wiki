@@ -1,7 +1,7 @@
 Numeric data can be categorised as:
 
 - [[Numerical]]: values describing quantities/measurements
-- [[Categorical]] values describing characteristics or groups
+- [[Categorical]]: values describing characteristics or groups
 
 
 This distinction is important in interpreting your values. It effects:
