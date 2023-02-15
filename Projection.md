@@ -4,7 +4,7 @@ For multiple [[grid file formats|grid data]] the projection information is read 
 
 The projection information can also be explicit y configured in the GeoDMS configuration, see: [[geographic grid domain]].
 
-The projection is presented in the [[GeoDMS GUI]] > Detail Pages > General > Projection for the geographic domain unit and all [[attributes|attribute]]  with this [[unit]] as [[domain unit]].
+The projection is presented in the [[GeoDMS GUI]] > Detail Pages > General > Projection for the geographic domain unit and all [[attributes|attribute]]  with this [[domain unit]].
 
 ## contents
 
