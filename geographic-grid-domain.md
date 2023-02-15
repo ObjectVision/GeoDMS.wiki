@@ -45,32 +45,34 @@ example (default order of Y, X in point functions, see [[XY order]]]):
 </summary>
 
 <pre>
-// configure the units for the coordinate system
-unit&lt;float32&gt; m:= baseunit('m', float32);
-unit&lt;fpoint&gt;  rdc_meter_base
-   : DialogData = "ngr_layer" 
-   , SpatialReference<sup>1</sup> = "EPSG:28992";
-unit&lt;fpoint&gt; rdc_meter := range(rdc_meter_base, point(300000[m], 0[m]), point(625000[m],280000[m]));
+container grid
+{
+   // configure the units for the coordinate system
+   unit&lt;float32&gt; m:= baseunit('m', float32);
+   unit&lt;fpoint&gt;  rdc_meter_base
+      : DialogData = "ngr_layer" 
+      , SpatialReference<sup>1</sup> = "EPSG:28992";
+   unit&lt;fpoint&gt; rdc_meter := range(rdc_meter_base, point(300000[m], 0[m]), point(625000[m],280000[m]));
 
-// configure the cardinality for the grid domain
-parameter&lt;int16&gt; nrofrows := int16(3250);
-parameter&lt;int16&gt; nrofcols := int16(2700);
+   // configure the cardinality for the grid domain
+   parameter&lt;int16&gt; nrofrows := int16(3250);
+   parameter&lt;int16&gt; nrofcols := int16(2700);
 
-// configure the grid domain
-unit&lt;spoint&gt; rdc_100m
-:= range(
-      gridset(
-         rdc_meter
-        ,point(float32(-100), float32(100), rdc_meter)
-        ,TopLeftCoord
-        ,spoint
-      )
-      ,point(int16(0), int16(0))
-      ,point(nrofrows, nrofcols)
-   )
-,  Descr = "coordinates from NW to SE (3250 rows, 2700 cols)";
+   // configure the grid domain
+   unit&lt;spoint&gt; rdc_100m
+   := range(
+         gridset(
+            rdc_meter
+           ,point(float32(-100), float32(100), rdc_meter)
+           ,TopLeftCoord
+           ,spoint
+         )
+         ,point(int16(0), int16(0))
+         ,point(nrofrows, nrofcols)
+      )
+   ,  Descr = "coordinates from NW to SE (3250 rows, 2700 cols)";
 
-1) before version 8.70, use the property Rormat in stead of SpatialReference.
+1) before version 8.70, use the property Format in stead of SpatialReference.
 </pre>
 </details>
 
