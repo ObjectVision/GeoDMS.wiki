@@ -1,6 +1,7 @@
 Modelling in GeoDMS terms is the process of writing/editing a (set of) configuration file(s). 
-
 In these files usually [[source data|data source]] is read and [[calculations|expression]] are configured.
+
+The [[GeoDMS GUI]] can be used as a tool in developing your model.
 
 It is a good habit to also document your configuration.
 
