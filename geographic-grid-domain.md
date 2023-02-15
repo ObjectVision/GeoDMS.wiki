@@ -6,7 +6,7 @@ Grid data is related to a [geographical coordinate system](https://en.wikipedia.
 - the [[values unit]] of the geographical [[coordinate system]]
 - [[projection information|projection]] on how to relate the local grid coordinates to world coordinates, in a specific coordinate system.
 
-_A geographic domain unit is a [[grid domain]] unit related to a a part of the world._
+_A geographic domain unit is a [[grid domain]] related to a a rectangle part of the world._
 
 ## example
 
