@@ -1,11 +1,11 @@
-[Arc Info Binary Grid](https://en.wikipedia.org/wiki/Esri_grid) Files can be read with the GDAL [[StorageManager]].
+[Arc Info Binary Grid](https://en.wikipedia.org/wiki/Esri_grid) Files can be read with gdal.grid.
 
 ## example
 <pre>
 unit&lt;wpoint&gt; aig
-:   StorageName = "%sourcedatadir%/aigrid_test"
-,   StorageType = "gdal.grid"
-,   DialogData  = "Geography/WorldBaseUnit"
+: StorageName = "%sourcedatadir%/aigrid_test"
+, StorageType = "gdal.grid"
+, DialogData  = "Geography/WorldBaseUnit"
 {
    unit&lt;wpoint&gt; World1kmGrid := TiledUnit(
          point(uint16(1024), uint16(1024), aig)
