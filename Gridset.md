@@ -30,7 +30,7 @@ The [[values unit]] of the *baseunit*, *size* and *offset* [[arguments|argument]
 
 The evaluation of a gridset, like the [[BaseUnit]] is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes times consuming. Expanding tree items in the treeview becomes slow. Therefor we advice to use the contents of large primary data file (or complex calculations) as little as possible in configuring gridsets.
 
-If multiple [[grid domains|grid domain]] are needed, use the [[range]] function with arguments that might result from primary data and a gridset with arguments not dependent on primary data (see example 2). The variable arguments of the range are not part of the meta/scheme information and do not influence the speed in expanding tree items in the GUI. 
+If multiple [[geographic grid domains|geographic grid domain]] are needed, use the [[range]] function with arguments that might result from primary data and a gridset with arguments not dependent on primary data (see example 2). The variable arguments of the range are not part of the meta/scheme information and do not influence the speed in expanding tree items in the GUI. 
 
 ## example
 <pre>
