@@ -1,10 +1,10 @@
 *[[Miscellaneous functions]] GeoDmsPlatform*
 
+**This function is Obsolete since v8.7.0.**
+
 ## syntax
 
 - GeoDmsPlatform()
-
-This function is Obsolete since v8.7.0.
 
 ## definition
 
