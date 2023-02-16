@@ -4,13 +4,11 @@
 
 - GeoDmsPlatform()
 
+This function is Obsolete since v8.7.0.
+
 ## definition
 
 GeoDmsPlatform() results in a string [[parameter]] indicating if the running GeoDMS executable is a **Win32 or X64 version**.
-
-## since version
-
-7.018
 
 ## example
 
