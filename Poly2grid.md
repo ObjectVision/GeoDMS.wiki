@@ -54,7 +54,7 @@ Simplifying polygons can help to improve the calculation speed. See [[Geometric 
 
 <pre>
 attribute&lt;source/district&gt; DistrictGrid (gridunit/gridcel_10m) := 
-   <B>poly2grid(</B>Source/District/border, gridunit/gridcel_10m, 1<B>)</B>;
+   <B>poly2grid(</B>Source/District/border, gridunit/gridcel_10m<B>)</B>;
 </pre>
 
 ## see also
