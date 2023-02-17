@@ -33,10 +33,10 @@ conversions within a coordinate system, for instance to integer coordinates or f
 1) configure the new [[values unit]] with an [[expression]] relating to the original values unit.
 2) relate the coordinates with the [[value]] function
 
-See the following example:
+See the following example (default order of Y, X in point functions, see [XY order](https://github.com/ObjectVision/GeoDMS/wiki/XY-order)):
 <pre>
 unit&lt;float32&gt; m               := baseunit('m', float32), label = "meter";
-unit&lt;fpoint&gt;  point_rd_base   : format = "EPSG:28992";
+unit&lt;fpoint&gt;  point_rd_base   : SpatialReference = "EPSG:28992";
 unit&lt;fpoint&gt;  point_rd        := range(point_rd_base, point(300000[m],0[m]), point(625000[m],280000[m]));
 unit&lt;ipoint&gt;  point_rd_ipoint := ipoint(point_rd);
 unit&lt;ipoint&gt;  point_rd_hectom := <I>//values unit for rijkdsriehoek coordinates in hectometers</I>
@@ -57,9 +57,9 @@ For [[polygon data|polygon]], converting coordinates might result in unexpected 
 
 [[images/ConvertCoordinatesIssue.png]]
 
-This is related to the polygon data model, using artificial lines between rings. This issue can be solved by 
-[[cleaning the polygon geometry|clean polygon geometry]].
+This is related to the polygon data model, using artificial lines between rings. This issue can be solved by [[cleaning the polygon geometry|clean polygon geometry]].
 
 ## see also
 
--   [[coordinate system]]
+- [[coordinate system]]
+- [[How to configure a coordinate system]]
