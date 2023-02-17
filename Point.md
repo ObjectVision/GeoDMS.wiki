@@ -9,8 +9,7 @@ In the GeoDMS point data items are used for:
 
 The [[feature attribute]] of point [[vector data]] always refers to **one** coordinate for each element in the [[domain unit]].
 
-Vector point data is often read from a [[ESRI Shapefile]] or [[Geopackage]]. X and Y [[attributes|attribute]] can also easily be read as numeric
-attributes from a [[data source]] and combined with a [[point function]] to a [[feature attribute]], as in the next example.
+Vector point data is often read from a [[ESRI Shapefile]] or [[Geopackage]]. X and Y [[attributes|attribute]] can also easily be read as numeric attributes from a [[data source]] and combined with a [[point function]] to a [[feature attribute]], as in the next example.
 
 <pre>
 unit&lt;uint32&gt; residence
@@ -23,8 +22,8 @@ unit&lt;uint32&gt; residence
 }
 </pre>
 
-The x and y attributes are read from the data source with as values unit coord_rd. The geometry [[data item]] combines both x and y
-coordinate with the point function to create a two dimensional data item of coordinates. The values unit of this [[geometry]] attribute is
+The x and y attributes are read from the data source with as values unit coord_rd. The [[geometry]] [[data item]] combines both x and y
+coordinate with the point function to create a two dimensional data item of coordinates. The [[values unit]] of this [[geometry]] attribute is
 point_rd, defining the coordinate system.
 
 Subitems of the location item can be configured to define multiple [[visualisation styles|Visualisation Style]].
