@@ -15,8 +15,8 @@ Vector point data is often read from a [[ESRI Shapefile]] or [[Geopackage]]. X a
 
 <pre>
 unit&lt;uint32&gt; residence
-:   StorageName = "=System/DbName"
-,   SqlString   = "SELECT * FROM Residences ORDER BY id"
+:  StorageName = "=System/DbName"
+,  SqlString   = "SELECT * FROM Residences ORDER BY id"
 {
    attribute&lt;coord_rd&gt; x;
    attribute&lt;coord_rd&gt; y;
