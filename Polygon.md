@@ -1,6 +1,6 @@
 [[images/polygon_format.png]]
 
-Polygon [[feature attributes|feature attribute]] are [[attributes|attribute]] with a two-dimensional [[value type]] (PointGroup) and at least three coordinates for each entry in the [[domain unit]]. The last coordinate need to be the same as the first coordinate (closed geometry).
+Polygon [[feature attributes|feature attribute]] are [[attributes|attribute]] with a two-dimensional [[value type]] (PointGroup) and **at least three coordinates** for each entry in the [[domain unit]]. The last coordinate need to be the same as the first coordinate (closed geometry).
 
 Polygon attributes are used as feature attribute for [[vector data]]. 
 
