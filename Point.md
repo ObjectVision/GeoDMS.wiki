@@ -1,4 +1,4 @@
-- point [[data items|data item]] are data items with a two-dimensional [[value type]] (PointGroup) and a **single** coordinate for each entry.
+- point [[data items|data item]] are data items with a two-dimensional [[value type]] (PointGroup) and a **single coordinate** for each entry.
 - [[point function]] is a function creating point data items.
 
 The next topics on this page describe the point data item. The point function is described on the [[point function]] page.
