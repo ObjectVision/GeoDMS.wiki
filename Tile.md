@@ -5,7 +5,7 @@ The GeoDMS calculates with memory arrays. These arrays can be split up in a set 
 1. If the array size exceeds the available internal memory (especially in 32 bits mode)
 2. performance
 
-For one-dimensional [[domain units|domain unit]], the resulting data is called **segmented**.
+For one-dimensional [[domain units|domain unit]], the resulting data is called **segmented** (do not confus the term *segmented** with the concept of [[segment]]).
 
 For two-dimensional domain units (grid) the resulting data is called **tiled**.
 
