@@ -1,3 +1,5 @@
+[[image/grid_format.png]]
+
 A [[grid]] domain is a two-dimensional [[domain unit]], each cell is defined by a row and a column number.
 
 This implies the [[value type]] of the [[domain|domain unit]] is of type PointGroup.
