@@ -1,3 +1,5 @@
+[[images/polygon_format.png]]
+
 Polygon [[feature attributes|feature attribute]] are [[attributes|attribute]] with a two-dimensional [[value type]] (PointGroup) and at least three coordinates for each entry in the [[domain unit]].
 
 Polygon attributes are used as feature attribute for [[vector data]]. 
@@ -48,3 +50,9 @@ The following two [[domain units|domain unit]] are configured:
 Each ProvinceShape element is related to one province. This relation, called prvnr is read from the .dbf file.
 
 The feature attribute [[geometry]] is read from the [[shape file|ESRI Shapefile]] and has *polygon* configured as [[composition type|composition]].
+
+## see also
+- [[point]] data
+- [[arc]] data
+- [[vector]] data
+- [[grid data]]
