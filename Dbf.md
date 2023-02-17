@@ -13,7 +13,7 @@ Other data/value types can not be read from (e.g. date) or written to (e.g. all 
 ## Read
 The GeoDMS supports two ways of reading dbf files:
 
-- gdal.vect: we advice to use the gdal.vect StorageManager to read dbf files as it supports [[segmented|tiled]] data, see the next subparagraph.
+- gdal.vect: we advice to use the gdal.vect StorageManager to read dbf files as it supports [[segmented|tile]] data, see the next subparagraph.
 - dbf StorageManager
 
 ### gdal.vect
