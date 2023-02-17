@@ -30,4 +30,4 @@ Subitems of the location item can be configured to define multiple [[visualisati
 
 ## grid data
 
-As the nature of [[grid data]] is two-dimensional, the identification of a grid cell in a Grid Domain is also two-dimensional.
+As the nature of [[grid data|grid domain]] is two-dimensional, the identification of a grid cell in a Grid Domain is also two-dimensional.
