@@ -55,6 +55,7 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 
 ## points/arcs/polygons
 
+### conversion
 - [[RD2LatLongWgs84]] - *converts coordinates from RD to LatLongWgs84*
 - [[LatLongWgs842RD]]- *converts coordinates from LatLongWgs84 to RD*
 - [[RD2LatLongGE]]- *converts coordinates from RD to LatLongGE*
