@@ -21,7 +21,7 @@ GeoDMS functions like [[dist]] and [[connect_info]].
 
 Within the GeoDMS is possible to configure coordinate systems based on [lat](wikipedia:Latitude "wikilink") / [long](wikipedia:Longitude "wikilink") coordinates.
 
-Be carefull in interpreting the results of functions that assume the [Pythagorean theorem](wikipedia:Pythagorean_theorem "wikilink") can be used like [[dist]] and [[connect info]].
+Be carefull in interpreting the results of functions that assume the [Pythagorean theorem](wikipedia:Pythagorean_theorem "wikilink") can be used like [[dist]] and [[connect_info]].
 
 ## see also
 
