@@ -5,10 +5,12 @@ The following example shows how to configure the Dutch coordinate system ([Rijks
 <pre>
 unit&lt;float32&gt; m := baseunit('m', float32);
 unit&lt;fpoint&gt; point_rd_base
- :  DialogData = "ngr_layer"
- ,  Format     = "EPSG:28992";
+ :  DialogData       = "ngr_layer"
+ ,  SpatialReference = "EPSG:28992"; 
 
 unit&lt;fpoint&gt; point_rd := range(point_rd_base, point(0[m],300000[m]), point(280000[m],625000[m]));
+
+Until 8.7.0 the format property was used in stead of SpatialReference.
 </pre>
 
 Three units are configured:
