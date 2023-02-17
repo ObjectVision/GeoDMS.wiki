@@ -19,7 +19,7 @@ Vector data in GeoDMS applications is read from (and can also be written to some
 - [[ASCII Files]] : [[CSV]] (point) and [[XML]] (point, arc, polygon)
 - [[FileGeoDatabase]] (point, arc, polygon)
 - [[PostgreSQL PostGIS|PostGis]] (point, arc, polygon)
-- [[FSS]] files
+- [[FSS]] files (point, arc, polygon)
 
 ## vector calculations
 
