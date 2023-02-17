@@ -13,7 +13,7 @@ It is important to know the [[coordinate system]] of your vector data, as they m
 
 ## vector sources
 
-Vector data in GeoDMS applications is read from the following formats:
+Vector data in GeoDMS applications is read from (and can also be written to some of) the following formats:
 - [[ESRI Shapefile]] (point, arc, polygon)
 - [[GeoPackage]] (point, arc, polygon)
 - [[ASCII Files]] : [[CSV]] (point) and [[XML]] (point, arc, polygon)
