@@ -25,4 +25,5 @@ Be carefull in interpreting the results of functions that assume the [Pythagorea
 
 ## see also
 
--   [[coordinate conversions|coordinate conversions]]
+- [[How to configure a coordinate system]]
+- [[coordinate conversions|coordinate conversions]]
