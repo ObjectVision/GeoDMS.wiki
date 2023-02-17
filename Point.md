@@ -9,7 +9,7 @@ In the GeoDMS point data items are used for:
 
 The [[feature attribute]] of point vector data always refers to **one** coordinate for each element in the [[domain unit]].
 
-Vector data if often read from a [[shape|ESRI Shapefile]] file, but x and y [[attributes|attribute]] can also easily be read as numeric
+Vector data is often read from a [[ESRI Shapefile]] or [[Geopackage]], but x and y [[attributes|attribute]] can also easily be read as numeric
 attributes from other data sources and combined with a point function to a feature attribute, as in the next example.
 
 <pre>
