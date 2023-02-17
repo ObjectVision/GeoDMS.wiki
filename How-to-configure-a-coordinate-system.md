@@ -1,5 +1,6 @@
-[[Geographic|Geography]] coordinate systems are configured with a set of related [[units|unit]].
+[[Geographic|Geography]] [[coordinate systems|coordinate system]] are configured with a set of related [[units|unit]].
 
+## examples
 The following examples shows how to configure the Dutch coordinate system ([Rijksdriehoekmeting](https://nl.wikipedia.org/wiki/Rijksdriehoekscoördinaten)):
 
 1) default order of Y, X in point functions, see [[XY order]]: 
@@ -26,6 +27,8 @@ unit&lt;fpoint&gt; point_rd := range(point_rd_base, point(0[m],300000[m]), po
 
 Until 8.7.0 the format property was used instead of SpatialReference.
 </pre>
+
+### explanation
 
 Three units are configured:
 
