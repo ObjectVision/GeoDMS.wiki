@@ -7,7 +7,7 @@ Coordinates in the GeoDMS can be converted between and within [[coordinate syste
 ## between different coordinate systems
 
 There are two options to convert [[vector data]] between different coordinate systems:
-1. [[geometric functions]] are available to convert e.g. [Rijksdriehoekcoördinaten](https://nl.wikipedia.org/wiki/Rijksdriehoeksco%C3%B6rdinaten) to LatLongWgs84 coordinates. 
+1. [[geometric functions#points/arcs/polygons]] are available to convert e.g. [Rijksdriehoekcoördinaten](https://nl.wikipedia.org/wiki/Rijksdriehoeksco%C3%B6rdinaten) to LatLongWgs84 coordinates. 
 2. You can also define your own conversion from one coordinate system to another using EPSG codes:
 
 <pre>
