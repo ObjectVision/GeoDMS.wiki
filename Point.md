@@ -5,12 +5,12 @@ The next topics on this page describe the point data item. The point function is
 
 In the GeoDMS point data items are used for:
 
-## vector data
+## [[vector data]]
 
 The [[feature attribute]] of point vector data always refers to **one** coordinate for each element in the [[domain unit]].
 
 Vector point data is often read from a [[ESRI Shapefile]] or [[Geopackage]]. X and Y [[attributes|attribute]] can also easily be read as numeric
-attributes from a [[data source|DataSource]] and combined with a [[point function]] to a [[feature attribute]], as in the next example.
+attributes from a [[data source] and combined with a [[point function]] to a [[feature attribute]], as in the next example.
 
 <pre>
 unit&lt;uint32&gt; residence
