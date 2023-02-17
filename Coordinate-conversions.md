@@ -1,21 +1,24 @@
 Coordinates in the GeoDMS can be converted between and within [[coordinate systems|coordinate system]]. This can be useful if:
--   your source data uses different coordinates as your project
--   you want to convert vector data to grids or vice versa 
--   your coordinates need to be converted to integer coordinates for polygon operations
--   your want to [simplify your geometry](https://strk.kbt.io/blog/2012/04/13/simplifying-a-map-layer-using-postgis-topology/)
+- your source data uses different coordinates as your project
+- you want to convert vector data to grids or vice versa 
+- your coordinates need to be converted to integer coordinates for polygon operations
+- your want to [simplify your geometry](https://strk.kbt.io/blog/2012/04/13/simplifying-a-map-layer-using-postgis-topology/)
 
 ## between different coordinate systems
 
-To convert [[vector data]] between different coordinate systems, [[geometric functions]] are available to convert e.g.
-[Rijksdriehoekcoördinaten](https://nl.wikipedia.org/wiki/Rijksdriehoeksco%C3%B6rdinaten) to LatLongWgs84 coordinates. You can also define your own conversion from one coordinate system to another using EPSG codes:
+There are two options to convert [[vector data]] between different coordinate systems:
+1. [[geometric functions]] are available to convert e.g. [Rijksdriehoekcoördinaten](https://nl.wikipedia.org/wiki/Rijksdriehoeksco%C3%B6rdinaten) to LatLongWgs84 coordinates. 
+2. You can also define your own conversion from one coordinate system to another using EPSG codes:
 
 <pre>
-unit&lt;upoint&gt; rdc_base   : format = "EPSG:28992";
-unit&lt;dpoint&gt; wgs84_base : format = "EPSG:4326";
+unit&lt;upoint&gt; rdc_base   : SpatialReference = "EPSG:28992";
+unit&lt;dpoint&gt; wgs84_base : SpatialReference = "EPSG:4326";
 
 parametert&lt;rdc_base&gt;    rdc_point   := point(390390, 111612, rdc_base);
 parametert&lt;wgs84_baset&gt; wgs84_point := convert(rdc_point, wgs84_base);
 </pre>
+
+_Until 8.7.0 the format property was used instead of SpatialReference._
 
 ## vector data to grid and vice versa
 
