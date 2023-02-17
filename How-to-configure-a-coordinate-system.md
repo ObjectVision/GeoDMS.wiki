@@ -3,6 +3,8 @@
 ## examples
 The following examples shows how to configure the Dutch coordinate system ([Rijksdriehoekmeting](https://nl.wikipedia.org/wiki/Rijksdriehoekscoördinaten)):
 
+Until 8.7.0 the format property was used instead of SpatialReference.
+
 1) default order of Y, X in point functions, see [[XY order]]: 
 <pre>
 unit&lt;float32&gt; m := baseunit('m', float32);
@@ -11,8 +13,6 @@ unit&lt;fpoint&gt; point_rd_base
  ,  SpatialReference = "EPSG:28992"; 
 
 unit&lt;fpoint&gt; point_rd := range(point_rd_base, point(300000[m],0[m]), point(625000[m],280000[m]));
-
-Until 8.7.0 the format property was used instead of SpatialReference.
 </pre>
 
 
@@ -24,8 +24,6 @@ unit&lt;fpoint&gt; point_rd_base
  ,  SpatialReference = "EPSG:28992"; 
 
 unit&lt;fpoint&gt; point_rd := range(point_rd_base, point(0[m],300000[m]), point(280000[m],625000[m]));
-
-Until 8.7.0 the format property was used instead of SpatialReference.
 </pre>
 
 ### explanation
