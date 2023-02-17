@@ -1,10 +1,12 @@
 Polygon [[feature attributes|feature attribute]] are [[attributes|attribute]] with a two-dimensional [[value type]] (PointGroup) and at least three coordinates for each entry in the [[domain unit]].
 
-Polygon attributes are used as feature attribute for [[vector data]]. The points in the correct sequence define a [polygon](https://en.wikipedia.org/wiki/Polygon), a surface defined between a start point, one or more intermediates and an end point. The start point and end point need to be identical.
+Polygon attributes are used as feature attribute for [[vector data]]. 
 
-Polygon attributes are often used for [[geographic|Geography]] coordinates of regions, countries etc..
+The points in the correct sequence define a [polygon](https://en.wikipedia.org/wiki/Polygon), a surface defined between a start point, one or more intermediates and an end point. The start point and end point need to be identical.
 
-It is important to make the GeoDMS aware that a sequence of coordinates need to be interpreted as an polygon, this is done by configuring the [[composition type|composition]] to polygon.
+Polygon attributes are often used for [[geographic|Geography]] coordinates of regions, countries etc.
+
+To make the GeoDMS aware that a sequence of coordinates need to be interpreted as an polygon, this is done by configuring the [[composition type|composition]] to polygon.
 
 ## data model
 
