@@ -20,11 +20,13 @@ parametert&lt;wgs84_baset&gt; wgs84_point := convert(rdc_point, wgs84_base);
 
 _Until 8.7.0 the format property was used instead of SpatialReference._
 
-## vector data to grid and vice versa
+## conversions within a coordinate system
+
+### vector data to grid and vice versa
 
 See [[Point 2 Grid]] and [[Grid 2 Point]] examples for how to convert [[vector data]] to [[grid data]] and vice versa.
 
-## conversions within a coordinate system
+### vector data expressed in different [[values units|values unit]]
 
 conversions within a coordinate system, for instance to integer coordinates or from meter to hectometer can be configured in two steps:
 
