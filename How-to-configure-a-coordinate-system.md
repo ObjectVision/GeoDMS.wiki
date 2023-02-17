@@ -3,7 +3,7 @@
 ## examples
 The following examples shows how to configure the Dutch coordinate system ([Rijksdriehoekmeting](https://nl.wikipedia.org/wiki/Rijksdriehoekscoördinaten)):
 
-Until 8.7.0 the format property was used instead of SpatialReference.
+_Until 8.7.0 the format property was used instead of SpatialReference._
 
 1) default order of Y, X in point functions, see [[XY order]]: 
 <pre>
