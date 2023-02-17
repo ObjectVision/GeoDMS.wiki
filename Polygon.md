@@ -12,7 +12,7 @@ To make the GeoDMS aware that a sequence of coordinates need to be interpreted a
 
 In the GeoDMS data model a polygon is a sequence of points. The order of points in a sequence needs to be clockwise for exterior bounds (islands) and counter clockwise for holes in polygons (lakes).
 
-For polygons with multiple rings (islands or holes), artificial lines are added between the rings, that are ignored when mapping the data in a mapview. But these artificial lines can effect [[arc]] oriented functions like [[arc length]] and [[connect info]].
+For polygons with multiple rings (islands or holes), artificial lines are added between the rings, that are ignored when mapping the data in a mapview. But these artificial lines can effect [[arc]] oriented functions like [[arc_length]] and [[connect_info]].
 
 We advice to configure the [[split_polygon]] function first on polygons with multiple rings and apply arc oriented functions on the result of the split polygon.
 
