@@ -49,10 +49,10 @@ The following two [[domain units|domain unit]] are configured:
 
 Each ProvinceShape element is related to one province. This relation, called prvnr is read from the .dbf file.
 
-The feature attribute [[geometry]] is read from the [[shape file|ESRI Shapefile]] and has *polygon* configured as [[composition type|composition]].
+The feature attribute [[geometry]] is read from an [[ESRI Shapefile]] and has *polygon* configured as [[composition type|composition]].
 
 ## see also
-- [[point]] data
-- [[arc]] data
-- [[vector]] data
+- [[point]]
+- [[arc]]
+- [[vector data]]
 - [[grid data]]
