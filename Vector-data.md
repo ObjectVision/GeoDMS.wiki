@@ -1,13 +1,13 @@
-Vector data is data with a one-dimensional [[domain unit]], with at least one [[feature attribute]] and one or more other [[attributes|attribute]] for the same domain unit.
+Vector data is data with a one-dimensional [[domain unit]], with at least one [[feature attribute]] and optionally other [[attributes|attribute]] for the same domain unit.
 
 [[images/VectorDomain.png]]
 
-A feature attribute can refer to one ([[point]] data) or a sequence of elements ([[arc]]/[[polygon]] data) per entry.
+The feature attribute refers to the coordinates of the vectors. 
 
 The GeoDMS supports the following vector types:
-- point: point data, the feature attribute contains one coordinate per entry.
-- arc: arc data, the feature attribute contains at least two coordinates per entry.
-- polygon: polygon data, the feature attribute contains at least three coordinates per entry.
+- [[point]]: point data, the feature attribute refers to one coordinate per entry.
+- [[arc]]: arc data, the feature attribute refers to at least two coordinates per entry.
+- [[polygon]]: polygon data, the feature attribute refers to at least three coordinates per entry.
 
 It is important to know the [[coordinate system]] of your vector data, as they may effect the results of functions like [[arc_length]] and [[connect_info]].
 
