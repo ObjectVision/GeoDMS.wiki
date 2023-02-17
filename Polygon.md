@@ -26,9 +26,9 @@ The polygon example a describes a data structure where each element in a domain 
 container administrative
 {
    unit&lt;uint8&gt; province
-   :   NrofRows   = 13
-   ,   DialogData = "ProvinceShapes/prvnr"
-   ,   DialogType = "Map"
+   :  NrofRows   = 13
+   ,  DialogData = "ProvinceShapes/prvnr"
+   ,  DialogType = "Map"
    {
       attribute&lt;string&gt; label: 
          ['Abroad','Groningen','Friesland','Drenthe','Overijssel','Gelderland','Utrecht',
