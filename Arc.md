@@ -22,3 +22,9 @@ unit&lt;uint32&gt; road
    attribute&lt;string&gt;   name;
 }
 </pre>
+
+## see also
+- [[point]]
+- [[polygon]]
+- [[vector data]]
+- [[grid data]]
