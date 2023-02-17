@@ -17,3 +17,7 @@ Grid data in GeoDMS projects can be read from and or written to the following fo
 Most functions in the GeoDMS apply to attributes of both one-dimensional as well as grid domains. 
 
 The [[Grid functions]] apply only to attributes of grid domains, as they calculate with the two-dimensional structure of the data.
+
+## see also
+- [[vector data]]
+
