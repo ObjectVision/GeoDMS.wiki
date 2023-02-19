@@ -40,6 +40,20 @@ _Since version 7.199, is it also possible to configure data in such a way for do
 
 Primary data for [[data items|data_item]] is configured between square brackets [], comma separated. String values need to be single quoted. Configure a value for each entry of the domain unit.
 
+### two dimensional data items
+
+To configure two dimensional data items (coodinates), use the following syntax
+
+<pre>
+unit&lt;uint32&gt; PointSet : nrofrows = 4 
+{
+   attribute&lt;fpoint&gt; geometry : 
+   [
+      {0,0},{1,1},{2,2},{3,3}
+   ];
+}
+</pre>
+
 ### tabular data
 
 Configuring attribute values as in the earlier example is not so user-friendly for tabular data with multiple attributes. With the following configuration example, primary data can be stored in a configuration file and be edited as a table:
