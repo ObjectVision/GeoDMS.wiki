@@ -52,6 +52,8 @@ The GeoDMS supports two ways of writing dbf files:
 - gdalwrite.vect: we advice to use the gdalwrite.vect StorageManager to write dbf files see the next subparagraph.
 - dbf StorageManager
 
+_Be aware: the names of attributes written to a .dbf file may not exceed 10 characters, as the .dbf file does not support longer fields._
+
 We advise to write attributes to dbf file that do not have [[null]] values, as strange results might occur. Use the [[MakeDefined]] function to convert null values to a specific missing data value for your dbf file.  
 
 ### gdal.vect
