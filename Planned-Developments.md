@@ -1,8 +1,7 @@
 This section describes the planned developments in the GeoDMS software:
--   [[GDAL]]
--   [[Polygon and Arcs]]
--   [[Metadata (url property) in external browser]]
+- [[Polygon and Arcs]]
+- [[Metadata (url property) in external browser]]
 
 ## see also
--   [[Under Study]]
--   <http://www.mantis.objectvision.nl/view_all_bug_page.php> en selecteer op Assigned To=IdeaBox
+- [[Under Study]]
+- <http://www.mantis.objectvision.nl/view_all_bug_page.php> en selecteer op Assigned To=IdeaBox
