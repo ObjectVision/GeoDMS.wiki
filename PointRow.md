@@ -1,5 +1,7 @@
 *[[Geometric functions]] PointRow*
 
+[[images/PointRow_function.png]]
+
 ## syntax
 
 - PointRow(*point data item*)
