@@ -12,7 +12,7 @@ point_in_polygon(*point_data_item*, *polygon_data_item*) results for each point 
 
 The resulting [[values unit]] is the domain unit of the *polygon_data_item*.
 
-If a point is not located in any polygon, the function results in a [[null]] value. If a point is located in multiple polygons, the function results in the 'first' relation found. As the function uses a tile specific spatial index, the concept of what is first is dependent on the tile division. With the same tile division, the function is deterministic, but if the tile division is changed this can influence the results of this point_in_polygon function. If you want to explicitly configure the ranking of the polygons in these cases, use the [[point_in_ranked_polygon]] function.
+If a point is not located in any polygon, the function results in a [[null]] value (the orange point in the image). If a point is located in multiple polygons, the function results in the 'first' relation found. As the function uses a tile specific spatial index, the concept of what is first is dependent on the tile division. With the same tile division, the function is deterministic, but if the tile division is changed this can influence the results of this point_in_polygon function. If you want to explicitly configure the ranking of the polygons in these cases, use the [[point_in_ranked_polygon]] function.
 
 ## description
 
