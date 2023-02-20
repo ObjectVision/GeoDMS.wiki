@@ -1,5 +1,7 @@
 *[[Geometric functions]] centroid_or_mid*
 
+[[images/centroid_or_mid_function.png]]
+
 ## syntax
 
 - centroid_or_mid(*polygon_data_item*)
