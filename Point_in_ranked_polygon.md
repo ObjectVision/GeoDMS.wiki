@@ -1,4 +1,5 @@
 *[[Geometric functions]] point_in_ranked_polygon*
+[[images/point_in_all_ranked_polygon_function.png]]
 
 ## syntax
 
@@ -11,7 +12,7 @@ point_in_ranked_polygon(*point_data_item*, *polygon_data_item*, *rank_data_item*
 
 The resulting [[values unit]] is the [[domain unit]] of the *polygon_data_item*.
 
-If a point is not located in any polygon, the function results in a [[null]] value. If a point is located in multiple polygons, the function results in the polygon with the lowest *rank_data_item* value.
+If a point is not located in any polygon, the function results in a [[null]] value. If a point is located in multiple polygons (the red point in the image), the function results in the polygon with the lowest *rank_data_item* value.
 
 ## description
 
