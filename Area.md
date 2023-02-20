@@ -1,5 +1,7 @@
 *[[Geometric functions]] area*
 
+[[images/area_function.png]]
+
 ## syntax
 
 - area(*polygon_data_item*, *valuesunit*)
