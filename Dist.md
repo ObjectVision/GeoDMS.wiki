@@ -6,7 +6,7 @@
 
 ## definition
 
-dist(*destination*, *origin*) calculates the **distance between *origin* and *destination* points** of the same [[domain unit]].
+dist(*destination*, *origin*) calculates the **distance (as the crow flies) between *origin* and *destination* points** of the same [[domain unit]].
 
 The resulting [[data item]] has a float32 [[value type]] without [[metric]]. Use the [[value]] function to convert the result to the requested [[values unit]].
 
