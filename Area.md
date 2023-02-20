@@ -8,7 +8,7 @@
 
 ## definition
 
-area(*polygon_data_item*, *valuesunit*) calculates the **surface** of the polygon_data_item [[argument]].
+area(*polygon_data_item*, *valuesunit*) calculates the **surface** of the polygon_data_item [[argument]], in the image the green dotted area.
 
 The resulting [[values unit]] is configured as second argument.
 
