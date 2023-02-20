@@ -8,6 +8,8 @@
 
 PointRow(*point data item*) results in a [[data item]] with the **row numbers** of the *point data item* [[point]] data item.
 
+_Be aware, the result is depending on the [[XY order]]  _
+
 ## applies to
 
 data item *point data item* with a Point [[value type]]
