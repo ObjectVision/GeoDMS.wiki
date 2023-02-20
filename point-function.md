@@ -1,5 +1,7 @@
 *[[Geometric functions]] point function*
 
+[[images/point_function.png]]
+
 ## syntax
 
 -  point(*column*, *row*, *pointunit*)
