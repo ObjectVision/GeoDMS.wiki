@@ -1,5 +1,7 @@
 *[[Geometric functions]] PointCol*
 
+[[images/PointCol_function.png]]
+
 ## syntax
 
 - PointCol(*point data item*)
