@@ -1,5 +1,5 @@
 This section describes the planned developments in the GeoDMS software:
--   [[GDAL update]]
+-   [[GDAL]]
 -   [[Polygon and Arcs]]
 -   [[Metadata (url property) in external browser]]
 
