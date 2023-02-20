@@ -1,5 +1,7 @@
 *[[Geometric functions]] point_in_polygon*
 
+[[images/point_in_polygon_function.png]]
+
 ## syntax
 
 - point_in_polygon(*point_data_item*, *polygon_data_item*)
