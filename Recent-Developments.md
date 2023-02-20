@@ -11,7 +11,6 @@ The following development have been recently implemented :
 - [[Multi Tasking]]
 - [[Group by in Table]]
 - [[Clean up GUI]]
-
 - [[GDAL]] GDAL 3, read and write data
 
 new serie:
