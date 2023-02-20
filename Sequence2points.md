@@ -1,5 +1,7 @@
 *[[Geometric functions]] sequence2points*
 
+[[images/Sequence2Points_function.png]]
+
 ## syntax
 
 - sequence2points(*arc_polygon_data_item*)
