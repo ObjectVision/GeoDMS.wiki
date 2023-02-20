@@ -1,5 +1,7 @@
 *[[Geometric functions]] points2sequence*
 
+[[images/Points2Sequence_function.png]]
+
 ## syntax
 
 - points2sequence(*point*)
