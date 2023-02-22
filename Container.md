@@ -15,8 +15,8 @@ To configure a container for a [[case instantiation]], use the keyword container
 ## example
 
 <pre>
-1. Container SourceData
-2. Container Yr2050 := AllocatieLandUse('yr2050');
+1. container SourceData
+2. container Yr2050 := AllocatieLandUse('yr2050');
 </pre>
 
 The first example indicates that this branche of the tree is used to configure source data items, often read from external storages.
