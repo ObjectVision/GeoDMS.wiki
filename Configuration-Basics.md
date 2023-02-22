@@ -1,6 +1,6 @@
 ## getting acquainted
 
-The Geodms configures how to calculate and visualise projects results in (a set of) configuration file(s).
+The GeoDMS configures how to calculate and visualise projects results in (a set of) configuration file(s).
 
 An example is shown here:
 
@@ -40,12 +40,13 @@ The use of tabs to indicate the levels is not obligatory but strongly advised. T
 
 In configurations we can find keywords:
 
--   [[container]]
--   [[unit]]
--   [[attribute]]
--   [[parameter]]
--   [[include]]
--   [[using]]
+- [[container]]
+- [[unit]]
+- [[attribute]]
+- [[parameter]]
+- [[template]]
+- [[include]]
+- [[using]]
 
 Each item is configured with one of the first four keywords, a name and optionally one or more [[properties|property]]. The definition of an item is ended by a semicolon, unless the item has subitems.
 
