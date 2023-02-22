@@ -1,5 +1,3 @@
-## structure
-
 A container is a structuring [[tree item]], not being a [[unit]] or [[data item]].
 
 A container often has a role as a [folder](https://en.wikipedia.org/wiki/Directory_(computing)#Folder_metaphor) in a directory structure (although in a GeoDMS configuration also units and data items can contain [[subitems|subitem]]).
