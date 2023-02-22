@@ -6,10 +6,10 @@ This new GUI is not longer developed in Delphi, but like the [[GeoDMS Engine]] i
 
 Somes issues related to Delphi (like the flickering views) were difficult to solve, the ImGui library offers many interesting functions for improving the current GUI.  
 
-## Alpha version
+## alpha version
 
 Together with GeoDMS version 8.7.0 an Alpha version of this new GUI became available, see: https://github.com/ObjectVision/GeoDMS/releases/tag/v8.7.0
 
-## Beta Version
+## beta version
 
 For the development of the beta version, see the project: https://github.com/orgs/ObjectVision/projects/4
