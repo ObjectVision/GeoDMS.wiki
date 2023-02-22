@@ -21,9 +21,8 @@ This full name is comparable to a full file path in a directory structure.
 
 Properties can be configured as relevant characteristics for an item. To configure a property use:
 
-\- A [colon (:)](https://en.wikipedia.org/wiki/Colon_(punctuation)) after the name of the item, before the first property.
-
-\- [Commas (,)](https://en.wikipedia.org/wiki/Comma) as separators between properties
+- A [colon (:)](https://en.wikipedia.org/wiki/Colon_(punctuation)) after the name of the item, before the first property.
+- [Commas (,)](https://en.wikipedia.org/wiki/Comma) as separators between properties
 
 ## example
 
