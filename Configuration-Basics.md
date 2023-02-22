@@ -30,7 +30,7 @@ container ExampleProject
 
 ## hierarchical structure
 
-Each GeoDMS configuration has a hierarchical structure, used to [[name|tree item name]] items (called [[tree items|tree item]] in a context, also known as [[NameSpace]].
+Each GeoDMS configuration has a hierarchical structure, used to [[name|tree item name]] items (called [[tree items|tree item]] in a context, also known as [[NameSpace]]).
 
 Curly bracket characters { and } introduce new levels, all elements within these brackets are [[subitems|subitem]] of a higher level item ([[parent item]]).
 
