@@ -15,7 +15,7 @@ this language definition file: GeoDMS_npp_def.xml.
 
 For working with this editor, the [[GeoDMS GUI]] setting for Tools > Options > Advanced > DMS <span><u>E</u></span>ditor should be:
 
-<code>C:\Program Files\Notepad++\Notepad++.exe "%F" -n%L</code>
+<code>"C:\Program Files\Notepad++\Notepad++.exe" "%F" -n%L</code>
 
 (default setting after installing the GeoDMS).
 
@@ -34,4 +34,4 @@ In the [[GeoDMS GUI]] the setting for Tools > Options > Advanced > DMS <span><u>
 
 <code>%ProgramFiles32%\Crimson Editor\cedt.exe /L:%L "%F"</code>
 
-If you installed Crimson Editor in a different folder as the folder Crimson Editor suggested, adjust the reference to the folder.
+If you installed Crimson Editor in a different folder as the folder Crimson Editor suggested, adjust the reference to the folder. If your folder contains spaces please use the quoted full path as in the NotePad++ example.
