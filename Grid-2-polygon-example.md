@@ -46,13 +46,13 @@ The square polygons can be dissolved into large polygons (interior polygon segme
  or [[partitioned_union_polygon|Partitioned_union_polygon (dissolve by attribute)]] functions.
 
 
-With yx-coord point-defintion is:
+With yx-coord the point-defintion is:
 
 			attribute<rdc>    point    := union_data(.
 				, point_rdc
-				, point_rdc + point(-gridsize,0[meter], rdc)
-				, point_rdc + point(-gridsize, gridsize, rdc)
 				, point_rdc + point(0[meter], gridsize, rdc)
+				, point_rdc + point(-gridsize, gridsize, rdc)
+				, point_rdc + point(-gridsize,0[meter], rdc)
 				, point_rdc
 			);
 
