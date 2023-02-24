@@ -48,11 +48,11 @@ The square polygons can be dissolved into large polygons (interior polygon segme
 
 With yx-coord point-defintion is:
 
-			attribute<rdc_meter>    point    := union_data(.
+			attribute<rdc>    point    := union_data(.
 				, point_rdc
-				, point_rdc + point(-gridsize,0[meter], rdc_meter)
-				, point_rdc + point(-gridsize, +gridsize, rdc_meter)
-				, point_rdc + point(0[meter], gridsize, rdc_meter)
+				, point_rdc + point(-gridsize,0[meter], rdc)
+				, point_rdc + point(-gridsize, gridsize, rdc)
+				, point_rdc + point(0[meter], gridsize, rdc)
 				, point_rdc
 			);
 
