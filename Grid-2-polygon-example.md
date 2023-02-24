@@ -44,3 +44,15 @@ The configured pointset domain unit has 5 times the number of entries of the sub
 
 The square polygons can be dissolved into large polygons (interior polygon segments are removed), by using the [[union_polygon|Union_polygon (dissolve)]] 
  or [[partitioned_union_polygon|Partitioned_union_polygon (dissolve by attribute)]] functions.
+
+
+With yx-coord point-defintion is:
+
+			attribute<rdc_meter>    point    := union_data(.
+				, point_rdc
+				, point_rdc + point(-gridsize,0[meter], rdc_meter)
+				, point_rdc + point(-gridsize, +gridsize, rdc_meter)
+				, point_rdc + point(0[meter], gridsize, rdc_meter)
+				, point_rdc
+			);
+
