@@ -46,7 +46,7 @@ attribute&lt;rdc&gt;    point    := union_data(.
    , point_rdc + point(-gridsize, 0[meter], rdc)
    , point_rdc
 );
-<pre>
+</pre>
 ## explanation
 
 This example results in a set of square polygons for each grid cell with non missing data in the GridData [[attribute]]. The Subset with the isDefined
