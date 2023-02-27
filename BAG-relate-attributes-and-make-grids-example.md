@@ -1,14 +1,11 @@
 *[[Configuration examples]] BAG relate attributes and make grids*
 
-## introduction
+This script uses a [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG) snapshot, made with the [home](https://github.com/ObjectVision/BAG-Tools/wiki) and presents examples on
 
-This script uses a [[BAG]] snapshot, made with the [BAG Toolkit 2.2](https://github.com/ObjectVision/BAG-Tools/wiki) and presents examples on
+- how to relate attributes between different BAG objects
+- how to make [[grid]] maps with [[potential]] calculations.
 
--   how to relate attributes between different BAG objects
--   how to make [[grid]] maps with [[potential]] calculations.
-
-In the download you will find a configuration and an example BAG snapshot data set for the municipality of Nieuwegein. 
-*Disclaimer: This dataset is only to be used for example purposes.*
+In the download you will find a configuration and an example BAG snapshot data set for the municipality of Nieuwegein. *Disclaimer: This dataset is only to be used for example purposes.*
 
 Change the *SnapshotBaseDir* [[parameter]] (in the root file of the configuration) to refer to another (national) shapshot.
 
