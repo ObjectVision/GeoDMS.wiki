@@ -23,23 +23,23 @@ configuration contains:
 
 ## download
 
--   [configuration/data](https://www.geodms.nl/downloads/GeoDMS_Academy/geodms_academy_bag_relate_and_grid_attributes_20210524.zip)
+- [configuration/data](https://www.geodms.nl/downloads/GeoDMS_Academy/geodms_academy_bag_relate_and_grid_attributes_20210524.zip)
 
 ## concepts
 
--   [[BAG]]
--   [grid/raster analysis](https://geogra.uah.es/patxi/gisweb/GISModule/GIST_Raster.htm)
+- [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG)
+- [grid/raster analysis](https://geogra.uah.es/patxi/gisweb/GISModule/GIST_Raster.htm)
 
 ## functions
 
--   [[poly2grid]]
--   [[potential]]
--   [[point_in_polygon]]
--   [[rlookup]]
--   [[invert]]
--   [[gridset]]
--   [[dist2]]
--   [[centroid]]
--   [[for_each]]
--   [[sum]], [[min]], [[max]], [[first]], [[modus]], [[pcount]]
--   [[AsList]]
+- [[poly2grid]]
+- [[potential]]
+- [[point_in_polygon]]
+- [[rlookup]]
+- [[invert]]
+- [[gridset]]
+- [[dist2]]
+- [[centroid]]
+- [[for_each]]
+- [[sum]], [[min]], [[max]], [[first]], [[modus]], [[pcount]]
+- [[AsList]]
