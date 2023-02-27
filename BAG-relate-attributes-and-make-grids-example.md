@@ -1,6 +1,6 @@
 *[[Configuration examples]] BAG relate attributes and make grids*
 
-This script uses a [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG) snapshot, made with the [home](https://github.com/ObjectVision/BAG-Tools/wiki) and presents examples on
+This script uses a [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG) snapshot, made with the [BAG Toolkit](https://github.com/ObjectVision/BAG-Tools/wiki/home) and presents examples on
 
 - how to relate attributes between different BAG objects
 - how to make [[grid]] maps with [[potential]] calculations.
