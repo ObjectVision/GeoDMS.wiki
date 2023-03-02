@@ -1,12 +1,5 @@
 *[[Relational functions]] select_orgrel*
 
-<pre>
-Starting form version 8.6.0, we advice to use the select_afew or select_many functions 
-in stead of the select_orgrel function, as it is easier to configure new attributes for the resulting domain.
-
-In the future the select_orgrel function becomes obsolete.
-</pre>
-
 ## syntax
 
 - select_orgrel(*condition*)
