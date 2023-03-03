@@ -12,7 +12,7 @@ All examples in this chapters are also visible in a complete configuration examp
 
 ## example
 
-In the examples of this chapter we will use the following relational model, derived from the Dutch [BAG](Basis_Registratie_Adressen_en_Gebouwen,_BAG "wikilink") model.
+In the examples of this chapter we will use the following relational model, derived from the Dutch [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG) model.
 
 [[ images/Relation_example_small.png]]
 
