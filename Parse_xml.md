@@ -60,4 +60,4 @@ unit&lt;uint32&gt; gerelateerdeWoonplaats := ParsedXML/bag_LVC_OpenbareRuimte
 
 </pre>
 
-*This example parses two OpenbareRuimte files from the [[BAG|Basis Registratie Adressen en Gebouwen, BAG]] into a set of attributes for GeoDMS domain units.*
+*This example parses two OpenbareRuimte files from the [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG) into a set of attributes for GeoDMS domain units.*
