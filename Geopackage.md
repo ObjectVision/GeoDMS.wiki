@@ -2,7 +2,7 @@ A [geopackage (GPKG)](https://en.wikipedia.org/wiki/GeoPackage) is an open, non-
 
 The format has become popular lately and is for instance used for basisregistraties such as the [BRT](https://www.pdok.nl/downloads/-/article/basisregistratie-topografie-brt-topnl).
 
-Geopackages can be read and written to with the GeoDMS, an example is the snapshot from the [[BAG]] that we make available as geopakacge for the <https://geoparaat.nl> project.
+Geopackages can be read and written to with the GeoDMS, an example is the snapshot from the [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG) that we make available as geopakacge for the <https://geoparaat.nl> project.
 
 See https://gdal.org/drivers/vector/gpkg.html#vector-gpkg for a full list of all open and creation [[GDAL options]].
 
