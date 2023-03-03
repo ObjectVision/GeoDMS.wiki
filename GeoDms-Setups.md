@@ -609,9 +609,7 @@ to control the execution of external processes such as with Exec('dir
 now use EXEC_EC, which returns 0 on success or an errorcode in order to
 guarantee its derivation before usage.
 
-This affects for example the [BAG Toolkit
-2.2](BAG_Toolkit_2.2 "wikilink"); Use version 7.326 or later for the
-[BAG Toolkit 2.2](BAG_Toolkit_2.2 "wikilink").
+This affects for example the BAG Toolkit; Use version 7.326 or later for the BAG Toolkit.
 
 ### 2021-07-20: GeoDms Version 7.313
 
