@@ -50,4 +50,4 @@ container bag
 
 *Explanation:*
 
-The example presents how a relation can be configured based on a point in polygon relation. In the example the geometry of a vbo (verblijfsobject in the [[BAG]]) and the geometry of municipalities are read from storages. The [[point_in_polygon]] function results in the [[index numbers]] of the municipality domain for the vbo domain. The relation indicates in which municipality the vbo is located.
+The example presents how a relation can be configured based on a point in polygon relation. In the example the geometry of a vbo (verblijfsobject in the [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG)) and the geometry of municipalities are read from storages. The [[point_in_polygon]] function results in the [[index numbers]] of the municipality domain for the vbo domain. The relation indicates in which municipality the vbo is located.
