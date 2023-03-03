@@ -1,5 +1,5 @@
 A feature [[attribute]] is a an attribute referring to a [[geographic|geography]] location. It refers to <B>one or a sequence of coordinates</B>.
-The feature type for a country is usually the coordinates of the boundary, for a road the start/end location and one or more intermediates and for an address in the [[BAG]] the coordinate of the location. 
+The feature type for a country is usually the coordinates of the boundary, for a road the start/end location and one or more intermediates and for an address in the [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG) the coordinate of the location. 
 
 The [[value type]] of a feature attribute is a value type from the PointGroup.
 
