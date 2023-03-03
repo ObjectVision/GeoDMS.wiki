@@ -39,4 +39,4 @@ There are different ways we assist you in starting to work and learning more abo
 
 <!-- -->
 
-- The [[GeoDMS Academy](GeoDMS_Academy "wikilink") ](https://github.com/ObjectVision/GeoDMS_Academy/wiki)contains an academy with modules. The academy is suitable for self-study, but we can also assist you.
+- The [GeoDMS Academy](https://github.com/ObjectVision/GeoDMS_Academy/wiki) contains an academy with modules. The academy is suitable for self-study, but we can also assist you.
