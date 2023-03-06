@@ -24,6 +24,8 @@ The select_afew function is efficient for small selections, think about selectio
 
 The *org_rel* [[data item]] can be used in a [[lookup]] function to relate [[attributes|attribute]] to the new domain unit.
 
+See this [[overview | selection operator comparison]] for when to choose which selection operator is feasable.
+
 ## applies to
 
 - *condition* must be a boolean attribute or [[subexpression]] resulting in boolean values.
