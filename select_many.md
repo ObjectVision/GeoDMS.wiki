@@ -24,7 +24,7 @@ The select_many function is efficient for larger selections, think about selecti
 
 The [[select_data]] function can be used in to relate [[attributes|attribute]] to the new domain unit.
 
-See this [[selection operator comparison | overview]] for when to choose which selection operator is feasable.
+See this [[overview | selection operator comparison]] for when to choose which selection operator is feasable.
 
 ## applies to
 
