@@ -1,7 +1,7 @@
 
 |                                  | [[subset]]  | [[select_orgrel]] | [[select_afew]] | [[select_many]] | 
 | -------------------------------- | ----------- | ----------------- | --------------- | --------------- |
-| active in current GeoDMS version | depreciated | yes               | yes             | yes             |
+| active in current GeoDMS version | depreciated | <img src="images/check-button.png" width="20"> | <img src="images/check-button.png" width="20">| <img src="images/check-button.png" width="20">|
 | automatically generated subitems | <img src="images/delete-button.png" width="20"> | <img src="images/delete-button.png" width="20"> | <img src="images/check-button.png" width="20">| <img src="images/check-button.png" width="20">             |
-| select small percentage of set   | suboptimal  | suboptimal        | optimal         | suboptimal      |
-| select large percentage of set   | suboptimal  | suboptimal        | suboptimal      | optimal         |
+| optimal to use for small percentage of set   | <img src="images/delete-button.png" width="20">| <img src="images/delete-button.png" width="20">| <img src="images/check-button.png" width="20">| <img src="images/delete-button.png" width="20">|
+| optimal to use for large percentage of set   | <img src="images/delete-button.png" width="20">| <img src="images/delete-button.png" width="20">| <img src="images/delete-button.png" width="20">| <img src="images/check-button.png" width="20">|
