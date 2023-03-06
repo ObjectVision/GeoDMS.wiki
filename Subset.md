@@ -32,6 +32,8 @@ The subset function generates a [[subitem]], named *Nr_OrgEntity*. This [[data i
 
 The *Nr_OrgEntity* [[data item]] can be used in a [[lookup]] function to relate [[attributes|attribute]] to the new domain unit, see the example.
 
+See this [[overview | selection operator comparison]] for when to choose which selection operator is feasable.
+
 ## applies to
 
 - *condition* must be a boolean attribute or [[subexpression]] resulting in boolean values.
