@@ -1,4 +1,4 @@
-The [pbf](https://gdal.org/drivers/vector/osm.html) format is used for OSM data. The GeoDMS supports reading pbf data.
+The [pbf](https://gdal.org/drivers/vector/osm.html) format is used for [OSM](https://github.com/ObjectVision/AccessibilityModelling/wiki/OSM) data. The GeoDMS supports reading pbf data.
 
 See [open options](https://gdal.org/drivers/vector/osm.html#open-options) for a full list of all open [[GDAL options]] for .pbf data.
 
