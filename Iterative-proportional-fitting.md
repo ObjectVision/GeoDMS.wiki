@@ -1,4 +1,4 @@
-Iterative Proportional Fitting (IPF) are [[disaggregation] methods to obtain doubly constrained matrix cell values *X*<sub>*i**j*</sub> proportional to a
+Iterative Proportional Fitting (IPF) are disaggregation methods to obtain doubly constrained matrix cell values *X*<sub>*i**j*</sub> proportional to a
 given strictly positive interaction measure ([[aka]] proxy) *C*<sub>*i**j*</sub> given restrictions on row an column totals *T*<sub>*i*.</sub> and *T*<sub>.*j*</sub>.
 
 We introduce *a*<sub>*i*</sub> and *b*<sub>*j*</sub> to express *X*<sub>*i**j*</sub> as *a*<sub>*i*</sub>*b*<sub>*j*</sub>*C*<sub>*i**j*</sub>.
