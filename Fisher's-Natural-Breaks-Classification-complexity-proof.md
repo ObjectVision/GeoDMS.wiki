@@ -82,13 +82,13 @@ Note that ***CB***<sub>***i,j***</sub> and ***SSM***<sub>***i,j***</sub> are onl
 
 <!-- -->
 
-- During the calculation of the ***n - k + 1*** relevant values of SSM and CB for a row ***j ? {2..k - 1}*** using the ***n - k + 1*** values that were calculated for row ***j - 1***, one can divide and conquer recursively by calculating ***CB<sub>i***, ***j***</sub> for i in the middle of a range for which a left and right boundary are given and using the "no crossing paths" property to cut the remaining number of options in half by sectioning the lower indices to the left or equal options and the higher indices to the greater or equal options. The required processing time budget ***C(n,m)*** for processing ***n*** class-breaks using *m* values for previous class breaks is ***c*** × ***m*** + max ***i*** : [***C(n*/2,i)+C(n/2,m+1-i)***]. A budget of ***C(n,m)*** := ***c × (m + n ) × (log<sub>2</sub>(n)+1)*** is sufficient, thus the calculation of ***CB<sub>i, j***</sub> given all ***CB<sub>i, j - 1***</sub> requires processing time of ***C(n,n)***, which is ***O(nlogn)***.
+- During the calculation of the ***n - k + 1*** relevant values of SSM and CB for a row ***j ? {2..k - 1}*** using the ***n - k + 1*** values that were calculated for row ***j - 1***, one can divide and conquer recursively by calculating ***CB<sub>i***, ***j***</sub> for i in the middle of a range for which a left and right boundary are given and using the "no crossing paths" property to cut the remaining number of options in half by sectioning the lower indices to the left or equal options and the higher indices to the greater or equal options. The required processing time budget ***C(n,m)*** for processing ***n*** class-breaks using *m* values for previous class breaks is ***c*** × ***m*** + max ***i*** : [***C(n/2,i)+C(n/2,m+1-i)***]. A budget of ***C(n,m)*** := ***c × (m + n ) × (log<sub>2</sub>(n)+1)*** is sufficient, thus the calculation of ***CB<sub>i, j***</sub> given all ***CB<sub>i, j - 1***</sub> requires processing time of ***C(n,n)***, which is ***O(n * logn)***.
 
 # proof of the no crossing paths property
 
 Addition: the no crossing paths property might be equivalent to what elsewhere is called the convex Monge condition, which allows for the found speed-up of solving a dynamic programming problem.
 
-- Given indices *p*1, *p*2, *i*1, *i*2 such that *p*1 \< *p*2 = *i*1 \< *i*2,
+- Given indices ***p1***, ***p2***, ***i1***, ***i2*** such that ***p1*** < ***p***2 = ***i***1 < ***i2,
 
 $$\\begin{align}
 m_p     &:= m(\\{p1 .. p2-1\\}) &w_p     &:= w(\\{p1 .. p2-1\\}) \\\\
@@ -152,22 +152,22 @@ w_{pj3} \\times (m_{pj} - m_{pjn})^2 &+ w_{jn3} \\times (m_{jn} - m_{pjn})^2 &= 
 
 - summation of these two inequalities gives:
 
-*w*<sub>*p**j*</sub> × *m*<sub>*p**j*</sub><sup>2</sup> + *w*<sub>*j**n*</sub> × *m*<sub>*j**n*</sub><sup>2</sup> - *w*<sub>*j*</sub> × *m*<sub>*j*</sub><sup>2</sup> - *w*<sub>*p**j**n*</sub> × *m*<sub>*p**j**n*</sub><sup>2</sup> \> 0
+***w<sub>pj***</sub> × ***m<sub>pj***</sub><sup>2</sup> + ****w<sub>jn***</sub> × ***m<sub>jn***</sub><sup>2</sup> - ***w<sub>j***</sub> × ***m<sub>j</sub><sup>2</sup>*** - ***w<sub>pjn***</sub> × ***m<sub>pjn</sub><sup>2***</sup> > 0
 
 - thus
 
-*w*<sub>*j**n*</sub> × *m*<sub>*j**n*</sub><sup>2</sup> - *w*<sub>*j*</sub> × *m*<sub>*j*</sub><sup>2</sup> \> *w*<sub>*p**j**n*</sub> × *m*<sub>*p**j**n*</sub><sup>2</sup> - *w*<sub>*p**j*</sub> × *m*<sub>*p**j*</sub><sup>2</sup>
+***w<sub>jn***</sub> × ***m<sub>jn***</sub><sup>2</sup> - ***w<sub>j</sub>*** × ***m<sub>j</sub><sup>2***</sup> > ***w<sub>pjn***</sub> × ***m<sub>pjn***</sub><sup>2</sup> - ***w<sub>pj***</sub> × ***m<sub>pj***</sub><sup>2</sup>
 
 - which can be restated as
 
-*s**s**m*({*p*2..*i*2}) - *s**s**m*({*p*2..*i*1}) \> *s**s**m*({*p*1..*i*2}) - *s**s**m*({*p*1..*i*1})
+***ssm***({***p2***.***i2***}) - ***ssm***({***p2***..***i1***}) > ***ssm***({***p1***..***i2***}) - ***ssm***({***p1***..***i1***})
 
 - Given that : *S**S**M*<sub>*i*1, *j*</sub> = *S**S**M*<sub>*p*2 - 1, *j* - 1</sub> + *s**s**m*({*p*2..*i*1}) = *S**S**M*<sub>*p*1 - 1, *j* - 1</sub> + *s**s**m*({*p*1..*i*1}) for all *p*1 \< *p*2 when *p*2 is taken as *C**B*<sub>*i*1, *j*</sub>,
 - adding the last two inequalities results in:
 
-*S**S**M*<sub>*p*2 - 1, *j* - 1</sub> + *s**s**m*({*p*2..*i*2}) \> *S**S**M*<sub>*p*1 - 1, *j* - 1</sub> + *s**s**m*({*p*1..*i*2}) for all *n* = *i*
+***SSM<sub>p2*** - 1, ***j*** - 1</sub> + ***ssm***({***p2..i2***}) > ***SSM***<sub>***p1*** - 1, ***j*** - 1</sub> + ***ssm***({***p1..i2***}) for all ***n*** = ***i***
 
--   given the definition for *C**B*, this implies that *C**B*<sub>*i*2, *j*</sub> cannot be *p*1 and therefore *C**B*<sub>*i*2, *j*</sub> = *p*2 = *C**B*<sub>*i*1, *j*</sub>, QED.
+-   given the definition for ***CB***, this implies that ***CB****<sub>***i2, j***</sub> cannot be p1 and therefore ***CB<sub>i2, j***</sub> = ***p2** = ***CB<sub>i1, j***</sub>, QED.
 
 # further improvements
 
