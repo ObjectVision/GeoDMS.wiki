@@ -42,7 +42,7 @@ $$ WSM = \\sum\\limits_{j} { {\[\\sum\\limits_{i \\in S_j} {w_i v_i}\]^2} \\over
 
 # dynamic programming approach
 
-Take *S**S**M*<sub>*i*, *j*</sub> as the maximum sum of squared deviations for the first i values classified to j classes and *C**B*<sub>*i*, *j*</sub> as the value index of the last class-break for such classification. Since a maximal sum is a sum, it is easy to see that *S**S**M*<sub>*i*, *j*</sub> is equal to the maximum value for *p* ∈ {*j*..*i*} of *S**S**M*<sub>*p* − 1, *j* − 1</sub> + *s**s**m*({*p*..*i*}) . Thus, the *S**S**M*<sub>*p* − 1, *j* − 1</sub> provide [Overlapping Sub Problems](http://en.wikipedia.org/wiki/Overlapping_subproblem) with an [Optimal Sub Structure](http://en.wikipedia.org/wiki/Optimal_substructure) and the following dynamic program can be used to find a solution.
+Take ***SSM<sub>i,j***</sub> as the maximum sum of squared deviations for the first i values classified to j classes and ***CB<sub>i,j***</sub> as the value index of the last class-break for such classification. Since a maximal sum is a sum, it is easy to see that ***SSM<sub>i,j***</sub> is equal to the maximum value for ***p*** ∈ {***j***..***i***} of ***SSM<sub>p*** − 1, ***j*** − 1</sub> + ***ssm***({***p***..***i***}) . Thus, the ***SSM***<sub>***p*** − 1, ***j*** − 1</sub> provide [Overlapping Sub Problems](http://en.wikipedia.org/wiki/Overlapping_subproblem) with an [Optimal Sub Structure](http://en.wikipedia.org/wiki/Optimal_substructure) and the following dynamic program can be used to find a solution.
 
 Dynamic rule for *i* ≥ *j* \> 1:
 
