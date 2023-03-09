@@ -46,9 +46,6 @@ Take ***SSM<sub>i,j***</sub> as the maximum sum of squared deviations for the fi
 
 Dynamic rule for ***i*** ≥ ***j*** > 1:
 
-
-
-
 $$ \\begin{align} SSM_{i,j} &:= \\max\\limits_{p \\in \\{j..i\\}} SSM_{p-1, j-1}+ssm(\\{p..i\\}) \\\\ CB_{i,j} &:= arg\\max\\limits_{p \\in \\{j..i\\}} SSM_{p-1, j-1}+ssm(\\{p..i\\}) \\end{align} $$
 
 Start conditions: 
@@ -57,7 +54,9 @@ $$ \\begin{align} SSM_{i,1} &:=  ssm(1..i) CB_{i,1} &:= 1 \\end{align}$$
 
 Thus 
 
-$$ \\begin{align} SSM_{i,i} &:= sqr(\\{1..i\\}) \\\\ CB_{i,i} &:= i \\\\ \\end{align} $$ Note that *C**B*<sub>*i*, *j*</sub> and *S**S**M*<sub>*i*, *j*</sub> are only defined for *j* ≤ *i* thus *i* − *j* ≥ 0. Furthermore, for finding values with indices (*n*,*k*), only elements with *i* − *j* ≤ *n* − *k* are relevant.
+$$ \\begin{align} SSM_{i,i} &:= sqr(\\{1..i\\}) \\\\ CB_{i,i} &:= i \\\\ \\end{align} $$ 
+
+Note that *C**B*<sub>*i*, *j*</sub> and *S**S**M*<sub>*i*, *j*</sub> are only defined for *j* ≤ *i* thus *i* − *j* ≥ 0. Furthermore, for finding values with indices (*n*,*k*), only elements with *i* − *j* ≤ *n* − *k* are relevant.
 
 - If *i* = *C**B*<sub>*n*, *k*</sub> then the corresponding previous class-break index has been stored as *C**B*<sub>*i* − 1, *k* − 1</sub>.
 
