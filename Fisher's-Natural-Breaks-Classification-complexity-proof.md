@@ -162,29 +162,30 @@ w_{pj3} \\times (m_{pj} - m_{pjn})^2 &+ w_{jn3} \\times (m_{jn} - m_{pjn})^2 &= 
 
 ***ssm***({***p2***.***i2***}) - ***ssm***({***p2***..***i1***}) > ***ssm***({***p1***..***i2***}) - ***ssm***({***p1***..***i1***})
 
-- Given that : *S**S**M*<sub>*i*1, *j*</sub> = *S**S**M*<sub>*p*2 - 1, *j* - 1</sub> + *s**s**m*({*p*2..*i*1}) = *S**S**M*<sub>*p*1 - 1, *j* - 1</sub> + *s**s**m*({*p*1..*i*1}) for all *p*1 \< *p*2 when *p*2 is taken as *C**B*<sub>*i*1, *j*</sub>,
+- given that : *S**S**M*<sub>*i*1, *j*</sub> = *S**S**M*<sub>*p*2 - 1, *j* - 1</sub> + *s**s**m*({*p*2..*i*1}) = *S**S**M*<sub>*p*1 - 1, *j* - 1</sub> + *s**s**m*({*p*1..*i*1}) for all *p*1 \< *p*2 when *p*2 is taken as *C**B*<sub>*i*1, *j*</sub>,
 - adding the last two inequalities results in:
 
 ***SSM<sub>p2*** - 1, ***j*** - 1</sub> + ***ssm***({***p2..i2***}) > ***SSM***<sub>***p1*** - 1, ***j*** - 1</sub> + ***ssm***({***p1..i2***}) for all ***n*** = ***i***
 
--   given the definition for ***CB***, this implies that ***CB****<sub>***i2, j***</sub> cannot be p1 and therefore ***CB<sub>i2, j***</sub> = ***p2** = ***CB<sub>i1, j***</sub>, QED.
+- given the definition for ***CB***, this implies that ***CB****<sub>***i2, j***</sub> cannot be p1 and therefore ***CB<sub>i2, j***</sub> = ***p2** = ***CB<sub>i1, j***</sub>, QED.
 
 # further improvements
 
 Note that
 
--   for each *i*, and *j* \< *i*: *S**S**M*<sub>*i*, *j*</sub> \< *S**S**M*<sub>*i*, *j* + 1</sub> since splitting up any class would make the total *S**S**M* larger.
--   it is not always true that *S**S**M*<sub>*i*, *j*</sub> \<  = *S**S**M*<sub>*i* + 1, *j*</sub>, for example, take *v*<sub>1</sub> =  - 10 and *v*<sub>2</sub> = 0, then *S**S**M*<sub>1, 1</sub> = 1 × (-10)<sup>2</sup> = 100 and *S**S**M*<sub>2, 1</sub> = 2 × (-5)<sup>2</sup> = 50
--   From the previous paragraph, it follows that:
+- for each ***i***, and ***j*** < ***i***: ***SSM***<sub>***i,j***</sub> < ***SSM***<sub>***i,j*** + 1</sub> since splitting up any class would make the total ***SSM*** larger.
+- it is not always true that ***SSM***<sub>***i,j***</sub> < = ***SSM***<sub>***i + 1,j***</sub>, for example, take ***v***<sub>1</sub> =  - 10 and ***v***<sub>2</sub> = 0, then ***SSM***<sub>1, 1</sub> = 1 × (-10)<sup>2</sup> = 100 and ***SSM***<sub>2, 1</sub> = 2 × (-5)<sup>2</sup> = 50
+- From the previous paragraph, it follows that:
 
-*s**s**m*({*p*2..*i*2}) - *s**s**m*({*p*1..*i*2}) \> *s**s**m*({*p*2..*i*1}) - *s**s**m*({*p*1..*i*1})
+***ssm***({***p2..i2***}) - ***ssm***({***p1..i2***}) > ***ssm***({***p2..i1***}) - ***ssm***({***p1..i1***})
 
--   for each *i*1, *i*2 \> *i*1,and *j* \< *i*1:
-    *S**S**M*<sub>*i*2, *j* + 1</sub> - *S**S**M*<sub>*i*2, *j*</sub> = *S**S**M*<sub>*i*1, *j* + 1</sub> - *S**S**M*<sub>*i*1, *j*</sub>,
+- for each ***i1***, ***i2*** > ***i1*** and ***j*** < ***i1***:
+  
+***SSM***<sub>***i2***, ***j + 1***</sub> - ***SSM***<sub>***i2***, ***j***</sub> = ***SSM***<sub>***i1***, ***j*** + 1</sub> - ***SSM***<sub>***i1***, ***j***</sub>,
     which can be proven by induction.
 
-following the lines of the latter induction proof it can be shown (elaborate!) that for each *i* and *j* \< *i*:
-*C**B*<sub>*i*, *j*</sub> = *C**B*<sub>*i*, *j* + 1</sub>, thus *C**B*<sub>*i*, *j*</sub> can be used as a lower bound when calculating *C**B*<sub>*i*, *j* + 1</sub>.
+following the lines of the latter induction proof it can be shown (elaborate!) that for each ***i*** and ***j*** < ***i***:
+***CB***<sub>***i,j***</sub> = ***CB***<sub>***i,j*** + 1</sub>, thus ***CB***<sub>***i,j***</sub> can be used as a lower bound when calculating ***CB***<sub>***i***, ***j + 1***</sub>.
 
 # previously known algorithms
 
