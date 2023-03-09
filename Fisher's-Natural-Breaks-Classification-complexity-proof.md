@@ -56,17 +56,17 @@ Thus
 
 $$ \\begin{align} SSM_{i,i} &:= sqr(\\{1..i\\}) \\\\ CB_{i,i} &:= i \\\\ \\end{align} $$ 
 
-Note that *C**B*<sub>*i*, *j*</sub> and *S**S**M*<sub>*i*, *j*</sub> are only defined for *j* ≤ *i* thus *i* − *j* ≥ 0. Furthermore, for finding values with indices (*n*,*k*), only elements with *i* − *j* ≤ *n* − *k* are relevant.
+Note that ***CB***<sub>***i,j***</sub> and ***SSM***<sub>***i,j***</sub> are only defined for ***j*** ≤ ***i*** thus ***i*** − ***j*** ≥ 0. Furthermore, for finding values with indices (***n***,***k***), only elements with ***i*** − ***j*** ≤ ***n*** − ***k*** are relevant.
 
-- If *i* = *C**B*<sub>*n*, *k*</sub> then the corresponding previous class-break index has been stored as *C**B*<sub>*i* − 1, *k* − 1</sub>.
-
-<!-- -->
-
-- Fisher described an algorithm that goes through all i and for each i finding and storing all *S**S**D*<sub>*i*, *j*</sub> and *C**B*<sub>*i*, *j*</sub> for each subsequent j, which is the approach taken in the found implementations (see links). This requires *O*(*k*×*n*) working memory and *O*(*k*×*n*<sup>2</sup>) time.
+- If ***i*** = ***CB***<sub>***n***, ***k***</sub> then the corresponding previous class-break index has been stored as ***CB***<sub>***i*** − 1, ***k*** − 1</sub>.
 
 <!-- -->
 
-- Dynamically going through all j and for each j finding all *S**S**M*<sub>*i*, *j*</sub> for each i only requires *O*(*n*−*k*) working memory and *O*(*k*×*n*×log(*n*)) time by exploiting the no-crossing-paths characteristic, as proven below, but only provides the last ClassBreak for each i.
+- Fisher described an algorithm that goes through all i and for each i finding and storing all ***SSD***<sub>***i,j***</sub> and ***CB***<sub>***i,j***</sub> for each subsequent j, which is the approach taken in the found implementations (see links). This requires ***O(k × n)*** working memory and ***O(k × n <sup>2</sup>)*** time.
+
+<!-- -->
+
+- Dynamically going through all j and for each j finding all ***SSM<sub>i,j***</sub> for each i only requires ***O(n−k)*** working memory and ***O(k × n × log(n))*** time by exploiting the no-crossing-paths characteristic, as proven below, but only provides the last ClassBreak for each i.
 
 <!-- -->
 
