@@ -206,23 +206,23 @@ This algorithm and proof of its validity and complexity is found by Maarten Hilf
 
 # references
 
--   Fisher, W. D. (1958). On grouping for maximum homogeneity. American Statistical Association Journal, 53, 789-798.
--   Jenks, G. F. (1977). Optimal data classification for choropleth maps, Occasional paper No. 2. Lawrence, Kansas: University of Kansas, Department of Geography.
--   Evans, I.S. (1977). The selection of class intervals. Transactions of the Institute of British Geographers, 2:98-124.
--   <https://arxiv.org/pdf/1701.07204.pdf>
--   <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5148156/>
--   <https://link.springer.com/content/pdf/10.1007%2FBF02574380.pdf>
--   <https://en.wikipedia.org/wiki/SMAWK_algorithm>
+- Fisher, W. D. (1958). On grouping for maximum homogeneity. American Statistical Association Journal, 53, 789-798.
+- Jenks, G. F. (1977). Optimal data classification for choropleth maps, Occasional paper No. 2. Lawrence, Kansas: University of Kansas, Department of Geography.
+- Evans, I.S. (1977). The selection of class intervals. Transactions of the Institute of British Geographers, 2:98-124.
+- <https://arxiv.org/pdf/1701.07204.pdf>
+- <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5148156/>
+- <https://link.springer.com/content/pdf/10.1007%2FBF02574380.pdf>
+- <https://en.wikipedia.org/wiki/SMAWK_algorithm>
 
 # links
 
--   <http://en.wikipedia.org/wiki/Jenks_natural_breaks_optimization>WikiPedia
--   <http://danieljlewis.org/2010/06/07/jenks-natural-breaks-algorithm-in-python>
--   <http://danieljlewis.org/files/2010/06/Jenks.pdf>
--   <http://www.biomedware.com/files/documentation/spacestat/interface/map/classify/About_natural_breaks.htm>
--   <http://marc.info/?l=r-sig-geo&m=118536881101239>
--   <http://code.google.com/p/geoviz/source/browse/trunk/common/src/main/java/geovista/common/classification/ClassifierJenks.java?spec=svn634&r=634>
--   <http://www.tandfonline.com/doi/abs/10.1080/01621459.1958.10501479>
--   <http://www.casa.ucl.ac.uk/martin/msc_gis/evans_class_intervals.pdf>
--   <http://cran.r-project.org/web/packages/classInt/classInt.pdf>
--   <http://www.srnr.arizona.edu/rnr/rnr419/publications/jenks_caspall_1971.pdf>
+- <http://en.wikipedia.org/wiki/Jenks_natural_breaks_optimization>WikiPedia
+- <http://danieljlewis.org/2010/06/07/jenks-natural-breaks-algorithm-in-python>
+- <http://danieljlewis.org/files/2010/06/Jenks.pdf>
+- <http://www.biomedware.com/files/documentation/spacestat/interface/map/classify/About_natural_breaks.htm>
+- <http://marc.info/?l=r-sig-geo&m=118536881101239>
+- <http://code.google.com/p/geoviz/source/browse/trunk/common/src/main/java/geovista/common/classification/ClassifierJenks.java?spec=svn634&r=634>
+- <http://www.tandfonline.com/doi/abs/10.1080/01621459.1958.10501479>
+- <http://www.casa.ucl.ac.uk/martin/msc_gis/evans_class_intervals.pdf>
+- <http://cran.r-project.org/web/packages/classInt/classInt.pdf>
+- <http://www.srnr.arizona.edu/rnr/rnr419/publications/jenks_caspall_1971.pdf>
