@@ -216,7 +216,7 @@ This algorithm and proof of its validity and complexity is found by Maarten Hilf
 
 # links
 
-- <http://en.wikipedia.org/wiki/Jenks_natural_breaks_optimization>WikiPedia
+- <http://en.wikipedia.org/wiki/Jenks_natural_breaks_optimization> (WikiPedia)
 - <http://danieljlewis.org/2010/06/07/jenks-natural-breaks-algorithm-in-python>
 - <http://danieljlewis.org/files/2010/06/Jenks.pdf>
 - <http://www.biomedware.com/files/documentation/spacestat/interface/map/classify/About_natural_breaks.htm>
