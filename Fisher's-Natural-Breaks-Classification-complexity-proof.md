@@ -34,11 +34,11 @@ $$ WSM = \\sum\\limits_{j} { {\[\\sum\\limits_{i \\in S_j} {w_i v_i}\]^2} \\over
 
 <!-- -->
 
-- With *n* values and *k* classes, one can choose $\\binom{n-1}{k-1} = \\frac{(n-1)!}{(k-1)!  (n-k)!}$ elements as first value of a class (the minimum value must be the minimum of the lowest class).
+- With ***n*** values and ***k*** classes, one can choose $\\binom{n-1}{k-1} = \\frac{(n-1)!}{(k-1)!  (n-k)!}$ elements as first value of a class (the minimum value must be the minimum of the lowest class).
 
 <!-- -->
 
-- given indices *i*<sub>1</sub> ≤ *i*<sub>2</sub> and *i*<sub>3</sub> ≤ *i*<sub>4</sub>: *i*<sub>1</sub> ≤ *i*<sub>3</sub> ∧ *i*<sub>2</sub> ≤ *i*<sub>4</sub> ⟹ *m*(*i*<sub>1</sub>..*i*<sub>2</sub>) ≤ *m*(*i*<sub>3</sub>..*i*<sub>4</sub>)
+- given indices ***i***<sub>1</sub> ≤ ***i***<sub>2</sub> and ***i***<sub>3</sub> ≤ ***i***<sub>4</sub>: ***i***<sub>1</sub> ≤ ***i***<sub>3</sub> ∧ ***i***<sub>2</sub> ≤ ***i***<sub>4</sub> ⟹ ***m(i<sub>1</sub>..i***<sub>***2***</sub>) ≤ ***m(i<sub>3</sub>..i***<sub>***4***</sub>)
 
 # dynamic programming approach
 
