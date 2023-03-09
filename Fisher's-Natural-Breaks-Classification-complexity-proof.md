@@ -49,7 +49,7 @@ Dynamic rule for ***i*** ≥ ***j*** > 1:
 $$ \\begin{align} SSM_{i,j} &:= \\max\\limits_{p \\in \\{j..i\\}} SSM_{p-1, j-1}+ssm(\\{p..i\\}) \\\\ CB_{i,j} &:= arg\\max\\limits_{p \\in \\{j..i\\}} SSM_{p-1, j-1}+ssm(\\{p..i\\}) \\end{align} $$
 
 Start conditions: 
-$$ \\begin{align} SSM_{i,1} &:= ssm(1..i) CB_{i,1} &:= 1 \\end{align} $$
+$$ \\begin{align} SSM_{i,1} &:=  $$
 
 Start conditions: 
 $$ \\begin{align} SSM_{i, 1} &:= ssm(\\{1..i\\}) \\\\ CB_{i,1} &:= 1 \\\\ \\end{align} $$ 
