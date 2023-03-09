@@ -6,7 +6,7 @@ Finding breaks for 15 classes for a data array of 7 million unique values now ta
 
 # definitions
 
-Given a sequence of strictly increasing values ***v<sub>i</sub>*** and positive weights ****w<sub>i</sub>*** for ***i ∈ {1..n}***, and a given number of classes ***k*** with ***k ≤ n***,
+Given a sequence of strictly increasing values ***v<sub>i</sub>*** and positive weights ***w<sub>i</sub>*** for ***i ∈ {1..n}***, and a given number of classes ***k*** with ***k ≤ n***,
 
 choose classification function ***I(x)*** : {1..***n***} → {1..***k***}, such that ***SSD<sub>n, k***</sub>, the sum of the squares of the deviations from the class means, is minimal, where:
 
