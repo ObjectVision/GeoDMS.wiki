@@ -10,6 +10,8 @@ Somes issues related to Delphi (like the flickering views) were difficult to sol
 
 Together with GeoDMS version 8.7.0 an Alpha version of this new GUI became available, see: https://github.com/ObjectVision/GeoDMS/releases/tag/v8.7.0
 
+From 8.7.0 each GeoDMS release also contains a new version of this ImGui, with new functions and improvements.
+
 ## beta version
 
 For the development of the beta version, see the project: https://github.com/orgs/ObjectVision/projects/4
