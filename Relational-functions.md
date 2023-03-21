@@ -22,7 +22,7 @@ Relational [[functions|Operators and functions]] are used to relate [[data items
 <!-- -->
 
 - [[subset]] and [[select_orgrel]] - *configures a new unit, based on a condition*
-- [[select_unit]] and [[select_data]] similar to subset, but faster and less memory intensive in case of dense subsets.
+- [[select]] and [[select_data]] similar to subset, but faster and less memory intensive in case of dense subsets.
 - [[select_afew]] - *similar to [[subset]], resulting in a unit and a set of attributes*
 - select_afew_uint32_16_8 - *versions of the [[select_afew]] function, resulting in a unit with the explicit value type*
 - [[select_many]] - *similar to [[select_unit]], resulting in a unit and a set of attributes*
