@@ -6,7 +6,7 @@
 
 ## definition
 
-select_with_attr_by_org_rel(*src_tree_item*, *condition*) results in a **new [[domain unit]] with a [[relation]] to the entries of the domain unit of the *condition* [[argument]]**, for which the values of the *condition* [[argument]] are true. **Additionally, all [[subitems|subitem]] from the *src_tree_item* argument with the same domain unit as the *condition* become subitems of the resulting select_with_attr_by_org_rel [[unit]]** and with this resulting unit as new domain unit.
+select_with_attr_by_org_rel(*src_tree_item*, *condition*) results in a **new [[domain unit]] with a [[relation]] to the entries of the domain unit of the *condition* [[argument]]**, for which the values of the *condition* [[argument]] are true. **Additionally, all [[subitems|subitem]] from the *src_tree_item* argument with the same domain unit as the *condition* become subitems of the resulting select_with_attr_by_org_rel [[unit]]** and with this resulting unit as new domain unit. The only exception is if the src_tree_item contains an org_rel subitem, this subitem is not added as it would be ambiguous with the new resulting org_rel attribute. 
 
 The resulting [[value type]] of the domain unit is derived from the domain unit of the *condition* argument:
 - uint32 for conditions with uint32, boolean, spoint or wpoint [[value type]]
