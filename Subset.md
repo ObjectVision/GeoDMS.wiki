@@ -78,5 +78,5 @@ For this purpose we advice the new [[Select_afew]] or [[Select_many]] functions.
 
 ## see also
 
-- [[select_unit]]
+- [[select]]
 - [[select_data]]
