@@ -9,6 +9,8 @@ collect_attr_by_org_rel_attr(*tree_item*, *domain unit*, *org_rel*) results in a
 
 The resulting [[attributes|attribute]] have the same values units and [[composition types|composition]] as the source attributes, [[expressions|expression]] are made with the [[lookup]] function for each new attribute. This works similar to the [[select_afew]] function, with as difference that the collect_attr_by_org_rel_attr does not create a new domain unit. 
 
+Between versions 8.5.2 and 8.7.2 the name [[relate_attr]] was used for the collect_attr_by_org_rel function. 
+
 ## applies to
 
 - *tree_item* can by any [[tree item]], but usually a [[unit]] or [[container]]
@@ -17,7 +19,7 @@ The resulting [[attributes|attribute]] have the same values units and [[composit
 
 ## since version
 
-8.5.2
+8.8.0
 
 ## example
 
