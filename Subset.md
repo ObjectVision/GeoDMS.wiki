@@ -74,7 +74,7 @@ unit&lt;uint32&gt; ZHCities := <B>subset(</B>City/RegionCode == 200<B>)</B>
 
 ## example, selecting all attributes
 
-For this purpose we advice the new [[Select_afew]] or [[Select_many]] functions.
+For this purpose we advice the new [[select_with_attr_by_org_rel]] or [[select_with_attr_by_cond]] functions.
 
 ## see also
 
