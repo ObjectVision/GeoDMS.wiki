@@ -20,7 +20,7 @@ The explicit *select_with_attr_by_org_rel_uint32*, *select_with_attr_by_org_rel_
 
 The select_with_attr_by_org_rel function generates a [[subitem]], named *org_rel*. This [[data item]] contains the [[relation]] towards the domain unit of the *condition* argument.
 
-The select_with_attr_by_org_rel function is efficient for small selections, think about selection with less than 3% of the entries of the original domain. For larger selections, the [[select_many]] function is advised.
+The select_with_attr_by_org_rel function is efficient for small selections, think about selection with less than 3% of the entries of the original domain. For larger selections, the [[select_with_attr_by_cond]] function is advised.
 
 The *org_rel* [[data item]] can be used in a [[lookup]] function to relate [[attributes|attribute]] to the new domain unit.
 
