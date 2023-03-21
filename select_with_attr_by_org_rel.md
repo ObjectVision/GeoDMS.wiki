@@ -16,6 +16,8 @@ The resulting [[value type]] of the domain unit is derived from the domain unit 
 
 The explicit *select_with_attr_by_org_rel_uint32*, *select_with_attr_by_org_rel_uint16* and *select_with_attr_by_org_rel_uint8* functions can be used in the same manner as the select_with_attr_by_org_rel function, to create a new domain unit with the explicit value type.
 
+Between versions 8.6.0 and 8.7.2 the name [[select_afew]] was used for the select_with_attr_by_org_rel function. 
+
 ## description
 
 The select_with_attr_by_org_rel function generates a [[subitem]], named *org_rel*. This [[data item]] contains the [[relation]] towards the domain unit of the *condition* argument.
