@@ -1,6 +1,6 @@
 
 |                                  | [[subset]]  | [[select_with_org_rel]] | [[select_with_attr_by_org_rel]] | [[select_with_attr_by_cond]] | 
-| -------------------------------- | ----------- | ----------------- | --------------- | --------------- |
+| -------------------------------- | ----------- | ------------------------| ------------------------------- | ---------------------------- |
 | active in current GeoDMS version | <img src="images/check-button.png" width="20">| <img src="images/check-button.png" width="20"> | <img src="images/check-button.png" width="20">| <img src="images/check-button.png" width="20">|
 | recommended for use in current GeoDMS version | <img src="images/delete-button.png" width="20">| <img src="images/check-button.png" width="20"> | <img src="images/check-button.png" width="20">| <img src="images/check-button.png" width="20">|
 | automatically generated subitems | <img src="images/delete-button.png" width="20"> | <img src="images/delete-button.png" width="20"> | <img src="images/check-button.png" width="20">| <img src="images/check-button.png" width="20">             |
