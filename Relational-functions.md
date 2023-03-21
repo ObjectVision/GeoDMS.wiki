@@ -25,8 +25,8 @@ Relational [[functions|Operators and functions]] are used to relate [[data items
 - [[select]] and [[select_data]] - *similar to select_with_org_rel/subset, but faster and less memory intensive in case of dense subsets*
 - [[select_with_attr_by_org_rel]] - *similar to select_with_org_rel/subset, resulting in a unit and a set of attributes*
 - select_uint32_16_8_with_attr_by_org_rel - *versions of the [[select_with_attr_by_org_rel]] function, resulting in a unit with the explicit value type*
-- [[select_many]] - *similar to select_with_org_rel/subset, resulting in a unit and a set of attributes*
-- select_many_uint32_16_8 - *versions of the [[select_many]] function, resulting in a unit with the explicit value type*
+- [[select_with_attr_by_cond]] - *similar to select_with_org_rel/subset, resulting in a unit and a set of attributes*
+- select_uint32_16_8_with_attr_by_cond - *versions of the [[select_with_attr_by_cond]] function, resulting in a unit with the explicit value type*
 
 <!-- -->
 - [[relate_attr]] - *relates a set of attributes to a new domain unit, using a relation (lookup)*
