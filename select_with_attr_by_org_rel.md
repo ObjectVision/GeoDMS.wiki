@@ -34,7 +34,7 @@ See this [[overview | selection operator comparison]] for when to choose which s
 
 ## since version
 
-8.6.0
+8.8.0
 
 ## example
 
