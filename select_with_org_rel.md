@@ -15,7 +15,7 @@ The resulting [[value type]] of the domain unit is derived from the domain unit 
 - uint16 for conditions with uint16 value type
 - uint64 for conditions with uint64, ipoint or upoint value type
 
-Between versions 8.6.0 and 8.7.2 the name [[select_orgrel]] was used for the select_with_org_rel function. 
+Between versions 8.44 and 8.7.2 the name [[select_orgrel]] was used for the select_with_org_rel function. 
 
 ## description
 
