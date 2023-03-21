@@ -12,11 +12,11 @@ The difference with the subset/[[select_with_org_rel]] function is that the sele
 
 This makes the select function useful to apply on large domain units for which the *nr_OrgEntity* or *org_rel* could use a substantial amount of memory.
 
+Between versions 7.305 and 8.72 the name [[select_unit]] was used for the select function. 
+
 ## description
 
 Use the [[select_data]] function to relate [[attributes|attribute]] to the new domain unit, see the example.
-
-Between versions 7.305 and 8.72 the name [[select_unit]] as used for this function. 
 
 ## applies to
 
