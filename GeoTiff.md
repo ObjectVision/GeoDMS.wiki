@@ -146,7 +146,7 @@ The GeoDMS supports two ways of writing (Geo)Tiff files:
 
 ### gdalwrite.grid
 
-**!!! We noticed some issues with writing GeoTiff files with gdalwrite.grid. We advices to use the tiff StorageManager instead of gdalwrite.grid at the moment. **
+**!!! We noticed some issues with writing GeoTiff files with gdalwrite.grid. We advices to use the tiff StorageManager instead of gdalwrite.grid at the moment.**
 
 The following example shows how to write a (Geo)Tiff file with [[gdalwrite.grid]].
 
