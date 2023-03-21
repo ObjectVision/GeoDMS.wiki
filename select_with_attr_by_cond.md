@@ -18,9 +18,9 @@ The explicit *select_uint32_with_attr_by_cond*, *select_uint16_with_attr_by_cond
 
 ## description
 
-The select_with_attr_by_cond function does <B>not</B> generate a relation to the original domain, as the [[select_afew]] function does.
+The select_with_attr_by_cond function does <B>not</B> generate a relation to the original domain, as the [[select_with_attr_by_org_rel]] function does.
 
-The select_with_attr_by_cond function is efficient for larger selections, think about selection with 3% or more of the entries of the original domain. For smaller selections, the [[select_afew]] function is advised.
+The select_with_attr_by_cond function is efficient for larger selections, think about selection with 3% or more of the entries of the original domain. For smaller selections, the [[select_with_attr_by_org_rel]] function is advised.
 
 The [[select_data]] function can be used in to relate [[attributes|attribute]] to the new domain unit.
 
@@ -69,4 +69,4 @@ unit&lt;uint32&gt; ZHCities := <B>select_with_attr_by_cond(</B>City, City/Reg
 
 ## see also
 
-- [[select_afew]]
+- [[select_with_attr_by_org_rel]]
