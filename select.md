@@ -8,7 +8,7 @@
 
 Like the [[subset]] function, the select(*condition*) function results in a new [[uint32]] [[domain unit]] for which the values of the *condition* [[argument|argument]] are true.
 
-The difference with the subset/[[select_with_org_rel]] function is that the select does <b>not</b> result in a generated subitem (*nr_OrgEntity* for subset, org_rel for select_with_org_rel).
+The difference with the subset/[[select_with_org_rel]] function is that the select does <b>not</b> result in a generated subitem (*nr_OrgEntity* for subset, *org_rel* for select_with_org_rel).
 
 This makes the select function useful to apply on large domain units for which the *nr_OrgEntity* or *org_rel* could use a substantial amount of memory.
 
