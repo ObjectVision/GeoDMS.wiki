@@ -28,6 +28,8 @@ The [[select_data]] function can be used in to relate [[attributes|attribute]] t
 
 See this [[overview | selection operator comparison]] for when to choose which selection operator is feasable.
 
+If you want to also collect attributes from a container with the same domain unit of the condition. You can use the [[collect_attr_by_org_rel]].
+
 ## applies to
 
 - *condition* must be a boolean attribute or [[subexpression]] resulting in boolean values.
@@ -72,3 +74,4 @@ unit&lt;uint32&gt; ZHCities := <B>select_with_attr_by_cond(</B>City, City/Reg
 ## see also
 
 - [[select_with_attr_by_org_rel]]
+- [[collect_attr_by_org_rel]]
