@@ -5,9 +5,9 @@
 - collect_attr_by_org_rel(*tree_item*, *domain unit*, *org_rel*)
 
 ## definition
-collect_attr_by_org_rel_attr(*tree_item*, *domain unit*, *org_rel*) results in a container with the attributes from the *tree_item* [[argument]], that have as [[domain unit]] the [[values unit]] of the *org_rel* argument, for the *domain unit* argument.    
+collect_attr_by_org_rel(*tree_item*, *domain unit*, *org_rel*) results in a container with the attributes from the *tree_item* [[argument]], that have as [[domain unit]] the [[values unit]] of the *org_rel* argument, for the *domain unit* argument.    
 
-The resulting [[attributes|attribute]] have the same values units and [[composition types|composition]] as the source attributes, [[expressions|expression]] are made with the [[lookup]] function for each new attribute. This works similar to the [[select_afew]] function, with as difference that the collect_attr_by_org_rel_attr does not create a new domain unit. 
+The resulting [[attributes|attribute]] have the same values units and [[composition types|composition]] as the source attributes, [[expressions|expression]] are made with the [[lookup]] function for each new attribute. This works similar to the [[select_afew]] function, with as difference that the collect_attr_by_org_rel does not create a new domain unit. 
 
 Between versions 8.5.2 and 8.7.2 the name [[relate_attr]] was used for the collect_attr_by_org_rel function. 
 
@@ -15,7 +15,7 @@ Between versions 8.5.2 and 8.7.2 the name [[relate_attr]] was used for the colle
 
 - *tree_item* can by any [[tree item]], but usually a [[unit]] or [[container]]
 - *domain unit* a [[unit]] with [[value type]] of the group CanbeDomainUnit
-- *org_rel* a [[relation]] from the *domain unit* argument toward the domain unit of the attributes to be collect_attr_by_org_reld.  
+- *org_rel* a [[relation]] from the *domain unit* argument toward the domain unit of the attributes to be collect_attr_by_org_rel.  
 
 ## since version
 
