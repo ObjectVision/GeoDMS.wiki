@@ -72,4 +72,4 @@ unit&lt;uint32&gt; ZHCities := <B>select_with_attr_by_org_rel(</B>City, City/
 ## see also
 
 - [[select_with_attr_by_cond]]
-- [[collec_attr_by_org_rel]]
+- [[collect_attr_by_org_rel]]
