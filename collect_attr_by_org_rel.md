@@ -6,7 +6,7 @@
 
 ## definition
 collect_attr_by_cond(*tree_item*, *selection domain unit*, *org_rel*) results in a **new [[container]] with all [[subitems|subitem]] from the *src_tree_item* argument** with the same domain unit as the [[values unit]] of the *org_rel* argument.
-The **org_rel is used in [[lookup]] expressions to select a set of elements of the original domain, this set is defined by the second argument: *selection domain unit***. This *selection domain unit* becomes the domain unit of the collected attributes.   
+The **org_rel attribute is used in [[lookup]] expressions to select a set of elements of the original domain, this set is defined by the second argument: *selection domain unit***. This *selection domain unit* becomes the domain unit of the collected attributes.   
 
 The resulting [[attributes|attribute]] have the same values units and [[composition types|composition]] as the source attributes, [[expressions|expression]] are made with the [[lookup]] function for each new attribute. This works similar to the [[select_afew]] function, with as difference that the collect_attr_by_org_rel does not create a new domain unit. 
 
