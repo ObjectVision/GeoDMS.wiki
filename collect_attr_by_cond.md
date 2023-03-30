@@ -6,9 +6,8 @@
 
 ## definition
 
-collect_attr_by_cond(*tree_item*, *selection domain unit*, *condition*) results in a **new [[container]]** with all [[subitems|subitem]] from the *src_tree_item* argument with the same domain unit as the **condition** argument.
-The **condition** is applied to select a set of elements of the original domain, this set is defined by the second argument: **selection domain unit**. This *selection domain unit* becomes the domain unit of the collected attributes.
-
+collect_attr_by_cond(*tree_item*, *selection domain unit*, *condition*) results in a **new [[container]] with all [[subitems|subitem]] from the *src_tree_item* argument * with the same domain unit as the *condition* argument.
+The **condition is applied to select a set of elements of the original domain, this set is defined by the second argument: *selection domain unit**. This *selection domain unit* becomes the domain unit of the collected attributes.
 
 The resulting [[attributes|attribute]] have the same values units and [[composition types|composition]] as the source attributes, [[expressions|expression]] are made with the [[lookup]] function for each new attribute. This works similar to the [[collect_attr_by_org_rel]] function, with as difference that the collect_attr_by_cond does not use an org_rel item.
 
