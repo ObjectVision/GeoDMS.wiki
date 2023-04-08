@@ -24,9 +24,10 @@ The explicit: *join_equal_values_uint64*, *join_equal_values_uint32*,*join_equal
 1. The [[values unit]] of the [[arguments|argument]]: *first_rel* and *second_rel* must match.
 2. The domain unit of arguments: *first_rel* and *second_rel* must be zero based.
 
-## since version
+## see also
 
-7.411
+- https://en.wikipedia.org/wiki/Pullback_(category_theory)
+- https://www.w3schools.com/sql/sql_join_inner.asp
 
 ## example
 
