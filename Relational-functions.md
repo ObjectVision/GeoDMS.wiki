@@ -27,10 +27,11 @@ Relational [[functions|Operators and functions]] are used to relate [[data items
 - select_uint32_16_8_with_attr_by_org_rel - *versions of the [[select_with_attr_by_org_rel]] function, resulting in a unit with the explicit value type*
 - [[select_with_attr_by_cond]] - *similar to select_with_org_rel/subset, resulting in a unit and a set of attributes*
 - select_uint32_16_8_with_attr_by_cond - *versions of the [[select_with_attr_by_cond]] function, resulting in a unit with the explicit value type*
-
-<!-- -->
 - [[collect_attr_by_org_rel]] - *collects a set of attributes to a new domain unit, using an org_rel attribute (lookup)*
 - [[collect_attr_by_cond]] - *collects a set of attributes to a new domain unit, using a condition*
+- [[recollect_by_cond]] -  *recollects attribute values of a subset back to an orininal set using the subset condition.*
+
+<!-- -->
 - [[unique]] - *configures a new unit, based on the unique values*
 - [[union]] - *obsolete, only in use for backward compatibility*
 - [[union_unit]] - *configures a new unit, based on the union of other units*
