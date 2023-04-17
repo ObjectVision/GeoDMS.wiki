@@ -2,9 +2,9 @@
 
 ## syntax
 
-1. recollect_by_cond(cond: D->Bool, values: S->V, fallbackValues: D->V)
-1. recollect_by_cond(cond: D->Bool, values: S->V, fallbackValue: ->V)
-1. recollect_by_cond(cond: D->Bool, values: S->V)
+1. recollect_by_cond(cond: D->Bool, values: S->V, fallbackValues: D->V): D->V
+1. recollect_by_cond(cond: D->Bool, values: S->V, fallbackValue: ->V): D->V
+1. recollect_by_cond(cond: D->Bool, values: S->V): D->V
 
 ## definition
 
