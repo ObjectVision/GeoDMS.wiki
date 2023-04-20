@@ -9,7 +9,7 @@ The GeoDMS software consists of three components:
 ## install and use
 
 -   **[[Releases|GeoDms Setups]]**: for installing the software
--   **[[Licence]]**: copyright notice, licence conditions and disclaimer
+-   **[[License]]**: copyright notice, license conditions and disclaimer
 -   **[[System Requirements]]**: hard- and software requirements for running the software
 -   **[[Installation Instructions]]**: how to install the GeoDMS software, configurations and (meta) data
 -   **[[Folders and Placeholders]]** : how to work with placeholders and folders
