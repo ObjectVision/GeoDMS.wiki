@@ -4,7 +4,7 @@
 
 - [[Software|Software]]
   * [Releases](https://github.com/ObjectVision/GeoDMS/releases "wikilink")
-  * [[Licence|Licence]]
+  * [[License|License]]
   * [[System Requirements|System Requirements]]
   * [[Installation Instructions|Installation Instructions]]
   * [[Folders and Placeholders|Folders and Placeholders]]
