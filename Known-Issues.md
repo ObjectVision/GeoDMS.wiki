@@ -2,8 +2,7 @@
 For GeoDMS versions prior to the 8 serie, if an error occurs with a running a GeoDMS project or re-opening a current configuration, we first advice to clear the CalcCache folder. 
 
 ## memory issues
-
-In project using large amounts of RAM memory, in relation to the physical amount of memory of your machine, memory allocation errors can occur (sometimes even resulting in application crashes). In these cases, it might help to disable the Multi Tasking option 2 (From the GUI go to Tools \> Options \> Advanced). Be aware that calculations will become slower.
+In case your computer runs out of (virtual) memory, the user can adapt their Windows OS settings of [[Virtual memory]] in order to deal with memory issues. Alternatively, as secondary option disabling Multi Tasking option 2 (From the GUI go to Tools \> Options \> Advanced) can be unchecked. Be aware that calculations that make use of multiple threads will become slower.
 
 ## other issues
 
