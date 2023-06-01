@@ -18,6 +18,7 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 <tr><td>[[Coordinate system|How to configure a coordinate system]]</td><td>[[Dissolve (merge geometries)]]</td><td>[[Spatial Overlap]]</td></tr>
 <tr><td>[[Simplify geometry]]</td><td>[[Cut out polygon from other polygon]]</td><td>[[Polygon to grid]]</td></tr>
 <tr><td>[[Distances in LatLong coordinate system]]</td><td>[[CBS gemeente/wijk/buurt kaart]]</td><td>[[WMS background layer]]</td></tr>
+<tr><td>[[Spatial join]]</td></tr>
 </table>
 
 ### Grids
