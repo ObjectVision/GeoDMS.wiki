@@ -31,7 +31,9 @@ Aggregation [[functions|operators and functions]] are used to aggregate [[data i
 <!-- -->
 
 - [[pcount]] - *count the number of entries of a relation in the related domain*
-- pcount_uint8 - is the [[pcount]] variant resulting in uint8 data item
+- pcount_uint8 - *is the [[pcount]] variant resulting in uint8 data item*
+- pcount_uint16 - *is the [[pcount]] variant resulting in uint16 data item*
+- pcount_uint32 - *is the [[pcount]] variant resulting in uint32 data item*
 - [[mapping_count]] - *count the number of cells of a grid unit in another grid unit*
 - [[reg_count]] - *count the non null values of an attribute towards a regional level*
 
