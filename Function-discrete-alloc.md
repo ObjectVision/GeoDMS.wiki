@@ -2,17 +2,17 @@ The discrete_alloc [function](Operators-and-functions) is used to let the GeoDms
 ```
 container Disc_alloc := 
 	discrete_alloc(
-		  LandUsePreparation/CBSKlasse/name						// 1 string 	attribute
-		, Input/Compacted/ADomain								// 2 uint32		unit
-		, Input/Compacted/Suitability							// 3 int32		container
+		  LandUsePreparation/CBSKlasse/name			// 1 string 	attribute
+		, Input/Compacted/ADomain				// 2 uint32		unit
+		, Input/Compacted/Suitability				// 3 int32		container
 		, const(0[Partitioning], LandUsePreparation/CBSKlasse)	// 4 uint8		attribute
-		, Partitioning/name										// 5 string		attribute
-		, Input/AggRegio										// 6 uint16		unit
-		, Input/Compacted/AtomicRegionMap						// 7 uint16		attribute
-		, Input/Claims/minclaims								// 8 uint32		container
-		, Input/Claims/maxclaims								// 9 uint32		container
-		, threshold												// 10 int32		parameter
-		, FeasibleSolution										// 11 (empty)	container
+		, Partitioning/name					// 5 string		attribute
+		, Input/AggRegio					// 6 uint16		unit
+		, Input/Compacted/AtomicRegionMap			// 7 uint16		attribute
+		, Input/Claims/minclaims				// 8 uint32		container
+		, Input/Claims/maxclaims				// 9 uint32		container
+		, threshold						// 10 int32		parameter
+		, FeasibleSolution					// 11 (empty)	container
 	);
 ```
 
