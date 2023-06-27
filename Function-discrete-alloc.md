@@ -21,7 +21,7 @@ container Disc_alloc :=
 	);
 ```
 
-| -- | -- | -- | -- | -- |
+|----|----|----|----|----|
 | # | argument | description | x | value type | 
 | 1  | typeNames | land-use types | attribute | string |
 
