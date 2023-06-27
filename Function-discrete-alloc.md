@@ -1,4 +1,4 @@
-The discrete_alloc [function](Operators-and-functions) is used to let the GeoDms to [Discrete Allocation](Discrete-Allocation).
+The discrete_alloc [function](Operators-and-functions) is used to let the GeoDms to [[Discrete Allocation]]   (Discrete-Allocation).
 
 
 
