@@ -86,6 +86,11 @@ container Disc_alloc :=
 	);
 ```
 
+## frequent error messages
+
+- value 255 out of range of valid Atomic Regions
+     - solution: check for undefined values in the AtomicRegionMap. There might be gaps between regions, which will become undefined with poly2grid.
+
 
 
 
