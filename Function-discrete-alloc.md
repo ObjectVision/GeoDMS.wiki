@@ -8,15 +8,15 @@ The discrete_alloc [function](Operators-and-functions) is used to let the GeoDms
 container Disc_alloc := 
 	discrete_alloc(
 		  LandUsePreparation/CBSKlasse/name			// 1 string 	attribute
-		, Input/Compacted/ADomain				// 2 uint32		unit
-		, Input/Compacted/Suitability				// 3 int32		container
-		, const(0[Partitioning], LandUsePreparation/CBSKlasse)	// 4 uint8		attribute
-		, Partitioning/name					// 5 string		attribute
-		, Input/AggRegio					// 6 uint16		unit
-		, Input/Compacted/AtomicRegionMap			// 7 uint16		attribute
-		, Input/Claims/minclaims				// 8 uint32		container
-		, Input/Claims/maxclaims				// 9 uint32		container
-		, threshold						// 10 int32		parameter
+		, Input/Compacted/ADomain				// 2 uint32	unit
+		, Input/Compacted/Suitability				// 3 int32	container
+		, const(0[Partitioning], LandUsePreparation/CBSKlasse)	// 4 uint8	attribute
+		, Partitioning/name					// 5 string	attribute
+		, Input/AggRegio					// 6 uint16	unit
+		, Input/Compacted/AtomicRegionMap			// 7 uint16	attribute
+		, Input/Claims/minclaims				// 8 uint32	container
+		, Input/Claims/maxclaims				// 9 uint32	container
+		, threshold						// 10 int32	parameter
 		, FeasibleSolution					// 11 (empty)	container
 	);
 ```
@@ -37,22 +37,22 @@ container Disc_alloc :=
 
 # arguments(S, AR)
 
-1.  typeNames: LUT->String
+1.  TypeNames: LUT->String
 2.  LandUnitDomain: [[Domain Unit]]
-3.  suitabilityMaps: container of LandUnitDomain->S for each LUT
-4.  partitionings: LUT->Partitioning
-5.  partitioningNames: Partitioning->String
+3.  SuitabilityMaps: container of LandUnitDomain->S for each LUT
+4.  Partitionings: LUT->Partitioning
+5.  PartitioningNames: Partitioning->String
 6.  AtomicRegions: AR unit which contains AR->UInt8 for each
     Partitioning
-7.  atomicRegionMap: landUnitDomain->AtomicRegions
-8.  minClaims: container of Partitioning LUT -> claim_type for each
+7.  AtomicRegionMap: landUnitDomain->AtomicRegions
+8.  MinClaims: container of Partitioning LUT -> claim_type for each
     LUT
-9.  maxClaims: container of Partitioning LUT -> claim_type for each
+9.  MaxClaims: container of Partitioning LUT -> claim_type for each
     LUT
-10. threshold: ->S
-11. feasibleSolution: arbitrary container for possible future use
+10. Threshold: ->S
+11. FeasibleSolution: arbitrary container for possible future use
 
-## typeNames
+## TypeNames
 
 The typeNames is an attribute that provides a name for each land use type.
 
@@ -72,19 +72,19 @@ The partitionings is an attribute that maps each Land Use Type to a Partitioning
 
 The AtomicRegions is a [Domain Unit](Domain_unit "wikilink") of type AR (UInt16 or UInt8) that defined the set of atomic regions. It contains attributes that for each Partitioning that define to which region each atomic region belongs for that Partitioning.
 
-## atomicRegionMap
+## AtomicRegionMap
 
 The atomicRegionMap is an attribute that defines to which atomic region each land unit belongs.
 
-## minClaims and maxClaims
+## MinClaims and MaxClaims
 
 These claim sets contain for each Land Use Type an attribute that defines for each region of the Partitioning that belongs to that Land Use Type the minimum respectively the maximum number of land units that should be allocated within that region to that Land Use Type.
 
-## threshold
+## Threshold
 
 The threshold is a Int32 value that defines the minimum suitability value that a land use type should have to get allocated. A higher threshold allows less land use types to get allocated which can result to no feasible solution remains even when the [FeasibilityTest](FeasibilityTest "wikilink") succeeded. A value of <null> allows any Suitability.
 
-# result
+# Result
 
 The result of the discrete_alloc function is a container with:
 
