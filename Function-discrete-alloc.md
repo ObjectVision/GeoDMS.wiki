@@ -21,19 +21,19 @@ container Disc_alloc :=
 	);
 ```
 
-| #  | argument          | description | unit type | value type | 
-|----|-------------------|----------------|----|----|
-| 1  | typeNames         | land-use type names | attribute | string |
-| 2  | LandUnitDomain    | domain unit | unit| uint32 |
-| 3  | suitabilityMaps   | suitability | container | int32 |
-| 4  | partitionings     | land-use type partitioning | container | int32 |
-| 5  | partitioningNames | partitioning names | container | int32 |
-| 6  | AtomicRegions     | atomic regions | container | int32 |
-| 7  | atomicRegionMap   | suitability | container | int32 |
-| 8  | minClaims         | suitability | container | int32 |
-| 9  | maxClaims         | suitability | container | int32 |
-| 10 | threshold         | suitability | container | int32 |
-| 11 | feasibleSolution  | suitability | container | int32 |
+| #  | argument          | description                                                 | unit type | value type   | 
+|----|-------------------|-------------------------------------------------------------|-----------|--------------|
+| 1  | TypeNames         | land-use type names                                         | attribute | string       |
+| 2  | LandUnitDomain    | domain unit that defines the set of land units              | unit      | uint32       |
+| 3  | SuitabilityMaps   | suitability for each land-use type for each land unit       | container | int32        |
+| 4  | Partitionings     | maps each land-use type to a partitioning id                | attribute | uint8        |
+| 5  | PartitioningNames | maps each partitioning to a partitioning name               | attribute | string       |
+| 6  | AtomicRegions     | the smallest divisible regions of overlapping claim regions | unit      | uint8/uint16 |
+| 7  | AtomicRegionMap   | defines to which atomic region each land unit belongs       | attribute | uint16       |
+| 8  | MinClaims         | minimum number of land units that should be allocated within that region to that land-use type | container | uint32 |
+| 9  | MaxClaims         | maximum number of land units that should be allocated within that region to that land-use type | container | uint32 |
+| 10 | Threshold         | minimum suitability value that a land use type should have to get allocated | parameter | int32 |
+| 11 | FeasibleSolution  | empty container | container | (empty) |
 
 # arguments(S, AR)
 
@@ -60,17 +60,17 @@ The typeNames is an attribute that provides a name for each land use type.
 
 This domain unit defines the set of land units. It can be of any value type but usually defines a grid domain.
 
-## suitabilityMaps
+## SuitabilityMaps
 
 The suitabilityMaps must be a container that contains an attribute for each land-use type that provides a suitability for that land-use type for each land unit. Suitabilities are denoted as Int32 values.
 
-## partitionings
+## Partitionings
 
-The partitionings is an attribute that maps each Land Use Type to a Partitioning id which is a set of UInt8 values. The partitioningNames is an attribute that maps each Partitioning to a partitioning name such as "Province" or "Municipality".
+The partitionings is an attribute that maps each land-use type to a Partitioning id which is a set of uint8 values. The partitioningNames is an attribute that maps each Partitioning to a partitioning name such as "Province" or "Municipality".
 
 ## AtomicRegions
 
-The AtomicRegions is a [Domain Unit](Domain_unit "wikilink") of type AR (UInt16 or UInt8) that defined the set of atomic regions. It contains attributes that for each Partitioning that define to which region each atomic region belongs for that Partitioning.
+The AtomicRegions is a domain unit of type AtomicRegions (uint16 or uint8) that defined the set of atomic regions. The atomic regions are the smallest divisible regions of overlapping claim regions. It contains attributes that for each Partitioning that define to which region each atomic region belongs for that Partitioning.
 
 ## AtomicRegionMap
 
@@ -82,7 +82,7 @@ These claim sets contain for each Land Use Type an attribute that defines for ea
 
 ## Threshold
 
-The threshold is a Int32 value that defines the minimum suitability value that a land use type should have to get allocated. A higher threshold allows less land use types to get allocated which can result to no feasible solution remains even when the [FeasibilityTest](FeasibilityTest "wikilink") succeeded. A value of <null> allows any Suitability.
+The threshold is a Int32 value that defines the minimum suitability value that a land use type should have to get allocated. A higher threshold allows less land use types to get allocated which can result to no feasible solution remains even when the [FeasibilityTest](FeasibilityTest "wikilink") succeeded. A value of <null> allows any suitability.
 
 # Result
 
