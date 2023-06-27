@@ -1,4 +1,4 @@
-The discrete_alloc [function](Operators_and_functions "wikilink") is used to let the GeoDms to [Discrete Allocation](Discrete_Allocation "wikilink").
+The discrete_alloc [function|Operators_and_functions] is used to let the GeoDms to [Discrete Allocation](Discrete_Allocation "wikilink").
 
 See also: [Discrete_alloc in operators & Functions of the GeoDms
 modellers
@@ -7,7 +7,7 @@ reference](http://www.objectvision.nl/geodms/operators-a-functions/allocation)
 # arguments(S, AR)
 
 1.  typeNames: LUT->String
-2.  LandUnitDomain: [Domain Unit](Domain_unit "wikilink")
+2.  LandUnitDomain: [[Domain Unit]]
 3.  suitabilityMaps: container of LandUnitDomain->S for each LUT
 4.  partitionings: LUT->Partitioning
 5.  partitioningNames: Partitioning->String
