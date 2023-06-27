@@ -20,8 +20,11 @@ container Disc_alloc :=
 		, FeasibleSolution					// 11 (empty)	container
 	);
 ```
+
+
 | # | argument | description | x | value type | 
 | 1  | typeNames | land-use types | attribute | string |
+
 
 # arguments(S, AR)
 
