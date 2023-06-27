@@ -1,4 +1,9 @@
 The discrete_alloc [function](Operators-and-functions) is used to let the GeoDms to [Discrete Allocation](Discrete-Allocation).
+
+
+
+
+
 ```
 container Disc_alloc := 
 	discrete_alloc(
@@ -15,7 +20,8 @@ container Disc_alloc :=
 		, FeasibleSolution					// 11 (empty)	container
 	);
 ```
-
+| # | argument | description | x | value type | 
+| 1  | typeNames | land-use types | attribute | string |
 
 # arguments(S, AR)
 
