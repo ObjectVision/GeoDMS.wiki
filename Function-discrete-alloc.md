@@ -1,8 +1,107 @@
-The discrete_alloc [function](Operators-and-functions) is used to let the GeoDms to [[Discrete Allocation]]   (Discrete-Allocation).
 
 
+## syntax
 
+- discrete_alloc(*arguments*)
 
+## definition
+
+The discrete_alloc [function](Operators-and-functions) is used to let the GeoDms to [[Discrete Allocation]].
+
+| #  | argument          | description                                                                                    | unit type | value type   | 
+|----|-------------------|------------------------------------------------------------------------------------------------|-----------|--------------|
+| 1  | TypeNames         | land-use type names                                                                            | attribute | string       |
+| 2  | LandUnitDomain    | domain unit that defines the set of land units                                                 | unit      | uint32       |
+| 3  | SuitabilityMaps   | suitability for each land-use type for each land unit                                          | container | int32        |
+| 4  | Partitionings     | maps each land-use type to a partitioning id                                                   | attribute | uint8        |
+| 5  | PartitioningNames | maps each partitioning to a partitioning name                                                  | attribute | string       |
+| 6  | AtomicRegions     | the smallest divisible regions of overlapping claim regions                                    | unit      | uint8/uint16 |
+| 7  | AtomicRegionMap   | defines to which atomic region each land unit belongs                                          | attribute | uint16       |
+| 8  | MinClaims         | minimum number of land units that should be allocated within that region to that land-use type | container | uint32       |
+| 9  | MaxClaims         | maximum number of land units that should be allocated within that region to that land-use type | container | uint32       |
+| 10 | Threshold         | minimum suitability value that a land use type should have to get allocated                    | parameter | int32        |
+| 11 | FeasibleSolution  | arbitrary container for possible future use                                                    | container | (empty)      |
+
+## description
+
+### TypeNames
+
+The typeNames is an attribute that provides a name for each land use type.
+
+### LandUnitDomain
+
+This domain unit defines the set of land units. It can be of any value type but usually defines a grid domain.
+
+### SuitabilityMaps
+
+The suitabilityMaps must be a container that contains an attribute for each land-use type that provides suitability for that land-use type for each land unit. Suitabilities are denoted as Int32 values.
+
+### Partitionings
+
+The partitionings is an attribute that maps each land-use type to a Partitioning id which is a set of uint8 values. The partitioningNames is an attribute that maps each Partitioning to a partitioning name such as "Province" or "Municipality".
+
+### AtomicRegions
+
+The AtomicRegions is a domain unit of type AtomicRegions (uint16 or uint8) that defined the set of atomic regions. The atomic regions are the smallest divisible regions of overlapping claim regions. It contains attributes for each Partitioning that define to which region each atomic region belongs for that Partitioning.
+
+### AtomicRegionMap
+
+The atomicRegionMap is an attribute that defines to which atomic region each land unit belongs.
+
+### MinClaims and MaxClaims
+
+These claim sets contain for each Land Use Type an attribute that defines for each region of the Partitioning that belongs to that Land Use Type the minimum respectively the maximum number of land units that should be allocated within that region to that Land Use Type.
+
+### Threshold
+
+The threshold is an Int32 value that defines the minimum suitability value that a land use type should have to get allocated. A higher threshold allows fewer land use types to get allocated which can result in no feasible solution remaining even when the [FeasibilityTest](FeasibilityTest "wikilink") succeeded. A value of <null> allows any suitability.
+
+## Result
+
+The result of the discrete_alloc function is a container with:
+
+-   attribute<LandUseType> landuse(domain) an attribute that gives per land unit the resulting [land use type](Land_Use_Type "wikilink")
+-   parameter<Sring> status: a text that
+-   parameter<bool> statusFlag.
+-   container shadow_prices: a container with for each LandUseType an attribute<Price> %Lut.Name%(%Lut.ClaimRegions%).
+-   total_allocated: a container with for each LandUseType an attribute<UInt32> %Lut.Name%(%Lut.ClaimRegions%).
+-   bid_price
+
+### status
+
+Examples of possible resulting status texts are:
+
+-   DiscreAlloc completed with a total magnified suitability of 48317397677 over 715179 land units = 67559.866379 per land unit, which is optimal.
+
+This text means that an optimal allocation has been generated with an average magnified suitability of 67559.866379. Assuming a magnification factor of 100000, this represents an average suitability (aka transition potential) of 0.67559866379
+
+-   ClaimRange(type 0 (Urban), Nuts2 3 (ITC3: Liguria)) = \[min 25883, max 26057\]; 26062 allocated for price {0, 0};
+
+This indicates that 5 more land units were allocated than the max claim because no alternatives could be found for allocating urban land use without violating other restrictions.
+
+### statusFlag
+
+The statusFlag indicates whether a feasible allocation has been generated (without violating any claim or threshold).
+
+### total_allocated
+
+The total_allocated container presents a counting of the allocation results per [Land Use Type](Land_Use_Type "wikilink") per corresponding claim region.
+
+This is similar to what can be produced with [reg_count] (Landuse, typeNames, RegionContainer, RegionRefs).
+
+where
+
+RegionContainer is a container with names partitionNames and values equal to the corresponding AtomicRegions/AR\[atomicRegionMap\] and
+
+RegionRefs is defined as partitionNames\[partitioning\].
+
+In future versions of the GeoDMS the total_allocated sub-container could be removed or made optional, thus the usage of this part of the results is depreciated since they can easily be obtained by using reg_count explicitly.
+
+## applies to
+
+## since version
+
+## example
 
 ```
 container Disc_alloc := 
@@ -21,101 +120,12 @@ container Disc_alloc :=
 	);
 ```
 
-# arguments
-
-| #  | argument          | description                                                                                    | unit type | value type   | 
-|----|-------------------|------------------------------------------------------------------------------------------------|-----------|--------------|
-| 1  | TypeNames         | land-use type names                                                                            | attribute | string       |
-| 2  | LandUnitDomain    | domain unit that defines the set of land units                                                 | unit      | uint32       |
-| 3  | SuitabilityMaps   | suitability for each land-use type for each land unit                                          | container | int32        |
-| 4  | Partitionings     | maps each land-use type to a partitioning id                                                   | attribute | uint8        |
-| 5  | PartitioningNames | maps each partitioning to a partitioning name                                                  | attribute | string       |
-| 6  | AtomicRegions     | the smallest divisible regions of overlapping claim regions                                    | unit      | uint8/uint16 |
-| 7  | AtomicRegionMap   | defines to which atomic region each land unit belongs                                          | attribute | uint16       |
-| 8  | MinClaims         | minimum number of land units that should be allocated within that region to that land-use type | container | uint32       |
-| 9  | MaxClaims         | maximum number of land units that should be allocated within that region to that land-use type | container | uint32       |
-| 10 | Threshold         | minimum suitability value that a land use type should have to get allocated                    | parameter | int32        |
-| 11 | FeasibleSolution  | arbitrary container for possible future use                                                    | container | (empty)      |
 
 
 
+## discussion
 
-## TypeNames
-
-The typeNames is an attribute that provides a name for each land use type.
-
-## LandUnitDomain
-
-This domain unit defines the set of land units. It can be of any value type but usually defines a grid domain.
-
-## SuitabilityMaps
-
-The suitabilityMaps must be a container that contains an attribute for each land-use type that provides suitability for that land-use type for each land unit. Suitabilities are denoted as Int32 values.
-
-## Partitionings
-
-The partitionings is an attribute that maps each land-use type to a Partitioning id which is a set of uint8 values. The partitioningNames is an attribute that maps each Partitioning to a partitioning name such as "Province" or "Municipality".
-
-## AtomicRegions
-
-The AtomicRegions is a domain unit of type AtomicRegions (uint16 or uint8) that defined the set of atomic regions. The atomic regions are the smallest divisible regions of overlapping claim regions. It contains attributes for each Partitioning that define to which region each atomic region belongs for that Partitioning.
-
-## AtomicRegionMap
-
-The atomicRegionMap is an attribute that defines to which atomic region each land unit belongs.
-
-## MinClaims and MaxClaims
-
-These claim sets contain for each Land Use Type an attribute that defines for each region of the Partitioning that belongs to that Land Use Type the minimum respectively the maximum number of land units that should be allocated within that region to that Land Use Type.
-
-## Threshold
-
-The threshold is an Int32 value that defines the minimum suitability value that a land use type should have to get allocated. A higher threshold allows fewer land use types to get allocated which can result in no feasible solution remaining even when the [FeasibilityTest](FeasibilityTest "wikilink") succeeded. A value of <null> allows any suitability.
-
-# Result
-
-The result of the discrete_alloc function is a container with:
-
--   attribute<LandUseType> landuse(domain) an attribute that gives per land unit the resulting [land use type](Land_Use_Type "wikilink")
--   parameter<Sring> status: a text that
--   parameter<bool> statusFlag.
--   container shadow_prices: a container with for each LandUseType an attribute<Price> %Lut.Name%(%Lut.ClaimRegions%).
--   total_allocated: a container with for each LandUseType an attribute<UInt32> %Lut.Name%(%Lut.ClaimRegions%).
--   bid_price
-
-## status
-
-Examples of possible resulting status texts are:
-
--   DiscreAlloc completed with a total magnified suitability of 48317397677 over 715179 land units = 67559.866379 per land unit, which is optimal.
-
-This text means that an optimal allocation has been generated with an average magnified suitability of 67559.866379. Assuming a magnification factor of 100000, this represents an average suitability (aka transition potential) of 0.67559866379
-
--   ClaimRange(type 0 (Urban), Nuts2 3 (ITC3: Liguria)) = \[min 25883, max 26057\]; 26062 allocated for price {0, 0};
-
-This indicates that 5 more land units were allocated than the max claim because no alternatives could be found for allocating urban land use without violating other restrictions.
-
-## statusFlag
-
-The statusFlag indicates whether a feasible allocation has been generated (without violating any claim or threshold).
-
-## total_allocated
-
-The total_allocated container presents a counting of the allocation results per [Land Use Type](Land_Use_Type "wikilink") per corresponding claim region.
-
-This is similar to what can be produced with [reg_count] (Landuse, typeNames, RegionContainer, RegionRefs).
-
-where
-
-RegionContainer is a container with names partitionNames and values equal to the corresponding AtomicRegions/AR\[atomicRegionMap\] and
-
-RegionRefs is defined as partitionNames\[partitioning\].
-
-In future versions of the GeoDMS the total_allocated sub-container could be removed or made optional, thus the usage of this part of the results is depreciated since they can easily be obtained by using reg_count explicitly.
-
-# discussion
-
-## shadow prices as a splitter
+### shadow prices as a splitter
 
 Assuming that there is one solution to the optimization problem, knowing the shadow prices that result from the allocation means that the allocation can be regenerated by simply taking the land use type j with the highest augmented suitability for each land unit i, thus j: S_ij + lambda_j \>= S_ik+lambda_k for all i,k.
 
@@ -125,7 +135,7 @@ Therefore, within the context of the discrete_alloc function, the shadow prices 
 
 For an elaborate description of the splitter perspective, the sampling and scaling, and proof of the complexity bound of O(N\*K\*log(K)) for the discrete_alloc function, see [Tokuyama, T. and Nakano, J. (1995) Efficient algorithms for the Hitchcock transportation problem. SIAM Journal on Computing 24(3): 563-578](http://dl.acm.org/citation.cfm?id=139440).
 
-## Degeneration and SoS
+### Degeneration and SoS
 
 Degenerate cases are cases where different allocations have the same total suitability, which means that there is a continuum of solutions to the optimization problem when X_ij are allowed to have any real value between 0 and 1.
 
@@ -133,7 +143,7 @@ The discrete_alloc uses [virtual perturbation](virtual_perturbation "wikilink"),
 
 Also, the shadow prices internally have an explicit epsilon component which can make the difference between two otherwise equal land units.
 
-## scaling
+### scaling
 
 The discrete_alloc function uses a scaling method to find estimates for the shadow_prices before all data is processed. Instead of a random sample, the first n land units are taken from the total of N land units and it is up to the caller to provide the land units in such an order that the first n units are a representative sample of the total set. This can be done by reordering all suitabilities and claim region maps randomly.
 
@@ -143,9 +153,9 @@ Once an allocation of land use type j to land unit i results in an excess of the
 
 After processing each of the land units of a (scaled version of an) allocation while maintaining the feasibility of the maximum claim restrictions, a reversed procedure called **UpdateSplitterDown** is called repeatedly to get sufficient land allocated to meet the minimum claims.
 
-## Memory usage
+### Memory usage
 
-### overview
+#### overview
 
 The usage of RAM memory or Virtual Address Space by the discrete_alloc function for allocating N land units (with a non-tiled domain) to K land use types is O(K\*N), to be more precise, it is as follows:
 
@@ -160,7 +170,7 @@ This totals to (4K+3)\*N bytes distributed over K+2 memory mapped page-files and
 
 Given that in a Win32 process, approximately 1.5 GiB is available as heap addresses, the discrete_allocation without selective threshold is safe as long as (4K+3)\*N + 2\*(4K-4)\*N = (12K-5)\*N \< 1.5 GiB. With K=13 as in the [EuClueScanner](http://www.objectvision.nl/products/eucluescanner) this simplifies to 151N \< 1.5 GiB or roughly N \< 10 million allocatable land units.
 
-### memory usage of the ordered heaps
+#### memory usage of the ordered heaps
 
 For each claim j that has an overlapping region with claim k, there is a facet with an ordered heap that registers reallocation options from j to k. The number of facets is bounded by K and the number of atomic regions to ...
 
@@ -170,12 +180,14 @@ The growth strategy of the ordered heaps is that when the required size overflow
 
 A strict threshold will reduce the amount of (re)allocation options and therefore the sizes of these ordered heaps.
 
-### Possible Improvement of Memory Usage
+#### Possible Improvement of Memory Usage
 
 The heap growing strategy could be reduced to only allocating a fraction r, which reduces the bound of heap memory usage to (1+r) times the used parts but increases the maximum average number of copying reallocation options from 1 to approximately 1/r and it is likely that losses due to more fragmentation cancel the advantage of less memory reservation.
 
-## Support for tiled data
+### Support for tiled data
 
 The discrete_alloc function supports the domain of the suitability maps and atomicRegionMap to be tiled (also known as segmented) by processing subsets of subsequent tiles as scaled versions of the total allocation where the allocations of the tiles before the current are frozen. So the processing of each tile only considers alternatives for UpdateSplitterDown within that tile. This starts with only the first tile (aka tile 0), then the second tile (aka tile 1) with claims scaled to the number of land units of both tiles minus what has already been allocated in the first tile, etc. This we call the [[Tile By Tile Heuristic]].
 
 With an unfortunate permutation of the domain, this can result in choices in the first tile(s) that are not optimal or even result in an [[Infeasible Solution]] when taking the alternatives of later tiles into account.
+
+## see also
