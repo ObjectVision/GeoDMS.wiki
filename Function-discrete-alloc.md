@@ -10,51 +10,17 @@ The discrete_alloc [function](Operators-and-functions) is used to let the GeoDms
 
 | #  | argument          | description                                                                                    | unit type | value type   | 
 |----|-------------------|------------------------------------------------------------------------------------------------|-----------|--------------|
-| 1  | TypeNames         | land-use type names                                                                            | attribute | string       |
-| 2  | LandUnitDomain    | domain unit that defines the set of land units                                                 | unit      | uint32       |
-| 3  | SuitabilityMaps   | suitability for each land-use type for each land unit                                          | container | int32        |
+| 1  | TypeNames         | This attribute contains the land-use type names.                                               | attribute | string       |
+| 2  | LandUnitDomain    | This domain unit defines the set of land units. It can be of any value type but usually defines a grid domain. | unit      | uint32       |
+| 3  | SuitabilityMaps   | A container that contains an attribute for each land-use type that provides suitability for that land-use type for each land unit. | container | int32        |
 | 4  | Partitionings     | maps each land-use type to a partitioning id                                                   | attribute | uint8        |
-| 5  | PartitioningNames | maps each partitioning to a partitioning name                                                  | attribute | string       |
-| 6  | AtomicRegions     | the smallest divisible regions of overlapping claim regions                                    | unit      | uint8/uint16 |
-| 7  | AtomicRegionMap   | defines to which atomic region each land unit belongs                                          | attribute | uint16       |
+| 5  | PartitioningNames | maps each partitioning to a partitioning name, such as "Province" or "Municipality".           | attribute | string       |
+| 6  | AtomicRegions     | Unit that defined the set of atomic regions. which are the smallest divisible regions of overlapping claim regions                                    | unit      | uint8/uint16 |
+| 7  | AtomicRegionMap   | attribute that defines to which atomic region each land unit belongs.                          | attribute | uint16       |
 | 8  | MinClaims         | minimum number of land units that should be allocated within that region to that land-use type | container | uint32       |
 | 9  | MaxClaims         | maximum number of land units that should be allocated within that region to that land-use type | container | uint32       |
-| 10 | Threshold         | minimum suitability value that a land use type should have to get allocated                    | parameter | int32        |
+| 10 | Threshold         | minimum suitability value that a land use type should have to get allocated. A higher threshold allows fewer land-use types to get allocated which can result in no feasible solution remaining even when the [[FeasibilityTest]] succeeded. A value of <null> allows any suitability.                    | parameter | int32        |
 | 11 | FeasibleSolution  | arbitrary container for possible future use                                                    | container | (empty)      |
-
-## description
-
-### TypeNames
-
-The typeNames is an attribute that provides a name for each land use type.
-
-### LandUnitDomain
-
-This domain unit defines the set of land units. It can be of any value type but usually defines a grid domain.
-
-### SuitabilityMaps
-
-The suitabilityMaps must be a container that contains an attribute for each land-use type that provides suitability for that land-use type for each land unit. Suitabilities are denoted as Int32 values.
-
-### Partitionings
-
-The partitionings is an attribute that maps each land-use type to a Partitioning id which is a set of uint8 values. The partitioningNames is an attribute that maps each Partitioning to a partitioning name such as "Province" or "Municipality".
-
-### AtomicRegions
-
-The AtomicRegions is a domain unit of type AtomicRegions (uint16 or uint8) that defined the set of atomic regions. The atomic regions are the smallest divisible regions of overlapping claim regions. It contains attributes for each Partitioning that define to which region each atomic region belongs for that Partitioning.
-
-### AtomicRegionMap
-
-The atomicRegionMap is an attribute that defines to which atomic region each land unit belongs.
-
-### MinClaims and MaxClaims
-
-These claim sets contain for each Land Use Type an attribute that defines for each region of the Partitioning that belongs to that Land Use Type the minimum respectively the maximum number of land units that should be allocated within that region to that Land Use Type.
-
-### Threshold
-
-The threshold is an Int32 value that defines the minimum suitability value that a land use type should have to get allocated. A higher threshold allows fewer land use types to get allocated which can result in no feasible solution remaining even when the [FeasibilityTest](FeasibilityTest "wikilink") succeeded. A value of <null> allows any suitability.
 
 ## Result
 
