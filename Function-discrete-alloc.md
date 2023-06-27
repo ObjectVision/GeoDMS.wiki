@@ -21,36 +21,24 @@ container Disc_alloc :=
 	);
 ```
 
-| #  | argument          | description                                                 | unit type | value type   | 
-|----|-------------------|-------------------------------------------------------------|-----------|--------------|
-| 1  | TypeNames         | land-use type names                                         | attribute | string       |
-| 2  | LandUnitDomain    | domain unit that defines the set of land units              | unit      | uint32       |
-| 3  | SuitabilityMaps   | suitability for each land-use type for each land unit       | container | int32        |
-| 4  | Partitionings     | maps each land-use type to a partitioning id                | attribute | uint8        |
-| 5  | PartitioningNames | maps each partitioning to a partitioning name               | attribute | string       |
-| 6  | AtomicRegions     | the smallest divisible regions of overlapping claim regions | unit      | uint8/uint16 |
-| 7  | AtomicRegionMap   | defines to which atomic region each land unit belongs       | attribute | uint16       |
-| 8  | MinClaims         | minimum number of land units that should be allocated within that region to that land-use type | container | uint32 |
-| 9  | MaxClaims         | maximum number of land units that should be allocated within that region to that land-use type | container | uint32 |
-| 10 | Threshold         | minimum suitability value that a land use type should have to get allocated | parameter | int32 |
-| 11 | FeasibleSolution  | empty container | container | (empty) |
+# arguments
 
-# arguments(S, AR)
+| #  | argument          | description                                                                                    | unit type | value type   | 
+|----|-------------------|------------------------------------------------------------------------------------------------|-----------|--------------|
+| 1  | TypeNames         | land-use type names                                                                            | attribute | string       |
+| 2  | LandUnitDomain    | domain unit that defines the set of land units                                                 | unit      | uint32       |
+| 3  | SuitabilityMaps   | suitability for each land-use type for each land unit                                          | container | int32        |
+| 4  | Partitionings     | maps each land-use type to a partitioning id                                                   | attribute | uint8        |
+| 5  | PartitioningNames | maps each partitioning to a partitioning name                                                  | attribute | string       |
+| 6  | AtomicRegions     | the smallest divisible regions of overlapping claim regions                                    | unit      | uint8/uint16 |
+| 7  | AtomicRegionMap   | defines to which atomic region each land unit belongs                                          | attribute | uint16       |
+| 8  | MinClaims         | minimum number of land units that should be allocated within that region to that land-use type | container | uint32       |
+| 9  | MaxClaims         | maximum number of land units that should be allocated within that region to that land-use type | container | uint32       |
+| 10 | Threshold         | minimum suitability value that a land use type should have to get allocated                    | parameter | int32        |
+| 11 | FeasibleSolution  | arbitrary container for possible future use                                                    | container | (empty)      |
 
-1.  TypeNames: LUT->String
-2.  LandUnitDomain: [[Domain Unit]]
-3.  SuitabilityMaps: container of LandUnitDomain->S for each LUT
-4.  Partitionings: LUT->Partitioning
-5.  PartitioningNames: Partitioning->String
-6.  AtomicRegions: AR unit which contains AR->UInt8 for each
-    Partitioning
-7.  AtomicRegionMap: landUnitDomain->AtomicRegions
-8.  MinClaims: container of Partitioning LUT -> claim_type for each
-    LUT
-9.  MaxClaims: container of Partitioning LUT -> claim_type for each
-    LUT
-10. Threshold: ->S
-11. FeasibleSolution: arbitrary container for possible future use
+
+
 
 ## TypeNames
 
