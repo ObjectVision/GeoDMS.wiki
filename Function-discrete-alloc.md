@@ -23,7 +23,7 @@ container Disc_alloc :=
 
 | #  | argument          | description | unit type | value type | 
 |----|-------------------|----------------|----|----|
-| 1  | typeNames         | land-use types | attribute | string |
+| 1  | typeNames         | land-use type names | attribute | string |
 | 2  | LandUnitDomain    | domain unit | unit| uint32 |
 | 3  | suitabilityMaps   | suitability | container | int32 |
 | 4  | partitionings     | land-use type partitioning | container | int32 |
@@ -45,28 +45,24 @@ container Disc_alloc :=
 6.  AtomicRegions: AR unit which contains AR->UInt8 for each
     Partitioning
 7.  atomicRegionMap: landUnitDomain->AtomicRegions
-8.  minClaims: container of Partitioning\[LUT\] -> claim_type for each
+8.  minClaims: container of Partitioning LUT -> claim_type for each
     LUT
-9.  maxClaims: container of Partitioning\[LUT\] -> claim_type for each
+9.  maxClaims: container of Partitioning LUT -> claim_type for each
     LUT
-10. [threshold](threshold "wikilink"): ->S
+10. threshold: ->S
 11. feasibleSolution: arbitrary container for possible future use
 
 ## typeNames
 
-The typeNames is an attribute that provides a name for each [Land Use
-Type](Land_Use_Type "wikilink").
+The typeNames is an attribute that provides a name for each land use type.
 
 ## LandUnitDomain
 
-This \[Domain Unit\]\] defines the set of [Land
-Units](Land_Unit "wikilink"). It can be of any value type but usually
-defines a [Grid Domain](Grid_Domain "wikilink").
+This domain unit defines the set of land units. It can be of any value type but usually defines a grid domain.
 
 ## suitabilityMaps
 
-The suitabilityMaps must be a [container](container "wikilink") that contains an [attribute](attribute "wikilink") for each [Land Use Type](Land_Use_Type "wikilink") that provides a [Suitability](Suitability "wikilink") for that [Land Use Type](Land_Use_Type "wikilink") for each [Land Unit](Land_Unit 
- wikilink"). Suitabilities are denoted as Int32 values.
+The suitabilityMaps must be a container that contains an attribute for each land-use type that provides a suitability for that land-use type for each land unit. Suitabilities are denoted as Int32 values.
 
 ## partitionings
 
