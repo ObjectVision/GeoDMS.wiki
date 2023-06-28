@@ -50,8 +50,8 @@ LocalData folders, such as _C:\LocalData_
 -   Exclude from virus scanners, such as in Settings-> Update & Security -> Virus and threat protection->Virus and threat protection settings->Exclusions->Add C:\\LocalData.
 
 To avoid memory allocation errors during calculations, set the initial size of the Pagefiles to a substantial amount, such as 2x available RAM.
-
--   Windows Settings->System->About (in left menu)->Advanced system settings (in right menu)->Tab Advanced -> click on \[Settings...\]
+- Windows 10:
+  -   Windows Settings->System->About (in left menu)->Advanced system settings (in right menu)->Tab Advanced -> click on \[Settings...\]
     under "Performance" -> Tab Advanced -> click on \[Change...\] under "Virtual memory", select any fast drive (preferably a SSD) and
     select Custom size with a large Initial size
 
