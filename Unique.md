@@ -49,3 +49,7 @@ unit&lt;uint32&gt; Region := <B>unique(</B>City/RegionCode<B>)</B>
 | **null**          | null          |
 
 *domain <B>Region</B>, nr of rows = 5*
+
+## see also
+
+* [uint8_16_32_64]
