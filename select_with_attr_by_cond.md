@@ -3,7 +3,10 @@
 ## syntax
 
 - select_with_attr_by_cond(*src_tree_item*, *condition*)
-
+- select_uint8_with_attr_by_cond(*src_tree_item*, *condition*)
+- select_uint16_with_attr_by_cond(*src_tree_item*, *condition*)
+- select_uint32_with_attr_by_cond(*src_tree_item*, *condition*)
+- select_uint64_with_attr_by_cond(*src_tree_item*, *condition*)
 ## definition
 
 select_with_attr_by_cond(*src_tree_item*, *condition*) results in a **new [[domain unit]]** for which the values of the *condition* [[argument]] are true. **Additionally, all [[subitems|subitem]] from the *src_tree_item* argument with the same domain unit as the *condition* become subitems of the resulting select_with_attr_by_cond [[unit]]** and with this resulting unit as new domain unit.
@@ -14,7 +17,7 @@ The resulting [[value type]] of the domain unit is derived from the domain unit 
 - uint16 for conditions with uint16 value type
 - uint64 for conditions with uint64, ipoint or upoint value type
 
-The explicit *select_uint32_with_attr_by_cond*, *select_uint16_with_attr_by_cond* and *select_uint8_with_attr_by_cond* functions can be used in the same manner as the select_with_attr_by_cond function, to create a new domain unit with the explicit value type.
+The explicit *select_uint8_with_attr_by_cond*, *select_uint16_with_attr_by_cond*, *select_uint32_with_attr_by_cond* and *select_uint64_with_attr_by_cond* functions can be used in the same manner as the select_with_attr_by_cond function, to create a new domain unit with the explicit value type.
 
 Between versions 8.6.0 and 8.7.2 the name [[select_many]] was used for the select_with_attr_by_cond function. 
 
