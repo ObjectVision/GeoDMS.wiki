@@ -62,3 +62,7 @@ unit&lt;uint32&gt; RegionCity := <B>join_equal_values(</B>region/country_rel, ci
 | 2                |
 
 *domain city, nr of rows = 3*
+
+## see also
+
+* [[join_equal_values_uint8_16_32_64]]
