@@ -41,4 +41,6 @@ attribute&lt;source/district&gt; DistrictGrid (gridunit/gridcel_10m) :=
    <B>poly2grid_untiled(</B>Source/District/border, gridunit/gridcel_10m<B>)</B>;
 </pre>
 
+## see also
 
+- [[poly2grid]]
