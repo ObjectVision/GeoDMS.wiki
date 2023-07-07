@@ -34,6 +34,7 @@ Relational [[functions|Operators and functions]] are used to relate [[data items
 
 <!-- -->
 - [[unique]] - *configures a new unit, based on the unique values*
+- [[unique_uint8_16_32_64]] - *configures a new unit, based on the unique values, with a uint8_16_32_64 values unit*
 - [[union]] - *obsolete, only in use for backward compatibility*
 - [[union_unit]] - *configures a new unit, based on the union of other units*
 - [[union_unit_uint8_16_32_64]] - *configures a new unit, based on the union of other units, with a uint8_16_32_64 values unit*
