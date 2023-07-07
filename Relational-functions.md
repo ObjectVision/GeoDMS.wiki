@@ -52,3 +52,4 @@ Relational [[functions|Operators and functions]] are used to relate [[data items
 
 - [[overlay]] *- an uint16 domain unit with the unique values of multiple grid attributes*
 - [[overlay32]] *- an uint32 domain unit with the unique values of multiple grid attributes*
+- [[overlay64]] *- an uint64 domain unit with the unique values of multiple grid attributes*
