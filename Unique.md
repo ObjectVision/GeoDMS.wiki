@@ -52,4 +52,4 @@ unit&lt;uint32&gt; Region := <B>unique(</B>City/RegionCode<B>)</B>
 
 ## see also
 
-* [uint8_16_32_64]
+* [[uint8_16_32_64]]
