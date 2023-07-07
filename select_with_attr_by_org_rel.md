@@ -3,6 +3,10 @@
 ## syntax
 
 - select_with_attr_by_org_rel(*src_tree_item*, *condition*)
+- select_uint8_with_attr_by_org_rel(*src_tree_item*, *condition*)
+- select_uint16_with_attr_by_org_rel(*src_tree_item*, *condition*)
+- select_uint32_with_attr_by_org_rel(*src_tree_item*, *condition*)
+- select_uint64_with_attr_by_org_rel(*src_tree_item*, *condition*)
 
 ## definition
 
@@ -14,7 +18,7 @@ The resulting [[value type]] of the domain unit is derived from the domain unit 
 - uint16 for conditions with uint16 value type
 - uint64 for conditions with uint64, ipoint or upoint value type
 
-The explicit *select_uint32_with_attr_by_org_rel*, *select_uint16_with_attr_by_org_rel* and *select_uint8_with_attr_by_org_rel* functions can be used in the same manner as the select_with_attr_by_org_rel function, to create a new domain unit with the explicit value type.
+The explicit *select_uint8_with_attr_by_org_rel*, *select_uint16_with_attr_by_org_rel*, *select_uint32_with_attr_by_org_rel* and *select_uint64_with_attr_by_org_rel* functions can be used in the same manner as the select_with_attr_by_org_rel function, to create a new domain unit with the explicit value type.
 
 Between versions 8.6.0 and 8.7.2 the name [[select_afew]] was used for the select_with_attr_by_org_rel function. 
 
