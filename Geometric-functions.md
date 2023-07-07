@@ -16,6 +16,7 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[centroid]] 
 - [[centroid_or_mid]] - *the centroid if it is located within a polygon or else a mid-point of a polygon.*
 - [[poly2grid]] - *a grid representation of polygons*
+- [[poly2grid_untiled]] - *a grid representation of polygons*
 - [[lower_bound]] - *the lowest X and Y values of the points in each polygon*
 - [[upper_bound]] - *the highest X and Y values of the points in each polygon*
 - [[center_bound]] - *the center X and Y values of the points in each polygon*
