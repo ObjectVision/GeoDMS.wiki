@@ -18,7 +18,7 @@ This makes the select function useful to apply on large domain units for which t
 
 Between versions 7.305 and 8.7.2 the name [[select_unit]] was used for the select function. 
 
-The explicit *select_uint8*, *select_uint16*, *select_uint32* and *select_uint64* functions can be used in the same manner as the [[select]] function, to create a new domain unit with the explicit value type.
+The explicit *select_uint8*, *select_uint16*, *select_uint32* and *select_uint64* functions can be used in the same manner as the select function, to create a new domain unit with the explicit value type.
 
 ## description
 
