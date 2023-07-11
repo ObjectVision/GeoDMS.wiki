@@ -1,4 +1,4 @@
-_[[Configuration examples]] WMS background layer_
+_[[Configuration examples]]_
 ## description
 In the GeoDMS you can configure a background layer. This layer is always visible when you open a grid or vector layer in the map view. The layer is attached to a coordinate system. 
 
