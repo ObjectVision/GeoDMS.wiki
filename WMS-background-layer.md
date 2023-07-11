@@ -88,5 +88,9 @@ In this example the brtachtergrondkaart layer: grijs is used as background layer
 
 If the layer serves .png files, no image_format needs to be configured. If the layer serves .jpeg files (often used for photo's), such as Actueel_ortho25, uncomment also the image_format = 'jpeg' configuration rule.
 
-## downloadable background layer files
+## other background layer scripts
 
+- [[RD Amersfoort (EPSG:28992)|wms_rdc]]
+- [[WGS84 'LatLong' (EPSG:4326)|wms_ll]]
+- [[Lambert Equal Area (EPSG:3035)|wms_lea]]
+- [[Webmercator (EPSG:3857)|wms_wm]]
