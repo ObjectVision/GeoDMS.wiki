@@ -60,7 +60,4 @@ container tms_layer_osm_webmercator
 
     parameter<string> target := '/@TM@/@TC@/@TR@.' + format ;
 }
-
-
-
 </pre>
