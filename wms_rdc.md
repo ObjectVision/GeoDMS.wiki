@@ -1,4 +1,5 @@
-##description
+# description
+
 The configuration below describes examples for WMTS layers from the [PDOK](http://pdok.nl). Often the container wmts_layer and it's [[subitems|subitem]] are configured in a separate dms file and included in a Geography container.
 
 The example presents how a [[coordinate system is configured|How to configure a coordinate system]], with as base unit: point_rd_base. The [[DialogData]] for this [[unit]] need to refer to the container in which a WMS layer is configured. This container need to contain a target
@@ -77,7 +78,7 @@ container wmts_layer 
 }
 </pre>
 
-## explanation
+# explanation
 
 In this example the brtachtergrondkaart layer: grijs is used as background layer, but other layers can be selected by (un)commenting other layer lines.
 
