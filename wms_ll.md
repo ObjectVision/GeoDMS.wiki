@@ -5,12 +5,12 @@ _[[WMS background layer]]_
 <pre>
 container wms_layer_llh 
 {
-	parameter<uint32> nr_att := 8;
-	parameter<uint32> nr_row := 16;
+	parameter&lt;uint32&gt; nr_att := 8;
+	parameter&lt;uint32&gt; nr_row := 16;
 	
-	unit<uint32> TileMatrixElems := range(uint32, 0, nr_att * nr_row)
+	unit&lt;uint32&gt; TileMatrixElems := range(uint32, 0, nr_att * nr_row)
 	{
-		attribute<string> values:
+		attribute&lt;string&gt; values:
 		//name          , ScaleDen ,             Left     , Top     ,Width ,Height, MatrixWidth,MatrixHeight
 		[
 		 'EPSG:4326:0' , '279541132.0143589',      '-180.0', '90.0', '256' ,'256' ,       '2'     ,       '1'
@@ -32,26 +32,26 @@ container wms_layer_llh
 		];
 	}
 
-	unit<uint32> TileMatrix := range(uint32, 0, nr_row)
+	unit&lt;uint32&gt; TileMatrix := range(uint32, 0, nr_row)
 	{
-		attribute<.>       id                := id(.);
+		attribute&lt;.&gt;       id                := id(.);
 
-		attribute<string>  name              :=         TileMatrixElems/values[value(id * nr_att + 0, TileMatrixElems)];
-		attribute<float64> ScaleDenominator  := float64(TileMatrixElems/values[value(id * nr_att + 1, TileMatrixElems)]);
-		attribute<float64> LeftCoord         := float64(TileMatrixElems/values[value(id * nr_att + 2, TileMatrixElems)]);
-		attribute<float64> TopCoord          := float64(TileMatrixElems/values[value(id * nr_att + 3, TileMatrixElems)]);
-		attribute<uint16>  TileWidth         :=  uint16(TileMatrixElems/values[value(id * nr_att + 4, TileMatrixElems)]);
-		attribute<uint16>  TileHeight        :=  uint16(TileMatrixElems/values[value(id * nr_att + 5, TileMatrixElems)]);
-		attribute<uint32>  MatrixWidth       :=  uint32(TileMatrixElems/values[value(id * nr_att + 6, TileMatrixElems)]);
-		attribute<uint32>  MatrixHeight      :=  uint32(TileMatrixElems/values[value(id * nr_att + 7, TileMatrixElems)]);
+		attribute&lt;string&gt;  name              :=         TileMatrixElems/values[value(id * nr_att + 0, TileMatrixElems)];
+		attribute&lt;float64&gt; ScaleDenominator  := float64(TileMatrixElems/values[value(id * nr_att + 1, TileMatrixElems)]);
+		attribute&lt;float64&gt; LeftCoord         := float64(TileMatrixElems/values[value(id * nr_att + 2, TileMatrixElems)]);
+		attribute&lt;float64&gt; TopCoord          := float64(TileMatrixElems/values[value(id * nr_att + 3, TileMatrixElems)]);
+		attribute&lt;uint16&gt;  TileWidth         :=  uint16(TileMatrixElems/values[value(id * nr_att + 4, TileMatrixElems)]);
+		attribute&lt;uint16&gt;  TileHeight        :=  uint16(TileMatrixElems/values[value(id * nr_att + 5, TileMatrixElems)]);
+		attribute&lt;uint32&gt;  MatrixWidth       :=  uint32(TileMatrixElems/values[value(id * nr_att + 6, TileMatrixElems)]);
+		attribute&lt;uint32&gt;  MatrixHeight      :=  uint32(TileMatrixElems/values[value(id * nr_att + 7, TileMatrixElems)]);
 	}
 
-	parameter<string> host   := 'tiles.geoservice.dlr.de';
-	parameter<string> layer := 'eoc:basemap';
-	parameter<string> url    := 'https://' + host;
-	parameter<string> unit   := "degree";
+	parameter&lt;string&gt; host   := 'tiles.geoservice.dlr.de';
+	parameter&lt;string&gt; layer := 'eoc:basemap';
+	parameter&lt;string&gt; url    := 'https://' + host;
+	parameter&lt;string&gt; unit   := "degree";
 
-	parameter<string> target := 
+	parameter&lt;string&gt; target := 
 		'/service/wmts/?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&LAYER=' + layer +
 		'&STYLE=_empty&TileMatrixSet=EPSG%3A4326&TILEMATRIX=EPSG%3A4326%3A@TM@'+
 		'&TILEROW=@TR@&TILECOL=@TC@&FORMAT=image%2Fpng';
