@@ -12,7 +12,7 @@ In the GeoDMS you can configure a background layer. This layer is always visible
 ## since version
 Since version 7.163 the GeoDMS supports web mapping services ([<https://en.wikipedia.org/wiki/Web_Map_Service> WMS](https://en.wikipedia.org/wiki/Web_Map_Service_WMS "wikilink")) as alternative [[background layer]].
 
-Since version 7.326 the GeoDMS supports only the WMTS AND TMS https protocols, using openssl. 
+Since version 7.326 the GeoDMS supports only the WMTS and TMS https protocols, using openssl. 
 
 
 
