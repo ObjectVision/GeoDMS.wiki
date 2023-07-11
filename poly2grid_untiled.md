@@ -12,13 +12,13 @@ The poly2grid function results in **[[grid]] [[data item]] with a [[relation]] t
 
 The resulting data item has:
 
-- as [[values unit]] the [[domain unit]] of the *polygon_data_item* [[argument]]
 - as [[domain unit]] the *gridunit* argument
+- as [[values unit]] the [[domain unit]] of the *polygon_data_item* [[argument]]
 
 ## description
 
-This function is the same as [[poly2grid]], but directly on shadow_tile.
-It will take longer to calculate and use more memory, but uses less CPU time and the results are independent from the actual tiling.
+This function is the same as [[poly2grid]], but writes singly threaded on a single mutable shadow tile that is then split into separate tiles after rendering all polygons.
+Compared to poly2grid_untiled, this poly2grid function will take longer to calculate (as it doens't process tiles in parallel) and use more memory (to store the intermediate mutable shadow tile), but uses less CPU time (as polygons preparation is not repeated for each tile with which their bounding box intersects) and the results are independent from the actual tiling.
 
 ## applies to
 
