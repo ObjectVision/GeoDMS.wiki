@@ -5,6 +5,8 @@ The configuration below describes examples for WMTS layers from the [PDOK](http:
 The example presents how a [[coordinate system is configured|How to configure a coordinate system]], with as base unit: point_rd_base. The [[DialogData]] for this [[unit]] need to refer to the container in which a WMS layer is configured. This container need to contain a target
 [[parameter]], used to make the relevant requests to the WMTS server.
 
+## script
+
 <pre>
 unit&lt;fpoint&gt; point_rd_base  
    : DialogData = "wmts_layer" 
