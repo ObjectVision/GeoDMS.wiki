@@ -87,3 +87,6 @@ container wmts_layer 
 In this example the brtachtergrondkaart layer: grijs is used as background layer, but other layers can be selected by (un)commenting other layer lines.
 
 If the layer serves .png files, no image_format needs to be configured. If the layer serves .jpeg files (often used for photo's), such as Actueel_ortho25, uncomment also the image_format = 'jpeg' configuration rule.
+
+## downloadable background layer files
+
