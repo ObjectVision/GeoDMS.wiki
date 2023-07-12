@@ -3,6 +3,17 @@ _[[WMS background layer]]_
 ## script
 
 ```
+unit<dpoint> LatLong_Base: SpatialReference = "EPSG:4326", DialogData = "wms_layer_llh" // "TopoCountry/Geometry"
+{
+	parameter<float32> ViewPortMinSize := 100f / 3600f;
+	parameter<float32> PenWorldWidth   := 10f / 3600f, DialogType = "PenWorldWidth";
+	parameter<float32> LabelWorldSize  := 10f / 3600f, DialogType = "LabelWorldSize";
+	parameter<float32> SymbolWorldSize := 10f / 3600f, DialogType = "SymbolWorldSize";
+}
+
+
+
+
 container wms_layer_llh 
 {
 	parameter&lt;uint32&gt; nr_att := 8;
