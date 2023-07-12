@@ -2,7 +2,7 @@ _[[WMS background layer]]_
 
 ## script
 
-<pre>
+```
 container wms_layer_llh 
 {
 	parameter<uint32> nr_att := 8;
@@ -56,4 +56,4 @@ container wms_layer_llh
 		'&STYLE=_empty&TileMatrixSet=EPSG%3A4326&TILEMATRIX=EPSG%3A4326%3A@TM@'+
 		'&TILEROW=@TR@&TILECOL=@TC@&FORMAT=image%2Fpng';
 }
-</pre>
+```
