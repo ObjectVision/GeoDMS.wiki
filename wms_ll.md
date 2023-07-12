@@ -5,7 +5,7 @@ _[[WMS background layer]]_
 <pre>
 container wms_layer_llh 
 {
-	parameter&lt;uint32&gt; nr_att := 8;
+	parameter<uint32> nr_att := 8;
 	parameter&lt;uint32&gt; nr_row := 16;
 	
 	unit&lt;uint32&gt; TileMatrixElems := range(uint32, 0, nr_att * nr_row)
