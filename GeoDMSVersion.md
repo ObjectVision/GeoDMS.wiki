@@ -9,8 +9,13 @@ GeoDmsMinorVersionNumber(): UInt32
 GeoDmsPatchNumber(): UInt32
 ```
 
-`parameter<string> GeoDMSVersion := string(GeoDmsMajorVersionNumber()) +'.'+ string(GeoDmsMinorVersionNumber()) +'.'+ string(GeoDmsPatchNumber());`
-
+```
+parameter<string> GeoDMSVersion := string(GeoDmsMajorVersionNumber()) 
+                                     +'.'+ 
+                                   string(GeoDmsMinorVersionNumber()) 
+                                     +'.'+ 
+                                   string(GeoDmsPatchNumber());`
+```
 
 Here is a simple flow chart:
 
