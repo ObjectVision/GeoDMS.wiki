@@ -22,7 +22,7 @@ Miscellaneous [[functions|Operators and functions]] are functions not categorize
 
 <!-- -->
 
-- [[GeoDMSVersion]] - Obsolete *parameter with the GeoDMS version number*
+- [[GeoDMSVersion]] - *parameter with the GeoDMS version number*
 - [[GeoDmsMajorVersionNumber]] - *parameter with the GeoDMS major version number*
 - [[GeoDmsMinorVersionNumber]] - *parameter with the GeoDMS minor version number*
 - [[GeoDmsPatchNumber]] - *parameter with the GeoDMS patch number*
