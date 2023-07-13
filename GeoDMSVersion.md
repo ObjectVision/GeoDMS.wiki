@@ -1,5 +1,7 @@
 *[[Miscellaneous functions]] GeoDMSVersion*
 
+# This function does not work since the new naming convention of GeoDMS 8 and higher.
+
 Here is a simple flow chart:
 
 ## syntax
