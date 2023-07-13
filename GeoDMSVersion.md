@@ -4,7 +4,7 @@
 Instead use a combination of:
 
 ```
-GeoDmsMajorVersionNumber(): UInt32
+[[GeoDmsMajorVersionNumber]](): UInt32
 GeoDmsMinorVersionNumber(): UInt32
 GeoDmsPatchNumber(): UInt32
 ```
