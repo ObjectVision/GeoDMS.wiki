@@ -1,6 +1,16 @@
 *[[Miscellaneous functions]] GeoDMSVersion*
 
 # This function does not work since the new naming convention of GeoDMS 8 and higher.
+Instead use a combination of:
+
+```
+GeoDmsMajorVersionNumber(): UInt32
+GeoDmsMinorVersionNumber(): UInt32
+GeoDmsPatchNumber(): UInt32
+
+parameter<string> GeoDMSVersion := string(GeoDmsMajorVersionNumber()) +'.'+ string(GeoDmsMinorVersionNumber()) +'.'+ string(GeoDmsPatchNumber());
+```
+
 
 Here is a simple flow chart:
 
