@@ -1,4 +1,4 @@
-*[[Network functions]] Impedance Matrix future*
+*[[Network functions]] Impedance future*
 
 ## possible extensions
 
@@ -15,11 +15,11 @@
 
 ## see also
 
-- [[Impedance Matrix general (formerly known as Dijkstra)]]
-- [[Impedance Matrix key entities]]
-- [[Impedance Matrix functions]]
-- [[Impedance Matrix options]]
-- [[Impedance Matrix warning]]
-- [[Impedance Matrix interaction potential]]
-- [[Impedance Matrix additional]]
-- [[Impedance Matrix links]]
+- [[Impedance general (formerly known as Dijkstra)]]
+- [[Impedance key entities]]
+- [[Impedance functions]]
+- [[Impedance options]]
+- [[Impedance warning]]
+- [[Impedance interaction potential]]
+- [[Impedance additional]]
+- [[Impedance links]]
