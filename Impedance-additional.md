@@ -1,4 +1,4 @@
-*[[Network functions]] Impedance Matrix additional*
+*[[Network functions]] Impedance additional*
 
 ## additional notes
 
@@ -19,11 +19,11 @@ Cj-1;Vi -> vi; Wj -> wj;cij -> dij; γ1 -> γ**
 
 ## see also
 
-- [[Impedance Matrix general (formerly known as Dijkstra)]]
-- [[Impedance Matrix key entities]]
-- [[Impedance Matrix functions]]
-- [[Impedance Matrix options]]
-- [[Impedance Matrix warning]]
-- [[Impedance Matrix interaction potential]]
-- [[Impedance Matrix future]]
-- [[Impedance Matrix links]]
+- [[Impedance general (formerly known as Dijkstra)]]
+- [[Impedance key entities]]
+- [[Impedance functions]]
+- [[Impedance options]]
+- [[Impedance warning]]
+- [[Impedance interaction potential]]
+- [[Impedance future]]
+- [[Impedance links]]
