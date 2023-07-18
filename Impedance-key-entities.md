@@ -1,4 +1,4 @@
-Key entities of the [[arguments|argument]] and results of the Impedance Matrix functions are:
+Key entities of the [[arguments|argument]] and results of the Impedance functions are:
 
 <B>Node</B>: a set of abstract locations, connected by links. In [graph theory](https://en.wikipedia.org/wiki/Graph_theory) a node is often called a [vertex](https://en.wikipedia.org/wiki/Vertex_(graph_theory)).
 
@@ -24,11 +24,11 @@ Relevant [[values units|values unit]] are:
 
 ## see also
 
-- [[Impedance Matrix general (formerly known as Dijkstra)]]
-- [[Impedance Matrix functions]]
-- [[Impedance Matrix options]]
-- [[Impedance Matrix warning]]
-- [[Impedance Matrix interaction potential]]
-- [[Impedance Matrix additional]]
-- [[Impedance Matrix future]]
-- [[Impedance Matrix links]]
+- [[Impedance general (formerly known as Dijkstra)]]
+- [[Impedance functions]]
+- [[Impedance options]]
+- [[Impedance warning]]
+- [[Impedance interaction potential]]
+- [[Impedance additional]]
+- [[Impedance future]]
+- [[Impedance links]]
