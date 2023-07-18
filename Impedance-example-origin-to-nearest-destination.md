@@ -1,4 +1,4 @@
-*[[Network functions]] Impedance Matrix example: origin to nearest destination*
+*[[Network functions]] Impedance example: origin to nearest destination*
 
 ## syntax
 
