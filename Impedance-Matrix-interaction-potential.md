@@ -4,7 +4,7 @@
 
 In order to get tij and Mij, the calculated interaction potential and trip flow per od-pair, one can recalculate them from the results available from od:impedance,OrgZone_rel,DstZone_rel
 
-- When no alternative link impedance is given, define as extra sub-item of the resulting od-pair unit:
+- When no alternative link impedance is given, define it as an extra sub-item of the resulting od-pair unit:
 
 <pre>
 attribute&lt;float32&gt; t_ij := impedance >= 1e+38f
@@ -45,7 +45,7 @@ attribute&lt;float32&gt; M_ij := D_i[OrgZone_rel] <= 0f
    : t_ij * D_i[OrgZone_rel]^(demand_alpha - 1.0f);
 </pre>
 
-if the demand for each zone i is assumed to be inelastic , i.e. demand_alpha == 0f, this can be simplified to
+if the demand for each zone i is assumed to be inelastic, i.e. demand_alpha == 0f, this can be simplified to
 
 <pre>
 attribute&lt;float32&gt; M_ij := D_i[OrgZone_rel] <= 0f
@@ -55,11 +55,11 @@ attribute&lt;float32&gt; M_ij := D_i[OrgZone_rel] <= 0f
 
 ## see also
 
-- [[dijkstra general]]
-- [[dijkstra key entities]]
-- [[dijkstra functions]]
-- [[dijkstra options]]
-- [[dijkstra warning]]
-- [[dijkstra additional]]
-- [[dijkstra future]]
-- [[dijkstra links]]
+- [[Impedance Matrix general (formerly known as Dijkstra)]]
+- [[Impedance Matrix key entities]]
+- [[Impedance Matrix functions]]
+- [[Impedance Matrix options]]
+- [[Impedance Matrix warning]]
+- [[Impedance Matrix additional]]
+- [[Impedance Matrix future]]
+- [[Impedance Matrix links]]
