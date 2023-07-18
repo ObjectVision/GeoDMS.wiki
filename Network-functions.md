@@ -18,10 +18,10 @@ Network [[functions|Operators and functions]] are used to build and calculate wi
 <!-- -->
 
 - [[Impedance Matrix general (formerly known as Dijkstra)]] - *a description of the dijkstra algorithm*
-- [[dijkstra key entities]] - *a description on nodes and links*
-- [[dijkstra functions]] - *how to apply a dijkstra function*
-- [[dijkstra options]] - *optional parameters of a dijkstra function*
-- [[dijkstra warning]] - *warning if dijkstra is applied with very large datasets*
+- [[Impedance Matrix key entities]] - *a description on nodes and links*
+- [[Impedance Matrix functions]] - *how to apply the Impedance Matrix function*
+- [[Impedance Matrix options]] - *optional parameters of the Impedance Matrix function*
+- [[Impedance Matrix warning]] - *warning if the Impedance Matrix is applied with very large datasets*
 - [[dijkstra interaction potential]] - *additional information on the concept of interaction potential*
 - [[dijkstra additional]] -*some additional information on dijkstra functions*
 - [[dijkstra future]] - *our ideas on potential future dijkstra functionality*
