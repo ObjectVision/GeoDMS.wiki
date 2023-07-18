@@ -19,14 +19,14 @@ Network [[functions|Operators and functions]] are used to build and calculate wi
 
 - [[Impedance general (formerly known as Dijkstra)]] - *a description of the dijkstra algorithm*
 - [[Impedance Matrix key entities]] - *a description on nodes and links*
-- [[Impedance functions]] - *how to apply the Impedance Matrix function*
-- [[Impedance Matrix options]] - *optional parameters of the Impedance Matrix function*
-- [[Impedance Matrix warning]] - *warning if the Impedance Matrix is applied with very large datasets*
-- [[Impedance Matrix interaction potential]] - *additional information on the concept of interaction potential*
-- [[Impedance Matrix additional]] -*some additional information on Impedance Matrix functions*
-- [[Impedance Matrix future]] - *our ideas on potential future Impedance Matrix functionality*
-- [[Impedance Matrix links]] - *interesting links*
-- [[Impedance Matrix example origin to nearest destination]] - *an example on how to apply the Impedance Matrix to calculate the distances of a point set to the nearest point in another point set*
+- [[Impedance functions]] - *how to apply the impedance function*
+- [[Impedance options]] - *optional parameters of the impedance function*
+- [[Impedance warning]] - *warning if the impedance is applied with very large datasets*
+- [[Impedance interaction potential]] - *additional information on the concept of interaction potential*
+- [[Impedance additional]] -*some additional information on impedance functions*
+- [[Impedance future]] - *our ideas on potential future impedance functionality*
+- [[Impedance links]] - *interesting links*
+- [[Impedance example origin to nearest destination]] - *an example of how to apply the impedance function to calculate the distances of a point set to the nearest point in another point set*
 
 <!-- -->
 
