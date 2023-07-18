@@ -1,4 +1,4 @@
-*[[Network functions]] dijkstra interaction potential*
+*[[Network functions]] Impedance Matrix interaction potential*
 
 ## interaction potential
 
