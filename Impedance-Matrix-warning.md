@@ -1,20 +1,20 @@
-*[[Network functions]] dijkstra warning*
+*[[Network functions]] Impedance Matrix warning*
 
 ## memory and disk issues
 
-The od variants of the dijkstra functions result in a [[domain unit]] which is a subset of the cartesian product of the origin and destination domain units.
+The od variants of the Impedance Matrix functions result in a [[domain unit]] which is a subset of the cartesian product of the origin and destination domain units.
 
 Be aware that this could result in a very large array, causing memory and disk issues. Be aware of the [[cardinality]] of these resulting domain units, especially when a full od table is requested.
 
-For full symmetric od matrices, keep number or elements of the origin/destination domain units limited (we have experience with domain of 10.000 elements or less), use filters to cut the route search, or a consider asymmetric variant with a lower number of origin zones.
+For full symmetric od matrices, keep the number of elements of the origin/destination domain units limited (we do have experience with domains of more than 10.000 elements, but calculation times increase exponentially), use filters to cut the route search, or consider asymmetric variants with a lower number of origin zones.
 
 ## see also
 
-- [[dijkstra general]]
-- [[dijkstra key entities]]
-- [[dijkstra functions]]
-- [[dijkstra options]]
-- [[dijkstra interaction potential]]
-- [[dijkstra additional]]
-- [[dijkstra future]]
-- [[dijkstra links]]
+- [[Impedance Matrix general (formerly known as Dijkstra)]]
+- [[Impedance Matrix key entities]]
+- [[Impedance Matrix functions]]
+- [[Impedance Matrix options]]
+- [[Impedance Matrix interaction potential]]
+- [[Impedance Matrix additional]]
+- [[Impedance Matrix future]]
+- [[Impedance Matrix links]]
