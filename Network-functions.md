@@ -30,9 +30,9 @@ Network [[functions|Operators and functions]] are used to build and calculate wi
 
 <!-- -->
 
-- [[Impedance Matrix obsolete dijkstra]]
-- [[Impedance Matrix obsolete dijkstra OD]]
-- [[Impedance Matrix obsolete dijkstra directed]]
+- [[Impedance obsolete dijkstra]]
+- [[Impedance obsolete dijkstra OD]]
+- [[Impedance obsolete dijkstra directed]]
 
 <!-- -->
 
