@@ -9,7 +9,7 @@ destinations.
 
 [[images/Dijkstra_Animation.gif]]
 
-## dijkstra functions in the GeoDMS
+## Impedance Matrix functions in the GeoDMS
 
 In the GeoDMS a [[family of functions|Impedance Matrix functions]] is implemented using this algorithm to find the minimum impedance in a [network/graph](https://en.wikipedia.org/wiki/Graph_(abstract_data_type)).
 
