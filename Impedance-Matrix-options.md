@@ -1,15 +1,15 @@
-*[[Network functions]] dijkstra options*
+*[[Network functions]] Impedance Matrix options*
 
 ## options specification
 
-The options parameter indicates how to calculate routes, which additional [[arguments|argument]] are given and which results are to be produced. Each section is separated by a ';', starts with a label and indicates comma separated extra arguments between '(' and ')'. Optional results are specified by name after a ':'. All sections, extra arguments and products must be specified in the order of the following description. All labels and names are case-sensitive and no intermediate spaces are allowed.
+The options parameter indicates how to calculate routes, which additional [[arguments|argument]] are given and which results are to be produced. Each section is separated by a ';', starts with a label and indicates comma-separated extra arguments between '(' and ')'. Optional results are specified by name after a ':'. All sections, extra arguments and products must be specified in the order of the following description. All labels and names are case-sensitive and no intermediate spaces are allowed.
 
 ## link direction
 
 The first section is obligatory and indicates the allowed traversal direction of each link ([directed](https://en.wikipedia.org/wiki/Directed_graph) versus [indirected graphs](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph)). 
 
 It can be:
-- **directed**: only routes from a startPoint to an endPoint that traverses each link forward from node f1 to node f2 are considered and not vice versa.
+- **directed**: only routes from a start point to an endpoint that traverses each link forward from node f1 to node f2 are considered and not vice versa.
 - **bidirectional**: also backward traversal is considered through each link, from node f2 to node f1.
 - **bidirectional(link_flag)**: indicates an additional argument <B>Link → Bool</B>, a boolean [[attribute]] of <B>Link</B>, that indicates for each link if it is to be considered as bidirectional. False indicates forward traversal only. 
 
@@ -19,12 +19,12 @@ The optional **startPoint(Node_rel,impedance,OrgZone_rel):max_imp** specifies a 
 
 <details><summary>options:</summary>
 
-- the **Node_rel**, optional for **dijkstra_m**, indicates the presence of an additional argument: <B>startPoint → Node</B>, a Node attribute of startPoint in order to select a subset of nodes as startPoints. Required for the **dijkstra_s** function. Default: when omitted with the **dijkstra_m** function, all Nodes are considered as startPoints and **startPoint** := **Node**.
+- the **Node_rel**, optional for **impedance_matrix_od**, indicates the presence of an additional argument: <B>startPoint → Node</B>, a Node attribute of startPoint in order to select a subset of nodes as startPoints. Required for the **impedance_matrix_s** function. Default: when omitted with the **impedance_matrix_od** function, all Nodes are considered as startPoints and **startPoint** := **Node**.
 - the optional **impedance** indicates the presence of an additional argument: <B>startPoint → Impedance</B>, as departure impedance attribute of startPoint, useful mainly when origin zones contain multiple startPoints with specific departure impedances. Default value when omitted: zero.
-- the **OrgZone_rel**, optional for **dijkstra_m** and not allowed for **dijkstra_s**, indicates the presence of an additional argument: startPoint → OrgZone, an origin zone attribute of startPoint, in order to define multiple startPoints per origin zone. Default for the **dijkstra_m** function when omitted: all startPoints are considered as separate origin zones. This option is not allowed with the **dijkstra_s**, where all startPoints are assumed to belong to the same origin zone.
+- the **OrgZone_rel**, optional for **impedance_matrix_od** and not allowed for **impedance_matrix_s**, indicates the presence of an additional argument: startPoint → OrgZone, an origin zone attribute of startPoint, in order to define multiple startPoints per origin zone. The default for the **impedance_matrix_od** function when omitted: all startPoints are considered as separate origin zones. This option is not allowed with the **impedance_matrix_s**, where all startPoints are assumed to belong to the same origin zone.
 - the optional **max_imp**, indicates the production of a [[subitem]] <B>OrgZone → Imp</B>, an Imp attribute of OrgZone, named **MaxImp** that contains the maximum impedance for each OrgZone for all connected DstZones. This is especially useful in combination with the **limit(OrgZone_max_mass,DstZone_mass)** option with which one can produce the distance to the n-th unit of a DstZone specific quantity. When all Nodes are considered as separate OrgZones, one can specify **startPoints:max_imp**. This option is available in GeoDMS 7.168 and later versions.
-- when no additional arguments are indicated, this section should be omitted; **startPoint()** is non-allowed syntax.
-- when no startPoints are specified (not allowed with **dijkstra_s**), all Nodes are considered as separate origin zones. 
+- when no additional arguments are indicated, this section should be omitted; **startPoint()** is a non-allowed syntax.
+- when no startPoints are specified (not allowed with **impedance_matrix_s**), all Nodes are considered as separate origin zones. 
 
 </details>
 
@@ -37,7 +37,7 @@ The optional **endPoint(Node_rel,impedance,DstZone_rel)** specifies a set of des
 - the optional **Node_rel** indicates the presence of an additional argument **endPoint → Node**, a Node attribute of endPoint in order to select a subset of nodes as endPoints. Default: all Nodes are considered as separate endPoints
 - the optional **impedance** indicates the presence of an additional argument **endPoint → MeasureType**, an arrival impedance attribute of endPoint, useful mainly for when Destination Zones contain multiple endPoints.
 - the optional **DstZone_rel** indicates the presence of an additional argument **endPoint → DstZone**, a destination zone per endPoint, in order to define multiple endPoints per DstZone. Default: each endPoint is considered as a separate destination.
-- when no additional arguments are indicated, this section should be omitted; **endPoint()** is non-allowed syntax.
+- when no additional arguments are indicated, this section should be omitted; **endPoint()** is a non-allowed syntax.
 - when no endPoints are specified, all Nodes are considered as separate destination zones.
 
 </details>
@@ -48,9 +48,9 @@ Optional **filters** can be applied to limit the resulting set.
 
 <details><summary>options:</summary>
 
-- The optional **cut(OrgZone_max_imp)** specifies that a maximum route impedance will limit the route search, which requires as additional argument: OrgZone → Impedance, an impedance attribute of the origin zones or a single impedance limit parameter that is applied for all origin zones.
+- The optional **cut(OrgZone_max_imp)** specifies that a maximum route impedance will limit the route search, which requires an additional argument: OrgZone → Impedance, an impedance attribute of the origin zones or a single impedance limit parameter that is applied for all origin zones.
 
-- The optional **limit(OrgZone_max_mass,DstZone_mass)** specifies that a maximum amount of destinations per origin zone will limit the route development, which requires 2 additional arguments:
+- The optional **limit(OrgZone_max_mass,DstZone_mass)** specifies that a maximum amount of destinations per origin zone will limit the route development, which requires two additional arguments:
 
     - **OrgZone → Mass or {∅} → Mass** (must have the same [[value type]] as **Impedance**), a Mass attribute of OrgZone or a single Mass parameter, that sets a maximum on the amount of Mass to be reached at the DstZones.
     - **DstZone → Mass or {∅} → Mass** (must have the same value type as **Impedance**), a Mass attribute of DstZone or a single Mass parameter, that indicates a Mass for each DstZone, which is accumulated until the limit is reached for each OrgZone.
@@ -65,7 +65,7 @@ The optional **alternative(link_imp):alt_imp** specifies that an alternative lin
 - This requires an additional argument: **Links → Impedance2**, an alternative impedance per link, where Impedance2 must have the same value type as the original impedance, but may have a different [[metric]].
 - the optional product **alt_imp** indicates the production of an Impedance2 attribute of the resulting od-pair entity named **alt_imp** with the total alternative impedance of the found routes for each od-pair.
 - when this section is omitted, the original Impedance is used in the interaction calculation and the unit Impedance2 is set to be equal to Impedance.
-- when not filtering applies, some od-pairs may represent combinations without connecting route. The impedance is MAX_VALUE&lt;ImpType&gt; there but the alt_imp is [[null]] there. Both values will not be taken into account in an interaction distribution.
+- when no filtering applies, some od-pairs may represent combinations without connecting routes. The impedance is MAX_VALUE&lt;ImpType&gt; there but the alt_imp is [[null]] there. Both values will not be taken into account in an interaction distribution.
 
 </details>
 
@@ -75,8 +75,8 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
 
 <details><summary>options:</summary>
 
-- the optional **OrgZone_min** indicates an additional argument: **OrgZone → Impedance2** which can also be a single value ([[void]]), indicating a minimum (alternative) impedance to be used for each destination to a void infinite auto interaction potential for each origin. Default value is 0.
-- the optional **DstZone_min** indicates an additional argument: **DstZone → Impedance2** which can also be a single value, indicating a minimum (alternative) impedance to be used for each origin to a void infinite auto interaction potential for each destination. Default value is 0.
+- the optional **OrgZone_min** indicates an additional argument: **OrgZone → Impedance2** which can also be a single value ([[void]]), indicating a minimum (alternative) impedance to be used for each destination to avoid infinite auto interaction potential for each origin. The default value is 0.
+- the optional **DstZone_min** indicates an additional argument: **DstZone → Impedance2** which can also be a single value, indicating a minimum (alternative) impedance to be used for each origin to a void infinite auto interaction potential for each destination. The default value is 0.
 - the obligatory **v_i** indicates an additional argument: **OrgZone → Mass** which can also be a single value, indicating a trip generation weight per origin, aka *v*<sub>*i*</sub>.
 - the obligatory **w_j** indicates an additional argument: **DstZone → Mass** which can also be a single value, indicating a trip distribution weight per destination, aka *w*<sub>*j*</sub>.
 - the optional **dist_decay** indicates an additional argument *γ* : Float32 that indicates the rate of distance decay. The used interaction potential <B>*t*<sub>*ij*</sub></B> is calculated as <B>*t*<sub>*ij*</sub> := *d*<sub>*ij*</sub><sup>−*γ*</sup></B>.
@@ -84,12 +84,12 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
     - If no route exists from *i* to *j* (which can be visible in the results when no filtering was applied), <B>*t*<sub>*ij*</sub></B> is set to 0.
     - <B>*γ* = 0.0</B> indicates <B>*t*<sub>*ij*</sub> = 1</B>, even when <B>*d*<sub>*ij*</sub> ≤ 0</B>, except when no route exists. 
     - <B>*γ* = − 1.0</B> indicates <B>*t*<sub>*ij*</sub> = *d*<sub>*ij*</sub></B>
-    - when <B>*d*<sub>*ij*</sub> ≤ 0</B> and <B>*γ* ≠ 0.0, *t*<sub>*ij*</sub></B> is set to zero, to a void incorporating infinite potentials when no minimum impedances nor departure or arrival impedances were specified. Auto-interaction is then excluded, but included when <B>*γ* = 0.0</B>.
+    - when <B>*d*<sub>*ij*</sub> ≤ 0</B> and <B>*γ* ≠ 0.0, *t*<sub>*ij*</sub></B> is set to zero, to avoid incorporating infinite potentials when no minimum impedances nor departure or arrival impedances were specified. Auto-interaction is then excluded but included when <B>*γ* = 0.0</B>.
 
-- the optional **dist_logit(alpha,beta,gamma)** indicate three additional arguments that can be used to alternatively define <B>*t*<sub>*ij*</sub></B> as a log-logistic distance decay function of <B>*d*<sub>*ij*</sub>: *t*<sub>*ij*</sub> := (1+*exp*(*α*+*β*⋅ln(*d*<sub>*ij*</sub>)+*γ*⋅*d*<sub>*ij*</sub>))<sup>−1</sup> = (1+*exp*(*α*)⋅*d*<sub>*ij*</sub><sup>*β*</sup>⋅*exp*(*d*<sub>*ij*</sub>)<sup>*γ*</sup>)<sup>−1</sup></B>.
+- the optional **dist_logit(alpha,beta,gamma)** indicates three additional arguments that can be used to alternatively define <B>*t*<sub>*ij*</sub></B> as a log-logistic distance decay function of <B>*d*<sub>*ij*</sub>: *t*<sub>*ij*</sub> := (1+*exp*(*α*+*β*⋅ln(*d*<sub>*ij*</sub>)+*γ*⋅*d*<sub>*ij*</sub>))<sup>−1</sup> = (1+*exp*(*α*)⋅*d*<sub>*ij*</sub><sup>*β*</sup>⋅*exp*(*d*<sub>*ij*</sub>)<sup>*γ*</sup>)<sup>−1</sup></B>.
     - note that either **dist_decay** or **dist_logit(alpha,beta,gamma)** must be specified in an interaction section.
 
-- the optional **OrgZone_alpha** indicates an additional argument: **OrgZone −  > Float32** which can also be a single value, indicating the elasticity of origin's supply for the amount of demand alternatives. ***α* = 1.0** indicates an elastic model; ***α* = 0.0** indicates a push model with fixed supply *v*<sub>*i*</sub> per origin. Default value is 0.
+- the optional **OrgZone_alpha** indicates an additional argument: **OrgZone −  > Float32** which can also be a single value, indicating the elasticity of the origin's supply for the number of demand alternatives. ***α* = 1.0** indicates an elastic model; ***α* = 0.0** indicates a push model with fixed supply *v*<sub>*i*</sub> per origin. The default value is 0.
 
 Calculated products (at least one should be specified):
 
@@ -105,8 +105,8 @@ Calculated products (at least one should be specified):
 
 <details><summary>options:</summary>
 
-- The optional **node:TraceBack** (only available for **dijkstra_s**) produces a subitem <B>TraceBack : Node → Link</B>, a Node attribute of Node, indicating for each node which Link of the grown tree(s) traces back to the origin of startPoint Node(s).
-For the **dijkstra_m** function, producing this info is complicated by the fact that a trace back would be available for each origin.
+- The optional **node:TraceBack** (only available for **impedance_matrix_s**) produces a subitem <B>TraceBack : Node → Link</B>, a Node attribute of Node, indicating for each node which Link of the grown tree(s) traces back to the origin of startPoint Node(s).
+For the **impedance_matrix_od** function, producing this info is complicated by the fact that a traceback would be available for each origin.
 
 </details>
 
@@ -121,7 +121,7 @@ the optional **od:impedance,OrgZone_rel,DstZone_rel,LinkSet**, indicates the pro
 - the optional **DstZone_rel** indicates the production of a subitem **DstZone_rel : OD → DstZone**, an attribute with the DstZone of each od-pair.
 - the optional **LinkSet** indicates the production of a subitem **LinkSet : OD → Link-sequence**, an attribute with the sequence of Links of each od-pair route.
 
-When no od-pair related products are requested (including no **alt_imp**), the memory footprint of the operation will be greatly reduced as intermediate potentials and route flows per od-pair are produced per OrgZone and directly aggregated to the OrgZone, DstZone, and/or Link level and no storage is required per od-pair simultaneously for different OrgZones.
+When no od-pair-related products are requested (including no **alt_imp**), the memory footprint of the operation will be greatly reduced as intermediate potentials and route flows per od-pair are produced per OrgZone and directly aggregated to the OrgZone, DstZone, and/or Link level and no storage is required per od-pair simultaneously for different OrgZones.
 
 </details>
 
@@ -129,7 +129,7 @@ When no od-pair related products are requested (including no **alt_imp**), the m
 
 In order to get <B>*t*<sub>*ij*</sub></B> and <B>*M*<sub>*ij*</sub></B>, the calculated interaction potential and trip flow per od-pair, one can recalculate them from the results available from **od:impedance,OrgZone_rel,DstZone_rel**
 
-- When no alternative link impedance is given, define as extra subitem of the resulting od-pair unit:
+- When no alternative link impedance is given, defined as an extra subitem of the resulting od-pair unit:
 
 <pre>
 attribute&lt;float32&gt; t_ij := impedance >= 1e+38f ? 0.0f : distDecay == 0.0f ? 1.0f : impedance^-distDecay;
@@ -143,9 +143,8 @@ attribute&lt;float32&gt; t_ij := impedance^-distDecay;
 
 - When alternative(link_imp):alt_imp is used, use:
 
-<pre>
-attribute&lt;float32&gt; t_ij := !IsDefined(alt_imp) ? 0.0f : distDecay == 0.0f ? 1.0f : alt_imp^-distDecay;
-</pre>
+`attribute<float32> t_ij := !IsDefined(alt_imp) ? 0.0f : distDecay == 0.0f ? 1.0f : alt_imp^-distDecay;`
+
 
 - When **OrgZone_min** or **DstZone_min** were specified , replace the last impedance measure (**impedance** or **alt_imp**) by
     - **max_elem(impedance, min_imp[OrgZone_rel])** when **min_imp** is given per origin zone,
@@ -153,25 +152,22 @@ attribute&lt;float32&gt; t_ij := !IsDefined(alt_imp) ? 0.0f : distDecay 
     - **max_elem(impedance, min_imp)** when it is a single value parameter, applied for all od-pairs.
 
 - The </B>*M*<sub>*ij*</sub></B> can then be calculated with
-<pre>
-attribute&lt;float32&gt; M_ij := D_i[OrgZone_rel] <= 0.0f ? 0.0f : t_ij*D_i[OrgZone_rel]^(demand_alpha-1.0f);
-</pre>
 
-- if the demand for each zone i is assumed to be inelastic , i.e. demand_alpha == 0f, this can be simplified to
+`attribute<float32> M_ij := D_i[OrgZone_rel] <= 0.0f ? 0.0f : t_ij*D_i[OrgZone_rel]^(demand_alpha-1.0f);`
 
-<pre>
-attribute&lt;float32&gt; M_ij := D_i[OrgZone_rel] <= 0.0f ? 0.0f : t_ij*(1.0f / D_i)[OrgZone_rel];
-</pre>
+- if the demand for each zone i is assumed to be inelastic, i.e. demand_alpha == 0f, this can be simplified to
+
+`attribute<float32> M_ij := D_i[OrgZone_rel] <= 0.0f ? 0.0f : t_ij*(1.0f / D_i)[OrgZone_rel];`
 
 An example of this can be found in the operator test configuration at **/Network/UnTiled/dijkstra_all_interaction**.
 
 ## see also
 
-- [[dijkstra general]]
-- [[dijkstra key entities]]
-- [[dijkstra functions]]
-- [[dijkstra warning]]
-- [[dijkstra interaction potential]]
-- [[dijkstra additional]]
-- [[dijkstra future]]
-- [[dijkstra links]]
+- [[Impedance Matrix general (formerly known as Dijkstra)]]
+- [[Impedance Matrix key entities]]
+- [[Impedance Matrix functions]]
+- [[Impedance Matrix warning]]
+- [[Impedance Matrix interaction potential]]
+- [[Impedance Matrix additional]]
+- [[Impedance Matrix future]]
+- [[Impedance Matrix links]]
