@@ -5,7 +5,7 @@ There are three preferred Impedance Matrix operations:
 - **impedance_matrix_s(...)**: when all given startPoints have to be considered as a **s**ingle origin zone, resulting in:
     - an attribute DstZone->Impedance with the lowest route Impedance per destination zone.
     - optional attributes as sub-items depending on the used options.
-- **impedance_matrix_od(...)** when startPoints can relate to **m**ultiple origin zones, resulting in
+- **impedance_matrix(...)** when startPoints can relate to **m**ultiple origin zones, resulting in
     - a **unit<uint32>** reflecting the set of all or all found od-pairs
     - optional attributes as sub-items depending on the used options.
 - **impedance_matrix_od64(...)**, similar to **impedance_matrix_od(...)**, but resulting in a **unit<uint64>** in order to accommodate more than 2<sup>32</sup> − 2 od-pairs.
