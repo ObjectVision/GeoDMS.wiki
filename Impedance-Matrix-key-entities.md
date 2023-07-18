@@ -24,11 +24,11 @@ Relevant [[values units|values unit]] are:
 
 ## see also
 
-- [[Impedance Matrix general]]
-- [[Impedance Matrix  functions]]
+- [[Impedance Matrix general (formerly known as Dijkstra)]]
+- [[Impedance Matrix functions]]
 - [[Impedance Matrix options]]
 - [[Impedance Matrix warning]]
 - [[Impedance Matrix interaction potential]]
 - [[Impedance Matrix additional]]
-- [[Impedance Matrix  future]]
+- [[Impedance Matrix future]]
 - [[Impedance Matrix links]]
