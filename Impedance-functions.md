@@ -1,8 +1,8 @@
-*[[Network functions]] Impedance Matrix functions*
+*[[Network functions]] Impedance functions*
 
-There are three preferred Impedance Matrix operations:
+There are three preferred Impedance operations:
 
-- **impedance_matrix_s(...)**: when all given startPoints have to be considered as a **s**ingle origin zone, resulting in:
+- **impedance_table(...)**: when all given startPoints have to be considered as a **s**ingle origin zone, resulting in:
     - an attribute DstZone->Impedance with the lowest route Impedance per destination zone.
     - optional attributes as sub-items depending on the used options.
 - **impedance_matrix(...)** when startPoints can relate to **m**ultiple origin zones, resulting in
@@ -26,11 +26,11 @@ Note that dijkstra can run different OrgZones in parallel, up to the number of c
 
 ## see also
 
-- [[Impedance Matrix general (formerly known as Dijkstra)]]
-- [[Impedance Matrix key entities]]
-- [[Impedance Matrix options]]
-- [[Impedance Matrix warning]]
-- [[Impedance Matrix interaction potential]]
-- [[Impedance Matrix additional]]
-- [[Impedance Matrix future]]
-- [[Impedance Matrix links]]
+- [[Impedance general (formerly known as Dijkstra)]]
+- [[Impedance key entities]]
+- [[Impedance options]]
+- [[Impedance warning]]
+- [[Impedance interaction potential]]
+- [[Impedance additional]]
+- [[Impedance future]]
+- [[Impedance links]]
