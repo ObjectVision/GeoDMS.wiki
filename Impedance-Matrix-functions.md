@@ -26,10 +26,10 @@ Note that dijkstra can run different OrgZones in parallel, up to the number of c
 
 ## see also
 
-- [[Impedance Matrix general]]
+- [[Impedance Matrix general (formerly known as Dijkstra)]]
 - [[Impedance Matrix key entities]]
 - [[Impedance Matrix options]]
-- [[Impedance Matrix  warning]]
+- [[Impedance Matrix warning]]
 - [[Impedance Matrix interaction potential]]
 - [[Impedance Matrix additional]]
 - [[Impedance Matrix future]]
