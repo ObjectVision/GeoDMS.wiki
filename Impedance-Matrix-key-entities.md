@@ -1,4 +1,4 @@
-Key entities of the [[arguments|argument]] and results of the dijkstra functions are:
+Key entities of the [[arguments|argument]] and results of the Impedance Matrix functions are:
 
 <B>Node</B>: a set of abstract locations, connected by links. In [graph theory](https://en.wikipedia.org/wiki/Graph_theory) a node is often called a [vertex](https://en.wikipedia.org/wiki/Vertex_(graph_theory)).
 
@@ -12,23 +12,23 @@ Key entities of the [[arguments|argument]] and results of the dijkstra functions
 
 <B>endPoint</B>: a set of combinations of destinations and nodes (thus allowing multiple nodes per destination and multiple destinations per node).
 
-Depending on the given arguments, it may well be that these entities are not distinctive, for example: OrgZone may be equal to DstZone.
+Depending on the given arguments, it may well be that these entities are not distinctive, for example, OrgZone may be equal to DstZone.
 
 Relevant [[values units|values unit]] are:
 
 <B>Impedance</B>: a non-negative numerical expression of travel resistance for which comparison and addition make sense.
 
-<B>Impedance2</B>: a non-negative numerical expression of an alternative travel resistance for which addition make sense. If no alternative impedance is given, Impedance2 is set equal to Impedance.
+<B>Impedance2</B>: a non-negative numerical expression of an alternative travel resistance for which addition makes sense. If no alternative impedance is given, Impedance2 is set equal to Impedance.
 
-<B>Mass</B>: a non-negative numerical expression of OrgZone related demand or DstZone related supply
+<B>Mass</B>: a non-negative numerical expression of OrgZone-related demand or DstZone-related supply
 
 ## see also
 
-- [[dijkstra general]]
-- [[dijkstra functions]]
-- [[dijkstra options]]
-- [[dijkstra warning]]
-- [[dijkstra interaction potential]]
-- [[dijkstra additional]]
-- [[dijkstra future]]
-- [[dijkstra links]]
+- [[Impedance Matrix general]]
+- [[Impedance Matrix  functions]]
+- [[Impedance Matrix options]]
+- [[Impedance Matrix warning]]
+- [[Impedance Matrix interaction potential]]
+- [[Impedance Matrix additional]]
+- [[Impedance Matrix  future]]
+- [[Impedance Matrix links]]
