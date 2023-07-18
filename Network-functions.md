@@ -17,7 +17,7 @@ Network [[functions|Operators and functions]] are used to build and calculate wi
 
 <!-- -->
 
-- [[dijkstra general]] - *a description of the dijkstra algorithm*
+- [[Impedance Matrix general (formerly known as Dijkstra)]] - *a description of the dijkstra algorithm*
 - [[dijkstra key entities]] - *a description on nodes and links*
 - [[dijkstra functions]] - *how to apply a dijkstra function*
 - [[dijkstra options]] - *optional parameters of a dijkstra function*
