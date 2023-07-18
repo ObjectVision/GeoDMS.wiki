@@ -1,4 +1,4 @@
-*[[Network functions]] Impedance Matrix interaction potential*
+*[[Network functions]] Impedance interaction potential*
 
 ## interaction potential
 
@@ -55,11 +55,11 @@ attribute&lt;float32&gt; M_ij := D_i[OrgZone_rel] <= 0f
 
 ## see also
 
-- [[Impedance Matrix general (formerly known as Dijkstra)]]
-- [[Impedance Matrix key entities]]
-- [[Impedance Matrix functions]]
-- [[Impedance Matrix options]]
-- [[Impedance Matrix warning]]
-- [[Impedance Matrix additional]]
-- [[Impedance Matrix future]]
-- [[Impedance Matrix links]]
+- [[Impedance general (formerly known as Dijkstra)]]
+- [[Impedance key entities]]
+- [[Impedance functions]]
+- [[Impedance options]]
+- [[Impedance warning]]
+- [[Impedance additional]]
+- [[Impedance future]]
+- [[Impedance links]]
