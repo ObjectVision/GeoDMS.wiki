@@ -1,4 +1,4 @@
-*[[Network functions]] dijkstra links*
+*[[Network functions]] Impedance Matrix links*
 
 # links
 
