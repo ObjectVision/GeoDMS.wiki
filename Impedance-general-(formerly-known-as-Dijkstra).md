@@ -1,4 +1,4 @@
-*[[Network functions]] dijkstra general*
+*[[Network functions]] Impedance general*
 
 ## Dijkstra algorithm
 
@@ -9,9 +9,9 @@ destinations.
 
 [[images/Dijkstra_Animation.gif]]
 
-## Impedance Matrix functions in the GeoDMS
+## Impedance functions in the GeoDMS
 
-In the GeoDMS a [[family of functions|Impedance Matrix functions]] is implemented using this algorithm to find the minimum impedance in a [network/graph](https://en.wikipedia.org/wiki/Graph_(abstract_data_type)).
+In the GeoDMS a [[family of functions|Impedance functions]] is implemented using this algorithm to find the minimum impedance in a [network/graph](https://en.wikipedia.org/wiki/Graph_(abstract_data_type)).
 
 These functions are used to calculate shortest paths in directed/bidirectional graphs, OD matrices, and multiple impedances, with or without filters.
 
@@ -33,11 +33,11 @@ time remains proportional to the number of actually visited nodes (plus some ini
 
 ## see also
 
-- [[Impedance Matrix key entities]]
-- [[Impedance Matrix functions]]
-- [[Impedance Matrix options]]
-- [[Impedance Matrix warning]]
-- [[Impedance Matrix interaction potential]]
-- [[Impedance Matrix additional]]
-- [[Impedance Matrix future]]
-- [[Impedance Matrix links]]
+- [[Impedance key entities]]
+- [[Impedance functions]]
+- [[Impedance options]]
+- [[Impedance warning]]
+- [[Impedance interaction potential]]
+- [[Impedance additional]]
+- [[Impedance future]]
+- [[Impedance links]]
