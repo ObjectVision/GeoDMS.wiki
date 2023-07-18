@@ -22,17 +22,17 @@ Network [[functions|Operators and functions]] are used to build and calculate wi
 - [[Impedance Matrix functions]] - *how to apply the Impedance Matrix function*
 - [[Impedance Matrix options]] - *optional parameters of the Impedance Matrix function*
 - [[Impedance Matrix warning]] - *warning if the Impedance Matrix is applied with very large datasets*
-- [[dijkstra interaction potential]] - *additional information on the concept of interaction potential*
-- [[dijkstra additional]] -*some additional information on dijkstra functions*
-- [[dijkstra future]] - *our ideas on potential future dijkstra functionality*
-- [[dijkstra links]] - *interesting links*
-- [[Dijkstra example origin to nearest destination]] - *an example on how to apply dijkstra to calculate the distances of a point set to the nearest point in another point set*
+- [[Impedance Matrix interaction potential]] - *additional information on the concept of interaction potential*
+- [[Impedance Matrix additional]] -*some additional information on dijkstra functions*
+- [[Impedance Matrix future]] - *our ideas on potential future dijkstra functionality*
+- [[Impedance Matrix links]] - *interesting links*
+- [[Impedance Matrix example origin to nearest destination]] - *an example on how to apply dijkstra to calculate the distances of a point set to the nearest point in another point set*
 
 <!-- -->
 
-- [[dijkstra obsolete dijkstra]]
-- [[dijkstra obsolete dijkstra OD]]
-- [[dijkstra obsolete dijkstra directed]]
+- [[Impedance Matrix obsolete dijkstra]]
+- [[Impedance Matrix obsolete dijkstra OD]]
+- [[Impedance Matrix obsolete dijkstra directed]]
 
 <!-- -->
 
