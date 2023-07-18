@@ -17,9 +17,9 @@ Network [[functions|Operators and functions]] are used to build and calculate wi
 
 <!-- -->
 
-- [[Impedance Matrix general (formerly known as Dijkstra)]] - *a description of the dijkstra algorithm*
+- [[Impedance general (formerly known as Dijkstra)]] - *a description of the dijkstra algorithm*
 - [[Impedance Matrix key entities]] - *a description on nodes and links*
-- [[Impedance Matrix functions]] - *how to apply the Impedance Matrix function*
+- [[Impedance functions]] - *how to apply the Impedance Matrix function*
 - [[Impedance Matrix options]] - *optional parameters of the Impedance Matrix function*
 - [[Impedance Matrix warning]] - *warning if the Impedance Matrix is applied with very large datasets*
 - [[Impedance Matrix interaction potential]] - *additional information on the concept of interaction potential*
