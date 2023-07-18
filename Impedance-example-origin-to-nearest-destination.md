@@ -2,11 +2,11 @@
 
 ## syntax
 
--   dijkstra_s(*bidirectional;startPoint(Node_rel)*, *Impedance*, *Network/F1*, *Network/F2*, *nr_destnode*);
+-   impedance_table(*bidirectional;startPoint(Node_rel)*, *Impedance*, *Network/F1*, *Network/F2*, *nr_destnode*);
 
 ## definition
 
-This example describes how a [[dijkstra function|dijkstra functions]] can be used to calculate the [[impedance]] per origin to the nearest destination.
+This example describes how a [[impedance function|impedance functions]] can be used to calculate the [[impedance]] per origin to the nearest destination.
 
 The function results in an [[attribute]] with the [[values unit]] of the *impedance* [[argument]] and the [[domain unit]] of the nodeset used.
 
@@ -23,7 +23,7 @@ The function results in an impedance for the nodes in the nodeset. Use the [[loo
 
 ## options
 
-Different options are available for this dijkstra variant. They are configured with extra options in the first argument, for instance:
+Different options are available for this impedance variant. They are configured with extra options in the first argument, for instance:
 
 1. **flow calculations**: Use as first argument: *'bidirectional;startPoint(Node_rel);node:TraceBack'*. The function now also results in an attribute named: <B>traceback</B>, indicating for each node which link brings it back one step further back towards the nearest start node, used to calculate flows.
 2. **directed graph**: The option bidirectional in the first argument is used to apply the [dijkstra algorithm](https://en.wikipedia.org/wiki/Dijkstra's_algorithm) in an [undirected graph](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph). All links can be traversed in both directions. Use as first argument: *'directed;startPoint(Node_rel)*; for [directed graphs](https://en.wikipedia.org/wiki/Directed_graph).
@@ -44,7 +44,7 @@ The [[domain unit]] of attributes *impedance*, *F1* and *F2* must match.
 
 ## example
 <pre>
-attribute&lt;meter&gt; dist_nodeset (nodeset):= <B>dijkstra_s(</B>
+attribute&lt;meter&gt; dist_nodeset (nodeset):= <B>impedance_table(</B>
        'bidirectional;startPoint(node_rel)'
       , LinkSet/length
       , Network/F1
