@@ -8,11 +8,11 @@
 
 ## see also
 
-- [[dijkstra general]]
-- [[dijkstra key entities]]
-- [[dijkstra functions]]
-- [[dijkstra options]]
-- [[dijkstra warning]]
-- [[dijkstra interaction potential]]
-- [[dijkstra additional]]
-- [[dijkstra future]]
+- [[Impedance Matrix general (formerly known as Dijkstra)]]
+- [[Impedance Matrix key entities]]
+- [[Impedance Matrix functions]]
+- [[Impedance Matrix options]]
+- [[Impedance Matrix warning]]
+- [[Impedance Matrix interaction potential]]
+- [[Impedance Matrix additional]]
+- [[Impedance Matrix future]]
