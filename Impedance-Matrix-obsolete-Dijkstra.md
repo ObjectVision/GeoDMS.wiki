@@ -1,4 +1,4 @@
-*[[Network functions]] obsolete: Impedance Matrix *
+*[[Network functions]] obsolete: dijkstra *
 
 <pre>
 Starting from GeoDMS version 7.115, a new set of dijkstra functions replace the ones described below. 
