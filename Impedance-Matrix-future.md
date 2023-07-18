@@ -1,4 +1,4 @@
-*[[Network functions]] dijkstra future*
+*[[Network functions]] Impedance Matrix future*
 
 ## possible extensions
 
