@@ -17,12 +17,12 @@ The resulting data item has:
 
 ## description
 
-This function is the same as [[poly2grid]], but writes singly threaded on a single mutable shadow tile that is then split into separate tiles after rendering all polygons.
+This function is the same as [[poly2grid]] but writes singly threaded on a single mutable shadow tile that is then split into separate tiles after rendering all polygons.
 Compared to [[poly2grid]], this poly2grid_untiled function will:
-- take longer to calculate (as it doens't process tiles in parallel),
+- take longer to calculate (as it doesn't process tiles in parallel),
 - use more memory (to store the intermediate mutable shadow tile), 
 - but uses less CPU time (as polygons preparation is not repeated for each tile with which their bounding box intersects),
-- the results are independent from the actual tiling (which could not be always true for [[poly2grid]] as the conversion to a tile-local coordinate system might cause tiling dependent flip-cases).
+- the results are independent of the actual tiling (which could not be always true for [[poly2grid]] as the conversion to a tile-local coordinate system might cause tiling-dependent flip-cases).
 
 ## applies to
 
