@@ -21,8 +21,8 @@ Note that dijkstra can run different OrgZones in parallel, up to the number of c
 
 ## phased out variants
 - dijkstra_s(...) to be replaced by impedance_table(...)
-- dijkstra_m(...)
-- dijkstra_m64(...)
+- dijkstra_m(...) to be replaced by impedance_matrix(...)
+- dijkstra_m64(...) to be replaced by impedance_matrix_od64(...)
 
 ## see also
 
