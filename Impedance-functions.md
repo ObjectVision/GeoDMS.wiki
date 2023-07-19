@@ -20,7 +20,7 @@ All these operations require at least the following four arguments:
 Note that dijkstra can run different OrgZones in parallel, up to the number of cores of the running machine, as their tree growing is independent. This does not affect dijkstra_s, as that only grows one tree.
 
 ## phased out variants
-- dijkstra_s(...)
+- dijkstra_s(...) to be replace by impedance_table(...)
 - dijkstra_m(...)
 - dijkstra_m64(...)
 
