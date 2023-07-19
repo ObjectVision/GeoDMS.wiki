@@ -19,4 +19,4 @@ See [[User Guide]] section GeoDMS GUI.
 
 ## development
 
-Since 2022 we started developing a new [[GUI|ImGui]].
+Since 2022 we started developing a new [[GUI|QtGui]].
