@@ -1,5 +1,9 @@
 *[[Relational functions]] recollect_by_cond*
 
+## description
+
+Recollects attribute values of a subset back to an original set using the subset condition.
+
 ## syntax
 
 1. recollect_by_cond(condition: D->Bool, values: S->V, fallbackValues: D->V)
@@ -8,4 +12,4 @@
 
 ## definition
 
-recollect_by_cond results in an attribute D->V having values taken from the values argument where condition is true and using fallbackValue or fallbackValues where condition is false, or undefined when no fallbackValues are provided.
+recollect_by_cond results in an attribute D->V having values taken from the values argument where a condition is true and using fallbackValue or fallbackValues where a condition is false, or undefined when no fallbackValues are provided.
