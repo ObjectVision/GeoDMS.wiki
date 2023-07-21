@@ -13,3 +13,7 @@ Recollects attribute values of a subset back to an original set using the subset
 ## definition
 
 recollect_by_cond results in an attribute D->V having values taken from the values argument where a condition is true and using fallbackValue or fallbackValues where a condition is false, or undefined when no fallbackValues are provided.
+
+## example
+
+`attribute<JunctionFreeSection> JunctionFreeSection_rel := recollect_by_cond(ConnectedParts/IsJunctionFreeSection, ID(JunctionFreeSection));`
