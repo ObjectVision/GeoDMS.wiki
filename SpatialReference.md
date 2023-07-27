@@ -1,4 +1,4 @@
-The SpatialReference property is used to configure a [[coordinate unit|How to configure a coordinate system]].
+The SpatialReference [[property]] is used to configure a [[coordinate unit|How to configure a coordinate system]].
 
 By configuring this property, the GeoDMS becomes aware of the coordinate system and how to interpret the values.
 With GDAL it is easy to [[convert]] coordinates between coordinate systems.
