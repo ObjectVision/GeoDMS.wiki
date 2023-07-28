@@ -145,7 +145,14 @@ unit<uint32> Natura2000
 
 ```
 
-
+```
+unit<dpoint> LatLong_Base: Format = "EPSG:4326", DialogData = "wms_layer_llh"
+{
+	parameter<float32> ViewPortMinSize := 100f / 3600f;
+	parameter<float32> PenWorldWidth   := 10f / 3600f, DialogType = "PenWorldWidth";
+	parameter<float32> LabelWorldSize  := 10f / 3600f, DialogType = "LabelWorldSize";
+}
+```
 
 
 
