@@ -1,10 +1,6 @@
-A cdf [[property]] is used to configure a [[classification scheme|classification]] for a [[values unit]] or [[data item]].
+## description
 
-*Example*
-<pre>
-unit&lt;float32&gt; meter := baseunit('m', float32)
-,   cdf = "Classifications/m_4K/ClassBreaks";
-</pre>
+A cdf [[property]] is used to configure a [[classification scheme|classification]] for a [[values unit]] or [[data item]].
 
 cdf properties can be configured to both values units and data items:
 
