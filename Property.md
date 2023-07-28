@@ -96,3 +96,56 @@ Be aware, not all properties apply to all item types.
     dwellings, services, or a set of points (poly), for lines or polygons like roads or administrative areas.
 -   **[[ValuesUnit]]**: The values unit describes in which unit a data item is expressed  (meter, second, Euro etc). Values units are configured between < and > brackets after the keywords attribute or parameter.
 -   **ViewAction**: If a case is specified with the case generator in the GeoDMS GUI , a resulting data item can be viewed in mapview, datagrid dynacube etc. This item and the type need to be configured in the ViewAction property.
+
+
+## examples
+
+```
+unit<uint32> TestCSV
+: StorageName = "%ProjDir%/Data/test.csv"
+, StorageType = "gdal.vect"
+, StorageReadOnly = "true"
+, SyncMode = "None"
+{
+	attribute<string>                  attr;
+}
+```
+
+```
+parameter<string> SnapshotDir := ='SnapshotDir'+string(BAG_jaar);
+
+container Panden
+{
+	unit<uint32> import
+	:	StorageName     = "= SnapshotDir+'/pand.fss'"
+	,	StorageReadOnly = "True"
+	{
+		attribute<rdc_mm_i32>  geometry_mm (polygon) ;
+		attribute<string>      identificatie;
+		attribute<int16>       bouwjaar;
+		attribute<WPSrc>       woonpand_type;
+		attribute<string>      status;
+	}
+}
+```
+
+```
+unit<uint32> Natura2000
+:	StorageName     = "%RSLdataDir%/Beleid/EU/Natura2000_20200524_RD_reproject.gdb"
+,	StorageType     = "gdal.vect"
+,	StorageReadOnly = "True"
+,	DialogType      = "Map"
+,	Source          = "Nationaal georegister download shp-formaat op 20201013"
+,	url             = "http://geodata.nationaalgeoregister.nl/natura2000/atom/natura2000.xml PS_Natura2000_as_is"
+,	SyncMode        = "Attr"
+,	SqlString       = "SELECT * FROM Natura2000_20200524_RD_reproject WHERE KADASTER <> 'niet van toepassing'" 	
+{
+	attribute<rdc_meter> Geometry (poly);
+}
+
+```
+
+
+
+
+
