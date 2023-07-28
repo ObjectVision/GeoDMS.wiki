@@ -154,5 +154,14 @@ unit<dpoint> LatLong_Base: Format = "EPSG:4326", DialogData = "wms_layer_llh"
 }
 ```
 
+```
+unit<float32>       s               := baseunit('s', float32)   , label = "second", cdf = "seconden/ClassBreaks";
 
-
+unit<uint8> seconden : nrofrows = 3
+{
+	attribute<string>   Label        :  ['treated', 'control', 'other'];
+	attribute<uint32>   PenColor     := Brushcolor, DialogType = "PenColor";
+	attribute<uint32>   BrushColor   :  [rgb(200,0,0),rgb(0,200,0), rgb(128,128,128)], DialogType = "BrushColor";
+	attribute<s>        ClassBreaks  :  [0,1080,3600], DialogType = "Classification";
+}
+```
