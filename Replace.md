@@ -16,7 +16,7 @@ The replace function is [case sensitive](https://en.wikipedia.org/wiki/Case_sens
 
 Multiple replacements can be combined in the replace function with the symtax: replace(*source_string_dataitem*, *old_substring1*, *new_substring1*, *old_substring2*, *new_substring2*).
 
-Replacements are executed according to their configuration sequence, so in the example first *old_substring1* by *new_substring2*, then *old_substring2* by *new_substring2*.
+Replacements are executed according to their configuration sequence, so in the example first *old_substring1* by *new_substring1*, then *old_substring2* by *new_substring2*.
 
 ## applies to
 
