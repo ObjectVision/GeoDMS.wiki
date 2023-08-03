@@ -25,6 +25,8 @@ The split_polygon functions generates two (and since GeoDMS 8) 3 subitems:
 - nr_OrgEntity: a [[relation]] for the new domain towards the domain of the *polygon_data_item* argument.
 - polygon_rel: a [[relation]] for the new domain towards the domain of the *polygon_data_item* argument. This data item is a copy of the nr_OrgEntity, but whith a correcter name according to our [[naming conventions]]. The nr_OrgEntity is still generated for backward compatibility. 
 
+We advice to use the polygon_rel argument, the nr_OrgEntity argument will be phased out.
+
 ## applies to
 
 attribute *polygon_data_item* with an ipoint or spoint [[value type]]
