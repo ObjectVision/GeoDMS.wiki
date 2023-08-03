@@ -27,7 +27,7 @@ data items *polygon_data_itemA* and *polygon_data_itemB* with an ipoint or spoin
 ## conditions
 
 1. The [[composition type|composition]] type of the arguments needs to be polygon.
-2. The [[domain unit]] of the arguments must match of be [[void]].
+2. The [[domain unit]] of the arguments must match or be [[void]].
 
 ## since version
 
