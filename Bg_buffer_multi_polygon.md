@@ -40,7 +40,7 @@ The bg_buffer_multi_polygon does not always work correctly with holes and lakes 
 
 ## example
 <pre>
-attribute&lt;fpoint&gt; polygon_buffer (district) := <B>bg_buffer_multi_polygon(</B>polyset/geometry, 10.0, 16b<B>)</B>;
+attribute&lt;fpoint&gt; polygon_buffer (polygon, district) := <B>bg_buffer_multi_polygon(</B>polyset/geometry, 10.0, 16b<B>)</B>;
 </pre>
 
 more examples of buffer functions can be found here: [[Buffer processing|Buffer processing example]]
