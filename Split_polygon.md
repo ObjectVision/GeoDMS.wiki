@@ -23,7 +23,7 @@ The split_polygon functions generates two (and since GeoDMS 8) 3 subitems:
 
 - geometry: the [[geometry]] of the single polygons. This [[attribute]] has the same [[values unit]] as the *polygon_data_item* argument.
 - nr_OrgEntity: a [[relation]] for the new domain towards the domain of the *polygon_data_item* argument.
-- polygon_rel: a [[relation]] for the new domain towards the domain of the *polygon_data_item* argument. This data item is a copy of the nr_OrgEntity, but whith a correcter name according to our [[naming conventions]]. The nr_OrgEntity is still generated for backward compatibility. 
+- polygon_rel: a [[relation]] for the new domain towards the domain of the *polygon_data_item* argument. This data item is a copy of the nr_OrgEntity, but whith a name that meets our [[naming conventions]]. The nr_OrgEntity argument is still generated for backward compatibility. 
 
 We advice to use the polygon_rel argument, the nr_OrgEntity argument will be phased out.
 
