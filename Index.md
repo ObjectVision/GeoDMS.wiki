@@ -33,6 +33,7 @@ attribute&lt;Region&gt; indexTemp (Region) := <B>index(</B>Temperature<B>)</B>;
 
 *domain Region, nr of rows = 7*
 
+
 _2. using the index to sort an attribute:_
 
 <pre>
@@ -51,7 +52,8 @@ attribute&lt;degrees&gt; Temperature_sorted (Region) := Temperature<B>[indexTemp
 
 *domain Region, nr of rows = 7*
 
-_2. using index and unique to make a new sorted domain:_
+
+_3. using index and unique to make a new sorted domain:_
 
 <pre>
 unit&lt;uint32&gt; Region: nrofrows = 7
