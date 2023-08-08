@@ -36,7 +36,7 @@ attribute&lt;Region&gt; indexTemp (Region) := <B>index(</B>Temperature<B>)</B>;
 _2. using the index to sort an attribute:_
 
 <pre>
-attribute&lt;degrees&gt; Temp_sorted (Region) := Temperature<B>[indexTemp]</B>;
+attribute&lt;degrees&gt; Temperature_sorted (Region) := Temperature<B>[indexTemp]</B>;
 </pre>
 
 | Temperature |indexTemp |**Temp_sorted**|
@@ -51,4 +51,29 @@ attribute&lt;degrees&gt; Temp_sorted (Region) := Temperature<B>[indexTemp]</B>;
 
 *domain Region, nr of rows = 7*
 
+_2. using index and unique to make a new sorted domain:_
 
+<pre>
+unit&lt;uint32&gt; Region: nrofrows = 7
+{
+   attribute&lt;degrees&gt; Temperature :[12,11,null,11,14,null,14];
+   attribute&lt;.&gt;       indexTemp   := index(Temperature);
+}
+
+unit&lt;uint32v Region_sorted := unique(Region/indexTemp )
+{
+   attribute&lt;float32&gt; Temperature:= (Region/Temperature [Region/indexTemp])[values];
+}
+</pre>
+
+| Values|**Temperature**|
+|------:|--------------:|
+| 0     |**null**       |
+| 1     |**null**       |
+| 2     |11             |
+| 3     |11             |
+| 4     |12             |
+| 5     |14             |
+| 9     |14             |
+
+*domain Region_sorted, nr of rows = 7*
