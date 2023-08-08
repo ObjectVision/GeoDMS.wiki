@@ -40,15 +40,15 @@ attribute&lt;Region&gt; indexTemp (Region) := <B>index(</B>Temperature<B>)</B>;
 attribute&lt;degrees&gt; Temperature_sorted (Region) := Temperature<B>[indexTemp]</B>;
 </pre>
 
-| Temperature |indexTemp |**Temperature_sorted ** |
-|------------:|---------:|-----------------------:|
-| 12          | 2        |**null**                |
-| 11          | 5        |**null**                |
-| null        | 1        |**11**                  |
-| 11          | 3        |**11**                  |
-| 14          | 0        |**12**                  |
-| null        | 4        |**14**                  |
-| 14          | 6        |**14**                  |
+| Temperature |indexTemp |**Temperature_sorted** |
+|------------:|---------:|----------------------:|
+| 12          | 2        |**null**               |
+| 11          | 5        |**null**               |
+| null        | 1        |**11**                 |
+| 11          | 3        |**11**                 |
+| 14          | 0        |**12**                 |
+| null        | 4        |**14**                 |
+| 14          | 6        |**14**                 |
 
 *domain Region, nr of rows = 7*
 
@@ -72,10 +72,10 @@ unit&lt;uint32v Region_sorted := unique(Region/indexTemp )
 |------:|--------------:|
 | 0     |**null**       |
 | 1     |**null**       |
-| 2     |11             |
-| 3     |11             |
-| 4     |12             |
-| 5     |14             |
-| 9     |14             |
+| 2     |**11**         |
+| 3     |**11**         |
+| 4     |**12**         |
+| 5     |**14**         |
+| 9     |**14**         |
 
 *domain Region_sorted, nr of rows = 7*
