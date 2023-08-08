@@ -44,11 +44,11 @@ attribute&lt;degrees&gt; Temperature_sorted (Region) := Temperature<B>[indexTemp
 |------------:|---------:|----------------------:|
 | 12          | 2        |**null**               |
 | 11          | 5        |**null**               |
-| null        | 1        |11                     |
-| 11          | 3        |11                     |
-| 14          | 0        |12                     |
-| null        | 4        |14                     |
-| 14          | 6        |14                     |
+| null        | 1        |**11**                 |
+| 11          | 3        |**11**                 |
+| 14          | 0        |**12**                 |
+| null        | 4        |**14**                 |
+| 14          | 6        |**14**                 |
 
 *domain Region, nr of rows = 7*
 
