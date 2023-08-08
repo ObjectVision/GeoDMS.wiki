@@ -36,7 +36,7 @@ attribute&lt;Region&gt; indexTemp (Region) := <B>index(</B>Temperature<B>)</B>;
 _2. using the index to sort an attribute:_
 
 <pre>
-attribute&lt;Region&gt; Temp_sorted (Region) := Temperature<B>[indexTemp]</B>;
+attribute&lt;degrees&gt; Temp_sorted (Region) := Temperature<B>[indexTemp]</B>;
 </pre>
 
 | Temperature |indexTemp |**Temp_sorted**|
