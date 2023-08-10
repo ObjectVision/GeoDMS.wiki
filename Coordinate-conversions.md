@@ -15,7 +15,7 @@ unit&lt;upoint&gt; rdc_base   : SpatialReference = "EPSG:28992";
 unit&lt;dpoint&gt; wgs84_base : SpatialReference = "EPSG:4326";
 
 parameter&lt;rdc_base&gt;    rdc_point   := point(390390, 111612, rdc_base);
-parameter&lt;wgs84_baset&gt; wgs84_point := convert(rdc_point, wgs84_base);
+parameter&lt;wgs84_base&gt; wgs84_point := convert(rdc_point, wgs84_base);
 </pre>
 
 _Until 8.7.0 the format property was used instead of SpatialReference._
