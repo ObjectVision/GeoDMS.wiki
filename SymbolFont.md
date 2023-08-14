@@ -27,3 +27,6 @@ parameter&lt;string&gt; SymbolFont := 'Wingdings', DialogType = "<B>SymbolFont</
 </pre>
 
 Use e.g. MsWord > Insert > Symbols to find the SymbolIndex for a specific character in the installed font.
+
+## see also
+* [[Point visualisation]]
