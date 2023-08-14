@@ -4,6 +4,8 @@
 
 - for_each_n[e][i][t][d[n]v[n]|x[n]][l][d][a[t]][s][c][u]
 
+_Starting from 7.163 the for_each function is in a process of being substituted by the [[for_each_ind]] function, more variants of the for_each function group will become obsolete with the new GeoDMS versions._
+
 ## definition
 
 The for_each group represents a family of functions, used to **generate a set of [[items|tree item]]** for each element of a [[domain unit]].
@@ -48,7 +50,7 @@ If a template is ONLY used to configure the domain unit and values unit for the 
 
 The [[attribute]] used for naming the new items should contain values that are allowed as item names. If not, an error is generated. Use the [[AsItemName]] function if your item names do not meet this condition.
 
-Starting from 7.163 the for_each function is in a process of being substituted by the [[for_each_ind]] function, more variants of the for_each function group will become obsolete with the new GeoDMS versions.
+
 
 
 ## be aware
@@ -60,12 +62,12 @@ The evaluation of a for_each is executed when the meta/scheme information is gen
 <pre>
 1:
 container regions := <B>for_each_nedvld(</B> 
-       Relational/Region/Name                <I>// name</I>
-      ,'Relational/Region/NrInhabitants[rel] <I>// expression</I>
-      ,void                                  <I>// domain unit</I>
-      ,uint32                                <I>// values unit</I>
-      ,Relational/Region/Label               <I>// label</I>
-      ,Relational/Region/Descr               <I>// description</I>
+       Relational/Region/Name                 <I>// name</I>
+      ,'Relational/Region/NrInhabitants[rel]' <I>// expression</I>
+      ,void                                   <I>// domain unit</I>
+      ,uint32                                 <I>// values unit</I>
+      ,Relational/Region/Label                <I>// label</I>
+      ,Relational/Region/Descr                <I>// description</I>
    <B>)</B>;
 </pre>
 
