@@ -1,6 +1,6 @@
 ## own font
 
-Windows [fonts](https://en.wikipedia.org/wiki/Computer_font) can be used to visualize point layers with symbols in a MapView. 
+Windows [fonts](https://en.wikipedia.org/wiki/Computer_font) can be used to visualize [[point]] layers with symbols in a MapView. 
 
 If no font is configured, the GeoDMS own font is used. This font is part of the GeoDMS installation.
 
@@ -19,7 +19,7 @@ parameter&lt;int16&gt; SymbolIndex := 35s, DialogType = "<B>SymbolIndex</B>"
 
 ## other fonts
 
-Other fonts can be used as well. They need to be configured with the SymbolFont paremeter, see exanple:
+Other fonts can be used as well. They need to be configured with the SymbolFont parameter, see exanple:
 
 <pre>
 parameter<string>  SymbolFont       := 'GeoDMS Font' , DialogType = "SymbolFont";
