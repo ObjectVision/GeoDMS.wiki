@@ -22,5 +22,8 @@ parameter&lt;int16&gt; SymbolIndex := 35s, DialogType = "<B>SymbolIndex</B>"
 Other fonts can be used as well. They need to be configured with the SymbolFont parameter, see exanple:
 
 <pre>
-parameter<string>  SymbolFont       := 'GeoDMS Font' , DialogType = "SymbolFont";
+parameter&lt;string&gt; SymbolFont := 'Tahoma' , DialogType = "SymbolFont";
+parameter&lt;string&gt; SymbolFont := 'Wingdings' , DialogType = "SymbolFont";
 </pre>
+
+Use e.g. MsWord > Insert > Symbols to find the SymbolIndex for a specific character in the installed font.
