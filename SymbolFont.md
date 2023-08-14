@@ -5,7 +5,7 @@ Windows [fonts](https://en.wikipedia.org/wiki/Computer_font) can be used to visu
 If no font is configured, the GeoDMS own font is used. This font is part of the GeoDMS installation.
 
 
-The font contains the following characters:
+_The font contains the following characters:_
 
 [[images/dms_ttf.png]]  
 
