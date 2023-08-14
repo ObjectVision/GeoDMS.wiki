@@ -1,11 +1,14 @@
 ## own font
 
 Windows fonts can be used to visualise point layers with symbols in a MapView. 
-If no font is configured, the geodms own format is used. This font has the following characters:
+
+If no font is configured, the GeoDMS own font is used. This font is part of the GeoDMS installation.
+
+The font contains the following characters:
 
 [[images/dms_ttf.png]]  
 
-Use the following example to configure a character from this set:
+Use the SymbolIndex parmeter to configure a character from this set, see the example:
 
 ### example character in font
 
