@@ -22,8 +22,8 @@ parameter&lt;int16&gt; SymbolIndex := 35s, DialogType = "<B>SymbolIndex</B>"
 Other fonts can be used as well. They need to be configured with the SymbolFont parameter, see exanple:
 
 <pre>
-parameter&lt;string&gt; SymbolFont := 'Tahoma' , DialogType = "SymbolFont";
-parameter&lt;string&gt; SymbolFont := 'Wingdings' , DialogType = "SymbolFont";
+parameter&lt;string&gt; SymbolFont := 'Tahoma, DialogType = "<B>SymbolFont</B>";
+parameter&lt;string&gt; SymbolFont := 'Wingdings', DialogType = "<B>SymbolFont</B>";
 </pre>
 
 Use e.g. MsWord > Insert > Symbols to find the SymbolIndex for a specific character in the installed font.
