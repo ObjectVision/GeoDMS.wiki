@@ -5,7 +5,7 @@ Various configurable aspects can be used to configure how data tems are visualis
 -   **size/width**: size of symbols or width of arcs / polygon outlines
 -   **color**: color of [[grid]] cells, point symbols, arc, polygon outlines and the fill color of polygons.
 -   **hedging**: for the interior of polygons
--   **font type**: the font used for the point symbols and labels
+-   **[[font type|SymbolFont]]**: the font used for the point symbols and labels
 -   **font character**: the font character used for the point symbols and labels.
 
 Each aspect has a default style, which can be overruled by configuring these styles in the configuration. Colors can also be edited with the GeoDMS GUI.
