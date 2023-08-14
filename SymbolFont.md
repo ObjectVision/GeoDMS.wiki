@@ -7,7 +7,7 @@ If no font is configured, the geodms own format is used. This format has the fol
 
 Use the following example to configure a character from this set:
 
-## example character in font
+### example character in font
 
 <pre>
 parameter&lt;int16&gt; SymbolIndex := 35s, DialogType = "<B>SymbolIndex</B>"; // results in character 35, a house symbol.
