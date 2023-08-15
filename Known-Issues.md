@@ -1,3 +1,6 @@
+## disabled items not greyed out, look like enabled
+This can happen if the 'dark mode' is enabled in windows 11. Reconsider using the 'dark mode'.
+
 ## clear the CalcCache
 For GeoDMS versions prior to the 8 serie, if an error occurs with a running a GeoDMS project or re-opening a current configuration, we first advice to clear the CalcCache folder. 
 
