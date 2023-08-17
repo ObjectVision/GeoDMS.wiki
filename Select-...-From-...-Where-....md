@@ -16,7 +16,10 @@ GeoDMS configuration (the Appartment domain unit is configured in a src containe
 
 <pre>
 unit&lt;uint32&gt; singleAttSelection := 
-   select_with_attr_by_cond(DDL_Create/Apartment, DDL_Create/Apartment/Town == 'BTown');
+   select_with_attr_by_cond(
+      DDL_Create/Apartment
+     ,DDL_Create/Apartment/Town == 'BTown'
+   );
 </pre>
 
 The [[select_with_attr_by_cond]] function is advised to substantial selections, for small selections use the [[select_with_attr_by_org_rel]] function.
@@ -34,11 +37,9 @@ This statement can be applied on our relation model, resulting in the following 
 GeoDMS configuration (the Appartment domain unit is configured in a src container):
 
 <pre>
-unit&lt;uint32&gt; multipleAttSelection := subset(src/Appartment/ZipCode == 'AA6681' && src/Appartment/Number == 3)
-{
-   attribute&lt;string&gt; Street  := src/Appartment/Street[Nr_OrgEntity];
-   attribute&lt;uint32&gt; Number  := src/Appartment/Number[Nr_OrgEntity];
-   attribute&lt;string&gt; ZipCode := src/Appartment/ZipCode[Nr_OrgEntity];
-   attribute&lt;string&gt; Town    := src/Appartment/Town[Nr_OrgEntity];
-}
+unit<uint32> MultipleAttSelection := 
+   select_with_attr_by_cond(
+      DDL_Create/Apartment
+     ,DDL_Create/Apartment/ZipCode == 'AA6681' && DDL_Create/Apartment/Number == 3
+   );
 </pre>
