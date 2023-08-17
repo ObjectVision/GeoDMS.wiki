@@ -46,7 +46,7 @@ unit&lt;uint32&gt; resultdomain := src/AppartmentBuildingRelation
 
 The [[rjoin]] function is used to relate attributes of two domains, Appartments and Building, using a third domain: AppartmentBuildingRelation.
 
-Example 2, resulting domain unit is configured with combine and subset functions
+Example 2, resulting domain unit is configured with combine and select_with_org_rel functions
 
 <pre>
 unit&lt;uint32> CartesianProduct := combine(src/Appartment,src/Building)
