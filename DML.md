@@ -1,5 +1,3 @@
-*[[Relational model versus Semantic arrays]] DML*
-
 In the relational model a [DML (data manipulation language)](https://en.wikipedia.org/wiki/Data_manipulation_language) is used to select, insert, update or delete data in a database. [SQL](https://en.wikipedia.org/wiki/SQL) is one of the most used [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) (as well as [DDL](https://en.wikipedia.org/wiki/Data_definition_language)) language.
 
 The GeoDMS modelling language is a [functional programming language](https://en.wikipedia.org/wiki/Functional_programming).
