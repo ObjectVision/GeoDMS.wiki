@@ -53,7 +53,7 @@ template Simplify
       unit &lt;uint32&gt; domain_with_endpoints := union_unit(iter_domain, LastIter/NextValue)
       {
          attribute&lt;geometries/rdc&gt; point := 
-            union_data(., LastIter/NextValue/point, first(LastIter/NextValue/point, LastIter/NextValue/SequenceNr));
+           union_data(., LastIter/NextValue/point, first(LastIter/NextValue/point, LastIter/NextValue/SequenceNr));
          attribute&lt;uint32&gt;         SequenceNr := union_data(., LastIter/NextValue/SequenceNr, ID(Iteratie_domain));
       }
       attribute&lt;geometries/rdc&gt; convex_hull (iter_domain, poly) := 
