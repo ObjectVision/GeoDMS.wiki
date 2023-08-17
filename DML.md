@@ -7,7 +7,7 @@ Programming is done with [[expressions|expression]] instead of statements, avoid
 
 ## SQL Select
 
-The SQL Select is used to make selections of data from one or more tables/views in a desired sequence. The SQL statement implicitly creates a new view, which can be used as a table, with a subset of the records of the original table(s)/view(s).
+The SQL Select is used to make selections of data from one or more tables/views in a desired sequence. The SQL statement implicitly creates a new view, which can be used as a table, with a selection of the records of the original table(s)/view(s).
 
 As the GeoDMS works with semantic arrays, new [[domain units|domain unit]] need to be configured before the [[data items|data item]] can be configured. The GeoDMS has a set of [[relational functions]]. These functions often result in mappings towards the original domain units, which can be used to define the new data items.
 
