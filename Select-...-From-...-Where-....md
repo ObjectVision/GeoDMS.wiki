@@ -15,14 +15,10 @@ This statement can be applied on our [[Relational model versus Semantic arrays]]
 GeoDMS configuration (the Appartment domain unit is configured in a src container):
 
 <pre>
-unit&lt;uint32&gt; singleAttSelection := subset(src/Appartment/Town == 'BTown')
-{
-   attribute&lt;string&gt; Street  := src/Appartment/Street[Nr_OrgEntity];
-   attribute&lt;uint32&gt; Number  := src/Appartment/Number[Nr_OrgEntity];
-   attribute&lt;string&gt; ZipCode := src/Appartment/ZipCode[Nr_OrgEntity];
-   attribute&lt;string&gt; Town    := src/Appartment/Town[Nr_OrgEntity];
-}
+unit&lt;uint32&gt; singleAttSelection := select_with_attr_by_cond(DDL_Create/Apartment, DDL_Create/Apartment/Town == 'BTown')
 </pre>
+
+The [[select_with_attr_by_cond]] function is advised to substantial selections, for small selections use the [[select_with_attr_by_org_rel]] function.
 
 ## multiple attributes selection
 
