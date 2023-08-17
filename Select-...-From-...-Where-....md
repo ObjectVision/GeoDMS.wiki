@@ -1,4 +1,4 @@
-*[[Relational model versus Semantic arrays]] DML*
+*Relational model versus Semantic arrays [[DML]]*
 
 The *Select ... From ... Where ...* statement is used to select records from a table/view that meet the condition defined in the Where Clause.
 
