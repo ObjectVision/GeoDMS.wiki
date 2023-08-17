@@ -1,4 +1,4 @@
-Network [[functions|Operators and functions]] are used to build and calculate with [network topologies](https://en.wikipedia.org/wiki/Network_topology) like [[connect]] or [[dijkstra|dijkstra general]]
+Network [[functions|Operators and functions]] are used to build and calculate with [network topologies](https://en.wikipedia.org/wiki/Network_topology) like [[connect]] or [[impedance|Impedance-functions]]
 
 - [[first_node]] - *a point data item with the coordinates of the first point of an arc or polygon*
 - [[last_node]]  - *a point data item with the coordinates of the last point of an arc or polygon*
