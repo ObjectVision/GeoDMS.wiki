@@ -1,4 +1,6 @@
-The *Select Distinct ... From ...* [[DML]] statement is used to select unique occurrences of one or more [[attributes|attribute]] from a table.
+*Relational model versus Semantic arrays [[DML]]*
+
+The *Select Distinct ... From ...* statement is used to select unique occurrences of one or more [[attributes|attribute]] from a table.
 
 ## single attribute selection
 
