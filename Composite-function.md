@@ -1,6 +1,6 @@
 ## definition
 
-Composite functions are functions generating one or more subitems (e.g. [[Subset]], [[GridDist]])
+Composite functions are functions generating one or more subitems (e.g. [[select_by_org_rel]], [[GridDist]])
 
 ## caching
 
