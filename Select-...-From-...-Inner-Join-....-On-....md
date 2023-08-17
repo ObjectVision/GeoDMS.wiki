@@ -1,3 +1,5 @@
+*Relational model versus Semantic arrays [[DML]]*
+
 Joins relate tables/views to combine data from multiple tables/views in a new view, based on a [JOIN](https://en.wikipedia.org/wiki/Join_(SQL)) condition. A typical [inner join](https://en.wikipedia.org/wiki/Join_(SQL)#Inner_join) in our [[relation model|Relational model versus Semantic arrays]] would be to relate building information to the appartments that are related to these buildings, see the following SQL statement:
 
 <pre>
