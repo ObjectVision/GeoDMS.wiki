@@ -25,7 +25,7 @@ Functions express dependences between items. A function associates a single outp
 -   **[[Constant|Constant functions]]**: to define constant values like [[pi]] or [[true]]
 -   **[[Trigonometric|Trigonometric functions]]**: operate on angles like [[sine|sin]] or [[cosine|cos]].
 -   **[[Geometric|Geometric functions]]**: geometric operations on [[points|point]], [[arcs|arc]] and/or [[polygons|polygon]]
--   **[[Network|Network functions]]**: to build and calculate [network topologies](https://en.wikipedia.org/wiki/Network_topology) like [[connect]] or     [[dijkstra|dijkstra_general]]
+-   **[[Network|Network functions]]**: to build and calculate [network topologies](https://en.wikipedia.org/wiki/Network_topology) like [[connect]] or     [[impedance|Impedance-functions]]
 -   **[[Grid|Grid functions]]**: to calculate with data items of [[grid (two-dimensional) domains|Grid Domain]], like [[potential]] or [[district]]
 -   **[[String|String functions]]**: operate on data items with string value types like [[left]] or [[strcount]]
 -   **[[File, Folder and Read|File, Folder and Read functions]]**: operate on files and folders, like [[MakeDir]] or [[storage_name]]
