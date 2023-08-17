@@ -1,3 +1,5 @@
+*Relational model versus Semantic arrays [[DML]]*
+
 [Cross joins](https://en.wikipedia.org/wiki/Join_(SQL)#Cross_join) combine data from multiple tables/views in a new view with the Cartesian Product of the tables/views mentioned in the FROM part.
 
 A cross join can be defined as an Inner join without join condition. The following SQL Statement will make the Cartesian Product of the Apartment and Building tables.
