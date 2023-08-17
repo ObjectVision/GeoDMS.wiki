@@ -1,4 +1,4 @@
-*[[Relational functions]] select_data*
+*[[Selection functions]] select_data*
 
 ## syntax
 
