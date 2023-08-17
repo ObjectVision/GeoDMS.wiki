@@ -1,4 +1,4 @@
-*[[Relational functions]] select_with_attr_by_cond*
+*[[Selection functions]] select_with_attr_by_cond*
 
 ## syntax
 
