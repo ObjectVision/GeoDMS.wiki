@@ -35,6 +35,7 @@
   * [[Predicates|Predicates functions]]
   * [[Logical|Logical functions]]
   * [[Relational|Relational functions]]
+  * [[Selection|Selectional functions]]
   * [[Rescale|Rescale functions]]
   * [[Constant|Constant functions]]
   * [[Trigonometric|Trigonometric functions]]
