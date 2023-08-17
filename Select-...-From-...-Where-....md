@@ -26,7 +26,7 @@ unit&lt;uint32&gt; singleAttSelection := 
 
 In the example the [[select_with_attr_by_cond]] function is used to select elements from the DDL_Create/Apartment domain unit. The part _with_attr_ in the function name indicates all attributes from the first argument (DDL_Create/Apartment) become available for the selection domain. The condition is configured as second argument.
 
-Other [[selection functions|selection function]] can also be used.
+Other [[selection functions]] can also be used.
 
 ## multiple attributes selection
 
