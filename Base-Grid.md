@@ -8,11 +8,11 @@ one-dimensional subset domain (usually a uint32 [[domain unit]]). This basegrid 
 <pre>
 attribute&lt;bool&gt; IsAllocatable (GridDomain) := LandUseType == luEndogenous
 
-unit&lt;uint32&gt; FreeLandCells := Subset(IsAllocatable)
+unit&lt;uint32&gt; FreeLandCells := select_with_org_rel(IsAllocatable)
 {
-   attribute&lt;FreeLandCells&gt; permutation                   := rnd_permutation(0, rnd_FreeLandCells);
-   attribute&lt;GridDomain&gt;    nr_OrgEntity2 (FreeLandCells) := nr_OrgEntity[permutation];
-   attribute&lt;FreeLandCells&gt; BaseGrid      (GridDomain)    := invert(nr_OrgEntity2);
+   attribute&lt;FreeLandCells&gt; permutation                  := rnd_permutation(0, rnd_FreeLandCells);
+   attribute&lt;GridDomain&gt;    org_rel2     (FreeLandCells) := org_rel[permutation];
+   attribute&lt;FreeLandCells&gt; BaseGrid     (GridDomain)    := invert(org_rel2);
 }
 
 attribute&lt;dollar_ha>                     Residential  (FreeLandCells) 
