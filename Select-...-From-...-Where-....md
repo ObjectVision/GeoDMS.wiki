@@ -1,4 +1,6 @@
-The *Select ... From ... Where ...* [[DML]] statement is used to select records from a table/view that meet the condition defined in the Where Clause.
+*[[Relational model versus Semantic arrays]] DML*
+
+The *Select ... From ... Where ...* statement is used to select records from a table/view that meet the condition defined in the Where Clause.
 
 In the GeoDMS first a new [[domain unit]] needs to be configured with the e.g. the [[subset]] function, resulting in a [[subitem]] called Nr_OrgEntity with as [[values unit]] the [[index numbers]] of the original domain. This Nr_OrgEntity [[attribute]] can be used to get the data from the original  domain for the new subset domain, using the [[lookup]] function (see examples).
 
