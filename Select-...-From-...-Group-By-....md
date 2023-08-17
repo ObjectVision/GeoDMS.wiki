@@ -59,7 +59,7 @@ In the GeoDMS, the [[rlookup]] and [[unique]] functions do not support multiple 
 
 More complex Group By Statements in the GeoDMS are configured in multiple steps (see also Select From Where Order By). Use the following step order:
 
-1. Define the **WHERE** Clause with a [[subset]] function on the source domain.
+1. Define the **WHERE** Clause with a [[selection function|Selection-functions]] on the source domain.
 
 2. Define the **GROUP BY** relation / [[aggregation|Aggregation functions]] on the subset domain of step 1 towards the aggregated  domain (see above).
 
