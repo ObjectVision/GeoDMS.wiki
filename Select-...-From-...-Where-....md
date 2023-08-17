@@ -15,7 +15,8 @@ This statement can be applied on our [[Relational model versus Semantic arrays]]
 GeoDMS configuration (the Appartment domain unit is configured in a src container):
 
 <pre>
-unit&lt;uint32&gt; singleAttSelection := select_with_attr_by_cond(DDL_Create/Apartment, DDL_Create/Apartment/Town == 'BTown')
+unit&lt;uint32&gt; singleAttSelection := 
+   select_with_attr_by_cond(DDL_Create/Apartment, DDL_Create/Apartment/Town == 'BTown')
 </pre>
 
 The [[select_with_attr_by_cond]] function is advised to substantial selections, for small selections use the [[select_with_attr_by_org_rel]] function.
