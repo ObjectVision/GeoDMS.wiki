@@ -61,7 +61,7 @@ RegionContainer is a container with names partitionNames and values equal to the
 
 RegionRefs is defined as partitionNames\[partitioning\].
 
-In future versions of the GeoDMS the total_allocated sub-container could be removed or made optional, thus the usage of this part of the results is depreciated since they can easily be obtained by using reg_count explicitly.
+In future versions of the GeoDMS, the total_allocated sub-container could be removed or made optional, thus the usage of this part of the results is depreciated since they can easily be obtained by using reg_count explicitly.
 
 ## applies to
 
