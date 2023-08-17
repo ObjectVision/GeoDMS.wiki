@@ -2,7 +2,7 @@
 
 ## description
 
-Recollects attribute values of a selection back to an original set using the subset condition.
+Recollects attribute values of a selection back to an original set using the condition used for the selection.
 
 ## syntax
 
