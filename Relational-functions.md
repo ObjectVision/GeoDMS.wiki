@@ -25,7 +25,7 @@ Selection functions van be found on the separate page: [[Selection functions]].
 <!-- -->
 - [[collect_attr_by_org_rel]] - *collects a set of attributes to a new domain unit, using an org_rel attribute (lookup)*
 - [[collect_attr_by_cond]] - *collects a set of attributes to a new domain unit, using a condition*
-- [[recollect_by_cond]] -  *recollects attribute values of a subset back to an orininal set using the subset condition.*
+- [[recollect_by_cond]] -  *recollects attribute values of a selection back to an original set using the condition for the selection.*
 
 <!-- -->
 - [[unique]] - *configures a new unit, based on the unique values*
