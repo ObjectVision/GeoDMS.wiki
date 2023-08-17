@@ -11,7 +11,7 @@
 
 ## definition
 
-The discrete_alloc function is used to find the discrete allocation of land use to land units that maximizes total suitability under the constrains of minimum and maximum claims.
+The [[discrete_alloc|Function discrete alloc]] function is used to find the discrete allocation of land use to land units that maximizes total suitability under the constrains of minimum and maximum claims.
 
 ## arguments
 
