@@ -57,13 +57,13 @@ container source
 
 container Compacted
 {
-   unit&lt;uint32&gt; ADomain := Subset(FreeLand = True), label = "allocation domain";
+   unit&lt;uint32&gt; ADomain := select_with_org_rel(FreeLand = True), label = "allocation domain";
 
    unit&lt;uint32&gt; SuitabilityMaps := Adomain
    {
-      attribute&lt;EurM2&gt; Living  := Suitability/Living[ADomain/nr_orgEntity];
-      attribute&lt;EurM2&gt; Working := Suitability/Working[ADomain/nr_orgEntity];
-      attribute&lt;EurM2&gt; Nature  := Suitability/Nature[ADomain/nr_orgEntity];
+      attribute&lt;EurM2&gt; Living  := Suitability/Living[ADomain/org_rel];
+      attribute&lt;EurM2&gt; Working := Suitability/Working[ADomain/org_rel];
+      attribute&lt;EurM2&gt; Nature  := Suitability/Nature[ADomain/org_rel];
     }
 }
 </pre>
