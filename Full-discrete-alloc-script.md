@@ -133,9 +133,9 @@ container allocation
 
        container Compacted
        {
-          unit &lt;uint32&gt; ADomain := Subset(FreeLand = True), label = "allocation domain";
+          unit&lt;uint32&gt; ADomain := select_with_org_rel(FreeLand = True), label = "allocation domain";
  
-         attribute&lt;ADomain&gt; BaseGrid (DomainGrid) := invert(ADomain/nr_OrgEntity);
+         attribute&lt;ADomain&gt; BaseGrid (DomainGrid) := invert(ADomain/org_rel);
  
          container SuitabilityMaps
          {
