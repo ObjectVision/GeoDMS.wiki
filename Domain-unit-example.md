@@ -37,7 +37,7 @@ In this example the domain unit region is derived from the unique occurrences of
 
 We advice to use the [[unique]] function mainly to explore your dataset. If the set of entries of a domain is known, configure this set explicitly (example 1). This make the configuration less dependent on the occurrences of (all) values in your data and the indexing persistent.
 
-Except from the unique function, domain units are also often defined with the [[subset]], [[combine]] or [[union_unit]] functions.
+Except from the unique function, domain units are also often defined with the [[select_with_org_rel]], [[combine]] or [[union_unit]] functions.
 
 ### deriving the cardinality and order from a [[storage|data source]]
 
