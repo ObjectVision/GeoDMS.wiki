@@ -19,7 +19,7 @@ Functions express dependences between items. A function associates a single outp
     like [[exponent]] and [[logarithm]]
 -   **[[Predicates|Predicates functions]]**: to check conditions, like [[IsDefined]] of [[IsNull]].
 -   **[[Logical|Logical functions]]**: to provide basic comparisons, returning in boolean data items like [[iif]] or [[and]]
--   **[[Relational|Relational functions]]**: to relate data items of different domain units like [[lookup]] or [[rjoin]] or create new domain units like [[subset]] or [[unique]]
+-   **[[Relational|Relational functions]]**: to relate data items of different domain units like [[lookup]] or create new domain units like [[unique]]
 -   **[[Selection|Selection functions]]**: to create new domain units for selections of data from other domain units.
 -   **[[Rescale|Rescale functions]]**: to scale data items to new distributions
 -   **[[Constant|Constant functions]]**: to define constant values like [[pi]] or [[true]]
