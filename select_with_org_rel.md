@@ -1,4 +1,4 @@
-*[[Relational functions]] select_with_org_rel*
+*[[Selection functions]] select_with_org_rel*
 
 ## syntax
 
