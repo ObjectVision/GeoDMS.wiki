@@ -1,3 +1,5 @@
+*Relational model versus Semantic arrays [[DML]]*
+
 The *Select ... From ... Order By* [[DML]] statement is used to select one or more [[attributes|attribute]] from a table with an [Order By Clause](https://en.wikipedia.org/wiki/Order_by%7COrder) (sort criterium).
 
 ## single attribute ordering
