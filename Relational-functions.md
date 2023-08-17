@@ -1,4 +1,6 @@
-Relational [[functions|Operators and functions]] are used to relate [[data items|data item]] of different [[domain units|domain unit]] like [[lookup]] or [[rjoin]] or create new domain units like [[unique]]. Selection functions van be found on the separate page: [[Selection functions]].
+Relational [[functions|Operators and functions]] are used to relate [[data items|data item]] of different [[domain units|domain unit]] like [[lookup]] or [[rjoin]] or create new domain units like [[unique]]. 
+
+Selection functions van be found on the separate page: [[Selection functions]].
 
 - [[id]] - *index numbers*
 - [[mapping]] - *to map attributes between domain units*
