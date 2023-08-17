@@ -15,9 +15,9 @@ unit&lt;spoint&gt; griddomain
   attribute&lt;float32&gt; GridData;
 }
 
-unit&lt;uint32&gt; polydomain := subset(IsDefined(griddomain/GridData))
+unit&lt;uint32&gt; polydomain := select_with_org_rel(IsDefined(griddomain/GridData))
 {
-   attribute&lt;rdc&gt; point_rdc       := Nr_OrgEntity[rdc];
+   attribute&lt;rdc&gt; point_rdc       := org_rel[rdc];
    attribute&lt;rdc&gt; geometry (poly) := points2sequence(pointset/point, pointset/sequence, pointset/ordinal);
 
    unit&lt;uint32&gt; pointset := union_unit(.,.,.,.,.)
@@ -49,7 +49,7 @@ attribute&lt;rdc&gt;    point    := union_data(.
 </pre>
 ## explanation
 
-This example results in a set of square polygons for each grid cell with non missing data in the GridData [[attribute]]. The Subset with the isDefined
+This example results in a set of square polygons for each grid cell with non missing data in the GridData [[attribute]]. The selection with the isDefined
 functions results in a uint32 [[domain unit]] with entries for each defined cell. In this subset also other criteria can be used to make selections of the relevant set of grid cells.
 
 The configured pointset domain unit has 5 times the number of entries of the subset domain unit. This pointset domain is used to define for each polygon the topleft, bottomleft, bottomright, topright and again topleft coordinate. With the [[points2sequence]] function these points are converted to polygons.
