@@ -125,19 +125,19 @@ unit&lt;uint32&gt; impl := posList
       sequence2points(union_data(posListunit, f64_sequence));
 
    unit&lt;uint32&gt; p := 
-      subset(
+      select_with_org_rel(
                coordinates/ordinal 
              % posListunit/nrCoordPerPoint[coordinates/SequenceNr] == 0
             )
    {
-      attribute&lt;float64&gt;      x    := coordinates/point[nr_OrgEntity  ];
-      attribute&lt;float64&gt;      y    := coordinates/point[nr_OrgEntity+1];
+      attribute&lt;float64&gt;      x    := coordinates/point[org_rel];
+      attribute&lt;float64&gt;      y    := coordinates/point[org_rel + 1];
       attribute&lt;rdc_mm&gt;       p_mm := 
          point(Round(y * 1000.0), Round(x * 1000.0), rdc_mm);
       attribute&lt;posListunit&gt;  s    := 
-         coordinates/SequenceNr[nr_OrgEntity];
+         coordinates/SequenceNr[org_rel];
       attribute&lt;uint32&gt;       fo   := 
-           coordinates/ordinal[nr_OrgEntity]
+           coordinates/ordinal[org_rel]
          / posListunit/nrCoordPerPoint[s];
       attribute&lt;uint32&gt;       ro   := 
          pcount(s)[s]- fo - 1;
@@ -176,10 +176,10 @@ container impl
    {
       attribute&lt;uint32&gt; count2 := union_data(., count);
    }
-   unit&lt;uint32&gt; nonTrivialExterior := subset(ExtCopy/count2 &gt; 0)
+   unit&lt;uint32&gt; nonTrivialExterior := select_with_org_rel(ExtCopy/count2 &gt; 0)
    {
       attribute&lt;Exterior&gt; Exterior_rel := 
-         value(nr_OrgEntity, Exterior);
+         value(org_rel, Exterior);
       attribute&lt;rdc_mm&gt;   diff(poly)   := 
         ExtGeometry[Exterior_rel]- IntUnion/result[Exterior_rel];
       attribute&lt;rdc_mm&gt; result(poly,Exterior) := 
@@ -221,9 +221,9 @@ container impl
    unit&lt;uint32&gt; childCopy := range(child, 0, #child);
 
    unit&lt;uint32&gt; nonTrivialChild := 
-      subset((count != 1)[union_data(childCopy, parent_rel)])
+      select_with_org_rel((count != 1)[union_data(childCopy, parent_rel)])
    {
-      attribute&lt;child&gt; child_rel := value(nr_OrgEntity, child);
+      attribute&lt;child&gt; child_rel := value(org_rel, child);
       attribute&lt;rdc_mm&gt; union(poly,parent) := 
          partitioned_union_polygon(
               geometry[child_rel]
