@@ -23,7 +23,7 @@ A set of [[relational functions]] is available to configure new domain units, ba
 
 In [relational database](https://en.wikipedia.org/wiki/Relational_database) terms this relates to the concept of a view, but is not the same. In a  relational database, a view usually results in a collection of attributes, the definition of the view (number of elements and order) is implicitly derived from the query string resulting in the view.
 
-In the GeoDMS the resulting domain unit needs to be configured explicitly with a [[relational function|relational functions]] (for example with [[subset]] for a selection of data elements of an origin domain).
+In the GeoDMS the resulting domain unit needs to be configured explicitly with a [[relational function|relational functions]] or [[selection function|selection functions]] (for example with [[select_with_org_rel]] for a selection of data elements of an origin domain).
 
 Examples
 <pre>
