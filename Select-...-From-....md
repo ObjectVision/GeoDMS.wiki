@@ -1,6 +1,6 @@
 _Relational model versus Semantic arrays [[DML]]_
 
-The basic *Select ... From ...* [[DML]] statement is used to select one or more attributes from a table. Assume the following SQL Statement:
+The basic *Select ... From ...* statement is used to select one or more attributes from a table. Assume the following SQL Statement:
 
 **Select** Street, Number, Zipcode, Town **From** Appartment
 
