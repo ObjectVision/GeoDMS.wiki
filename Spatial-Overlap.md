@@ -78,10 +78,10 @@ container SpatialOverlap
          attribute&lt;m2&gt;       area               := area(intersect[point_rd], m2);
       }
 
-      unit&lt;uint32&gt; met_overlap_vector := Subset(overlap_vector/area &gt; 0[m2])
+      unit&lt;uint32&gt; met_overlap_vector := select_with_org_rel(overlap_vector/area &gt; 0[m2])
       {
-         attribute&lt;point_rd&gt; geometry (poly)  := value(overlap_vector/intersect[nr_OrgEntity], point_rd);
-         attribute&lt;m2&gt;       area             := overlap_vector/area[nr_OrgEntity];
+         attribute&lt;point_rd&gt; geometry (poly)  := value(overlap_vector/intersect[org_rel], point_rd);
+         attribute&lt;m2&gt;       area             := overlap_vector/area[org_rel];
       }
    }
 }
