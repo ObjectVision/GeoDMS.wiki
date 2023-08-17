@@ -1,3 +1,5 @@
+*Relational model versus Semantic arrays [[DML]]*
+
 Joins relate tables/views to combine data from multiple tables/views in a new view, based on a [JOIN condition](https://en.wikipedia.org/wiki/Join_(SQL)).
 
 A typical left join in our [[relation model|Relational model versus Semantic arrays]] would be to relate ZipCode information to Appartments. Therefor we first introduce a new table with ZipCode information:
