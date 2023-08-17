@@ -23,12 +23,12 @@ GeoDMS configuration (the Appartment domain unit is configured in a src containe
 <pre>
 attribute&lt;src/Appartment&gt; ZipOrderAtt (src/Appartment) := index(src/Appartment/ZipCode);
 
-unit&lt;uint32> ZipOrder := range(uint32, 0, #src/Appartment)
+unit&lt;uint32> ZipOrder := unique(ZipOrderAtt)
 {
-   attribute&lt;string&gt; Street  := union_data(., src/Appartment/Street[ZipOrderAtt]);
-   attribute&lt;uint32&gt; Number  := union_data(., src/Appartment/Number[ZipOrderAtt]);
-   attribute&lt;string&gt; ZipCode := union_data(., src/Appartment/ZipCode[ZipOrderAtt]);
-   attribute&lt;string&gt; Town    := union_data(., src/Appartment/Town[ZipOrderAtt]);
+   attribute&lt;string&gt; Street  := (src/Apartment/Street[ZipOrderAtt])[Values];
+   attribute&lt;uint32&gt; Number  := (src/Apartment/Number[ZipOrderAtt])[Values];
+   attribute&lt;string&gt; ZipCode := (src/Apartment/ZipCode[ZipOrderAtt])[Values];
+   attribute&lt;string&gt; Town    := (src/Apartment/Town[ZipOrderAtt])[Values];
 }
 </pre>
 
