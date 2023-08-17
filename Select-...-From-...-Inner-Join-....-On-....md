@@ -63,10 +63,10 @@ unit&lt;uint32> CartesianProduct := combine(src/Appartment,src/Building)
     );
 }
 
-unit&lt;uint32&gt; ResultDomain := subset(CartesianProduct/JoinCondition)
+unit&lt;uint32&gt; ResultDomain := select_with_org_rel(CartesianProduct/JoinCondition)
 {
-   attribute&lt;string&gt; AppartmentId := CartesianProduct/AppartmentId[nr_OrgEntity];
-   attribute&lt;string&gt; BuildingId   := CartesianProduct/BuildingId[nr_OrgEntity];
+   attribute&lt;string&gt; AppartmentId := CartesianProduct/AppartmentId[org_rel];
+   attribute&lt;string&gt; BuildingId   := CartesianProduct/BuildingId[org_rel];
    attribute&lt;string&gt; Street       := rjoin(AppartmentId, src/Appartment/id, src/Appartment/Street);
    attribute&lt;uint32&gt; Number       := rjoin(AppartmentId, src/Appartment/id, src/Appartment/Number);
    attribute&lt;string&gt; ZipCode      := rjoin(AppartmentId, src/Appartment/id, src/Appartment/ZipCode);
