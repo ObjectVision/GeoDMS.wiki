@@ -90,10 +90,10 @@ template Simplify
            
            attribute&lt;float32&gt;         det      := Px*Qy - Py*Qx;
            
-           unit&lt;uint32&gt; Convex_hull_points := subset(det &lt;= 0f && (point != rjoin(prev_id, id(.), point)))
+           unit&lt;uint32&gt; Convex_hull_points := select_with_org_rel(det &lt;= 0f && (point != rjoin(prev_id, id(.), point)))
            {
-              attribute&lt;geometries/rdc&gt; point       := ../point[nr_OrgEntity];
-              attribute&lt;uint32&gt;         SequenceNr  := ../SequenceNr[nr_OrgEntity];
+              attribute&lt;geometries/rdc&gt; point       := ../point[org_rel];
+              attribute&lt;uint32&gt;         SequenceNr  := ../SequenceNr[org_rel];
            }
       }
    }
