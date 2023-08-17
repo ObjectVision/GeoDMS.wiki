@@ -52,10 +52,12 @@ template Simplify
    {
       unit &lt;uint32&gt; domain_with_endpoints := union_unit(iter_domain, LastIter/NextValue)
       {
-         attribute&lt;geometries/rdc&gt; point      := union_data(., LastIter/NextValue/point, first(LastIter/NextValue/point, LastIter/NextValue/SequenceNr));
+         attribute&lt;geometries/rdc&gt; point := 
+            union_data(., LastIter/NextValue/point, first(LastIter/NextValue/point, LastIter/NextValue/SequenceNr));
          attribute&lt;uint32&gt;         SequenceNr := union_data(., LastIter/NextValue/SequenceNr, ID(Iteratie_domain));
-       }
-      attribute&lt;geometries/rdc&gt; convex_hull (iter_domain, poly) := points2sequence(domain_with_endpoints /point, domain_with_endpoints /SequenceNr);
+      }
+      attribute&lt;geometries/rdc&gt; convex_hull (iter_domain, poly) := 
+         points2sequence(domain_with_endpoints /point, domain_with_endpoints /SequenceNr);
     }
    
   template MakeConvexHullT
@@ -90,7 +92,8 @@ template Simplify
            
            attribute&lt;float32&gt;         det      := Px*Qy - Py*Qx;
            
-           unit&lt;uint32&gt; Convex_hull_points := select_with_org_rel(det &lt;= 0f && (point != rjoin(prev_id, id(.), point)))
+           unit&lt;uint32&gt; Convex_hull_points := 
+              select_with_org_rel(det &lt;= 0f && (point != rjoin(prev_id, id(.), point)))
            {
               attribute&lt;geometries/rdc&gt; point       := ../point[org_rel];
               attribute&lt;uint32&gt;         SequenceNr  := ../SequenceNr[org_rel];
