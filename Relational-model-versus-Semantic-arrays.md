@@ -8,7 +8,7 @@ All examples in this chapters are also visible in a complete configuration examp
 
 ## download
 
--   [configuration/data](https://www.geodms.nl/downloads/GeoDMS_Academy/geodms_academy_relationalmodel_20190813.zip)
+-   [configuration/data](https://www.geodms.nl/downloads/GeoDMS_Academy/geodms_academy_relationalmodel_20230817.zip)
 
 ## example
 
