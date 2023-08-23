@@ -48,31 +48,24 @@ Download the Intel® oneAPI Base Toolkit [here](https://www.intel.com/content/ww
 From setup select the latest Integrated Performance Primitives (IPP) library. Open the Microsoft Visual Studio (2022) project file located in
 /geo/dll/GeoDLL.vcxproj and set the IPP paths on lines 49, 55 and 59.
 
-#### GeoDMSGui (experimental)
+#### GeoDMSGui
 
-Additional to the above dependencies, for building the imGui based new GeoDmsGUI executable (still under development):
-
-<pre>
-vcpkg install imgui[docking-experimental] glfw3 opengl stb glew --triplet x64-windows
-</pre>
+Install Qt version 6.5.1 or later.
 
 ## building the GeoDMS DLLs
 
-Open the solution file "geodms/trunk/all15.sln" in Microsoft Visual Studio (2022). You see that GeoDMS consists of various projects from
+Open the solution file "geodms/trunk/all22.sln" in Microsoft Visual Studio (2022). You see that GeoDMS consists of various projects from
 which we will create .dll files. There are four build configurations: a Release and Debug version in both x64 and Win32. Use ctrl-shift-b to
 build the whole solution, or alternatively follow these steps as roadmap to build GeoDmsRun.exe:
 
-1.  Build: Rtc (Runtime Core Library)
-2.  Build: Sym (configuration syntax parser and producer of an internal representation of a model and its calculation rules.)
-3.  Build: Tic (Tree Item Classes, Data Items and Units and related services.)
-4.  Build: Stx (configuration syntax parser and producer of an internal representation of a model and its calculation rules.)
-5.  Build: StgImpl (Storage Implementations, including native .shp and .dbf management, the TIFF lib, and ODBC connection management.)
-6.  Build: Stg (Storage Managers, providing a generic interface to StgImpl and GDAL)
-7.  Build: Clc1 (implementation of common operators)
-8.  Build: Stg2 (Storage Managers, providing a generic interface to StgImpl and GDAL2)
-9.  Build: Clc2 (implementation of common operators)
-10. Build: Geo (implementation of geometric and network operators, such as Dijkstra functions, raster convolution, polygon and arc operations)
-11. Build: Shv (Viewer Components (TableViewer, MapViewer) and related Carets, and Graphic Components.)
-12. And finally build: GeoDmsRun
+1. Rtc (Runtime Core Library)
+2. Sym (configuration syntax parser and producer of an internal representation of a model and its calculation rules.)
+3. Tic (Tree Item Classes, Data Items and Units and related services.)
+4. Stx (configuration syntax parser and producer of an internal representation of a model and its calculation rules.)
+5. Stg (Storage Managers, providing a generic interface to GDAL, Proj, and native Storage Implementations including .shp and .dbf the TIFF lib, and ODBC connections.)
+6. Clc (implementation of common operators)
+7. Geo (implementation of geometric and network operators, such as Dijkstra functions, raster convolution, polygon and arc operations)
+8. Shv (Viewer Components (TableViewer, MapViewer) and related Carets, and Graphic Components.)
+9. And finally: GeoDmsRun.exe, and GeoDmsGuiQt.exe
 
-All build products will be placed in the geodms/trunk/bin folder depending on the chosen build configuration, for instance the "GeoDmsRun.exe" file may reside in the: geodms/trunk/bin/Release/x64 folder.
+All build products will be placed in the bin folder depending on the chosen build configuration, for instance the "GeoDmsRun.exe" file may reside in the: geodms/bin/Release/x64 folder.
