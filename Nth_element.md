@@ -2,7 +2,7 @@
 
 ## description
 
-This operator finds the value of ranked attribute *a*, where the target *n* is reached.
+This operator finds the value of ranked attribute *a*, where the target *n* is reached, which can be done in partition.
 
 ## syntax
 
@@ -15,11 +15,6 @@ This operator finds the value of ranked attribute *a*, where the target *n* is r
 - nth_element(*a*, *n*, *relation*) results in an [[attribute]] with the **nth elements of the ascending sorted attribute** *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
 
 ## applies to
-
-- attribute *rank* with Numeric [[value type]] [[data item]] 
-- attribute *targetweight* with float32 or float64 value type
-- attribute *weight* with float32 or float64 value type
-- *relation* with value type of the group CanBeDomainUnit
 
 - attribute *a* with numeric (uint2, uint4 or bool [[value type]])
 - attribute *n* with uint32 value type
