@@ -24,7 +24,7 @@ This operator finds the value of a *ranked* attribute, where the *target* is rea
 
 1.  The values unit of the resulting [[data item]] should match with regard to value type and [[metric]] with  the values unit of attribute *rank*
 2.  The domain of [[argument]] *rank* and *relation* must match,
-3.  The domain of argument *target* must be the same as the resulting domain or *target* must be a parameter.
+3.  # The domain of argument *target* must be the same as the resulting domain or *target* must be a parameter.
 
 ## since version
 
