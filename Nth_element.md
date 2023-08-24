@@ -12,15 +12,20 @@
 
 ## applies to
 
-- attribute *a* with Numeric, uint2, uint4 or bool [[value type]]
-- data item *n* with uint32 value type
+- attribute *rank* with Numeric [[value type]] [[data item]] 
+- attribute *targetweight* with float32 or float64 value type
+- attribute *weight* with float32 or float64 value type
+- *relation* with value type of the group CanBeDomainUnit
+
+- attribute *a* with numeric (uint2, uint4 or bool [[value type]])
+- attribute *n* with uint32 value type
 - *relation* with [[value type]] of the group CanBeDomainUnit
 
 ## conditions
 
 1.  The values unit of the resulting [[data item]] should match with regard to value type and [[metric]] with  the values unit of attribute *a*
 2.  The domain of [[argument]] *a* and *relation* must match,
-3.  The domain of argument *n* must be the same as the result domain or *n* must be a parameter.
+3.  The domain of argument *n* must be the same as the resulting domain or *n* must be a parameter.
 
 ## since version
 
@@ -28,15 +33,15 @@
 
 ## example
 
-<pre>
-1. parameter&lt;uint32&gt;  nth_elementNrInh                := <B>nth_element(</B>City/NrInhabitants, 2<B>)</B>; result = 300
-2. attribute&lt;float32&gt; nth_elementNrInhRegion (Region) := 
+```
+1. parameter<uint32>  nth_elementNrInh                := <B>nth_element(</B>City/NrInhabitants, 2<B>)</B>; result = 300
+2. attribute<float32> nth_elementNrInhRegion (Region) := 
      <B>nth_element(</B>
           City/NrInhabitants
         , 0
         , City/Region_rel
      <B>)</B>;
-</pre>
+```
 
 | City/NrInhabitants | City/Region_rel |
 |-------------------:|----------------:|
