@@ -14,3 +14,31 @@ The following examples show how to read and process this type of data to use it 
 
 -   [[Polygon features from XML GML files]] (BAG panden)
 -   [[Point features from XML GML files]] (BAG verblijfsobjecten)
+
+Data can be read from a gml file, but it is important to configure the [[feature type]] explicitly. 
+
+An example like:
+<pre>
+unit&lt;uint32&gt; poly_gml
+:  StorageName     = "%projDir%/data/inspire-pv-ps.nlps-nnn.gml"
+,  StorageType     = "gdal.vect"
+,  StorageReadOnly = "True"
+{
+}
+<pre>
+
+will result in a geometry as well know text, but not as [[polygon]] data.
+
+Configure such a file as follows:
+
+<pre>
+unit&lt;uint32&gt; poly_gml
+:  StorageName     = "%projDir%/data/inspire-pv-ps.nlps-nnn.gml"
+,  StorageType     = "gdal.vect"
+,  StorageReadOnly = "True"
+{
+     attribute&lt;fpoint&gt; geometry (poly);
+}
+<pre>
+
+where you can replace fpoint by the [[unit for the coordinate system]] used.
