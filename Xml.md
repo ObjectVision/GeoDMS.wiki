@@ -15,7 +15,7 @@ The following examples show how to read and process this type of data to use it 
 -   [[Polygon features from XML GML files]] (BAG panden)
 -   [[Point features from XML GML files]] (BAG verblijfsobjecten)
 
-Data can be read from a gml file, but it is important to configure the [[feature type]] explicitly. 
+Data can be read from a gml file, but it is important to configure the [[compoistion type]] explicitly. 
 
 An example like:
 <pre>
