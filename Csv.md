@@ -19,8 +19,10 @@ The following example shows how to read a .csv file with the [[gdal.vect]] [[Sto
 <pre>
 unit&lt;uint32&gt; pc6
 :  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
-,  <B>StorageType     = "gdal.vect"</B>;
-,  StorageReadOnly = "True";
+,  <B>StorageType     = "gdal.vect"</B>
+,  StorageReadOnly = "True"
+{
+}
 </pre>
 
 All [[attributes|attribute]] from the csv files are read. The name is default derived from the first (header) row, the default [[value type]] for all
