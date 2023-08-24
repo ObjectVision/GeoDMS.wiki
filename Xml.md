@@ -41,4 +41,4 @@ unit&lt;uint32&gt; poly_gml
 }
 </pre>
 
-where you can replace fpoint by the [[https://github.com/ObjectVision/GeoDMS/wiki/Xml| unit for the coordinate system]] used.
+where you can replace fpoint by the [[How-to-configure-a-coordinate-system|unit for the coordinate system]] used.
