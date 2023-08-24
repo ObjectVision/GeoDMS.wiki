@@ -1,5 +1,9 @@
 *[[Aggregation functions]] nth_element*
 
+## description
+
+This operator finds the value of ranked attribute *a*, where the target *n* is reached.
+
 ## syntax
 
 - nth_element(*a*, *n*)
