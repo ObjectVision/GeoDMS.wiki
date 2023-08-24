@@ -106,9 +106,9 @@ CalcCache</sup></td>
 </tbody>
 </table>
 
-Documentation files are often placed in a doc folder of the project folder. There is no placeholder for this folder and can be referred at by 'doc'.
+Documentation files are often placed in a doc folder of the project folder. There is no placeholder for this folder and can be referred to by 'doc'.
 
-When a configuration is opened, the GeoDMS considers the folder that containing the root configuration file as currentDir. The physical paths for the other logical folders in the configuration are derived from this path but can be overruled by entries in the ConfigSettings container. Since the must be known before the configuration is opened and the , , and must be known before any calculation starts (including derivation of ConfigSettings values), these placeholders are only overridable in the [[config.ini]] file.
+When a configuration is opened, the GeoDMS considers the folder that contains the root configuration file as currentDir. The physical paths for the other logical folders in the configuration are derived from this path but can be overruled by entries in the ConfigSettings container. 
 
 There are also other placeholders that refer to other parts of the execution environment and sometimes based on the context of usage:
 
