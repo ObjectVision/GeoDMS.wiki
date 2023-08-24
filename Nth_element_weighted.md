@@ -12,7 +12,8 @@
 
 ## applies to
 
-- attribute *rank* with Numeric [[value type]] [[data item]] *targetweight* with float32 or float64 value type
+- attribute *rank* with Numeric [[value type]] [[data item]] 
+- attribute *targetweight* with float32 or float64 value type
 - attribute *weight* with float32 or float64 value type
 - *relation* with value type of the group CanBeDomainUnit
 
