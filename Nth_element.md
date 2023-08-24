@@ -65,13 +65,7 @@ This operator returns the value of the *n*th element of ranked attribute *a*, wh
 
 *domain Region, nr of rows = 5*
 
-```
-attribute<uint32>  Afkapgrens (AllocRegion) :=  nth_element(
-						     Suitablity/result                // rank
-						   , Claims/claim_nieuw_bos[uint32]   // target
-						   , AllocRegion/per_rdc_25m          // relation
-						);
-```
+
 
 
 ## see also
