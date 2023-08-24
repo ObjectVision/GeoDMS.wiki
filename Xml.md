@@ -15,7 +15,7 @@ The following examples show how to read and process this type of data to use it 
 -   [[Polygon features from XML GML files]] (BAG panden)
 -   [[Point features from XML GML files]] (BAG verblijfsobjecten)
 
-Data can be read from a gml file, but it is important to configure the [[composition|composition type]] explicitly. 
+Data can be read from a gml file, but it is important to configure the [[composition type|composition]] explicitly. 
 
 An example like:
 <pre>
@@ -41,4 +41,4 @@ unit&lt;uint32&gt; poly_gml
 }
 </pre>
 
-where you can replace fpoint by the [[How-to-configure-a-coordinate-system|unit for the coordinate system]] used.
+where you can replace fpoint by the [[unit for the coordinate system|How-to-configure-a-coordinate-system]] used.
