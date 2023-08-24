@@ -11,7 +11,7 @@ This operator finds the value of a *ranked* attribute, where the *target* is rea
 
 ## definition
 
-- nth_element(*rank*, *n*) results in a [[parameter|parameter]] with the **nth element of the ascending sorted attribute** *rank*.
+- nth_element(*rank*, *target*) results in a [[parameter|parameter]] with the **nth element of the ascending sorted attribute** *rank*.
 - nth_element(*rank*, *target*, *relation*) results in an [[attribute]] with the **nth elements of the ascending sorted attribute** *rank*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
 
 ## applies to
