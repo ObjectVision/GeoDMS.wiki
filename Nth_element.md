@@ -33,13 +33,13 @@ This operator finds the value of ranked attribute *a*, where the target *n* is r
 ## example
 
 ```
-1. parameter<uint32>  nth_elementNrInh                := <B>nth_element(</B>City/NrInhabitants, 2<B>)</B>; result = 300
+1. parameter<uint32>  nth_elementNrInh                := nth_element(City/NrInhabitants, 2); result = 300
 2. attribute<float32> nth_elementNrInhRegion (Region) := 
-     <B>nth_element(</B>
+     nth_element(
           City/NrInhabitants
         , 0
         , City/Region_rel
-     <B>)</B>;
+     );
 ```
 
 | City/NrInhabitants | City/Region_rel |
