@@ -25,7 +25,7 @@ unit&lt;uint32&gt; poly_gml
 ,  StorageReadOnly = "True"
 {
 }
-<pre>
+</pre>
 
 will result in a geometry as well know text, but not as [[polygon]] data.
 
@@ -39,6 +39,6 @@ unit&lt;uint32&gt; poly_gml
 {
      attribute&lt;fpoint&gt; geometry (poly);
 }
-<pre>
+</pre>
 
 where you can replace fpoint by the [[unit for the coordinate system]] used.
