@@ -65,6 +65,15 @@ This operator finds the value of ranked attribute *a*, where the target *n* is r
 
 *domain Region, nr of rows = 5*
 
+```
+attribute<uint32>  Afkapgrens (AllocRegion) :=  nth_element(
+						     Suitablity/result                // rank
+						   , Claims/claim_nieuw_bos[uint32]   // target
+						   , AllocRegion/per_rdc_25m          // relation
+						);
+```
+
+
 ## see also
 
 - [[nth_element_weighted]]
