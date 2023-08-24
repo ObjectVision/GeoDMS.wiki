@@ -2,29 +2,29 @@
 
 ## description
 
-This operator finds the value of a *ranked* attribute, where the *target* is reached, which can be done in partition.
+This operator returns the value of the *n*th element of ranked attribute *a*, which can be done in partition.
 
 ## syntax
 
-- nth_element(*rank*, *target*)
-- nth_element(*rank*, *target*, *relation*)
+- nth_element(*a*, *n*)
+- nth_element(*a*, *n*, *relation*)
 
 ## definition
 
-- nth_element(*rank*, *target*) results in a [[parameter|parameter]] with the **nth element of the ascending sorted attribute** *rank*.
-- nth_element(*rank*, *target*, *relation*) results in an [[attribute]] with the **nth elements of the ascending sorted attribute** *rank*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
+- nth_element(*a*, *n*) results in a [[parameter|parameter]] with the **nth element of the ascending sorted attribute** *a*.
+- nth_element(*a*, *n*, *relation*) results in an [[attribute]] with the **nth elements of the ascending sorted attribute** *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
 
 ## applies to
 
-- attribute *rank* with numeric (uint2, uint4, uint8, uint32 or bool [[value type]])
-- attribute *target* with uint32 value type
+- attribute *a* with numeric (uint2, uint4, uint8, uint32 or bool [[value type]])
+- attribute *n* with uint32 value type
 - *relation* with [[value type]] of the group CanBeDomainUnit
 
 ## conditions
 
-1.  The values unit of the resulting [[data item]] should match with regard to value type and [[metric]] with  the values unit of attribute *rank*
-2.  The domain of [[argument]] *rank* and *relation* must match,
-3.  # The domain of argument *target* must be the same as the resulting domain or *target* must be a parameter.
+1.  The values unit of the resulting [[data item]] should match with regard to value type and [[metric]] with  the values unit of attribute *a*
+2.  The domain of [[argument]] *a* and *relation* must match,
+3.  The domain of argument *n* must be the same as the resulting domain or *n* must be a parameter.
 
 ## since version
 
