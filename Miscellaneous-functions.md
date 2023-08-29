@@ -33,4 +33,4 @@ Miscellaneous [[functions|Operators and functions]] are functions not categorize
 - [[GeoDmsBuildConfig]] - *parameter indicating if the running GeoDMS executable is a Release or Debug version*
 - [[GeoDmsPlatform]] - *parameter indicating if the running GeoDMS executable is a Win32 or X64 version*
 
-- [[Fence]] - * *
+- [[FenceContainer]] - * *
