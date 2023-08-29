@@ -1,9 +1,5 @@
 *[[Miscellaneous functions]] FenceContainer*
 
-## description
-
-FenceContainer calculates all subitems in a specified container and posts a prescribed message in the EventLog when finished. 
-
 ## syntax
 
 - FenceContainer(container, string message)
@@ -11,6 +7,10 @@ FenceContainer calculates all subitems in a specified container and posts a pres
 ## definition
 
 FenceContainer calculates all subitems in a specified container and posts a prescribed message in the EventLog when finished. 
+
+## description
+
+
 
 ## example
 
