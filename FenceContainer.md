@@ -15,5 +15,5 @@ FenceContainer calculates all subitems in a specified container and posts a pres
 ## example
 
 ```
-container Fence := FenceContainer(StateNaAlloc, 'StateNaAlloc finished calculating');
+container Results := FenceContainer(Results0, 'Results '+Context/ThisIterName+' finished calculating');
 ```
