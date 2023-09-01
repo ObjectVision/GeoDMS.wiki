@@ -34,3 +34,4 @@ attribute&lt;fpoint&gt; geometry_simplified (polygon, district) := <B>bg_si
 
 ## see also:
 - [[bg_simplify_polygon]]
+- [[bg_simplify_multi_polygon]]
