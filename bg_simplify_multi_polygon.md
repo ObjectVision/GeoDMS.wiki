@@ -34,4 +34,5 @@ attribute&lt;fpoint&gt; geometry_simplified (polygon, city) := <B>bg_simpli
 </pre>
 
 ## see also:
+- [[bg_simplify_polygon]]
 - [[bg_simplify_linestring]]
