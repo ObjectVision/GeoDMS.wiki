@@ -15,8 +15,8 @@ centroid_or_mid(*polygon_data_item*) results in a [[point]] [[data item]] with
 
 ## description
 
-The centroid_or_mid function results in the centroid if it is located within the polygon or else in the mid of the polygon.
-This means the result of the centroid_or_mid is always located within the polygon.
+The centroid_or_mid function results in the centroid if it is located within the polygon or else in the [[mid]] of the polygon.
+This means the result of the centroid_or_mid is always located within the polygon, or at its border such that [[point_in_polygon]] would return true.
 
 In the image above the centroid is not located within the polygon. The centroid_or_mid function will still result in a point within the polygon.
 
