@@ -32,6 +32,10 @@ attribute&lt;point_rd&gt; centroid (district) := <B>centroid(</B>district/ge
 
 *domain district, nr of rows = 3*
 
+#implementation details
+see code from: https://github.com/ObjectVision/GeoDMS/blob/v13/rtc/dll/src/geo/Centroid.h
+![image](https://github.com/ObjectVision/GeoDMS/assets/2284361/1a45e0c4-8ab6-4eae-9b5b-92d2f9cd5c2e)
+
 ## see also
 
 - [[centroid_or_mid]]
