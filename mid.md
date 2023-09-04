@@ -12,7 +12,7 @@ mid(*polygon_data_item*) results in a [[point]] [[data item]] with the **middle*
 
 ## description
 
-The middle of a [[polygon]] is determined by selecting a horizontal scan-line that separates 50% of the area of that polygon above and below that scan-lin, and on that scan-line, the 50% percentile of a set of evenly distributed points on that scan-line that are within that polygon.
+The middle of a [[polygon]] is determined by selecting a horizontal scan-line that separates 50% of the area of that polygon above and below that scan-line, and on that scan-line, the 50% percentile of a set of evenly distributed points on that scan-line that are within that polygon.
 
 The middle of a polygon is unspecified when the polygon has multiple disconnected parts, especially when the scan line doesn't intersect with any part.
 
