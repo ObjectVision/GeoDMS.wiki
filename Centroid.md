@@ -12,7 +12,7 @@ centroid(*polygon_data_item*) results in a [[point]] [[data item]] with the **ce
 
 ## description
 
-The centroid of a [[polygon]] does not have to be located within the polygon. Use the [[centroid_or_mid]] function to find a point always located within the polygon.
+The [centroid](https://en.wikipedia.org/wiki/Centroid) of a [[polygon]] does not have to be located within the polygon. Use the [[centroid_or_mid]] function to find a point always located within the polygon.
 
 ## applies to
 
