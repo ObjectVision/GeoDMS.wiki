@@ -12,5 +12,5 @@ example).
 ## example
 <pre>
 parameter&lt;periods&gt; nrPeriods  := 4;
-parameter&lt;string&gt;  RegionName : descr = "Europe";
+parameter&lt;string&gt;  RegionName := "Europe";
 </pre>
