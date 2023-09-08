@@ -93,11 +93,11 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
 
 Calculated products (at least one should be specified):
 
-- the optional $D_i$, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named $D_i$, defined as $D_i:= \\sum\\limits_{j} w_j \\cdot t_{ij}$.
-- the optional $M_{ix}$, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named $M_{ix}$, defined as $M_{ix} := v_i \\cdot\\ D_i^\\alpha = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$. Note that when $D_i = 0$, $D_i^α$ and $M_{ix}$ are assumed to be zero, even if $α = 0$, in order to respect the fact that if there is no demand potential at all, it cannot be raised to a set demand whatever the elasticity.
-- the optional $C_j$, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named $C_j$, defined as $C_j := \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$.
-- the optional $M_{xj}$, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named **M_xj**, $M_{xj}$, defined as $M_{xj}:= w_j \\cdot C_j = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$.
-- the optional **Link_flow**, indicates the production of a traffic flow network assignment, a subitem <B>Link → Mass</B>, a Mass attribute of Link, named **Link_flow**, aka LF_l, defined as **$LF_l := \\sum\\limits_{l \\in i \\rightarrow j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$**.
+- the optional $D_i$, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named D_i, defined as $D_i:= \\sum\\limits_{j} w_j \\cdot t_{ij}$.
+- the optional $M_{ix}$, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named M_ix, defined as $M_{ix} := v_i \\cdot\\ D_i^\\alpha = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$. Note that when $D_i = 0$, $D_i^α$ and $M_{ix}$ are assumed to be zero, even if $α = 0$, in order to respect the fact that if there is no demand potential at all, it cannot be raised to a set demand whatever the elasticity.
+- the optional $C_j$, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named C_j, defined as $C_j := \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$.
+- the optional $M_{xj}$, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named M_xj, defined as $M_{xj}:= w_j \\cdot C_j = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$.
+- the optional **Link_flow**, indicates the production of a traffic flow network assignment, a subitem <B>Link → Mass</B>, a Mass attribute of Link, named **Link_flow**, defined as **$LF_l := \\sum\\limits_{l \\in i \\rightarrow j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$**.
 
 </details>
 
@@ -113,13 +113,13 @@ in which:
 - $v_i$ = trip generation weight per origin
 - $w_j$ = trip distribution weight per destination
 - $t_{ij} = d_{ij}^{-y}$
-- $d_{ij}$ = distance or traveltime from i to j
+- $d_{ij}$ = distance or travel time from i to j
 - $y$ = distance decay factor
-- $D_i:= \\sum\\limits_{j} w_j \\cdot t_{ij}$ 
-- $M_{ix} := v_i \\cdot\\ D_i^\\alpha = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$
-- $C_j$
-- $M_{xj}:= w_j \\cdot C_j = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$
-- $LF_l := \\sum\\limits_{l \\in i \\rightarrow j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$
+- $D_i = \\sum\\limits_{j} w_j \\cdot t_{ij}$ 
+- $M_{ix} = v_i \\cdot\\ D_i^α = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$
+- $C_j$ = 
+- $M_{xj} = w_j \\cdot C_j = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$
+- $LF_l = \\sum\\limits_{l \\in i \\rightarrow j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$ = link flow
 
 </details>
 
