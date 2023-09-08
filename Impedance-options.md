@@ -79,17 +79,17 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
 - the optional **DstZone_min** indicates an additional argument: **DstZone → Impedance2** which can also be a single value, indicating a minimum (alternative) impedance to be used for each origin to a void infinite auto interaction potential for each destination. The default value is 0.
 - the obligatory **v_i** indicates an additional argument: **OrgZone → Mass** which can also be a single value, indicating a trip generation weight per origin, aka *v*<sub>*i*</sub>. The value type should match the value type of the impedance.
 - the obligatory **w_j** indicates an additional argument: **DstZone → Mass** which can also be a single value, indicating a trip distribution weight per destination, aka *w*<sub>*j*</sub>.  The value type should match the value type of the impedance.
-- the optional **dist_decay** indicates an additional argument *γ* : Float32 that indicates the rate of distance decay. The used interaction potential <B>*t*<sub>*ij*</sub></B> is calculated as <B>*t*<sub>*ij*</sub> := *d*<sub>*ij*</sub><sup>−*γ*</sup></B>.
+- the optional **dist_decay** indicates an additional argument *γ* : Float64 that indicates the rate of distance decay. The used interaction potential <B>*t*<sub>*ij*</sub></B> is calculated as <B>*t*<sub>*ij*</sub> := *d*<sub>*ij*</sub><sup>−*γ*</sup></B>.
     - <B>*γ* = 1.0</B> thus indicates <B>*t*<sub>*ij*</sub> = 1/*d*<sub>*ij*</sub></B>
     - If no route exists from *i* to *j* (which can be visible in the results when no filtering was applied), <B>*t*<sub>*ij*</sub></B> is set to 0.
     - <B>*γ* = 0.0</B> indicates <B>*t*<sub>*ij*</sub> = 1</B>, even when <B>*d*<sub>*ij*</sub> ≤ 0</B>, except when no route exists. 
     - <B>*γ* = − 1.0</B> indicates <B>*t*<sub>*ij*</sub> = *d*<sub>*ij*</sub></B>
     - when <B>*d*<sub>*ij*</sub> ≤ 0</B> and <B>*γ* ≠ 0.0, *t*<sub>*ij*</sub></B> is set to zero, to avoid incorporating infinite potentials when no minimum impedances nor departure or arrival impedances were specified. Auto-interaction is then excluded but included when <B>*γ* = 0.0</B>.
 
-- the optional **dist_logit(alpha,beta,gamma)** indicates three additional arguments that can be used to alternatively define <B>*t*<sub>*ij*</sub></B> as a log-logistic distance decay function of <B>*d*<sub>*ij*</sub>: *t*<sub>*ij*</sub> := (1+*exp*(*α*+*β*⋅ln(*d*<sub>*ij*</sub>)+*γ*⋅*d*<sub>*ij*</sub>))<sup>−1</sup> = (1+*exp*(*α*)⋅*d*<sub>*ij*</sub><sup>*β*</sup>⋅*exp*(*d*<sub>*ij*</sub>)<sup>*γ*</sup>)<sup>−1</sup></B>.
+- the optional **dist_logit(alpha,beta,gamma)** indicates three additional arguments that can be used to alternatively define <B>*t*<sub>*ij*</sub></B> as a log-logistic distance decay function of <B>*d*<sub>*ij*</sub>: *t*<sub>*ij*</sub> := (1+*exp*(*α*+*β*⋅ln(*d*<sub>*ij*</sub>)+*γ*⋅*d*<sub>*ij*</sub>))<sup>−1</sup> = (1+*exp*(*α*)⋅*d*<sub>*ij*</sub><sup>*β*</sup>⋅*exp*(*d*<sub>*ij*</sub>)<sup>*γ*</sup>)<sup>−1</sup></B>. The value type of all parameters should be float64.
     - note that either **dist_decay** or **dist_logit(alpha,beta,gamma)** must be specified in an interaction section.
 
-- the optional **OrgZone_alpha** indicates an additional argument: **OrgZone −  > Float32** which can also be a single value, indicating the elasticity of the origin's supply for the number of demand alternatives. ***α* = 1.0** indicates an elastic model; ***α* = 0.0** indicates a push model with fixed supply *v*<sub>*i*</sub> per origin. The default value is 0.
+- the optional **OrgZone_alpha** indicates an additional argument: **OrgZone −  > Float64** which can also be a single value, indicating the elasticity of the origin's supply for the number of demand alternatives. ***α* = 1.0** indicates an elastic model; ***α* = 0.0** indicates a push model with fixed supply *v*<sub>*i*</sub> per origin. The default value is 0.
 
 Calculated products (at least one should be specified):
 
