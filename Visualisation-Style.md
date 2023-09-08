@@ -46,7 +46,7 @@ For each data_item or it's domain unit visualisation styles can be configured, o
 If a visualisation style is configured as subitem of a Geographic domain unit, the style will be applied for the all data items of the same domain unit. Example:
 
 <pre>
-attribute&lt;point_rd&gt; lokatie := point(PresYCoord, PresXCoord, point_rd)
+attribute&lt;point_rd&gt; locatie := point(PresYCoord, PresXCoord, point_rd)
 {
   parameter&lt;uint32&gt;  SymbolColor := rgb(255,0,0), DialogType = "SymbolColor"
   parameter&lt;float32&gt; SymbolSize  := float32(8),   DialogType = "SymbolSize";
