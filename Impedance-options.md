@@ -105,15 +105,15 @@ Calculated products (at least one should be specified):
 
 This describes the theory of a free or origin-constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus $β_j = 1.0$; no constraint on the destination side).
 
-- $I_{ij} = (v_i \\cdot w_j \\cdot t_{ij}) / D_i$
+- $M_{ij} = (v_i \\cdot w_j \\cdot t_{ij}) / D_i^{α-1}$
 
 in which:
 
-- $I_{ij}$ = Potential interaction between i and j
+- $M_{ij}$ = potential interaction between i and j
 - $v_i$ = trip generation weight per origin
 - $w_j$ = trip distribution weight per destination
-- $t_{ij} = d_{ij}^{-y}$
-- $d_{ij}$ = distance or travel time from i to j
+- $t_{ij} = d_{ij}^{-y}$ = facility of movement between i and j
+- $d_{ij}$ = impedance (e.g. distance or travel time) from i to j
 - $y$ = distance decay factor
 - $D_i = \\sum\\limits_{j} w_j \\cdot t_{ij}$ 
 - $M_{ix} = v_i \\cdot\\ D_i^α = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$
