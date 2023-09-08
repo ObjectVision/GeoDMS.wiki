@@ -77,8 +77,8 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
 
 - the optional **OrgZone_min** indicates an additional argument: **OrgZone → Impedance2** which can also be a single value ([[void]]), indicating a minimum (alternative) impedance to be used for each destination to avoid infinite auto interaction potential for each origin. The default value is 0.
 - the optional **DstZone_min** indicates an additional argument: **DstZone → Impedance2** which can also be a single value, indicating a minimum (alternative) impedance to be used for each origin to a void infinite auto interaction potential for each destination. The default value is 0.
-- the obligatory **v_i** indicates an additional argument: **OrgZone → Mass** which can also be a single value, indicating a trip generation weight per origin, aka *v*<sub>*i*</sub>.
-- the obligatory **w_j** indicates an additional argument: **DstZone → Mass** which can also be a single value, indicating a trip distribution weight per destination, aka *w*<sub>*j*</sub>.
+- the obligatory **v_i** indicates an additional argument: **OrgZone → Mass** which can also be a single value, indicating a trip generation weight per origin, aka *v*<sub>*i*</sub>. The value type should match the value type of the impedance.
+- the obligatory **w_j** indicates an additional argument: **DstZone → Mass** which can also be a single value, indicating a trip distribution weight per destination, aka *w*<sub>*j*</sub>.  The value type should match the value type of the impedance.
 - the optional **dist_decay** indicates an additional argument *γ* : Float32 that indicates the rate of distance decay. The used interaction potential <B>*t*<sub>*ij*</sub></B> is calculated as <B>*t*<sub>*ij*</sub> := *d*<sub>*ij*</sub><sup>−*γ*</sup></B>.
     - <B>*γ* = 1.0</B> thus indicates <B>*t*<sub>*ij*</sub> = 1/*d*<sub>*ij*</sub></B>
     - If no route exists from *i* to *j* (which can be visible in the results when no filtering was applied), <B>*t*<sub>*ij*</sub></B> is set to 0.
