@@ -101,6 +101,28 @@ Calculated products (at least one should be specified):
 
 </details>
 
+<details><summary>theory:</summary>
+
+This describes the theory of a free or origin-constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus $β_j = 1.0$; no constraint on the destination side).
+
+$D_i:= \\sum\\limits_{j} w_j \\cdot t_{ij}$
+
+$d_{ij}$ = distance or traveltime from i to j
+
+$y$ = distance decay
+
+$t_{ij} = d_{ij}^{-y]$
+
+$v_i$ = trip generation weight per origin
+
+$w_j$ = trip distribution weight per destination
+
+$I_{ij} = {v_i * w_j * t_{ij}} \\over D_i$
+
+
+
+</details>
+
 ## traceback production
 
 <details><summary>options:</summary>
