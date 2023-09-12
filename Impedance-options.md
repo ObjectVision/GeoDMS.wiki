@@ -78,16 +78,20 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
 - the optional **OrgZone_min** indicates an additional argument: **OrgZone → Impedance2** which can also be a single value ([[void]]), indicating a minimum (alternative) impedance to be used for each destination to avoid infinite auto interaction potential for each origin. The default value is 0.
 - the optional **DstZone_min** indicates an additional argument: **DstZone → Impedance2** which can also be a single value, indicating a minimum (alternative) impedance to be used for each origin to a void infinite auto interaction potential for each destination. The default value is 0.
 - the obligatory **v_i** indicates an additional argument: **OrgZone → Mass** which can also be a single value, indicating a trip generation weight per origin, aka *v*<sub>*i*</sub>. The value type should match the value type of the impedance.
-- the obligatory **w_j** indicates an additional argument: **DstZone → Mass** which can also be a single value, indicating a trip distribution weight per destination, aka *w*<sub>*j*</sub>.  The value type should match the value type of the impedance.
-- the optional **dist_decay** indicates an additional argument *γ* : Float64 that indicates the rate of distance decay. The used interaction potential <B>*t*<sub>*ij*</sub></B> is calculated as <B>*t*<sub>*ij*</sub> := *d*<sub>*ij*</sub><sup>−*γ*</sup></B>.
-    - <B>*γ* = 1.0</B> thus indicates <B>*t*<sub>*ij*</sub> = 1/*d*<sub>*ij*</sub></B>
-    - If no route exists from *i* to *j* (which can be visible in the results when no filtering was applied), <B>*t*<sub>*ij*</sub></B> is set to 0.
-    - <B>*γ* = 0.0</B> indicates <B>*t*<sub>*ij*</sub> = 1</B>, even when <B>*d*<sub>*ij*</sub> ≤ 0</B>, except when no route exists. 
-    - <B>*γ* = − 1.0</B> indicates <B>*t*<sub>*ij*</sub> = *d*<sub>*ij*</sub></B>
-    - when <B>*d*<sub>*ij*</sub> ≤ 0</B> and <B>*γ* ≠ 0.0, *t*<sub>*ij*</sub></B> is set to zero, to avoid incorporating infinite potentials when no minimum impedances nor departure or arrival impedances were specified. Auto-interaction is then excluded but included when <B>*γ* = 0.0</B>.
+- the obligatory $w_j$ indicates an additional argument: **DstZone → Mass** which can also be a single value, indicating a trip distribution weight per destination, aka $w_j$. The value type should match the value type of the impedance.
+- the optional **dist_decay** indicates an additional argument *gamma* : Float64 that indicates the rate of distance decay. The used interaction potential $t_{ij}$ is calculated as $t_{ij} := d_{ij}^{−gamma}$.
+    - gamma = 1.0 thus indicates $t_{ij} = 1/d_{ij}$
+    - If no route exists from *i* to *j* (which can be visible in the results when no filtering was applied),  $t_{ij}$ is set to 0.
+    - gamma = 0.0 indicates $t_{ij} = 1$, even when $d_{ij} ≤ 0$, except when no route exists. 
+    - gamma = − 1.0 indicates $t_{ij} = $d_{ij}$
+    - when $d_{ij} ≤ 0$ and gamma ≠ 0.0, $t_{ij}$ is set to zero, to avoid incorporating infinite potentials when no minimum impedances nor departure or arrival impedances were specified. Auto-interaction is then excluded but included when gamma = 0.0.
 
-- the optional **dist_logit(alpha,beta,gamma)** indicates three additional arguments that can be used to alternatively define $t_{ij}$ as a log-logistic distance decay function of $d_{ij} : t_{ij} := (1+exp(α+β⋅ln(d_{ij})+γ⋅d_{ij}))^{−1} = (1+exp(α)⋅d_{ij}^β⋅exp(d_{ij})^γ)^{−1}$. The value type of all parameters should be float64.
-    - note that either **dist_decay** or **dist_logit(alpha,beta,gamma)** must be specified in an interaction section.
+- the optional **dist_logit(alpha,beta,gamma)** indicates three additional arguments that can be used to alternatively define $t_{ij}$ as a log-logistic distance decay function of $d_{ij}$:
+
+  - $t_{ij} := (1+exp(alpha+beta⋅ln(d_{ij})+gamma⋅d_{ij}))^{−1} = (1+exp(alpha)⋅d_{ij}^{beta}⋅exp(d_{ij})^{gamma})^{−1}$
+  - The value type of all parameters should be float64.
+  - note that either **dist_decay** or **dist_logit(alpha,beta,gamma)** must be specified in an interaction section.
+  - note that we name the parameters by Latin characters instead of Greek characters. Since this alternative definition of $t_{ij}$ uses the same parameter names as in the other interaction definitions. So to avoid confusion, we use the Latin characters for the distance decay parameters.
 
 - the optional **OrgZone_alpha** indicates an additional argument: **OrgZone −  > Float64** which can also be a single value, indicating the elasticity of the origin's supply for the number of demand alternatives. $α = 1.0$ indicates an elastic model; $α = 0.0$ indicates a push model with fixed supply $v_i$ per origin. The default value is 0.
 
@@ -112,9 +116,9 @@ in which:
 - $M_{ij}$ = potential interaction between i and j
 - $v_i$ = trip generation weight per origin
 - $w_j$ = trip distribution weight per destination
-- $t_{ij} = d_{ij}^{-γ}$ = facility of movement between i and j
+- $t_{ij} = d_{ij}^{-gamma}$ or in case of a log-logistic specification $t_{ij} = (1+exp(alpha)⋅d_{ij}^{beta}⋅exp(d_{ij})^{gamma})^{−1}$ = facility of movement between i and j
 - $d_{ij}$ = impedance (e.g. distance or travel time) from i to j
-- $y$ = distance decay factor
+- $gamma$ = distance decay factor, and in the case of the log-logistic specification there are also the $alpha$ and $beta$ parameters.
 - $D_i = \\sum\\limits_{j} w_j \\cdot t_{ij}$ 
 - $M_{ix} = v_i \\cdot\\ D_i^α = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$
 - $C_j$ = 
@@ -149,19 +153,19 @@ When no od-pair-related products are requested (including no **alt_imp**), the m
 
 ## production of *t*<sub>*ij*</sub> and *M*<sub>*ij*</sub>
 
-In order to get <B>*t*<sub>*ij*</sub></B> and <B>*M*<sub>*ij*</sub></B>, the calculated interaction potential and trip flow per od-pair, one can recalculate them from the results available from **od:impedance,OrgZone_rel,DstZone_rel**
+In order to get $t_{ij}$ and $M_{ij}, the calculated interaction potential and trip flow per od-pair, one can recalculate them from the results available from **od:impedance,OrgZone_rel,DstZone_rel**
 
 - When no alternative link impedance is given, defined as an extra subitem of the resulting od-pair unit:
 
-<pre>
-attribute&lt;float32&gt; t_ij := impedance >= 1e+38f ? 0.0f : distDecay == 0.0f ? 1.0f : impedance^-distDecay;
-</pre>
+```
+attribute<float32> t_ij := impedance >= 1e+38f ? 0.0f : distDecay == 0.0f ? 1.0f : impedance^-distDecay;
+```
 
-Note that <B>*t*<sub>*ij*</sub> >= max_dist</B> only for od-pairs without available route, which only appears in results when no filtering option was used. If filtering was used and it is known that distDecay is non-zero, the above can be simplified to
+Note that $t_{ij} >= max_dist$ only for od-pairs without available route, which only appears in results when no filtering option was used. If filtering was used and it is known that distDecay is non-zero, the above can be simplified to
 
-<pre>
-attribute&lt;float32&gt; t_ij := impedance^-distDecay;
-</pre>
+```
+attribute<float32> t_ij := impedance^-distDecay;
+```
 
 - When alternative(link_imp):alt_imp is used, use:
 
