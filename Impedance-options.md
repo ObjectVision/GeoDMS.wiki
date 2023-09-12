@@ -80,10 +80,10 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
 - the obligatory **v_i** indicates an additional argument: **OrgZone → Mass** which can also be a single value, indicating a trip generation weight per origin, aka *v*<sub>*i*</sub>. The value type should match the value type of the impedance.
 - the obligatory $w_j$ indicates an additional argument: **DstZone → Mass** which can also be a single value, indicating a trip distribution weight per destination, aka $w_j$. The value type should match the value type of the impedance.
 - the optional **dist_decay** indicates an additional argument *gamma* : Float64 that indicates the rate of distance decay. The used interaction potential $t_{ij}$ is calculated as $t_{ij} := d_{ij}^{−gamma}$.
-    - gamma = 1.0 thus indicates $t_{ij} = 1/d_{ij}$
+    - $gamma = 1.0$ thus indicates $t_{ij} = 1/d_{ij}$
     - If no route exists from *i* to *j* (which can be visible in the results when no filtering was applied),  $t_{ij}$ is set to 0.
-    - gamma = 0.0 indicates $t_{ij} = 1$, even when $d_{ij} ≤ 0$, except when no route exists. 
-    - gamma = − 1.0 indicates $t_{ij} = $d_{ij}$
+    - $gamma = 0.0$ indicates $t_{ij} = 1$, even when $d_{ij} ≤ 0$, except when no route exists. 
+    - $gamma = − 1.0$ indicates $t_{ij} = d_{ij}$
     - when $d_{ij} ≤ 0$ and gamma ≠ 0.0, $t_{ij}$ is set to zero, to avoid incorporating infinite potentials when no minimum impedances nor departure or arrival impedances were specified. Auto-interaction is then excluded but included when gamma = 0.0.
 
 - the optional **dist_logit(alpha,beta,gamma)** indicates three additional arguments that can be used to alternatively define $t_{ij}$ as a log-logistic distance decay function of $d_{ij}$:
