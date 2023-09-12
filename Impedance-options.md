@@ -84,7 +84,9 @@ in which:
 - $M_{ij}$ = potential interaction between i and j
 - $v_i$ = trip generation weight per origin
 - $w_j$ = trip distribution weight per destination
-- $t_{ij} = d_{ij}^{-γ}$ or in case of a log-logistic specification $t_{ij} = (1+exp(alpha)⋅d_{ij}^{beta}⋅exp(d_{ij})^{gamma})^{−1}$ = facility of movement between i and j
+- $t_{ij}$ = facility of movement between i and j
+  - $t_{ij} = d_{ij}^{-γ}$, in case of a normal distance decay specification.
+  - $t_{ij} = (1+exp(alpha)⋅d_{ij}^{beta}⋅exp(d_{ij})^{gamma})^{−1}$, in case of a log-logistic distance decay specification.
 - $d_{ij}$ = impedance (e.g. distance or travel time) from i to j
 - $γ$ = distance decay factor, and in the case of the log-logistic specification there are the $alpha$, $beta$, and $gamma$ parameters.
 
@@ -124,7 +126,8 @@ Summations:
 Calculated products (at least one should be specified):
 
 - the optional **D_i**, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named D_i, defined as $D_i:= \\sum\\limits_{j} w_j \\cdot t_{ij}$.
-- the optional **M_ix**, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named M_ix, defined as $M_{ix} := v_i \\cdot\\ D_i^α = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(α-1)}$. Note that when $D_i = 0$, $D_i^α$ and $M_{ix}$ are assumed to be zero, even if $α = 0$, in order to respect the fact that if there is no demand potential at all, it cannot be raised to a set demand whatever the elasticity.
+- the optional **M_ix**, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named M_ix, defined as $M_{ix} := v_i \\cdot\\ D_i^α = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(α-1)}$
+  - Note that when $D_i = 0$, $D_i^α$ and $M_{ix}$ are assumed to be zero, even if $α = 0$, in order to respect the fact that if there is no demand potential at all, it cannot be raised to a set demand whatever the elasticity.
 - the optional **C_j**, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named C_j, defined as $C_j := \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{(α-1)}$.
 - the optional **M_xj**, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named M_xj, defined as $M_{xj}:= w_j \\cdot C_j = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(α-1)}$.
 - the optional **Link_flow**, indicates the production of a traffic flow network assignment, a subitem <B>Link → Mass</B>, a Mass attribute of Link, named **Link_flow**, defined as **$LF_l := \\sum\\limits_{l \\in i \\rightarrow j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(α-1)}$**.
@@ -155,9 +158,9 @@ When no od-pair-related products are requested (including no **alt_imp**), the m
 
 </details>
 
-## production of *t*<sub>*ij*</sub> and *M*<sub>*ij*</sub>
+## production of $t_{ij} and M_{ij}
 
-In order to get $t_{ij}$ and $M_{ij}, the calculated interaction potential and trip flow per od-pair, one can recalculate them from the results available from **od:impedance,OrgZone_rel,DstZone_rel**
+In order to get $t_{ij}$ and $M_{ij}$, the calculated interaction potential and trip flow per od-pair, one can recalculate them from the results available from **od:impedance,OrgZone_rel,DstZone_rel**
 
 - When no alternative link impedance is given, defined as an extra subitem of the resulting od-pair unit:
 
