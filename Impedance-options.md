@@ -73,6 +73,31 @@ The optional **alternative(link_imp):alt_imp** specifies that an alternative lin
 
 The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit(alpha,beta,gamma),OrgZone_alpha): D_i,M_ix,C_j,M_xj,Link_flow** indicates the application of a free or origin constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus *β*<sub>*j*</sub> = 1.0; no constraint on the destination side). Based on [De Vries, Nijkamp & Rietveld (2000)](https://econpapers.repec.org/scripts/redir.pf?u=https%3A%2F%2Fpapers.tinbergen.nl%2F00062.pdf;h=repec:tin:wpaper:20000062).
 
+<details><summary>theory:</summary>
+
+This describes the theory of a free or origin-constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus $β_j = 1.0$; no constraint on the destination side).
+
+- $M_{ij} = (v_i \\cdot w_j \\cdot t_{ij}) / D_i^{α-1}$
+
+in which:
+
+- $M_{ij}$ = potential interaction between i and j
+- $v_i$ = trip generation weight per origin
+- $w_j$ = trip distribution weight per destination
+- $t_{ij} = d_{ij}^{-γ}$ or in case of a log-logistic specification $t_{ij} = (1+exp(alpha)⋅d_{ij}^{beta}⋅exp(d_{ij})^{gamma})^{−1}$ = facility of movement between i and j
+- $d_{ij}$ = impedance (e.g. distance or travel time) from i to j
+- $γ$ = distance decay factor, and in the case of the log-logistic specification there are the $alpha$, $beta$, and $gamma$ parameters.
+
+Summations:
+
+- $D_i = \\sum\\limits_{j} w_j \\cdot t_{ij}$ 
+- $M_{ix} = v_i \\cdot\\ D_i^α = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$ = summation of decayed impedances from origin $i$.
+- $C_j$ = 
+- $M_{xj} = w_j \\cdot C_j = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$ = summation of decayed impedances to destination $j$.
+- $LF_l = \\sum\\limits_{l \\in i \\rightarrow j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$ = link flow over link $l$.
+
+</details>
+
 <details><summary>options:</summary>
 
 - the optional **OrgZone_min** indicates an additional argument: **OrgZone → Impedance2** which can also be a single value ([[void]]), indicating a minimum (alternative) impedance to be used for each destination to avoid infinite auto interaction potential for each origin. The default value is 0.
@@ -98,33 +123,11 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
 
 Calculated products (at least one should be specified):
 
-- the optional $D_i$, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named D_i, defined as $D_i:= \\sum\\limits_{j} w_j \\cdot t_{ij}$.
-- the optional $M_{ix}$, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named M_ix, defined as $M_{ix} := v_i \\cdot\\ D_i^α = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(α-1)}$. Note that when $D_i = 0$, $D_i^α$ and $M_{ix}$ are assumed to be zero, even if $α = 0$, in order to respect the fact that if there is no demand potential at all, it cannot be raised to a set demand whatever the elasticity.
-- the optional $C_j$, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named C_j, defined as $C_j := \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{(α-1)}$.
-- the optional $M_{xj}$, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named M_xj, defined as $M_{xj}:= w_j \\cdot C_j = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(α-1)}$.
+- the optional **D_i**, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named D_i, defined as $D_i:= \\sum\\limits_{j} w_j \\cdot t_{ij}$.
+- the optional **M_ix**, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named M_ix, defined as $M_{ix} := v_i \\cdot\\ D_i^α = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(α-1)}$. Note that when $D_i = 0$, $D_i^α$ and $M_{ix}$ are assumed to be zero, even if $α = 0$, in order to respect the fact that if there is no demand potential at all, it cannot be raised to a set demand whatever the elasticity.
+- the optional **C_j**, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named C_j, defined as $C_j := \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{(α-1)}$.
+- the optional **M_xj**, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named M_xj, defined as $M_{xj}:= w_j \\cdot C_j = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(α-1)}$.
 - the optional **Link_flow**, indicates the production of a traffic flow network assignment, a subitem <B>Link → Mass</B>, a Mass attribute of Link, named **Link_flow**, defined as **$LF_l := \\sum\\limits_{l \\in i \\rightarrow j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(α-1)}$**.
-
-</details>
-
-<details><summary>theory:</summary>
-
-This describes the theory of a free or origin-constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus $β_j = 1.0$; no constraint on the destination side).
-
-- $M_{ij} = (v_i \\cdot w_j \\cdot t_{ij}) / D_i^{α-1}$
-
-in which:
-
-- $M_{ij}$ = potential interaction between i and j
-- $v_i$ = trip generation weight per origin
-- $w_j$ = trip distribution weight per destination
-- $t_{ij} = d_{ij}^{-gamma}$ or in case of a log-logistic specification $t_{ij} = (1+exp(alpha)⋅d_{ij}^{beta}⋅exp(d_{ij})^{gamma})^{−1}$ = facility of movement between i and j
-- $d_{ij}$ = impedance (e.g. distance or travel time) from i to j
-- $gamma$ = distance decay factor, and in the case of the log-logistic specification there are also the $alpha$ and $beta$ parameters.
-- $D_i = \\sum\\limits_{j} w_j \\cdot t_{ij}$ 
-- $M_{ix} = v_i \\cdot\\ D_i^α = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$
-- $C_j$ = 
-- $M_{xj} = w_j \\cdot C_j = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$
-- $LF_l = \\sum\\limits_{l \\in i \\rightarrow j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$ = link flow
 
 </details>
 
