@@ -86,18 +86,18 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
     - <B>*γ* = − 1.0</B> indicates <B>*t*<sub>*ij*</sub> = *d*<sub>*ij*</sub></B>
     - when <B>*d*<sub>*ij*</sub> ≤ 0</B> and <B>*γ* ≠ 0.0, *t*<sub>*ij*</sub></B> is set to zero, to avoid incorporating infinite potentials when no minimum impedances nor departure or arrival impedances were specified. Auto-interaction is then excluded but included when <B>*γ* = 0.0</B>.
 
-- the optional **dist_logit(alpha,beta,gamma)** indicates three additional arguments that can be used to alternatively define <B>*t*<sub>*ij*</sub></B> as a log-logistic distance decay function of <B>*d*<sub>*ij*</sub>: *t*<sub>*ij*</sub> := (1+*exp*(*α*+*β*⋅ln(*d*<sub>*ij*</sub>)+*γ*⋅*d*<sub>*ij*</sub>))<sup>−1</sup> = (1+*exp*(*α*)⋅*d*<sub>*ij*</sub><sup>*β*</sup>⋅*exp*(*d*<sub>*ij*</sub>)<sup>*γ*</sup>)<sup>−1</sup></B>. The value type of all parameters should be float64.
+- the optional **dist_logit(alpha,beta,gamma)** indicates three additional arguments that can be used to alternatively define $t_{ij}$ as a log-logistic distance decay function of $d_{ij} : t_{ij} := (1+exp(α+β⋅ln(d_{ij})+γ⋅d_{ij}))^{−1} = (1+exp(α)⋅d_{ij}^β⋅exp(d_{ij})^γ)^{−1}$. The value type of all parameters should be float64.
     - note that either **dist_decay** or **dist_logit(alpha,beta,gamma)** must be specified in an interaction section.
 
-- the optional **OrgZone_alpha** indicates an additional argument: **OrgZone −  > Float64** which can also be a single value, indicating the elasticity of the origin's supply for the number of demand alternatives. ***α* = 1.0** indicates an elastic model; ***α* = 0.0** indicates a push model with fixed supply *v*<sub>*i*</sub> per origin. The default value is 0.
+- the optional **OrgZone_alpha** indicates an additional argument: **OrgZone −  > Float64** which can also be a single value, indicating the elasticity of the origin's supply for the number of demand alternatives. $α = 1.0$ indicates an elastic model; $α = 0.0$ indicates a push model with fixed supply $v_i$ per origin. The default value is 0.
 
 Calculated products (at least one should be specified):
 
 - the optional $D_i$, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named D_i, defined as $D_i:= \\sum\\limits_{j} w_j \\cdot t_{ij}$.
-- the optional $M_{ix}$, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named M_ix, defined as $M_{ix} := v_i \\cdot\\ D_i^\\alpha = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$. Note that when $D_i = 0$, $D_i^α$ and $M_{ix}$ are assumed to be zero, even if $α = 0$, in order to respect the fact that if there is no demand potential at all, it cannot be raised to a set demand whatever the elasticity.
-- the optional $C_j$, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named C_j, defined as $C_j := \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$.
-- the optional $M_{xj}$, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named M_xj, defined as $M_{xj}:= w_j \\cdot C_j = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$.
-- the optional **Link_flow**, indicates the production of a traffic flow network assignment, a subitem <B>Link → Mass</B>, a Mass attribute of Link, named **Link_flow**, defined as **$LF_l := \\sum\\limits_{l \\in i \\rightarrow j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(\\alpha-1)}$**.
+- the optional $M_{ix}$, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named M_ix, defined as $M_{ix} := v_i \\cdot\\ D_i^α = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(α-1)}$. Note that when $D_i = 0$, $D_i^α$ and $M_{ix}$ are assumed to be zero, even if $α = 0$, in order to respect the fact that if there is no demand potential at all, it cannot be raised to a set demand whatever the elasticity.
+- the optional $C_j$, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named C_j, defined as $C_j := \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{(α-1)}$.
+- the optional $M_{xj}$, indicates the production of a subitem <B>DstZone → Mass</B>, a Mass attribute of DstZone, named M_xj, defined as $M_{xj}:= w_j \\cdot C_j = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(α-1)}$.
+- the optional **Link_flow**, indicates the production of a traffic flow network assignment, a subitem <B>Link → Mass</B>, a Mass attribute of Link, named **Link_flow**, defined as **$LF_l := \\sum\\limits_{l \\in i \\rightarrow j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(α-1)}$**.
 
 </details>
 
@@ -112,7 +112,7 @@ in which:
 - $M_{ij}$ = potential interaction between i and j
 - $v_i$ = trip generation weight per origin
 - $w_j$ = trip distribution weight per destination
-- $t_{ij} = d_{ij}^{-y}$ = facility of movement between i and j
+- $t_{ij} = d_{ij}^{-γ}$ = facility of movement between i and j
 - $d_{ij}$ = impedance (e.g. distance or travel time) from i to j
 - $y$ = distance decay factor
 - $D_i = \\sum\\limits_{j} w_j \\cdot t_{ij}$ 
