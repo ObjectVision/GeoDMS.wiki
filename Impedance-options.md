@@ -95,7 +95,7 @@ Summations:
 - $D_i = \\sum\\limits_{j} w_j \\cdot t_{ij}$ 
 - $M_{ix} = v_i \\cdot\\ D_i^α = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$ = summation of decayed impedances from origin $i$.
 - $C_j = \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{(α-1)}$
-- $M_{xj} = w_j \\cdot C_j = summation of decayed impedances to destination $j$.
+- $M_{xj} = w_j \\cdot C_j$ = summation of decayed impedances to destination $j$.
 - $LF_l = \\sum\\limits_{l \\in i \\rightarrow j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$ = link flow over link $l$.
 
 </details>
