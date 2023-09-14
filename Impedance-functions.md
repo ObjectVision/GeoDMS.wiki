@@ -18,7 +18,7 @@ All these operations require at least the following four arguments:
 - f1 : Link → Node, a **Node** attribute of **Link** indicating the from node of each link.
 - f2 : Link → Node, a **Node** attribute of **Link** indicating the to node of each link.
 
-Note that dijkstra can run different OrgZones in parallel, up to the number of cores of the running machine, as their tree growing is independent. This does not affect dijkstra_s, as that only grows one tree.
+Note that Impedance functions can run different OrgZones in parallel, up to the number of cores of the running machine, as their tree growth is independent. This does not affect impedance_table, as that only grows one tree.
 
 ## phased out variants
 - dijkstra_s(...) to be replaced by impedance_table(...)
