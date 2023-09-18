@@ -1,3 +1,6 @@
+The Urban Attractivity Index describes the presence of four types of urban amenities: historic buildings and monuments; cultural facilities; shops; hotels, restaurants and other catering establishments. The numbers of units per amenity type are counted per 500 m grid cell, rescaled to a maximum value of 0.25 per type, added up and averaged out over a 2.5 km radius [(Broitman and Koomen, 2015)](https://doi.org/10.1016/j.compenvurbsys.2015.05.006).
+
+
 ```
 container UrbanAttractivityIndex
 {	
