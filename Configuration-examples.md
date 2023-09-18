@@ -58,3 +58,7 @@ The projects can be edited, so they can also be a starting point for your own pr
 <tr><td>[[Buffer processing|Buffer processing example]]</td><td>[[Network processing|Networks processing example]]</td><td>[[BAG relate attributes and make grids|BAG relate attributes and make grids example]]</td></tr>
 <tr><td>[[Overlay versus Combine data ]]</td></tr>
 </table>
+
+## other configurations
+
+- [[Urban Attractivity Index]]
