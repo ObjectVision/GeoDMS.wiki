@@ -11,11 +11,7 @@ container UrbanAttractivityIndex
 	attribute<float32>   Utiliteit_opp              (NL_grid/domain)   := value(vbo/GebruiksdoelSets/UtiliteitsFucties/oppervlakte_ha, float32);
 	attribute<float32>   Detailhandel_opp           (NL_grid/domain)   := vbo/GebruiksdoelSets/winkel/GebruiksdoelSet/Voorraad/oppervlakte_ha[float32];
 	attribute<float32>   HorecaCultuur_count        (NL_grid/domain)   := vbo/GebruiksdoelSets/bijeenkomst/GebruiksdoelSet/Voorraad/count_ha[float32] + vbo/GebruiksdoelSets/logies/GebruiksdoelSet/Voorraad/count_ha[float32];
-	attribute<float32>   Fractie_monumentaal        (NL_grid/domain)   := MakeDefined(
-																			pand/Voorraad/pand_met_vbo/monumentale_panden[float32] >= 3f
-																			? pand/Voorraad/pand_met_vbo/monumentale_panden[float32] / pand/Voorraad/pand_met_vbo/count_ha[float32]
-																			: 0f
-																		, 0f);
+	attribute<float32>   Fractie_monumentaal        (NL_grid/domain)   := MakeDefined(																			pand/Voorraad/pand_met_vbo/monumentale_panden[float32] >= 3f																			? pand/Voorraad/pand_met_vbo/monumentale_panden[float32] / pand/Voorraad/pand_met_vbo/count_ha[float32]																			: 0f																		, 0f);
 
 	attribute<float32>   Utiliteit                  (NL_grid/domain)   := potential(Utiliteit_opp, geometries/potentialen/pot5000m/potrange/AbsWeight_w_center);
 	parameter<float32>   Max_Utiliteit                                 := max(Utiliteit);
