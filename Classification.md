@@ -24,6 +24,8 @@ unit&lt;uint8&gt; m_4K: NrofRows = 4
       ['0 - 200 meter','200 - 400 meter','400 - 800 meter','>= 800 meter'];
 }
 </pre>
+
+<pre>
 // example of a multiple color ramp
 unit<uint8> Ratio_12K: nrofrows = 12
 {
@@ -34,6 +36,7 @@ unit<uint8> Ratio_12K: nrofrows = 12
 	
    attribute&lt;uint32&gt;  BrushColor := rgb(r,g,b) ,DialogType = "BrushColor";
 )
+</pre>
 
 *example 2: Categorical data*
 
