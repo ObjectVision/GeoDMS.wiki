@@ -9,7 +9,7 @@ For each class of a class unit, [[visualisation styles|visualisation style]] (li
 
 The following examples show the configuration of Classification Schemes for Numerical (1) and Categorical (2) data:
 
-*example 1: Numerical data*
+*example 1.1: Numerical data*
 <pre>
 unit&lt;float32&gt; meter := baseunit('m', float32)
 ,   <B>cdf</B> = "Classifications/m_4K/ClassBreaks";
@@ -24,6 +24,16 @@ unit&lt;uint8&gt; m_4K: NrofRows = 4
       ['0 - 200 meter','200 - 400 meter','400 - 800 meter','>= 800 meter'];
 }
 </pre>
+// example of a multiple color ramp
+unit<uint8> Ratio_12K: nrofrows = 12
+{
+   attribute ClassBreaks: DialogType = "Classification", [ 0,.5,.55,.575,.6,.625,.65,.675,.7,.725,.75,.8];
+   attribute&lt;int32&gt; b := max_elem(int32(0),min_elem(int32(255),( ramp(-120,int32(250), .))));
+   attribute&lt;int32&gt; r := max_elem(int32(0),min_elem(int32(255),( ramp(int32(250),-120, .))));
+   attribute&lt;int32&gt; g := max_elem(int32(0),min_elem(int32(255),( (int32(250) - b - r) *int32(2))));
+	
+   attribute&lt;uint32&gt;  BrushColor := rgb(r,g,b) ,DialogType = "BrushColor";
+)
 
 *example 2: Categorical data*
 
