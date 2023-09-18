@@ -7,9 +7,9 @@ For each class of a class unit, [[visualisation styles|visualisation style]] (li
 
 ## classification schemes
 
-The following examples show the configuration of Classification Schemes for Numerical (1) and Categorical (2) data:
+The following examples show the configuration of Classification Schemes for Numerical (1.1 and 1.2) and Categorical (2) data:
 
-*example 1.1: Numerical data*
+*example 1.1: Numerical data, explicitly defined colors*
 <pre>
 unit&lt;float32&gt; meter := baseunit('m', float32)
 ,   <B>cdf</B> = "Classifications/m_4K/ClassBreaks";
@@ -25,8 +25,8 @@ unit&lt;uint8&gt; m_4K: NrofRows = 4
 }
 </pre>
 
+*example 1.2: Numerical data, multiple color ramp*
 <pre>
-// example of a multiple color ramp
 unit<uint8> Ratio_12K: nrofrows = 12
 {
    attribute ClassBreaks: DialogType = "Classification", [ 0,.5,.55,.575,.6,.625,.65,.675,.7,.725,.75,.8];
