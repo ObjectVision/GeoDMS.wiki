@@ -51,7 +51,7 @@ unit&lt;uint8&gt; LS_pres: nrofrows = 3
 </pre>
 
 In the 1.1 example, a [[values unit]] meter is configured with [[metric]]: meter. Such quantity values units are usually configured in a Units container. For this values unit a [[cdf]] [[property]] is configured, referring to a class break [[attribute]], usually called ClassBreaks (or
-Classes), of a Classification Scheme. By configuring this cdf property, the GeoDMS will use this Classification Scheme by default for all [[data items|data_item]] with this values unit, to classify the data for the map view.
+Classes), of a Classification Scheme. By configuring this cdf property, the GeoDMS will use this Classification Scheme by default for all [[data items|data item]] with this values unit, to classify the data for the map view.
 
 By configuring the cdf property to a data item, the default Classification Scheme configured for the values unit is overruled.
 
@@ -61,6 +61,7 @@ In the 1.2 example, a color ramp is configured with calculation rules. Some note
 <li>the red and blue are off (value =0) for a reasonable part of the palette. Therefore, they ramp from -120 till the point where they fade in</li>
 <li>values red and blue are clipped before green is calculated</li>
 <li>the green part in the middle is brighter for easier recognition. Hence that green is not only the difference in brightness from one color, but *int32(2)</li>
+
 
 In example 2 the class unit is LS_pres (LandScapePressure). This class unit is also the values unit for items describing the landscape pressure in two classes.
 
