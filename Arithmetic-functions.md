@@ -5,6 +5,10 @@ Arithmetic [[functions|operators and functions]] are basic [mathematical](https:
 - [[multiplication|mul]] (\*)
 - [[divide|div]] (/)
 
+- [[sub_or_null]]
+- [[add_or_null]]
+- [[mul_or_null]]
+
 <!-- -->
 
 - [[modulo|mod]] (%)
