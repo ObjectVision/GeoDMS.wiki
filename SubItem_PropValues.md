@@ -13,7 +13,7 @@
 ## applies to
 
 - argument *item* can be any [[tree item]].
-- argument *property* needs to be a valid property name, the list of all properties can be found here.
+- argument *property* needs to be a valid property name, the list of all properties can be found [[here|property]].
 - argument *attribute* needs to a string [[data item]].
 
 ## since version
