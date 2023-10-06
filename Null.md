@@ -1,3 +1,5 @@
+*[[Constant functions]] null*
+
 The keyword Null is used in the GeoDMS to indicate [missing data](https://en.wikipedia.org/wiki/Missing_data).
 
 The constant: null_<I>suffix</I> can be used in expressions, it is important to use the version with the correct [[value type]], see the following table:
