@@ -4,3 +4,4 @@ Constant [[functions|Operators and functions]] are used to define constant value
 - [[true]]
 - [[false]]
 - [[pi]]
+- [[null]]
