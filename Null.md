@@ -80,11 +80,11 @@ The constant: null_<I>suffix</I> can be used in expressions, it is important to 
 
 ## syntax
 
-- null__suffix_
+- null_<I>suffix</I>
 
 ## definition
 
-null__suffix_ results in the null data value for the [[value type]] defined by the suffix.
+null_<I>suffix</I> results in the null data value for the [[value type]] defined by the suffix.
 
 ## applies to
 
