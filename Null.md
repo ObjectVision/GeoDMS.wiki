@@ -95,7 +95,7 @@ version 14.3.0
 ## example
 
 <pre>
-parameter&lt;float64&gt; param_null_f := <B>null_f</B>;
+parameter&lt;float32&gt; param_null_f := <B>null_f</B>;
 </pre>
 
 result: param_null_f = null
