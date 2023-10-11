@@ -32,6 +32,12 @@ The following examples show how to configure the option for writing a [[csv]] fi
    attribute&lt;string&gt; <B>GDAL_LayerCreationOptions</B> (optionSet) : [ 'SEPARATOR=COMMA'];
 </pre>
 
+## configuration options
+GDAL configuration options are configured with [[tree item name]]: _GDAL_ConfigurationOptions_.
+For instance setting SQLite journal file to 'OFF':
+<pre>
+1. parameter&lt;string&gt; <B>GDAL_ConfigurationOptions</B>: ['OGR_SQLITE_JOURNAL=OFF'];
+</pre>
 
 ## combining options
 Options can be combined, for multiple options always use an [[attribute]]. The following example shows the configuration of reading a geoTiff with LZW compression, predictor level 2 and multithreading:
