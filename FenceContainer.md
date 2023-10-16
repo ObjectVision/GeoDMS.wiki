@@ -6,7 +6,7 @@
 
 ## description
 
-FenceContainer calculates all [[subitem]]s in the specified _[[container]]_ that are made available to consumers as subitems of the resulting container and posts the message in the EventLog when finished before any of the resulting subitems can be used, thus enforcing the scheduler to first complete a set of calculations before commencing on a subsequent set. 
+FenceContainer calculates all [[subitem]]s in the specified _[[container]]_ that are made available to consumers as subitems of the resulting container and posts the configured _string message_ in the EventLog when finished before any of the resulting subitems can be used. This enforces the scheduler to first complete a set of calculations before commencing on a subsequent set.
 
 Starting from version 14.4.0, any calculation task that is scheduled after the calculation of a fenced container will only start after the calculation of all fenced tasks will be completed thus enabling a modeller to synchronize memory intensive sub-tasks and limit simultaneous memory allocation for such separated sub-tasks.
 
