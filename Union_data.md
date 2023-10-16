@@ -14,7 +14,7 @@ The resulting attribute contains **the values of the [[data items|data item]] *a
 
 The first argument *domainunit*, is often made with the [[union_unit]] function.
 
-The union_data function results in an attribute with as [[values unit]] the values units of data items *a*, *b*, ..*n* and as [[domain unit]] the first argument of the function (*domainunit*).
+The union_data function results in an attribute with as [[values unit]] the values units of data items *a*, *b*, ..*n* and as [[domain unit]] the first argument of the function (*domainunit*). In other words, it appends b to a and then c to a and b, etc.
 
 union_data(*newdomain*, *att_old_domain*) can be used to convert attributes from a source to a target domain unit.
 
@@ -25,7 +25,7 @@ union_data(*newdomain*, *att_old_domain*) can be used to convert attributes from
 
 ## conditions
 
-- The values unitd of data items *a*, *b*, ... *n* must match.
+- The values unit of data items *a*, *b*, ... *n* must match.
 
 ## example
 
