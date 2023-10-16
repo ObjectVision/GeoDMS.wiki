@@ -13,7 +13,7 @@ Starting from version 14.4.0, any calculation task that is scheduled after the c
 ## example
 
 ```
-container Results := **FenceContainer**(Results0, 'Results '+Context/ThisIterName+' finished calculating');
+container Results := <B>FenceContainer(</B>Results0, 'Results '+Context/ThisIterName+' finished calculating'<B>)</B>;
 ```
 
 ![image](https://github.com/ObjectVision/GeoDMS/assets/48675272/d00d3ddf-4a99-45c2-952c-577653c5ab27)
