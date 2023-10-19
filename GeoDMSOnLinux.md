@@ -19,18 +19,12 @@ command from the directory where you saved the setup program:
 **Note: the filename of the setup program will vary for different
 versions of GeoDMS**
 
-## running GeoDMS
+## Running dms configuration using GeoDmsRun.exe
+GeoDmsRun.exe has been experimentally tested. In a terminal navigate to the GeoDMS installation folder and run:
+`wine ./GeoDmsRun.exe /home/cicada/Documents/dev/wine_geodms/test_config/GeoDMS-Test/Storage_gdal/cfg/regression.dms export_all`
 
-If Wine is installed successfully, you should be able to start the
-GeoDMS GUI with the following commands:
-
-`$ cd ~/.wine/drive_c/Program\ Files/ObjectVision/GeoDMS7182/`
-`$ wine GeoDmsGui.exe`
-
-**Note: If you are using the 32-bit version of GeoDMS, you should use
-`~/.wine/drive_c/Program\ Files\ `*x*86`/ObjectVision/` etc. instead.**
-
-## known problems
+## known issues
+GeoDmsGuiQt.exe does at the moment not work using wine.
 
 When opening .dms configuration files, you will notice errors. These
 errors possibly have to do with incompatibilities in the Multi-threading
