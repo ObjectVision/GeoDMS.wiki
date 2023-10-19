@@ -14,7 +14,7 @@ Download the desired GeoDMS version from
 [GeoDms_Setups](GeoDms_Setups "wikilink") and execute the following
 command from the directory where you saved the setup program:
 
-`$ wine GeoDms7182-Setup-x64.exe`
+`$ wine GeoDms14.3.2-Setup-x64.exe`
 
 **Note: the filename of the setup program will vary for different
 versions of GeoDMS**
