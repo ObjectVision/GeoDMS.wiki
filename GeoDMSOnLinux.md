@@ -4,7 +4,7 @@ In order to run GeoDMS on Linux we recommend using wine which can be downloaded 
 
 
 ## configure wine for GeoDMS
-Run winecfg and under libraries, make sure that the following libraries use native implementation first and then buildin:
+Open a terminal and run `winecfg` to open the wine configuration manager. Navigate to the libraries tab and make sure that the following libraries prioritize native- over the build-in implementation:
 
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/ffd122a5-c47c-4988-b844-d14a329782df)
 
