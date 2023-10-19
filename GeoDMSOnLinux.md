@@ -1,56 +1,7 @@
 ## install Wine
 
-In order to run GeoDMS on Linux systems, you need the WINE-environment.
-This environment can be downloaded from [the WineHQ
-website](https://winehq.org), or through a package manager. Instructions
-for installing on Debian-based distributions are listed below.
+In order to run GeoDMS on Linux we recommend using wine which can be downloaded [here](https://wiki.winehq.org/). Follow the installation instructions for your specific Linux flavor from the wine download [page](https://wiki.winehq.org/Download). After installation open a terminal and confirm that wine works using for instance `wine --version`.
 
-### Install from Apt-repository
-
-#### Add the official WineHQ repository channel
-
-For Debian-based systems, add the official WineHQ repository to linux,
-by issuing the following commands from a terminal prompt (Note: An
-internet-connection is needed for this to work):
-
-`$ sudo dpkg --add-architecture i386`
-`$ wget -nc `[`https://dl.winehq.org/wine-builds/winehq.key`](https://dl.winehq.org/wine-builds/winehq.key)
-`$ sudo apt-key add winehq.key`
-
-If you are using Ubuntu, run:
-
-`$ sudo apt-add-repository `[`https://dl.winehq.org/wine-builds/ubuntu`](https://dl.winehq.org/wine-builds/ubuntu)
-
-For Linux Mint 19, run:
-
-`$ sudo apt-add-repository 'deb `[`https://dl.winehq.org/wine-builds/ubuntu/`](https://dl.winehq.org/wine-builds/ubuntu/)` bionic main'`
-
-If you are using Linux Mint 18, run:
-
-`$ sudo apt-add-repository 'deb `[`https://dl.winehq.org/wine-builds/ubuntu/`](https://dl.winehq.org/wine-builds/ubuntu/)` xenial main'`
-
-For Debian systems, add the following line to your
-`/etc/apt/sources.list`, or add a list file to
-`/etc/apt/sources.list.d/`, consisting of this line:
-
-`$ deb `[`https://dl.winehq.org/wine-builds/debian/`](https://dl.winehq.org/wine-builds/debian/)` `***`distribution`***`main`
-`Note:`` ``Replace`***`distribution`***` with the name of your distribution (E.g. stretch, jessie, wheezy or sid). See your /etc/debian_version if you are not sure about your current Debian version.`
-
-#### Installing the WineHQ package
-
-For all these Debian-based distributions run:
-
-`$ sudo apt-get update`
-`$ sudo apt-get install --install-recommends winehq-stable`
-
-Assert that the install was successful, and then test Wine by starting
-Notepad.exe like so:
-
-`$ wine notepad.exe`
-
-You will probably be prompted to install the Mono runtime and Gecko
-packages (possibly even twice). Install these packages and confirm that
-the Notepad application runs.
 
 ## configure wine for GeoDMS
 Run winecfg and under libraries, make sure that the following libraries use native implementation first and then buildin:
