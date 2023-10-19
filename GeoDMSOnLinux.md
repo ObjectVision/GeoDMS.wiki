@@ -24,7 +24,9 @@ GeoDmsRun.exe has been experimentally tested. In a terminal navigate to the GeoD
 `wine ./GeoDmsRun.exe /home/cicada/Documents/dev/wine_geodms/test_config/GeoDMS-Test/Storage_gdal/cfg/regression.dms export_all`
 
 ## known issues
-GeoDmsGuiQt.exe does at the moment not work using wine.
+GeoDmsGuiQt.exe does not work at the moment using wine see:
+![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/a7f71abf-f1f7-4437-b4ab-1122a9f98830)
+
 
 When opening .dms configuration files, you will notice errors. These
 errors possibly have to do with incompatibilities in the Multi-threading
