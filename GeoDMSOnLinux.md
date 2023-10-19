@@ -52,8 +52,9 @@ You will probably be prompted to install the Mono runtime and Gecko
 packages (possibly even twice). Install these packages and confirm that
 the Notepad application runs.
 
-## configure whine for GeoDMS
-Run whinecfg and under libraries, make sure that the following libraries use native implementation first and then buildin:
+## configure wine for GeoDMS
+Run winecfg and under libraries, make sure that the following libraries use native implementation first and then buildin:
+
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/ffd122a5-c47c-4988-b844-d14a329782df)
 
 ## installing GeoDMS
