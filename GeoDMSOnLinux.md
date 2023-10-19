@@ -67,12 +67,6 @@ command from the directory where you saved the setup program:
 **Note: the filename of the setup program will vary for different
 versions of GeoDMS**
 
-## configure whine for GeoDMS
-Run whinecfg to start the graphical configuration. Under libraries make sure that the following windows runtimes are set to native first, then buildin:
-
-![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/5db296b3-5eef-426d-a53c-0b39092cf9b8)
-
-
 ## running GeoDMS
 
 If Wine is installed successfully, you should be able to start the
