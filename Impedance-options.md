@@ -104,9 +104,9 @@ Summations:
 </details>
 
 <details><summary>options:</summary>
-
-- the optional **OrgZone_min** indicates an additional argument: **OrgZone → Impedance2** which can also be a single value ([[void]]), indicating a minimum (alternative) impedance to be used for each destination to avoid infinite auto interaction potential for each origin. The default value is 0.
-- the optional **DstZone_min** indicates an additional argument: **DstZone → Impedance2** which can also be a single value, indicating a minimum (alternative) impedance to be used for each origin to a void infinite auto interaction potential for each destination. The default value is 0.
+- impedance within the interaction is alt_imp if defined. The first impedance is used for route decisions, while the alt impedance will be used to aggregate the interaction calculations. 
+- the optional **OrgZone_min** indicates an additional argument: **OrgZone → Impedance2**, which can also be a single value ([[void]]), indicating a minimum (alternative) impedance to be used for each destination to avoid infinite auto interaction potential for each origin. The default value is 0.
+- the optional **DstZone_min** indicates an additional argument: **DstZone → Impedance2**, which can also be a single value, indicating a minimum (alternative) impedance to be used for each origin to a void infinite auto interaction potential for each destination. The default value is 0.
 - From this we define the distance measure to be $d_{ij} := max(impedance_{ij}, OrgZone min_i, DstZone min_j)$.
 - the obligatory **v_i** indicates an additional argument: **OrgZone → Mass** which can also be a single value, indicating a trip generation weight per origin, aka *v*<sub>*i*</sub>. The value type should match the value type of the impedance.
 - the obligatory $w_j$ indicates an additional argument: **DstZone → Mass** which can also be a single value, indicating a trip distribution weight per destination, aka $w_j$. The value type should match the value type of the impedance.
