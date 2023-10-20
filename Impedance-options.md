@@ -56,7 +56,8 @@ Optional **filters** can be applied to limit the resulting set.
     - **DstZone → Mass or {∅} → Mass** (must have the same value type as **Impedance**), a Mass attribute of DstZone or a single Mass parameter, that indicates a Mass for each DstZone, which is accumulated until the limit is reached for each OrgZone.
 </details>
 
-## euclid
+## euclidean distance filter
+The optional **euclid(maxSqrDist)** specifies the maximum Euclean search distance for destinations. The specified parameter is the search distance squared.
 
 ## alternative impedance
 
