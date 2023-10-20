@@ -82,3 +82,24 @@ Then in the GeoDmsPython project properties make sure that the python header and
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/f26f4be1-f106-4b76-9b6a-c30834f82184)
 - Linker -> All Options -> Additional Dependencies : C:\Users\Cicada\AppData\Local\Programs\Python\Python310\libs\*.lib;xx;xx;xx;
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/a734b636-a577-43cf-9574-c936a3078951)
+
+The python header and library file locations to be added can by found using the following command in a terminal:
+`python -m pybind11 --includes`
+
+If all is setup, GeoDmsPython project can be build without errors, the output will be named geodms.pyd in the output folder (python dynamic module).
+
+Now open a terminal in the build folder where geodms.pyd is located and type "python" which will start up python in command line mode.
+To test the geodms module import the version function:
+
+```python
+from geodms import version
+```
+
+And evaluate:
+
+```python
+version()
+```
+
+Which should return a proper version string, which depends on the build time and type:
+![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/549fd537-293a-42de-8152-c5f3d6f81067)
