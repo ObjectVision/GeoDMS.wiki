@@ -69,3 +69,16 @@ build the whole solution, or alternatively follow these steps as roadmap to buil
 9. And finally: GeoDmsRun.exe, and GeoDmsGuiQt.exe
 
 All build products will be placed in the bin folder depending on the chosen build configuration, for instance the "GeoDmsRun.exe" file may reside in the: geodms/bin/Release/x64 folder.
+
+## Python bindings (work in progress)
+Experimental python bindings are being developed in the GeoDmsPython git branch. First make sure python 3.10 or above is installed installed on your system. Next make sure pybind11 is installed, using command:
+
+<pre>
+vcpkg install pybind11 --triplet x64-windows
+</pre>
+
+Then in the GeoDmsPython project properties make sure that the python header and library file locations are added in:
+- C/C++ -> Additional Include Directories : C:\Users\Cicada\AppData\Local\Programs\Python\Python310\Include;xx;xx;xx;
+![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/f26f4be1-f106-4b76-9b6a-c30834f82184)
+- Linker -> All Options -> Additional Dependencies : C:\Users\Cicada\AppData\Local\Programs\Python\Python310\libs\*.lib;xx;xx;xx;
+![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/a734b636-a577-43cf-9574-c936a3078951)
