@@ -160,7 +160,7 @@ When no od-pair-related products are requested (including no **alt_imp**), the m
 
 </details>
 
-## production of $t_{ij}$ and $M_{ij}$
+## production of t_ij and M_ij
 
 In order to get $t_{ij}$ and $M_{ij}$, the calculated interaction potential and trip flow per od-pair, one can recalculate them from the results available from **od:impedance,OrgZone_rel,DstZone_rel**
 
