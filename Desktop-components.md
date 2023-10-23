@@ -7,7 +7,7 @@ After activating the application, the following window is presented:
 [[images/GUI/titlebar.png]]
 
 ## main menu 
-[[images/GUI/main menu.png]]
+[[images/GUI/mainmenu.png]]
 
 ## addressbar
 [[images/GUI/addressbar.png]]
