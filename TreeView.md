@@ -39,4 +39,4 @@ The application controls when and how to update tree items. If a user requests a
 
 With a right mouse click, a pop-up menu can be requested for actions on the active tree item. This menu contains the following options:
 
-- [[Export primary data]] : exports the contents of the active data item (or the subitems of a container) with the export dialog. 
+- **[[Export primary data]]** : exports the contents of the active data item (or the subitems of a container) with the export dialog. 
