@@ -9,26 +9,41 @@ In this main window the following components can be distinguished:
 
 ## titlebar
 [[images/GUI/titlebar.png]]
+
 Titlebar with the opened configuration and GeoDMS version information
 
 ## main menu 
 [[images/GUI/mainmenu.png]]
+
 Menu bar with main menu options. For a description of all menu options, see section [[menu options]]
 
 ## addressbar
 [[images/GUI/addressbar.png]]
-Addres bar with the active item. The full name of an item can be copied to or from this address bar.
+
+Address bar with the active item. The full name of an item can be copied to or from this address bar.
 
 Use the buttons with the left/right arrows to the right to go to the next or previous items. The arrow button down at the left can be used to get a list of all visited tee items. 
 
 ## toolbar
 [[images/GUI/toolbar.png]]
 
+Toolbar with view type specific tools (see [[MapView]] or [[TableView]] for a description) and the tools top open a detail page.  
+
 ## treeview
 [[images/GUI/treeview.png]]
+
+The treeview with the first level items expanden. See the section [[TreeView]] for more information. 
 
 ## detailpage
 [[images/GUI/detailpage.png]]
 
+The Detail Pages are a set of tabs that present information on the selected Treeview item. These pages will be described in the section [[Detail Page]] 
+
+## eventlog
+[[images/GUI/eventlog.png]]
+
+This Eventlog provides progress information on reading, calculating or writing data and presents warnings and error. More information can be found in the [[Eventlog]] section.
+
 ## statusbar
 [[images/GUI/statusbar.png]]
+The statusbar presents information on the number of items to be calculated, the memory usage and, if a map view is opened, the coordinates in the map.
