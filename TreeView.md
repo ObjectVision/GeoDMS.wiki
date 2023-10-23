@@ -14,6 +14,6 @@ The main purpose of the icons is to show which default viewer is used for an ite
 
 |icon|description|
 |----|-----|
-| [[images/GUI/TV_globe.bmp]] |A [[data item]] that can be viewed in a map. This implies the [[domain unit|domain]] of the data item has a geographic relation (see [[how to model]] for [[How to configure a coordinate system]]). Dependent on the geographic domain, the data is visualized in a [[grid]], [[point]], [[arc]] or [[polygon]] layer|
+| [[images/GUI/TV_globe.bmp]] |A [[data item]] that can be viewed in a map. This implies the [[domain unit]] of the data item has a geographic relation (see [[how to model]] for [[How to configure a coordinate system]]). Dependent on the geographic domain, the data is visualized in a [[grid]], [[point]], [[arc]] or [[polygon]] layer|
 
  
