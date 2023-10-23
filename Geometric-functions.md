@@ -35,6 +35,8 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[bg_simplify_multi_polygon]] - *simplify the geometry of a multi polygon*
 - [[bg_buffer_multi_polygon]] - *creates a buffer polygon for each polygon*
 
+_Several geometric functions can be combined in a single operator, for the full list of those combination see [[here|combined_geometric_functions]]._
+
 ## points/arcs
 
 - [[dyna_point]] / dyna_point_with_ends - *configures a point set for an arc on an equal distance*
