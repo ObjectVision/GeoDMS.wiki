@@ -13,4 +13,4 @@ The selected item in the Treeview is the active item in the application. This is
 The main purpose of the icons is to show which default viewer is used for an item. Double-clicking or pressing the Enter key on a selected tree item activates this viewer. The following icons are used to indicate this default viewer:
 
 
-[[images/GUI/TV_globe.png]] A data item that can be viewed on a map. This implies the domain of the data item has a geographic relation (see modeler’s guide for how to configure a geographic domain unit). Dependent on the geographic domain, the data is visualized in a grid, point, arc or polygon layer
+[[images/GUI/TV_globe.bmp]] A data item that can be viewed on a map. This implies the domain of the data item has a geographic relation (see modeler’s guide for how to configure a geographic domain unit). Dependent on the geographic domain, the data is visualized in a grid, point, arc or polygon layer
