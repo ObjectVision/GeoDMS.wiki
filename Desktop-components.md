@@ -33,7 +33,7 @@ Toolbar with view type specific tools (see [[MapView]] or [[TableView]] for a de
 ## treeview
 [[images/GUI/treeview.png]]
 
-The treeview with the first level items expanden. See the section [[TreeView]] for more information. 
+The treeview with the first level items expanded and the active item indicated. See the section [[TreeView]] for more information. 
 
 ## detailpage
 [[images/GUI/detailpage.png]]
