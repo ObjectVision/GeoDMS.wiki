@@ -23,9 +23,9 @@ The main purpose of the icons is to inform the user on the type of item and, if 
 
 ## colors
 The color used for a tree item name indicate it's status. Three statuses are distinguished:
-1. Not Calculated: an item is are not yet calculated.
-2. Valid: the results are calculated successfully and the integrity checks configured for the item and its suppliers are met.
-3. Failed: the application failed in updating the results or the integrity checks are not met. 
+1. **Not yet calculated**: an item is are not yet calculated.
+2. **Valid**: the results are calculated successfully and the integrity checks configured for the item and its suppliers are met.
+3. **Failed**: the application failed in updating the results or the integrity checks are not met. 
 In the first case, the results are not available; an error is raised indicating what problem occurred while updating the tree item. 
 In the second case, the results are available and can be presented in a view; a warning color indicates the results are not valid.
 
