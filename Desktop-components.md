@@ -46,4 +46,5 @@ This Eventlog provides progress information on reading, calculating or writing d
 
 ## statusbar
 [[images/GUI/statusbar.png]]
+
 The statusbar presents information on the number of items to be calculated, the memory usage and, if a map view is opened, the coordinates in the map.
