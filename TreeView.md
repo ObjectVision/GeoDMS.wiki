@@ -18,8 +18,8 @@ The main purpose of the icons is to show which default viewer is used for an ite
 |[[images/GUI/TV_table.bmp]] | A data item that cannot be visualized on a map (it has no geographic relation), it's default viewer is a table.
 |[[images/GUI/TV_palette.bmp]] | A data item that contains a palette (a set of color values, corresponding to a classification).
 |[[images/GUI/TV_container.bmp]] | A [[container]], not containing data items as direct [[subitem]]s.
-|[[images/GUI/TV_container_table.bmp]] | A [[container]], containing data items as direct [[subitem]]s, it's default viewer is a table. 
-|[[images/GUI/TV_unit_white.bmp]]|  A tree item with no data item and no subitems, e.g. a unit.
+|[[images/GUI/TV_container_table.bmp]] | A container, containing data items as direct subitems, it's default viewer is a table. 
+|[[images/GUI/TV_unit_white.bmp]]|  A tree item with no data item and no subitems, e.g. a [[unit]].
 
 
  
