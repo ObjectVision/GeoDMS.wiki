@@ -22,6 +22,7 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[center_bound]] - *the center X and Y values of the points in each polygon*
 - [[overlay_polygon (intersect)]] - *domain unit with the intersecting part of each polygon*
 - [[split_polygon]] - *domain unit with all single polygons*
+- [[split_partitioned_union_polygon]] - *combination of [[split_polygon]] and [[partitioned_union_polygon|partitioned_union_polygon (dissolve by attribute)]]*
 - [[polygon inflated]] - *increases each polygon*
 - [[polygon deflated]] - *decreases each polygon*
 - [[polygon_connectivity]] - *domain unit with the connected polygons*
