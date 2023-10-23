@@ -33,3 +33,8 @@ The colors for these statuses can be viewed or edited with the Tools > GUI optio
 
 The application controls when and how to update tree items. If a user requests a view on a data item, the required tree items are first updated, before the results are presented in the view. If a tree item has become valid, this status is ‘stored’ until changes are made in the calculation rules. This means the second time the same view (or another view requiring the same data items) is requested, the data item is already valid and the results can be visualized immediately.
  
+
+## pop-up/context menu
+[[images/GUI/popupmenu.png]]
+
+With a right mouse click, a pop-up menu can be requested for actions on the active tree item. 
