@@ -1,3 +1,5 @@
+_[[User Guide GeoDMS GUI]]_ - desktop components
+
 ## main components
 
 After activating the application, the following window is presented:
