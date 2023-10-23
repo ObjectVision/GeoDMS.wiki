@@ -6,7 +6,7 @@ In the section [[How To Model]] information van be found on editing a model conf
 ***
 
 
-User Guides are available for the
+_User Guides are available for the:_
 - current GeoDMS GUI
 - older versions of the GeoDMS GUI
 - [[GeoDMS RUN|User Guide GeoDMS RUN]]
