@@ -21,5 +21,5 @@ After activating the application, the following window is presented:
 ## detailpage
 [[images/GUI/detailpage.png]]
 
-##statusbar
+## statusbar
 [[images/GUI/statusbar.png]]
