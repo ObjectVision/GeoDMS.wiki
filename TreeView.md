@@ -48,8 +48,8 @@ With a right mouse click, a pop-up menu can be requested for actions on the acti
 - **Code Analysis**: Four options to find out if the item configured is used in calculating results
   - _set source_: set the item as source item to be analysed
   - _set target_: set the item as target item for the calculation process 
--- _add target_: add the item as target item for the calculation process
--- _clear target): clear the item as target item for the calculation process
+  - _add target_: add the item as target item for the calculation process
+  - _clear target): clear the item as target item for the calculation process
 - **Default**: calculate the results and use the default views (indicated by the icon) to view the results.
 - **Table**: calculate the results and present the results in a table view
 - **Map**: calculate the results and present the results in a map view
