@@ -21,5 +21,15 @@ The main purpose of the icons is to inform the user on the type of item and, if 
 |[[images/GUI/TV_container_table.bmp]] | A container, containing data items as direct subitems, it's default viewer is a table. 
 |[[images/GUI/TV_unit_white.bmp]]|  A tree item with no data item and no subitems, e.g. a [[unit]].
 
+## colors
+The color used for a tree item name indicate it's status. Three statuses are distinguished:
+1. Not Calculated: an item is are not yet calculated.
+2. Valid: the results are calculated successfully and the integrity checks configured for the item and its suppliers are met.
+3. Failed: the application failed in updating the results or the integrity checks are not met. 
+In the first case, the results are not available; an error is raised indicating what problem occurred while updating the tree item. 
+In the second case, the results are available and can be presented in a view; a warning color indicates the results are not valid.
 
+The colors for these statuses can be viewed or edited with the Tools > GUI options dialog, section TreeView, Show state colors. 
+
+The application controls when and how to update tree items. If a user requests a view on a data item, the required tree items are first updated, before the results are presented in the view. If a tree item has become valid, this status is ‘stored’ until changes are made in the calculation rules. This means the second time the same view (or another view requiring the same data items) is requested, the data item is already valid and the results can be visualized immediately.
  
