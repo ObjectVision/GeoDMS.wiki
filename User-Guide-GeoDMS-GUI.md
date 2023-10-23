@@ -4,11 +4,11 @@ This guide focuses mainly on the user, who views the primary data, calculates mo
 
 
 ## topics
--[[desktop components]]
--[[treeview]]
--[[menu options]]
--[[detail pages]]
--[[map view]]
--[[table view]]
--[[classification and palette editor]]
--[[export primary data]]
+- [[desktop components]]
+- [[treeview]]
+- [[menu options]]
+- [[detail pages]]
+- [[map view]]
+- [[table view]]
+- [[classification and palette editor]]
+- [[export primary data]]
