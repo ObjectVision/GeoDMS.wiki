@@ -1,1 +1,1 @@
-[[images/qt.exe]]
+[[images/GUI/qt.png]]
