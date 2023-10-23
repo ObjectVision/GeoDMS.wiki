@@ -42,14 +42,14 @@ With a right mouse click, a pop-up menu can be requested for actions on the acti
 - **[[Export primary data]]** : exports the contents of the active data item (or the subitems of a container) with the export dialog.
 - **Step up to FailReason**: if a data item is failed, this option activates the first failed supplier. 
 - **Run up to Causa Prima (i.e. repeated Step up)**: if a data item is failed, the GeoDMS tries to find the the item for which the first error occurs.
-- **Open in Editor**: Opens the current item in the [[configurtaion File Editor]] as configured in the Settings > Local machine options dialog, section Configuration File Editor.  
+- **Open in Editor**: Opens the current item in the [[configuration File Editor]] as configured in the Settings > Local machine options dialog, section Configuration File Editor.  
 - **Update TreeItem**: update the tree item, without showing the result in a view. The process is visualized with a process scheme. 
 - **Update SubTree**: update the tree item and all it's subitems, without showing the result in a view. The process is visualized with a process scheme. 
 - **Code Analysis**: Four options to find out if the item configured is used in calculating results
   - _set source_: set the item as source item to be analysed
   - _set target_: set the item as target item for the calculation process 
   - _add target_: add the item as target item for the calculation process
-  - _clear target): clear the item as target item for the calculation process
+  - _clear target_: clear the item as target item for the calculation process
 - **Default**: calculate the results and use the default views (indicated by the icon) to view the results.
 - **Table**: calculate the results and present the results in a table view
 - **Map**: calculate the results and present the results in a map view
