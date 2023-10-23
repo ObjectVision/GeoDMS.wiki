@@ -1,4 +1,7 @@
-User Guides of the [[GeoDMS GUI]] (pdf format) are available for the multiple versions. They can also be used for intermediate versions, as the changes to the GUI per versions are usually limited. If substantial changes are made to the GUI, a new version of the User Guide will be made available.
+User Guides of the [[GeoDMS GUI]]  are still available for older versions of the GeoDMS GUI (Delphi variants).
+These guides are available in pdf format.
+
+They can also be used for intermediate versions, as the changes to the GUI per versions are usually limited. 
 
 -   [version 7309, examples LUS Demo (1.5 mb)](https://www.geodms.nl/downloads/UserGuide/USERGUIDE_GEODMS_GUI_7309.pdf)
 -   [version 7198, examples LUS Demo (1.5 mb)](https://www.geodms.nl/downloads/UserGuide/USERGUIDE_GEODMS_GUI_7198.pdf)
