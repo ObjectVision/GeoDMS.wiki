@@ -3,4 +3,10 @@ User's Guides are available in assisting users how to work with the [[GeoDMS GUI
 In the section [[How To Model]] information van be found on editing a model configuration or setting up a new project.
 
 
+***
 
+
+User Guides are available for the
+- current GeoDMS GUI
+- older versions of the GeoDMS GUI
+- [[GeoDMSRun]]
