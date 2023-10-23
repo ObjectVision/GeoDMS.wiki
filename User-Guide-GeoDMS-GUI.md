@@ -6,11 +6,11 @@ This guide focuses mainly on the user, who views the primary data, calculates mo
 The GeoDMS GUI is a Windows-based application. This user guide does not describe the generic Windows functionality like how to close, maximize or minimize a window. For more information on these topics refer to your Windows user guide. An Internet connection and installed browser are preferred, as the most actual help can be found at the above-mentioned website. 
 
 ## topics
-- [[desktop components]]
-- [[treeview]]
-- [[menu options]]
-- [[detail pages]]
-- [[map view]]
-- [[table view]]
-- [[classification and palette editor]]
-- [[export primary data]]
+- [[Desktop components]]
+- [[Treeview]]
+- [[Menu options]]
+- [[Detail pages]]
+- [[Map view]]
+- [[Table view]]
+- [[Classification and palette editor]]
+- [[Export primary data]]
