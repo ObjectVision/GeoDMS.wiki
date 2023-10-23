@@ -1,4 +1,4 @@
-[[images/GeoDMS_w600.png]]
+[[images/GUI/qt.png]]
 
 The GeoDMS GUI is used to visualise source data, calculation results and model logic.
 
