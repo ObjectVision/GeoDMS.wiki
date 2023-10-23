@@ -49,3 +49,9 @@ This Eventlog provides progress information on reading, calculating or writing d
 [[images/GUI/statusbar.png]]
 
 The statusbar presents information on the number of items to be calculated, the memory usage and, if a map view is opened, the coordinates in the map.
+
+
+## Fixed versus toggleable components
+
+The titlebar, main menu and statusbar are always visible. The other components can be made invisible (and visible again) from the menu option > View or with alt _number _keyboard combination.      
+
