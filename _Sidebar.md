@@ -12,7 +12,7 @@
   * [[Configuration File Editor|Configuration File Editor]]
   * [[Known Issues]]
 - [[User Guide|User Guide]]
-   * [[GUI|User Guide GeoDMS GUI]]
+   * [[GUI - older versions|User Guide GeoDMS GUI older variants (Delphi)]]
    * [[RUN|User Guide GeoDMS RUN]] 
 - [[How To Model|How To Model]]
   * [[Configuration Basics]]
