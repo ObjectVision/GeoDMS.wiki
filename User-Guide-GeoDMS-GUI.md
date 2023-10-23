@@ -7,10 +7,11 @@ The GeoDMS GUI is a Windows-based application. This user guide does not describe
 
 ## topics
 - [[Desktop components]]
-- [[Treeview]]
+- [[TreeView]]
 - [[Menu options]]
 - [[Detail pages]]
 - [[Map view]]
 - [[Table view]]
+- [[Eventlog]]
 - [[Classification and palette editor]]
 - [[Export primary data]]
