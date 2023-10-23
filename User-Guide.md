@@ -9,4 +9,4 @@ In the section [[How To Model]] information van be found on editing a model conf
 User Guides are available for the
 - current GeoDMS GUI
 - older versions of the GeoDMS GUI
-- [[GeoDMSRun]]
+- [[User Guide GeoDMS RUN|GeoDMS RUN]]
