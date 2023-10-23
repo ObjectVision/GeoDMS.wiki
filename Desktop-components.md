@@ -4,9 +4,12 @@ After activating the application, the following window is presented:
 
 
 [[images/GUI/desktop.png]]
+In this main window the following components can be distinguished:
+
 
 ## titlebar
 [[images/GUI/titlebar.png]]
+Titlebar with the opened configuration and GeoDMS version
 
 ## main menu 
 [[images/GUI/mainmenu.png]]
