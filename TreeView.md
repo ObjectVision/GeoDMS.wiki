@@ -10,7 +10,7 @@ The selected item in the Treeview is the active item in the application. This is
 
 ## icons
 
-The main purpose of the icons is to show which default viewer is used for an item. Double-clicking or pressing the Enter key on a selected tree item activates this viewer. The following icons are used to indicate this default viewer:
+The main purpose of the icons is to inform the user on the type of item and, if relevant, show which default viewer will be used for the item. Double-clicking or pressing the Enter key on a selected tree item activates this viewer. The following icons are used:
 
 |icon|description|
 |----|-----|
