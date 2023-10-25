@@ -35,7 +35,7 @@ In this page all the menu options are briefly described.
 * **List of loaded Configuration Files**: Activate a Window with the currently loaded configuration files, including their read data & time.
 * **Toggle _component_**: Toggles the component on or off. 
 
-## tools
+## Tools
 
 [[images/GUI/main_menu_tools.png]]
 
