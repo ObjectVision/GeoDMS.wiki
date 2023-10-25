@@ -20,6 +20,9 @@ In this page all the menu options are briefly described.
 
 [[images/GUI/main_menu_edit.png]]
 
+* **Open in Editor**: Opens the current item in the [[Configuration File Editor]] as configured in the Settings > Local machine options dialog, section Configuration File Editor. This option is also available from the pop-up menu of the [[TreeView]].
+
+
 ## View
 
 [[images/GUI/main_menu_view.png]]
