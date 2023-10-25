@@ -16,3 +16,10 @@ In this page all the menu options are briefly described.
   - _pin_ (in the future it will become possible to pin a configuration, not yet implemented)
   - _remove_: removes the configuration from the the recent file list.      
 
+## Edit
+
+[[images/GUI/main_menu_edit.png]]
+
+## View
+
+[[images/GUI/main_menu_view.png]]
