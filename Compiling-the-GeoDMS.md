@@ -99,3 +99,32 @@ version()
 
 Which should return a proper version string, which depends on the build time and type:
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/549fd537-293a-42de-8152-c5f3d6f81067)
+
+## Native Linux compilation (work in progress)
+Native Linux compilation is being prepared in the linux_gcc branch. 
+
+Steps that i did to get somewere are:
+* Install WSL (Ubuntu) and set ssh on port 23
+```
+sudo apt update
+sudo apt upgrade
+sudo apt install net-tools
+cd /etc/ssh/sshd_config
+vi sshd_config ;
+sudo service ssh restart
+```
+
+* install gcc and vcpkg
+
+```
+sudo apt install g++ gdb make ninja-build rsync zip
+sudo apt install vcpkg
+/mnt/c/vcpkg/scripts/buildsystems/vcpkg.cmake
+cd /mnt/c/vcpkg/scripts/buildsystems
+./bootstrap-vcpkg.sh
+vcpkg install boost --triplet x64-linux
+vcpkg integrate install
+```
+
+
+
