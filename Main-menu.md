@@ -13,6 +13,6 @@ In this page all the menu options are briefly described.
 * **Reopen current configuration (alt-R)**: Reopen the current configuration with the current and active expanded item and desktop. 
 * **Quit**: Exit the application.
 * **Recent configurations**: The recently opened configurations are presented. Select a configuration with the mouse or by pressing the number on the keyboard. The number of configurations is non limited. The number of configurations in this list is not limited. for each line in this list, with the right mouse click a pop-up menu can be activated with the following two options:
-  - _pin _(in the future it will become possible to pin a configuration, not yet implemented)
+  - _pin_ (in the future it will become possible to pin a configuration, not yet implemented)
   - _remove_, removes the configuration from the the recent file list.      
 
