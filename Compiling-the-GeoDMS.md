@@ -71,20 +71,16 @@ build the whole solution, or alternatively follow these steps as roadmap to buil
 All build products will be placed in the bin folder depending on the chosen build configuration, for instance the "GeoDmsRun.exe" file may reside in the: geodms/bin/Release/x64 folder.
 
 ## Python bindings (work in progress)
-Experimental python bindings are being developed in the GeoDmsPython git branch. First make sure python 3.10 or above is installed on your system, which can be downloaded [here](https://www.python.org/downloads/). Next make sure pybind11 is installed, using command:
+Python bindings are being developed in the GeoDmsPython git branch. First make sure python 3.10 or above is installed on your system, which can be downloaded [here](https://www.python.org/downloads/). Next make sure pybind11 is installed, using command:
 
 <pre>
+vcpkg install python3 --triplet x64-windows
 vcpkg install pybind11 --triplet x64-windows
 </pre>
 
-Then in the GeoDmsPython project properties make sure that the python header and library file locations are added in:
-- C/C++ -> Additional Include Directories : C:\Users\Cicada\AppData\Local\Programs\Python\Python310\Include;xx;xx;xx;
+Then in the GeoDmsPython project properties make sure that the include path refers correctly to your vcpkg python locations
+- C/C++ -> Additional Include Directories: 
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/f26f4be1-f106-4b76-9b6a-c30834f82184)
-- Linker -> All Options -> Additional Dependencies : C:\Users\Cicada\AppData\Local\Programs\Python\Python310\libs\*.lib;xx;xx;xx;
-![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/a734b636-a577-43cf-9574-c936a3078951)
-
-The python header and library file locations to be added can by found using the following command in a terminal:
-`python -m pybind11 --includes`
 
 If all is setup, GeoDmsPython project can be build without errors, the output will be named geodms.pyd in the output folder (python dynamic module).
 
