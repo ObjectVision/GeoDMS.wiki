@@ -17,3 +17,10 @@ Available gui scripting commands:
 * CascadeSubWindows
 * TileSubWindows
 * SaveValueInfo
+
+
+requested:
+* Goto cell in table
+* Activate ValueInfo (for active cell in table)
+* Select Range of Cells
+* Copy active range to clipboard
