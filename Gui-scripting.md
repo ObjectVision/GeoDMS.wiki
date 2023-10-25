@@ -3,7 +3,7 @@ Available gui scripting commands:
 * 	SendMain
 * 	SendFocus
 * 	SendActiveDmsControl
-* 	WmCopyActiveDmsControl // MSG=WM_COPYDATA, WPARAM=WindowHandle, LPARAM=cds(nrRemainingNumbers, {numbers})
+* 	WmCopyActiveDmsControl
 * 	DefaultView
 * 	ActivateItem
 * 	miExportViewPorts
