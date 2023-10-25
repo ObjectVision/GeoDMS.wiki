@@ -81,7 +81,7 @@ vcpkg install pybind11 --triplet x64-windows
 
 Then in the GeoDmsPython project properties make sure that the include path refers correctly to your vcpkg python locations
 - C/C++ -> Additional Include Directories: 
-![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/f26f4be1-f106-4b76-9b6a-c30834f82184)
+![image](https://github.com/ObjectVision/GeoDMS/assets/2284361/43b39724-032c-47cd-af08-3dcd142d85f5)
 
 If all is setup, GeoDmsPython project can be build without errors, the output will be named geodms.pyd in the output folder (python dynamic module).
 
