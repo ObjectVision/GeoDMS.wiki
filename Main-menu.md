@@ -39,9 +39,12 @@ In this page all the menu options are briefly described.
 
 [[images/GUI/main_menu_tools.png]]
 
-- **Code analysis**: Four options to find out if the item configured is used in calculating results (This option is also available from the pop-up menu of the [[TreeView]]):
+* **Code analysis**: Four options to find out if the item configured is used in calculating results (This option is also available from the pop-up menu of the [[TreeView]]):
   - _set source_: set the item as source item to be analysed
   - _set target_: set the item as target item for the calculation process 
   - _add target_: add the item as target item for the calculation process
   - _clear target_: clear the item as target item for the calculation process
-
+* **Eventlog filter**: Activate the filter to select the [[Eventlog]] messages.
+* **Open the root configuration file**: Opens the root item in the [[Configuration File Editor]] as configured in the Settings > Local machine options dialog, section Configuration File Editor. This option is available here, as the root item can not be activated in the [[TreeView]].
+* **Expand all items in the treeview**: This options expand a full configuration in the TreeView (can be time consuming). The option is mainly relevant for debugging purposes.
+ 
