@@ -15,3 +15,6 @@ The GeoDMS GUI is a Windows-based application. This user guide does not describe
 - [[Eventlog]]
 - [[Classification and palette editor]]
 - [[Export primary data]]
+- [[GUI Options dialog]]
+- [[Local machine Options dialog]]
+- [[Config Options dialog]]
