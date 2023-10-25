@@ -39,7 +39,7 @@ In this page all the menu options are briefly described.
 
 [[images/GUI/main_menu_tools.png]]
 
-- **Code Analysis**: Four options to find out if the item configured is used in calculating results (This option is also available from the pop-up menu of the [[TreeView]]):
+- **Code analysis**: Four options to find out if the item configured is used in calculating results (This option is also available from the pop-up menu of the [[TreeView]]):
   - _set source_: set the item as source item to be analysed
   - _set target_: set the item as target item for the calculation process 
   - _add target_: add the item as target item for the calculation process
