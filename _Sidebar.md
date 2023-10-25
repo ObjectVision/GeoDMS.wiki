@@ -51,3 +51,5 @@
   * [[MetaScript|MetaScript functions]]
   * [[Allocation|Allocation functions]]
   * [[Miscellaneous|Miscellaneous functions]]
+- Annex
+  * [[Gui scripting]]
