@@ -71,7 +71,8 @@ build the whole solution, or alternatively follow these steps as roadmap to buil
 All build products will be placed in the bin folder depending on the chosen build configuration, for instance the "GeoDmsRun.exe" file may reside in the: geodms/bin/Release/x64 folder.
 
 ## Python bindings (work in progress)
-Python bindings are being developed in the GeoDmsPython git branch. First make sure python 3.10 or above is installed on your system, which can be downloaded [here](https://www.python.org/downloads/). Next make sure pybind11 is installed, using command:
+Python bindings are being developed in the main development git branch (currently: v14). The GeoDmsPython project produces the required Python3 bindings using pybin11.
+First make sure python 3.10 or above is installed on your system, which can be downloaded [here](https://www.python.org/downloads/). Next make sure pybind11 is installed, using command:
 
 <pre>
 vcpkg install python3 --triplet x64-windows
@@ -100,10 +101,12 @@ version()
 Which should return a proper version string, which depends on the build time and type:
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/549fd537-293a-42de-8152-c5f3d6f81067)
 
+Additionally, you can run LoadConfigFromPython.py, located in the LoadConfigFromPython project folder.
+
 ## Native Linux compilation (work in progress)
 Native Linux compilation is being prepared in the linux_gcc branch. 
 
-Steps that i did to get somewere are:
+Steps that i did to get somewhere are:
 * Install WSL (Ubuntu) and set ssh on port 23
 ```
 sudo apt update
