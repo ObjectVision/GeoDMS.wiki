@@ -28,9 +28,7 @@ In this page all the menu options are briefly described.
 [[images/GUI/main_menu_view.png]]
 
 * **Default**: Activate the default viewer for the active [[data item]] (the option is only enabled for data items). The default viewer for all data that can be visualized in a map is the map view. For all other data items, the default viewer is the Table view. The icon in the [[TreeView]] indicates the default viewer.
-
 * **Table**: Activate the [[Table View]] for the active data item. The Table option becomes enabled if the tree item can be visualized in a Table.
-
 * **Map**: Activate the [[Map View]] for the active data item. The Map option becomes enabled if the tree item can be visualized in a Table.
 
 
