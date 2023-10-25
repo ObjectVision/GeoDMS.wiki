@@ -119,7 +119,6 @@ sudo service ssh restart
 ```
 sudo apt install g++ gdb make ninja-build rsync zip
 sudo apt install vcpkg
-/mnt/c/vcpkg/scripts/buildsystems/vcpkg.cmake
 cd /mnt/c/vcpkg/scripts/buildsystems
 ./bootstrap-vcpkg.sh
 vcpkg install boost --triplet x64-linux
