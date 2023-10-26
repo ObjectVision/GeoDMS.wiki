@@ -22,12 +22,10 @@ parameters can be set (see also the blue button with the i):
    - -n%L: line number in the file
 * **Set default parameters for the editor**: For Notepad ++ and Crimson Editor we have an advised set of parameters that can be set with this button. Based on the chosen application the correct set of parameters is chosen. 
 
-including some
-parameters for how to position the cursor at a specific location in a configuration file. 
-This functionality is used if errors occur in the configuration. If a text editor is 
-configured, the GeoDMS GUI can open the configuration file and, if supported by the 
-editor, indicate to the position in the file where the error was noticed. The following 
-parameters can be set:
-%F: file
-%L: line number in the file
-%C: column number in the fil
+**Parallel Processing**
+Parallel processing is a type of computation in which many calculations are carried out simultaneously by using multiple cores that perform tasks in separate threads. The current options are:
+* **Suspend view update to favor gui**: keeps the GUI responsive by suspending further calculation steps whenever user events are queued, and resume these when idle.
+* **Data-segment production as separate tasks**: split up operations into separate tasks per data-segment.
+* **Multiple operations simultaneously**:performs multiple operations simultaneously.
+* **Pipelined operations**: pipeline data-segment processing by delaying data-segment production to the tasks that requests such segments.
+It is advised to use the default settings in most cases. For specific configurations/machines it might be useful to deviate from these setting.
