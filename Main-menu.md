@@ -65,8 +65,8 @@ In this page all the menu options are briefly described.
 * **Close**: Close the active view.
 * **Close all**: Close all currently opened data views.
 * **Close all but this**: Close all opened data viewers except the currently active data view
------------------------
-* **_Views_**: A list of all opened views. The active view is presented with a blue background color in the icon. 
+***
+* **_Views_**: A list of all opened views. The active view is presented with a blue background color in the icon. Each view can be selected from this list. 
 
 ## Help
 
