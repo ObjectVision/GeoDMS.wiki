@@ -28,4 +28,5 @@ Parallel processing is a type of computation in which many calculations are carr
 * **Data-segment production as separate tasks**: split up operations into separate tasks per data-segment.
 * **Multiple operations simultaneously**:performs multiple operations simultaneously.
 * **Pipelined operations**: pipeline data-segment processing by delaying data-segment production to the tasks that requests such segments.
+
 It is advised to use the default settings in most cases. For specific configurations/machines it might be useful to deviate from these setting.
