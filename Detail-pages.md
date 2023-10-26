@@ -17,7 +17,7 @@ And, if the tree item is a [[data item]]:
 - The domain unit for which the item is available, including the element type, if relevant the geographic projection and the range (nr elements) of the domain.
 
 ## explore accessible namespaces 
-[[images/GUI/detail_page_explore.png]] 
+[[images/GUI/detail_page_explore.png]]<br>
 This detail page shows the name, description and storage type of the items in the NameSpace of the active Tree Item.
 
 ## all/non-default properties 
