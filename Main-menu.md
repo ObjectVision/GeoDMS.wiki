@@ -10,12 +10,12 @@ In this page all the menu options are briefly described.
 [[images/GUI/main_menu_file.png]]
 
 * **Open Configuration (Ctrl-O)**: Open a file dialog to select a new configuration. The current configuration is closed.
-* **Reopen current configuration (Alt-R)**: Reopen the current configuration with the current and active expanded item and desktop. 
+* **Reopen current Configuration (Alt-R)**: Reopen the current configuration with the current and active expanded item and desktop. 
 * **Quit**: Exit the application.<br>
 [[images/GUI/horizontal_line.png]]
-* **_Recent configurations_**: The recently opened configurations are presented. Select a configuration with the mouse or by pressing the number on the keyboard. The number of configurations is non limited. The number of configurations in this list is not limited. for each line in this list, with the right mouse click a pop-up menu can be activated with the following two options:
+* **_Recent configurations_**: The recently opened configurations are presented as separate menu items. Select a configuration with the mouse or by pressing the number on the keyboard. The number of configurations in this list is not limited. With the right mouse click a pop-up menu can be activated with the following two options:
   - _pin_ (in the future it will become possible to pin a configuration, not yet implemented)
-  - _remove_: removes the configuration from the the recent file list.      
+  - _remove_: removes the configuration from the the recent _Recent configurations_ menu options.      
 
 ## Edit
 
