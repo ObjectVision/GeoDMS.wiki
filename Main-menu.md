@@ -9,7 +9,7 @@ In this page all the menu options are briefly described.
 
 [[images/GUI/main_menu_file.png]]
 
-* **Open Configuration File (Ctrl-O)**: Open a file dialog to select a new configuration. The current configuration is closed.
+* **Open Configuration (Ctrl-O)**: Open a file dialog to select a new configuration. The current configuration is closed.
 * **Reopen current configuration (Alt-R)**: Reopen the current configuration with the current and active expanded item and desktop. 
 * **Quit**: Exit the application.<br>
 [[images/GUI/horizontal_line.png]]
