@@ -22,7 +22,7 @@ parameters can be set (see also the blue button with the i):
    - -n%L: line number in the file
 * **Set default parameters for the editor**: For Notepad ++ and Crimson Editor we have an advised set of parameters that can be set with this button. Based on the chosen application the correct set of parameters is chosen. 
 
-**Parallel Processing**
+**Parallel Processing**<br>
 Parallel processing is a type of computation in which many calculations are carried out simultaneously by using multiple cores that perform tasks in separate threads. The current options are:
 * **Suspend view update to favor gui**: keeps the GUI responsive by suspending further calculation steps whenever user events are queued, and resume these when idle.
 * **Data-segment production as separate tasks**: split up operations into separate tasks per data-segment.
