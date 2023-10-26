@@ -19,7 +19,7 @@ The following options can be set:
 * **Parameters**: Parameters are needed to open the Configuration File Editor with the relevant configuration file on the relevant line. The following 
 parameters can be set (see also the blue button with the i):
    - %F: file, "" are needed for paths with spaces
-   - n%L: line number in the file
+   - -n%L: line number in the file
 * **Set default parameters for the editor**: For Notepad ++ and Crimson Editor we have an advised set of parameters that can be set with this button. Based on the chosen application the correct set of parameters is chosen. 
 
 including some
