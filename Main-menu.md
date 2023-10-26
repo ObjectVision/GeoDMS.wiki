@@ -74,3 +74,6 @@ In this page all the menu options are briefly described.
 
 [[images/GUI/main_menu_help.png]]
 
+* **About GeoDms**: Open the About GeoDms box for information on the GeoDMS version and the used components.
+* **About Qt**: Opens the About Qt box for information on the Qt version used to develop the GUI
+* **Wiki** : Opens the Wiki page of the GeoDms with documentation on how to use the GeoDMS
