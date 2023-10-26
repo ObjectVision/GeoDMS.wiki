@@ -3,7 +3,7 @@ _[[User Guide GeoDMS GUI]]_ - detail pages
 ## introduction
 Detail Pages present a detailed overview on the active [[Tree Item]]. 
 
-## generic properties<BR>
+## generic properties
 This page presents the most relevant properties of a Tree Item and it's [[domain unit]] and [[values unit]] (if applicable). 
 [[images/GUI/detail_page_generic.png]]
 
