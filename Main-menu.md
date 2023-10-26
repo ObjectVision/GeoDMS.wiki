@@ -48,3 +48,15 @@ In this page all the menu options are briefly described.
 * **Open the root configuration file**: Opens the root item in the [[Configuration File Editor]] as configured in the Settings > Local machine options dialog, section Configuration File Editor. This option is available here, as the root item can not be activated in the [[TreeView]].
 * **Expand all items in the treeview**: This options expand a full configuration in the TreeView (can be time consuming). The option is mainly relevant for debugging purposes.
  
+## Settings
+
+[[images/GUI/main_menu_settings.png]]
+
+## Windows
+
+[[images/GUI/main_menu_windows.png]]
+
+## Help
+
+[[images/GUI/main_menu_help.png]]
+
