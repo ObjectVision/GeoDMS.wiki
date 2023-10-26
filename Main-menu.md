@@ -56,7 +56,7 @@ In this page all the menu options are briefly described.
 * **Local machine Options**: Activate a dialog to [[set options for the Local machine|Local machine Options dialog]].
 * **Config Options**: Activate a dialog to [[override placeholder folders|Config Options dialog]] on the Local machine.
 
-## Windows
+## Window
 
 [[images/GUI/main_menu_windows.png]]
 
