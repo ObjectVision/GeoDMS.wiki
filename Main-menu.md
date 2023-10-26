@@ -12,7 +12,8 @@ In this page all the menu options are briefly described.
 * **Open Configuration File (Ctrl-O)**: Open a file dialog to select a new configuration. The current configuration is closed.
 * **Reopen current configuration (Alt-R)**: Reopen the current configuration with the current and active expanded item and desktop. 
 * **Quit**: Exit the application.
-* **Recent configurations**: The recently opened configurations are presented. Select a configuration with the mouse or by pressing the number on the keyboard. The number of configurations is non limited. The number of configurations in this list is not limited. for each line in this list, with the right mouse click a pop-up menu can be activated with the following two options:
+[[images/GUI/horizontal_line.png]]
+* **_Recent configurations_**: The recently opened configurations are presented. Select a configuration with the mouse or by pressing the number on the keyboard. The number of configurations is non limited. The number of configurations in this list is not limited. for each line in this list, with the right mouse click a pop-up menu can be activated with the following two options:
   - _pin_ (in the future it will become possible to pin a configuration, not yet implemented)
   - _remove_: removes the configuration from the the recent file list.      
 
@@ -33,6 +34,7 @@ In this page all the menu options are briefly described.
 * **Statistics**: Activate a Window with general statistics for the active data item. The option becomes enabled for data items. _The results in the Statistics view can differ slightly from calculated aggregated values. The Statistics view calculates all present values in a float64 format. If an aggregation is performed on a float32 data item, the results are round off after the calculations to a float32 format._
 * **Calculation times**: Activate a Window with the calculation times and memory usage of the last task that took more than 1 second to complete. This option becomes enabled if such tasks are available.
 * **List of loaded Configuration Files**: Activate a Window with the currently loaded configuration files, including their read data & time.
+[[images/GUI/horizontal_line.png]]
 * **Toggle _component_**: Toggles the component on or off. 
 
 ## Tools
