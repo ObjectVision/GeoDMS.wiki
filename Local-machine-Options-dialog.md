@@ -33,3 +33,8 @@ It is advised to use the default settings in most cases. For specific configurat
 
 **Treshold for memory flushing wait procedure**<br>
 If your machine is using (almost) all it's memory, it becomes less responsive. With this treshold you can set a percentage of the total memory used at which the GeoDMS starts flushing the memory to stay responsive. In general if you increase the value, the GeoDMS calculates faster, but becomes less responsive for calculations with large datasets. In most cases we advice to use a value between 80% and 90%.
+
+**Logging**<br>
+* **Write TraceLog file**:
+This option activates the generation of a log file (called trace.log) by the GeoDms. The trace.log file logs information about the calculation processes and can be used for debugging purposes. The log file is saved in the project specific subfolder of the configured Local Data placeholder.
+
