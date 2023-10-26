@@ -21,16 +21,21 @@ And, if the tree item is a [[data item]]:
 This detail page shows the name, description and storage type of the items in the NameSpace of the active Tree Item.
 
 ## all/non-default properties 
-[[images/GUI/detail_page_properties.png]]
+[[images/GUI/detail_page_properties.png]]<br>
 This detail page has a toggle state:
-- all : all relevant properties for the active Tree Item are presented
-- non-default: all properties with a configured value (not the default value) for the active Tree Item are presented
+- all : all relevant properties for the active tree item are presented.
+- non-default: all properties with a configured value (not the default value) for the active Tree Item are presented.
 
 ## configuration
 [[images/GUI/detail_page_configuration.png]]
+The detail page shows the configuration syntax of the active tree item (and if available, it’s subitems).
 
 ## source description 
 [[images/GUI/detail_page_source.png]]
+This detail page describes, if relevant, information about all sources used to calculate a data item. If a source property is configured for a data item, this information is presented, of not the data sources names (files) is presented
 
 ## meta information reference 
 [[images/GUI/detail_page_meta.png]]
+For more information on a tree item, an URL [[property]] can be configured that refers to a document on the local machine or on the web. A reference to this document is shown in this detail page for the item for which the URL property is configured as well as for each [[subitem]].
+
+ 
