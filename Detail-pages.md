@@ -6,7 +6,7 @@ Detail Pages present a detailed overview on the active [[Tree Item]].
 ## generic properties
 [[images/GUI/detail_page_generic.png]]
 
-This page presents the most relevant properties of a Tree Item. The page shows:
+This page presents the most relevant [[properties|property]] of a Tree Item. The page shows:
 - The full name and if configured: label, description.
 
 And, if the tree item is a [[data item]]: 
@@ -17,10 +17,14 @@ And, if the tree item is a [[data item]]:
 - The domain unit for which the item is available, including the element type, if relevant the geographic projection and the range (nr elements) of the domain.
 
 ## explore accessible namespaces 
-[[images/GUI/detail_page_explore.png]]
+[[images/GUI/detail_page_explore.png]] 
+This detail page shows the name, description and storage type of the items in the NameSpace of the active Tree Item.
 
 ## all/non-default properties 
 [[images/GUI/detail_page_properties.png]]
+This detail page has a toggle state:
+- all : all relevant properties for the active Tree Item are presented
+- non-default: all properties with a configured value (not the default value) for the active Tree Item are presented
 
 ## configuration
 [[images/GUI/detail_page_configuration.png]]
