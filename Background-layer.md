@@ -16,4 +16,4 @@ character is used as delimiter between the item names.
 
 ## WMTS
 
-Since version 7.163 the GeoDMS supports web mapping services ([WMTS](https://en.wikipedia.org/wiki/Web_Map_Service)) as an alternative background layer. See [[WMS background layer]] for examples on how to configure such a WMS webservice.
+Since version 7.163 the GeoDMS supports web mapping services ([WMTS](https://en.wikipedia.org/wiki/Web_Map_Tile_Service)) as an alternative background layer. See [[WMTS background layer]] for examples on how to configure such a WMS webservice.
