@@ -14,6 +14,6 @@ unit&lt;fpoint&gt; point_rd := baseunit('m', fpoint)
 In the example two [[data items|data item]] are configured as Background Layer, of which ten are scale dependent. A semicolon(;)
 character is used as delimiter between the item names.
 
-## WMS
+## WMTS
 
-Since version 7.163 the GeoDMS supports web mapping services ([WMS](https://en.wikipedia.org/wiki/Web_Map_Service)) as an alternative background layer. See [[WMS background layer]] for examples on how to configure such a WMS webservice.
+Since version 7.163 the GeoDMS supports web mapping services ([WMTS](https://en.wikipedia.org/wiki/Web_Map_Service)) as an alternative background layer. See [[WMS background layer]] for examples on how to configure such a WMS webservice.
