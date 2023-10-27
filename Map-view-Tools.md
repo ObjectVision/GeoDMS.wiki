@@ -14,9 +14,9 @@ This toolbar consists of the following tools:
 | [[images/GUI/tools/TB_copy.bmp]]| copy the visible contents of map view to the clipboard.|
 | | |
 | [[images/GUI/tools/TB_zoom_all_layers.bmp]]| make the extent of **all layers** fit in the map view.|
-| [[images/GUI/tools/TB_zoom_active_layer.bmp.bmp]]| make the extent of the **active layers** fit in the map view.|
-| [[images/GUI/tools/TB_zoomin_button.bmp.bmp]]| zoom in the map view by drawing a rectangle.|
-| [[images/GUI/tools/TB_zoomout_button.bmp.bmp]]| zoom out in the map view by clicking on a location.|
+| [[images/GUI/tools/TB_zoom_active_layer.bmp]]| make the extent of the **active layers** fit in the map view.|
+| [[images/GUI/tools/TB_zoomin_button.bmp]]| zoom in the map view by drawing a rectangle.|
+| [[images/GUI/tools/TB_zoomout_button.bmp]]| zoom out in the map view by clicking on a location.|
 
 
 
