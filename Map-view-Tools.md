@@ -28,11 +28,7 @@ This toolbar consists of the following tools:
 | [[images/GUI/tools/TB_select_none.bmp]]| deselect all elements in the active layer.|
 | [[images/GUI/tools/TB_show_selected_features.bmp]]| show only selected elements.|
 | | |
-| [[images/GUI/tools/TB_toggle_layout_3.bmp]],[[images/GUI/tools/TB_toggle_layout_2.bmp]],[[images/GUI/tools/TB_toggle_layout_1.bmp]]| action to toggle between three layout options of the map view. By default, the legend and the overview map are visible in each map view. With the toggle layout tool, the user can select between three options:
-- Legend and overview map visible (default)
-- No legend and no overview map visible
-- Only legend visible, no overview map
-The tool presents a picture of the layout that will be presented if the tool is activated.| 
+| [[images/GUI/tools/TB_toggle_layout_3.bmp]][[images/GUI/tools/TB_toggle_layout_2.bmp]][[images/GUI/tools/TB_toggle_layout_1.bmp]]| action to toggle between three layout options of the map view. By default, the legend and the overview map are visible in each map view. With the toggle layout tool, the user can select between three options: - Legend and overview map visible (default) - No legend and no overview map visible - Only legend visible, no overview map. The tool presents a picture of the layout that will be presented if the tool is activated.| 
 
 
 
