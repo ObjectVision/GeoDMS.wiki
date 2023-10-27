@@ -44,3 +44,11 @@ _examples of label data layers for polygon and point data_
 ### background layers
 
 A [[background layer]] is visualized automatically when a view for the coordinate system for which this layer is configured is created. The background layer is used as a reference and is usually a WMTS layer. 
+
+### active layer
+
+[[images/GUI/layer_active.png]]<br>
+
+Each map view has one active layer, shown in the title of the map view. The active layer is the layer on which the layer-specific (toolbar) functions are executed. A layer can be activated from the legend. In this legend the active layer is indicated by a blue background color in the title as in the figure.
+
+The user can switch between active layers by clicking on the layer title. By default, the last layer added to the map view becomes the active layer.
