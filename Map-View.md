@@ -12,9 +12,9 @@ To view data in a map view, first activate a [[tree item|Tree Item]] that can be
 
 A new map can be created or a layer can be added to an existing map by activating one of the following actions listed in the table. 
 
-action|no active map view|active map view
-----------------------------------------
-double click on active item|new map window|layer opened in active map view with same coordinate system
+|action|no active map view|active map view|
+|------|------------------|----------------|
+|double click on active item|new map window|layer opened in active map view with same coordinate system|
 
 
 
