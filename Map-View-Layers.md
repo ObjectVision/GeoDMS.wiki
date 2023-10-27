@@ -1,9 +1,9 @@
-# layers
+## layers
 A map view consists of one or multiple layers, with coordinates expressed in the same coordinate system.
 
 In the GeoDMS a distinction can be made in the following layer types:
 
-## data layers
+### data layers
 
 Layers use to present data related to a [[geographic domain|geographic grid domain]]. Such a domain can be visualised in a map view with [[grid cells|grid]] (for [[grid domains|Grid Domain]]), [[polygons|polygon]], [[arcs|arc]] or [[points|point]]  (for [[one-dimensional domains|One dimensional domain]]) as in the following example:
 
@@ -19,7 +19,7 @@ A specific type of a data layer is the **label layer**. Text labels can be used 
 [[images/GUI/layer_label.png]]<br>
 _examples of label data layers for polygon and point data_
 
-## background layers
+### background layers
 
 A [[background layer]] is visualized automatically when a view for the coordinate system for which this layer is configured is created. The background layer is used as a reference and is usually a WMTS layer. 
 
