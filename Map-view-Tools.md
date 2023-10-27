@@ -17,6 +17,16 @@ This toolbar consists of the following tools:
 | [[images/GUI/tools/TB_zoom_active_layer.bmp]]| make the extent of the **active layers** fit in the map view.|
 | [[images/GUI/tools/TB_zoomin_button.bmp]]| zoom in the map view by drawing a rectangle.|
 | [[images/GUI/tools/TB_zoomout_button.bmp]]| zoom out in the map view by clicking on a location.|
+| | |
+| [[images/GUI/tools/TB_zoom_selectie.bmp]]| make the extent of **the selected elements** fit in the map view.|
+| [[images/GUI/tools/TB_select_object.bmp]]| select elements in the active layer by left mouse-click (use Shift to add, Ctrl to deselect).|
+| [[images/GUI/tools/TB_select_rect.bmp]]| select elements in the active layer by drawing a rectangle (use Shift to add, Ctrl to deselect).|
+| [[images/GUI/tools/TB_select_circle.bmp]]| select elements in the active layer by drawing a circle (use Shift to add, Ctrl to deselect).|
+| [[images/GUI/tools/TB_select_poly.bmp]]| select elements in the active layer by drawing a polygon (use Shift to add, Ctrl to deselect).|
+| [[images/GUI/tools/TB_select_district.bmp]]| select contiguous regions in the active layer by clicking on them (use Shift to add, Ctrl to deselect).|
+| [[images/GUI/tools/TB_select_all.bmp]]| select all elements in the active layer.|
+| [[images/GUI/tools/TB_select_none.bmp]]| deselect all elements in the active layer.|
+| [[images/GUI/tools/TB_show_selected_features.bmp]]| show only selected elements.|
 
 
 
