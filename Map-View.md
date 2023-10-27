@@ -6,7 +6,7 @@ A map view consists of layers, each layer is related to one or more data items. 
 
 ## how to view data in a a map.  
 
-The menu option: Map views can be activated by activating [[tree items|Tree Item]] that can be geographically related (indicated with a map icon ( ). 
+To view data in a map view, first activate a [[tree item|Tree Item]] that can be geographically related (indicated with a map icon ( ). 
 
 
 A new map can be created or a layer can be added to an existing map by selecting a 
