@@ -30,7 +30,7 @@ In the GeoDMS a distinction can be made in the following layer types:
 Layers use to present data related to a [[geographic domain|geographic grid domain]]. Such a domain can be visualised in a map view with [[grid cells|grid]] (for [[grid domains|Grid Domain]]), [[polygons|polygon]], [[arcs|arc]] or [[points|point]]  (for [[one-dimensional domains|One dimensional domain]]) as in the following example:
 
 [[images/GUI/layer_types.png]]<br>
-_Examples of data layers with grid, polygons, arcs and points data_
+_examples of data layers with grid, polygons, arcs and points data_
 
 In these layers, the grid cell, polygons, arcs and/or points are visualized with one or multiple [[visualization styles|Visualisation Style]] (colors, symbols, size etc.). The possible styles are dependent on the layer type.
 
@@ -39,9 +39,8 @@ In these layers, the grid cell, polygons, arcs and/or points are visualized with
 A specific theme of a data layer is a text label. Text labels can be used for polygon and point layers, see example: 
 
 [[images/GUI/layer_label.png]]<br>
-_Examples of label data layers for polygon and point data_
-
+_examples of label data layers for polygon and point data_
 
 ### background layers
 
-A reference grid layer can be configured as a background layer. This means in all map views this layer is visualized automatically when the view is created (see the modeler’s guide for how to configure a default layer)
+A [[background layer]] is visualized automatically when a view for the coordinate system for which this layer is configured is created. The background layer is used as a reference and is usually a WMTS layer. 
