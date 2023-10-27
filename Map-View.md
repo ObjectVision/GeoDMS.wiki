@@ -34,15 +34,12 @@ _Examples of data layers with grid, polygons, arcs and points data_
 
 In these layers, the grid cell, polygons, arcs and/or points are visualized with one or multiple [[visualization styles|Visualisation Style]] (colors, symbols, size etc.). The possible styles are dependent on the layer type.
 
-The style values refer to classes in a classification scheme. This implies that a palette (e.g. color, size, symbol) and, if the data item is 
-not yet classified, a classification is needed to visualize a data item as a thematic layer. If no classification is found for the data item or its values unit (see chapter 10 for more information), a data item cannot be visualized thematically. Layers can be activated with the actions listed in paragraph 7.1. The grid layer type is  activated for each numeric data item with a grid domain as domain unit. For the vector 
-data types (polygon, arc and point), the geographic format specified for the values User Guide GeoDMS GUI 7.309
-36
-unit of the feature data item, determines if the data is visualized as point, arc or 
-polygon (see the modeler’s guide how to configure these values types).
-A specific theme of a layer is a text label. Text labels can be used for polygon and 
-point layers. 
+[[Numeric|Numerical]] data items often need to be classified to be visualized as layer. [[Classification schemes|Classification]] can be configured, or a default scheme is made when the data is requested in a map view.    
 
+A specific theme of a data layer is a text label. Text labels can be used for polygon and point layers, see example: 
+
+[[images/GUI/layer_label.png]]<br>
+_Examples of label data layers for polygon and point data_
 
 
 ### background layers
