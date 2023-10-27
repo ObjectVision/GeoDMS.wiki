@@ -23,5 +23,5 @@ A new map can be created or a layer can be added to an existing map by activatin
 ## topics
 - [[layers|Map View Layers]]
 - [[tools|Map view Tools]]
-- [[legends|Map view Legend]]
+- [[legend|Map view Legend]]
 
