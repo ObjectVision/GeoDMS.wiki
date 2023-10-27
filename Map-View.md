@@ -6,11 +6,11 @@ A map view consists of layers, each layer is related to one or more data items. 
 
 ## activate map view  
 
-To view data in a map view, first activate a [[tree item|Tree Item]] that can be geographically related (indicated with a map icon ([[images/GUI/TV_globe.bmp]]). 
+To view data in a map view, first activate a [[tree item|Tree Item]] that can be geographically related (indicated with a map icon [[images/GUI/TV_globe.bmp]). 
 
 A new map can be created or a layer can be added to an existing map by activating one of the following actions listed in the table. 
 
-Action|No active map view|Active map view
+action|no active map view|active map view
 ----------------------------------------
 double click on active item|new map window|layer opened in active map view with same coordinate system
 
