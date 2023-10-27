@@ -1,4 +1,11 @@
-One or a set of [[data items|data item]] can be configured as background layer. A background layer is automatically presented in each new map view.
+## WMTS
+
+Since version 7.163 the GeoDMS supports web mapping services ([WMTS](https://en.wikipedia.org/wiki/Web_Map_Tile_Service)) as a background layer. See [[WMTS background layer]] for examples on how to configure such a WMS webservice.
+
+Using a WMTS background layer is advised for most projects, as it is a scale dependent and limits the amount of data that need to be shipped for a project.  
+
+## data items
+If a coordinate system is used without WMTS services, it is also possible to configure [[data items|data item]] as background layer. 
 
 The background layer usually consists of a (set of) reference layers, they can be scale dependent. In the legend of the map view they are combined to one entry called Background.
 
@@ -14,6 +21,3 @@ unit&lt;fpoint&gt; point_rd := baseunit('m', fpoint)
 In the example two [[data items|data item]] are configured as Background Layer, of which ten are scale dependent. A semicolon(;)
 character is used as delimiter between the item names.
 
-## WMTS
-
-Since version 7.163 the GeoDMS supports web mapping services ([WMTS](https://en.wikipedia.org/wiki/Web_Map_Tile_Service)) as an alternative background layer. See [[WMTS background layer]] for examples on how to configure such a WMS webservice.
