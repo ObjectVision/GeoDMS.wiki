@@ -18,7 +18,7 @@ This toolbar consists of the following tools:
 | [[images/GUI/tools/TB_zoomin_button.bmp]]| zoom in the map view by drawing a rectangle.|
 | [[images/GUI/tools/TB_zoomout_button.bmp]]| zoom out in the map view by clicking on a location.|
 | | |
-| [[images/GUI/tools/TB_zoom_selectie.bmp]]| make the extent of **the selected elements** fit in the map view.|
+| [[images/GUI/tools/TB_zoom_selected.bmp]]| make the extent of **the selected elements** fit in the map view.|
 | [[images/GUI/tools/TB_select_object.bmp]]| select elements in the active layer by left mouse-click (use Shift to add, Ctrl to deselect).|
 | [[images/GUI/tools/TB_select_rect.bmp]]| select elements in the active layer by drawing a rectangle (use Shift to add, Ctrl to deselect).|
 | [[images/GUI/tools/TB_select_circle.bmp]]| select elements in the active layer by drawing a circle (use Shift to add, Ctrl to deselect).|
