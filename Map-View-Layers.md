@@ -1,3 +1,5 @@
+_[[User Guide GeoDMS GUI]]_ - [[map view|Map View]] layers
+
 ## layers
 A map view consists of one or multiple layers, with coordinates expressed in the same coordinate system.
 
