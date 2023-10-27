@@ -15,34 +15,11 @@ A new map can be created or a layer can be added to an existing map by activatin
 |action|no active map view|active map view|
 |------|------------------|----------------|
 |double click on active item|new map window|layer opened in active map view with same coordinate system|
+|enter key on active item   |new map window|layer opened in active map view with same coordinate system|
+|main/pop-up menu option default view|new map window|layer opened in active map view with same coordinate system|
+|main/pop-up menu option map view|new map window||new map window| 
+|Ctrl-M on active item|new map window|new map window| 
+|drag and drop to view|new map window|layer opened in active map view with same coordinate system| 
 
-
-
-Action No active map view Active map view
-Double click on selected tree 
-item 
-New map window Layer opened in active 
-map view with same 
-coordinate system
-Enter key on selected tree 
-item
-New map window Layer opened in active 
-map view with same 
-coordinate system
-Main/pop-up menu option 
-Default View
-New map window Layer opened in active 
-map view with same 
-coordinate system
-Main/pop-up menu option 
-Map View 
-New map window New map window
-Ctrl-M on selected tree item New map window New map window
-Drag and drop to view 
-area/active window
-New map window Layer opened in active 
-map view with same 
-coordinate system
-A reference grid layer can be configured as a background layer. This means in all map 
-views this layer is visualized automatically when the view is created (see the modeler’s
-guide for how to configure a default layer)
+#background layer
+A reference grid layer can be configured as a background layer. This means in all map views this layer is visualized automatically when the view is created (see the modeler’s guide for how to configure a default layer)
