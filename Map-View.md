@@ -14,12 +14,12 @@ A new map can be created or a layer can be added to an existing map by activatin
 
 |action|no active map view|active map view|
 |------|------------------|----------------|
-|**double click** on active item|new map window|layer opened in active map view with same coordinate system|
-|**enter key** on active item   |new map window|layer opened in active map view with same coordinate system|
-|main/pop-up menu option **default view**|new map window|layer opened in active map view with same coordinate system|
+|**double click** on active item|new map window|added to active map view with same coordinate system|
+|**enter key** on active item   |new map window|ladded to active map view with same coordinate system|
+|main/pop-up menu option **default view**|new map window|added to active map view with same coordinate system|
 |main/pop-up menu option **map view**|new map window|new map window| 
 |**Ctrl-M** on active item|new map window|new map window| 
-|**drag and drop** to view|new map window|layer opened in active map view with same coordinate system| 
+|**drag and drop** to view|new map window|added to active map view with same coordinate system| 
 
 #background layer
 A reference grid layer can be configured as a background layer. This means in all map views this layer is visualized automatically when the view is created (see the modeler’s guide for how to configure a default layer)
