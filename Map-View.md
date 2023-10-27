@@ -15,7 +15,6 @@ A new map can be created or a layer can be added to an existing map by activatin
 |action|no active map view|active map view|
 |------|------------------|----------------|
 |**double click** on active item|new map window|added to active map view with same coordinate system|
-|**enter key** on active item   |new map window|added to active map view with same coordinate system|
 |main/pop-up menu option **default view**|new map window|added to active map view with same coordinate system|
 |main/pop-up menu option **map view**|new map window|new map window| 
 |**Ctrl-M** on active item|new map window|new map window| 
