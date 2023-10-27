@@ -29,7 +29,7 @@ In the GeoDMS a distinction can be made in the following layer types:
 
 Layers use to present data related to a [[geographic domain|geographic grid domain]]. Such a domain can be visualised in a map view with [[grid cells|grid cell]] (for [[grid domains|Grid Domain]]), [[polygons|polygon]], [[arcs|arc]] or [[points|point]]  (for [[one-dimensional domains|One dimensional domain]]) as in the following example:
 
-[[images/GUI/layer_types.png]]
+[[images/GUI/layer_types.png]]<br>
 _Examples of data layers with grid, polygons, arcs and points data_
 
 In these layers, the grid cell, polygons, arcs and/or points are visualized with one or multiple visualization styles (colors, symbols, size etc.). The possible styles are dependent on the layer type. 
