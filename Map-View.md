@@ -21,7 +21,7 @@ A new map can be created or a layer can be added to an existing map by activatin
 |**drag and drop** to view|new map window|added to active map view with same coordinate system| 
 
 ## topics
-- [[layers|Map view Layer]]
+- [[layers|Map View Layers]]
 - [[tools|Map view Tools]]
 - [[legends|Map view Legend]]
 
