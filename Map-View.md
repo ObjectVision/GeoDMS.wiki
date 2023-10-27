@@ -36,7 +36,7 @@ In these layers, the grid cell, polygons, arcs and/or points are visualized with
 
 [[Numeric|Numerical]] data items often need to be classified to be visualized as layer. [[Classification schemes|Classification]] can be configured, or a default scheme is made when the data is requested in a map view.    
 
-A specific theme of a data layer is a text label. Text labels can be used for polygon and point layers, see example: 
+A specific type of a data layer is the **label layer**. Text labels can be used for polygon and point layers, see example: 
 
 [[images/GUI/layer_label.png]]<br>
 _examples of label data layers for polygon and point data_
