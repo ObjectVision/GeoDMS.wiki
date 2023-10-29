@@ -1,4 +1,4 @@
-_[[User Guide GeoDMS GUI]]_ - Table View
+_[[User Guide GeoDMS GUI]]_ - table view
 
 ## Table View
 
@@ -7,4 +7,15 @@ The Table presents [[data items|data item]] or a set of data items of the same [
 item of a classification). These items are indicated by an icon.
 - Containers with data items as subitems (first level subitems). The first data item of this container determines the domain unit of the Table, all data items that have this same common domain unit are visualized in the grid. These items are indicated by an icon.
  
-As with the map view, a new Table can be activated for a tree item, or the tree item can be added to an already opened Table (if this opened view is of the same domain unit as the requested data item). The following table shows the possible actions to visualize a tree item in a Table and the results of the actions:
+
+## activate table view  
+
+As with the map view, a new Table can be activated for a tree item, or the tree item can be added to an already opened Table (if this opened view is of the same domain unit as the requested data item). The following table shows the possible actions to visualize a tree item in a Table and the results of the actions.
+
+|action|no active table for the requested domain|active table for the requested domain|active table for other domain|
+|------|------------------|----------------|----------------|
+|Double click on active tree item (if Table is default viewer, indicated by the or icon)|new map window|added to active map view with same coordinate system|
+|main/pop-up menu option **default view**|new map window|added to active map view with same coordinate system|
+|main/pop-up menu option **map view**|new map window|new map window| 
+|**Ctrl-M** on active item|new map window|new map window| 
+|**drag and drop** to view|new map window|added to active map view with same coordinate system| 
