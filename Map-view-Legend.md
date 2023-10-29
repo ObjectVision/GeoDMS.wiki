@@ -34,12 +34,6 @@ Based on the type of layer some additional layer specific options are available:
 - **Activate TreeItem of Layer Aspect**: for each aspect the corresponding [[Tree Item]] with the thematic data and, if used, class breaks and aspect values can be activated in the [[TreeView]]. The submenu’s present the items with relevant aspects and items and their parents. With a left mouse click, the requested item becomes activated. 
 - **Select SubLayer(s)**, (not for grid layers); the different style aspects used to draw a layer can be activated separately. The style aspects differ for the different layers types. Therefore, the set of submenu options differ per layer type. A indicates a style aspect is active (visible). For polygon and point layers, labels can be activated with the Select SubLayer > Label > Visible menu option.
 - **Zoom 1 Grid to 1 Pixel** (only for grid layers): The layer is zoomed to the level at which each grid cell corresponds to one pixel. This is often the most elegant level to present a grid. For [[background layers|background layer]] this option can be used to zoom to the level at which the layer is rendered.   
-- **Show Palette** (only in case a palette item is used for visualization): This option toggles between showing and hiding the palette and label information in the legend of the classification scheme used for the data item. A character before the menu option indicates the information is shown. 
-- Edit Palette
-This option activates the edit classification dialogue (see chapter 10) to edit the 
-classification/palette used to draw the layer.
-The Edit classification dialogue presents a table, the table tools (see chapter
-8.3) can be used for this table.
-The pop-up menu can also be activated by right mouse clicking in the map view. The 
-layers visible in the map view are shown and the similar functions are available for 
-these layers and for the general map view/legend options
+- **Show Palette** (only in case a palette item is used for visualization): This option toggles between showing and hiding the palette and label information in the legend of the classification scheme used for the data item. A checkmark before the menu option indicates the information is shown. 
+- **Edit Palette** This option activates the - [[Classification and Palette editor]] to edit the classification/palette used to draw the layer.
+
