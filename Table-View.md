@@ -1,3 +1,5 @@
+_[[User Guide GeoDMS GUI]]_ - Table View
+
 ## Table View
 
 The Table presents [[data items|data item]] or a set of data items of the same domain unit in a Table. All data items can be visualized in Table. The Table is the default view for items that cannot be visualized in a geographic view, these items can be:
