@@ -30,15 +30,9 @@ The sequence can also be adapted for dragging and dropping the layer.
 
 Based on the type of layer some additional layer specific options are available:
 - **Show Statistics on _layer_:** presents a Windows with the same statistics as presented in the Statistics Window from the View menu.
-- Classify with: if one or more classifications are available for the data item 
-shown as attribute layer, these are presented here. The user can select from 
-the relevant classifications.
-- Activate TreeItem of Layer Aspect: for each aspect the thematic data and, 
-if used, class breaks and aspect values can be activated. The submenu’s 
-present the relevant aspects and items and their parents. With a left mouse 
-click, the requested item becomes activated. The dominant ggModel layer has 
-only a brush color aspect, so only this Activate option is presented in the 
-example.
+- **Classify ...**: if one or more classifications are available for the [[data item]] in the layer, these are presented here. The user can select from the relevant classifications.
+- **Activate TreeItem of Layer Aspect**: for each aspect the thematic data and, if used, class breaks and aspect values can be activated. The submenu’s 
+present the relevant aspects and items and their parents. With a left mouse click, the requested item becomes activated. 
 - Select SubLayer(s), (not for grid layers); the different style aspects used 
 to draw a layer can be activated separately. The style aspects differ for the 
 different layers types. Therefore, the set of submenu options differ per layer 
