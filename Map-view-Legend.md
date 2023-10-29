@@ -26,10 +26,10 @@ The following options are available:
    - **Up**: The layer is positioned one step higher in the draw order. In the legend, the layer is moved one place higher. The option is only available in case the layer is not yet the top layer in the drawing order. 
    - **Down**: The layer is positioned one step lower in the draw order. In the legend, the layer is moved one place lower. The option is only available in case the layer is not yet the last layer in the drawing order.
 The sequence can also be adapted for dragging and dropping the layer.
-- Remove layer: The layer is removed from the map view.
+- **Remove layer**: The layer is removed from the map view. 
+
 Based on the type of layer some additional layer specific options are available:
-- Show Statistics on layer: presents a dialogue box with the same statistics as 
-presented in the Detail page, Value Info (see 5.5) 
+- **Show Statistics on _layer_:** presents a Windows with the same statistics as presented in the Statistics Window from the View menu.
 - Classify with: if one or more classifications are available for the data item 
 shown as attribute layer, these are presented here. The user can select from 
 the relevant classifications.
