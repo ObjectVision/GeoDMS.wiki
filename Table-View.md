@@ -16,5 +16,11 @@ As with the map view, a new Table can be activated for a tree item, or the tree 
 |------|------------------|----------------|----------------|
 |**Double click** on active tree item (if Table is default viewer, indicated by the or icon)|New Table window with the requested data item or all the subitems at the first level of the found domain.|Data item or subitems at the first level with the same domain unit are added to the active table. |New Table window with the requested data item or all the subitems at the first level of the found domain.|
 |main/pop-up menu option **map view**|new map window|new map window| 
-|**Ctrl-M** on active item|new map window|new map window| 
-|**drag and drop** to view|new map window|added to active map view with same coordinate system| 
+|Main/pop-up menu option Default View (only if the Table is the default viewer, indicated by the or icon)|Data item or subitems at the first level with the same domain unit are added to the active table. |New Table window with the requested data item or all the subitems at the first level of the found domain.|
+|main/pop-up menu option **map view**|new map window|new map window| 
+|Main/pop-up menu option Table View|New Table window with the requested data item or all the subitems at the first level of the found domain.|Data item or subitems at the first level with the same domain unit are added to the active table. |New Table window with the requested data item or all the subitems at the first level of the found domain.|
+|main/pop-up menu option **map view**|new map window|new map window| 
+|Ctrl-D on selected [[Tree Item]]|New Table window with the requested data item or all the subitems at the first level of the found domain.|Data item or subitems at the first level with the same domain unit are added to the active table. |New Table window with the requested data item or all the subitems at the first level of the found domain.|
+|main/pop-up menu option **map view**|new map window|new map window| 
+|Drag and drop to view area/active window|New Table window with the requested data item or all the subitems at the first level of the found domain.|Data item or subitems at the first level with the same domain unit are added to the active table. |New Table window with the requested data item or all the subitems at the first level of the found domain.|
+|main/pop-up menu option **map view**|new map window|new map window| 
