@@ -28,12 +28,15 @@ As with the map view, a new table can be activated for a tree item, or the tree 
 
 ## working with tables
 
-The **width** of the columns can be adapted by moving the mouse to the header row (in light grey background color with the labels of the presented data item), on the border between two columns. Click with the left mouse button, keep this button pressed and move the mouse to the left or the right to change the size of the columns.
+The **width** of the columns can be adapted by moving the mouse to the header row, on the border between two columns. A mouse pointer with two arrows appear. Click with the left mouse button, keep this button pressed and move the mouse to the left or the right to change the size of the columns.
 
-The **sequence of columns** can be adapted with drag and drop on the column header of a label. Click with left mouse button on a header, keep the mouse pressed and move the mouse to the requested position.
+The **sequence of columns** can be adapted with drag and drop on the column header. Click with left mouse button on a header, keep the mouse pressed and move the mouse to the requested position.
 
-In the table, a cell or a column can get the **focus**. Click on a cell or a column header to set the focus. Also, a focus rectangle can be used to set the focus to multiple cells. Therefore, first set the focus to one cell and use the arrow keys to enlarge the focus rectangle (colored black). Also in a focus rectangle, there is always one focus cell (colored blue). 
+In the table, a cell or a column can get the **focus**. Click on a cell or a column header to set the focus. Also, a focus rectangle can be used to set the focus to multiple cells. Therefore, first set the focus to one cell and use a left mouse-click or the arrow keys to enlarge the focus rectangle (colored black). Still in a focus rectangle, there is always one focus cell (colored blue). 
 
+By double clicking on a cell, a [[ValueInfo]] window appears.
+
+## menu
 
 With a right mouse click on the label a pop-up menu for the column is 
 activated, with the options:
