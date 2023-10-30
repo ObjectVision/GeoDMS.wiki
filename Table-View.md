@@ -10,7 +10,7 @@ All [[data items|data item]] can be visualized in table view. One table presents
 [[images/GUI/tableview.png]]<br>
 _example of a table for a selection of municipalities in a region_
 
-This table presents 4 columns ([[attribute|attributes]] for the [[domain unit]]: cbs_gemeente (selection of 13 municipality). The name and [[cardinality]] of this domain is presented in the title of the view.
+This table presents 4 columns ([[attributes|attribute]] for the [[domain unit]]: cbs_gemeente (selection of 13 municipality). The name and [[cardinality]] of this domain is presented in the title of the view.
 
 ## activate table view  
 
