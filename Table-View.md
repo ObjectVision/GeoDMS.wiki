@@ -54,7 +54,7 @@ With a right mouse click on the label a pop-up menu for the column is activated,
 |tool|description|
 |----|-----|
 | [[images/GUI/tools/TB_save.bmp]]| save to file as semicolon delimited text.|
-| [[images/GUI/tools/TB_vcopy.bmp]]| copies as semicolon delimited text to the clipboard.|
+| [[images/GUI/tools/TB_vcopy.bmp]]| copy as semicolon delimited text to the clipboard.|
 | [[images/GUI/tools/TB_copy.bmp]]| copy the visible contents as image to the clipboard.|
 | | |
 | [[images/GUI/tools/TB_table_show_first_selected.bmp]]| show the first selected row.|
