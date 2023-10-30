@@ -1,8 +1,8 @@
 _[[User Guide GeoDMS GUI]]_ - [[map view|Map View]] legend
 
-## Overview Window
+## overview 
 [[images/GUI/mapview_overview.png]]<br>
-The upper part of the legend presents an overview map with a zoomed out extent of the contents of the configured [[background layer]].
+The upper part of the legend presents an overview with a zoomed out extent of the contents of the configured [[background layer]].
 With the Toggle buttons ([[images/GUI/tools/TB_toggle_layout_3.bmp]] [[images/GUI/tools/TB_toggle_layout_2.bmp]][[images/GUI/tools/TB_toggle_layout_1.bmp]]), the overview and and legend view can be made (in)visible.
 
 ## legend
