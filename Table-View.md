@@ -7,7 +7,7 @@ All [[data items|data item]] can be visualized in table view. One table presents
 - Containers with data items as [[subitem]]s (first level subitems). The first data item of this container determines the domain unit of the Table, all data items that have this same common domain unit are added to the table. These items are indicated by the icon: [[images/GUI/tools/TV_container_table.bmp]]
  
 
-[[images/GUI/tableview.png]]
+[[images/GUI/tableview.png]]<br>
 _example of a table for a selection of municipalities in a region_
 
 ## activate table view  
