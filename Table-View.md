@@ -37,7 +37,7 @@ In the table, a cell or a column can get the **focus**. Click on a cell or a col
 By double clicking on a cell, a [[ValueInfo]] window appears.
 
 ## menu
-[[images/GUI/popupmenu_tableview.png]]<br>
+[[images/GUI/popupmenu_table.png]]<br>
 
 With a right mouse click on the label a pop-up menu for the column is activated, with the following options:
 - **Sort on _layer_** on data item name: To sort values ascending or descending
