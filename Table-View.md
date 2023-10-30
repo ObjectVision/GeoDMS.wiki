@@ -28,7 +28,7 @@ As with the map view, a new table can be activated for a tree item, or the tree 
 
 ## working with tables
 
-The **width **of the columns can be adapted by moving the mouse to the header row (in light grey background color with the labels of the presented data item), on the border between two columns. Click with the left mouse button, keep this button pressed and move the mouse to the left or the right to change the size of the columns.
+The **width** of the columns can be adapted by moving the mouse to the header row (in light grey background color with the labels of the presented data item), on the border between two columns. Click with the left mouse button, keep this button pressed and move the mouse to the left or the right to change the size of the columns.
 
 The **sequence of columns** can be adapted with drag and drop on the column header of a label. Click with left mouse button on a header, keep the mouse pressed and move the mouse to the requested position.
 
