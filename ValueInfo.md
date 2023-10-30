@@ -1,6 +1,6 @@
 _[[User Guide GeoDMS GUI]]_ - value info
 
-## introduction
+## tracing the calculation path
 
 [[images/GUI/valueinfo.png]]<br>
 
