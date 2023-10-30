@@ -6,6 +6,8 @@ The map view presents [[data items|data item]] that can be geographically locate
 
 A map view consists of layers, each layer is related to one or more data items. All geographically related data items using the same projection can be combined in the same map view window. They can also be opened in multiple separate map views. The number of opened map views is not limited.
 
+By double clicking on an element, a [ValueInfo](https://github.com/ObjectVision/GeoDMS/wiki/ValueInfo) window appears.
+
 ## activate map view  
 
 To view data in a map view, first activate a [[tree item|Tree Item]] that can be geographically related (indicated with a map icon [[images/GUI/TV_globe.bmp]]). 
