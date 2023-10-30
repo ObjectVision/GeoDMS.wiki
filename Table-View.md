@@ -40,10 +40,10 @@ By double clicking on a cell, a [[ValueInfo]] window appears.
 [[images/GUI/popupmenu_table.png]]<br>
 
 With a right mouse click on the label a pop-up menu for the column is activated, with the following options:
-- **Sort on _layer_** on data item name: To sort values ascending or descending
-- **Relative Display (as % or total)**: to present the numeric values as percentage of the total
-- **GoTo (Ctrl-G): take Clipboard contents as row number and go there** : paste the contents of the clipboard, interpret it as row number and jump to this row in the table. 
-- **FindNextValue (Ctrl-F): take Clipboard contents as value and search for it, starting after the current position** : paste the contents of the clipboard, interpret it as seachr value number and jump to the first cell in the table, starting from the current position. 
-- **Value info for row_x_ of _layer_**: active the value info for the cell with the focus.
+- **Sort on _layer_** on data item name: sort values ascending or descending.
+- **Relative Display (as % or total)**: present the numeric values as percentage of the total.
+- **GoTo (Ctrl-G): take clipboard contents as row number and go there** : paste the contents of the clipboard, interpret it as row number and jump to this row in the table. 
+- **FindNextValue (Ctrl-F): take clipboard contents as value and search for it, starting after the current position** : paste the contents of the clipboard, interpret it as search value number and jump to the first cell in the table, starting from the current position. 
+- **Value info for row _x_ of _layer_**: active the value info for the cell with the focus.
 - **Remove _layer_**: remove the column from the table.
-- **Ramp Values**: to ramp the values of a distribution, mainly relevant in classifications. This option is only available for not derived, numeric data items with more than one entry.
+- **Ramp Values**: ramp the values of a distribution, mainly relevant in classifications. This option is only available for not derived, numeric data items with more than one entry.
