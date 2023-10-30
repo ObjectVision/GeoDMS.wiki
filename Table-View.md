@@ -4,7 +4,7 @@ _[[User Guide GeoDMS GUI]]_ - table view
 
 All [[data items|data item]] can be visualized in table view. One table presents [[data items|data item]] or a set of data items of the same [[domain unit]]. The table is the default view for items that cannot be visualized in a [[Map View]], these items can be:
 - Data items for which the domain unit cannot be georeferenced, in the [[TreeView]] indicated by the icon: [[images/GUI/tools/TV_table.bmp]] 
-- Containers with data items as [[subitem]]s (first level subitems). The first data item of this container determines the domain unit of the Table, all data items that have this same common domain unit are added to the table. These items are indicated by the icon: [images/GUI/tools/TV_table.bmp]].
+- Containers with data items as [[subitem]]s (first level subitems). The first data item of this container determines the domain unit of the Table, all data items that have this same common domain unit are added to the table. These items are indicated by the icon: [[images/GUI/tools/TV_table_palette.bmp]].
  
 
 ## activate table view  
