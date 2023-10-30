@@ -58,7 +58,7 @@ With a right mouse click on the label a pop-up menu for the column is activated,
 | [[images/GUI/tools/TB_copy.bmp]]| copy the visible contents as image to the clipboard.|
 | | |
 | [[images/GUI/tools/TB_table_show_first_selected.bmp]]| show the first selected row.|
-| [[images/GUI/tools/TB_table_show_first_selected.bmp]]| select row(s) by mouse-click (use Shift to add or Ctrl to deselect).|
+| [[images/GUI/tools/TB_table_select_row.bmp]]| select row(s) by mouse-click (use Shift to add or Ctrl to deselect).|
 | [[images/GUI/tools/TB_select_all.bmp]]| select all elements in the active layer.|
 | [[images/GUI/tools/TB_select_none.bmp]]| deselect all elements in the active layer.|
 | [[images/GUI/tools/TB_show_selected_features.bmp]]| show only selected elements.|
