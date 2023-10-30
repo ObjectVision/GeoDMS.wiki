@@ -12,6 +12,8 @@ _example of a table for a selection of municipalities in a region_
 
 This table presents 4 columns ([[attributes|attribute]] for the [[domain unit]]: cbs_gemeente (selection of 13 municipality). The name and [[cardinality]] of this domain is presented in the title of the view.
 
+For attribute a first column is always automatically added, called id. This column presents the [[index numbers]] of the domain (for [[parameters|parameter]], such a column is not added. In this table, after the index number a name of the municipality is presented, between brackets). This can be achieved by configuring a label string attribute as [[subitem]] of the domain unit. In tables where [[relations|relations]] to this domain are presented, these labels are also shown. 
+
 ## activate table view  
 
 As with the map view, a new table can be activated for a tree item, or the tree item can be added to an already opened table (if this opened view is of the same domain unit as the requested data item). The following table shows the possible actions to visualize a tree item in a Table and the results of the actions.
