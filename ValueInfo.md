@@ -1,0 +1,1 @@
+valueinfo.png
