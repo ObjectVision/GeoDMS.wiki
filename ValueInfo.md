@@ -7,7 +7,7 @@ _[[User Guide GeoDMS GUI]]_ - value info
 The value info dialog presents the trace on how individual cells in a [[Table View]] or elements in a [[Map View]] are calculated.
  
 The example shows the value info dialog for a cell in the table, presenting [[parameter]] _c_ with as value: 12.
-This value is calculated by multiplying two other parameters, A with a value of 3 and B with a value of 4.
-The value info presents these parameters and their values, for attributes it would also present the relevant values.
+This value is calculated by multiplying two other parameters, _A_ with a value of 3 and _B_ with a value of 4.
+The value info dialog presents these parameters and their values. For attributes it would also present the relevant values needed to calculate the requested value.
 
 If e.g. the value 4 of parameter B is also calculated, click on the value 4 to get the value info for this value. Step by step the whole calculation path can so be followed, until the final sources (data read from source files) are reached. Backward and Forward buttons are available, to assist the user in tracing backward and forward in the calculation path.      
