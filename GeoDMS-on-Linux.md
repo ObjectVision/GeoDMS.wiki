@@ -21,6 +21,7 @@ versions of GeoDMS**
 
 ## Running dms configuration using GeoDmsRun.exe
 GeoDmsRun.exe has been experimentally tested. In a terminal navigate to the GeoDMS installation folder and run:
+
 `wine ./GeoDmsRun.exe /home/cicada/Documents/dev/wine_geodms/test_config/GeoDMS-Test/Storage_gdal/cfg/regression.dms export_all`
 
 ## known issues
