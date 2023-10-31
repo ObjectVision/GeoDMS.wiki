@@ -5,7 +5,7 @@ A map view consists of one or multiple layers, with coordinates expressed in the
 
 In the GeoDMS a distinction can be made in the following layer types:
 
-### data layers
+## data layers
 
 Layers use to present data related to a [[geographic domain|geographic grid domain]]. Such a domain can be visualised in a map view with [[grid cells|grid]] (for [[grid domains|Grid Domain]]), [[polygons|polygon]], [[arcs|arc]] or [[points|point]]  (for [[one-dimensional domains|One dimensional domain]]) as in the following example:
 
@@ -16,14 +16,16 @@ In these layers, the grid cell, polygons, arcs and/or points are visualized with
 
 The following data layers can be distinguished:
 
-#### geographic layers: [[Feature attributes|Feature attribute]] of [[one dimensional domains|One dimensional domain]] can be directly drawn in a mapview, with a default or preconfigured [[visualisation style]].  
+### geographic layers: [[Feature attributes|Feature attribute]] of [[one dimensional domains|One dimensional domain]] can be directly drawn in a mapview, with a default or preconfigured [[visualisation style]].  
 
-#### classified numeric data layers
+### classified numeric data layers: For [[Numeric|Numeric data type]] data items, an important distinction need to be made in [[Numerical]] and [[Categorical]] data. Categorical data can often be directly visualised, with a [[visualisation style]] for each category/class (default or preconfigured). Numerical data need to be classified first in a limited set of classes. Such a classification, and it's visualisation styles, can also be a a percofnigured or a default [[classification scheme]].   
 
-#### label layers
+often need to be classified to be visualized as layer. [[Classification schemes|Classification]] can be configured, or a default scheme is made when the data is requested in a map view.
+
+### label layers
 
 
-* [[Numeric|Numerical]] data items often need to be classified to be visualized as layer. [[Classification schemes|Classification]] can be configured, or a default scheme is made when the data is requested in a map view.
+* 
 
 
 
@@ -32,7 +34,7 @@ The following data layers can be distinguished:
 [[images/GUI/layer_label.png]]<br>
 _examples of label data layers for polygon and point data_
 
-### background layers
+## background layers
 
 A [[background layer]] is visualized automatically when a view for the coordinate system for which this layer is configured is created. The background layer is used as a reference and is usually a WMTS layer. 
 
