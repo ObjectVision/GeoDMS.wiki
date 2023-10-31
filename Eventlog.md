@@ -11,8 +11,6 @@ Colors are used to indicate the contents or the severity type of the message.
 
 At the right side of the eventlog, 4 tools are available:
 
-## tools
-
 |tool|description|
 |----|-----|
 | [[images/GUI/tools/TB_copy.bmp]]| copy the selected eventlog messages to the clipboard.|
