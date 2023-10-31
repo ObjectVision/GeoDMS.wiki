@@ -16,11 +16,11 @@ In these layers, the grid cell, polygons, arcs and/or points are visualized with
 
 The following data layers can be distinguished:
 
-* geographic layers: [[Feature attributes|Feature attribute]] of [[one dimensional domains|One dimensional domain]] can be directly drawn in a mapview, with a default or preconfigured [[visualisation style]].  
+#### geographic layers: [[Feature attributes|Feature attribute]] of [[one dimensional domains|One dimensional domain]] can be directly drawn in a mapview, with a default or preconfigured [[visualisation style]].  
 
-* classified layers
+#### classified numeric data layers
 
-* label layers
+#### label layers
 
 
 * [[Numeric|Numerical]] data items often need to be classified to be visualized as layer. [[Classification schemes|Classification]] can be configured, or a default scheme is made when the data is requested in a map view.
