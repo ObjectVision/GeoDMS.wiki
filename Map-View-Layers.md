@@ -14,9 +14,20 @@ _examples of data layers with grid, polygons, arcs and points data_
 
 In these layers, the grid cell, polygons, arcs and/or points are visualized with one or multiple [[visualization styles|Visualisation Style]] (colors, symbols, size etc.). The possible styles are dependent on the layer type.
 
-[[Numeric|Numerical]] data items often need to be classified to be visualized as layer. [[Classification schemes|Classification]] can be configured, or a default scheme is made when the data is requested in a map view.    
+The following data layers can be distinguished:
 
-A specific type of a data layer is the **label layer**. Text labels can be used for polygon and point layers, see example: 
+* geographic layers: [[Feature attributes|Feature attribute]] of [[one dimensional domains|One dimensional domain]] can be directly drawn in a mapview, with a default or preconfigured [[visualisation style]].  
+
+* classified layers
+
+* label layers
+
+
+* [[Numeric|Numerical]] data items often need to be classified to be visualized as layer. [[Classification schemes|Classification]] can be configured, or a default scheme is made when the data is requested in a map view.
+
+
+
+2.[[String]] data items A specific type of a data layer is the **label layer**. Text labels can be used for polygon and point layers, see example: 
 
 [[images/GUI/layer_label.png]]<br>
 _examples of label data layers for polygon and point data_
