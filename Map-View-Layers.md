@@ -25,6 +25,8 @@ For [[numeric|Numeric data type]] data items, an important distinction need to b
 
 More information on how to configure a classification scheme van be found in the [[Classification]] section. 
 
+The GUI also contains a [[Classification and Palette]] editor to edit class breaks and color visualisation styles.
+
 ### label layers
 [[String]] data items, with as feature type [[point]] or [[polygon]], are by default visualised as **label layer**, see example 
 
