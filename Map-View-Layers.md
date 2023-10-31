@@ -16,23 +16,21 @@ In these layers, the grid cell, polygons, arcs and/or points are visualized with
 
 The following data layers can be distinguished:
 
-### geographic layers: [[Feature attributes|Feature attribute]] of [[one dimensional domains|One dimensional domain]] can be directly drawn in a mapview, with a default or preconfigured [[visualisation style]].  
+### geographic layers: 
+[[Feature attributes|Feature attribute]] of [[one dimensional domains|One dimensional domain]] can be directly drawn in a mapview, with a default or preconfigured [[visualisation style]].  
 
-### classified numeric data layers: For [[Numeric|Numeric data type]] data items, an important distinction need to be made in [[Numerical]] and [[Categorical]] data. Categorical data can often be directly visualised, with a [[visualisation style]] for each category/class (default or preconfigured). Numerical data need to be classified first in a limited set of classes. Such a classification, and it's visualisation styles, can also be a a percofnigured or a default [[classification scheme]].   
-
-often need to be classified to be visualized as layer. [[Classification schemes|Classification]] can be configured, or a default scheme is made when the data is requested in a map view.
+### classified numeric data layers: 
+For [[Numeric|Numeric data type]] data items, an important distinction need to be made in [[Numerical]] and [[Categorical]] data. Categorical data can often be directly visualised, with a [[visualisation style]] for each category/class (default or preconfigured). Numerical data need to be classified first in a limited set of classes. Such a classification, and it's visualisation styles, can also be a a preconfigured or a default [[classification scheme]]. 
 
 ### label layers
-
-
-* 
-
-
-
-2.[[String]] data items A specific type of a data layer is the **label layer**. Text labels can be used for polygon and point layers, see example: 
+[[String]] data items, with as feature type [[point]] or [[polygon]], are by default visualised as **label layer**, see example 
 
 [[images/GUI/layer_label.png]]<br>
 _examples of label data layers for polygon and point data_
+
+Also numeric values for these feature types can visualized as label layer, from the legend menu on the numeric layer, option Select Sublayer > Label > Visible. 
+
+For [[arc]] and [[grid]] layers, label layers are not (yet) implemented. String data items of an arc layer are presented as geographic layer. 
 
 ## background layers
 
