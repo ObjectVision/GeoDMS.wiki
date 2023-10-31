@@ -5,7 +5,7 @@ A map view consists of one or multiple layers, with coordinates expressed in the
 
 In the GeoDMS a distinction can be made in the following layer types:
 
-## data layers
+## geodms data layers
 
 Layers use to present data related to a [[geographic domain|geographic grid domain]]. Such a domain can be visualised in a map view with [[grid cells|grid]] (for [[grid domains|Grid Domain]]), [[polygons|polygon]], [[arcs|arc]] or [[points|point]]  (for [[one-dimensional domains|One dimensional domain]]) as in the following example:
 
