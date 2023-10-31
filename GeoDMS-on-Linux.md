@@ -11,7 +11,7 @@ Open a terminal and run `winecfg` to open the wine configuration manager. Naviga
 ## installing GeoDMS
 
 Download the desired GeoDMS version from
-[GeoDms_Setups](GeoDms_Setups "wikilink") and execute the following
+[GeoDms Releases](https://github.com/ObjectVision/GeoDMS/releases) and execute the following
 command from the directory where you saved the setup program:
 
 `$ wine GeoDms14.3.2-Setup-x64.exe`
