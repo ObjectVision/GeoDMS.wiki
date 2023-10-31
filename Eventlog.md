@@ -20,3 +20,13 @@ At the right side of the eventlog, 4 tools are available:
 
 ## filter
 [[images/GUI/eventlog_with_options.png]]
+
+The eventlog filter is used to make selection of relevant messages in the eventlog. The left side contains categories like Calculation Progress and Storage. The relevant message categories can be selected with the check boxes. The eventlog filter also functions as a legend, indicating which text colors are used for which category.
+
+The _Filter on text part_ of the eventlog is used to filter messages on text parts (case insensitive). The Filter button becomes active if a (new) text is typed into the textbox. With the button the filter is applied in the text box. The Clear button can be used to clear the contents of the textbox (if the box contains characters).
+
+The _Filter message contents_ block is used for additional filter settings, with two subblocks:
+* **Clear eventlog before**: This option can be set to clear the whole eventlog if a new configuration is opened (open configuration) and/or if the current configuration is reopened (reopen configuration).
+* **Add to each message*: This option filters the contents of each message, the data/time, the thread number and the message category can be added or removed from each message.
+     
+
