@@ -11,6 +11,7 @@ _example of a legend with three layers_
 
 The legend of the map view has two functions: 
 - to inform the user on the layers in the map view, including classification and palette and the value of a highlighted element in the map.
+In the example the colors are used to indiciate each class. The two squares in each colored box indicates the layer is a [[grid]] layer. For [[polygon]] layers, two circles are used. For [[arc]] layers, a line symbol and for [[point]] layer the configured or default symbol (house) is used.  
 - to activate layer specific functionality of the layers in the map view.
 
 With the right mouse click on a layer, a pop-up menu is activated:
