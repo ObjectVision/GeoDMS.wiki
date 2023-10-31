@@ -23,6 +23,8 @@ The following data layers can be distinguished:
 For [[numeric|Numeric data type]] data items, an important distinction need to be made in [[numerical]] and [[categorical]] data. Categorical data can often be directly visualised, with a [[visualisation style]] for each category/class (default or preconfigured). Numerical data need to be classified first in a limited set of classes. Such a classification, and it's visualisation styles, can also be a a preconfigured or a default 
 [[classification scheme|Default classification scheme]]. 
 
+More information on how to configure a classification scheme van be found in the [[Classification]] section. 
+
 ### label layers
 [[String]] data items, with as feature type [[point]] or [[polygon]], are by default visualised as **label layer**, see example 
 
