@@ -1,6 +1,6 @@
 _[[User Guide GeoDMS GUI]]_ - classification and palette editor
 
-## edit classes or colors
+## edit classes and or colors
 
 [[images/GUI/valueinfo.png]]<br>
 
