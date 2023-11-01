@@ -24,7 +24,7 @@ Thematic layers present a theme, usually a numeric data item, in a map. For [[nu
 
 More information on how to configure a classification scheme van be found in the [[Classification]] section. 
 
-The GUI also contains a [[Classification and Palette]] editor to edit class breaks and color visualisation styles.
+The GUI also contains a [[Classification and Palette editor]] to edit class breaks and color visualisation styles.
 
 ### label layers
 [[String]] data items, with as feature type [[point]] or [[polygon]], are by default visualised as **label layer**, see example 
