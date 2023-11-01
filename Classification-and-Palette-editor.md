@@ -12,7 +12,7 @@ The editor is activated from the [[Map View Legend]], with the pop-up menu optio
 
 ## columns
 
-- **BrushColor**: individual colors can be edited by double-clicking on a specific color cell. A Windows color dialogue appears. The pop-up menu option for this column contains (additional to the generic applicable [[table|Table View]] column menu options) the following options:
+- **BrushColor**: a column showing the colors used as [[BrushColor]]. Individual colors can be edited by double-clicking on a specific color cell. A Windows color dialogue appears. The pop-up menu option for this column contains (additional to the generic applicable [[table|Table View]] column menu options) the following options:
    - **Remove BrushColor**: remove the column from the view.
    - **ramp Colors**: ramp the colors between the start and and color or between the start and an intermediate color and between an intermediate color and the end color. To set an intermediate color, select a cell in the column, choose a color and keep the cell highlighted.
    - **Change Brush/Pen Color**: select a color from a palette editor or set the color to fully transparent for the brush or the pen.
@@ -21,7 +21,7 @@ The editor is activated from the [[Map View Legend]], with the pop-up menu optio
 - **LabelText**: individual labels can be edited by activating the cell and typing a new label or by pressing the F2 function key and editing the current label. The pop-up menu option for this column contains (additional to the generic applicable [[table|Table View]] column menu options) the following options:
    - **Remove LabelText**: remove the column from the view.
    - **Classify _data item_**: classify the original data item, see the class’s column.
-   - **ReLabel: relabel the contents of the label column with derived labels from the class boundaries
+   - **ReLabel**: relabel the contents of the label column with derived labels from the class boundaries
 
 - **ClassBreaks**: individual classes can be edited by activating the cell and typing a new class value or by pressing the F2 function key and editing the current class value. The pop-up menu option for this column contains (additional to the generic applicable [[table|Table View]] column menu options) the following options:
    - **Remove ClassBreaks**: remove the column from the view
@@ -33,3 +33,10 @@ the next class break, the last class break is removed and the number of classes 
       - **Equal intervals** (available for all data items): the range of the data in a data item, or the specified range of a values unit, is split up in intervals of the same size. If no range is specified the default range for the value type of the unit is used. 
       - **JenksFisher (natural breaks)** : applies the JenksFisher classification method to minimize the variance within each class.
       - **Logarithmic** intervals (available for all items with a minimum value of zero): the range of the data in a data item or the specified range of  values unit is split up in intervals of the same size using a logarithmic distribution. If no range is specified the default range for the value type of the unit is used.
+
+- **Count**: a dervied column, showing the number of elements in each class. The values can not be edited. The pop-up menu option for this column contains (additional to the generic applicable [[table|Table View]] column menu options) the following options:
+   - **Remove count**: remove the column from the view.
+   - **Ramp values**: option is disabled.
+   - **Classify _data item_**: classify the original data item, see the class’s column.
+   - **Classes** : split and merge to split the current class or merge two or more existing classes.
+
