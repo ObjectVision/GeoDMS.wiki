@@ -12,25 +12,17 @@ The editor is activated from the [[Map View Legend]], with the pop-up menu optio
 
 ## columns
 
-- **BrushColor**: individual colors can be edited by double-clicking on a specific color cell. A Windows color dialogue appears. The pop-up menu option for this column contains (additional to the generic applicable [[table|Table View]] column options) the following options:
+- **BrushColor**: individual colors can be edited by double-clicking on a specific color cell. A Windows color dialogue appears. The pop-up menu option for this column contains (additional to the generic applicable [[table|Table View]] column menu options) the following options:
    - **Remove BrushColor**: remove the column from the view.
    - **ramp Colors**: ramp the colors between the start and and color or between the start and an intermediate color and between an intermediate color and the end color. To set an intermediate color, select a cell in the column, choose a color and keep the cell highlighted.
-   - **Change Brush/Pen Color**: Select a color from a palette editor or set the color to fully transparent for the brush or the pen.
-   - **Classify _data item_**: to classify the original data item, see the class’s column.
+   - **Change Brush/Pen Color**: select a color from a palette editor or set the color to fully transparent for the brush or the pen.
+   - **Classify _data item_**: classify the original data item, see the class’s column.
 
-Label: individual labels can be edited by activating the cell and typing a new label or 
-by pressing the F2 function key and editing the current label. The pop-up menu option 
-for this column contains the following options:
-- Copy Label: to copy the label column to a new color data item, with the name 
-of the original item, the extension Copy and a sequence number. This way label 
-columns that cannot be edited (e.g. because read from an ODBC source) can 
-be copied, the copy item can be edited.
-- Remove Label: to remove the column from the view
-- Classify original data item: to classify the original data item, see the class’s
-column.
-- ReLabel: to relabel the contents of the label column with derived labels from 
-the class boundaries
-- Copy Table class unit: to copy the whole classification scheme.
+- **LabelText**: individual labels can be edited by activating the cell and typing a new label or by pressing the F2 function key and editing the current label. The pop-up menu option for this column contains the following options:
+- Remove LabelText: remove the column from the view.
+- **Classify _data item_**: classify the original data item, see the class’s column.
+- **ReLabel: relabel the contents of the label column with derived labels from the class boundaries
+
 Classes: individual classes can be edited by activating the cell and typing a new class 
 value or by pressing the F2 function key and editing the current class value. The popup menu option for this column contains the following options:
 - Relative Display: to present the values as % of the total 
