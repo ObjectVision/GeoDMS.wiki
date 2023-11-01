@@ -13,7 +13,8 @@ The editor is activated from the [[Map View Legend]], with the pop-up menu optio
 ## columns
 
 - **BrushColor**: individual colors can be edited by double-clicking on a specific color cell. A Windows color dialogue appears. The pop-up menu option for this column contains (additional to the generic table column options) the following options:
-   - **Remove BrushColor**: to remove the column from the view
+   - **Remove BrushColor**: remove the column from the view.
+   - **ramp Colors**: ramp the colors between the start and and color or between the start and an intermediate color and between an intermediate color and the end color. To set an intermediate color, select a cell in the column, choose a color and keep the cell highlighted.
    - **Change Brush/Pen Color**: Select a color from a palette editor or set the color to fully transparent for the brush or the pen.
    - **Classify _data item_**: to classify the original data item, see the class’s column.
 
