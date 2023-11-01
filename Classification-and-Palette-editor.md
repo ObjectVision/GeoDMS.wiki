@@ -18,42 +18,18 @@ The editor is activated from the [[Map View Legend]], with the pop-up menu optio
    - **Change Brush/Pen Color**: select a color from a palette editor or set the color to fully transparent for the brush or the pen.
    - **Classify _data item_**: classify the original data item, see the class’s column.
 
-- **LabelText**: individual labels can be edited by activating the cell and typing a new label or by pressing the F2 function key and editing the current label. The pop-up menu option for this column contains the following options:
-- Remove LabelText: remove the column from the view.
-- **Classify _data item_**: classify the original data item, see the class’s column.
-- **ReLabel: relabel the contents of the label column with derived labels from the class boundaries
+- **LabelText**: individual labels can be edited by activating the cell and typing a new label or by pressing the F2 function key and editing the current label. The pop-up menu option for this column contains (additional to the generic applicable [[table|Table View]] column menu options) the following options:
+   - **Remove LabelText**: remove the column from the view.
+   - **Classify _data item_**: classify the original data item, see the class’s column.
+   - **ReLabel: relabel the contents of the label column with derived labels from the class boundaries
 
-Classes: individual classes can be edited by activating the cell and typing a new class 
-value or by pressing the F2 function key and editing the current class value. The popup menu option for this column contains the following options:
-- Relative Display: to present the values as % of the total 
-- Remove Classes: to remove the column from the view
-- Classify original data item. This option is used to classify the original data 
-item. First, specify the number of requested classes in the #class’s text box. 
-Next, select one of the four types of classifications that are available:
-- Unique values (available for all data items with a number of unique 
-occurrences that fits in the range of the domain unit): a class is added for 
-each value that occurs in the data item. The number of classes is based on 
-User Guide GeoDMS GUI 7.309
-50
-the number of unique occurrences. The maximum number of classes is 
+- **ClassBreaks**: individual classes can be edited by activating the cell and typing a new class value or by pressing the F2 function key and editing the current class value. The pop-up menu option for this column contains (additional to the generic applicable [[table|Table View]] column menu options) the following options:
+   - **Remove ClassBreaks: remove the column from the view
+   - **Classify original data item. This option is used to classify the original data item. First, specify the number of requested classes in the class’s text box. Next, select one of the four types of classifications that are available:
+      - **Unique values** (available for all data items with a number of unique occurrences that fits in the range of the domain unit): a class is added for each value that occurs in the data item. The number of classes is based on the number of unique occurrences. The maximum number of classes is 
 dependent on the domain unit of the class unit. 
-- Equal counts (available for all data items): the occurring data items are split 
-up into classes with, as far as possible, an equal count of occurrences in 
-each class. The class breaks are first set to the number of sorted data 
-elements (excluding the no data values) divided by the number of requested 
-classes. Each class break is checked to determine whether the next data 
-element has the same value as the data element at the break. If this is the 
-case, the class break is increased to the next data element, until a data 
-element is found with a new value. If this data element is not found before 
-the next class break, the last class break is removed and the number of 
-classes is decreased by one class
-- Equal intervals (available for all items): the range of the data in a data item, 
-or the specified range of a values unit, is split up in intervals of the same 
-size. If no range is specified the default range for the value type of the unit 
-is used. 
-- JenksFisher (natural breaks): applies the JenksFisher classification method
-to minimize the variance within each class.
-- Logarithmic intervals (available for all items with a minimum value of zero): 
-the range of the data in a data item or the specified range of a values unit 
-is split up in intervals of the same size using a logarithmic distribution. If 
-no range is specified the default range for the value type of the unit is used.
+      - **Equal counts** (available for all data items): the occurring data items are split up into classes with, as far as possible, an equal count of occurrences in each class. The class breaks are first set to the number of sorted data elements (excluding the no data values) divided by the number of requested classes. Each class break is checked to determine whether the next data element has the same value as the data element at the break. If this is the case, the class break is increased to the next data element, until a data element is found with a new value. If this data element is not found before 
+the next class break, the last class break is removed and the number of classes is decreased by one class
+      - **Equal intervals** (available for all data items): the range of the data in a data item, or the specified range of a values unit, is split up in intervals of the same size. If no range is specified the default range for the value type of the unit is used. 
+      - **JenksFisher (natural breaks)** : applies the JenksFisher classification method to minimize the variance within each class.
+      - **Logarithmic** intervals (available for all items with a minimum value of zero): the range of the data in a data item or the specified range of  values unit is split up in intervals of the same size using a logarithmic distribution. If no range is specified the default range for the value type of the unit is used.
