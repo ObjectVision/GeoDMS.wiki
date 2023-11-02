@@ -6,3 +6,9 @@ Source data and model results can be exported to different formats. Select a [[d
 After activating the following dialog appears (in this case for a container with neighborhood data).
 
 [[images/GUI/exportprimarydata.png]]<br>
+
+## vector/grid
+
+The dialog has two tabs, vector or grid. Based on the [[domain unit]] of the data items to be exported, a tab is presented:
+- vector for [[one-dimensional]] domains
+- grid for [[two-dimensional ]] domains
