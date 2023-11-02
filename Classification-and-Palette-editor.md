@@ -2,7 +2,7 @@ _[[User Guide GeoDMS GUI]]_ - classification and palette editor
 
 ## edit classes and or colors
 
-[[images/GUI/valueinfo.png]]<br>
+[[images/GUI/paletteeditor.png]]<br>
 
 The (number of) classes, the type of classification and the colors used for each class can be edited with the classification and palette editor. 
 
