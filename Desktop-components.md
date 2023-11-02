@@ -28,7 +28,7 @@ Use the buttons with the left/right arrows to the right to go to the next or pre
 ## toolbar
 [[images/GUI/toolbar.png]]
 
-Toolbar with view type specific tools (see [[MapView]] or [[TableView]] for a description) and the tools top activate a detailpage.  
+Toolbar with view type specific tools (see [[Map View]] or [[Table View]] for a description) and the tools top activate a detailpage.  
 
 ## treeview
 [[images/GUI/treeview.png]]
