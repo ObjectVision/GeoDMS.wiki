@@ -48,8 +48,7 @@ This Eventlog provides progress information on reading, calculating or writing d
 ## statusbar
 [[images/GUI/statusbar.png]]
 
-The statusbar presents information on the number of items to be calculated, the memory usage and, if a map view is opened, the coordinates in the map.
-
+The statusbar presents information on the number of items to be calculated, the memory usage and, if a map view is opened, the coordinates (X, Y and ZoomLevel) in the map.
 
 ## Fixed versus toggleable components
 
