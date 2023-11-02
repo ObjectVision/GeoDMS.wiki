@@ -10,5 +10,5 @@ After activating the following dialog appears (in this case for a container with
 ## vector/grid
 
 The dialog has two tabs, vector or grid. Based on the [[domain unit]] of the data items to be exported, a tab is presented:
-- vector for [[one-dimensional]] domains
-- grid for [[two-dimensional ]] domains
+- vector for [[one dimensional domains|One dimensional domain]]
+- grid for [[two dimensional domains|Two dimensional domain]] 
