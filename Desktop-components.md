@@ -16,7 +16,7 @@ Titlebar with the opened configuration and GeoDMS version information
 ## main menu 
 [[images/GUI/mainmenu.png]]
 
-Menu bar with main menu options. For a description of all menu options, see section [[menu options]]
+Menu bar with main menu options. For a description of all menu options, see section [[menu options|Main menu]]
 
 ## addressbar
 [[images/GUI/addressbar.png]]
