@@ -30,10 +30,13 @@ The editor is activated from the [[Map View Legend]], with the pop-up menu optio
    - **Classify _data item_**. reclassify the original data item. First, specify the number of requested classes in the class’s text box. Next, select one of the types of classifications that are available:
       - **Unique values** (available for all data items with a number of unique occurrences that fits in the range of the domain unit): a class is added for each value that occurs in the data item. The number of classes is based on the number of unique occurrences. The maximum number of classes is 
 dependent on the domain unit of the class unit. 
+      - **Equal counts non-zero** (available for all data items): see Equal count with as difference that the value 0 is treated separately. 
       - **Equal counts** (available for all data items): the occurring data items are split up into classes with, as far as possible, an equal count of occurrences in each class. The class breaks are first set to the number of sorted data elements (excluding the no data values) divided by the number of requested classes. Each class break is checked to determine whether the next data element has the same value as the data element at the break. If this is the case, the class break is increased to the next data element, until a data element is found with a new value. If this data element is not found before 
-the next class break, the last class break is removed and the number of classes is decreased by one class
+the next class break, the last class break is removed and the number of classes is decreased by one class.
+      - **Equal intervals non-zero** (available for all data items): see Equal intervals with as difference that the value 0 is treated separately. 
       - **Equal intervals** (available for all data items): the range of the data in a data item, or the specified range of a values unit, is split up in intervals of the same size. If no range is specified the default range for the value type of the unit is used. 
-      - **JenksFisher (natural breaks)** : applies the JenksFisher classification method to minimize the variance within each class.
+      - **JenksFisher non-zero**: see JenksFisher with as difference that the value 0 is treated separately. 
+      - **JenksFisher** : applies the JenksFisher classification method to minimize the variance within each class.
       - **Logarithmic** intervals (available for all items with a minimum value of zero): the range of the data in a data item or the specified range of  values unit is split up in intervals of the same size using a logarithmic distribution. If no range is specified the default range for the value type of the unit is used.
    - **Classes** : split and merge to split the current class or merge two or more existing classes.
 
