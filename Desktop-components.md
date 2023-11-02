@@ -38,7 +38,7 @@ The treeview with the first level items expanded and the active item indicated. 
 ## detailpage
 [[images/GUI/detailpage.png]]
 
-The Detail Pages are a set of tabs that present information on the selected Treeview item. These pages will be described in the section [[Detail Page]] 
+The Detail Pages are a set of tabs that present information on the selected Treeview item. These pages will be described in the section [[Detail pages]] 
 
 ## eventlog
 [[images/GUI/eventlog.png]]
