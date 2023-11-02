@@ -35,7 +35,7 @@ the next class break, the last class break is removed and the number of classes 
       - **Equal intervals non-zero** (available for all data items): see Equal intervals with as difference that the value 0 is treated separately. 
       - **Equal intervals** (available for all data items): the range of the data in a data item, or the specified range of a values unit, is split up in intervals of the same size. If no range is specified the default range for the value type of the unit is used. 
       - **JenksFisher non-zero**: see JenksFisher with as difference that the value 0 is treated separately. 
-      - **JenksFisher** : applies the JenksFisher classification method to minimize the variance within each class.
+      - **JenksFisher** : applies the [[JenksFisher classification method|Fisher's Natural Breaks Classification complexity proof]] to minimize the variance within each class.
       - **Logarithmic** intervals (available for all items with a minimum value of zero): the range of the data in a data item or the specified range of  values unit is split up in intervals of the same size using a logarithmic distribution. If no range is specified the default range for the value type of the unit is used.
    - **Classes** : split and merge to split the current class or merge two or more existing classes.
 
