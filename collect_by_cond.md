@@ -28,7 +28,7 @@ unit&lt;uint32&gt; City: StorageName = "city.csv", StorageType = "gdal.vect", St
 
 unit&lt;uint32&gt; ZHCities := select_with_attr_by_cond(City, City/RegionCode == 200)
 
-attribute<string> name (ZHCities) := <B>collect_by_cond(<B>ZHCities, City/RegionCode == 200<B>, City/name<B>)</B>;
+attribute&lt;string&gt; name (ZHCities) := <B>collect_by_cond(<B>ZHCities, City/RegionCode == 200<B>, City/name<B>)</B>;
 </pre>
 
 | City/RegionCode | City/Name |
