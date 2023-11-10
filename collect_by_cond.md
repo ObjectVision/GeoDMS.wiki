@@ -42,7 +42,7 @@ attribute&lt;string&gt; name (ZHCities) := <B>collect_by_cond(<B>ZHCities, City/
 
 *domain City, nr of rows = 7*
 
-|attribute name|
+|name          |
 |--------------|
 |**Rotterdam** |
 |**Den Haag**  |
