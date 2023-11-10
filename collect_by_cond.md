@@ -6,7 +6,7 @@
 
 ## definition
 
-collect_by_cond(*selection domain unit*, *condition*, *attribute*) results in a **the values of [[attribute]] *attribute*, with the *selection domain unit* as [[domain unit]], for which the value of the *condition* [[argument]] are true**.
+collect_by_cond(*selection domain unit*, *condition*, *attribute*) results in a **the values of [[attribute]] *attribute*, with the *selection domain unit* as [[domain unit]], for which the values of the *condition* [[argument]] are true**.
  
 
 ## applies to
