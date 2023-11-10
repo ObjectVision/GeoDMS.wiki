@@ -2,7 +2,7 @@
 
 ## syntax
 
-- collect_attr_by_org_rel(*tree_item*, *election domain unit*, *org_rel*)
+- collect_attr_by_org_rel(*tree_item*, *selection domain unit*, *org_rel*)
 
 ## definition
 collect_attr_by_cond(*tree_item*, *selection domain unit*, *org_rel*) results in a **new [[container]] with all [[subitems|subitem]] from the *src_tree_item* argument** with the same domain unit as the [[values unit]] of the *org_rel* argument.
