@@ -19,7 +19,36 @@ collect_by_cond(*selection domain unit*, *condition*, *attribute*) results in a 
 
 ## example
 
+<pre>
+unit&lt;uint32&gt; City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
+{
+   attribute&lt;string&gt; name
+   attribute&lt;uint32&gt; RegionCode;
+}
 
+unit&lt;uint32&gt; ZHCities := select_with_attr_by_cond(City, City/RegionCode == 200)
+
+attribute<string> name (ZHCities) := <B>collect_by_cond(<B>ZHCities, City/RegionCode == 200<B>, City/name<B>)</B>;
+</pre>
+
+| City/RegionCode | City/Name |
+|----------------:|-----------|
+| 100             | Amsterdam |
+| 200             | Rotterdam |
+| 300             | Utrecht   |
+| 200             | Den Haag  |
+| 400             | Eindhoven |
+| null            | Haarlem   |
+| 400             | Tilburg   |
+
+*domain City, nr of rows = 7*
+
+|attribute name|
+|--------------|
+|**Rotterdam** |
+|**Den Haag**  |
+
+*domain <B>ZHCities</B>, nr of rows = 2*
 
 ## see also
 
