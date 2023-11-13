@@ -6,7 +6,7 @@ The od variants of the Impedance functions result in a [[domain unit]] that is a
 
 Be aware that this subset could be very large, causing memory and disk issues. Be aware of the [[cardinality]] of the resulting domain unit when the result specification includes attributes of the set of od-pairs.
 
-For full symmetric od matrices, keep the number of elements of the origin/destination domain units limited (we do have experience with domains of more than 10.000 elements, but calculation times increase quadratically), use filters to cut the route search, or consider asymmetric variants with a lower number of origin zones. One could also try to avoid storing od-pair related attributes by specifying the required aggregations per origin and/or destination that will be made during the processing of all destinations for each origin. See also #514
+For full symmetric od matrices, keep the number of elements of the origin/destination domain units limited (we do have experience with domains of more than 10.000 elements, but calculation times increase quadratically), use filters to cut the route search, or consider asymmetric variants with a lower number of origin zones. One could also try to avoid storing od-pair related attributes by specifying the required aggregations per origin and/or destination that will be made during the processing of all destinations for each origin. See also https://github.com/ObjectVision/GeoDMS/issues/514
 
 ## see also
 
