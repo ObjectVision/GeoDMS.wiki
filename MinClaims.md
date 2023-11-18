@@ -6,7 +6,7 @@ MinClaims is the eigth [[argument]] of the discrete_alloc function.
 
 This argument needs to refer to a [[container]] with as [[subitems|subitem]] [[attributes|attribute]] for each land use type.
 
-These attributes define**the minimal amount of land units that need to be allocated** for the land use type per region.
+These attributes define **the minimal amount of land units that need to be allocated** for the land use type per region.
 
 The [[values unit]] for these attributes is the number of land units. The [[domain units|domain unit]] of these attributes are the domain units of the regions for which the claims are available.
 
