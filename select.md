@@ -61,6 +61,4 @@ unit&lt;uint32&gt; ZHCities := <B>select(</B>City/RegionCode == 200<B>)</B>
 *domain <B>ZHCities</B>, nr of rows = 2*
 
 ## see also
-
-- [[subset]]
-- [[select_data]]
+- [[collect_by_cond]]
