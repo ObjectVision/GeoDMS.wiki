@@ -6,7 +6,7 @@
 
 ## definition
 
-The connected_parts function is used to find out**how many connected (sub)networks exist** in a set of [links](https://en.wikipedia.org/wiki/Network_topology)
+The connected_parts function is used to find out **how many connected (sub)networks exist** in a set of [links](https://en.wikipedia.org/wiki/Network_topology)
 
 connected_parts(*F1*, *F2*) results in a new [[domain unit]] with a as [[subitem]] the [[attribute]]: Partnr.
 
