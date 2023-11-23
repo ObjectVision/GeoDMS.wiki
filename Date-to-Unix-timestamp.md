@@ -21,7 +21,7 @@ Template Date2UnixTimeStamp_T
    attribute<uint32> month (domain) := uint32(substr(date,4,2));
    attribute<uint32> day   (domain) := uint32(substr(date,6,2));
 	
-   parameter<uint32> StartYear          := 1970;
+   parameter<uint32> StartYear := 1970;
 
    attribute<uint32> YearDays  (domain) := ((max_elem(year - 1, StartYear) - StartYear) * 365) + rjoin(year, id(Years), Years/cumulate_leaps); //Number of days in finished years + extra years due to leap Years
    attribute<uint32> MonthDays (domain) := MakeDefined(rjoin((month - 1)[DayPerMonth], id(DayPerMonth), DayPerMonth/days_up_to),0); // number of days in the year up to the month
@@ -38,8 +38,8 @@ Template Date2UnixTimeStamp_T
 	
    unit<uint32> Years := range(uint32, 1970, 2061)
    {
-      attribute<bool>   IsLeapYear        := IsDefined(rlookup(id(.), uint32(LeapYears/value)));
-      attribute<uint32> cumulate_leaps    := cumulate(uint32(IsLeapYear));
+      attribute<bool>   IsLeapYear     := IsDefined(rlookup(id(.), uint32(LeapYears/value)));
+      attribute<uint32> cumulate_leaps := cumulate(uint32(IsLeapYear));
    }
 	
    unit<uint8> LeapYears : nrofrows = 23
