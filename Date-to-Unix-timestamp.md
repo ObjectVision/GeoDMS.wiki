@@ -23,9 +23,9 @@ Template Date2UnixTimeStamp_T
 	
    parameter<uint32> StartYear := 1970;
 
-   attribute<uint32> YearDays  (domain) := (((Year <= StartYear ? StartYear : Year - 1) - StartYear) * 365) + rjoin(year, id(Years), Years/cumulate_leaps); //Number of days in finished years + extra years due to leap Years
-   attribute<uint32> MonthDays (domain) := MakeDefined(rjoin((month - 1)[DayPerMonth], id(DayPerMonth), DayPerMonth/days_up_to),0); // number of days in the year up to the month
-   attribute<uint32> Days      (domain) := day;
+   attribute<uint32> YearDays  (domain) := (((Year <= StartYear ? StartYear : Year - 1) - StartYear) * 365) + MakeDefined(rjoin(year, id(Years), Years/cumulate_leaps),0); //Number of days in finished years + extra years due to leap Years
+   attribute<uint32> MonthDays (domain) := Year < StartYear ? 0 : MakeDefined(rjoin((sub_or_null(month,1))[DayPerMonth], id(DayPerMonth), DayPerMonth/days_up_to),0); // number of days in the year up to the month
+   attribute<uint32> Days      (domain) := Year < StartYear ? 0 : day;
    
    attribute<uint32> Result    (domain) := YearDays + MonthDays + Days;
 	
