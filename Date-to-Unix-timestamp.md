@@ -3,6 +3,8 @@
 This is a little script to convert a date to a Unix time stamp. This is useful when you want to calculate the number of days between two dates.
 The date needs to have the format YYYYMMDD.
 
+It is common to transform a date to the number of days from January 1st, 1970.
+
 ## example
 
 ```
