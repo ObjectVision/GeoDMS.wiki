@@ -8,6 +8,19 @@ An IntegrityCheck is used to check if an (intermediate) result meets certain req
 
 if an IntegrityCheck fails, the data of the resulting items can usually still be requested in a table view, in order to find out what is wrong. The data can not be exported.
 
+If you write an expression in the IntegrityCheck, you can use 'this' to refer to itself. This is preferred. 
+
+```
+container ReadOpbrengsten_perOP  := 
+	for_each_neidv(OP/name
+		, 'ReadOpbrengsten_perOP_UNCHECKED/'+OP/name
+		, '(all(IsNull(this)))'
+		, AdminDomain
+		, EUR
+	);
+```
+
+
 ## examples
 
 ### No missing data
