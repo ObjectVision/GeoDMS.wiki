@@ -17,7 +17,7 @@ container PerWoningType := for_each_nedv(
    , 'union_data(Classifications/Actors, '
      + replace(
          AsItemList('PerActor/'+Classifications/Actors/name+ 
-                          '[Classifications/WoningType/V/@WT@]')'
+                          '[Classifications/WoningType/V/@WT@]'
                     ,'@WT@', Classifications/WoningType/Name)+')'
     , Classifications/Actors
     , float32
