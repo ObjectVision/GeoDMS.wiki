@@ -29,3 +29,6 @@ container root: IntegrityCheck = "GeoDmsVersion() >= 7.123"
 </pre>
 
 This IntegrityCheck at the root container of the configuration checks if the configuration is opened in a GeoDMS version 7.123 or later.
+
+### see also
+- an integrity check can also be used in a [[for_each]] loop.
