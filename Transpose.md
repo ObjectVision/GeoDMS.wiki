@@ -4,7 +4,7 @@ Transposing a table means changing the rows to columns and columns to rows.
 
 ## example
 
-<pre>
+```
 container PerActor := for_each_nedv(
    Classifications/Actors/name
   , 'PerActorType/' + Classifications/Actors/name + '/sum'
@@ -22,4 +22,4 @@ container PerWoningType := for_each_nedv(
     , Classifications/Actors
     , float32
   );
-</pre>
+```
