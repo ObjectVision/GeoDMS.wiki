@@ -125,3 +125,18 @@ container Read_Shapefiles := <B>for_each_nxat(</B>
    ,"gdal.vect"
 <B>)</B>;
 </pre>
+
+
+
+If you write an expression in the IntegrityCheck, you can use 'this' to refer to itself. This is preferred. 
+
+```
+container ReadOpbrengsten_perOP  := 
+	for_each_neidv(OP/name
+		, 'ReadOpbrengsten_perOP_UNCHECKED/'+OP/name
+		, '(all(IsNull(this)))'
+		, AdminDomain
+		, EUR
+	);
+```
+
