@@ -8,7 +8,7 @@
 
 ## definition
 
-The poly2grid function results in **[[grid]] [[data item]] with a [[relation]] to the [[domain unit]]** of the *polygon_data_item*
+The poly2grid_untiled function results in **[[grid]] [[data item]] with a [[relation]] to the [[domain unit]]** of the *polygon_data_item*
 
 The resulting data item has:
 
