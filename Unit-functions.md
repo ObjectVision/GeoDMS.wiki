@@ -10,6 +10,7 @@ Unit [[functions|Operators and functions]] are used to define and get informatio
 
 -   [[NrofRows]] - *set the number of elements of a domain unit*
 -   [[range]] - *sets the range for a unit*
+-   [[cat_range]] - *sets the range for a categorical unit*
 -   [[gridset]] - *configures a grid domain with a projection to a coordinate system*
 
 <!-- -->
