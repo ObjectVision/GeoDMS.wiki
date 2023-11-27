@@ -77,3 +77,6 @@ GridDomain/id
 | (14,14) | (14,15) | (14,16)  | (14,17) | (14,18) |
 
 *GridDomain, nr of rows = 6, nr of cols = 5*
+
+## see also
+* [[cat_range]] 
