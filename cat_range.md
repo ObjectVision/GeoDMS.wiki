@@ -6,7 +6,7 @@
 
 ## definition
 
-range(*valuetype*, *startvalue*, *endvalue*) **sets the range for a categorical unit** with [[arguments|argument]]:
+range(*valuetype*, *startvalue*, *endvalue*) **sets the range for a [[categorical unit]]** with [[arguments|argument]]:
 
 - *valuetype*, the [[value type]] for the configured [[unit]]
 - *startvalue*, the lowest value of the allowed range
