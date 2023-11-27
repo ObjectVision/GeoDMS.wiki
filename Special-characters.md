@@ -5,12 +5,14 @@
 In the GeoDMS [escape characters](https://en.wikipedia.org/wiki/Escape_character) can be used to configure special characters, see the examples:
 
 ```
-parameter<string> SingleQuote := '\''';
-parameter<string> DoubleQuote := '\"'; 
+parameter<string> SingleQuote  := '\''';
+parameter<string> DoubleQuote  := '\"'; 
 //  The double quote with an escape character is needed in the expression syntax with expr = ".."
 //, as the double quote is also used in this syntax to indicate the start and end of the expression.
-parameter<string> tab         := '\t';
-parameter<string> newline     := '\n';
+parameter<string> tab          := '\t';
+parameter<string> newline      := '\n';
+parameter<string> backslash    : ['\\'];
+parameter<string> forwardslash : ['//'];
 ```
 
 ## missing data
