@@ -14,9 +14,9 @@ In the GeoDMS this means that each attribute belongs to such a table, the so-cal
 
 ## example
 
-<pre>
-attribute&lt;hectare&gt; building (grid_500m) := residential + utility;
-</pre>
+```cpp
+attribute<hectare> building (grid_500m) := residential + utility;
+```
 
 The example configures an attribute called building. The values are expressed in hectares, so hectare is configured as values unit.
 
