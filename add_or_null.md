@@ -22,16 +22,16 @@ Data items with Numeric, Point, or String [[value type]].
 ## example
 
 <pre>
-1. attribute&lt;float32&gt; addABC (ADomain) := <B>add(</B>A, B, C<B>)</B>;
+1. attribute&lt;uint8&gt; add_or_null_AB(ADomain) := <B>add_or_null_AB(</B>A, B<B>)</B>;
 </pre>
 
-| A   | B    | C   | **addABC**|
-|----:|-----:|----:|----------:|
-| 0   | 1    | 0   | **1**     |
-| 1   | -1   | 1   | **1**     |
-| -2  | 2    | 4   | **4**     |
-| 3.6 | 1.44 | 7   | **12.04** |
-| 999 | 111  | -5  | **1105**  |
+| A   | B     | **add_or_null_AB**|
+|----:|------:|------------------:|
+|   0 |    1  |    **1**          |
+|   1 | null  | **null**          |
+| 200 |   54  | **254**           |
+|  50 |  100  | **150**           |
+| 222 |  111  | **null**          |
 
 *ADomain, nr of rows = 5*
 
