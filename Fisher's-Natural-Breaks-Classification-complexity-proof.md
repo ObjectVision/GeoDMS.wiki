@@ -78,7 +78,7 @@ Note that ***CB***<sub>***i,j***</sub> and ***SSM***<sub>***i,j***</sub> are onl
 
 # complexity
 
-- Each ***ssm***(***i<sub>1</sub>..i<sub>2***</sub>) can be calculated in constant time as ${{\\left(WV\[i_2\] - WV\[i_1-1\]\\right)^2} \\over {W\[i_2\] - W\[i_1-1\]}}$ after a single initialization of ***O(n)*** time and keeping a buffer of ***O(n)*** size containing series of cumulative weights, ***W***, and     cumulative weighted values, ***WV***.
+- Each ***ssm***(***i<sub>1</sub>..i<sub>2***</sub>) can be calculated in constant time as $\frac{\left(WV\[i_2\] - WV\[i_1-1\]\right)^2}{W\[i_2\] - W\[i_1-1\]}$ after a single initialization of ***O(n)*** time and keeping a buffer of ***O(n)*** size containing series of cumulative weights, ***W***, and     cumulative weighted values, ***WV***.
 
 <!-- -->
 
