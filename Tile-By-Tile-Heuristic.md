@@ -35,7 +35,7 @@ Take <ins>*X*</ins> as the stochastic number of land units in the first tile tha
 
 Thus the variance of <ins>*X*</ins> is <m>{u (1-u) n (N-n)}/{N-1}</m> with <m>u := U/N</m>
 
-and the standard deviation for <ins>*X*</ins> is the square root of (n-1)/n times the variance, which is <m>sqrt{{(n-1) u (1-u) (N-n)}/{N-1}}</m>
+and the standard deviation for <ins>*X*</ins> is the square root of (n-1)/n times the variance, which is <m>sqrt{(n-1) u (1-u) (N-n)}/{N-1}</m>
 
 which (with larger N) approximates <m>sqrt{(1-T^{-1}) u (1-u) N}</m>
 
