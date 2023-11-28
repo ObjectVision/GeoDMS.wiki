@@ -11,6 +11,8 @@ add(*a, b, ...*) or *a* + *b* + ... results in the element-by-element [**additio
 
 add_list is a synonym for add
 
+If the result of the addition exceeds the MaxValue of the [[value type]], an error is generated. Use the [[add_or_null]] function if a [[null]] value is requested.
+
 ## applies to
 
 Data items with Numeric, Point, or String [[value type]].
