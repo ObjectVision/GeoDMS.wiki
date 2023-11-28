@@ -43,6 +43,6 @@ Data items with Numeric, Point, or String [[value type]].
 
 ## see also
 
--   [[string concatenation|concatenation_(+)]]
--   [[add polygon|Add (union)]]
--   [[add_or_null]]
+- [[add_or_null]]
+- [[string concatenation|concatenation_(+)]]
+- [[add polygon|Add (union)]]
