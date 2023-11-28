@@ -8,8 +8,6 @@
 
 mul_or_null(*a, b*) results in the element-by-element [**multiplication**](http://en.wikipedia.org/wiki/Multiplication) of corresponding values of the [[data items|data item]]: *a* and *b*. If the result of the multiplication exceeds the MinValue or MaxValue of the [[value type]], the mul_or_null  function results in the value [[null]].
 
-If the result of the multiplication exceeds the MinValue or MaxValue of the [value type](https://github.com/ObjectVision/GeoDMS/wiki/Value-type), an error is generated. Use the [[mul_or_null]] function if a [[null]] value is requested in these cases.
-
 ## applies to
 
 Data items with Numeric, Point, or String [[value type]].
