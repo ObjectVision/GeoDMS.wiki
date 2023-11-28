@@ -27,14 +27,14 @@ Data items with Numeric, Point, or String [[value type]].
 
 | A   | B     | **mul_or_null_AB **|
 |----:|------:|-------------------:|
-|   0 |    1  | **null**           |
+|   0 |    1  | **0**              |
 |   1 | null  | **null**           |
-| 200 |   54  | **146**            |
-|  50 |  100  | **null**           |
-| 222 |  111  | **111**            |
+|   2 |   54  | **108**            |
+|   5 |  100  | **null**           |
+|   2 |  111  | **222**            |
 
 *ADomain, nr of rows = 5*
 
 ## see also
 
--   [[sub]]
+- [[mul]]
