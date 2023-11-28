@@ -9,6 +9,8 @@
 
 sub(*a*, *b*) or a - b results in the element-by-element [**subtraction**](http://en.wikipedia.org/wiki/Subtraction) of the values of [[data item]] *b* from the corresponding values of data item *a*.
 
+If the result of the subtraction exceeds the MinValue or MaxValue of the [[value type]], an error is generated. Use the [[sub_or_null]] function if a [[null]] value is requested in these cases.
+
 ## applies to
 
 Data items with Numeric or Point [[Value Type]]
@@ -39,4 +41,5 @@ Data items with Numeric or Point [[Value Type]]
 
 ## See also
 
--   [[Sub (polygon difference)|Sub (difference)]]
+- [[sub_or_null]]
+- [[Sub (polygon difference)|Sub (difference)]]
