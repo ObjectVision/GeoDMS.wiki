@@ -39,4 +39,4 @@ Data items with Numeric or Point [[Value Type]]
 
 ## See also
 
--   [[Sub (polygon difference)|Sub_(difference)]]
+-   [[Sub (polygon difference)|Sub (difference)]]
