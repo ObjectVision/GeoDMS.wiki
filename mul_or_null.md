@@ -25,13 +25,13 @@ Data items with Numeric, Point, or String [[value type]].
 1. attribute&lt;uint8&gt; mul_or_null_AB (ADomain) := <B>mul_or_null(</B>A, B<B>)</B>;
 </pre>
 
-| A   | B     | **mul_or_null_AB ** |
-|----:|------:|--------------------:|
-|   0 |    1  | **0**               |
-|   1 | null  | **null**            |
-|   2 |   54  | **108**             |
-|   5 |  100  | **null**            |
-|   2 |  111  | **222**             |
+| A   | B     | **mul_or_null_AB** |
+|----:|------:|-------------------:|
+|   0 |    1  | **0**              |
+|   1 | null  | **null**           |
+|   2 |   54  | **108**            |
+|   5 |  100  | **null**           |
+|   2 |  111  | **222**            |
 
 *ADomain, nr of rows = 5*
 
