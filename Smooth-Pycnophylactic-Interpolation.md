@@ -29,11 +29,9 @@ one can derive that \\( ((D z)^T D z) = (z^T D^T D z)
 1}^n(2 z_i^2 - 2 z_i z_{i-1}) - z_n^2 \\)
 
 and
-${{\\partial f(z)} \\over {\\partial z_i}} = (z^T D^T D)^T_i + (D^T D z)_i = (D^T D^{TT} z)_i + (D^T D z)_i = 2(D^T D z)_i$
+$\frac{\partial f(z)}{\\partial z_i} = (z^T D^T D)^T_i + (D^T D z)_i = (D^T D^{TT} z)_i + (D^T D z)_i = 2(D^T D z)_i$
 
-this convex optimization problem can be reformulated as: \\( {{\\partial
-\[ f(z) + \\sum\\limits_{r} \\lambda_{r} (\\sum\\limits_{i} z_i \*
-q_i^r - Z_r)}\] \\over {\\partial z_i}}
+this convex optimization problem can be reformulated as: \( \frac{\partial\[ f(z) + \sum\limits_{r} \lambda_{r} (\sum\limits_{i} z_i \*q_i^r - Z_r)}\]{\\partial z_i}
 
 # 0
 
