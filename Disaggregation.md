@@ -19,12 +19,12 @@ Quantitative modelling of attribute values can often be considered as some sort 
     *s*<sub>*i*</sub>. The pp is guaranteed to match if:
     -   all *q*<sub>*i*</sub><sup>*r*</sup> are discrete (thus each *i* relates to a single aggregate) and 
     -   for each r:
-        ${{\\sum\\limits_{j}  s_j \* q_j^r} > 0} \\vee {Z_r = 0}$ (thus each nonzero aggregate relates to at least one *i* ).
+        ${\sum\limits_{j}  s_j \* q_j^r} > 0 \vee {Z_r = 0}$ (thus each nonzero aggregate relates to at least one *i* ).
 
 <!-- -->
 
 -   When *q*<sub>*i*</sub><sup>*r*</sup> is discrete, the former can be reformualated to
-    $z_i := Z_{r(i)} \* {{s_i} \\over {\\sum\\limits_{j: r(j) = r(i)} s_j}}$ which can be done with the GeoDMS function [[scalesum]](s, r, Z).
+    $z_i := Z_{r(i)} \* \frac{s_i}{\sum\limits_{j: r(j) = r(i)} s_j}$ which can be done with the GeoDMS function [[scalesum]](s, r, Z).
 
 <!-- -->
 
