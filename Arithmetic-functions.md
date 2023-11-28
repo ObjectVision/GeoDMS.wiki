@@ -1,13 +1,12 @@
 Arithmetic [[functions|operators and functions]] are basic [mathematical](https://en.wikipedia.org/wiki/Mathematics) functions:
 
 - [[addition|add]] (+)
-- [[subtract|sub]] (-)
-- [[multiplication|mul]] (\*)
-- [[divide|div]] (/)
-
-- [[sub_or_null]]
 - [[add_or_null]]
+- [[subtract|sub]] (-)
+- [[sub_or_null]]
+- [[multiplication|mul]] (\*)
 - [[mul_or_null]]
+- [[divide|div]] (/)
 
 <!-- -->
 
