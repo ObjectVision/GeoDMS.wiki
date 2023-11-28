@@ -40,5 +40,5 @@ Data items with Numeric or Point [[Value Type]]
 
 *ADomain, nr of rows = 5*
 
-** see also
+## see also
 - [[mul_or_null]]
