@@ -25,7 +25,7 @@ Data items with Numeric, Point, or String [[value type]].
 1. attribute&lt;uint8&gt; sub_or_null_AB(ADomain) := <B>sub_or_null_AB(</B>A, B<B>)</B>;
 </pre>
 
-| A   | B     | **add_or_null_AB**|
+| A   | B     | **sub_or_null_AB**|
 |----:|------:|------------------:|
 |   0 |    1  | **null**          |
 |   1 | null  | **null**          |
