@@ -2,7 +2,7 @@
 
 ## syntax
 
--   sub_or_null(*a, b*)
+- sub_or_null(*a, b*)
 
 ## definition
 
