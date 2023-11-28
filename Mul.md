@@ -9,6 +9,8 @@
 
 mul(*a*,*b*, ...) or *a* \* *b* \* ... results in the element-by-element [**multiplication**](http://en.wikipedia.org/wiki/Multiplication) of corresponding values of the [[data items|data item]]: *a*, *b*, ...
 
+If the result of the multiplication exceeds the MinValue or MaxValue of the [value type](https://github.com/ObjectVision/GeoDMS/wiki/Value-type), an error is generated. Use the [[mul_or_null]] function if a [[null]] value is requested in these cases.
+
 ## applies to
 
 Data items with Numeric or Point [[Value Type]]
@@ -37,3 +39,6 @@ Data items with Numeric or Point [[Value Type]]
 | 999 | 111  | -5  | **554,445** |
 
 *ADomain, nr of rows = 5*
+
+** see also
+- [[mul_or_null]]
