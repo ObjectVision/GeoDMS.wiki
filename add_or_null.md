@@ -6,7 +6,7 @@
 
 ## definition
 
-add_or_null(*a, b*) results in the element-by-element [**addition**](http://en.wikipedia.org/wiki/Addition) of corresponding values of the [[data items|data item]]: *a*, *b*, ... ... If the result of the addition exceeds the maximum value of the [[value type]], the add_or_null function results in the value [[null]]   
+add_or_null(*a, b*) results in the element-by-element [**addition**](http://en.wikipedia.org/wiki/Addition) of corresponding values of the [[data items|data item]]: *a*, *b*, ... ... If the result of the addition exceeds the MaxValue of the [[value type]], the add_or_null function results in the value [[null]]   
 
 ## applies to
 
