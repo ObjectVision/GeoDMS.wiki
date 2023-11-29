@@ -7,7 +7,7 @@ Installing a GeoDMS application is performed in two steps:
 
 ## Download and install the GeoDMS software
 
-To install the GeoDMS (GUI and dll's) see the [[releases page|https://github.com/ObjectVision/GeoDMS/releases]].
+To install the GeoDMS (GUI and dll's) see the [releases page](https://github.com/ObjectVision/GeoDMS/releases).
 
 *Win32 or X64*
 GeoDMS versions are available for 32 bits and 64 bits platforms. For Windows 32 bits operating systems, always install a GeoDMS version for a Win32 platform. For Windows 64 bits operating systems, both Win32 and X64 bits versions can be installed. In general it is advised to use a GeoDMS version for the 64 bits platform on a 64 bits operating systems, as it can address much larger data items.
