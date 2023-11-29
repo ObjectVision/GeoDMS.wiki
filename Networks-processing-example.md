@@ -13,6 +13,6 @@ This script presents an example on how to build a network topology from an [[arc
 ## functions
 
 - [[connect]]
-- [[dijkstra|dijkstra general]]
+- [[dijkstra|Impedance obsolete Dijkstra]]
 - [[arc2segm|arc2segm]]
 - [[connected_parts]]
