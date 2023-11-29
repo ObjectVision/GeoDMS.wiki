@@ -8,7 +8,7 @@
 
 service_area(*F1*, *F2*, *dijkstra/traceback*) calculates **service areas** for nodes in the network.
 
-A service area is defined as the [[relation]] to the nearest destination node for each node in the node set. The results are based on the results of [[dijkstra|dijkstra general]] calculations.
+A service area is defined as the [[relation]] to the nearest destination node for each node in the node set. The results are based on the results of [[dijkstra|Impedance obsolete Dijkstra]] calculations.
 
 The service_area function requests three [[arguments|argument]]:
 - *F1*: [[relation]] to the first node of a linkset;
