@@ -1,4 +1,4 @@
-A [[grid]] defines a two-dimensional structure in which each cell has a value. But for some [[operators and functions]] many cells might be irrelevant. Think for example of a [[allocation]] function that does not allocate sea cells.
+A [[grid]] defines a two-dimensional structure in which each cell has a value. But for some [[operators and functions]] many cells might be irrelevant. Think for example of a [Allocation](https://github.com/ObjectVision/LandUseModelling/wiki/Allocation) function that does not allocate sea cells.
 
 If the number of irrelevant cells is substantial, it is more efficient to apply operators and functions on a [[subset]] of the grid cells. This
 subset only contains the cells that are relevant. A Base Grid attribute is configured as the [[relation]] for the grid domain unit towards the
