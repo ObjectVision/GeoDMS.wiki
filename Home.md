@@ -24,4 +24,4 @@ The GeoDMS has added value in:
 
 Tools to process the BAG can be downloaded and are documented [here](https://github.com/ObjectVision/BAG-Tools/wiki).
 
-The [[GeoDMS academy|https://github.com/ObjectVision/GeoDMS_Academy/wiki]] is available to help you learn how to use the GeoDMS.  
+The [GeoDMS academy](https://github.com/ObjectVision/GeoDMS_Academy/wiki) is available to help you learn how to use the GeoDMS.  
