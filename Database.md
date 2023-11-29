@@ -6,7 +6,7 @@ in GeoDMS projects data is read from the following databases:
 
 -   [[Geopackage]]
 -   [[MsAccess]] / [[MsExcel]] ([[ODBC]])
--   [[PostgreSQL PostGIS|PostGis]] 
+-   [[PostgreSQL|PostGis]] 
 -   [[FileGeoDatabase]]
 
 ## issues with databases in GeoDMS applications
