@@ -153,3 +153,15 @@ container Read_Shapefiles := for_each_nx(
 ), StorageName='%ProjDir%/Data/cor/Corridors_bb_200km.shp'
  , StorageType='gdalwrite.vect';
 ```
+
+### Example 8
+In case the full for_each result needs to be written to the same storage, define StorageName and StorageType at the container level of the for_each statement:
+```
+container test :=
+   for_each_nedv(
+	info/names
+	,'reference/' + info/names
+	,reference
+	,int32
+   ), StorageName = "%LocalDataProjDir%/WLO/Y1980.csv", StorageType = "gdalwrite.vect";
+```
