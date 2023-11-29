@@ -1,7 +1,7 @@
 Metric in the GeoDMS relates to the units of [measurement known from Physics](https://en.wikipedia.org/wiki/Unit_of_measurement). The
 [International System of Units (SI)](https://en.wikipedia.org/wiki/International_System_of_Units) comprises a coherent system built around seven base units, an indeterminate number of unnamed coherent derived units, and a set of prefixes that act as decimal-based multipliers.
 
-[[Values units|values_unit]] in the GeoDMS can be configured as [[base unit]] or [[derived unit]] by using [[expressions|expression]]. The metric of the unit is derived from the configured expression and is presented in the [[GeoDMS GUI]] > Detail Pages > General. In calculations with [[data items|data item]], base units and derived units can be used in the same manner.
+[[Values units|values unit]] in the GeoDMS can be configured as [[base unit]] or [[derived unit]] by using [[expressions|expression]]. The metric of the unit is derived from the configured expression and is presented in the [[GeoDMS GUI]] > Detail Pages > General. In calculations with [[data items|data item]], base units and derived units can be used in the same manner.
 
 The metric is useful to inform how values of data items need to be interpreted, but also to check inconsistencies in calculations.
 
