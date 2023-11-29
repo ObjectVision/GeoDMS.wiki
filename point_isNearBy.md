@@ -8,7 +8,7 @@ point_isNearby(a, b, margin) results in a boolean [data item](https://github.com
 
 ## description
 
-With floating point data values, due to round offs, it can be useful to compare results and accept a margin in which the comparison still results in a True value. Use the point_isNearby function in stead of the [[==]] function for point data in these cases.
+With floating point data values, due to round offs, it can be useful to compare results and accept a margin in which the comparison still results in a True value. Use the point_isNearby function in stead of the [[==|Eq]] function for point data in these cases.
 
 The comparison between two missing values results in the value True.
 
