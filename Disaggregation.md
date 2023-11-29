@@ -37,7 +37,7 @@ Quantitative modelling of attribute values can often be considered as some sort 
 
 <!-- -->
 
--   can be combined with disaggregation of other quantities such that each unit i is allocated once ([[Iterative proportional fitting]], [[Continuous Allocation]], or [[Discrete Allocation]]).
+-   can be combined with disaggregation of other quantities such that each unit i is allocated once ([[Iterative proportional fitting]], [Continuous Allocation](https://github.com/ObjectVision/LandUseModelling/wiki/Continuous-Allocation), or [[Discrete Allocation]]).
 
 <!-- -->
 
