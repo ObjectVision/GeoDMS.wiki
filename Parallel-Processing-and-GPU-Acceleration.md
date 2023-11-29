@@ -17,7 +17,7 @@ MT1 requires data items to be partitioned into multiple [[tiles|Tile]]. Both opt
 
 # GPU Hardware acceleration
 
--   [[Windows GDI|http://msdn.microsoft.com/en-us/library/windows/desktop/dd145203(v=vs.85>).aspx]] has been used to implement the first version of
+-   [Windows GDI](http://msdn.microsoft.com/en-us/library/windows/desktop/dd145203(v=vs.85>).aspx) has been used to implement the first version of
     [[poly2grid]]. Disadvantage is that all (potentially hardware accelerated) operations are done on Device Dependent Bitmaps, of which the  bit-depth is uncertain, see [Mantis issue 276 on the GDI poly2grid function failure on Citrix with a virtual video driver from Novell due to limited (16) bit-depth of their DDB's](http://www.mantis.objectvision.nl.objectvision.hosting.it-rex.nl/view.php?id=276).
 -   CUDA, see <http://en.wikipedia.org/wiki/CUDA> and <http://www.drdobbs.com/parallel/introduction-to-cuda-cc/240143066>: Nice, but depending on NVIDIA Graphics Hardware.
 -   OpenCL, see <http://en.wikipedia.org/wiki/OpenCL>:
