@@ -46,7 +46,7 @@ container TableChopper
 - The uint8 configured [[domain unit]] *domain* is used as domain_unit for the resulting attributes, in the example with a [[cardinality]] of 5.
 - The *fieldseparator* parameter configures the separator used in the ASCII file between the fields.
 
-When the TableChopper is used as a template to read multiple files, these first three items are often used as [[case parameter|Case_parameters]].
+When the TableChopper is used as a template to read multiple files, these first three items are often used as [[case parameter|Case parameter]].
 
 - The *filedata* string parameter refers to all the data from the ASCII file. It is read with the Str StorageManager.
 - The parameter *headerline* will read the first line from the filedata parameter.
