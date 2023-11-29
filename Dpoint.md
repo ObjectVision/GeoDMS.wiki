@@ -3,7 +3,7 @@
 ## concept
 
 1. dpoint is a Point(Group) [[value type]] with two coordinates of the 64 bits (8 bytes) floating point value type: [[float64]].
-2. dpoint() is a function converting other point [[data items|data item]] or [[unit|units]] to the dpoint value type.
+2. dpoint() is a function converting other point [[data items|data item]] or [[unit|unit]] to the dpoint value type.
 
 This page describes the dpoint() function.
 
