@@ -20,7 +20,7 @@ Discrete Allocation can also be used to aggregate a discrete map ([aka](aka "wik
 
 When applied iteratively and by incorporation of dynamic neighbourhood enrichment, one can simulate land use change caused by natural processes while minimum demands and/or maximum land use restrictions (as specified by the claims) are maintained. When applied iteratively with a feedback from future (neigbourhood dependend) yields on the current suitability, one can model a time consistent market equilibrium.
 
-In the GeoDms, discrete allocation can be done with the [[discrete_alloc function]].
+In the GeoDms, discrete allocation can be done with the [[discrete_alloc function|Function discrete alloc]].
 
 In [[Luisa]], the suitabilities for discrete allocation are called [[Transition Potentials]] and there  are three [[ModelTraits]] for calculating them:
 
