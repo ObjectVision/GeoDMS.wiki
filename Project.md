@@ -1,7 +1,7 @@
 ## List of actual projects
 
 -   [[MONDAINE]]
--   [[RSLight]]
+-   [RSOpen](https://github.com/ObjectVision/RSopen)
 -   [[GeoDMS Academy]]
 -   [[Vesta]]
 
