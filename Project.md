@@ -2,8 +2,8 @@
 
 -   [[MONDAINE]]
 -   [RSOpen](https://github.com/ObjectVision/RSopen)
--   [[GeoDMS Academy]]
--   [[Vesta]]
+-   [GeoDMS Academy](https://github.com/ObjectVision/GeoDMS_Academy)
+-   [Vesta](https://github.com/RuudvandenWijngaart/VestaDV)
 
 ## List of finished or discontinued projects
 
