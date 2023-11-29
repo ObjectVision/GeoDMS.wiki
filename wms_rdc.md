@@ -1,4 +1,4 @@
-_[[WMS background layer]]_
+_[[Background layer]]_
 
 ## description
 
