@@ -37,3 +37,28 @@ container Import := for_each_nxs(rest_red/naam_underscore, uint32, rest_red/SqlS
 }
 ```
 
+### Example 3
+```
+container Read_Roads_pbf
+:	StorageName     = "= dir + '/'+Regio+'-'+date+'.osm.pbf'" 
+,	StorageType     = "gdal.vect"
+,	StorageReadOnly = "True"
+, 	SyncMode        = "None"
+, 	DialogData      = "wgs84"
+{
+	unit<uint32> multilinestrings : sqlstring = "SELECT * FROM multilinestrings"
+	{
+		attribute<wgs84>                        geometry (arc);
+		attribute<string>                       other_tags;
+	}
+	unit<uint32> lines : sqlstring = "SELECT * FROM lines"
+	{
+		attribute<wgs84>                        geometry (arc);
+		attribute<string>                       highway;
+		attribute<string>                       other_tags;
+		attribute<int32>                        z_order;
+	}
+}
+```
+
+
