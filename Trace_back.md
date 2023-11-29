@@ -8,13 +8,13 @@
 
 trace_back(*F1*, *F2*, *dijkstra/traceback*, *capacity*) calculates **flows in a network**.
 
-Based on the results of [[dijkstra|dijkstra general]] calculations, the trace_back function results in the amount of flow for each link in the network.
+Based on the results of [[dijkstra|Impedance obsolete Dijkstra]] calculations, the trace_back function results in the amount of flow for each link in the network.
 
 The trace_back function requests four arguments:
 
 - *F1*: [[relation]] to the from node of each link;
 - *F2*: relation to the to node of each link;
-- *dijkstra/traceback*: the node to edge traceback item, a generated [[subitem]] by the [[dijkstra function|dijkstra functions]]
+- *dijkstra/traceback*: the node to edge traceback item, a generated [[subitem]] by the [[dijkstra function|Impedance obsolete Dijkstra]]
 - *capacity*: capacity indicator for each node.
 
 ## applies to
