@@ -38,7 +38,7 @@ For small data items like case [[parameters|parameter]] or class boundaries/labe
 
 _Since version 7.199, is it also possible to configure data in such a way for domains with 0 entries, see [[empty domain]]_
 
-Primary data for [[data items|data_item]] is configured between square brackets [], comma separated. String values need to be single quoted. Configure a value for each entry of the domain unit.
+Primary data for [[data items|data item]] is configured between square brackets [], comma separated. String values need to be single quoted. Configure a value for each entry of the domain unit.
 
 ### two dimensional data items
 
