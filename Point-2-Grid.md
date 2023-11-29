@@ -2,7 +2,7 @@
 
 ## since version 7.015
 
-Since GeoDMS 7.015 a [[relation]] to a [[grid domain]] can be configured easily with the value function (example), based on a point [[attribute]] of a vector [[domain|domain_unit]].
+Since GeoDMS 7.015 a [[relation]] to a [[grid domain]] can be configured easily with the value function (example), based on a point [[attribute]] of a vector [[domain|domain unit]].
 
 The resulting attribute will contain the [[index numbers]] of the related grid domain for the vector domain.
 
