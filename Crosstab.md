@@ -43,7 +43,7 @@ A potential crosstab, based on the source data, could look like this (each cell 
 
 ## configuration steps
 
-1) First, if not yet configured, configure state and TimePeriod as [[domain units|domain_unit]].
+1) First, if not yet configured, configure state and TimePeriod as [[domain units|domain unit]].
 
 2) Configure [[relations|relation]] from the DistrictTimePeriod domain unit towards the configured state and TimePeriod domain units. This results in two extra [[attributes|attribute]] in the
 DistrictTimePeriod unit configuration:
