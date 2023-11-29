@@ -30,7 +30,7 @@ The select_with_attr_by_org_rel function is efficient for small selections, thin
 
 The *org_rel* [[data item]] can be used in a [[lookup]] function to relate [[attributes|attribute]] to the new domain unit.
 
-See this [[overview | selection operator comparison]] for when to choose which selection operator is feasable.
+See this [[overview |selection operator comparison]] for when to choose which selection operator is feasable.
 
 ## applies to
 
