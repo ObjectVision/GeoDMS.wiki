@@ -31,7 +31,7 @@ The select_with_org_rel and [[subset]] functions are similar, the only differenc
 
 The *org_rel* data item can be used in a [[lookup]] function to relate [[attributes|attribute]] to the new domain unit, see the example.
 
-See this [[overview | selection operator comparison]] for when to choose which selection operator is feasable.
+See this [[overview |selection operator comparison]] for when to choose which selection operator is feasable.
 
 ## applies to
 
