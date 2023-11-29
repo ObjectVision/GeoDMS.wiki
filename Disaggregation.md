@@ -46,6 +46,6 @@ Quantitative modelling of attribute values can often be considered as some sort 
 # intensive quantities
 
 -   can be done using homogeneous distribution ([choropleth mapping](http://en.wikipedia.org/wiki/Choropleth_map)), which can be
-    done in with the GeoDMS function [[[lookup]](r, Z)].
+    done in with the GeoDMS function [ [[lookup]](r, Z) ].
 -   can be done using a incidence proxy *c*<sub>*i*</sub>, aka [dasymmetric mapping](http://en.wikipedia.org/wiki/Dasymetric_map),
     in GeoDMS: "c ? Z\[r\] : 0\[[ValuesUnit]](Z)\".
