@@ -16,7 +16,7 @@ The [centroid](https://en.wikipedia.org/wiki/Centroid) of a [[polygon]] does not
 
 ## applies to
 
-- [[data item]] *polygon_data_item* with fpoint or dpoint [[value type]] and [[composition|composition type]] polygon
+- [[data item]] *polygon_data_item* with fpoint or dpoint [[value type]] and [[composition|Composition]] polygon
 
 ## example
 
