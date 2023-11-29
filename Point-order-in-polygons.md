@@ -1,4 +1,4 @@
-For some [[functions|Operators and functions]] (like [[union_polygon|Union_polygon_(dissolve)]]) the sequence order of points in a [[polygon]] matters.
+For some [[functions|Operators and functions]] (like [[union_polygon|Union_polygon (dissolve)]]) the sequence order of points in a [[polygon]] matters.
 
 ## rules
 
