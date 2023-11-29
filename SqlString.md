@@ -10,3 +10,30 @@ The SqlString property is used to select data. Use only the following SQL key wo
 We advice to make complex selections, for instance with substrings, within the GeoDMS and not in the WHERE clause.
 
 The SqlString property can not be used to modify data, UPDATE, SELECT INTO and DELETE statements are not allowed.
+
+## Examples
+
+### Example 1
+```
+unit<uint32> Read_Utrecht_gpkg_org
+:	StorageName     = "%dataDir%/Plan_2022/Plan_openbaar_na_join.gpkg"
+,	StorageType     = "gdal.vect"
+,	StorageReadOnly = "true"
+,	SqlString       = "SELECT * FROM Plan_openbaar_na_join WHERE status =='Hard' OR status =='Zacht' OR status =='Onbekend'";
+```
+### Example 1
+```
+container Import := for_each_nxs(rest_red/naam_underscore, uint32, rest_red/SqlString)
+,	StorageName     = "%RSLDataDir%/Energie/RES/Analysekaarten/3_elektriciteit_aanbod_potentieel/wind/merge_wnd_hard_wt56_nat_ana_v3.gdb"
+,	StorageReadOnly = "True"
+,	SyncMode        = "Attr"
+,	StorageType     = "gdal.vect"
+,	SqlString       = "=rest_red/SqlString"
+{
+	unit<uint32> Beperkt_kwetsbare_gebouwen : sqlstring="SELECT * FROM merge_wnd_hard_wt56_nat_ana_v3 WHERE rest_red = 'Beperkt kwetsbare gebouwen'"
+	{
+		attribute<rdc_meter> geometry(poly);
+	}
+}
+```
+
