@@ -10,7 +10,7 @@ Therefore since October 2021 we migrated our tests to OVSRV05, an AMD Ryzen 9 59
 
 **OVSRV05:**
 
-**Since 8.6.2 we make the test results available with the [[release|https://github.com/ObjectVision/GeoDMS/releases]]**
+**Since 8.6.2 we make the test results available with the [release](https://github.com/ObjectVision/GeoDMS/releases)**
 
 -   [Versions 8.043 .. 8.036](http://www.geodms.nl/downloads/PerfomanceTests/OVSRV05/8_043___8_036_public.html)
 -   [Versions 8.039 .. 8.036](http://www.geodms.nl/downloads/PerfomanceTests/OVSRV05/8_039___8_036_public.html)
