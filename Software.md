@@ -15,7 +15,7 @@ The GeoDMS software consists of three components:
 -   **[[Folders and Placeholders]]** : how to work with placeholders and folders
 -   **[[Configuration File Editor]]**: editors for reading and writing configurations
 -   **[[Bugs and Features]]**: how to notify bugs and feauture requests
--   **[[Compiling the GeoDMS c++ code]]**: how to compile the GeoDMS source code
+-   **[[Compiling the GeoDMS]]**: how to compile the GeoDMS source code
 -   **[[GIT or Subversion server access]]**: how to use subversion/git and relevant software tools
 -   **[[(Registry) Settings]]**: User/Machine specific settings
 
