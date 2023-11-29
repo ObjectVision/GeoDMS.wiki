@@ -10,7 +10,7 @@ float_isNearby(*a*, *b*, *margin*) results in a boolean [[data item]] indicating
 
 ## description
 
-With floating point data values, due to round offs, it can be useful to compare results and accept a margin in which the comparison still results in a True value. Use the float_isNearby function in stead of the [[==]] function in these cases.
+With floating point data values, due to round offs, it can be useful to compare results and accept a margin in which the comparison still results in a True value. Use the float_isNearby function in stead of the [[==|Eq]] function in these cases.
 
 The comparison between two missing values results in the value True.
 
