@@ -154,7 +154,7 @@ container geometry_as_wkt
 
 The first example show how to configure a csv file with a comma as separator.
 
-The second example shows how you can also write a [[vector|Vector]] [[geometry]] to a csv file (point, line and polygon). The data will be written als
+The second example shows how you can also write a [[vector|Vector data]] [[geometry]] to a csv file (point, line and polygon). The data will be written als
 well-known textformat (WKT).
 
 The second option in this examples configures the name in the csv file with the WKT. The third option indicates that a .csvt is also written 
