@@ -29,7 +29,7 @@ The select_with_attr_by_cond function is efficient for larger selections, think 
 
 The [[select_data]] function can be used in to relate [[attributes|attribute]] to the new domain unit.
 
-See this [[overview | selection operator comparison]] for when to choose which selection operator is feasable.
+See this [[overview |selection operator comparison]] for when to choose which selection operator is feasable.
 
 If you want to also collect attributes from a container with the same domain unit of the condition. You can use the [[collect_attr_by_org_rel]].
 
