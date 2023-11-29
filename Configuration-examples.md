@@ -41,7 +41,7 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 
 ### Other
 <table>
-<tr><td>[[Special characters]]</td><td>[[Indirect expression file/foldername]]</td><td>[[Discrete Allocation|Discrete Allocation Example]]</td></tr>
+<tr><td>[[Special characters]]</td><td>[[Indirect expression file/foldername|Indirect expression file foldername]]</td><td>[[Discrete Allocation|Discrete Allocation Example]]</td></tr>
 <tr><td>[[BAG relate attributes and make grids|BAG relate attributes and make grids example]]</td><td>[[Date to Unix timestamp]]</td></tr>
 </table>
 
