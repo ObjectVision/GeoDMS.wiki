@@ -6,7 +6,7 @@ I'll try to collect them on this page with possibly some indication of preferred
 
 -   probabilistic allocation is a specialization of [Continuous Allocation](https://github.com/ObjectVision/LandUseModelling/wiki/Continuous-Allocation) where all land units have measure 1.
 -   C aka lambda aka splitter aks shadow price aka suitability augmentation
--   discrete allocation without sub-regions aka [[Semi Assignment Problem]] aka lambda assignment aka simple b-matching? (A. Schrijver)
+-   discrete allocation without sub-regions aka [Semi Assignment Problem](https://github.com/ObjectVision/LandUseModelling/wiki/Semi-assignment-problem) aka lambda assignment aka simple b-matching? (A. Schrijver)
 -   raster cell aka [[Land Unit]]
 -   land use class aka [[Land Use Type]]
 -   landuse aka land-use aka [[Land Use]]
