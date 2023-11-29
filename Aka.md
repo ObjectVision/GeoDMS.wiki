@@ -8,7 +8,7 @@ I'll try to collect them on this page with possibly some indication of preferred
 -   C aka lambda aka splitter aks shadow price aka suitability augmentation
 -   discrete allocation without sub-regions aka [Semi Assignment Problem](https://github.com/ObjectVision/LandUseModelling/wiki/Semi-assignment-problem) aka lambda assignment aka simple b-matching? (A. Schrijver)
 -   raster cell aka [Land Unit](https://github.com/ObjectVision/LandUseModelling/wiki/Land-Unit)
--   land use class aka [[Land Use Type]]
+-   land use class aka Land Use Type [Land Use Type](https://github.com/ObjectVision/LandUseModelling/wiki/Land-Use-Types)
 -   landuse aka land-use aka [[Land Use]]
 -   Land Use Scanner aka Ruimtescanner (in Dutch)
 -   [[Float32]] aka float
