@@ -11,7 +11,7 @@
 centroid_or_mid(*polygon_data_item*) results in a [[point]] [[data item]] with
 
 1.  the **[[centroid]]** if it is located in the [[polygon]]
-2.  or else the [[mid]] of the polygon_dataitem [[argument]]. The [[mid]] of a polygon is calculated as the middle point of the coordinates of the polygon in such a way it is always located within the polygon. See [[https://github.com/ObjectVision/GeoDMS/blob/05c226bb521e51d16299bb532087098e30304618/rtc/dll/src/geo/SelectPoint.h#L190]] for a description.
+2.  or else the [[mid]] of the polygon_dataitem [[argument]]. The [[mid]] of a polygon is calculated as the middle point of the coordinates of the polygon in such a way it is always located within the polygon. See [here](https://github.com/ObjectVision/GeoDMS/blob/05c226bb521e51d16299bb532087098e30304618/rtc/dll/src/geo/SelectPoint.h#L190) for a description.
 
 ## description
 
