@@ -28,7 +28,7 @@ unit&lt;uint32&gt; pc6
 All [[attributes|attribute]] from the csv files are read. The name is default derived from the first (header) row, the default [[value type]] for all
 attributes will be string. Use [[conversion functions]] to cast the data to requested values units.
 
-In case a [.csvt](https://gdal.org/drivers/vector/csv.html) file is available, values that match the value types of the data van be directly configured. A .csvt can be written with [[GDAL|GDAL update]], see the write examples.
+In case a [.csvt](https://gdal.org/drivers/vector/csv.html) file is available, values that match the value types of the data van be directly configured. A .csvt can be written with [[gdal.vect|gdal.vect]], see the write examples.
 
 In earlier GeoDMS versions a _geometry_ attribute was added, usually containing null values. This attribute can be ignored.
 
