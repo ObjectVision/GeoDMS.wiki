@@ -36,4 +36,4 @@ attribute&lt;float32&gt; reverseA (ADomain) := reverse(A);
 ## see also
 
 - [[sort]]
-- [[sort str]]
+- [[sort_str]]
