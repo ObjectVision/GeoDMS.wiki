@@ -6,7 +6,7 @@ Data is written to a storage with a [[StorageManager]] if:
 -   The property [[DisableStorage]] is not configured or set or set to false (default value).
 -   The property [[StorageReadOnly]] is not configured or set to false (default value).
 
-The last two properties work hierarchical, if configured to a parent item they also apply to each of their [[subitems|(subitem]]. They can be overruled for specific subitems.
+The last two properties work hierarchical, if configured to a parent item they also apply to each of their [[subitems|subitem]]. They can be overruled for specific subitems.
 
 ## example
 
