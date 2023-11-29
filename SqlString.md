@@ -21,7 +21,7 @@ unit<uint32> Read_Utrecht_gpkg_org
 ,	StorageReadOnly = "true"
 ,	SqlString       = "SELECT * FROM Plan_openbaar_na_join WHERE status =='Hard' OR status =='Zacht' OR status =='Onbekend'";
 ```
-### Example 1
+### Example 2
 ```
 container Import := for_each_nxs(rest_red/naam_underscore, uint32, rest_red/SqlString)
 ,	StorageName     = "%RSLDataDir%/Energie/RES/Analysekaarten/3_elektriciteit_aanbod_potentieel/wind/merge_wnd_hard_wt56_nat_ana_v3.gdb"
