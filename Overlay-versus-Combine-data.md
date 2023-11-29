@@ -13,7 +13,7 @@ So the overlay function looks at the actual equal combinations in the data items
 
 It is adviced to use the overlay function if the number of actual unique combinations in the data is much less than the possible combinations (for instance in determining the set of atomic regions in a land use model).
 
-Use the combine_data function if the number of possible combinations is limited and you want to use the same [[Visualisation Styles|Visualisation_Style]] and labels for the same combinations.
+Use the combine_data function if the number of possible combinations is limited and you want to use the same [[Visualisation Styles|Visualisation Style]] and labels for the same combinations.
 
 ## download
 
