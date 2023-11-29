@@ -119,7 +119,7 @@ These different unit types are configured in different containers, often called 
 | 10<sup>24</sup>  | Yotta  | Y        |
 
 - **Use the prefix Nr for numbers**, like NrInhabitants, NrResidences.
-- **Use the range property** to specify the range of floating point units, if known and different from the default range of the value type, see [[value type|value types]] for the range of the value types.
+- **Use the range property** to specify the range of floating point units, if known and different from the default range of the value type, see [[value type|value type]] for the range of the value types.
 - **Use the NrOfRows property** to specify the range of integer units, if known.
 
 ## class units
