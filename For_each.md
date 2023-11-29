@@ -145,5 +145,11 @@ container ReadOpbrengsten_perOP  :=
 ```
 
 ### Example 7
+In case the full for_each result needs to be written to the same storage, define StorageName and StorageType at container level of the for_each statement:
 ```
+container Read_Shapefiles := for_each_nx(
+    Classifications/Services/name
+   ,uint32
+), StorageName='%ProjDir%/Data/cor/Corridors_bb_200km.shp'
+ , StorageType='gdalwrite.vect';
 ```
