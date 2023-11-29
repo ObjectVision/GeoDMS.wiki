@@ -12,7 +12,7 @@ This makes potential calculations much faster than [focalsum](http://webhelp.esr
 
 Neighborhood operations are for instance used to:
 
--   model the attractivity of a [[land use]] type in a suitability map based on the distance to for example an airport or a shopping area. a distance decay function can be used in the kernel to model the diminishing attractivity.
+-   model the attractivity of a [land use](https://github.com/ObjectVision/LandUseModelling/wiki/Land-Use) type in a suitability map based on the distance to for example an airport or a shopping area. a distance decay function can be used in the kernel to model the diminishing attractivity.
 -   spread out densities of target groups, for instance inhabitants above 65 years old. They are often concentrated on a few locations (old age or nursing homes). The potential operation can be used to get a clear view of the density of an area and help to prevent in tracing back data to individual persons (often not allowed under
     [AVG](https://nl.wikipedia.org/wiki/Algemene_verordening_gegevensbescherming)/[GDPR](https://en.wikipedia.org/wiki/General_Data_Protection_Regulation) regulations).
 
