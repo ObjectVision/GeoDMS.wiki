@@ -8,7 +8,7 @@ It follows that:
 $a_i := {{T_{i.}} \\over \\sum\\limits_{j}{b_j C_{ij}}}$ and
 $b_j := {{T_{.j}} \\over \\sum\\limits_{i}{a_i C_{ij}}}$
 
-An IPF is used to solve the [[Continuous Allocation]] of the earlier versions of the Land Use Scanner by using *e*<sup>*β**s*<sub>*i**j*</sub></sup>
+An IPF is used to solve the [Continuous Allocation](https://github.com/ObjectVision/LandUseModelling/wiki/Continuous-Allocation) of the earlier versions of the Land Use Scanner by using *e*<sup>*β**s*<sub>*i**j*</sub></sup>
 as proxy.
 
 # applications of IPF
