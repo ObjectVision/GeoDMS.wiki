@@ -18,7 +18,7 @@ If the scan line does not contain any points within the polygon (for example on 
 
 ## applies to
 
-- [[data item]] *polygon_data_item* with fpoint or dpoint [[value type]] and [[composition|composition type]] polygon
+- [[data item]] *polygon_data_item* with fpoint or dpoint [[value type]] and [[composition|Composition]] polygon
 
 
 
