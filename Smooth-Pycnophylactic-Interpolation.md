@@ -1,6 +1,6 @@
 Smooth Pycnophylactic Interpolation is a
 [disaggregation](disaggregation "wikilink") where *z*<sub>*i*</sub>
-have minimimal quadratic slopes subject to the Pycnophylactic Principle.
+have minimal quadratic slopes subject to the Pycnophylactic Principle.
 
 Mathematically: minimize
 *f*(*z*) := (*D*<sub>*x*</sub>*z*)<sup>*T*</sup>*D*<sub>*x*</sub>*z* + (*D*<sub>*y*</sub>*z*)<sup>*T*</sup>*D*<sub>*y*</sub>*z*
