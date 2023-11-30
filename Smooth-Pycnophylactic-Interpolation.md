@@ -12,7 +12,7 @@ respectively.
 # notes
 
 Since 
-$$(\textbf{D}\*z)i := z\*i − z\*i − 1$$
+$$(\textbf{D}z)i := zi − zi − 1$$
 
 one can derive that $$\( ((D z)^T D z) = (z^T D^T D z) \sum\limits_{i1}^n(z_i - z_{i-1})^2\sum\limits_{i1}^n(z_i^2 + z_{i-1}^2 - 2 z_i z_{i-1}) z_0^2 + \sum\limits_{i1}^n(2 z_i^2 - 2 z_i z_{i-1}) - z_n^2 \)$$
 
