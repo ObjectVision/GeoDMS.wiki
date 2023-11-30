@@ -25,7 +25,6 @@
   * [[Property]]
 - [[Value Type|Value type]]
 - [[Configuration examples|Configuration examples]]
-- [[Known Issues|Known Issues]]
 - [[Operators|Operator]] and [[Functions|Operators and functions]]
   * [[Arithmetic|Arithmetic functions]]
   * [[Ordering|Ordering functions]]
