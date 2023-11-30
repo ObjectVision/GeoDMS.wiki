@@ -14,7 +14,7 @@ All examples in this chapters are also visible in a complete configuration examp
 
 In the examples of this chapter we will use the following relational model, derived from the Dutch [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG) model.
 
-[[ images/Relation_example_small.png]]
+[[images/Relation_example_small.png]]
 
 Each apartment has a unique identifier (Id, [primary key](https://en.wikipedia.org/wiki/Relational_database#Primary_key)) and an administrative address (Street, Number, Zipcode and Town). A boolean [[attribute]] (IsResidential) indicates if the apartment has a residential function. The last attribute is the Surface (in square meters) of the apartment.
 
