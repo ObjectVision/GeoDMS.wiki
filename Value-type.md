@@ -5,12 +5,13 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 - An [[attribute]] is implemented as an array of elements of a specific value type. The value type of these elements is determined by the values unit of the attribute. The location of these elements is implicitly determined by their position in the array. The set of valid locations and the type of these location elements is determined by it's [[domain unit]].
 
 ## examples of the usage of the value type float32
-<pre>
-1. unit&lt;float32&gt;      meter             := baseunit('m', &lt;float32&gt;);
-2. parameter&lt;meter&gt;   RealWagonLength   := 22[meter];
-3. parameter&lt;float32&gt; MarklinHO         := float32(1.0 / 87.0);
-4. parameter&lt;meter&gt;   ScaledWagonLength := MarklinHO * RealWagonLength;
-</pre>
+
+```
+unit      <float32> meter             := baseunit('m', [[float32]]);
+parameter <meter>   RealWagonLength   := 22[meter];
+parameter <float32> MarklinHO         := float32(1.0 / 87.0);
+parameter <meter>   ScaledWagonLength := MarklinHO * RealWagonLength;
+```
 
 ### Available value types
 
