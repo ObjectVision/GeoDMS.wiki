@@ -4,40 +4,41 @@ The GeoDMS controls the model logic by checking the [[metric]], [[domain units|d
 
 Three types of consistency checks are illustrated by the next example:
 
-<pre>
+```
 container UnitConsistencies
 {
    container Units
    {
-      unit&lt;uint32&gt;  NrInhabitants      := BaseUnit('NrInhabitants', 'uint32');
-      unit&lt;uint32&gt;  NrCows             := BaseUnit('NrCows', 'uint32');
-      unit&lt;float32&gt; NrHa               := BaseUnit('NrHa', 'float32');
-      unit&lt;float32&gt; NrInhabitantsPerHa := NrInhabitants / NrHa;
+      unit<uint32>  NrInhabitants      := BaseUnit('NrInhabitants', 'uint32');
+      unit<uint32>  NrCows             := BaseUnit('NrCows', 'uint32');
+      unit<float32> NrHa               := BaseUnit('NrHa', 'float32');
+      unit<float32> NrInhabitantsPerHa := NrInhabitants / NrHa;
    }
    container RegionalInformation
    :  Using       = "Units",
    ,  StorageName = "%projDir%/data/regionalinfo.mdb"
    {
-      unit&lt;uint32&gt; Country: SqlString = "SELECT * FROM Country ORDER BY CountryID"
+      unit<uint32> Country: SqlString = "SELECT * FROM Country ORDER BY CountryID"
       {
-         attribute&lt;NrInhabitants&gt; Inhabitants;
-         attribute&lt;NrCows&gt;        Cows;
-         attribute&lt;NrHa&gt;          Area;
+         attribute<NrInhabitants> Inhabitants;
+         attribute<NrCows>        Cows;
+         attribute<NrHa>          Area;
       }
-      unit&lt;uint32> EU15:  SqlString = "SELECT * FROM EU15 ORDER BY EU15ID"
+      unit<uint32> EU15:  SqlString = "SELECT * FROM EU15 ORDER BY EU15ID"
       {
-         attribute&lt;NrInhabitants&gt; Inhabitants;
-         attribute&lt;NrHa&gt;          Area;
+         attribute<NrInhabitants> Inhabitants;
+         attribute<NrHa>          Area;
       }
       container Calculations: Using = "RegionalInformation"`
       {
-         attribute&lt;uint32&gt;             SumInhabitantsAndCows  (Country) := Country/Inhabitants + Country/Cows;
-         attribute&lt;NrInhabitants&gt;      SumInhabitants         (Country) := Country/Inhabitants + EU15/Inhabitants;
-         attribute&lt;NrInhabitantsPerHa&gt; NrInhabitantsPerHa     (Country) := Country/Inhabitants / Country/Area;
+         attribute<uint32>             SumInhabitantsAndCows  (Country) := Country/Inhabitants + Country/Cows;
+         attribute<NrInhabitants>      SumInhabitants         (Country) := Country/Inhabitants + EU15/Inhabitants;
+         attribute<NrInhabitantsPerHa> NrInhabitantsPerHa     (Country) := Country/Inhabitants / Country/Area;
       }
    }
 }
-</pre>
+```
+
 ## metric consistency
 
 The [[metric]] indicates how the values of a data item need to be interpreted. A parameter e.g. does not only have a value 300, but a value of 300 meter (in which meter is the metric for this item).
@@ -96,8 +97,8 @@ The number of inhabitants supplier in the expression need to be converted to a f
 
 The following expression will solve the problem:
 
-<pre>
+```
 := float32(Country/Inhabitants) / CountryInfo/Area;
-</pre>
+```
 
 With this expression the attribute NrInhabitantsPerHa can be calculated.
