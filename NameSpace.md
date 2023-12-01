@@ -17,32 +17,32 @@ Another way of indicating that a branche, not being a part of the search path, n
 
 Assume the following configuration:
 
-<pre>
+```
 container LandUseScanner
 {
    container Units
    {
-       unit&lt;float32&gt; m   := BaseUnit('m', float32) , label = "meter";
-       unit&lt;float32&gt; km2 := 1000.0 * m             , label = "kilometer";
-       unit&lt;float32&gt; s   := BaseUnit('s', float32) , label = "second";  
+       unit<float32> m   := BaseUnit('m', float32) , label = "meter";
+       unit<float32> km2 := 1000.0 * m             , label = "kilometer";
+       unit<float32> s   := BaseUnit('s', float32) , label = "second";  
        container speed
        {
-           unit&lt;float32&gt; m_per_s := m / s, label = "meter per second";
+           unit<float32> m_per_s := m / s, label = "meter per second";
        }  
    }
    container Calc
    {
-       parameter&lt;Units/m&gt; dist := 10[Units/m];
+       parameter<Units/m> dist := 10[Units/m];
        container speed
        {
-          parameter&lt;Units/m&gt;             dist    := 50[Units/m];
-          parameter&lt;Units/s&gt;             period  :=  5[Units/s];
-          parameter&lt;Units/speed/m_per_s&gt; speed50 := dist / Period;
-          parameter&lt;Units/speed/m_per_s&gt; speed10 := Calc/dist / Period;
+          parameter<Units/m>             dist    := 50[Units/m];
+          parameter<Units/s>             period  :=  5[Units/s];
+          parameter<Units/speed/m_per_s> speed50 := dist / Period;
+          parameter<Units/speed/m_per_s> speed10 := Calc/dist / Period;
        }
     }
 }
-</pre>
+```
 
 This example contains multiple references. The following examples can be derived from this script to illustrate the NameSpace concept of the GeoDMS:
 
