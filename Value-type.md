@@ -295,7 +295,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 </table>
 </span>
 
-
+test
 
 <sup>Name</sup> | <sup>Description</sup> | <sup>Size</sup> | <sup>MinValue</sup> | <sup>MaxValue</sup> | <sup>MissingValue</sup> | <sup>CanBeDomainUnit</sup> | <sup>NumericGroup</sup> | <sup>SignedGroup</sup> | <sup>PointGroup</sup> | <sup>Suffix</sup>
 :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :--
@@ -310,8 +310,8 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 <sup>[[int16]]</sup> | <sup>signed integer</sup> | <sup>2 bytes</sup> | <sup>0x8001 (-32767)</sup> | <sup>0x7FFF (32767)</sup> | <sup>0x8000 (-32768)</sup> | <sup>X</sup> | <sup>X</sup> | <sup>X</sup> |   | <sup>s</sup>
 <sup>[[int32]]</sup> | <sup>signed integer</sup> | <sup>4 bytes</sup> | <sup>-2147483647 (0x80000001)</sup> | <sup>2147483647 (0x7FFFFFFF)</sup> | <sup>-2147483648 (0x80000000)(-9999 before version 7.126)</sup> | <sup>X</sup> | <sup>X</sup> | <sup>X</sup> |   | <sup>i</sup>
 <sup>[[int64]]</sup> | <sup>signed long integer</sup> | <sup>8 bytes</sup> | <sup>0x8000000000000001</sup> | <sup>0x7FFFFFFFFFFFFFFF</sup> | <sup>0x8000000000000000</sup> | <sup>X</sup> | <sup>X</sup> | <sup>X</sup> |   | <sup>i64</sup>
-<sup>[[float32]]</sup> | <sup>floating point</sup> | <sup>4 bytes</sup> | <sup>-3.4E+38 (7 digits)</sup> | <sup>3.4E+38 (7 digits)</sup> | <sup>QNaN (-9999.0f before version 7.126)</sup> |   | <sup>X</sup> | <sup>X</sup> |   | <sup>f</sup>
-<sup>[[float64]]</sup> | <sup>floating point</sup> | <sup>8 bytes</sup> | <sup>-1.7E+308 (15 digits)</sup> | <sup>1.7E+308 (15 digits)</sup> | <sup>QNaN (-9999.0 before version 7.126)</sup> |   | <sup>X</sup> | <sup>X</sup> |   | <sup>d</sup>
+<sup>[[float32]]</sup> | <sup>floating point</sup> | <sup>4 bytes</sup> | <sup>-3.4E+38 (7 digits)</sup> | <sup>3.4E+38 (7 digits)</sup> | <sup>[QNaN](https://en.wikipedia.org/wiki/NaN#Quiet_NaN) (-9999.0f before version 7.126)</sup> |   | <sup>X</sup> | <sup>X</sup> |   | <sup>f</sup>
+<sup>[[float64]]</sup> | <sup>floating point</sup> | <sup>8 bytes</sup> | <sup>-1.7E+308 (15 digits)</sup> | <sup>1.7E+308 (15 digits)</sup> | <sup>[QNaN](https://en.wikipedia.org/wiki/NaN#Quiet_NaN) (-9999.0 before version 7.126)</sup> |   | <sup>X</sup> | <sup>X</sup> |   | <sup>d</sup>
 <sup>[[spoint]]</sup> | <sup>two int16 coördinates (row, col)</sup> | <sup>4 bytes</sup> | <sup>(MinValue of int16)^2</sup> | <sup>(MaxValue of int16)^2</sup> | <sup>(MissingValue of int16)^2</sup> | <sup>X</sup> |   |   | <sup>X</sup> |  
 <sup>[[wpoint]]</sup> | <sup>two uint16 coördinates (row, col)</sup> | <sup>8 bytes</sup> | <sup>(MinValue of uint16)^2</sup> | <sup>(MaxValue of uint16)^2</sup> | <sup>(MissingValue of uint16)^2</sup> | <sup>X</sup> |   |   | <sup>X</sup> |  
 <sup>[[ipoint]]</sup> | <sup>two int32 coördinates (row, col)</sup> | <sup>8 bytes</sup> | <sup>(MinValue of int32)^2</sup> | <sup>(MaxValue of int32)^2</sup> | <sup>(MissingValue of int32)^2</sup> | <sup>X</sup> |   |   | <sup>X</sup> |  
