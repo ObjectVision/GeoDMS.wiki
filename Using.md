@@ -6,17 +6,17 @@ of having to configure the parent item Units/ for each item in the reference, th
 *The Using [[property]] is used to configure in which container, except from the GeoDMS source path, referred items can be found.*
 
 Example:
-<pre>
+```
 container Units
 {
-   unit&lt;float32&gt; meter;
-   unit&lt;spoint&gt;  EuroPoints;
+   unit<float32> meter;
+   unit<spoint>  EuroPoints;
 }
-container SourceData: <b>Using</b> = "Units"
+container SourceData: Using = "Units"
 {
-   attribute&lt;meter&gt; altitude (EuroPoints): StorageName = "%projDir%/data/grid/Elevation.asc";
+   attribute<meter> altitude (EuroPoints): StorageName = "%projDir%/data/grid/Elevation.asc";
 }
-</pre>
+```
 
 The [[units|unit]] meter and EuroPoints can not be found in the search path of the altitude item. Two options to solve this:
 
