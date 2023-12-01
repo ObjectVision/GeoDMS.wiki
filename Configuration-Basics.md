@@ -4,29 +4,29 @@ The GeoDMS configures how to calculate and visualise projects results in (a set 
 
 An example is shown here:
 
-<pre>
+```
 container ExampleProject
 {
    container Units
    {
-       unit&lt;float32&gt; m  := BaseUnit('m', float32),  cdf  = "Classifications/M3K/Classes";
-       unit&lt;float32&gt; m2 := m * m;
+       unit<float32> m  := BaseUnit('m', float32),  cdf  = "Classifications/M3K/Classes";
+       unit<float32> m2 := m * m;
    }
-   #include &lt;Classifications.dms&gt;
+   #include <Classifications.dms>
    container SourceData: Using = "Units"
    {
-       <I>// BAG is the registration of buildings and addresses in the Netherlands</I>
+       // BAG is the registration of buildings and addresses in the Netherlands
        container BAG
        {
-           unit&lt;uint32> vbo: StorageName = "%SourceDataDir/BagSnapshot/20190101/vbo.fss"
+           unit<uint32> vbo: StorageName = "%SourceDataDir/BagSnapshot/20190101/vbo.fss"
            {
-               attribute&lt;string&gt;   identificatie;
-               attribute&lt;units/m2&gt; oppervlakte;
+               attribute<string>   identificatie;
+               attribute<units/m2> oppervlakte;
            }
        }
    }
 }
-</pre>
+```
 
 ## hierarchical structure
 
