@@ -43,7 +43,7 @@ The following indices can be country specific:
 -   Forest type *f*: a combination of and substitute for *s*, *v*, and
     *g*.
 
-A symbol $\\sideset{_{t}^{f}}{_{a}^{b}}X$ indicates a set of tables or
+A symbol $$\sideset{_t^f}{_a^b}X$$ indicates a set of tables or
 matrices
 [<http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each>
 for
@@ -62,34 +62,48 @@ part of the rowset definitions.
 
 Input:
 
--   Initial State vectors: $\\sideset{_0^{rs}}{_{vg}}X$ in \[ha\]
+-   Initial State vectors: $$\sideset{_0^{rs}}{_v^g}X$$ in \[ha\]
 -   State Transition fraction matrices:
-    $\\sideset{^{ras}}{_{wh}^{vg}}P$, given per region. This will be
+    $$\sideset{^ras}{_wh^vg}P$$, given per region. This will be
     implemented as a sparse matrix (a table with only the nonzero
     elements) for each *r*, *a* and *s*.
--   Activity fraction Prior matrices: $\\sideset{^{rs}}{_{vg}^a}A$.
--   Activity Yield matrices: $\\sideset{^{rs}}{_{vg}^{ca}}H$ in
+-   Activity fraction Prior matrices: $$\sideset{^{rs}}{_{vg}^a}A$$.
+-   Activity Yield matrices: $$\sideset{^{rs}}{_{vg}^{ca}}H$$ in
     \[q/ha\], given per region.
--   National Demand for Commodities covectors: $\\sideset{_t}{^c}D$ in
+-   National Demand for Commodities covectors: $$\sideset{_t}{^c}D$$ in
     \[q\]
 
 For each *a* and *t* use [Iterative proportional
 fitting](Iterative_proportional_fitting "wikilink") or [Continuous
 Allocation](Continuous_Allocation "wikilink") to find balancing factors
-$\\sideset{_t^{s}}{^a}\\lambda$ such that
-$\\forall c: \\sum\\limits_{rasvg} \\sideset{^{rs}}{_{vg}^{ca}}H \\cdot \\sideset{_t^{rs}}{_{vg}^a}B \\cdot \\sideset{_t^{rs}}{_{vg}}X = \\sideset{_t}{^c}D$
+  $$\sideset{_t^{s}}{^{a}}\lambda$$ such that:
+
+$$ \forall c: \sum \limits_{rasvg} \sideset{^{rs}}{_{vg}^{ca}}H \cdot \sideset{_t^{rs}}{_vg^a} B  \cdot \sideset{_t^{rs}}{_vg}X =  \sideset{_t}{^c}D $$
 
 with Activity fraction Posterior matrices
-$\\sideset{_t^{rs}}{_{vg}^a}B := {{\\sideset{_t^{s}}{^a}\\lambda \\cdot \\sideset{^{rs}}{_{vg}^a}A} \\over {\\sum\\limits_{b}\\sideset{_t^{s}}{^b}\\lambda \\cdot \\sideset{^{rs}}{_{vg}^b}A}}$
+
+$$\sideset{_t^{rs}}{_vg^a}B $$ $$:= \sideset{_t^{s}}{^a}\lambda \cdot $$
+
+$$\sideset{^{rs}}{_vg^a}A$$
+
+$$  \frac{\sum\limits_{b}\sideset{_t^s}{^b}\lambda } {\cdot \sideset{^{rs}}{_vg^b}A} $$
 
 This requires that each *c* is linked to a disjunct non-empty set of
 combinations of *a* and *s* that contributes most to that commodity,
 maybe determined for each *a* and *s* by
-$\\underset{c}{\\mathbf{argmax}}\\left( \\sum\\limits_{rvg} \\sideset{^{rs}}{_{vg}^{ca}}H\\right)$
+$$\underset{c}{\mathbf{argmax}}\left( \sum\limits_{rvg} \sideset{^{rs}}{_{vg}^{ca}}H\right)$$
 
 Then apply the State Transition and Posterior Activity fractions to
 calculate State vectors for the next time step:
-$\\sideset{_{t+1}^{rs}}{_{wh}}X := \\sum\\limits_{avg} \\sideset{^{ras}}{_{wh}^{vg}}P \\cdot \\sideset{_t^{rs}}{_{vg}^a}B \\cdot \\sideset{_{t}^{rs}}{_{vg}}X$
+
+$$\sideset{_{t+1}^{rs}}{_wh}X := $$ 
+
+$$\sum\limits_{avg} \sideset{^{ras}}{_wh^{vg}}P$$
+
+
+$$ \cdot \sideset{_t^rs}{_vg^{a}}B $$ 
+
+$$\cdot \sideset{_{t}^{rs}}{_vg}X$$
 
 Note that this application seems equivalent to the current EFDM when all
 balancing factors are assumed to be 1.
@@ -98,35 +112,64 @@ balancing factors are assumed to be 1.
 
 Input:
 
--   Initial State incidence map: $\\sideset{_0}{_i^{svg}}Y$ \[ha\]
+-   Initial State incidence map: $$\sideset{_0}{_i^{svg}}Y$$ \[ha\]
     with exactly one 1\[ha\] in each row.
 -   Region incidence map: *R*<sub>*i*</sub><sup>*r*</sup> with exactly
     one 1 in each row.
--   Activity Suitability maps: $\\sideset{^a}{_i}S$ \[utility\]
+-   Activity Suitability maps: $$\sideset{^a}{_i}S$$ \[utility\]
 
 Incidence maps will be implemented as index vectors
-$\\sideset{_0}{_i}{svg}$ and *r*<sub>*i*</sub>, but for simplicity,
+$$\sideset{_0}{_i}{svg}$$ and *r*<sub>*i*</sub>, but for simplicity,
 the matrix notation is used here.
 
 It is a precondition that
-$\\forall r, s, v, g: \\sum\\limits_{i} R_i^r \\cdot \\sideset{_0}{_i^{svg}}Y = \\sideset{_0^{rs}}{_{vg}}X$
+$$\forall r, s, v, g: \sum\limits_{i} R_i^r \cdot \sideset{_0}{_i^{svg}}Y = \sideset{_0^{rs}}{_vg}X$$
 
 For each t, r, s, v, and g use [Discrete
 Allocation](Discrete_Allocation "wikilink") to disaggregate the
 regional amount of activities resulting in an Activity incidence map
-$\\sideset{_t}{_i^{a}}M$ that maximizes total Suitability
-$\\sum\\limits_{ia} \\sideset{^a}{_i}S \\cdot \\sideset{_t}{_i^{a}}M$
+
+$$\sideset{_t}{_i^{a}}M$$ 
+
+that maximizes total Suitability
+
+$$\sum\limits_{ia} \sideset{^a}{_i}S \cdot \sideset{_t}{_i^a}M$$
+
 subject to
-$\\forall a: \\sum\\limits_{i} R_i^r \\cdot \\sideset{_t}{_i^{svg}}Y \\cdot \\sideset{_t}{_i^{a}}M = \\sideset{_t^{rs}}{_{vg}^a}B \\cdot \\sideset{_t^{rs}}{_{vg}}X$
+$$\forall a: \sum\limits_{i} R_i^r \cdot \sideset{_t}{_i^{svg}}Y \cdot \sideset{_t}{_i^{a}}M = \sideset{_t^{rs}}{_vg^a}B \cdot \sideset{_t^{rs}}{_vg}X$$
 
 Then apply the state transitions and allocated activities to calculate a
 probability distrbution for the state of each cell in the next time step
 and draw a sample from that:
-$E\\left\[ \\sideset{_{t+1}}{_i^{swh}}Y \\right\] = Prob( \\sideset{_{t+1}}{_i^{swh}}Y = 1 ) := \\sum\\limits_{avg} \\sideset{^{as}}{_{wh}^{vg}}P \\cdot \\sideset{_t}{_i^{a}}M \\cdot \\sideset{_t}{_i^{svg}}Y$
+
+$$E\left\[ \sideset{_{t+1}}{_i^{swh}}Y \right\] $$
+
+$$ = Prob( \sideset{_{t+1}}{_i^{swh}}Y = 1 ) $$
+
+$$ := \sum\limits_{avg} \sideset{^{as}}{_{wh}^vg}P \cdot \sideset{_t}{_i^{a}}M \cdot \sideset{_t}{_i^{svg}}Y$$
 
 Note that the expected occurrence of each new state balances with the
 new regional totals since for each *t*, *r*, *s*, *w*, and *h*:
-$E\\left\[ \\sum\\limits_{i} R_i^r \\cdot \\sideset{_{t+1}}{_i^{swh}}Y \\right\] = \\sum\\limits_{i} R_i^r \\cdot E\\left\[ \\sideset{_{t+1}}{_i^{swh}}Y \\right\] = \\sum\\limits_{i} \\left\[ R_i^r \\cdot \\sum\\limits_{avg} \\sideset{^{as}}{_{wh}^{vg}}P \\cdot \\sideset{_t}{_i^{a}}M \\cdot \\sideset{_t}{_i^{svg}}Y \\right\] = \\sum\\limits_{avg} \\left\[ \\sideset{^{as}}{_{wh}^{vg}}P \\cdot \\sum\\limits_{i} R_i^r \\cdot \\sideset{_t}{_i^{svg}}Y \\cdot \\sideset{_t}{_i^{a}}M \\right\] = \\sum\\limits_{avg} \\sideset{^{as}}{_{wh}^{vg}}P \\cdot \\sideset{_t^{rs}}{_{vg}^a}B \\cdot \\sideset{_t^{rs}}{_{vg}}X = \\sideset{_{t+1}^{rs}}{_{wh}}X$
+
+$$E\left\[ \sum\limits_{i} R_i^r \cdot \sideset{_{t+1}}{_i^{swh}}Y \right\]$$
+
+$$ = \sum\limits_{i} R_i^r \cdot E\left\[ \sideset{_{t+1}}{_i^{swh}}Y \right\] $$
+
+$$ = \sum\limits_{i} \left\[ R_i^r \cdot \sum\limits_{avg} \sideset{^{as}}{_{wh}^{vg}}P \cdot \sideset{_t}{_i^{a}}M \cdot \sideset{_t}{_i^{svg}}Y \right\] $$
+
+$$ = \sum\limits_{avg} $$
+
+$$ \[ \sideset{^as}{_{wh}^vg}P $$ 
+
+$$ \cdot \sum\limits_{i} R_i^r $$
+
+$$ \cdot \sideset{_t}{_i^svg}Y \cdot \sideset{_t}{_i^a}M \] $$
+
+$$ = \sum\limits_{avg} \sideset{^as}{_wh^vg}P $$ 
+
+$$ \cdot \sideset{_t^{rs}}{_vg^a}B \cdot \sideset{_t^{rs}}{_vg}X $$ 
+
+$$= \sideset{_{t+1}^{rs}}{_wh}X$$
 
 Additional notes:
 
@@ -165,14 +208,14 @@ weighted according to a logit regression on observed choices. When
 maximization is considered 'too optimal', the discrete allocation can
 also be used to get a result of a Monte Carlo sample from a stochastic
 activity choice based on the probabilities
-$P_i(a) := {\\exp(\\sideset{^a}{_i}S + \\lambda_a) \\over { \\sum\\limits_b \\exp {\\sideset{^b}{_i}S + \\lambda_b} }}$
+$$P_i(a) := {\exp(\sideset{^a}{_i}S + \lambda_a) \over { \sum\limits_b \exp {\sideset{^b}{_i}S + \lambda_b} }}$$
 by adding to the augmented suitability a random term with exponential
 distribution where the *β* parameter indicates the scale of suitability
 increments, usally 1. The odds ratio of the probability of one option to
 another then becomes equal to the exponent of the augmented suitability
 difference where augmentation here includes the regional schadow prices
 as well as raster price,
-$p_i := \\ln \\sum\\limits_b \\exp \\left\[\\sideset{^b}{_i}S + \\lambda_a\\right\]$.
+$$p_i := \ln \sum\limits_b \exp \left\[\sideset{^b}{_i}S + \lambda_a\right\]$$.
 A random term with exponential distribution can be drawn for each
 combination of *i* and *a* by calculating  − *β* ⋅ ln (*U*) with *U* iid
 uniform random between 0 and 1.
