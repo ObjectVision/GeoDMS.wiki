@@ -5,8 +5,11 @@ We introduce *a*<sub>*i*</sub> and *b*<sub>*j*</sub> to express *X*<sub>*ij*</su
 
 It follows that:
 
-$$a_i := \frac{T_{i}}{\sum\limits_{j}{b_j C_{ij}}}$$ and
-$$b_j := {{T_{j}} \over \sum\limits_{i}{a_i C_{ij}}}$$
+$$a_i := \frac{T_{i}}{\sum\limits_{j}{b_j C_{ij}}}$$ 
+
+and
+
+$$b_j := \frac{T_{j}}{\sum\limits_{i}{a_i C_{ij}}}$$
 
 An IPF is used to solve the [Continuous Allocation](https://github.com/ObjectVision/LandUseModelling/wiki/Continuous-Allocation) of the earlier versions of the Land Use Scanner by using *e*<sup>*β**s*<sub>*i**j*</sub></sup>
 as proxy.
