@@ -12,17 +12,17 @@ The conventions are often not binding, the GeoDMS will not generate syntax error
     Use the label, description or url [[property]] for longer names and/or extra descriptions and prevent redundancy in [[naming|tree item name]] of tree items (see next dot).
 - **Prevent redundancy in full tree item names:** An item is defined by it's full name, not only by the direct name in it's parent container. Don't absorb information in a name which is already part of a direct or indirect [[parent item]], see example:
 
-<pre>
+```
 container InhabitantsPerRegion
 {
     container Year1999
     { 
-        attribute&lt;nrInhabitants&gt; InhGroningen1999 (region);
-        attribute&lt;nrInhabitants&gt; InhFriesland1999 (region);
-        attribute&lt;nrInhabitants&gt; InhDrenthe1999   (region);
+        attribute<nrInhabitants> InhGroningen1999 (region);
+        attribute<nrInhabitants> InhFriesland1999 (region);
+        attribute<nrInhabitants> InhDrenthe1999   (region);
     }
 }
-</pre>
+```
 
 In this example two types of redundancies occur:
 
@@ -31,30 +31,30 @@ In this example two types of redundancies occur:
 
 The preferable configuration is:
 
-<pre>
+```
 container InhabitantsPerRegion
 {
     container Year1999
     { 
-        attribute&lt;nrInhabitants&gt; Groningen (region);
-        attribute&lt;nrInhabitants&gt; Friesland (region);
-        attribute&lt;nrInhabitants&gt; Drenthe   (region);
+        attribute<nrInhabitants> Groningen (region);
+        attribute<nrInhabitants> Friesland (region);
+        attribute<nrInhabitants> Drenthe   (region);
     }
 }
-</pre>
+```
 
 The full name of the second attribute is now: InhabitantsPerRegion/Year1999/Friesland. This name contains all relevant and no redundant information.
 
 The exception to this rule is the case where tree item names would only consist of numeric characters. The next example illustrates this:
 
-<pre>
+```
 container LandUse
 { 
-   attribute&lt;ha&gt; lu1990 (Nl100mGrid);
-   attribute&lt;ha&gt; lu2000 (Nl100mGrid);
-   attribute&lt;ha&gt; lu2010 (Nl100mGrid);
+   attribute<ha> lu1990 (Nl100mGrid);
+   attribute<ha> lu2000 (Nl100mGrid);
+   attribute<ha> lu2010 (Nl100mGrid);
 }
-</pre>
+```
 
 The abbreviation lu means land use and is as redundant with the parent container name. Tree item names 1990, 2000, 2010 are however no valid tree item names, this type of redundancy is acceptable.
 
@@ -130,9 +130,9 @@ These different unit types are configured in different containers, often called 
 
 * A **ClassBreaks** item, with the class boundaries translated into class numbers. The DialogType property for this attribute need to be configured with the value: *Classification*. Example:
 
-<pre>
-attribute&lt;km&gt; ClassBreaks: DialogType = "Classification", [0,200,400,800]; 
-</pre>
+```
+attribute<km> ClassBreaks: DialogType = "Classification", [0,200,400,800]; 
+```
 
 The [[values unit]] of this classes item (in the example km) should correspond with the values unit of the data to be classified. The first class gets the value 0, the second class a value 1 etc.
 
@@ -140,18 +140,18 @@ For classified data no classes item need to be configured (think e.g. about regi
 
 * A **Label** item, with the labels used for the classes (in the legend of the map view and in the table view). The DialogType property for this attribute should be configure with as value:*LabelText*. Example:
 
-<pre>
-attribute&lt;string&gt; Label: DialogType = "LabelText",
+```
+attribute<string> Label: DialogType = "LabelText",
     ['0 - 200','200 - 400','400 - 800','> 800']; 
-</pre>
+```
 
 The values unit of this Label item is of the string values unit.
 
 *  A set of possible style items for the visualisation of the classes in a map view. These are attributes configuring the [[visualisation styles|Visualisation Style]] for each class. Example:
 
-<pre>
-attribute&lt;uint32&gt; SymbolColor: DialogType = "SymbolColor",
+```
+attribute<uint32> SymbolColor: DialogType = "SymbolColor",
    [rgb(128,255,0),rgb(0,128,0),rgb(0,64,128),rgb(255,0,0)]; 
-</pre>
+```
 
 This item configures the used symbol colors for each class. See visualisation style for the possible style items.
