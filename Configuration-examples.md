@@ -2,16 +2,14 @@
 
 This section presents small configuration blocks to perform specific tasks, e.g. reading data from an ascii file or making a crosstab.
 
-### Tables
-<table>
-<tr><td>[[Domain unit/table|Domain unit example]]</td><td>[[Aggregation|Aggregation example]]</td><td>[[Crosstab (pivot table)|Crosstab]]</td></tr>
-<tr><td>[[Transpose]]</td><td>[[Unique Values]]</td><td>[[Convert long to wide format|Convert OD long to wide format]]</td></tr>
-</table>
+|   **Tables**                                         |                                      |                                      |
+| ------------------------------------------ | ------------------------------------ | ------------------------------------ |
+| [[Domain unit/table\|Domain unit example]] | [[Aggregation\|Aggregation example]] | [[Crosstab (pivot table)\|Crosstab]] |
+| [[Transpose]]                              | [[Unique Values]]                    | [[Convert long to wide format\|Convert OD long to wide format]] |
 
-### Relational
-<table>
-<tr><td>[[Relational attribute|Relational attribute example]]</td><td>[[Relation model/SQL|Relational model versus Semantic arrays]]</td></tr>
-</table>
+| **Relational** |     | 
+|--- | --- |
+|[[Relational attribute\|Relational attribute example]] | [[Relation model/SQL\|Relational model versus Semantic arrays]] |
 
 ### Geographic
 <table>
