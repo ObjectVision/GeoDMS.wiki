@@ -18,8 +18,8 @@ The last column in the next table presents the expanded values for a project fol
 
 Placeholder | Description | Default Value | Expanded Value (example)
 :-|:-|:-|:-
-%currentDir%</strong></td> | The folder of the root configuration file that is opened by the GUI. For shipped configurations, this is usually the cfg subfolder of the projDir.</td> |   | C:/prj/nl_later\cfg</td> </tr>
-%exeDir% | The folder in which the software is installed. | non-overridable | C:/Program Files/ObjectVision/GeoDMS</sup></td> </tr>
+%currentDir% | The folder of the root configuration file that is opened by the GUI. For shipped configurations, this is usually the cfg subfolder of the projDir |   | C:/prj/nl_later\cfg
+%exeDir% | The folder in which the software is installed. | non-overridable | C:/Program Files/ObjectVision/GeoDMS
 %programFiles32% | The folder that contains the (32-bit) programs, known as the value of %env:Program Files (x86)% or if that is empty (such as on 32-bit platforms): the value of %env:Program Files% (see %env:xxx% below). | non-overridable | c:/Program Files
 %projDir% | The full name of the project-specific folder containing the (original) configuration, data and documentation folders. non-overridable | %currentDir%\.. | C:/prj/nl_later
 %projBase% | Parent of the projDir. non-overridable | %projDir%\.. | C:/prj
