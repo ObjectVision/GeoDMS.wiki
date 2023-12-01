@@ -297,7 +297,7 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 
 test
 
-<sup>Name</sup> | <sup>Description</sup> | <sup>Size</sup> | <sup>Min Value</sup> | <sup>Max Value</sup> | <sup>Missing Value</sup> | <sup>Can Be DomainUnit</sup> | <sup>Numeric Group</sup> | <sup>Signed Group</sup> | <sup>Point Group</sup> | <sup>Suffix</sup>
+<sup>Name</sup> | <sup>Description</sup> | <sup>Size</sup> | <sup>Min Value</sup> | <sup>Max Value</sup> | <sup>Missing Value</sup> | <sup>Can Be Domain Unit</sup> | <sup>Numeric Group</sup> | <sup>Signed Group</sup> | <sup>Point Group</sup> | <sup>Suffix</sup>
 :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :--
 <sup>[[bool]]</sup> | <sup>boolean</sup> | <sup>1 bit</sup> | <sup>false</sup> | <sup>true</sup> | <sup>n/a</sup> | <sup>X</sup> |   |   |   |  
 <sup>[[uint2]]</sup> | <sup>unsigned integer</sup> | <sup>2 bits</sup> | <sup>0</sup> | <sup>3</sup> | <sup>n/a</sup> | <sup>X</sup> |   |   |   | <sup>u2</sup>
@@ -318,4 +318,4 @@ test
 <sup>[[upoint]]</sup> | <sup>two uint32 coördinates (row, col)</sup> | <sup>8 bytes</sup> | <sup>(MinValue of uint32)^2</sup> | <sup>(MaxValue of uint32)^2</sup> | <sup>(MissingValue of uint32)^2</sup> | <sup>X</sup> |   |   | <sup>X</sup> |  
 <sup>[[fpoint]]</sup> | <sup>two float32 coördinates (x, y)</sup> | <sup>8 bytes</sup> | <sup>(MinValue of Float32)^2</sup> | <sup>(MaxValue of Float32)^2</sup> | <sup>(MissingValue of Float32)^2</sup> |   |   |   | <sup>X</sup> |  
 <sup>[[dpoint]]</sup> | <sup>two float64 coördinates (x, y)</sup> | <sup>16 bytes</sup> | <sup>(MinValue of Float64)^2</sup> | <sup>(MaxValue of Float64)^2</sup> | <sup>(MissingValue of Float64)^2</sup> |   |   |   | <sup>X</sup> |  
-<sup>[[string]]</sup> | <sup>sequence of chars</sup> | <sup>2*sizeof(UInt32)+n*sizeof(uint8)</sup> |   | <sup>0x255 0x255 0x255 0x255</sup> | <sup>'null'</sup> |   |   |   |  
+<sup>[[string]]</sup> | <sup>sequence of chars</sup> | <sup>2*sizeof(UInt32) + n*sizeof(uint8)</sup> |   | <sup>0x255 0x255 0x255 0x255</sup> | <sup>'null'</sup> |   |   |   |  
