@@ -12,9 +12,9 @@ The [[add]] operator can e.g. not meaningfully combine values expressed in meter
 
 Each unit is configured with the key word: unit. The [[value type]] is indicated between the less than (\<) and greater than (>) characters, followed by the [[name|tree item name]] of the unit e.g.
 
-<pre>
-unit&lt;uint32&gt; municipality2022: nrofrows = 335
-</pre>
+```
+unit<uint32> municipality2022: nrofrows = 335
+```
 
 This results in a unit with 335 entries, to be used for all municipalities in 2022 in the Netherlands. 
 
