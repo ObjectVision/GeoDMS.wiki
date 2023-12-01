@@ -5,10 +5,10 @@ In [[expressions|expression]] with multiple operators, the precedence of the eva
 
 ### **Examples:**
 
-- -3^2 is evaluated as (-3)^2 or pow(neg(3), 2) due to the higher precedence order of the unary [[sub]] operator.
-- a / b * c is evaluated as (a / b) * c or mul(div(a,b), c) due to the equal order and left to right associativity of the [[multiply|mul]] and [[divide|div]] operator.
-- a?b:c?d:e is evaluated as a?b:(c?d:e) due to the right to left associativity of the immediate if operators.
-- a || b && c is evaluated as a || (b && c) or or(a, and(b, c) due to the higher precedence order of the and operator.
+- `-3^2` is evaluated as `(-3)^2` or `pow(neg(3), 2)` due to the higher precedence order of the unary [[sub]] operator.
+- `a / b * c` is evaluated as `(a / b) * c` or `mul(div(a,b), c)` due to the equal order and left to right associativity of the [[multiply|mul]] and [[divide|div]] operator.
+- `a?b:c?d:e` is evaluated as `a?b:(c?d:e)` due to the right to left associativity of the immediate if operators.
+- `a || b && c` is evaluated as `a || (b && c)` or `or(a, and(b, c))` due to the higher precedence order of the and operator.
 
 Use brackets to overrule the precedence rules.
 
