@@ -37,7 +37,7 @@ When a configuration is opened, the GeoDMS considers the folder that contains th
 There are also other placeholders that refer to other parts of the execution environment and sometimes based on the context of usage:
 
 | Placeholder           | Description   |
-|-----------------------|---------------|
+|:-----------------------|:---------------|
 | **%projName%**        | folder name of %projName%|
 | **%env:xxx%**         | is expanded to the value of the environment variable with the name xxx.|
 | **%storageBaseName%** | is expanded to the base name of a storage (excluding the filename extension)|
