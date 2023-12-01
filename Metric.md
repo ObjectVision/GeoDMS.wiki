@@ -14,16 +14,16 @@ Except from data items describing quantities, the GeoDMS also supports data item
 
 Example 1: Explicitly configured values unit
 
-<pre>
-unit&lt;uint32&gt;        CityCode: cdf = "ProvinceClass/ClassBreaks";
-attribute&lt;CityCode&gt; DutchCityCodes (City);
-</pre>
+```
+unit<uint32>        CityCode: cdf = "ProvinceClass/ClassBreaks";
+attribute<CityCode> DutchCityCodes (City);
+```
 
 Example 2: Value type as values unit
 
-<pre>
-attribute&lt;string&gt; Name (City);
-</pre>
+```
+attribute<string> Name (City);
+```
 
 In the first example, a values unit is configured explicitly, without an expression. This option is useful if, although the unit has no metric, it is still relevant to configure the unit because of other relevant properties. In the example a [[cdf]] [[property]] is configured for the values unit, see also classifications.
 
