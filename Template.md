@@ -17,19 +17,20 @@ The following example shows a template used to:
 -   Calculate the farest distance of two distance attributes and
 -   [[Instantiate another template|Case instantiation]] that aggregates the results to different spatial levels
 
-<pre>
+```
 Template CombineDistWithANDcond
 {
-  <I>// begin case parameters</I>
-  attribute&lt;meter&gt; dist1 (bag/vbo);
-  attribute&lt;meter&gt; dist2 (bag/vbo);
-  <I>// end case parameters</I>
+  // begin case parameters
+  attribute<meter> dist1 (bag/vbo);
+  attribute<meter> dist2 (bag/vbo);
+  // end case parameters
 
-  attribute&lt;meter&gt; farest_dist (bag/vbo) := max_elem(dist1, dist1);
+  attribute<meter> farest_dist (bag/vbo) := max_elem(dist1, dist1);
 
   container aggregations := Aggtemplate(farest_dist);
 }
-</pre>
+```
+
 ## name
 
 The template CombineDistWithANDcond is the parent item of the template and also in use as name of the template.
@@ -52,7 +53,9 @@ This way a nested structure of templates calling other templates can be set up.
 
 Until GeoDMS version 7.120 the syntax:
 
-<pre>container templateName: IsTemplate = "True" </pre>
+```
+container templateName: IsTemplate = "True"
+```
 
 was used.
 
