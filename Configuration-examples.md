@@ -52,15 +52,10 @@ The projects can be edited, so they can also be a starting point for your own pr
 
 | | | |
 | :- | :- | :- |
-| | | |
-| | | |
-| | | |
+|[[Grid processing\|Grid processing example]] | [[Polygon processing\|Polygon processing example]]|[[Vector to Grid processing\|Vector to Grid processing example]] |
+| [[Buffer processing\|Buffer processing example]]| [[Network processing\|Networks processing example]]|[[BAG relate attributes and make grids\|BAG relate attributes and make grids example]] |
+| [[Overlay versus Combine data]]| | |
 
-<table>
-<tr><td>[[Grid processing|Grid processing example]]</td><td>[[Polygon processing|Polygon processing example]]</td><td>[[Vector to Grid processing|Vector to Grid processing example]]</td></tr>
-<tr><td>[[Buffer processing|Buffer processing example]]</td><td>[[Network processing|Networks processing example]]</td><td>[[BAG relate attributes and make grids|BAG relate attributes and make grids example]]</td></tr>
-<tr><td>[[Overlay versus Combine data]]</td></tr>
-</table>
 
 ## other configurations
 
