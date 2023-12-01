@@ -23,12 +23,12 @@ Visualisation styles items are configured in two ways:
 By configuring visualisation styles items as subitem of the values_unit of the items to be visualised, these visualisation styles apply as default style for all data items with these values units. This is a generic way of configuring visualisation styles.
 
 *Example:*
-<pre>
-unit&lt;string&gt; vrz_lbl: DialogType = "LabelText"`
+```
+unit<string> vrz_lbl: DialogType = "LabelText"`
 {
-  parameter&lt;float32&gt; LabelSize := 8[fontsize], DialogType = "LabelSize";
+  parameter<float32> LabelSize := 8[fontsize], DialogType = "LabelSize";
 }
-</pre>
+```
 
 In this example a values unit for text labels is configured with as subitem a parameter for the fontsize. The DialogType for the values unit is set to "LabelText" to indicate the values unit is used for labels in the map.
 
@@ -45,13 +45,13 @@ For each data_item or it's domain unit visualisation styles can be configured, o
 
 If a visualisation style is configured as subitem of a Geographic domain unit, the style will be applied for the all data items of the same domain unit. Example:
 
-<pre>
-attribute&lt;point_rd&gt; locatie := point(PresYCoord, PresXCoord, point_rd)
+```
+attribute<point_rd> locatie := point(PresYCoord, PresXCoord, point_rd)
 {
-  parameter&lt;uint32&gt;  SymbolColor := rgb(255,0,0), DialogType = "SymbolColor"
-  parameter&lt;float32&gt; SymbolSize  := float32(8),   DialogType = "SymbolSize";
+  parameter<uint32>  SymbolColor := rgb(255,0,0), DialogType = "SymbolColor"
+  parameter<float32> SymbolSize  := float32(8),   DialogType = "SymbolSize";
 }
-</pre>
+```
 
 In this example, two subitems are configured to set the color and size for symbols. In the next paragraphs different style items are described for point, arc, polygon layers and for labels in the map.
 
