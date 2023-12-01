@@ -12,201 +12,30 @@ In [[expressions|expression]] with multiple operators, the precedence of the eva
 
 Use brackets to overrule the precedence rules.
 
-<table>
-<tbody>
-<tr class="odd">
-<td><strong>Operator</B></td>
-<td><B>Name</B></td>
-<td><B>Order Precedence</B></td>
-<td><B>Associativity</B></td>
-<td><B>Description</B></td>
-<td><B>Equivalent Function</B></td>
-</tr>
-<tr class="even">
-<td>+ (unary)</td>
-<td>plus</td>
-<td>0</td>
-<td>right to left</td>
-<td><B>+</B>a means a</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>- (unary)</td>
-<td>minus</td>
-<td>0</td>
-<td>right to left</td>
-<td><B>-</B>a means -a</td>
-<td>[[sub]]</a></td>
-</tr>
-<tr class="even">
-<td>#</td>
-<td>nrofrows</td>
-<td>0</td>
-<td>-</td>
-<td><B>#</B>u means number of rows of unit u</td>
-<td>[[nrofrows]]</a></td>
-</tr>
-<tr class="odd">
-<td>^</td>
-<td>power</td>
-<td>1</td>
-<td>left to right</td>
-<td>a <B>^</B> b means a to the b-th power</td>
-<td>[[pow]]</a></td>
-</tr>
-<tr class="even">
-<td>!</td>
-<td>subitem</td>
-<td>1</td>
-<td>left to right</td>
-<td>a<B>!</B>b means subitem(a, b)</td>
-<td>[[subitem]]</a></td>
-</tr>
-<tr class="even">
-<td>.</td>
-<td>parent item</td>
-<td>1</td>
-<td>left to right</td>
-<td>id(<B>.</B>) means id(parent item)</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>[..] or -> </td>
-<td>array access</td>
-<td>1</td>
-<td>left to right</td>
-<td>a<B>[</B>b<B>]</B> means lookup(b, a) if b is a data item</td>
-<td>[[lookup]]</a></td>
-</tr>
-<tr class="even">
-<td>[..]</td>
-<td>value</td>
-<td>1</td>
-<td>left to right</td>
-<td>a<B>[</B>b<B>]</B> means value(a,b) if b is a unit</td>
-<td>[[value]]</td>
-</tr>
-<tr class="odd">
-<td>*</td>
-<td>multiply</td>
-<td>2</td>
-<td>left to right</td>
-<td>a <B>*</B> b means a multiplied with b</td>
-<td>[[mul]]</a></td>
-</tr>
-<tr class="even">
-<td>/</td>
-<td>divide</td>
-<td>2</td>
-<td>left to right</td>
-<td>a <B>/</B> b means a divided by b (spaces are necessary)</td>
-<td>[[div]]</a></td>
-</tr>
-<tr class="odd">
-<td>%</td>
-<td>modulo</td>
-<td>2</td>
-<td>left to right</td>
-<td>a <B>%</B> b means a modulo b</td>
-<td>[[mod]]</td>
-</tr>
-<tr class="even">
-<td>+(binary)</td>
-<td>plus</td>
-<td>3</td>
-<td>left to right</td>
-<td>a <B>+</B> b means a plus b</td>
-<td>[[add]]</td>
-</tr>
-<tr class="odd">
-<td>- (binary)</td>
-<td>minus</td>
-<td>3</td>
-<td>left to right</td>
-<td>a <B>-</B> b means a minus b</td>
-<td>[[sub]]</a></td>
-</tr>
-<tr class="even">
-<td>==</td>
-<td>equal to</td>
-<td>4</td>
-<td>left to right</td>
-<td>a <B>==</B> b means a equals b</td>
-<td>[[eq]]</td>
-</tr>
-<tr class="odd">
-<td>!=</td>
-<td>not equal to</td>
-<td>4</td>
-<td>left to right</td>
-<td>a <B></B>b means a not equals b</td>
-<td>[[not]]</a></td>
-</tr>
-<tr class="even">
-<td>&lt;</td>
-<td>less than</td>
-<td>4</td>
-<td>left to right</td>
-<td>a <B>&lt;</B> b means a less than b</td>
-<td>[[lt]]</td>
-</tr>
-<tr class="odd">
-<td>&lt;=</td>
-<td>less than or<br />
-equal to</td>
-<td>4</td>
-<td>left to right</td>
-<td>a <B>&lt;=</B> b means a less than or equal to b</td>
-<td>[[le]]</td>
-</tr>
-<tr class="even">
-<td>&gt;</td>
-<td>greater than</td>
-<td>4</td>
-<td>left to right</td>
-<td>a <B>&gt;</B> b means a greater than b</td>
-<td>[[gt]]</td>
-</tr>
-<tr class="odd">
-<td>&gt;=</td>
-<td>greater than or<br />
-equal to</td>
-<td>4</td>
-<td>left to right</td>
-<td>a <B>&gt;=</B> b means a greater than or equal to b</td>
-<td>[[ge]]</td>
-</tr>
-<tr class="even">
-<td>! (unary)</td>
-<td>not</td>
-<td>5</td>
-<td>right to left</td>
-<td><B>!</B>a means not a</td>
-<td>[[not]]</td>
-</tr>
-<tr class="odd">
-<td>&amp;&amp;</td>
-<td>and</td>
-<td>6</td>
-<td>left to right</td>
-<td>a <B>&amp;&amp;</B> b means a and b</td>
-<td>[[and]]</td>
-</tr>
-<tr class="even">
-<td>||</td>
-<td>or</td>
-<td>7</td>
-<td>left to right</td>
-<td>a <B>||</B> b means a or b</td>
-<td>[[or]]</td>
-</tr>
-<tr class="odd">
-<td>? :</td>
-<td>then else (in an iif expression)</td>
-<td>8</td>
-<td>right to left</td>
-<td><em>cond-expr<BR>? then-expr<BR>: else-expr</em></td>
-<td>[[iif]]</td>
-</tr>
-</tbody>
-</table>
+|Operator | Name | Order Precedence | Associativity | Description | Equivalent Function|
+|-- | -- | -- | -- | -- | --|
+|+ (unary) | plus | 0 | right to left | +a means a |  |
+|- (unary) | minus | 0 | right to left | -a means -a | [[sub]]|
+|# | nrofrows | 0 | - | #u means number of rows of unit u | [[nrofrows]]|
+|^ | power | 1 | left to right | a ^ b means a to the b-th power | [[pow]]|
+|! | subitem | 1 | left to right | a!b means subitem(a, b) | [[subitem]]|
+|. | parent item | 1 | left to right | id(.) means id(parent item) |  |
+|[..] or -> | array access | 1 | left to right | a[b] means lookup(b, a) if b is a data item | [[lookup]]|
+|[..] | value | 1 | left to right | a[b] means value(a,b) if b is a unit | [[value]]|
+|* | multiply | 2 | left to right | a * b means a multiplied with b | [[mul]]|
+|/ | divide | 2 | left to right | a / b means a divided by b (spaces are necessary) | [[div]]|
+|% | modulo | 2 | left to right | a % b means a modulo b | [[mod]]|
+|+(binary) | plus | 3 | left to right | a + b means a plus b | [[add]]|
+|- (binary) | minus | 3 | left to right | a - b means a minus b | [[sub]]|
+|== | equal to | 4 | left to right | a == b means a equals b | [[eq]]|
+|!= | not equal to | 4 | left to right | a b means a not equals b | [[not]]|
+|< | less than | 4 | left to right | a < b means a less than b | [[lt]]|
+|<= | less than orequal to | 4 | left to right | a <= b means a less than or equal to b | [[le]]|
+|> | greater than | 4 | left to right | a > b means a greater than b | [[gt]]|
+|>= | greater than orequal to | 4 | left to right | a >= b means a greater than or equal to b | [[ge]]|
+|! (unary) | not | 5 | right to left | !a means not a | [[not]]|
+|&& | and | 6 | left to right | a && b means a and b | [[and]]|
+|\|\| | or | 7 | left to right | a \|\| b means a or b | [[or]]|
+|? : | then else (in an iif expression) | 8 | right to left | cond-expr? then-expr: else-expr | [[iif]]|
+
+
