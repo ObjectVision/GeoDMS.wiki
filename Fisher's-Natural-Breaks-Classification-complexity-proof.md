@@ -171,7 +171,7 @@ $$SSM_{i_{1}, j} = SSM_{p_{2}-1, j-1} + ssm(p2..i1) = SSM_{p_{1}-1, j-1} + ssm(p
 
 - adding the last two inequalities results in:
 
-***SSM<sub>p2*** - 1, ***j*** - 1</sub> + ***ssm***({***p2..i2***}) > ***SSM***<sub>***p1*** - 1, ***j*** - 1</sub> + ***ssm***({***p1..i2***}) for all ***n*** = ***i***
+$$SSM_{p2-1,j-1} + ssm(p2..i2) > SSM_{p1-1,j-1} + ssm(p1..i2) \text{ for all } n = i$$
 
 - given the definition for ***CB***, this implies that ***CB****<sub>***i2, j***</sub> cannot be p1 and therefore ***CB<sub>i2, j***</sub> = ***p2** = ***CB<sub>i1, j***</sub>, QED.
 
