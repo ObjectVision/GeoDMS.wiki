@@ -154,7 +154,7 @@ w_{pj3} \times (m_{pj} - m_{pjn})^2 &+ w_{jn3} \times (m_{jn} - m_{pjn})^2 &= w_
 
 - summation of these two inequalities gives:
 
-w<sub>pj</sub> × m<sub>pj</sub><sup>2</sup> + w<sub>jn</sub> × m<sub>jn</sub><sup>2</sup> - w<sub>j</sub> × m<sub>j</sub><sup>2</sup> - w<sub>pjn</sub> × m<sub>pjn</sub><sup>2</sup> > 0
+$$w_{pj} × m_{pj}^2 + w_{jn} × m_{jn}^2 - w_j × m_j^2 - w_{pjn} × m_{pj}^2 > 0$$
 
 - thus
 
