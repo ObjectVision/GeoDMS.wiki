@@ -20,21 +20,21 @@ One can derive the following:
 
 - ***ssd(S) = sqr(S) - wsm(S)*** with
 
-$$ \\begin{align} sqr(S) &:= \\sum\\limits_{i \\in S} {w_i {v_i}^2} \\\\ wsm(S) &:= {w(S) {m(S)}^2} = s(S) m(S) & &\\text{the weighted square of the mean of S} \\end{align} $$
+$$ \begin{align} sqr(S) &:= \sum\limits_{i \in S} {w_i {v_i}^2} \\\\ wsm(S) &:= {w(S) {m(S)}^2} = s(S) m(S) & &\text{the weighted square of the mean of S} \end{align} $$
 
 - ***SSD*** = ***SSV*** - ***WSM*** with
 
-$$ \\begin{align} SSV &:= \\sum\\limits_{j} {sqr(S_j)} = sqr(\\{1..n\\}) \\\\ WSM &:= \\sum\\limits_{j} {wsm(S_j)} = \\sum\\limits_{j} {w(S_j) {m(S_j)}^2} = \\sum\\limits_{j} { {s(S_j)}^2 \\over w(S_j)} \\end{align} $$
+$$ \begin{align} SSV &:= \sum\limits_{j} {sqr(S_j)} = sqr(\{1..n\}) \\\\ WSM &:= \sum\limits_{j} {wsm(S_j)} = \sum\limits_{j} {w(S_j) {m(S_j)}^2} = \sum\limits_{j} { {s(S_j)}^2 \over w(S_j)} \end{align} $$
 
 - Since ***SSV*** is independent of the chosen partitioning ***S<sub>j</sub>***, minimizing ***SSD*** is equivalent to maximizing:
 
-$$ WSM = \\sum\\limits_{j} { {\[\\sum\\limits_{i \\in S_j} {w_i v_i}\]^2} \\over {\\sum\\limits_{i \\in S_j} {w_i}} } $$
+$$ WSM = \sum\limits_{j} { {\[\sum\limits_{i \in S_j} {w_i v_i}\]^2} \over {\sum\limits_{i \in S_j} {w_i}} } $$
 
 - Since the sequence ***v*** is sorted, all ***v<sub>i***</sub>'s that belong to one class ***S<sub>j***</sub> must be consecutive and if equal values would be allowed, these would end up in the same class provided that at least ***k*** unique values are given (for proof, see: Fisher, On Grouping for Maximum Homogeneity, 1958). Consequently, the ***S<sub>j***</sub>'s can be 1-to-1 related to a strictly increasing sequence of class-break-indices *i*<sub>***j***</sub> := min ***S<sub>j***</sub> for ***j*** = 1..***k*** with ***i***<sub>1</sub> = 1 and also to a strictly increasing sequence of class-break-values ***v<sub>i<sub>j</sub></sub>***.
 
 <!-- -->
 
-- With ***n*** values and ***k*** classes, one can choose $\\binom{n-1}{k-1} = \\frac{(n-1)!}{(k-1)!  (n-k)!}$ elements as first value of a class (the minimum value must be the minimum of the lowest class).
+- With ***n*** values and ***k*** classes, one can choose $\binom{n-1}{k-1} = \frac{(n-1)!}{(k-1)!  (n-k)!}$ elements as first value of a class (the minimum value must be the minimum of the lowest class).
 
 <!-- -->
 
@@ -46,15 +46,15 @@ Take ***SSM<sub>i,j***</sub> as the maximum sum of squared deviations for the fi
 
 Dynamic rule for ***i*** = ***j*** > 1:
 
-$$ \\begin{align} SSM_{i,j} &:= \\max\\limits_{p \\in \\{j..i\\}} SSM_{p-1, j-1}+ssm(\\{p..i\\}) \\\\ CB_{i,j} &:= arg\\max\\limits_{p \\in \\{j..i\\}} SSM_{p-1, j-1}+ssm(\\{p..i\\}) \\end{align} $$
+$$ \begin{align} SSM_{i,j} &:= \max\limits_{p \in \{j..i\}} SSM_{p-1, j-1}+ssm(\{p..i\}) \\\\ CB_{i,j} &:= arg\max\limits_{p \in \{j..i\}} SSM_{p-1, j-1}+ssm(\{p..i\}) \end{align} $$
 
 Start conditions: 
 
-$$ \\begin{align} SSM_{i,1} &:=  ssm(1..i) CB_{i,1} &:= 1 \\end{align}$$
+$$ \begin{align} SSM_{i,1} &:=  ssm(1..i) CB_{i,1} &:= 1 \end{align}$$
 
 Thus 
 
-$$ \\begin{align} SSM_{i,i} &:= sqr(\\{1..i\\}) \\\\ CB_{i,i} &:= i \\\\ \\end{align} $$ 
+$$ \begin{align} SSM_{i,i} &:= sqr(\{1..i\}) \\\\ CB_{i,i} &:= i \\\\ \end{align} $$ 
 
 Note that ***CB***<sub>***i,j***</sub> and ***SSM***<sub>***i,j***</sub> are only defined for ***j*** = ***i*** thus ***i*** - ***j*** = 0. Furthermore, for finding values with indices (***n***,***k***), only elements with ***i*** - ***j*** = ***n*** - ***k*** are relevant.
 
@@ -78,7 +78,7 @@ Note that ***CB***<sub>***i,j***</sub> and ***SSM***<sub>***i,j***</sub> are onl
 
 # complexity
 
-- Each ***ssm***(***i<sub>1</sub>..i<sub>2***</sub>) can be calculated in constant time as $\frac{\left(WV\[i_2\] - WV\[i_1-1\]\right)^2}{W\[i_2\] - W\[i_1-1\]}$ after a single initialization of ***O(n)*** time and keeping a buffer of ***O(n)*** size containing series of cumulative weights, ***W***, and     cumulative weighted values, ***WV***.
+- Each ***ssm***(***i<sub>1</sub>..i<sub>2***</sub>) can be calculated in constant time as $$\frac{\left(WV\[i_2\] - WV\[i_1-1\]\right)^2}{W\[i_2\] - W\[i_1-1\]}$$ after a single initialization of ***O(n)*** time and keeping a buffer of ***O(n)*** size containing series of cumulative weights, ***W***, and     cumulative weighted values, ***WV***.
 
 <!-- -->
 
@@ -90,65 +90,65 @@ Addition: the no crossing paths property might be equivalent to what elsewhere i
 
 - Given indices ***p1***, ***p2***, ***i1***, ***i2*** such that ***p1*** < ***p***2 = ***i***1 < ***i2,
 
-$$\\begin{align}
-m_p     &:= m(\\{p1 .. p2-1\\}) &w_p     &:= w(\\{p1 .. p2-1\\}) \\\\
-m_j     &:= m(\\{p2 .. i1  \\}) &w_j     &:= w(\\{p2 .. i1  \\}) \\\\
-m_n     &:= m(\\{i1+1 .. i2\\}) &w_n     &:= w(\\{i1+1 .. i2\\}) \\\\
-m_{pj}  &:= m(\\{p1 .. i1  \\}) &w_{pj}  &:= w(\\{p1 .. i1\\}) \\\\
-m_{jn}  &:= m(\\{p2 .. i2  \\}) &w_{jn}  &:= w(\\{p2 .. i2\\}) \\\\
-m_{pjn} &:= m(\\{p1 .. i2  \\}) &w_{pjn} &:= w(\\{p1 .. i2\\}) \\\\
-\\end{align}$$
+$$\begin{align}
+m_p     &:= m(\{p1 .. p2-1\}) &w_p     &:= w(\{p1 .. p2-1\}) \\\\
+m_j     &:= m(\{p2 .. i1  \}) &w_j     &:= w(\{p2 .. i1  \}) \\\\
+m_n     &:= m(\{i1+1 .. i2\}) &w_n     &:= w(\{i1+1 .. i2\}) \\\\
+m_{pj}  &:= m(\{p1 .. i1  \}) &w_{pj}  &:= w(\{p1 .. i1\}) \\\\
+m_{jn}  &:= m(\{p2 .. i2  \}) &w_{jn}  &:= w(\{p2 .. i2\}) \\\\
+m_{pjn} &:= m(\{p1 .. i2  \}) &w_{pjn} &:= w(\{p1 .. i2\}) \\\\
+\end{align}$$
 
 - it follows that
 
-$$v_{p1} \< v_{p2} \\le v_{i1} \< v_{i2} \\\\
+$$v_{p1} \< v_{p2} \le v_{i1} \< v_{i2} \\\\
 m_p \< m_{pj} \< m_j \< m_{jn} \< m_n \\\\
 m_{pj} \< m_{pjn} \< m_{jn}$$
-$$\\begin{align}
+$$\begin{align}
 w_{pj} &= w_p + w_j \\\\
 w_{jn} &= w_j + w_n \\\\
 w_{pjn} &= w_p + w_j + w_n = w_{pj}+w_{jn} - w_j \\\\
-\\end{align}$$
-$$\\begin{align}
-w_{pj}  \\times m_{pj}  &= w_p \\times m_p + w_j \\times m_j \\\\
-w_{jn}  \\times m_{jn}  &= w_j \\times m_j + w_n \\times m_n \\\\
-w_{pjn} \\times m_{pjn} &= w_j \\times m_j + w_n \\times m_n + w_n \\times m_n \\\\
-w_{pj}  \\times m_{pj}+w_{jn} \\times m_{jn} &= w_j \\times m_j + w_{pjn} \\times m_{pjn}
-\\end{align}$$
-$$\\begin{align}
-ssm(\\{p1 .. i1\\}) &= w_{pj}  \\times m_{pj}^2 \\\\
-ssm(\\{p2 .. i1\\}) &= w_{j}   \\times m_{j}^2 \\\\
-ssm(\\{p1 .. i2\\}) &= w_{pjn} \\times m_{pjn}^2 \\\\
-ssm(\\{i1 .. i2\\}) &= w_{jn}  \\times m_{jn}^2
-\\end{align}$$
+\end{align}$$
+$$\begin{align}
+w_{pj}  \times m_{pj}  &= w_p \times m_p + w_j \times m_j \\\\
+w_{jn}  \times m_{jn}  &= w_j \times m_j + w_n \times m_n \\\\
+w_{pjn} \times m_{pjn} &= w_j \times m_j + w_n \times m_n + w_n \times m_n \\\\
+w_{pj}  \times m_{pj}+w_{jn} \times m_{jn} &= w_j \times m_j + w_{pjn} \times m_{pjn}
+\end{align}$$
+$$\begin{align}
+ssm(\{p1 .. i1\}) &= w_{pj}  \times m_{pj}^2 \\\\
+ssm(\{p2 .. i1\}) &= w_{j}   \times m_{j}^2 \\\\
+ssm(\{p1 .. i2\}) &= w_{pjn} \times m_{pjn}^2 \\\\
+ssm(\{i1 .. i2\}) &= w_{jn}  \times m_{jn}^2
+\end{align}$$
 
 - and it follows that the following quantities are positive:
 
-$$\\begin{align}
-w_{pj1} &:= w_j \\times (m_{jn} - m_{j}) / (m_{jn} - m_{pj}) &> 0 \\\\
-w_{jn1} &:= w_j \\times (m_{j} - m_{pj}) / (m_{jn} - m_{pj}) &> 0 \\\\
+$$\begin{align}
+w_{pj1} &:= w_j \times (m_{jn} - m_{j}) / (m_{jn} - m_{pj}) &> 0 \\\\
+w_{jn1} &:= w_j \times (m_{j} - m_{pj}) / (m_{jn} - m_{pj}) &> 0 \\\\
 w_{pj3} &:= w_{pj} - w_{pj1} &> 0\\\\
 w_{jn3} &:= w_{jn} - w_{jn1} &> 0\\\\
-\\end{align}$$
+\end{align}$$
 
 - note that
 
-$$\\begin{align}
+$$\begin{align}
 w_{pj1}+w_{jn1} &= w_j \\\\
 w_{pj3}+w_{jn3} &= w_{pjn} \\\\
 w_{pj1}+w_{pj3} &= w_{pj} \\\\
 w_{jn1}+w_{jn3} &= w_{jn} \\\\
 \\\\
-w_{pj1} \\times m_{pj} + w_{jn1} \\times m_{jn} &= w_j \\times m_j \\\\
-w_{pj3} \\times m_{pj} + w_{jn3} \\times m_{jn} &= w_{pj} \\times m_{pj}+w_{jn} \\times m_{jn}-w_j \\times aj = w_{pjn} \\times m_{pjn}
-\\end{align}$$
+w_{pj1} \times m_{pj} + w_{jn1} \times m_{jn} &= w_j \times m_j \\\\
+w_{pj3} \times m_{pj} + w_{jn3} \times m_{jn} &= w_{pj} \times m_{pj}+w_{jn} \times m_{jn}-w_j \times aj = w_{pjn} \times m_{pjn}
+\end{align}$$
 
 - and therefore
 
-$$\\begin{align}
-w_{pj1} \\times (m_{pj} - m_j    )^2 &+ w_{jn1} \\times (m_{jn} - m_j    )^2 &= w_{pj1} \\times m_{pj}^2 &+ w_{jn1} \\times m_{jn}^2 - w_{j}   \\times m_{j}^2 &> 0  \\\\
-w_{pj3} \\times (m_{pj} - m_{pjn})^2 &+ w_{jn3} \\times (m_{jn} - m_{pjn})^2 &= w_{pj3} \\times m_{pj}^2 &+ w_{jn3} \\times m_{jn}^2 - w_{pjn} \\times m_{pjn}^2 &> 0
-\\end{align}$$
+$$\begin{align}
+w_{pj1} \times (m_{pj} - m_j)^2 &+ w_{jn1} \times (m_{jn} - m_j)^2 &= w_{pj1} \times m_{pj}^2 &+ w_{jn1} \times m_{jn}^2 - w_{j} \times m_{j}^2 &> 0  \\\\
+w_{pj3} \times (m_{pj} - m_{pjn})^2 &+ w_{jn3} \times (m_{jn} - m_{pjn})^2 &= w_{pj3} \times m_{pj}^2 &+ w_{jn3} \times m_{jn}^2 - w_{pjn} \times m_{pjn}^2 &> 0
+\end{align}$$
 
 - summation of these two inequalities gives:
 
