@@ -104,17 +104,20 @@ m_{pjn} &:= m(\{p1 .. i2  \}) &w_{pjn} &:= w(\{p1 .. i2\}) \\\\
 $$v_{p1} < v_{p2} \le v_{i1} < v_{i2} \\\\
 m_p < m_{pj} < m_j < m_{jn} < m_n \\\\
 m_{pj} < m_{pjn} < m_{jn}$$
+
 $$\begin{align}
 w_{pj} &= w_p + w_j \\\\
 w_{jn} &= w_j + w_n \\\\
 w_{pjn} &= w_p + w_j + w_n = w_{pj}+w_{jn} - w_j \\\\
 \end{align}$$
+
 $$\begin{align}
 w_{pj}  \times m_{pj}  &= w_p \times m_p + w_j \times m_j \\\\
 w_{jn}  \times m_{jn}  &= w_j \times m_j + w_n \times m_n \\\\
 w_{pjn} \times m_{pjn} &= w_j \times m_j + w_n \times m_n + w_n \times m_n \\\\
 w_{pj}  \times m_{pj}+w_{jn} \times m_{jn} &= w_j \times m_j + w_{pjn} \times m_{pjn}
 \end{align}$$
+
 $$\begin{align}
 ssm(\{p1 .. i1\}) &= w_{pj}  \times m_{pj}^2 \\\\
 ssm(\{p2 .. i1\}) &= w_{j}   \times m_{j}^2 \\\\
@@ -138,7 +141,6 @@ w_{pj1}+w_{jn1} &= w_j \\\\
 w_{pj3}+w_{jn3} &= w_{pjn} \\\\
 w_{pj1}+w_{pj3} &= w_{pj} \\\\
 w_{jn1}+w_{jn3} &= w_{jn} \\\\
-\\\\
 w_{pj1} \times m_{pj} + w_{jn1} \times m_{jn} &= w_j \times m_j \\\\
 w_{pj3} \times m_{pj} + w_{jn3} \times m_{jn} &= w_{pj} \times m_{pj}+w_{jn} \times m_{jn}-w_j \times aj = w_{pjn} \times m_{pjn}
 \end{align}$$
