@@ -28,13 +28,13 @@ $$ \begin{align} SSV &:= \sum\limits_{j} {sqr(S_j)} = sqr(\{1..n\}) \\\\ WSM &:=
 
 - Since ***SSV*** is independent of the chosen partitioning ***S<sub>j</sub>***, minimizing ***SSD*** is equivalent to maximizing:
 
-$$ WSM = \sum\limits_{j} { {\[\sum\limits_{i \in S_j} {w_i v_i}\]^2} \over {\sum\limits_{i \in S_j} {w_i}} } $$
+$$ WSM = \sum\limits_{j} { {[\sum\limits_{i \in S_j} {w_i v_i}]^2} \over {\sum\limits_{i \in S_j} {w_i}} } $$
 
 - Since the sequence ***v*** is sorted, all ***v<sub>i***</sub>'s that belong to one class ***S<sub>j***</sub> must be consecutive and if equal values would be allowed, these would end up in the same class provided that at least ***k*** unique values are given (for proof, see: Fisher, On Grouping for Maximum Homogeneity, 1958). Consequently, the ***S<sub>j***</sub>'s can be 1-to-1 related to a strictly increasing sequence of class-break-indices *i*<sub>***j***</sub> := min ***S<sub>j***</sub> for ***j*** = 1..***k*** with ***i***<sub>1</sub> = 1 and also to a strictly increasing sequence of class-break-values ***v<sub>i<sub>j</sub></sub>***.
 
 <!-- -->
 
-- With ***n*** values and ***k*** classes, one can choose $\binom{n-1}{k-1} = \frac{(n-1)!}{(k-1)!  (n-k)!}$ elements as first value of a class (the minimum value must be the minimum of the lowest class).
+- With ***n*** values and ***k*** classes, one can choose $$\binom{n-1}{k-1} = \frac{(n-1)!}{(k-1)!  (n-k)!}$$ elements as first value of a class (the minimum value must be the minimum of the lowest class).
 
 <!-- -->
 
@@ -78,7 +78,7 @@ Note that ***CB***<sub>***i,j***</sub> and ***SSM***<sub>***i,j***</sub> are onl
 
 # complexity
 
-- Each ***ssm***(***i<sub>1</sub>..i<sub>2***</sub>) can be calculated in constant time as $$\frac{\left(WV\[i_2\] - WV\[i_1-1\]\right)^2}{W\[i_2\] - W\[i_1-1\]}$$ after a single initialization of ***O(n)*** time and keeping a buffer of ***O(n)*** size containing series of cumulative weights, ***W***, and     cumulative weighted values, ***WV***.
+- Each ***ssm***(***i<sub>1</sub>..i<sub>2***</sub>) can be calculated in constant time as $$\frac{\left(WV[i_2] - WV[i_1-1]\right)^2}{W[i_2] - W[i_1-1]}$$ after a single initialization of ***O(n)*** time and keeping a buffer of ***O(n)*** size containing series of cumulative weights, ***W***, and     cumulative weighted values, ***WV***.
 
 <!-- -->
 
@@ -101,9 +101,9 @@ m_{pjn} &:= m(\{p1 .. i2  \}) &w_{pjn} &:= w(\{p1 .. i2\}) \\\\
 
 - it follows that
 
-$$v_{p1} \< v_{p2} \le v_{i1} \< v_{i2} \\\\
-m_p \< m_{pj} \< m_j \< m_{jn} \< m_n \\\\
-m_{pj} \< m_{pjn} \< m_{jn}$$
+$$v_{p1} < v_{p2} \le v_{i1} < v_{i2} \\\\
+m_p < m_{pj} < m_j < m_{jn} < m_n \\\\
+m_{pj} < m_{pjn} < m_{jn}$$
 $$\begin{align}
 w_{pj} &= w_p + w_j \\\\
 w_{jn} &= w_j + w_n \\\\
