@@ -166,7 +166,7 @@ $$ssm({p2..i2}) - ssm({p2..i1}) > ssm({p1..i2}) - ssm({p1..i1})$$
 
 - given that : 
 
-$$SSM_{i_{1}, j} = SSM_{p_{2}-1, j-1} + ssm(p2..i1) = SSM_{p_{1}-1, j-1} + ssm(p_{1}..i_{1}) \text{for all} p_{1} < p_{2} \text{when} p_{2} \text{is taken as} CB_{i_{1}, j}$$ 
+$$SSM_{i_{1}, j} = SSM_{p_{2}-1, j-1} + ssm(p2..i1) = SSM_{p_{1}-1, j-1} + ssm(p_{1}..i_{1}) \text{ for all } p_{1} < p_{2} \text{ when } p_{2} \text{ is taken as } CB_{i_{1}, j}$$ 
 ,
 
 - adding the last two inequalities results in:
