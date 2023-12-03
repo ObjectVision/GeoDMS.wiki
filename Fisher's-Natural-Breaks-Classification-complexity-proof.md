@@ -162,9 +162,13 @@ $$w_{jn} × m_{jn}^2 - w_{j} × m_{j}^2 > w_{pjn} × m_{pjn}^2 - w_{pj} × m_{pj
 
 - which can be restated as
 
-***ssm***({***p2***.***i2***}) - ***ssm***({***p2***..***i1***}) > ***ssm***({***p1***..***i2***}) - ***ssm***({***p1***..***i1***})
+$$ssm({p2..i2}) - ssm({p2..i1}) > ssm({p1..i2}) - ssm({p1..i1})$$
 
-- given that : *S**S**M*<sub>*i*1, *j*</sub> = *S**S**M*<sub>*p*2 - 1, *j* - 1</sub> + *s**s**m*({*p*2..*i*1}) = *S**S**M*<sub>*p*1 - 1, *j* - 1</sub> + *s**s**m*({*p*1..*i*1}) for all *p*1 \< *p*2 when *p*2 is taken as *C**B*<sub>*i*1, *j*</sub>,
+- given that : 
+
+$$SSM_{i_{1}, j} = SSM_{p_{2}-1, j-1} + ssm(p2..i1) = SSM_{p_{1}-1, j-1} + ssm(p_{1}..i_{1}) \text{for all} p_{1} < p_{2} \text{when} p_{2} \text{is taken as} CB_{i_{1}, j}$$ 
+,
+
 - adding the last two inequalities results in:
 
 ***SSM<sub>p2*** - 1, ***j*** - 1</sub> + ***ssm***({***p2..i2***}) > ***SSM***<sub>***p1*** - 1, ***j*** - 1</sub> + ***ssm***({***p1..i2***}) for all ***n*** = ***i***
