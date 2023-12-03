@@ -12,7 +12,7 @@ choose classification function ***I(x)*** : {1..***n***} ? {1..***k***}, such th
 
 $$ \begin{align} SSD_{n,k} &:= \min\limits_{I: \{1..n\} \to \{1..k\}} \sum\limits^k_{j=1} ssd(S_j) & & \text{minimal sum of sum of squared deviations } \\\\ S_j &:= \{i\in \{1..n\}\|I(i) = j\} & & \text{set of indices that map to class}\,j \\\\ ssd(S) &:= { \sum\limits_{i \in S} {w_i (v_i - m(S))^2} } & & \text{the sum of squared deviations of the values of any index set}\,S \\\\ m(S) &:= { s(S) \over w(S) } & & \text{the weighted mean of the values of any index set}\,S \\\\ s(S) &:= { \sum\limits_{i \in S} {w_i v_i} } & & \text{the weighted sum of the values of any index set}\,S \\\\ w(S) &:= \sum\limits_{i \in S} {w_i} & & \text{the sum of the value-weights of any index set}\,S \end{align} $$
 
-Note that any array of n unsorted and not necessarily unique values can be sorted and made into unique ***v<sub>i***</sub> by removing duplicates with ***w<sub>i***</sub> representing the occurrence frequency of each value in ***O(nlog(n))*** time.
+Note that any array of n unsorted and not necessarily unique values can be sorted and made into unique ***v<sub>i*** by removing duplicates with ***w<sub>i*** representing the occurrence frequency of each value in ***O(nlog(n))*** time.
 
 # characteristics
 
