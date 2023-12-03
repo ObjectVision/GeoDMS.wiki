@@ -88,7 +88,7 @@ Note that ***CB***<sub>***i,j***</sub> and ***SSM***<sub>***i,j***</sub> are onl
 
 Addition: the no crossing paths property might be equivalent to what elsewhere is called the convex Monge condition, which allows for the found speed-up of solving a dynamic programming problem.
 
-- Given indices ***p1***, ***p2***, ***i1***, ***i2*** such that ***p1*** < ***p***2 = ***i***1 < ***i2,
+- Given indices ***p1***, ***p2***, ***i1***, ***i2*** such that ***p1*** < ***p***2 = ***i***1 < ***i***2,
 
 $$\begin{align}
 m_p     &:= m(\{p1 .. p2-1\}) &w_p     &:= w(\{p1 .. p2-1\}) \\\\
