@@ -14,19 +14,19 @@ The [[dyna_point]] function is used to split up the lines in a set of points. Us
 <pre>
 container line2grid
 {
-   unit<uint32> arc: StorageName = "%SourceDataDir/OSM/roads.shp", StorageType = "gdal.vect"
+   unit&lt;uint32&gt; arc: StorageName = "%SourceDataDir/OSM/roads.shp", StorageType = "gdal.vect"
    {
-      attribute<geometries/rdc> geometry (arc) ;
+      attribute&lt;geometries/rdc> geometry (arc) ;
    }
 
-   unit<uint32> segments   := arc2segm(arc/geometry);
-   unit<uint32> dyna_point := dyna_point_with_ends(segments/point, segments/nextpoint, 50f)
+   unit&lt;uint32&gt; segments   := arc2segm(arc/geometry);
+   unit&lt;uint32&gt; dyna_point := dyna_point_with_ends(segments/point, segments/nextpoint, 50f)
    {
-      attribute<poly2grid/griddomain_100> griddomain_100_rel := point[poly2grid/griddomain_100];
+      attribute&lt;poly2grid/griddomain_100&gt; griddomain_100_rel := point[poly2grid/griddomain_100];
    }
 
-   attribute<dyna_point> dyna_point_rel (griddomain_100) := invert(dyna_point/griddomain_100_rel);
-   attribute<segments>   segments_rel   (griddomain_100) := dyna_point/sequence_rel[dyna_point_rel];
-   attribute<arc>        arc_rel        (griddomain_100) := segments/sequence_rel[segments_rel];
+   attribute&lt;dyna_point&gt; dyna_point_rel (griddomain_100) := invert(dyna_point/griddomain_100_rel);
+   attribute&lt;segments&gt;   segments_rel   (griddomain_100) := dyna_point/sequence_rel[dyna_point_rel];
+   attribute&lt;arc&gt;        arc_rel        (griddomain_100) := segments/sequence_rel[segments_rel];
 }
 </pre>
