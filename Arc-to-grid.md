@@ -1,6 +1,6 @@
 [[Configuration examples]] _Arc to grid_
 
-This example is used to make a grid representation of an arc, see the figure:
+This example is used to make a [[grid]] representation of an [[arc]], see the figure:
 
 [[images/line2grid.png]]
 
@@ -8,7 +8,7 @@ In this figure the red arc is presented in the grid domain, the dark cells are t
 
 ## description
 
-The [[dyna_point]] function is used to split up the lines in a set of points. Use a distance [[argument]] of the dyna_point function of half the grid size or less if you want all cells passed through by the arc in the grid representation.     
+A [[dyna_point]] function is used to split up the lines in a set of points. Use as distance [[argument]] of the dyna_point function half the grid size of the grid domain(or less) if you want all cells passed through by the arc in the grid representation.     
 
 ## example
 <pre>
