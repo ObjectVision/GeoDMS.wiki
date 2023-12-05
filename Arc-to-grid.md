@@ -20,6 +20,7 @@ container line2grid
    }
 
    unit&lt;uint32&gt; segments   := arc2segm(arc/geometry);
+
    unit&lt;uint32&gt; dyna_point := dyna_point_with_ends(segments/point, segments/nextpoint, 50f)
    {
       attribute&lt;poly2grid/griddomain_100&gt; griddomain_100_rel := point[poly2grid/griddomain_100];
