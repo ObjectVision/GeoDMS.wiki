@@ -1,4 +1,4 @@
-[[Configuration examples]] //Arc to grid//
+[[Configuration examples]] _Arc to grid_
 
 This example is used to make a grid representation of an arc, see the figure:
 
