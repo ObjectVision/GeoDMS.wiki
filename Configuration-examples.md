@@ -17,8 +17,8 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 |:-|:-|:-|
 | [[Coordinate system\|How to configure a coordinate system]]|[[Dissolve (merge geometries)]] |[[Spatial Overlap]] |
 | [[Simplify geometry]] | [[Cut out polygon from other polygon]] | [[Polygon to grid]] |
-| [[Distances in LatLong coordinate system]]|[[CBS gemeente/wijk/buurt kaart\|CBS gemeente wijk buurt kaart]] |[[WMTS background layer]] |
-| [[Spatial join]] | | |
+| [[Arc to grid]] | [[CBS gemeente/wijk/buurt kaart\|CBS gemeente wijk buurt kaart]] |[[WMTS background layer]] |
+| [[Spatial join]] | [[Distances in LatLong coordinate system]]| |
 
 
 | **Grids** | | |
