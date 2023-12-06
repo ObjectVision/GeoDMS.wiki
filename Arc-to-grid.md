@@ -32,6 +32,7 @@ container line2grid
    }
 
    attribute&lt;dyna_point&gt; dyna_point_rel (griddomain_100) := invert(dyna_point/griddomain_100_rel);
-   attribute<uint8>            wegtype        (griddomain_100) := modus(dyna_point/wegtype, dyna_point/griddomain_100_rel);
+   attribute&lt;uint8&gt;      wegtype        (griddomain_100) 
+      := modus(dyna_point/wegtype, dyna_point/griddomain_100_rel);
 }
 </pre>
