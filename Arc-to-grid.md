@@ -17,10 +17,10 @@ container line2grid
    unit&lt;uint32&gt; arc: StorageName = "%SourceDataDir/OSM/roads.shp", StorageType = "gdal.vect"
    {
       attribute&lt;geometries/rdc> geometry (arc) ;
-      attribute&lt;uint8&gt;       wegtype        ; 
+      attribute&lt;uint8&gt;       wegtype; 
    }
 
-   unit&lt;uint32&gt; segments   := arc2segm(arc/geometry)
+   unit&lt;uint32&gt; segments := arc2segm(arc/geometry)
    {
       attribute&lt;uint8&gt; wegtype := arc/wegtype[sequence_rel];
    }
