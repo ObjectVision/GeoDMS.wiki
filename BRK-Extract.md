@@ -40,8 +40,8 @@ into:
 
 and change nearly at the bottom:
 ```
-     </PropertyDefn>
-  </GMLFeatureClass>
+    </PropertyDefn>
+  </GMLFeatureClass>
 </GMLFeatureClassList>
 ```
 into:
