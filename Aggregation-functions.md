@@ -27,6 +27,7 @@ Aggregation [[functions|operators and functions]] are used to aggregate [[data i
 
 - [[all]]
 - [[any]]
+- [[has_any]]
 
 <!-- -->
 
