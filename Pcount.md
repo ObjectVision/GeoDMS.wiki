@@ -11,7 +11,7 @@
 - pcount_uint(8|16|32)(a) is the pcount variant resulting in uint8, uint16 and uint32 [[data items|data item]]  
 
 ## description
-Use the [[has_any]] if not the number but the fact that entries do occur is relevant.
+Use the [[has_any]] function if not the number but the fact that entries do occur is relevant.
 
 ## applies to
 
