@@ -34,13 +34,13 @@ attribute&lt;uint32&gt; has_anyReg (Region) := <B>has_any(</B>City/Region_rel<B>
 *domain City, nr of rows = 7*
 
 
-| **has_anyReg ** |
-|----------------:|
-| **true**        |
-| **true**        |
-| **true**        |
-| **true**        |
-| **false**       |
+| **has_anyReg** |
+|---------------:|
+| **true**       |
+| **true**       |
+| **true**       |
+| **true**       |
+| **false**      |
 
 *domain Region, nr of rows = 5*
 
