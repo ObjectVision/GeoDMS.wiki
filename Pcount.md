@@ -10,6 +10,9 @@
 - pcount(a) is defined as the uint32 count of the **number of entries** of a [[relation]] in the related [[domain unit]], so pcount(a) is a synonym for [[count]](a, a).
 - pcount_uint(8|16|32)(a) is the pcount variant resulting in uint8, uint16 and uint32 [[data items|data item]]  
 
+## description
+Use the [[has_any]] if not the number but the fact that entries do occur is relevant.
+
 ## applies to
 
 - [[attribute]] *a* with uint2, uint4, uint8, uint16, uint32, spoint, ipoint or bool [[value type]]
@@ -46,3 +49,4 @@ attribute&lt;uint32&gt; pcountReg (Region) := <B>pcount(</B>City/Region_rel<B>)<
 ## see also
 
 - [[count]]
+- [[has_any]]
