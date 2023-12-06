@@ -17,7 +17,7 @@ container line2grid
    unit&lt;uint32&gt; arc: StorageName = "%SourceDataDir/OSM/roads.shp", StorageType = "gdal.vect"
    {
       attribute&lt;geometries/rdc&gt; geometry (arc) ;
-      attribute&lt;uint8&gt;       wegtype; 
+      attribute&lt;uint8&gt;          wegtype; 
    }
 
    unit&lt;uint32&gt; segments := arc2segm(arc/geometry)
@@ -27,8 +27,8 @@ container line2grid
 
    unit&lt;uint32&gt; dyna_point := dyna_point_with_ends(segments/point, segments/nextpoint, 50f)
    {
-      attribute&lt;poly2grid/griddomain_100&gt; griddomain_100_rel := point[poly2grid/griddomain_100];
-      attribute&lt;uint8&gt;                    wegtype            := segments/wegtype[sequence_rel];
+      attribute&lt;griddomain_100&gt; griddomain_100_rel := point[poly2grid/griddomain_100];
+      attribute&lt;uint8&gt;          wegtype            := segments/wegtype[sequence_rel];
    }
 
    attribute&lt;dyna_point&gt; dyna_point_rel (griddomain_100) := invert(dyna_point/griddomain_100_rel);
