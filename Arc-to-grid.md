@@ -13,9 +13,9 @@ A [[dyna_point]] function is used to split up the lines in a set of points. Use 
 An attribute of the arc domain, in this case roadtype, is made available for the segments and the dyna_point domain, in order to be used for the grid.
 
 In the resulting grid three attribute are configured:
-- dyna_point_rel: a [[relation]] for each grid cell towards the dyna_point domain.
-- is_road: an boolean attribute indicating if the cell is passed through by an arc or not. Use this attribute if only this information is needed, as it is using the least memory.
-- roadtype: an attribute of the original arc set made available for each cell. As a cell can contain multiple dyna_points, an aggregation method needs to be configured, in this example the [[modus]].        
+- _dyna_point_rel_: a [[relation]] for each grid cell towards the dyna_point domain.
+- _is_road_: an boolean attribute indicating if the cell is passed through by an arc or not. Use this attribute if only this information is needed, as it is using the least memory.
+- _roadtype_: an attribute of the original arc set made available for each cell. As a cell can contain multiple dyna_points, an aggregation method needs to be configured, in this example the [[modus]].        
 
 ## example
 <pre>
