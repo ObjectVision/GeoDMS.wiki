@@ -40,7 +40,6 @@ container line2grid
 
    attribute&lt;dyna_point&gt; dyna_point_rel (griddomain_100) := invert(dyna_point/griddomain_100_rel);
    attribute&lt;bool&gt;       is_road        (griddomain_100) := has_any(dyna_point/griddomain_100_rel);
-   attribute&lt;uint8&gt;      roadtype       (griddomain_100) 
-      := modus(dyna_point/wegtype, dyna_point/griddomain_100_rel);
+   attribute&lt;uint8&gt;      roadtype       (griddomain_100) := modus(dyna_point/roadtype, dyna_point/griddomain_100_rel);
 }
 </pre>
