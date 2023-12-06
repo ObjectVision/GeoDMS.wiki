@@ -46,13 +46,13 @@ and change nearly at the bottom:
 ```
 into:
 ```
-</PropertyDefn>
-      <GeomPropertyDefn>
-         <Name>begrenzing</Name>
-         <ElementPath>begrenzingPerceel</ElementPath>
-         <Type>Polygon</Type>
-      </GeomPropertyDefn>
-   </GMLFeatureClass>
+    </PropertyDefn>
+     <GeomPropertyDefn>
+      <Name>begrenzing</Name>
+      <ElementPath>begrenzingPerceel</ElementPath>
+      <Type>Polygon</Type>
+     </GeomPropertyDefn>
+  </GMLFeatureClass>
 </GMLFeatureClassList>
 ```
 
