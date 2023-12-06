@@ -4,13 +4,13 @@ This example is used to make a [[grid]] representation of an [[arc]], see the fi
 
 [[images/line2grid.png]]
 
-In this figure the red arc is presented in the grid domain, the dark cells are the cells through which the arc passes.
+In this figure the red arc is presented in the grid [[domain|domain unit]], the dark cells are the cells through which the arc passes.
 
 ## description
 
 A [[dyna_point]] function is used to split up the lines in a set of points. Use as distance [[argument]] of the dyna_point function half the grid size of the grid domain(or less) if you want all cells passed through by the arc in the grid representation.   
 
-An attribute of the arc domain, in this case roadtype, is made available for the segments and the dyna_point domain, in order to be used for the grid.
+An [[attribute]] of the arc domain, in this case roadtype, is made available for the segments and the dyna_point domain, in order to be used for the grid.
 
 In the resulting grid three attribute are configured:
 - _dyna_point_rel_: a [[relation]] for each grid cell towards the dyna_point domain.
