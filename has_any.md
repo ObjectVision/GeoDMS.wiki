@@ -6,7 +6,7 @@
 
 ## definition
 
-- has_any(a) is a boolean variant of the [[pcount]] function, resulting in the value **true if the number of entries** of a [[relation]] in the related [[domain unit]] **is more than zero and false if this number is zero**. The has_any(a) function can thus be defined as pcount(a) > 0.  
+has_any(a) is a boolean variant of the [[pcount]] function, resulting in the value **true if the number of entries** of a [[relation]] in the related [[domain unit]] **is more than zero and false if this number is zero**. The has_any(a) function can be defined as pcount(a) > 0.  
 
 ## definition
 Use the has_any in stead of the pcount function in cases where not the number of cases but only the fact that cases occur is relevant, as the has_any function uses less memory.  
