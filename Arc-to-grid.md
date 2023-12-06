@@ -16,7 +16,7 @@ container line2grid
 {
    unit&lt;uint32&gt; arc: StorageName = "%SourceDataDir/OSM/roads.shp", StorageType = "gdal.vect"
    {
-      attribute&lt;geometries/rdc> geometry (arc) ;
+      attribute&lt;geometries/rdc&gt; geometry (arc) ;
       attribute&lt;uint8&gt;       wegtype; 
    }
 
