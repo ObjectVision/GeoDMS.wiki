@@ -77,3 +77,32 @@ What are these?
 - [[potentialRaw64]]
 - [[potentialRawPacked]]
 - [[potentialSlow]]
+
+
+Base operators:
+- polygon
+- union_polygon
+- partitioned_union_polygon
+- split_polygon
+- split_union_polygon
+- split_partitioned_union_polygon
+
+suffixes: 2x
+''
+_filtered
+_inflated
+_deflated
+_i4HV
+_i4D
+_i8D
+_i16D
+_iXHV
+_iXD
+_d4HV
+_d4D
+_d8D
+_d16D
+_dXHV
+_dXD
+
+
