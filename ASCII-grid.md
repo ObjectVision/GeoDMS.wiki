@@ -1,3 +1,11 @@
+## NOT LONGER SUPPORTED
+
+From GeoDMS 15.0.0 the ASCII grid file format is no longer supported.
+
+We advise to convert your ASCII files to [[tiff]] files 
+
+## for versions before 15.0.0
+
 With the ASCII grid storage manager the GeoDMS can read data from and write data to the [ASCII grid](https://en.wikipedia.org/wiki/Esri_grid#ASCII) format. Especially for larger grids it is not an advised format as reading and writing ASCII data is slow (we advice to use the [[GeoTiff]] format).
 
 ## configuration
