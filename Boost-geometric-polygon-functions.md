@@ -1,8 +1,8 @@
 There are many polygon operators available in the GeoDMS. You might have seen some already. However, they can also be combined following a certain grammar. There are six base operators:
 
 - [[polygon]]
-- [[union_polygon]]
-- [[partitioned_union_polygon]]
+- [[union_polygon|union_polygon (dissolve)]]
+- [[partitioned_union_polygon|Partitioned_union_polygon (dissolve by attribute)]]
 - [[split_polygon]]
 - [[split_union_polygon]]
 - [[split_partitioned_union_polygon]]
