@@ -36,6 +36,18 @@ There are different ways of inflating polygons related to how angles are treated
 
 if there is only a 'union' in the operator, the result is parameter. If it contains split, it will create a new unit. If it contains a 'partitioned' it is an attribute within an existing domain.
 
+```
+parameter<rdc> union := union_polygon(Wegdeel/geometry[rdc_mm]);
+```
+
+```
+unit<uint32> split_union := split_union_polygon(Wegdeel/top10nl_wegdeel_vlak/geometry[rdc_mm]);
+```
+
+```
+unit<uint32> split_partitioned_union := split_partitioned_union_polygon(Wegdeel/geometry[rdc_mm], Wegdeel/province_rel);
+```
+
 # example
 
 ```
