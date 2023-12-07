@@ -32,6 +32,10 @@ Suffix meaning: _[a][X][y]
 
 There are different ways of inflating polygons related to how angles are treated, i.e., differences in how the angles are rounded off. X represents a user-defined degree of roundness, which can be 4, 8, 16 or X. The suffix 'd' or 'hv' is used for the diagonal (diamond-shaped) or horizontal-vertical (square-shaped) kernel. For these inflations, the [Minkowski sum method](https://www.boost.org/doc/libs/1_51_0/libs/polygon/doc/gtl_minkowski_tutorial.htm) is used.
 
+# implement in script
+
+if there is only a 'union' in the operator, the result is parameter. If it contains split, it will create a new unit. If it contains a 'partitioned' it is an attribute within an existing domain.
+
 # example
 
 ```
