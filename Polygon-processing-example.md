@@ -22,7 +22,6 @@ This script explores different [[polygon]] processing operations, using differen
 - [[points2sequence]]
 - [[Polygon inflated]]
 - [[Polygon deflated]]
-
 - [[overlay_polygon (intersect)]] - *domain unit with the intersecting part of each polygon*
 - [[split_polygon]] - *domain unit with all single polygons*
 - [[split_partitioned_union_polygon]] - *combination of [[split_polygon]] and [[partitioned_union_polygon|partitioned_union_polygon (dissolve by attribute)]]*
