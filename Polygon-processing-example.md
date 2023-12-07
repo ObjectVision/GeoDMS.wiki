@@ -92,12 +92,15 @@ suffixes: 2x
 _filtered
 _inflated
 _deflated
+
+polygon [[convolution]]
 _i4HV
 _i4D
 _i8D
 _i16D
 _iXHV
 _iXD
+
 _d4HV
 _d4D
 _d8D
@@ -105,13 +108,10 @@ _d16D
 _dXHV
 _dXD
 
-polygon_iXd(polygon_data_item, inflatesize)
-polygon_iXhv(polygon_data_item, inflatesize)
+Suffix meaning: _[a][X][y]
+a = i (inflate) or d (deflate)
+X = 4, 8 16, X (degree of rounding)
+y = kernel shape = D (diagonal, diamond-shaped) or HV (horizontal and vertical, square-shaped)
 
-These functions result in inflated versions of an original polygon_data_item.
-There are different ways of inflating polygons related to how angles are treated.
-Multiple functions are implemented, the figure shows 4 of these functions. See the differences in how the angles are rounded off.
-X represents a user defined degree of roundness, which can be 4, 8 or 16.
-The suffix 'd' or 'hv' is used for the kernel; diagonal (diamond shaped) or horizontal-vertical (square shaped).
-For these inflations the [Minkowski sum method](https://www.boost.org/doc/libs/1_51_0/libs/polygon/doc/gtl_minkowski_tutorial.htm) is used.
-The inflatesize [parameter](https://github.com/ObjectVision/GeoDMS/wiki/Parameter) indicates with how many units in the coordinate system used the original polygon is inflated.
+There are different ways of inflating polygons related to how angles are treated, i.e., differences in how the angles are rounded off. X represents a user-defined degree of roundness, which can be 4, 8, 16 or X. The suffix 'd' or 'hv' is used for the diagonal (diamond-shaped) or horizontal-vertical (square-shaped) kernel. For these inflations, the [Minkowski sum method](https://www.boost.org/doc/libs/1_51_0/libs/polygon/doc/gtl_minkowski_tutorial.htm) is used.
+
