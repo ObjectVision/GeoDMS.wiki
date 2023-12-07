@@ -20,6 +20,7 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[lower_bound]] - *the lowest X and Y values of the points in each polygon*
 - [[upper_bound]] - *the highest X and Y values of the points in each polygon*
 - [[center_bound]] - *the center X and Y values of the points in each polygon*
+- [[points2polygon]]
 - [[overlay_polygon (intersect)]] - *domain unit with the intersecting part of each polygon*
 - [[split_polygon]] - *domain unit with all single polygons*
 - [[split_partitioned_union_polygon]] - *combination of [[split_polygon]] and [[partitioned_union_polygon|partitioned_union_polygon (dissolve by attribute)]]*
