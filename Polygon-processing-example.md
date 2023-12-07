@@ -105,4 +105,13 @@ _d16D
 _dXHV
 _dXD
 
+polygon_iXd(polygon_data_item, inflatesize)
+polygon_iXhv(polygon_data_item, inflatesize)
 
+These functions result in inflated versions of an original polygon_data_item.
+There are different ways of inflating polygons related to how angles are treated.
+Multiple functions are implemented, the figure shows 4 of these functions. See the differences in how the angles are rounded off.
+X represents a user defined degree of roundness, which can be 4, 8 or 16.
+The suffix 'd' or 'hv' is used for the kernel; diagonal (diamond shaped) or horizontal-vertical (square shaped).
+For these inflations the [Minkowski sum method](https://www.boost.org/doc/libs/1_51_0/libs/polygon/doc/gtl_minkowski_tutorial.htm) is used.
+The inflatesize [parameter](https://github.com/ObjectVision/GeoDMS/wiki/Parameter) indicates with how many units in the coordinate system used the original polygon is inflated.
