@@ -88,27 +88,27 @@ Base operators:
 - split_partitioned_union_polygon
 
 suffixes: 2x
-''
-_filtered = filter results on area. filter parameter, e.g., 3[meter] keeps all polygons with an area larger than 3[meter].
-_inflated = inflate with parameter value, e.g., 3[meter] which place an edge 3[meter] perpendicular to the original. This could result in very thin, pointy corners. To counteract this, use the iXy or dXy variants.
-_deflated
-_i4HV = inflate with a 4-point square-shape
-_i4D = inflate with a 4-point diamond-shape
-_i8D
-_i16D
-_iXHV
-_iXD
-_d4HV
-_d4D
-_d8D
-_d16D
-_dXHV
-_dXD
+- 'no suffix'
+- _filtered = filter results on area. filter parameter, e.g., 3[meter] keeps all polygons with an area larger than 3[meter].
+- _inflated = inflate with parameter value, e.g., 3[meter] which place an edge 3[meter] perpendicular to the original. This could result in very thin, pointy corners. To counteract this, use the iXy or dXy variants.
+- _deflated
+- _i4HV = inflate with a 4-point square-shape
+- _i4D = inflate with a 4-point diamond-shape
+- _i8D
+- _i16D
+- _iXHV
+- _iXD
+- _d4HV
+- _d4D
+- _d8D
+- _d16D
+- _dXHV
+- _dXD
 
 Suffix meaning: _[a][X][y]
-a = i (inflate) or d (deflate)
-X = 4, 8 16, X (degree of rounding)
-y = kernel shape = D (diagonal, diamond-shaped) or HV (horizontal and vertical, square-shaped)
+- a = i (inflate) or d (deflate)
+- X = 4, 8 16, X (degree of rounding)
+- y = kernel shape = D (diagonal, diamond-shaped) or HV (horizontal and vertical, square-shaped)
 
 There are different ways of inflating polygons related to how angles are treated, i.e., differences in how the angles are rounded off. X represents a user-defined degree of roundness, which can be 4, 8, 16 or X. The suffix 'd' or 'hv' is used for the diagonal (diamond-shaped) or horizontal-vertical (square-shaped) kernel. For these inflations, the [Minkowski sum method](https://www.boost.org/doc/libs/1_51_0/libs/polygon/doc/gtl_minkowski_tutorial.htm) is used.
 
