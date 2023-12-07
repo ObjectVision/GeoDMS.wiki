@@ -89,18 +89,15 @@ Base operators:
 
 suffixes: 2x
 ''
-_filtered
-_inflated
+_filtered = filter results on area. filter parameter, e.g., 3[meter] keeps all polygons with an area larger than 3[meter].
+_inflated = inflate with parameter value, e.g., 3[meter] which place an edge 3[meter] perpendicular to the original. This could result in very thin, pointy corners. To counteract this, use the iXy or dXy variants.
 _deflated
-
-polygon [[convolution]]
-_i4HV
-_i4D
+_i4HV = inflate with a 4-point square-shape
+_i4D = inflate with a 4-point diamond-shape
 _i8D
 _i16D
 _iXHV
 _iXD
-
 _d4HV
 _d4D
 _d8D
