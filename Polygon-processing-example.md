@@ -39,8 +39,6 @@ Test:
 - [[bg_simplify_linestring]]
 - [[bg_simplify_multi_polygon]]
 - [[bg_simplify_polygon]]
-- [[greedy_alloc]]
-- [[greedy_alloc_16]]
 - [[outer_multi_polygon]]
 - [[outer_polygon]]
 - [[overlay]]
@@ -60,13 +58,6 @@ Test:
 - [[partitioned_union_polygon_inflated]]
 - [[points2polygon]]
 - [[polygon_filtered]]
-- [[potential]]
-- [[potentialIpps64]]
-- [[potentialPacked]]
-- [[potentialRaw64]]
-- [[potentialRawPacked]]
-- [[potentialSlow]]
-- [[pow]]
 - [[split_partitioned_union_polygon]]
 - [[split_partitioned_union_polygon_deflated]]
 - [[split_partitioned_union_polygon_filtered]]
@@ -77,7 +68,12 @@ Test:
 - [[union_polygon_filtered]]
 
 
-
-</body>
-
-</html>
+What are these?
+- [[greedy_alloc]]
+- [[greedy_alloc_16]]
+- [[potential]]
+- [[potentialIpps64]]
+- [[potentialPacked]]
+- [[potentialRaw64]]
+- [[potentialRawPacked]]
+- [[potentialSlow]]
