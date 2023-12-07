@@ -2,7 +2,7 @@
 
 From GeoDMS 15.0.0 the ASCII grid file format is no longer supported.
 
-We advise to convert your ASCII files to [[tiff]] files 
+We advise to convert your ASCII files to [[GeoTiff]] files 
 
 ## for versions before 15.0.0
 
