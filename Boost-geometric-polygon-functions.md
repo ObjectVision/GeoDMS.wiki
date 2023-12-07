@@ -31,3 +31,9 @@ Suffix meaning: _[a][X][y]
 - y = kernel shape = D (diagonal, diamond-shaped) or HV (horizontal and vertical, square-shaped)
 
 There are different ways of inflating polygons related to how angles are treated, i.e., differences in how the angles are rounded off. X represents a user-defined degree of roundness, which can be 4, 8, 16 or X. The suffix 'd' or 'hv' is used for the diagonal (diamond-shaped) or horizontal-vertical (square-shaped) kernel. For these inflations, the [Minkowski sum method](https://www.boost.org/doc/libs/1_51_0/libs/polygon/doc/gtl_minkowski_tutorial.htm) is used.
+
+# example
+
+```
+partitioned_union_polygon_d16D_i16D
+```
