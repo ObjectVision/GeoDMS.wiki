@@ -5,7 +5,7 @@ Network [[functions|Operators and functions]] are used to build and calculate wi
 
 <!-- -->
 
-- [[connect]] - *creates the nearest point on an arc/polygon data item from a point data item or finds the nearest point in a point data item from another point data item*
+- [[connect]] - *creates the nearest point on an arc/polygon data item from a point data item or finds the nearest point in a point data item from another point data item. Includes an optional maximum geographic search radius*
 - [[connect_eq]] - *creates the nearest point on an arc/polygon data item from a point data item if the values of two data items match*
 - [[connect_ne]] - *creates the nearest point on an arc/polygon data item from a point data item if the values of two data items do not match*
 - [[connect_neighbour]] - *a relation to the nearest point in the same point data item, not being the point itself*
