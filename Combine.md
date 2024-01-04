@@ -12,11 +12,11 @@ The number of elements of the new domain unit is the multiplication of the numbe
 
 ## description
 
-The combine function generates [[subitems|subitem]], named nr_SequenceNr, in the example *nr_1* for NHDomain and *nr_2* for YearDomain.
+The combine function generates [[subitems|subitem]], relations to the individual original domains. In the example *first_rel* for NHDomain and *second_rel* for YearDomain. N.B. when combining large domains, using these relations can explode memory usage. It is advised to prevent using those is those situations. It can therefore be useful to use the combine variant that doesn't create the subitems: [[combine_unit_uint8_16_32_64]].
 
 These [[data items|data item]] contain [[relations|relation]] to the original [[domain unit]] and can be used in a [[lookup]] function to relate [[attributes|attribute]] to the new [[domain unit]], see the example.
 
-Use the [[combine_data]] function to combine values of data items, resulting in a data item with the [[unit]] resulting from the combine function as  [[values unit]].
+Use the [[combine_data]] function to combine values of data items, resulting in a data item with the [[unit]] resulting from the combine-function as  [[values unit]].
 
 Use a [[combine_uint8_16_32_64]] function to configure a domain unit for another value type.
 
@@ -26,19 +26,20 @@ Use a [[combine_uint8_16_32_64]] function to configure a domain unit for another
 
 ## conditions
 
-The combine functions combines a maximum of six domain units. Use a combine in a combine if more domain units need to be combined.
+The combine-functions combine a maximum of six domain units. Use a combine in a combine if more domain units need to be combined.
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; NHCityYear := <B>combine(</B>NHCity, YearDomain<B>)</B>
+```
+unit<uint32> NHCityYear := combine(NHCity, YearDomain)
 { 
-   attribute&lt;string&gt; NHCity_name := NHCity/name[nr_1];
-   attribute&lt;string&gt; Year        := YearDomain/Year[nr_2];
+   attribute<string> NHCity_name := NHCity/name[first_rel];
+   attribute<string> Year        := YearDomain/Year[second_rel];
 }
-</pre>
+````
 
 ## see also
 
 - [[combine_uint8_16_32_64]]
 - [[combine_data]]
+- [[combine_unit_uint8_16_32_64]]
