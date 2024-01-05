@@ -30,7 +30,7 @@ t405 2 NetworkModel PBL indicator results test|Jip|https://github.com/ObjectVisi
 t410 NetworkModel EU indicator results test|Jip|https://github.com/ObjectVision/NetworkModel_EU; branch: RegressieTest
 t510 vesta indicator results test||TO BE DELETED
 t520 sawec tellingen results test||TO BE DELETED
-t530 Hestia jaarreeksenn results test||git repo: https://github.com/RuudvandenWijngaart/VestaDV GeoDmsFullTest_Hestia2024; file: Runs/hestiarun.dms; item: /t530_hestia2024/result_html
+t530 Hestia jaarreeksenn results test||git repo: https://github.com/RuudvandenWijngaart/VestaDV; branch: GeoDmsFullTest_Hestia2024; file: Runs/hestiarun.dms; item: /t530_hestia2024/result_html
 t611 lus demo 2023 results test|Jip|http://svn.objectvision.nl/public/geodms/prj/lus_demo
 t640 1 RSopen prepare base data|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; 
 t640 2 RSopen MakeVariantData|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen;
