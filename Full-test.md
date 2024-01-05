@@ -28,7 +28,7 @@ t301 BAG ResidentialType|Martin|https://github.com/ObjectVision/GeoDMS-Test
 t405 1 NetworkModel PBL prepare data|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest
 t405 2 NetworkModel PBL indicators|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest
 t410 NetworkModel EU indicators|Jip|https://github.com/ObjectVision/NetworkModel_EU; branch: RegressieTest
-t530 Hestia Zeewolde in 3 PG's||git repo: https://github.com/RuudvandenWijngaart/VestaDV<br>branch: GeoDmsFullTest_Hestia2024<br>file: Runs/hestiarun.dms<br>item: /t530_hestia2024/result_html
+t530 Hestia Zeewolde in 3 PG's||git repo: https://github.com/RuudvandenWijngaart/VestaDV<br>branch: GeoDmsFullTest_Hestia2024<br>file: Runs/hestiarun.dms<br>item: /t530_hestia2024/result_html<br>ConfigOption: %HestiaDataDir%=E:\sourceData\SD51<br>SourceData from https://pbl.sliksvn.com/vesta/SD51
 t611 lus demo 2023 results test|Jip|http://svn.objectvision.nl/public/geodms/prj/lus_demo
 t640 1 RSopen prepare base data|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; 
 t640 2 RSopen MakeVariantData|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen;
