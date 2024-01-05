@@ -26,34 +26,20 @@ t1742 command statistics|Martin|https://github.com/ObjectVision/GeoDMS-Test
 t200 grid Poly2Grid|Martin|https://github.com/ObjectVision/GeoDMS-Test
 t300 xml ReadParse|Martin|https://github.com/ObjectVision/GeoDMS-Test
 t301 BAG ResidentialType|Martin|https://github.com/ObjectVision/GeoDMS-Test
-t405 1 NetworkModel PBL prepare data
-t405 2 NetworkModel PBL indicator results test
-t410 NetworkModel EU indicator results test
-t510 vesta indicator results test
-t520 sawec tellingen results test
-t611 lus demo 2023 results test
-t640 1 RSopen prepare base data
-t640 2 RSopen MakeVariantData
-t640 3 RSopen indicator results test
-t710 2UP indicator results zonder CalCache
-t711 2UP indicator results met CalCache
-t810 ValLuisa Czech LU POP
-t910 cusa2 Africa test
+t405 1 NetworkModel PBL prepare data|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest
+t405 2 NetworkModel PBL indicator results test|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest
+t410 NetworkModel EU indicator results test|Jip|https://github.com/ObjectVision/NetworkModel_EU; branch: RegressieTest
+t510 vesta indicator results test||
+t520 sawec tellingen results test||
+t611 lus demo 2023 results test|Jip|http://svn.objectvision.nl/public/geodms/prj/lus_demo
+t640 1 RSopen prepare base data|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; 
+t640 2 RSopen MakeVariantData|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen;
+t640 3 RSopen indicator results test|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen;
+t710 2UP indicator results zonder CalCache||
+t711 2UP indicator results met CalCache||
+t810 ValLuisa Czech LU POP||
+t910 cusa2 Africa test||
 
-Projects:
 
-RSopen (Jip; https://github.com/ObjectVision/RSopen/tree/Regressietest)
-RSLight_ontwikkel3 (Jip) <--- eruit!
-Vesta (Maarten) <--- eruit?
-Sawec (Maarten) <--- eruit?
-LUS_demo (Jip; https://github.com/ObjectVision/LandUseModelling/tree/main)
-2UP (Martin)
-VALUISA (Martin)
-CUS2 Africa (Jip; )
-NetworkModel PBL (Jip; https://github.com/ObjectVision/NetworkModel_PBL/tree/RegressieTest)
-NetworkModel EU (Jip; https://github.com/ObjectVision/NetworkModel_EU/tree/RegressieTest)
-Overig:
 
-Operatortest (Martin)
-Nog toevoegen:
 
