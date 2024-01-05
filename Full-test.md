@@ -6,7 +6,7 @@ For each release a full test is performed, checking:
 - the performance of projects
 - the highest committed RAM memory charged
 
-A setup can already be made available on the [[releases]] page before the test results are ready, but then as pre-lease.   
+A setup can already be made available on the [[Releases]] page before the test results are ready, but then as pre-lease.   
 After the tests results are checked and published, the version may become the (latest) release. 
 
 # current tests
