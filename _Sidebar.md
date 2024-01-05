@@ -52,3 +52,4 @@
   * [[Miscellaneous|Miscellaneous functions]]
 - Annex
   * [[Gui scripting]]
+  * [[Full test]]
