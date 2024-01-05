@@ -30,6 +30,15 @@ t300 xml ReadParse
 t301 BAG ResidentialType
 
 t405 1 NetworkModel PBL prepare data
+
+t640 1 RSopen prepare base data
+t640 2 RSopen MakeVariantData
+t640 3 RSopen indicator results test
+t710 2UP indicator results zonder CalCache
+t711 2UP indicator results met CalCache
+t810 ValLuisa Czech LU POP
+t910 cusa2 Africa test
+
 Projects:
 
 RSopen (Jip; https://github.com/ObjectVision/RSopen/tree/Regressietest)
