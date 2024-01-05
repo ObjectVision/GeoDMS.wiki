@@ -30,6 +30,13 @@ t300 xml ReadParse
 t301 BAG ResidentialType
 
 t405 1 NetworkModel PBL prepare data
+t405 2 NetworkModel PBL indicator results test
+t410 NetworkModel EU indicator results test
+
+t510 vesta indicator results test
+t520 sawec tellingen results test
+
+t611 lus demo 2023 results test
 
 t640 1 RSopen prepare base data
 t640 2 RSopen MakeVariantData
