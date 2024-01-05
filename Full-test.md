@@ -37,7 +37,7 @@ t640 3 RSopen indicator results test|Jip|774b78d4, git repo: https://github.com/
 t710 2UP indicator results zonder CalCache||
 t711 2UP indicator results met CalCache||
 t810 ValLuisa Czech LU POP||
-t910 cusa2 Africa test||OVSRV5, based on JRC-GitBranch
+t910 cusa2 Africa test||Jip||OVSRV5, based on JRC-GitBranch
 
 
 
