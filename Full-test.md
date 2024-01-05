@@ -5,7 +5,7 @@ For each release a full test is performed, checking:
 - the highest committed RAM memory charged
 
 # Process
-A setup can already be made available on the  [Releases](https://github.com/ObjectVision/GeoDMS/releases "wikilink") page before the test results are ready, but then as pre-lease.   
+A setup can already be made available on the [Releases](https://github.com/ObjectVision/GeoDMS/releases "wikilink") page before the test results are ready, but then as pre-lease.   
 After the tests results are checked and published, the version may become the (latest) release. 
 
 # Current tests
