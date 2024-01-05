@@ -12,6 +12,7 @@ After the tests results are checked and published, the version may become the (l
 ## current tests
 
 Test|administrator|source
+:-- | :-- | :-- 
 T010 Operator test (multiple MT variants)|Martin|https://github.com/ObjectVision/GeoDMS-Test
 T050 Storage Write Shape Polygon Folder Compare|Martin|https://github.com/ObjectVision/GeoDMS-Test
 T060 Storage BAGSnapshot Utrecht GeoPackage Compare|Martin|https://github.com/ObjectVision/GeoDMS-Test
