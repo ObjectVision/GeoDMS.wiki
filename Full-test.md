@@ -1,15 +1,14 @@
-# Full test process
-
-# what is tested
+# What is tested
 For each release a full test is performed, checking:
 - if the results of projects are still the same/comparable
 - the performance of projects
 - the highest committed RAM memory charged
 
+* Process
 A setup can already be made available on the [[Releases]] page before the test results are ready, but then as pre-lease.   
 After the tests results are checked and published, the version may become the (latest) release. 
 
-# current tests
+# Current tests
 
 Test|administrator|source
 :-- | :-- | :-- 
