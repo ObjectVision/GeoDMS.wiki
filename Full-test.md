@@ -5,7 +5,7 @@ For each release a full test is performed, checking:
 - the highest committed RAM memory charged
 
 # Process
-A setup can already be made available on the [[Releases]] page before the test results are ready, but then as pre-lease.   
+A setup can already be made available on the [[releases]] page before the test results are ready, but then as pre-lease.   
 After the tests results are checked and published, the version may become the (latest) release. 
 
 # Current tests
@@ -33,9 +33,9 @@ t611 lus demo 2023 results test|Jip|http://svn.objectvision.nl/public/geodms/prj
 t640 1 RSopen prepare base data|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; 
 t640 2 RSopen MakeVariantData|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen;
 t640 3 RSopen indicator results test|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen;
-t710 2UP indicator results zonder CalCache||
-t711 2UP indicator results met CalCache||
-t810 ValLuisa Czech LU POP||
+t710 2UP indicator results zonder CalCache|Erik|
+t711 2UP indicator results met CalCache|Erik|
+t810 ValLuisa Czech LU POP|Erik|
 t910 cusa2 Africa test|Jip|OVSRV5, based on JRC-GitBranch
 
 
