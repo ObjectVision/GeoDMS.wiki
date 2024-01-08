@@ -46,8 +46,12 @@ Old situation giving numeric overflow issues:
 attribute<string> prev_name  := MakeDefined(name[id(.) -1b], 'StartingYear');
 ```
 
+With the new sub_or_null() operator:
+```
+attribute<string> prev_name  := MakeDefined(name[sub_or_null(id(.),1b)], 'StartingYear');
+```
 
-Preferred option:
+Preferred backwards compatible option:
 ```
 attribute<string> prev_name  := (id(.) >= 1b) ? name[id(.) - min_elem( id(.), 1b) ] : 'StartingYear';
 ```
