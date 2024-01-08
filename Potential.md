@@ -8,14 +8,16 @@
 
 potential(*grid_data_item*, *kernel*) results in a **[[convolution]]** of a *grid_data_item* and a *[[kernel]]*.
 
-For each cell in the *grid_data_item*, the values of the cell and it's neighbourhood cells are multiplied with the corresponding values in the kernel taking that cell as the focal point in the kernel. The resulting cell value is the **sum** of these multiplications.
+For each cell in the *grid_data_item*, the values of the cell and its neighbourhood cells are multiplied with the corresponding values in the kernel, taking that cell as the focal point in the kernel. The resulting cell value is the **sum** of these multiplications.
 
 The resulting [[value type]] is float32 or float64, based on the value type of the *grid_data_item*. The resulting [[domain unit]] is the domain unit of the *grid_data_item* [[attribute]].
 
-Because the potential function uses a [Fast Fourier Transformation](https://nl.wikipedia.org/wiki/Fast_Fourier_transform),
-[[calculating results is fast|expression]] even with large kernels.
+Because the potential function uses a [Fast Fourier Transformation](https://nl.wikipedia.org/wiki/Fast_Fourier_transform) (further denoted as FFT),
+[[calculating results is fast|expression]] even with large kernels. 
 
-In other GIS software this operation is also known as the [focal statistics](http://webhelp.esri.com/arcgisdesktop/9.3/index.cfm?TopicName=Focal%20Statistics), statistic type: SUM
+FFT can result in small oscillations. A smoothing step is applied to the result to set near-zero values to zero. Unless a raw-variant is selected.
+
+In other GIS software, this operation is also known as the [focal statistics](http://webhelp.esri.com/arcgisdesktop/9.3/index.cfm?TopicName=Focal%20Statistics), statistic type: SUM
 
 ## description
 
@@ -55,3 +57,10 @@ attribute&lt;float32&gt; potgrid (GridDomain) := <B>potential(</B>float32(so
 | **0.32** | **0.47** | **0.71** | **0.97** | **0.91** |
 
 *GridDomain, nr of rows = 5, nr of cols = 5*
+
+## see also
+- [[potentialIpps64]]: 32 internally converted to 64bits, to give a more precise result.
+- [[potentialRaw64]]: same as potentialIpps64, but without smoothing.
+- [[potentialSlow]]: implemented with 4 nested loops, without FFT (Fast Fourier Transformation).
+- [[potentialPacked]]: an implementation that skips the padding prior to calling IPPS (for experimental purposes only).
+- [[potentialRawPacked]]: same as potentialPacked, but without smoothing.
