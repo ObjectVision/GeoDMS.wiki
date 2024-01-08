@@ -38,3 +38,22 @@ Data items with Numeric, Point, or String [[value type]].
 ## see also
 
 -   [[sub]]
+
+## work-around with backward compatibility for numeric overflow issues after GeoDMS 14.1.0 
+
+Old situation giving numeric overflow issues:
+```
+attribute<string> prev_name  := MakeDefined(name[id(.) -1b], 'StartingYear');
+```
+
+
+Preferred option:
+```
+attribute<string> prev_name  := (id(.) >= 1b) ? name[id(.) - min_elem( id(.), 1b) ] : 'StartingYear';
+```
+
+Alternative, which looks more like the old one:
+```
+attribute<string> prev_name  := MakeDefined(name[ id(.) >= 1b ? id(.) - min_elem( id(.), 1b) : 0b  / 0b ], 'StartingYear');
+```
+
