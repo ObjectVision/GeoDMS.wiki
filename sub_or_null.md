@@ -54,6 +54,12 @@ attribute<string> prev_name  := (id(.) >= 1b) ? name[id(.) - min_elem( id(.), 1b
 
 Alternative, which looks more like the old one:
 ```
-attribute<string> prev_name  := MakeDefined(name[ id(.) >= 1b ? id(.) - min_elem( id(.), 1b) : 0b  / 0b ], 'StartingYear');
+attribute<string> prev_name  := MakeDefined(name[id(.) >= 1b 
+													? id(.) - min_elem(id(.), 1b) 
+													: 0b  / 0b
+												]
+											, 'StartingYear');
+		
+
 ```
 
