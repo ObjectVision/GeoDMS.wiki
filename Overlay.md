@@ -45,8 +45,8 @@ unit&lt;uint8&gt; OverlayRegios: nrofrows = 2
 }
 container OverlayGrids
 {
-  attribute&lt;uint8&gt; NoordZuid (GridDomain): StorageName = "%projdir%/data/overlayNZ.asc";
-  attribute&lt;uint8&gt; OostWest  (GridDomain): StorageName = "%projdir%/data/overlayOW.asc";
+  attribute&lt;uint8&gt; NoordZuid (GridDomain): StorageName = "%projdir%/data/overlayNZ.tif";
+  attribute&lt;uint8&gt; OostWest  (GridDomain): StorageName = "%projdir%/data/overlayOW.tif";
 }
 
 unit&lt;uint16&gt; NoordZuidOostWest := <B>overlay(</B>OverlayRegios/names, GridDomain, OverlayGrids<B>)</B>;
