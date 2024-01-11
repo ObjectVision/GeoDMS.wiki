@@ -1,6 +1,6 @@
 ## default
 
-By default the order and interpretation of the two point coordinates in the GeoDMS [[Geometric functions]] is Y and then X (row column). This originates from the fact that the GeoDMS was developed to calculate mainly with [[grid data]], in which the row is usually the major order and left index and column the minor order and right index.
+By default the order and interpretation of the two point coordinates in the GeoDMS [[Geometric functions]] is Y and then X (row column). This originates from the fact that the GeoDMS was developed to calculate mainly with [[grid data]], in which the row is usually the [major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) and left index and column the minor order and right index.
 
 ## setting
 
