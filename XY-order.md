@@ -75,3 +75,28 @@ unit&lt;spoint&gt; rdc_100m
    )
 ,  Descr = "rdCoords/100m van NW naar SE (3250 rows, 2700 cols)";
 </pre>
+
+**III** (adviced from GeoDMS 14.9.0):
+
+<pre>
+unit&lt;fpoint&gt; rdc_meter := Range(fpoint, point_xy(0, 300000, point_xy(280000, 625000));
+
+parameter&lt;rdc_meter&gt; TopLeftCoord := point_xy(float32(10000), float32(625000), rdc_meter);
+
+parameter&lt;int16&gt; nrofrows := int16(3250);
+parameter&lt;int16&gt; nrofcols := int16(2700);
+
+unit&lt;spoint&gt; rdc_100m
+ :=  range(
+       gridset(
+          rdc_meter
+         ,point_xy(float32(100), float32(-100), rdc_meter)
+         ,TopLeftCoord
+         ,spoint
+       )
+       ,point_xy(int16(0), int16(0))
+       ,point_xy(nrofcols, nrofrows)
+   )
+,  Descr = "rdCoords/100m van NW naar SE (3250 rows, 2700 cols)";
+</pre>
+
