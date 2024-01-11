@@ -79,7 +79,7 @@ unit&lt;spoint&gt; rdc_100m
 **III** (adviced from GeoDMS 14.9.0):
 
 <pre>
-unit&lt;fpoint&gt; rdc_meter := Range(fpoint, point_xy(0, 300000, point_xy(280000, 625000));
+unit&lt;fpoint&gt; rdc_meter := Range(fpoint, point_xy(0, 300000), point_xy(280000, 625000));
 
 parameter&lt;rdc_meter&gt; TopLeftCoord := point_xy(float32(10000), float32(625000), rdc_meter);
 
