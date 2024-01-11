@@ -1,22 +1,24 @@
 ## default
 
-By default the orientation of point items in the GeoDMS [[Geometric functions]] is Y, X (column/row). This originates from the fact that the GeoDMS was developed to calculate mainly with [[grid data]], in which the orientation is usually colum / row.
+By default the order and interpretation of the two point coordinates in the GeoDMS [[Geometric functions]] is Y and then X (row column). This originates from the fact that the GeoDMS was developed to calculate mainly with [[grid data]], in which the row is usually the major order and left index and column the minor order and right index.
 
 ## setting
 
-Later on, when the GeoDMS was used more and more for projects using also (and mainly) [[vector data]], a setting was introduced in the [[config.ini]] to set the orientation (Y,X) or (X,Y).
+Later on, when the GeoDMS was used more and more for projects using also (and mainly) [[vector data]], a setting was introduced in the [[config.ini]] to set the coordinate order to (X,Y) to overrule the default (Y, X) order.
 
-**YX** : For projects with mainly [[grid data]] we advice to keep the default orientation Y, X. No settings has to be added to the config.ini or the following setting can be added:
+**YX** : For projects with mainly [[grid data]] we did advice to keep the default orientation Y, X. No settings has to be added to the config.ini or the following setting can be added:
 
 <pre>
 ConfigPointColRow=0
 </pre>
 
-**XY** : For projects with mainly [[vector data]] we advice to overrule the order to X, Y by the following setting in the config.ini file:
+**XY** : For projects with mainly [[vector data]] we did advice to overrule the order to X, Y by the following setting in the config.ini file:
 
 <pre>
 ConfigPointColRow=1
 </pre>
+
+Starting from GeoDsm 14.9.0, the usage of the point function and point literal syntax is marked as depreciated as part of a step-by-step plan to phase out the usage of the (sometimes unexpected) configuration of the coordinate order with this setting. Instead we now advice to use the point_xy(first, second, optional coordinate unit) to specificly provide coordinates in tradisional gis order.
 
 ## examples
 
