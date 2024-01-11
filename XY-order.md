@@ -76,7 +76,7 @@ unit&lt;spoint&gt; rdc_100m
 ,  Descr = "rdCoords/100m van NW naar SE (3250 rows, 2700 cols)";
 </pre>
 
-**III** (adviced from GeoDMS 14.9.0):
+**III** (advised from GeoDMS 14.9.0):
 
 <pre>
 unit&lt;fpoint&gt; rdc_meter := Range(fpoint, point_xy(0, 300000), point_xy(280000, 625000));
