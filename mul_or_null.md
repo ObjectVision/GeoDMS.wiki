@@ -1,4 +1,4 @@
-*[[Arithmetic functions]] sub_or_null*
+*[[Arithmetic functions]] mul_or_null*
 
 ## syntax
 
