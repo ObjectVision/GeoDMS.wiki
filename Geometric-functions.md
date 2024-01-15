@@ -3,6 +3,7 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 ## point
 
 - [[point|point function]] - *make a point attribute based on an X and Y attribute*
+- [[point_xy]]
 - [[point_isNearby]] - *compare if two points are (almost) the same location*
 - [[PointRow]] - *get the row numbers of a point attribute*
 - [[PointCol]] - *get the column numbers of a point attribute*
