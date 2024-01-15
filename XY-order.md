@@ -18,9 +18,9 @@ ConfigPointColRow=0
 ConfigPointColRow=1
 ```
 
-Starting from GeoDsm 14.9.0, the usage of the point function and point literal syntax is marked as depreciated as part of a step-by-step plan to phase out the usage of the (sometimes unexpected) configuration of the coordinate order with this setting. 
-* Starting from GeoDMS 14.9.0,  advice to use the point_xy(first, second, optional coordinate unit) to specifically provide coordinates in tradisional gis order. The usage of functions that depend on the ConfigPointColRow setting now results in a deprecation warning. For the PROJ functions, all coordinates are converted from dms-order to projection-specific order and, after conversion back, depending on the destination SRS.
-* We've planned to internally revert the (first=row, second=col) order to (first=x, second=y) order to guarantee that DMS-order == traditional-gis-order in GeoDms 15.0.0; we expect the Area function and boost::polygon clipping functions to be unaffected (as its implementation takes the definition of the DMS-order into account), but conversions to string, CSV output, and table-column representation will be affected.
+Starting from GeoDsm 14.9.0, the point function and point literal syntax are marked as depreciated as part of a step-by-step plan to phase out the use of the (sometimes unexpected) configuration of the coordinate order with this setting. 
+* Starting from GeoDMS 14.9.0, advice to use the point_xy(first, second, optional coordinate unit) to specifically provide coordinates in traditional GIS-order. Using functions that depend on the ConfigPointColRow setting now produces a deprecation warning. For the PROJ functions, all coordinates are converted from DMS-order to projection-specific order and, after conversion back, depending on the destination CRS.
+* We've planned to internally revert the (first=row, second=col) order to (first=x, second=y) order to guarantee that DMS-order == traditional-GIS-order in GeoDms 15.0.0; we expect the [[area]] function and boost::polygon clipping functions to be unaffected (as its implementation takes the definition of the DMS-order into account). Still, conversions to string, CSV output, and table-column representation will be affected.
 * in a later version, the old functions that depend on the ConfigPointColRow setting will become obsolete.
 
 ## examples
