@@ -103,6 +103,7 @@ Summations:
 - $D_i := \\sum\\limits_{j} w_j \\cdot t_{ij}$ 
 - $M_{ix} := \\sum\\limits_{j} M_{ij} = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1} = v_i \\cdot \\sum\\limits_{j} w_j \\cdot t_{ij} \\cdot D_i^{α-1} = v_i \\cdot D_i \\cdot D_i^{α-1} = v_i \\cdot\\ D_i^α$ = summation of decayed impedances from origin $i$.
 - $SumImp_i := \\sum\\limits_{j} d_{ij} \\cdot M_{ij}$ 
+- $SumLinkAttr_i := \\sum\\limits_{j} e_{ij} \\cdot M_{ij}$ with $e_{ij}$ an aggregation of $e_l$ over each route $i \\rightarrow j$
 - $C_j := \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{α-1}$
 - $M_{xj} := \\sum\\limits_{i} M_{ij} = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1} = w_j \\cdot C_j$ = summation of decayed impedances to destination $j$.
 - $LF_l := \\sum\\limits_{i,j: l \in (i \\rightarrow j)} M_{ij} = \\sum\\limits_{i,j: l \in (i \\rightarrow j)} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$ = link flow over link $l$.
