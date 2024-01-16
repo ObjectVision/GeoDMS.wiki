@@ -41,8 +41,8 @@ version 14.3.0
 
 ## example
 
-<pre>
-parameter&lt;float32&gt; param_null_f := <B>null_f</B>;
-</pre>
+```cpp
+parameter<float32> param_null_f := null_f;
+```
 
 result: param_null_f = null
