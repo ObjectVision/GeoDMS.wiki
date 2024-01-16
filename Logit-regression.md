@@ -19,7 +19,21 @@ probabilites $P(i→j)$.
 
 Thus $P(Y) = \\prod\\limits_{ij} {N_i ! \\times P(i \\to j)^{Y_{ij}} \\over Y_{ij}! }$ with $N_i := \\sum\\limits_{j} Y_{ij}$.
 
-Thus $L(Y) := log(P(Y)) = log \\prod\\limits_{ij} {N_i ! \\times P(i \\to j)^{Y_{ij}} \\over Y_{ij}! } \\\\ = C + \\sum\\limits_{ij} (Y_{ij} \\times log(P_{ij})) \\\\ = C + \\sum\\limits_{i} \\left\[{\\sum\\limits_{j}Y_{ij} \\times L(i \\to j)}\\right\] \\\\ = C + \\sum\\limits_{i} \\left\[{ \\sum\\limits_{j}Y_{ij} \\times \\left(v_{ij} - log \\sum\\limits_{j'}w_{ij'}\\right)}\\right\] \\\\ = C +\\sum\\limits_{i} \\left\[{ \\left( \\sum\\limits_{j}Y_{ij} \\times v_{ij} \\right) - N_i \\times log \\sum\\limits_{j}w_{ij}}\\right\]$ with $C = \\sum\\limits_{i} C_i$ and $C_i := \[log (N_i!) - \\sum\\limits_{j} log (Y_{ij}!)\]$, which is independent of $P_{ij}$ and $β_j$. Note that: $N_i = 1 ⟹ C_i = 0$
+Thus 
+$L(Y) := log(P(Y))$
+
+$= log \\prod\\limits_{ij} {N_i ! \\times P(i \\to j)^{Y_{ij}} \\over Y_{ij}! }$
+
+$= C + \\sum\\limits_{ij} (Y_{ij} \\times log(P_{ij}))$ 
+
+$= C + \\sum\\limits_{i} \\left\[{\\sum\\limits_{j}Y_{ij} \\times L(i \\to j)}\\right\]$
+
+$= C + \\sum\\limits_{i} \\left\[{ \\sum\\limits_{j}Y_{ij} \\times \\left(v_{ij} - log \\sum\\limits_{j'}w_{ij'}\\right)}\\right\]$
+
+$= C +\\sum\\limits_{i} \\left\[{ \\left( \\sum\\limits_{j}Y_{ij} \\times v_{ij} \\right) - N_i \\times log \\sum\\limits_{j}w_{ij}}\\right\]$ 
+
+with $C = \\sum\\limits_{i} C_i$ and $C_i := \[log (N_i!) - \\sum\\limits_{j} log (Y_{ij}!)\]$, which is independent of $P_{ij}$ and $β_j$. 
+Note that: $N_i = 1 ⟹ C_i = 0$
 
 # specification
 
