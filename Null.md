@@ -5,23 +5,23 @@ The keyword Null is used in the GeoDMS to indicate [missing data](https://en.wik
 The constant: null_<I>suffix</I> can be used in expressions, it is important to use the version with the correct [[value type]], see the following table:
 
 | <sup>**Value type**</sup> | <sup>**Name**</sup> |
-| :--            | :--      |
-| <sup>[[uint8]]</sup> | <sup>null_b</sup> |
-| <sup>[[uint16]]</sup>|<sup>null_w</sup> |
-|<sup>[[uint32]]</sup> |<sup>null_u</sup>|
-|<sup>[[uint64]]</sup> |<sup>null_u64</sup>|
-|<sup>[[int8]]</sup> |<sup>null_c</sup>|
-|<sup>[[int16]]</sup> |<sup>null_s</sup>|
-|<sup>[[int32]]</sup> |<sup>null_i</sup>|
-|<sup>[[int64]]</sup> |<sup>null_i64</sup>|
-|<sup>[[float32]]</sup> |<sup>null_f</sup>|
-|<sup>[[float64]]</sup>| <sup>null_d</sup>|
-|<sup>[[spoint]]</sup> |<sup>null_sp</sup>|
-|<sup>[[wpoint]]</sup> |<sup>null_wp</sup>|
-|<sup>[[ipoint]]</sup> |<sup>null_ip</sup>|
-|<sup>[[upoint]]</sup> |<sup>null_up</sup>|
-|<sup>[[fpoint]]</sup>| <sup>null_fp</sup>|
-|<sup>[[dpoint]]</sup>| <sup>null_dp</sup>|
+| :--                       | :--                 |
+| <sup>[[uint8]]</sup>      | <sup>null_b</sup>   |
+| <sup>[[uint16]]</sup>     | <sup>null_w</sup>   |
+|<sup>[[uint32]]</sup>      | <sup>null_u</sup>   |
+|<sup>[[uint64]]</sup>      | <sup>null_u64</sup> |
+|<sup>[[int8]]</sup>        | <sup>null_c</sup>   |
+|<sup>[[int16]]</sup>       | <sup>null_s</sup>   |
+|<sup>[[int32]]</sup>       | <sup>null_i</sup>   |
+|<sup>[[int64]]</sup>       | <sup>null_i64</sup> |
+|<sup>[[float32]]</sup>     | <sup>null_f</sup>   |
+|<sup>[[float64]]</sup>     | <sup>null_d</sup>   |
+|<sup>[[spoint]]</sup>      | <sup>null_sp</sup>  |
+|<sup>[[wpoint]]</sup>      | <sup>null_wp</sup>  |
+|<sup>[[ipoint]]</sup>      | <sup>null_ip</sup>  | 
+|<sup>[[upoint]]</sup>      | <sup>null_up</sup>  |
+|<sup>[[fpoint]]</sup>      | <sup>null_fp</sup>  |
+|<sup>[[dpoint]]</sup>      | <sup>null_dp</sup>  |
 
 ## syntax
 
