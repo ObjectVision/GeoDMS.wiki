@@ -80,7 +80,7 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
 
 This describes the theory of a free or origin-constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus $β_j = 1.0$; no constraint on the destination side).
 
-- $M_{ij} = (v_i \\cdot w_j \\cdot t_{ij}) / D_i^{α-1}$
+- $M_{ij} = v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$
 
 in which:
 
@@ -96,8 +96,8 @@ in which:
 Summations:
 
 - $D_i = \\sum\\limits_{j} w_j \\cdot t_{ij}$ 
-- $M_{ix} = v_i \\cdot\\ D_i^α = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$ = summation of decayed impedances from origin $i$.
-- $C_j = \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{(α-1)}$
+- $M_{ix} = \\sum\\limits_{j} M_{ij} = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1} = v_i \\cdot \\sum\\limits_{j} w_j \\cdot t_{ij} \\cdot D_i^{α-1} = v_i \\cdot D_i \\cdot D_i^{α-1} = v_i \\cdot\\ D_i^α = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$ = summation of decayed impedances from origin $i$.
+- $C_j = \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{α-1}$
 - $M_{xj} = w_j \\cdot C_j$ = summation of decayed impedances to destination $j$.
 - $LF_l = \\sum\\limits_{l \\in i \\rightarrow j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$ = link flow over link $l$.
 
