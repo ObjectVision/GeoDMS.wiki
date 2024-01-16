@@ -17,13 +17,28 @@ It can be:
 
 The optional **startPoint(Node_rel,impedance,OrgZone_rel):max_imp** specifies a set of origin zones.
 
+<details><summary>options1:</summary>
+
+- test
+
+- test2
+
+</details>
+
 <details><summary>options:</summary>
 
+- test
+
 - the **Node_rel**, optional for **impedance_matrix_od**, indicates the presence of an additional argument: <B>startPoint → Node</B>, a Node attribute of startPoint in order to select a subset of nodes as startPoints. Required for the **impedance_table** function. Default: when omitted with the **impedance_matrix** function, all Nodes are considered as startPoints and **startPoint** := **Node**.
+
 - the optional **impedance** indicates the presence of an additional argument: <B>startPoint → Impedance</B>, as departure impedance attribute of startPoint, useful mainly when origin zones contain multiple startPoints with specific departure impedances. Default value when omitted: zero.
+
 - the **OrgZone_rel**, optional for **impedance_matrix** and not allowed for **impedance_table**, indicates the presence of an additional argument: startPoint → OrgZone, an origin zone attribute of startPoint, in order to define multiple startPoints per origin zone. The default for the **impedance_matrix** function when omitted: all startPoints are considered as separate origin zones. This option is not allowed with the **impedance_table**, where all startPoints are assumed to belong to the same origin zone.
+
 - the optional **max_imp**, indicates the production of a [[subitem]] <B>OrgZone → Imp</B>, an Imp attribute of OrgZone, named **MaxImp** that contains the maximum impedance for each OrgZone for all connected DstZones. This is especially useful in combination with the **limit(OrgZone_max_mass,DstZone_mass)** option with which one can produce the distance to the n-th unit of a DstZone specific quantity. When all Nodes are considered as separate OrgZones, one can specify **startPoints:max_imp**. This option is available in GeoDMS 7.168 and later versions.
+
 - when no additional arguments are indicated, this section should be omitted; **startPoint()** is a non-allowed syntax.
+
 - when no startPoints are specified (not allowed with **impedance_matrix_s**), all Nodes are considered as separate origin zones. 
 
 </details>
