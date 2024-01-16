@@ -1,10 +1,10 @@
-If one assumes that the probability *P*(*i*→*j*) that actor *i* = 1..*n* chooses alternative *j* = 1..*k* is proportional (within the set of alternative choices) to the exponent of a linear combination of *p* = 1..\#*p* data values *X*<sub>*i**j**p*</sub> related to i and j, one arrives at the logit model, or more formally:
+If one assumes that the probability is $P(i→j)$ so that actor $i = 1..n$ chooses alternative $j = 1..k$ is proportional (within the set of alternative choices) to the exponent of a linear combination of $p = 1..p$ data values $X_{ijp}$ related to $i$ and $j$, one arrives at the logit model, or more formally:
 
-Assume $$ \\begin{align} P(i \\to j) &\\sim w_{ij} \\\\ w_{ij} &:=exp(v_{ij}) \\\\ v_{ij} &:= \\sum\\limits_{p} \\beta_p X_{ijp} \\end{align} $$
+Assume $P(i \\to j) \\sim w_{ij} \\\\ w_{ij} :=exp(v_{ij}) \\\\ v_{ij} := \\sum\\limits_{p} \\beta_p X_{ijp} $
 
-Thus *L*(*i*→*j*) := *l**o**g*(*P*(*i*→*j*)) ∼ *v*<sub>*i**j*</sub>.
+Thus $L(i→j) := log(P(i→j)) ∼ v_{ij}$.
 
-Consequently, *w*<sub>*i**j*</sub> \> 0 and $P(i \\to j) := { w_{ij} \\over \\sum\\limits_{j'}w_{ij'}}$, since $\\sum\\limits_{j}P_{ij}$ must be 1.
+Consequently, $w_{ij} \> 0$ and $P(i \\to j) := { w_{ij} \\over \\sum\\limits_{j'}w_{ij'}}$, since $\\sum\\limits_{j}P_{ij}$ must be $1$.
 
 Note that:
 
