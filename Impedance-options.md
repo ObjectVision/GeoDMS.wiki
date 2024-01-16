@@ -104,6 +104,7 @@ Summations:
 </details>
 
 <details><summary>options:</summary>
+
 - impedance within the interaction is alt_imp if defined. The first impedance is used for route decisions, while the alt impedance will be used to aggregate the interaction calculations. 
 - the optional **OrgZone_min** indicates an additional argument: **OrgZone → Impedance2**, which can also be a single value ([[void]]), indicating a minimum (alternative) impedance to be used for each destination to avoid infinite auto interaction potential for each origin. The default value is 0.
 - the optional **DstZone_min** indicates an additional argument: **DstZone → Impedance2**, which can also be a single value, indicating a minimum (alternative) impedance to be used for each origin to a void infinite auto interaction potential for each destination. The default value is 0.
