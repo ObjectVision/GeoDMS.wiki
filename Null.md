@@ -4,7 +4,7 @@ The keyword Null is used in the GeoDMS to indicate [missing data](https://en.wik
 
 The constant: null_<I>suffix</I> can be used in expressions, it is important to use the version with the correct [[value type]], see the following table:
 
-| <sup>**Value type**</sup> | <sup>**Name**</sup> |
+| <sup>Value type</sup> | <sup>Name</sup> |
 | :--                       | :--                 |
 | <sup>[[uint8]]</sup>      | <sup>null_b</sup>   |
 | <sup>[[uint16]]</sup>     | <sup>null_w</sup>   |
