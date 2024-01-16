@@ -17,19 +17,7 @@ It can be:
 
 The optional **startPoint(Node_rel,impedance,OrgZone_rel):max_imp** specifies a set of origin zones.
 
-<details><summary>options1:</summary>
-
-<ul>
-  <li>Coffee</li>
-  <li>Tea</li>
-  <li>Milk</li>
-</ul>
-
-</details>
-
 <details><summary>options:</summary>
-
-- test
 
 - the **Node_rel**, optional for **impedance_matrix_od**, indicates the presence of an additional argument: <B>startPoint → Node</B>, a Node attribute of startPoint in order to select a subset of nodes as startPoints. Required for the **impedance_table** function. Default: when omitted with the **impedance_matrix** function, all Nodes are considered as startPoints and **startPoint** := **Node**.
 
