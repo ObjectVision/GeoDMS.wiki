@@ -8,19 +8,18 @@ Consequently, $w_{ij} \> 0$ and $P(i \\to j) := { w_{ij} \\over \\sum\\limit
 
 Note that:
 
--   *v*<sub>*i**j*</sub> is a linear combination of *X*<sub>*i**j**p*</sub> with weights *β*<sub>*p*</sub> as logit model parameters.
--   the odds ratio $P(i \\to j) \\over  P(i \\to j')$ of choice *j* against alternative *j*′ is equal to ${w_{ij} \\over w_{ij'}} = exp( v_{ij} - v_{ij'} ) = exp \\sum\\limits_{p} \\beta_p \\left( X_{ijp}- X_{ij'p} \\right)$
--   this formulation does not require a separate beta index (aka parameter space dimension) per alternative choice j for each exogenous variable.
+-   $v_{ij}$ is a linear combination of $X_{ijp}$ with weights $β_p$ as logit model parameters.
+-   the odds ratio $P(i \\to j) \\over  P(i \\to j')$ of choice $j$ against alternative $j′$ is equal to ${w_{ij} \\over w_{ij'}} = exp( v_{ij} - v_{ij'} ) = exp \\sum\\limits_{p} \\beta_p \\left( X_{ijp}- X_{ij'p} \\right)$
+-   this formulation does not require a separate beta index (aka parameter space dimension) per alternative choice $j$ for each exogenous variable.
 
 # observed data
 
-Observed choices *Y*<sub>*i**j*</sub> are assumed to be drawn from a [repreated Bernoulli experiment](http://en.wikipedia.org/wiki/Bernoulli_trial) with
-probabilites *P*(*i*→*j*).
+Observed choices $Y_{ij}$ are assumed to be drawn from a [repreated Bernoulli experiment](http://en.wikipedia.org/wiki/Bernoulli_trial) with
+probabilites $P(i→j)$.
 
-Thus
-$P(Y) = \\prod\\limits_{ij} {N_i ! \\times P(i \\to j)^{Y_{ij}} \\over Y_{ij}! }$ with $N_i := \\sum\\limits_{j} Y_{ij}$.
+Thus $P(Y) = \\prod\\limits_{ij} {N_i ! \\times P(i \\to j)^{Y_{ij}} \\over Y_{ij}! }$ with $N_i := \\sum\\limits_{j} Y_{ij}$.
 
-Thus *L*(*Y*) := *l**o**g*(*P*(*Y*)) $$\\begin{align} &= log \\prod\\limits_{ij} {N_i ! \\times P(i \\to j)^{Y_{ij}} \\over Y_{ij}! } \\\\ &= C + \\sum\\limits_{ij} (Y_{ij} \\times log(P_{ij})) \\\\ &= C + \\sum\\limits_{i} \\left\[{\\sum\\limits_{j}Y_{ij} \\times L(i \\to j)}\\right\] \\\\ &= C + \\sum\\limits_{i} \\left\[{ \\sum\\limits_{j}Y_{ij} \\times \\left(v_{ij} - log \\sum\\limits_{j'}w_{ij'}\\right)}\\right\] \\\\ &= C +\\sum\\limits_{i} \\left\[{ \\left( \\sum\\limits_{j}Y_{ij} \\times v_{ij} \\right) - N_i \\times log \\sum\\limits_{j}w_{ij}}\\right\] \\end{align} $$ with $C = \\sum\\limits_{i} C_i$ and $C_i := \[log (N_i!) - \\sum\\limits_{j} log (Y_{ij}!)\]$, which is independent of *P*<sub>*i**j*</sub> and *β*<sub>*j*</sub>. Note that: *N*<sub>*i*</sub> = 1 ⟹ *C*<sub>*i*</sub> = 0
+Thus $L(Y) := log(P(Y)) = log \\prod\\limits_{ij} {N_i ! \\times P(i \\to j)^{Y_{ij}} \\over Y_{ij}! } \\\\ = C + \\sum\\limits_{ij} (Y_{ij} \\times log(P_{ij})) \\\\ = C + \\sum\\limits_{i} \\left\[{\\sum\\limits_{j}Y_{ij} \\times L(i \\to j)}\\right\] \\\\ = C + \\sum\\limits_{i} \\left\[{ \\sum\\limits_{j}Y_{ij} \\times \\left(v_{ij} - log \\sum\\limits_{j'}w_{ij'}\\right)}\\right\] \\\\ = C +\\sum\\limits_{i} \\left\[{ \\left( \\sum\\limits_{j}Y_{ij} \\times v_{ij} \\right) - N_i \\times log \\sum\\limits_{j}w_{ij}}\\right\]$ with $C = \\sum\\limits_{i} C_i$ and $C_i := \[log (N_i!) - \\sum\\limits_{j} log (Y_{ij}!)\]$, which is independent of $P_{ij}$ and $β_j$. Note that: $N_i = 1 ⟹ C_i = 0$
 
 # specification
 
