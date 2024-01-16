@@ -79,7 +79,7 @@ The optional **alternative(link_imp):alt_imp** specifies that an alternative lin
 
 ## interaction
 
-The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit(alpha,beta,gamma),OrgZone_alpha): D_i,M_ix,C_j,M_xj,Link_flow** indicates the application of a free or origin constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus *β*<sub>*j*</sub> = 1.0; no constraint on the destination side). Based on [De Vries, Nijkamp & Rietveld (2000)](https://econpapers.repec.org/scripts/redir.pf?u=https%3A%2F%2Fpapers.tinbergen.nl%2F00062.pdf;h=repec:tin:wpaper:20000062).
+The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit(alpha,beta,gamma),OrgZone_alpha):NrDstZones,D_i,M_ix,SumImp,C_j,M_xj,Link_flow** indicates the application of a free or origin constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus *β*<sub>*j*</sub> = 1.0; no constraint on the destination side). Based on [De Vries, Nijkamp & Rietveld (2000)](https://econpapers.repec.org/scripts/redir.pf?u=https%3A%2F%2Fpapers.tinbergen.nl%2F00062.pdf;h=repec:tin:wpaper:20000062).
 
 <details><summary>theory:</summary>
 
@@ -100,8 +100,10 @@ in which:
 
 Summations:
 
+- $NrDstZones := $ the number of destination zones reachable from each origin zone i.
 - $D_i := \\sum\\limits_{j} w_j \\cdot t_{ij}$ 
 - $M_{ix} := \\sum\\limits_{j} M_{ij} = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1} = v_i \\cdot \\sum\\limits_{j} w_j \\cdot t_{ij} \\cdot D_i^{α-1} = v_i \\cdot D_i \\cdot D_i^{α-1} = v_i \\cdot\\ D_i^α$ = summation of decayed impedances from origin $i$.
+- $SumImp := \\sum\\limits_{j} d_ij \\cdot M_{ij}$ 
 - $C_j := \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{α-1}$
 - $M_{xj} := \\sum\\limits_{i} M_{ij} = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1} = w_j \\cdot C_j$ = summation of decayed impedances to destination $j$.
 - $LF_l := \\sum\\limits_{i,j: l \in (i \\rightarrow j)} M_{ij} = \\sum\\limits_{i,j: l \in (i \\rightarrow j)} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$ = link flow over link $l$.
