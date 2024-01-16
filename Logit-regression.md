@@ -23,17 +23,17 @@ Thus $L(Y) := log(P(Y)) = log \\prod\\limits_{ij} {N_i ! \\times P(i \\to j)
 
 # specification
 
-The presented form *v*<sub>*i**j*</sub> := *β*<sub>*p*</sub> \* *X*<sub>*i**j*</sub><sup>*p*</sup> (using [Einstein Notation](http://en.wikipedia.org/wiki/Einstein_notation) from here) is more generic than known implementations of logistic regression (such as in SPSS and R), where *X*<sub>*i*</sub><sup>*q*</sup>, a set of *q* = 1..\#*q* data values given for each *i* (*X*<sub>*i*</sub><sup>0</sup> is set t 1 to represent the incident for each j) and (*k*−1) \* (\#*q*+1) parameters are to be estimated, thus *v*<sub>*i**j*</sub> := *β*<sub>*j**q*</sub> \* *X*<sub>*i*</sub><sup>*q*</sup> for *j* = 2..*k* which requires a different beta for each alternative choice and data set, causing unnecessary large parameter space.
+The presented form $v_{ij} := β_p \\times X_{ij}^p$ (using [Einstein Notation](http://en.wikipedia.org/wiki/Einstein_notation) from here) is more generic than known implementations of logistic regression (such as in SPSS and R), where $X_i^q$, a set of $q = 1..q$ data values given for each $i$ ($X_i^0)$ is set to $1$ to represent the incident for each $j$) and $(k−1) \\times (q+1)$ parameters are to be estimated, thus $v_{ij} := β_{jq} \\times X_i^q$ for $j = 2..k$ which requires a different beta for each alternative choice and data set, causing unnecessary large parameter space.
 
 The latter specification can be reduced to the more generic form by:
 
--   assigning a unique p to each jq combination, represented by *A*<sub>*j**q*</sub><sup>*p*</sup>.
--   defining *X*<sub>*i**j*</sub><sup>*p*</sup> := *A*<sub>*j**q*</sub><sup>*p*</sup> \* *X*<sub>*i*</sub><sup>*q*</sup> for *j* = 2..*k*, thus creating redundant and zero data values.
+-   assigning a unique $p$ to each $jq$ combination, represented by $A_{jq}^p$.
+-   defining $X_{ij}^p := A_{jq}^p \\times X_i^q$ for $j = 2..k$, thus creating redundant and zero data values.
 
-However, a generical model cannot be reduced to a specification with different *β*'s for each alternative choice unless the latter parameter space can be restricted to contain no more dimensions than a generic form. With large n and k, the set of data values X_{ijk} can be huge. To mitigate the data size, the following tricks can be applied:
+However, a generical model cannot be reduced to a specification with different $β$'s for each alternative choice unless the latter parameter space can be restricted to contain no more dimensions than a generic form. With large $n$ and $k$, the data values $X_{ijk}$ can be huge. To mitigate the data size, the following tricks can be applied:
 
--   limit the set of combinations of *i* and *j* to the most probable or near *j*'s for each *i* and/or cluster the other *j*'s.
--   use only a sample from the set of possible *i*'s.
+-   limit the set of combinations of $i$ and $j$ to the most probable or near $j$'s for each $i$ and/or cluster the other $j$'s.
+-   use only a sample from the set of possible $i$'s.
 -   support specific forms of data:
 
 | \#  | form                                                                               | reduction                                                                                               | description                                             |
