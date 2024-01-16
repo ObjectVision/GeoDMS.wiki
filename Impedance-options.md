@@ -105,27 +105,27 @@ Summations:
 
 <details><summary>options:</summary>
 
-- Note that if alt_imp is defined. The impedance within the interaction is the alt_imp. The first impedance is used for route decisions, while the alt impedance will be used to aggregate the interaction calculations. 
-- the optional $OrgZone_min$ indicates an additional argument: $OrgZone → Impedance2$, which can also be a single value ([[void]]), indicating a minimum (alternative) impedance to be used for each destination to avoid infinite auto interaction potential for each origin. The default value is 0.
-- the optional $DstZone_min$ indicates an additional argument: $DstZone → Impedance2$, which can also be a single value, indicating a minimum (alternative) impedance to be used for each origin to a void infinite auto interaction potential for each destination. The default value is 0.
+- Note that if alt_imp is defined. The impedance within the interaction is the **alt_imp**. The first impedance is used for route decisions, while the alt impedance will be used to aggregate the interaction calculations. 
+- the optional **OrgZone_min** indicates an additional argument: $OrgZone → Impedance2$, which can also be a single value ([[void]]), indicating a minimum (alternative) impedance to be used for each destination to avoid infinite auto interaction potential for each origin. The default value is 0.
+- the optional **DstZone_min** indicates an additional argument: $DstZone → Impedance2$, which can also be a single value, indicating a minimum (alternative) impedance to be used for each origin to a void infinite auto interaction potential for each destination. The default value is 0.
 - From this we define the distance measure to be $d_{ij} := max(impedance_{ij}, OrgZone min_i, DstZone min_j)$.
-- the obligatory $v_i$ indicates an additional argument: $OrgZone → Mass$, which can also be a single value, indicating a trip generation weight per origin, aka $v_i$. The value type should match the value type of the impedance.
-- the obligatory $w_j$ indicates an additional argument: $DstZone → Mass$, which can also be a single value, indicating a trip distribution weight per destination, aka $w_j$. The value type should match the value type of the impedance.
-- the optional $dist_decay$ indicates an additional argument $gamma$ : Float64 that indicates the rate of distance decay. The used interaction potential $t_{ij}$ is calculated as $t_{ij} := d_{ij}^{−gamma}$.
+- the obligatory **v_i** indicates an additional argument: $OrgZone → Mass$, which can also be a single value, indicating a trip generation weight per origin, aka $v_i$. The value type should match the value type of the impedance.
+- the obligatory **w_j** indicates an additional argument: $DstZone → Mass$, which can also be a single value, indicating a trip distribution weight per destination, aka $w_j$. The value type should match the value type of the impedance.
+- the optional **dist_decay** indicates an additional argument $gamma$ : Float64 that indicates the rate of distance decay. The used interaction potential $t_{ij}$ is calculated as $t_{ij} := d_{ij}^{−gamma}$.
     - $gamma = 1.0$ thus indicates $t_{ij} = 1/d_{ij}$
     - If no route exists from *i* to *j* (which can be visible in the results when no filtering was applied),  $t_{ij}$ is set to 0.
     - $gamma = 0.0$ indicates $t_{ij} = 1$, even when $d_{ij} ≤ 0$, except when no route exists. 
     - $gamma = − 1.0$ indicates $t_{ij} = d_{ij}$
     - when $d_{ij} ≤ 0$ and gamma ≠ 0.0, $t_{ij}$ is set to zero to avoid incorporating infinite potentials when no minimum impedances nor departure or arrival impedances were specified. Auto-interaction is then excluded but included when gamma = 0.0.
 
-- the optional $dist_logit(alpha,beta,gamma)$ indicates three additional arguments that can be used to alternatively define $t_{ij}$ as a log-logistic distance decay function of $d_{ij}$:
+- the optional **dist_logit(alpha,beta,gamma)** indicates three additional arguments that can be used to alternatively define $t_{ij}$ as a log-logistic distance decay function of $d_{ij}$:
 
   - $t_{ij} := (1+exp(alpha+beta⋅ln(d_{ij})+gamma⋅d_{ij}))^{−1} = (1+exp(alpha)⋅d_{ij}^{beta}⋅exp(d_{ij})^{gamma})^{−1}$
   - The value type of all parameters should be float64.
   - note that either $dist_decay$ or $dist_logit(alpha,beta,gamma)$ must be specified in an interaction section.
   - note that we name the parameters in Latin characters instead of Greek characters. Since this alternative definition of $t_{ij}$ uses the same parameter names as in the other interaction definitions. So, to avoid confusion, we use the Latin characters for the distance decay parameters.
 
-- the optional $OrgZone_alpha$ indicates an additional argument: $OrgZone −> Float64$, which can also be a single value, indicating the elasticity of the origin's supply for the number of demand alternatives. $α = 1.0$ indicates an elastic model; $α = 0.0$ indicates a push model with fixed supply $v_i$ per origin. The default value is 0.
+- the optional **OrgZone_alpha** indicates an additional argument: $OrgZone −> Float64$, which can also be a single value, indicating the elasticity of the origin's supply for the number of demand alternatives. $α = 1.0$ indicates an elastic model; $α = 0.0$ indicates a push model with fixed supply $v_i$ per origin. The default value is 0.
 
 Calculated products (at least one should be specified):
 
