@@ -62,21 +62,18 @@ However, a generical model cannot be reduced to a specification with different $
 
 # regression
 
-The *β*<sub>*p*</sub>'s are found by maximizing the likelihood *L*(*Y*\|*β*) which is equivalent to finding the maximum of $\\sum\\limits_{i} \\left\[{ \\sum\\limits_{j}Y_{ij} \\times v_{ij} - N_i \\times log \\sum\\limits_{j}w_{ij}}\\right\]$
+The $β_p$'s are found by maximizing the likelihood $L(Y \| β)$ which is equivalent to finding the maximum of $\\sum\\limits_{i} \\left\[{ \\sum\\limits_{j}Y_{ij} \\times v_{ij} - N_i \\times log \\sum\\limits_{j}w_{ij}}\\right\]$
 
-First order conditions, for each *p*: $0 = { \\partial L \\over \\partial\\beta_p } =  \\sum\\limits_{i} \\left\[{ \\sum\\limits_{j}Y_{ij} \\times { \\partial v_{ij} \\over \\partial \\beta_p } - N_i \\times { \\partial log \\sum\\limits_{j}w_{ij} \\over \\partial \\beta_p }} \\right\]$
+First order conditions, for each $p$: $0 = { \\partial L \\over \\partial\\beta_p } =  \\sum\\limits_{i} \\left\[{ \\sum\\limits_{j}Y_{ij} \\times { \\partial v_{ij} \\over \\partial \\beta_p } - N_i \\times { \\partial log \\sum\\limits_{j}w_{ij} \\over \\partial \\beta_p }} \\right\]$
 
-Thus, for each *p*:
-$\\sum\\limits_{ij} Y_{ij} \\times X_{ijp} = \\sum\\limits_{ij} N_i \\times P_{ij} \\times X_{ijp}$ as ${ \\partial v_{ij} \\over \\partial \\beta_p } = X^p_{ij}$ and \\({ \\partial log \\sum\\limits_{j}w_{ij} \\over \\partial \\beta_p }
+Thus, for each $p$:
+$\\sum\\limits_{ij} Y_{ij} \\times X_{ijp} = \\sum\\limits_{ij} N_i \\times P_{ij} \\times X_{ijp}$ as ${ \\partial v_{ij} \\over \\partial \\beta_p } = X^p_{ij}$ and 
 
-# { \\sum\\limits_{j} {\\partial w_{ij} / \\partial \\beta_p } \\over \\sum\\limits_{j}w_{ij} }
-
-{ \\sum\\limits_{j} {w_{ij} \\times \\partial v_{ij} / \\partial
-\\beta_p } \\over \\sum\\limits_{j}w_{ij} }
-
-# { \\sum\\limits_{j} {w_{ij} \\times X_{ijp} } \\over \\sum\\limits_{j}w_{ij} }
-
-\\sum\\limits_{j} P_{ij} \\times X_{ijp} \\)
+$({\\partial log \\sum\\limits_{j}w_{ij} \\over \\partial \\beta_p } 
+\\times {\\sum\\limits_{j} {\\partial w_{ij} / \\partial \\beta_p } \\over \\sum\\limits_{j}w_{ij} } 
+\\times {\\sum\\limits_{j} {w_{ij} \\times \\partial v_{ij} / \\partial \\beta_p } \\over \\sum\\limits_{j}w_{ij} }
+\\times {\\sum\\limits_{j} {w_{ij} \\times X_{ijp} } \\over \\sum\\limits_{j}w_{ij} }
+\\times \\sum\\limits_{j} P_{ij} \\times X_{ijp} )$
 
 # example
 
