@@ -4,6 +4,15 @@
 
 - sub_or_null(*a, b*)
 
+
+<details><summary>dummy dropdown:</summary>
+<ul>
+  <li>Coffee $test$ </li>
+  <li>Tea</li>
+  <li>Milk</li>
+</ul>
+</details>
+
 ## definition
 
 sub_or_null(*a, b*) results in the element-by-element [**subtraction**](http://en.wikipedia.org/wiki/Subtraction) of corresponding values of the [[data items|data item]]: *a* and *b*. If the result of the addition exceeds the MinValue or MaxValue of the [[value type]], the sub_or_null function results in the value [[null]].
