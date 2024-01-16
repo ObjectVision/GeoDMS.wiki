@@ -52,13 +52,13 @@ However, a generical model cannot be reduced to a specification with different $
 
 | \#  | form                                                                               | reduction                                                                                               | description                                             |
 |-----|------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|---------------------------------------------------------|
-| 0   | *β*<sub>*p*</sub>*X*<sub>*i**j*</sub><sup>*p*</sup>                                |                                                                                                         | general form of p factors specific for each *i* and *j* |
-| 1   | *β*<sub>*p*</sub>*A*<sub>*j**q*</sub><sup>*p*</sup>*X*<sub>*i*</sub><sup>*q*</sup> | *X*<sub>*i**j*</sub><sup>*p*</sup> := *A*<sub>*j**q*</sub><sup>*p*</sup>*X*<sub>*i*</sub><sup>*q*</sup> | q factors that vary with *i* but not with *j*.          |
-| 2   | *β*<sub>*p*</sub>*X*<sub>*i*</sub><sup>*p*</sup>*X*<sub>*j*</sub><sup>*p*</sup>    | *X*<sub>*i**j*</sub><sup>*p*</sup> := *X*<sub>*j*</sub><sup>*p*</sup>*X*<sub>*i*</sub><sup>*p*</sup>    | p specific factors in simple multiplicative form        |
-| 3   | *β*<sub>*j**q*</sub>*X*<sub>*i*</sub><sup>*q*</sup>                                |                                                                                                         | q factors that vary with *j* but not with *i*.          |
-| 4   | *β*<sub>*p*</sub>*X*<sub>*j*</sub><sup>*p*</sup>                                   | *X*<sub>*i**j*</sub><sup>*p*</sup> := *X*<sub>*j*</sub><sup>*p*</sup>                                   | state constants *D*<sub>*j*</sub>                       |
-| 5   | *β*<sub>*j*</sub>                                                                  |                                                                                                         | state dependent intercept                               |
-| 6   | *β*<sub>*p*</sub>(*J*<sub>*i*</sub><sup>*p*</sup>==*j*)                            |                                                                                                         | usage of a recorded preference                          |
+| 0   | $β_p X_{ij}^p$                                |                                                                                                         | general form of p factors specific for each *i* and *j* |
+| 1   | $β_p A_{jq}^p X_i^q$ | $X_{ij}^p := A_{jq}^p X_i^q$ | q factors that vary with *i* but not with *j*.          |
+| 2   | $β_p X_i^p X_j^p$   | $X_{ij}^p := X_j^p X_i^p$    | p specific factors in simple multiplicative form        |
+| 3   | $β_{jq} X_i^q$                                |                                                                                                         | q factors that vary with *j* but not with *i*.          |
+| 4   | $β_p X_j^p$                                   | $X_{ij}^p := X_j^p$                                   | state constants *D*<sub>*j*</sub>                       |
+| 5   | $β_j$                                                                  |                                                                                                         | state dependent intercept                               |
+| 6   |$β_p (J_i^p == j)$                            |                                                                                                         | usage of a recorded preference                          |
 
 # regression
 
