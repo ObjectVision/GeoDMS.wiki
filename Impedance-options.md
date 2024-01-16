@@ -135,7 +135,7 @@ Summations:
 
 Calculated products (at least one should be specified):
 
-- the optional **NrDstZones*, indicates the production of a subitem <B>OrgZone  → UInt32</B>, an attribute representing the number of reachable destination zones for each origin zone.
+- the optional **NrDstZones**, indicates the production of a subitem <B>OrgZone  → UInt32</B>, an attribute representing the number of reachable destination zones for each origin zone.
 - the optional **D_i**, indicates the production of a subitem <B>OrgZone → Mass</B>, a Mass attribute of OrgZone, named D_i, defined as $D_i:= \\sum\\limits_{j} w_j \\cdot t_{ij}$.
 - the optional **M_ix**, indicates the production of a subitem <B>OrgZone → Mass</B>, a Mass attribute of OrgZone, named M_ix, defined as $M_{ix} := v_i \\cdot\\ D_i^α = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(α-1)}$
   - Note that when $D_i = 0$, $D_i^α$ and $M_{ix}$ are assumed to be zero, even if $α = 0$, in order to respect the fact that if there is no demand potential at all, it cannot be raised to a set demand whatever the elasticity.
@@ -157,11 +157,11 @@ For the **impedance_matrix_od** function, producing this info is complicated by 
 
 ## od-pair specification and attribute production
 
-the optional **od(precalculateted_NrDstZones):impedance,OrgZone_rel,DstZone_rel,LinkSet**, indicates the production of a specific kind of od-paid entity and related attributes.
+the optional **od(precalculated_NrDstZones):impedance,OrgZone_rel,DstZone_rel,LinkSet**, indicates the production of a specific kind of od-paid entity and related attributes.
 
 <details><summary>options:</summary>
 
-- the optional <B>precalculateted_NrDstZones</B> indicates the usage of an earlier calculated number of destination zones per origin zone to avoid (repeated) counting of the number of OD-pairs. The resulting domain-range will be determined by this precalculation. If for each origin zone the number of destination zones is less or equal than the precalculated number, the remaining rows will remain undefined. If for some origin zones the number of destination zones is greater than the precalculated number for that origin zone, an error message will be provided and no calulation result will be available.
+- the optional **precalculateted_NrDstZones** indicates the usage of an earlier calculated number of destination zones per origin zone to avoid (repeated) counting of the number of OD-pairs. This precalculation will determine the resulting domain range. If, for each origin zone, the number of destination zones is less than or equal to the precalculated number, the remaining rows will remain undefined. If, for some origin zones, the number of destination zones is greater than the precalculated number for that origin zone, an error message will be provided, and no calculation result will be available.
 - the optional **impedance** indicates the production of a subitem **impedance : OD → Impedance**, an attribute with the lowest route impedance per found od-pair. This impedance includes startPoint(impedance) and endPoint(impedance) but not OrgZone_min nor DstZone_min.
 - the optional **OrgZone_rel** indicates the production of a subitem **OrgZone_rel : OD → OrgZone**, an attribute with the OrgZone of each od-pair.
 - the optional **DstZone_rel** indicates the production of a subitem **DstZone_rel : OD → DstZone**, an attribute with the DstZone of each od-pair.
