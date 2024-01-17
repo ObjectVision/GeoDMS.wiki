@@ -75,6 +75,7 @@ attribute&lt;codes&gt; raster_merged (DomainM) :=
 </pre>
 
 *indexmap*
+
 |      |      |      |      |      |
 |-----:|-----:|-----:|-----:|-----:|
 | 0    | 0    | 3    | 3    | 3    |
@@ -86,6 +87,7 @@ attribute&lt;codes&gt; raster_merged (DomainM) :=
 *DomainM, nr of rows = 5, nr of cols = 5*
 
 *ToBeMergedI*
+
 |      |      |
 |-----:|-----:|
 | 10   | 10   |
@@ -94,6 +96,7 @@ attribute&lt;codes&gt; raster_merged (DomainM) :=
 *DomainA, nr of rows = 2, nr of cols = 2*
 
 *ToBeMergedII*
+
 |      |      |
 |-----:|-----:|
 | 20   | 20   |
@@ -103,6 +106,7 @@ attribute&lt;codes&gt; raster_merged (DomainM) :=
 *DomainB, nr of rows = 3, nr of cols = 2*
 
 *ToBeMergedIII*
+
 |      |      |      |
 |-----:|-----:|-----:|
 | 30   | 30   | 30   |
@@ -111,6 +115,7 @@ attribute&lt;codes&gt; raster_merged (DomainM) :=
 *DomainC, nr of rows = 2, nr of cols = 3*
 
 *ToBeMergedIV*
+
 |      |      |      |
 |-----:|-----:|-----:|
 | 40   | 40   | 40   |
@@ -120,6 +125,7 @@ attribute&lt;codes&gt; raster_merged (DomainM) :=
 *DomainD, nr of rows = 3, nr of cols = 3*
 
 **raster_merged**
+
 |        |        |        |        |        |
 |-------:|-------:|-------:|-------:|-------:|
 | **10** | **10** | **40** | **40** | **40** |
