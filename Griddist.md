@@ -44,7 +44,8 @@ attribute&lt;GridDomain&gt; GridDomain_rel (destination);
 attribute&lt;float64&gt;    griddist       (GridDomain) := <B>griddist(</B>resistance, GridDomain_rel, const(0.0, destination)<B>)</B>;
 </pre>
 
-*resistance* 
+**resistance** 
+
 |  |  |  |  |  | 
 |-:|-:|-:|-:|-:|
 | 1| 1| 1| 1| 1|
@@ -65,6 +66,7 @@ attribute&lt;float64&gt;    griddist       (GridDomain) := <B>gridd
 *domain destination, nr of rows = 4*
 
 **griddist**
+
 |           |           |           |           |           |
 |----------:|----------:|----------:|----------:|----------:|
 | **1.71**  |  **0.71** | **0.50**  | **0.50**  | **0.71**  |
