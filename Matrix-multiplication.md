@@ -30,6 +30,7 @@ attribute&lt;float32&gt; product (GridDomain) := <B>matr_mul(</B>left, righ
 </pre>
 
 left
+
 |   |   |
 |--:|--:|
 | 1 | 2 | 
@@ -38,6 +39,7 @@ left
 *GridDomain, nr of rows = 2, nr of cols = 2*
 
 right
+
 |     |     |
 |----:|----:|
 | 100 | 200 |
@@ -45,7 +47,8 @@ right
 
 *GridDomain, nr of rows = 2, nr of cols = 2*
 
- **product**                 
+ **product**
+              
 |                                  |                                  |
 |---------------------------------:|---------------------------------:|
 | <B>  700 (1 * 100 + 2 * 300)</B> | <B>1.000 (1 * 200 + 2 * 400)</B> |
