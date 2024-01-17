@@ -29,6 +29,7 @@ attribute&lt;float32&gt; invertible (GridDomain) := <B>matr_inv(</B>src<B>)<
 </pre>
 
 src
+
 |   |   |
 |--:|--:|
 | 1 | 2 |
@@ -37,6 +38,7 @@ src
 *GridDomain, nr of rows = 2, nr of cols = 2*
 
 **invertible**
+
 |         |          |
 |--------:|---------:|
 | **-2**  | **1**    |           
