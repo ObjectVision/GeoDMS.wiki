@@ -33,6 +33,7 @@ unit&lt;uint32&gt; unit_district := <B>district(</B>sourcegrid<B>)</B>;
 </pre>
 
 *sourcegrid*
+
 |      |      |      |      |      |
 |-----:|-----:|-----:|-----:|-----:|
 | null | 0    | 0    | 0    | 1    |
@@ -44,6 +45,7 @@ unit&lt;uint32&gt; unit_district := <B>district(</B>sourcegrid<B>)</B>;
 *Table GridDomain, nr of rows = 5, nr of cols = 5*
 
 **unit_district/districts**
+
 |          |       |       |       |       |
 |---------:|------:|------:|------:|------:|
 | **null** | **0** | **0** | **0** | **1** |
