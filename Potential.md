@@ -37,8 +37,9 @@ attribute&lt;float32&gt; potgrid (GridDomain) := <B>potential(</B>float32(so
 </pre>
 
 *sourcegrid*
+
 |       |  |  |  |  |
-|-:|-:|-:|-:|-:|
+|------:|-:|-:|-:|-:|
 | null  | 0| 0| 0| 1|
 | 0     | 0| 2| 1| 1|
 | 0     | 2| 3| 3| 3|
@@ -48,6 +49,7 @@ attribute&lt;float32&gt; potgrid (GridDomain) := <B>potential(</B>float32(so
 *GridDomain, nr of rows = 5, nr of cols = 5*
 
 **potgrid**
+
 |          |          |          |          |          |
 |---------:|---------:|---------:|---------:|---------:|
 | **0**    | **0.18** | **0.32** | **0.50** | **0.38** |
