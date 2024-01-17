@@ -31,6 +31,7 @@ attribute&lt;uint32&gt; divgrid (GridDomain) := <B>diversity(</B>sourcegrid, 2w,
 </pre>
 
 *sourcegrid*
+
 |      |      |      |      |      |
 |-----:|-----:|-----:|-----:|-----:|
 | null | 0    | 0    | 0    | 1    |
@@ -42,6 +43,7 @@ attribute&lt;uint32&gt; divgrid (GridDomain) := <B>diversity(</B>sourcegrid, 2w,
 *GridDomain, nr of rows = 5, nr of cols = 5*
 
 **divgrid**
+
 |          |       |       |       |       |
 |---------:|------:|------:|------:|------:|
 | **null** | **0** | **0** | **0** | **1** |
