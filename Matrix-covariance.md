@@ -31,6 +31,7 @@ attribute&lt;float32&gt; covariance (GridDomain) := <B>matr_var(</B>src, Gri
 </pre>
 
 src
+
 |   |   |
 |--:|--:|
 | 1 | 2 |
@@ -39,6 +40,7 @@ src
 *GridDomain, nr of rows = 2, nr of cols = 2*
 
  **covariance**
+
 |        |         |
 |-------:|--------:|
 | **10** | **14**  |
