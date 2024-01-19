@@ -15,8 +15,6 @@ The application control shows the path of the editor, e.g.: _"C:/Program Files/N
 
 Parameters can be set to open the correct file and position in the file. With the button: Set default parameters for editor, the advised settings are set, e.g.: _"%F" -n%L_ for Notepad++. See the documentation for your editor if other parameters are desired.
 
-(default setting after installing the GeoDMS).
-
 If you installed Notepad ++ in a different folder as Notepad suggested, adjust the reference to the folder.
 
 If your command line parameters do not work, see the issue [[Notepad++ command line parameters not working]].
@@ -28,8 +26,11 @@ downloaded here: [CE_syntax_files](https://geodms.nl/downloads/CE/CE_syntax_file
 
 Copy the contents of the zip file in the indicated folders in the Crimson Editor program files folder.
 
-In the [[GeoDMS GUI]] the setting for Tools > Options > Advanced > DMS <span><u>E</u></span>ditor should be:
+In the [[GeoDMS GUI]] the setting for Settings > local machine options > application should be:
 
-<code>"%ProgramFiles32%\Crimson Editor\cedt.exe" /L:%L "%F"</code>
+<code>"%ProgramFiles32%\Crimson Editor\cedt.exe"</code>
+
+with as command line parameters: 
+<code>/L:%L "%F"</code>
 
 If you installed Crimson Editor in a different folder as the folder Crimson Editor suggested, adjust the reference to the folder. If your folder contains spaces please use the quoted full path as in the NotePad++ example.
