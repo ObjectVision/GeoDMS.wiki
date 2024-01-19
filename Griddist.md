@@ -20,7 +20,7 @@ The resulting [[domain unit]] is the domain unit of the *resistance* argument.
 
 ## description
 
-The griddist function is often used to calculate off road travel resistances, where e.g. the land use type and the slope have an important influence on the travel time/costs.
+The griddist function is often used to calculate off-road travel resistances, where e.g. the land use type and the slope have an important influence on the travel time/costs.
 
 ## conditions
 
@@ -31,11 +31,11 @@ The griddist function is often used to calculate off road travel resistances, wh
 
 5.85
 
-Not Yet Implemented:
+## not yet implemented
 
 - an aspect ratio is required to make griddist useful on a non-square rectangular raster
 - a row specific aspect ratio is required to make griddist useful on a lat-long raster
-- a cell specific (2x2) metric is required to make griddist useful on a generic projection
+- a cell-specific (2x2) metric is required to make griddist useful on a generic projection
 
 ## example
 
