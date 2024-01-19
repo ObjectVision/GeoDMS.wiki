@@ -6,25 +6,24 @@ The following example shows an implementation in the GeoDMS configuration. We th
 
 ## example haversine function
 
-<pre>
+```
 template DistanceMtrFromDegrees
 {
-  <I>// begin case parameters</I>
-  attribute&lt;float64&gt; lat1_degrees (NL);
-  attribute&lt;float64&gt; lat2_degrees (NL);
-  attribute&lt;float64&gt; lon1_degrees (NL);
-  attribute&lt;float64&gt; lon2_degrees (NL);
-  <I>// end case parameters</I>
+	// begin case parameters
+	attribute<float64> lat1_degrees (NL);
+	attribute<float64> lat2_degrees (NL);
+	attribute<float64> lon1_degrees (NL);
+	attribute<float64> lon2_degrees (NL);
+	// end case parameters
 
-  attribute&lt;float64&gt; lat1_radian (NL) := lat1_degrees * pi() / 180.0;
-  attribute&lt;float64&gt; lat2_radian (NL) := lat2_degrees * pi() / 180.0;
-  attribute&lt;float64&gt; lon1_radian (NL) := lon1_degrees * pi() / 180.0;
-  attribute&lt;float64&gt; lon2_radian (NL) := lon2_degrees * pi() / 180.0;           `
+	attribute<float64> lat1_radian (NL) := lat1_degrees * pi() / 180.0;
+	attribute<float64> lat2_radian (NL) := lat2_degrees * pi() / 180.0;
+	attribute<float64> lon1_radian (NL) := lon1_degrees * pi() / 180.0;
+	attribute<float64> lon2_radian (NL) := lon2_degrees * pi() / 180.0;
 
-  attribute&lt;float64&gt; deltaLon_radian (NL) := lon1_radian - lon2_radian;`
-  attribute&lt;float64&gt; deltaLat_radian (NL) := lat1_radian - lat2_radian;`
-  attribute&lt;float64&gt; a               (NL) := 
-    sqr(sin(deltaLat_radian/2d)) + (((cos(lat1_radian) * cos(lat2_radian))) * sqr(sin(deltaLon_radian/2d)));
-  attribute&lt;units/meter&gt; distance    (NL) := (2d * 6371000d * atan(sqrt(a) / (sqrt(1d - a))))[Units/Meter];
+	attribute<float64> deltaLon_radian (NL) := lon1_radian - lon2_radian;
+	attribute<float64> deltaLat_radian (NL) := lat1_radian - lat2_radian;
+	attribute<float64> a               (NL) := sqr(sin(deltaLat_radian/2d)) + (((cos(lat1_radian) * cos(lat2_radian))) * sqr(sin(deltaLon_radian/2d)));
+	attribute<meter>   distance    (NL) := (2d * 6371000d * atan(sqrt(a) / (sqrt(1d - a))))[Meter];
 }
-</pre>
+```
