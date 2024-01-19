@@ -66,12 +66,14 @@ The optional **euclid(maxSqrDist)** specifies the maximum Euclean search distanc
 
 ## alternative impedance
 
-The optional **alternative(link_imp):alt_imp** specifies that an alternative link impedance is to be used to calculate an impedance per od-pair for further use in the interaction potential calculation.
+The optional **alternative(link_imp, link_attr):alt_imp,link_ttr** specifies that an alternative link impedance is to be used to calculate an impedance per od-pair for further use in the interaction potential calculation and/or an alternative link_attr to be used as $e_l$ in interaction aggregation per origin.
 
 <details><summary>options:</summary>
 
-- This requires an additional argument: **Links → Impedance2**, an alternative impedance per link, where Impedance2 must have the same value type as the original impedance, but may have a different [[metric]].
-- the optional product **alt_imp** indicates the production of an Impedance2 attribute of the resulting od-pair entity named **alt_imp** with the total alternative impedance of the found routes for each od-pair.
+- the optional **link_imp** requires an additional argument: **Links → Impedance2**, an alternative impedance per link, where Impedance2 must have the same value type as the original impedance, but may have a different [[metric]].
+- the optional **link_attr** requires an additional argument: **Links → Impedance3**, an alternative impedance per link, where Impedance3 must have the same value type as the original impedance, but may have a different [[metric]].
+- the optional product **alt_imp** indicates the production of an Impedance2 attribute of the resulting od-pair entity named **alt_imp** with the total alternative impedance of the found route for each od-pair.
+- the optional product **link_attr** indicates the production of an Impedance3 attribute of the resulting od-pair entity named **link_attr** with the total $e_l$ of the found route for each od-pair.
 - when this section is omitted, the original Impedance is used in the interaction calculation and the unit Impedance2 is set to be equal to Impedance.
 - when no filtering applies, some od-pairs may represent combinations without connecting routes. The impedance is MAX_VALUE&lt;ImpType&gt; there but the alt_imp is [[null]] there. Both values will not be taken into account in an interaction distribution.
 
@@ -79,7 +81,7 @@ The optional **alternative(link_imp):alt_imp** specifies that an alternative lin
 
 ## interaction
 
-The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit(alpha,beta,gamma),OrgZone_alpha):NrDstZones,D_i,M_ix,SumImp,C_j,M_xj,Link_flow** indicates the application of a free or origin constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus *β*<sub>*j*</sub> = 1.0; no constraint on the destination side). Based on [De Vries, Nijkamp & Rietveld (2000)](https://econpapers.repec.org/scripts/redir.pf?u=https%3A%2F%2Fpapers.tinbergen.nl%2F00062.pdf;h=repec:tin:wpaper:20000062).
+The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit(alpha,beta,gamma),OrgZone_alpha):NrDstZones,D_i,M_ix,SumImp,SumLinkAttr,C_j,M_xj,Link_flow** indicates the application of a free or origin constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus *β*<sub>*j*</sub> = 1.0; no constraint on the destination side). Based on [De Vries, Nijkamp & Rietveld (2000)](https://econpapers.repec.org/scripts/redir.pf?u=https%3A%2F%2Fpapers.tinbergen.nl%2F00062.pdf;h=repec:tin:wpaper:20000062).
 
 <details><summary>theory:</summary>
 
@@ -103,7 +105,7 @@ Summations:
 - $D_i := \\sum\\limits_{j} w_j \\cdot t_{ij}$ 
 - $M_{ix} := \\sum\\limits_{j} M_{ij} = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1} = v_i \\cdot \\sum\\limits_{j} w_j \\cdot t_{ij} \\cdot D_i^{α-1} = v_i \\cdot D_i \\cdot D_i^{α-1} = v_i \\cdot\\ D_i^α$ = summation of decayed impedances from origin $i$.
 - $SumImp_i := \\sum\\limits_{j} d_{ij} \\cdot M_{ij}$ 
-- $SumLinkAttr_i := \\sum\\limits_{j} e_{ij} \\cdot M_{ij}$ with $e_{ij}$ an aggregation of $e_l$ over each route $i \\rightarrow j$
+- $SumLinkAttr_i := \\sum\\limits_{j} e_{ij} \\cdot M_{ij}$ with $e_{ij}$ an aggregation of $e_l$ over each route $i \\rightarrow j$. $e_l$ must be provided as alternative(link_attr).
 - $C_j := \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{α-1}$
 - $M_{xj} := \\sum\\limits_{i} M_{ij} = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1} = w_j \\cdot C_j$ = summation of decayed impedances to destination $j$.
 - $LF_l := \\sum\\limits_{i,j: l \in (i \\rightarrow j)} M_{ij} = \\sum\\limits_{i,j: l \in (i \\rightarrow j)} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$ = link flow over link $l$.
