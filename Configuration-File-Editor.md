@@ -6,16 +6,14 @@ As the development of Crimson Editor is stopped, we advice to use Notepad ++.
 
 ## Notepad ++
 
-The Notepad ++ editor can be downloaded from: [<https://notepad-plus-plus.org>.](https://notepad-plus-plus.org/downloads/)
+We recommend using the [text editor:](https://github.com/ObjectVision/GeoDMS/wiki/Configuration-File-Editor) [Notepad++,](https://notepad-plus-plus.org/downloads). A language file for each software release is available in the same folder as the installed GeoDMS software (%programfiles%/ObjectVision/GeoDmsVersion).  
 
-The language definition file can be found in the same folder as the installed GeoDMS software (%programfiles%/ObjectVision/GeoDms*Version*).
+For instructions on how to import the language file into Notepad++ see [Setup GeoDMS language file in Notepad++.](https://github.com/ObjectVision/GeoDMS/wiki/Setup-GeoDMS-language-file-in-Notepad)
 
-In Notepad ++ activate the menu option language > user defined language > define your language and in this dialog the import button to import
-this language definition file: GeoDMS_npp_def.xml.
+To make sure GeoDMS understands where Notepad++ is installed, select your application with the folder button next to application. 
+The application control shows the path of the editor, e.g.: _"C:/Program Files/Notepad++/Notepad++.exe"_
 
-For working with this editor, the [[GeoDMS GUI]] setting for Tools > Options > Advanced > DMS <span><u>E</u></span>ditor should be:
-
-<code>"C:\Program Files\Notepad++\Notepad++.exe" "%F" -n%L</code>
+Parameters can be set to open the correct file and position in the file. With the button: Set default parameters for editor, the advised settings are set, e.g.: _"%F" -n%L_ for Notepad++. See the documentation for your editor if other parameters are desired.
 
 (default setting after installing the GeoDMS).
 
