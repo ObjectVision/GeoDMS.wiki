@@ -6,23 +6,23 @@
 
 ## definition
 
-join_equal_values(*AtoX_rel*, *BtoX_rel*) results in a new [[uint32]] [[domain unit]] with entries for each combination of AtoX_rel and BtoX_rel that relate to the same X.. The functions results in three subitems:
+join_equal_values(*AtoX_rel*, *BtoX_rel*) results in a [[uint32]] [[domain unit]] that represents each combination of AtoX_rel and BtoX_rel that relate to the same X.. The function results in three subitems being attributes of this domain:
 
-- *first_rel* (FKA *nr_1_rel*): the [[index numbers]] of the combination of equal values in the domain unit of the first [[argument]]
-- *second_rel* (FKA *nr_2_rel*): the [[index numbers]] of the combination of equal values in the domain unit of the second argument
+- *first_rel* (FKA *nr_1_rel*): the [[index numbers]] of each row in A that participates in a combination of rows that have the same X-values as rows in B.
+- *second_rel* (FKA *nr_2_rel*): the [[index numbers]] of each row in B that participates in a combination of rows that have the same X-values as rows in A.
 - *nr_X_rel*: the equal value in the combination
 
 The explicit: *join_equal_values_uint64*, *join_equal_values_uint32*,*join_equal_values_uint16* and *join_equal_values_uint8* functions can be used in the same manner as the join_equal_values function, to create a new domain unit with an explicit [[value type]].
 
 ## applies to
 
-- *first_rel*: a uint32 [[relation]]
-- *second_rel*: a uint32 relation
+- *AtoX_rel*: a uint32 [[relation]]
+- *BtoX_rel*: a uint32 relation
 
 ## conditions
 
-1. The [[values unit]] of the [[arguments|argument]]: *first_rel* and *second_rel* must match.
-2. The domain unit of arguments: *first_rel* and *second_rel* must be zero based.
+1. The [[values unit]] of the [[arguments|argument]]: *AtoX_rel* and *BtoX_rel* must match and represent a valid domain X.
+2. The domain unit of arguments: *AtoX_rel* and *BtoX_rel* must be zero based.
 
 ## see also
 
@@ -35,7 +35,7 @@ The explicit: *join_equal_values_uint64*, *join_equal_values_uint32*,*join_equal
 unit&lt;uint32&gt; RegionCity := <B>join_equal_values(</B>region/country_rel, city/country_rel<B>)</B>;
 </pre>
 
-| **nr_1_rel**  | **nr_2_rel**  | **nr_X_rel**  |
+| **first_rel**  | **second_rel**  | **nr_X_rel**  |
 |--------------:|--------------:|--------------:|
 | **0**         | **1**         | **0**         |
 | **1**         | **1**         | **0**         |
