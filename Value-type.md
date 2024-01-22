@@ -7,10 +7,10 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 ## examples of the usage of the value type float32
 
 ```
-unit      <float32> meter             := baseunit('m', [[float32]]);
-parameter <meter>   RealWagonLength   := 22[meter];
-parameter <float32> MarklinHO         := float32(1.0 / 87.0);
-parameter <meter>   ScaledWagonLength := MarklinHO * RealWagonLength;
+unit<float32>      meter             := baseunit('m', [[float32]]);
+parameter<meter>   RealWagonLength   := 22[meter];
+parameter<float32> MarklinHO         := float32(1.0 / 87.0);
+parameter<meter>   ScaledWagonLength := MarklinHO * RealWagonLength;
 ```
 
 ### Available value types
