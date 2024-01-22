@@ -10,7 +10,7 @@ join_equal_values(*AtoX_rel*, *BtoX_rel*) results in a [[uint32]] [[domain unit]
 
 - *first_rel* (FKA *nr_1_rel*): the [[index numbers]] of each row in A that participates in a combination of rows that have the same X-values as rows in B.
 - *second_rel* (FKA *nr_2_rel*): the [[index numbers]] of each row in B that participates in a combination of rows that have the same X-values as rows in A.
-- *nr_X_rel*: the equal value in the combination
+- *X_rel* (FKA *nr_X_rel*): the equal value in the combination
 
 The explicit: *join_equal_values_uint64*, *join_equal_values_uint32*,*join_equal_values_uint16* and *join_equal_values_uint8* functions can be used in the same manner as the join_equal_values function, to create a new domain unit with an explicit [[value type]].
 
