@@ -2,14 +2,14 @@
 
 ## syntax
 
-- join_equal_values(*first_rel*, *second_rel*)
+- join_equal_values(*AtoX_rel*, *BtoX_rel*)
 
 ## definition
 
-join_equal_values(*first_rel*, *second_rel*) results in a new [[uint32]] [[domain unit]] with entries for each combinations of all equal values of first_rel and second_rel. The functions results in three subitems:
+join_equal_values(*AtoX_rel*, *BtoX_rel*) results in a new [[uint32]] [[domain unit]] with entries for each combination of AtoX_rel and BtoX_rel that relate to the same X.. The functions results in three subitems:
 
-- *nr_1_re*l: the [[index numbers]] of the combination of equal values in the domain unit of the first [[argument]]
-- *nr_2_rel*: the [[index numbers]] of the combination of equal values in the domain unit of the second argument
+- *first_rel* (FKA *nr_1_rel*): the [[index numbers]] of the combination of equal values in the domain unit of the first [[argument]]
+- *second_rel* (FKA *nr_2_rel*): the [[index numbers]] of the combination of equal values in the domain unit of the second argument
 - *nr_X_rel*: the equal value in the combination
 
 The explicit: *join_equal_values_uint64*, *join_equal_values_uint32*,*join_equal_values_uint16* and *join_equal_values_uint8* functions can be used in the same manner as the join_equal_values function, to create a new domain unit with an explicit [[value type]].
