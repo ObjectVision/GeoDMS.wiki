@@ -2,7 +2,7 @@ Before Installing, make sure your system meets the [[System Requirements]].
 
 Installing a GeoDMS application is performed in two steps:
 
-1.  Download and install the [[software|GeoDMS Setups]].
+1.  Download and install the GeoDMS software.
 2.  Obtain and organise the project specific (original) configuration, data and documentation.
 
 ## Download and install the GeoDMS software
