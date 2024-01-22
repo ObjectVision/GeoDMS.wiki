@@ -27,8 +27,8 @@ Data items with Numeric, Point, or String [[value type]].
 ## example
 
 ```
-1. attribute<float32> addABC (ADomain) := **add(**A, B, C**)**;
-2. attribute<float32> addABC (ADomain) := A **+** B **+** C;
+1. attribute<float32> addABC (ADomain) := add(A, B, C);
+2. attribute<float32> addABC (ADomain) := A + B + C;
 ```
 
 | A   | B    | C   | **addABC**|
