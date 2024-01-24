@@ -29,11 +29,11 @@ attribute&lt;string&gt; leftA (ADomain) := <B>left(</B>A, 3<B>)</B>;
 
 | A                  |    **leftA**    |
 |--------------------|-----------------|
-| 'Test'             | **'Tes**'       |
-| '88hallo99'        | **'88h**'       |
-| '+)'               | ''''''**'+)''** |
-| 'twee woorden'     | **'twe**'       |
-| ' test met spatie' | ' **te**'       |
+| 'Test'             | **'Tes'**       |
+| '88hallo99'        | **'88h'**       |
+| '+)'               | **'+)'**        |
+| 'twee woorden'     | **'twe'**       |
+| ' test met spatie' | **' te'**       |
 
 *ADomain, nr of rows = 5*
 
