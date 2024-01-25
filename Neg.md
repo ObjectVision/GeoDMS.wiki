@@ -15,10 +15,10 @@ Data item or [[unit]] with Numeric [[value type]]
 
 ## example
 
-<pre>
-1. attribute&lt;float32&gt; negA (ADomain) := <B>neg(</B>A<B>)</B>;
-2. attribute&lt;float32&gt; negA (ADomain) := <B>-</B> A;
-</pre>
+```
+1. attribute<float32> negA (ADomain) := neg(A);
+2. attribute<float32> negA (ADomain) := - A;
+```
 
 | A   | **negA** |
 |----:|---------:|
