@@ -21,9 +21,7 @@ Data items with Numeric, Point, or String [[value type]].
 
 ## example
 
-<pre>
-1. attribute&lt;uint8&gt; add_or_null_AB (ADomain) := <B>add_or_null(</B>A, B<B>)</B>;
-</pre>
+'''1. attribute<uint8> add_or_null_AB (ADomain) := add_or_null(A, B);'''
 
 | A   | B     | **add_or_null_AB**|
 |----:|------:|------------------:|
