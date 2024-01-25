@@ -26,7 +26,7 @@ Data items with float32 or float 64 [[value type]]
 ## example
 
 ```
-1. attribute<float32> powAB (ADomain) := pow(<A, B);
+1. attribute<float32> powAB (ADomain) := pow(A, B);
 2. attribute<float32> powAB (ADomain) := A^B;
 ```
 
