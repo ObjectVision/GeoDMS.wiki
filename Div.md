@@ -27,10 +27,10 @@ Data items with Numeric or Point [[value type]]
 
 ## example
 
-<pre>
-1. attribute&lt;float32&gt; divAB (ADomain) := <B>div(</B>A, B<B>)</B>;    
-2. attribute&lt;float32&gt; divAB (ADomain) := A <B>/</B> B;
-</pre>
+```
+1. attribute<float32> divAB (ADomain) := div(A, B);
+2. attribute<float32> divAB (ADomain) := A / B;
+```
 
 | A   | B    |**divAB**|
 |----:|-----:|--------:|
