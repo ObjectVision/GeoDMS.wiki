@@ -30,7 +30,7 @@ library, more specifically, the [buffer](https://www.boost.org/doc/libs/1_80_0/l
 ## example
 
 <pre>
-attribute&lt;fpoint&gt; point_buffer_circles (pointset) := <B>bg_buffer_point(</B>pointset/geometry, 10.0, 16b<B>)</B>;
+attribute&lt;fpoint&gt; point_buffer_circles (poly, pointset) := <B>bg_buffer_point(</B>pointset/geometry, 10.0, 16b<B>)</B>;
 </pre>
 
 more examples of buffer functions can be found here: [[Buffer processing example]]
