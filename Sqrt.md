@@ -18,9 +18,9 @@ data item or [[unit]] with Numeric [[value type]]
 
 ## example
 
-<pre>
-attribute&lt;float32&gt; sqrtA (ADomain) := <B>sqrt(</B>A<B>)</B>;
-</pre>
+```
+attribute<float32> sqrtA (ADomain) := sqrt(A);
+```
 
 | A   |**sqrtA**  |
 |----:|----------:|
