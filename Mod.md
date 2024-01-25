@@ -21,10 +21,10 @@ Data items with Numeric [[value type]]
 
 ## example
 
-<pre>
-1. attribute&lt;float32&gt; AmodB (ADomain) := <B>mod(</B>A, B<B>)</B>;
-2. attribute&lt;float32&gt; AmodB (ADomain) := A <B>%</B> B;
-</pre>
+```
+1. attribute<float32> AmodB (ADomain) := mod(A, B);
+2. attribute<float32> AmodB (ADomain) := A % B;
+```
 
 | A   | B   |**AmodB**|
 |----:|----:|--------:|
