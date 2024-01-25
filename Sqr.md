@@ -14,9 +14,9 @@ Data item or [[unit]] with Numeric [[value type]]
 
 ## example
 
-<pre>
-attribute&lt;float32&gt; sqrA (ADomain) := <B>sqr(</B>A<B>)</B>;
-</pre>
+```
+attribute<float32> sqrA (ADomain) := sqr(A);
+```
 
 | A   | **sqrA**   | 
 |----:|-----------:|
