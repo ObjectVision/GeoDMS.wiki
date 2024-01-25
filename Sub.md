@@ -24,10 +24,10 @@ Data items with Numeric or Point [[Value Type]]
 
 ## example
 
-<pre>
-1. attribute&lt;float32&gt; AminB (ADomain) := <B>sub</B>(A, B);
-2. attribute&lt;float32&gt; AminB (ADomain) := A <B>-</B> B;
-</pre>
+```
+1. attribute<float32> AminB (ADomain) := sub(A, B);
+2. attribute<float32> AminB (ADomain) := A - B;
+```
 
 | A   | B    |**AminB** |
 |----:|-----:|---------:|
