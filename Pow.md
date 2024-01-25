@@ -25,10 +25,10 @@ Data items with float32 or float 64 [[value type]]
 
 ## example
 
-<pre>
-1. attribute&lt;float32&gt; powAB (ADomain) := <B>pow(</B>A, B<B>)</B>;
-2. attribute&lt;float32&gt; powAB (ADomain) := A<B>^</B>B;
-</pre>
+'''
+1. attribute<float32> powAB (ADomain) := pow(<A, B);
+2. attribute<float32> powAB (ADomain) := A^B;
+'''
 
 | A   | B   |**powAB** |
 |----:|----:|---------:|
