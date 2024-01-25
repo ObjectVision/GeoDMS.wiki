@@ -4,15 +4,6 @@
 
 - sub_or_null(*a, b*)
 
-
-<details><summary>dummy dropdown:</summary>
-<ul>
-  <li>Coffee $test$ </li>
-  <li>Tea</li>
-  <li>Milk</li>
-</ul>
-</details>
-
 ## definition
 
 sub_or_null(*a, b*) results in the element-by-element [**subtraction**](http://en.wikipedia.org/wiki/Subtraction) of corresponding values of the [[data items|data item]]: *a* and *b*. If the result of the addition exceeds the MinValue or MaxValue of the [[value type]], the sub_or_null function results in the value [[null]].
@@ -30,9 +21,9 @@ Data items with Numeric, Point, or String [[value type]].
 
 ## example
 
-<pre>
-1. attribute&lt;uint8&gt; sub_or_null_AB (ADomain) := <B>sub_or_null(</B>A, B<B>)</B>;
-</pre>
+```
+1. attribute<uint8> sub_or_null_AB (ADomain) := sub_or_null(A, B);
+```
 
 | A   | B     | **sub_or_null_AB**|
 |----:|------:|------------------:|
@@ -67,6 +58,7 @@ attribute<string> prev_name  := id(.) >= 1b ? name[id(.) - min_elem( id(.), 1b)]
 
 Alternative, which looks more like the old one:
 ```
-attribute<string> prev_name  := MakeDefined(name[id(.) >= 1b ? id(.) - min_elem(id(.), 1b) : 0b/0b], 'StartingYear');
+attribute<string> prev_name  := 
+   MakeDefined(name[id(.) >= 1b ? id(.) - min_elem(id(.), 1b) : 0b/0b], 'StartingYear');
 ```
 
