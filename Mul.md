@@ -25,10 +25,10 @@ Data items with Numeric or Point [[Value Type]]
 
 ## example
 
-<pre>
-1. attribute&lt;float32&gt; mulABC (ADomain) := <B>mul(</B>A, B, C<B>)</B>    
-2. attribute&lt;float32&gt; mulABC (ADomain) := A <B>*</B> B <B>*</B> C;
-</pre>
+```
+1. attribute<float32> mulABC (ADomain) := mul(A, B, C)    
+2. attribute<float32> mulABC (ADomain) := A * B * C;
+```
 
 | A   | B    | C   | **mulABC**  | 
 |----:|-----:|----:|------------:|
