@@ -25,9 +25,9 @@ Data items with Numeric, string or bool [[value type]]
 
 ## example
 
-<pre>
-attribute&lt;bool&gt; AltB (CDomain) := <B>lt_or_lhs_null(</B>A, B<B>)</B>;
-</pre>
+```
+attribute<bool> AltB (CDomain) := lt_or_lhs_null(A, B);
+```
 
 | A    | B    | **AltB**  |
 |-----:|-----:|-----------|
