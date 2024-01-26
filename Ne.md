@@ -26,8 +26,8 @@ Data items with Numeric, Point. string or bool [[value type]]
 
 ## example
 ```
-attribute<bool> AneB (CDomain) := ne(A, B);
-attribute<bool> AneB (CDomain) := A <> B;
+1. attribute<bool> AneB (CDomain) := ne(A, B);
+2. attribute<bool> AneB (CDomain) := A <> B;
 ```
 
 ## see also
