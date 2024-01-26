@@ -26,10 +26,10 @@ Data items with Numeric, string or bool [[value type]]
 
 ## example
 
-<pre>
-1. attribute&lt;bool&gt; AgeB (CDomain) := <B>ge(</B>A, B<B>)</B>;
-2. attribute&lt;bool&gt; AgeB (CDomain) := A <B>&gt;=</B> B;
-</pre>
+```
+1. attribute<bool> AgeB (CDomain) := ge(A, B);
+2. attribute<bool> AgeB (CDomain) := A >= B;
+```
 
 | A    | B    | **AgeB**  |
 |-----:|-----:|-----------|
