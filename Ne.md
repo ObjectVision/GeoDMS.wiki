@@ -25,10 +25,10 @@ Data items with Numeric, Point. string or bool [[value type]]
     - [[metric]]
 
 ## example
-<pre>
-attribute&lt;bool&gt; AneB (CDomain) := <B>ne(</B>A, B<B>)</B>;
-attribute&lt;bool&gt; AneB (CDomain) := A <B><></B> B;
-</pre>
+```
+attribute<bool> AneB (CDomain) := ne(A, B);
+attribute<bool> AneB (CDomain) := A <> B;
+```
 
 ## see also
 
