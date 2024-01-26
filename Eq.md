@@ -28,7 +28,7 @@ Data items with Numeric, Point, string or bool [[value type]]
 
 ```
 1. attribute<bool> AisB (CDomain) := eq(A, B);
-2. attribute<bool> AisB (CDomain) := A <B>==</B> B;
+2. attribute<bool> AisB (CDomain) := A == B;
 ```
 
 | A    | B    | **AisB**  |
