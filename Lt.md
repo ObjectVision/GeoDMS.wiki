@@ -26,10 +26,10 @@ Data items with Numeric, string or bool [[value type]]
 
 ## example
 
-<pre>
-1. attribute&lt;bool&gt; AltB (CDomain) := <B>lt(</B>A, B<B>)</B>;
-2. attribute&lt;bool&gt; AltB (CDomain) := A <B>&lt;</B> B;
-</pre>
+```
+1. attribute<bool> AltB (CDomain) := lt(A, B);
+2. attribute<bool> AltB (CDomain) := A < B;
+```
 
 | A    | B    | **AltB**  |
 |-----:|-----:|-----------|
