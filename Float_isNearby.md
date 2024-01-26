@@ -29,9 +29,9 @@ Data items *a*, *b*, *margin* with float32/64 value type
 
 ## example
 
-<pre>
-attribute&lt;bool&gt; ANearByB (CDomain) := <B>float_isNearby(</B>A, B, 0.99f<B>)</B>;
-</pre>
+```
+attribute<bool> ANearByB (CDomain) := float_isNearby(A, B, 0.99f);
+```
 
 | A    | B     | **AisB**  |
 |-----:|------:|-----------|
