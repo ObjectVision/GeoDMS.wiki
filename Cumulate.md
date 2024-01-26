@@ -32,8 +32,8 @@
 ## example
 
 ```
-1. attribute&lt;uint32&gt; cumulateNrInh       (City) := cumulate(City/NrInhabitants);
-2. attribute&lt;uint32&gt; cumulateNrInhRegion (City) := cumulate(City/NrInhabitants, City/Region_rel);
+1. attribute<uint32> cumulateNrInh       (City) := cumulate(City/NrInhabitants);
+2. attribute<uint32> cumulateNrInhRegion (City) := cumulate(City/NrInhabitants, City/Region_rel);
 ```
 
 | City/NrInhabitants | City/Region_rel | **cumulateNrInh** | **cumulateNrInhRegion** |
