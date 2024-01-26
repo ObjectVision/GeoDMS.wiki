@@ -25,9 +25,9 @@ Data items with Numeric, Point, string or bool [[value type]]
 
 ## example
 
-<pre>
-attribute&lt;bool&gt; AisB (CDomain) := <B>eq_or_both_null(</B>A, B<B>)</B>;
-</pre>
+```
+attribute<bool> AisB (CDomain) := eq_or_both_null(A, B);
+```
 
 | A    | B    | **AisB**  |
 |-----:|-----:|-----------|
