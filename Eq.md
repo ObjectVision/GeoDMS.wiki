@@ -26,10 +26,10 @@ Data items with Numeric, Point, string or bool [[value type]]
 
 ## example
 
-<pre>
-1. attribute&lt;bool&gt; AisB (CDomain) := <B>eq</B>(A, B);
-2. attribute&lt;bool&gt; AisB (CDomain) := A <B>==</B> B;
-</pre>
+```
+1. attribute<bool> AisB (CDomain) := eq(A, B);
+2. attribute<bool> AisB (CDomain) := A <B>==</B> B;
+```
 
 | A    | B    | **AisB**  |
 |-----:|-----:|-----------|
