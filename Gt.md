@@ -26,12 +26,12 @@ Data items with Numeric, string or bool [[value type]]
 
 ## example
 
-<pre>
-1. attribute&lt;bool&gt; AgtB (CDomain) := <B>gt(</B>A, B<B>)</B>;
-2. attribute&lt;bool&gt; AgtB (CDomain) := A <B>&gt;</B> B;
-</pre>
+```
+1. attribute<bool> AgtB (CDomain) := gt(A, B);
+2. attribute<bool> AgtB (CDomain) := A > B;
+```
 
-| A    | B    | **AgeB**  |
+| A    | B    | **AgtB**  |
 |-----:|-----:|-----------|
 | 0    | 0    | **False** |
 | 1    | 2    | **False** |
