@@ -9,6 +9,8 @@ We advise to configure source [[data items|data item]] in a source data containe
 
 Data can also be explicitly exported with the [[GeoDMS GUI]] with the File > Export Primary Data menu options.
 
+To learn how to configure this, look [[here|https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2A,-Loading-different-data-sources]]
+
 ## vector, grid and non spatial data
 
 For spatial data a distinction is made in:
