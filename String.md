@@ -21,9 +21,9 @@ This page describes the string() function.
 
 ## example
 
-<pre>
-attribute&lt;string&gt; stringA (ADomain) := <B>string(</B>A<B>)</B>;
-</pre>
+```
+attribute<string> stringA (ADomain) := string(A);
+```
 
 | A(int32) |**stringA**  |
 |---------:|-------------|
