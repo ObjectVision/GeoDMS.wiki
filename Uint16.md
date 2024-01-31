@@ -32,13 +32,13 @@ uint16(*a*) results in a **16 bits(2 bytes) unsigned integer** [[item|tree item]
 
 ## example
 
-<pre>
-1. parameter&lt;uint16&gt; uint16Numeric1 := <B>uint16(</B>1<B>)</B>;
-2. parameter&lt;uint16&gt; uint16Numeric1 := 1<B>w</B>;
+```
+1. parameter<uint16> uint16Numeric1 := uint16(1);
+2. parameter<uint16> uint16Numeric1 := 1w;
 
-3. attribute&lt;uint16&gt; uint16A (ADomain) := <B>uint16(</B>A<B>)</B>;
-4. attribute&lt;uint16&gt; uint16B (ADomain) := <B>uint16(</B>B<B>)</B>;
-</pre>
+3. attribute<uint16> uint16A (ADomain) := uint16(A);
+4. attribute<uint16> uint16B (ADomain) := uint16(B);
+```
 
 | A(float32) | B(string)   |  **uint16A** | **uint16B** |
 |-----------:|-------------|-------------:|------------:|
