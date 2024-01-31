@@ -18,9 +18,9 @@ roundToZero(*a*) results in a **integer data item rounded off towards zero** fro
 
 ## example
 
-<pre>
-attribute&lt;int32&gt; roundToZeroA (ADomain) := <B>roundToZero(</B>A<B>)</B>;
-</pre>
+```
+attribute<int32> roundToZeroA (ADomain) := roundToZero(A);
+```
 
 | A     |**roundToZeroA**|
 |------:|---------------:|
