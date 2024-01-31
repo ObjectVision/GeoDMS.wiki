@@ -20,9 +20,9 @@ collect_by_cond(*selection domain unit*, *condition*, *attribute*) results in a 
 ## example
 
 ```
-unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
+unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StorageReadOnly = "True"
 {
-   attribute<string> name
+   attribute<string> name;
    attribute<uint32> RegionCode;
 }
 unit<uint32> ZHCities := select_with_attr_by_cond(City, City/RegionCode == 200);
