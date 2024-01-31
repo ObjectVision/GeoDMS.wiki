@@ -21,11 +21,11 @@ The domain of [[arguments|argument]] *a* and *relation* must match.
 
 ## example
 
-<pre>
-parameter&lt;bool&gt; anyA := <B>any(</B>A<B>)</B>; result = True
-parameter&lt;bool&gt; anyB := <B>any(</B>B<B>)</B>; result = True
-parameter&lt;bool&gt; anyC := <B>any(</B>C<B>)</B>; result = False
-</pre>
+```
+parameter<bool> anyA := any(A); result = True
+parameter<bool> anyB := any(B); result = True
+parameter<bool> anyC := any(C); result = False
+```
 
 | **A**    | **B**     | **C**     |
 |----------|-----------|-----------|
