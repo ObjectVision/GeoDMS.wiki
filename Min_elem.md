@@ -25,9 +25,9 @@ Data items with Numeric or string value type
 
 ## example
 
-<pre>
-attribute&lt;uint32&gt; min_elemABC (MDomain) := <B>min_elem(</B>A, B, C<B>)</B>;
-</pre>
+```
+attribute<uint32> min_elemABC (MDomain) := min_elem(A, B, C);
+```
 
 |A(int32)|B(int32)|C(int32)|min_elemABC|
 |-------:|-------:|-------:|----------:|
