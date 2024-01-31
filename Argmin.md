@@ -44,7 +44,7 @@ attribute<uint32> argminABC (DomDomain) := argmin(A, B, C);
 |0                         |1                         |null                      |**0**    |
 |null                      |1                         |2                         |**1**    |
 |null                      |null                      |null                      |**0**    |
-|1                         |1                         1                          |**0**    |
+|1                         |1                         |1                         |**0**    |
 
 *DomDomain, nr of rows = 10*
 
