@@ -18,9 +18,9 @@ roundUp(*a*) results in a **integer data item rounded off upwards** from [[data 
 
 ## example
 
-<pre>
-attribute&lt;int32&gt; roundUpA (ADomain) := <B>roundUp(</B>A<B>)</B>;
-</pre>
+```
+attribute<int32> roundUpA (ADomain) := roundUp(A);
+```
 
 | A     |**roundUpA**|
 |------:|-----------:|
