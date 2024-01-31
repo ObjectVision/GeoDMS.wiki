@@ -18,9 +18,9 @@ round_64(*a*) results in a **integer data item rounded off** from [[data item]] 
 
 ## example
 
-<pre>
-attribute&lt;int32&gt; round_64A (ADomain) := <B>round_64(</B>A<B>)</B>;
-</pre>
+```
+attribute<int32> round_64A (ADomain) := round_64(A);
+```
 
 | A     |**round_64A**|
 |------:|------------:|
