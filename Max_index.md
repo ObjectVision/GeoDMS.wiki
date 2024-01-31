@@ -29,10 +29,10 @@ The values unit of the resulting data item should be the domain unit of [[argume
 
 ## example
 
-<pre>
-parameter&lt;City&gt; max_index_NrInh                := <B>max_index(</B>City/NrInhabitants<B>)</B>; result = 0
-attribute&lt;City&gt; max_index_NrInhRegion (Region) := <B>max_index(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
-</pre>
+```
+parameter<Cit>  max_index_NrInh                := max_index(City/NrInhabitants); result = 0
+attribute<City> max_index_NrInhRegion (Region) := max_index(City/NrInhabitants, City/Region_rel);
+```
 
 | City/NrInhabitants | City/Region_rel |
 |-------------------:|----------------:|
