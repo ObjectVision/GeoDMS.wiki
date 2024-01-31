@@ -21,12 +21,12 @@ unit, see the example.
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; Region := <B>unique(</B>City/RegionCode<B>)</B>
+```
+unit<uint32> Region := unique(City/RegionCode)
 {
-   attribute&lt;string&gt; name := rjoin(Values, City/RegionCode, City/RegionName);
+   attribute<string> name := rjoin(Values, City/RegionCode, City/RegionName);
 }
-</pre>
+```
 
 | City/RegionCode | City/RegionName |
 |----------------:|-----------------|
