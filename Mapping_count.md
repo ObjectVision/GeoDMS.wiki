@@ -26,9 +26,9 @@ Domain units *orgGridUnit* and *destGridUnit* with a Point value type of the gro
 
 ## example
 
-<pre>
-attribute&lt;uint16&gt; countNr15Cells (GridDomain3000) := <B>mapping_count(</B>GridDomain15, GridDomain3000, uint16<B>)</B>;
-</pre>
+```
+attribute<uint16> countNr15Cells (GridDomain3000) := mapping_count(GridDomain15, GridDomain3000, uint16);
+```
 
 | countNr15Cells |
 |---------------:|
