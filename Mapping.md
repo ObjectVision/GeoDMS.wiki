@@ -22,11 +22,11 @@ mapping(*SrcUnit*, *DstUnit*) is equivalent with [[convert]]([[id]] (*SrcUnit*),
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; RegionSrc: nrofrows = 5;
-unit&lt;uint32&gt; RegionDst: nrofrows = 5;
-attribute&lt;Region&gt; RegionDst_rel (RegionSrc) := <B>mapping(</B>RegionSrc, RegionDst<B>)</B>;
-</pre>
+```
+unit<uint32> RegionSrc: nrofrows = 5;
+unit<uint32> RegionDst: nrofrows = 5;
+attribute<Region> RegionDst_rel (RegionSrc) := mapping(RegionSrc, RegionDst);
+```
 
 | **RegionDst_rel** |
 |------------------:|
