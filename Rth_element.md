@@ -33,15 +33,15 @@
 
 ## example
 
-<pre>
-1. parameter&lt;uint32&gt;  rth_elementNrInh := <B>rth_element(</B>City/NrInhabitants, 0.5f<B>)</B>; result = 400
-2. attribute&lt;float32&gt; rth_elementNrInhRegion (Region) := 
-    <B>rth_element(</B>
+```
+1. parameter<uint32>  rth_elementNrInh := rth_element(City/NrInhabitants, 0.5f); result = 400
+2. attribute<float32> rth_elementNrInhRegion (Region) := 
+    rth_element(
        City/NrInhabitants
       ,0.5f
       ,City/Region_rel
-   <B>)</B>;
-</pre>
+   );
+```
 
 | City/NrInhabitants | City/Region_rel |
 |-------------------:|----------------:|
