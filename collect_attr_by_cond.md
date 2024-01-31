@@ -24,17 +24,17 @@ The resulting [[attributes|attribute]] have the same values units and [[composit
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
+```
+unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
 {
-   attribute&lt;string&gt; name
-   attribute&lt;uint32&gt; RegionCode;
+   attribute<string> name
+   attribute<uint32> RegionCode;
 }
 
-unit&lt;uint32&gt; ZHCities := select_with_attr_by_cond(City, City/RegionCode == 200)
+unit<uint32> ZHCities := select_with_attr_by_cond(City, City/RegionCode == 200)
 
-container attributes_ZHCities := <B>collect_attr_by_cond(<B>City, ZHCities, City/RegionCode == 200<B>)</B>;
-</pre>
+container attributes_ZHCities := collect_attr_by_cond(City, ZHCities, City/RegionCode == 200);
+```
 
 | City/RegionCode | City/Name |
 |----------------:|-----------|
