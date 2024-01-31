@@ -19,10 +19,10 @@ The conditions need to match with regard to their [[domain unit]] or be [[void]]
 
 ## example
 
-<pre>
-1. attribute&lt;bool&gt; condA_and_condB (LDomain) := <B>and(</B>condA, condB<B>)</B>;
-2. attribute&lt;bool&gt; condA_and_condB (LDomain) := condA <B>&&</B> condB;
-</pre>
+```
+1. attribute<bool> condA_and_condB (LDomain) := and(condA, condB);
+2. attribute<bool> condA_and_condB (LDomain) := condA && condB;
+```
 
 | condA | condB |**condA_and_condB**|
 |-------|-------|-------------------|
