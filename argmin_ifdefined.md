@@ -13,9 +13,9 @@ argmin_ifdefined(*a*, *b*, .. , *n*) is a variant of the [[argmin]] function res
 8.6.5
 
 ## example
-<pre>
-attribute&lt;uint32&gt; argmin_ifdefinedABC (DomDomain) := <B>argmin_ifdefined(</B>A, B, C<B>)</B>;
-</pre>
+```
+attribute<uint32> argmin_ifdefinedABC (DomDomain) := argmin_ifdefined(A, B, C);
+```
 
 |A(int32),<BR>sequencenr: 0|B(int32),<BR>sequencenr: 1|C(int32),<BR>sequencenr: 2|argmin_ifdefinedABC|
 |-------------------------:|-------------------------:|-------------------------:|-------------------:|
