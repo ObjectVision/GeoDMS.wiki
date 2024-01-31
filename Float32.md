@@ -32,13 +32,13 @@ data item or unit with Numeric, uint2, uint4, bool or string value type
 - f suffix since 7.105
 
 ## example
-<pre>
-1. parameter&lt;float32&gt; float32Numeric1 := <B>float32</B>(1<B>)</B>;
-2. parameter&lt;float32&gt; float32Numeric1 := 1<B>f</B>;
+```
+1. parameter<float32> float32Numeric1 := float32(1);
+2. parameter<float32> float32Numeric1 := 1f;
 
-3. attribute&lt;float32&gt; float32A (ADomain) := <B>float32(</B>A<B>)</B>;    `
-4. attribute&lt;float32&gt; float32B (ADomain) := <B>float32(</B>B<B>)</B>;
-</pre>
+3. attribute<float32> float32A (ADomain) := float32(A);    `
+4. attribute<float32> float32B (ADomain) := float32(B);
+```
 
 | A(float32) | B(string)   | **float32A** | **float32B** |
 |-----------:|-------------|-------------:|-------------:|
