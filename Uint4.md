@@ -33,13 +33,13 @@ uint4(*a*) results in a **4 bits unsigned integer** [[item|tree item]] converted
 
 ## example
 
-<pre>
-1. parameter&lt;uint4&gt; uint4Numeric1 := <B>uint4(</B>1<B>)</B>;
-2. parameter&lt;uint4&gt; uint4Numeric1 := <B>1u4</B>;
+```
+1. parameter<uint4> uint4Numeric1 := uint4(1);
+2. parameter<uint4> uint4Numeric1 := 1u4;
 
-3. attribute&lt;uint4&gt; uint4A (ADomain) := <B>uint4(</B>A<B>)</B>;
-4. attribute&lt;uint4&gt; uint4B (ADomain) := <B>uint4(</B>B<B>)</B>;
-</pre>
+3. attribute<uint4> uint4A (ADomain) := uint4(A);
+4. attribute<uint4> uint4B (ADomain) := uint4(B);
+```
 
 | A(float32) | B(string)   | **uint4A** | **uint4B** |
 |-----------:|-------------|-----------:|-----------:|
