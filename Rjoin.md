@@ -31,14 +31,16 @@ We advise that the *primary_key* argument can be used as [primary key](https://e
 
 ## example
 
-<pre>
-attribute&lt;degrees&gt; rjoinTemperature (City) := <B>rjoin(</B>City/RegionCode, Region/RegionCode, Region/Temperature<B>)</B>;
+```
+attribute<degrees> rjoinTemperature (City) := rjoin(City/RegionCode, Region/RegionCode, Region/Temperature);
+```
 
 This is rewritten within the GeoDMS to:
 
-attribute&lt;Region&gt;  Region_rel  (City) := rlookup(City/RegionCode, Region/RegionCode)
-attribute&lt;degrees&gt; Temperature (City) := Region/Temperature[Region_rel];;
-</pre>
+```
+attribute<Region>  Region_rel  (City) := rlookup(City/RegionCode, Region/RegionCode);
+attribute<degrees> Temperature (City) := Region/Temperature[Region_rel];
+```
 
 | City/RegionCode |**rjoinTemperature**|
 |----------------:|-------------------:|
