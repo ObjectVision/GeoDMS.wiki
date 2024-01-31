@@ -14,9 +14,9 @@ wpolygon(*a*) converts the coordinates of a point [[item|tree item]] *a* with a 
 
 ## example
 
-<pre>
-attribute&lt;spoint&gt; wpolygonA (SDomain, polygon) := <B>wpolygon(</B>A<B>)</B>;
-</pre>
+```
+attribute<wpoint> wpolygonA (SDomain, polygon) := wpolygon(A);
+```
 
 | A(*fpolygon*)                                |    **wpolygonA**                         |
 |----------------------------------------------|------------------------------------------|
