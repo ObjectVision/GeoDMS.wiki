@@ -15,9 +15,10 @@ log(*a*) results in [[null]] values for negative or zero values of [[data item]]
 - data item with float32 or float64 value type
 
 ## example
-<pre>
-attribute&lt;float32&gt; lnA (ADomain) := <B>log(</B>A<B>)</B>;
-</pre>
+
+```
+attribute<float32> lnA (ADomain) := log(A);
+```
 
 | A   | **lnA**  |
 |----:|---------:|
