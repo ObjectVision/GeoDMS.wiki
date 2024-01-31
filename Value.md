@@ -32,10 +32,11 @@ Since GeoDMS version 7.015 the value function can be used for [[coordinate conve
 - syntax: *a*[*values unit*]: since 5.97
 
 ## example
-<pre>
-1. parameter&lt;euro&gt; amount := <B>value(</B>7, euro<B>)</B>;
-2. parameter&lt;euro&gt; amount := 7<B>[</B>euro<B>]</B>;
-</pre>
+
+```
+1. parameter<euro> amount := value(7, euro);
+2. parameter<euro> amount := 7[euro];
+```
 
 With these expressions, the GeoDMS becomes aware that the values of these data items are expressed in euros (with the value type and [[metric]] as configured for the euro values unit).
 
