@@ -29,9 +29,9 @@ The ClassifyEqualCount results in a set of ClassBreaks that can be used in the [
 
 ## example
 
-<pre>
-attribute&lt;nrPersons&gt; classifyEcNrInh (inh_4K) := <B>ClassifyEqualCount(</B>NrInh, inh_4K<B>)</B>;
-</pre>
+```
+attribute<nrPersons> classifyEcNrInh (inh_4K) := ClassifyEqualCount(NrInh, inh_4K);
+```
 
 | **classifyEcNrInh** |
 |--------------------:|
