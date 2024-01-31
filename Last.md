@@ -22,15 +22,15 @@
 
 ## example
 
-<pre>
-parameter&lt;uint32&gt; lastNrInh    := <B>last(</B>City/NrInhabitants<B>)</B>;  result = 175
-parameter&lt;string&gt; lastCityName := <B>last(</B>City/CityName<B>)</B>;       result = ‘Haarlem’
-parameter&lt;bool&gt;   lastIsCap    := <B>last(</B>City/IsCapital<B>)</B>;      result = False
+```
+parameter<uint32> lastNrInh    := last(City/NrInhabitants);  result = 175
+parameter<string> lastCityName := last(City/CityName);       result = ‘Haarlem’
+parameter<bool>   lastIsCap    := last(City/IsCapital);      result = False
 
-attribute&lt;uint32&gt; lastNrInhRegion    (Region):= <B>last(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
-attribute&lt;string&gt; lastCityNameRegion (Region):= <B>last(</B>City/CityName,      City/Region_rel<B>)</B>;
-attribute&lt;bool&gt;   lastIsCapital      (Region):= <B>last(</B>City/IsCapital,     City/Region_rel<B>)</B>;
-</pre>
+attribute<uint32> lastNrInhRegion    (Region):= last(City/NrInhabitants, City/Region_rel);
+attribute<string> lastCityNameRegion (Region):= last(City/CityName,      City/Region_rel);
+attribute<bool>   lastIsCapital      (Region):= last(City/IsCapital,     City/Region_rel);
+```
 
 | City/NrInhabitants | City/CityName | IsCapital | City/Region_rel |
 |-------------------:|---------------|-----------|----------------:|
