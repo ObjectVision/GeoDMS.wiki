@@ -36,13 +36,14 @@ data item or unit with Numeric, uint2, uint4, bool or string value type
 -   d suffix since 7.105
 
 ## example
-<pre>
-1. parameter&lt;float64&gt; float64Numeric1 := <B>float64(</B>1<B>)</B>;
-2. parameter&lt;float64&gt; float64Numeric1 := 1<B>d</B>;
+```
+1. parameter<float64> float64Numeric1 := float64(1);
+2. parameter<float64> float64Numeric1 := 1d;
 
-3. attribute&lt;float64&gt; float64A (ADomain) := <B>float64(</B>A<B>)</B>;
-4. attribute&lt;float64&gt; float64B (ADomain) := <B>float64(</B>B<B>)</B>;
-</pre>
+3. attribute<float64> float64A (ADomain) := float64(A);
+4. attribute<float64> float64B (ADomain) := float64(B);
+```
+
 | A(float64) | B(string)   |**float64A** | **float64B** | 
 |-----------:|-------------|------------:|-------------:|
 | 0          | 'Hello'     | **0**       | **null**     |
