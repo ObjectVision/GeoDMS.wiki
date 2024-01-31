@@ -19,10 +19,11 @@ The conditions need to match with regard to their [[domain unit]] or be [[void]]
 ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be combined with data items of any domain).
 
 ## example
-<pre>
-1. attribute&lt;bool&gt; condA_or_condB (LDomain) := <B>or(</B>condA, condB<B>)</B>;
-2. attribute&lt;bool&gt; condA_or_condB (LDomain) := condA <B>&&</B> condB;
-</pre>
+
+```
+1. attribute<bool> condA_or_condB (LDomain) := or(condA, condB);
+2. attribute<bool> condA_or_condB (LDomain) := condA && condB;
+```
 
 | condA | condB |**condA_or_condB**|
 |-------|-------|------------------|
