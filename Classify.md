@@ -19,9 +19,9 @@ classify(*a*, *ClassBreak*) results in a **classified data item** with the [[ind
 
 ## example
 
-<pre>
-attribute&lt;m_5K&gt; classifyNrInh (DistrictDomain) := <B>classify(</B>NrInh, inh_4K/ClassBreaks<B>)</B>;
-</pre>
+```
+attribute<m_5K> classifyNrInh (DistrictDomain) := classify(NrInh, inh_4K/ClassBreaks);
+```
 
 | NrInh |ClassifyNrInh|
 |------:|         ---:|
