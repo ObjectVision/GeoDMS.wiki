@@ -33,13 +33,13 @@ int16(*a*) results in a **16 bits(2 bytes) signed integer** [[item|tree item]] c
 
 ## example
 
-<pre>
-1. parameter&lt;int16&gt; int16Numeric1 := <B>int16(</B>1<B>)</B>;
-2. parameter&lt;int16&gt; int16Numeric1 := 1<B>s</B>;
+```
+1. parameter<int16> int16Numeric1 := int16(1);
+2. parameter<int16> int16Numeric1 := 1s;
 
-3. attribute&lt;int16&gt; int16A (ADomain) := <B>int16(</B>A<B>)</B>;
-4. attribute&lt;int16&gt; int16B (ADomain) := <B>int16(</B>B<B>)</B>;
-</pre>
+3. attribute<int16> int16A (ADomain) := int16(A);
+4. attribute<int16> int16B (ADomain) := int16(B);
+```
 
 | A(float32) | B(string)   |**int16A**| **int16B** |
 |-----------:|-------------|---------:|-----------:|
