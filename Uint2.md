@@ -32,13 +32,13 @@ uint2(*a*) results in a **2 bits unsigned integer** [[item|tree item]] converted
 
 ## example
 
-<pre>
-1. parameter&lt;uint2&gt; uint2Numeric1 := <B>uint2(</B>1<B>)</B>;
-2. parameter&lt;uint2&gt; uint2Numeric1 := 1<B>u2</B>;
+```
+1. parameter<uint2> uint2Numeric1 := uint2(1);
+2. parameter<uint2> uint2Numeric1 := 1u2;
 
-3. attribute&lt;uint2&gt; uint2A (ADomain) := <B>uint2(</B>A<B>)</B>;
-4. attribute&lt;uint2&gt; uint2B (ADomain) := <B>uint2(</B>B<B>)</B>;
-</pre>
+3. attribute<uint2> uint2A (ADomain) := uint2(A);
+4. attribute<uint2> uint2B (ADomain) := uint2(B);
+```
 
 | A(float32) | B(string)   | **uint2A** | **uint2B** |
 |-----------:|-------------|-----------:|-----------:|
