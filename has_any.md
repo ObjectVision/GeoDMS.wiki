@@ -17,9 +17,9 @@ Use the has_any in stead of the pcount function in cases where not the number of
 
 ## example
 
-<pre>
-attribute&lt;uint32&gt; has_anyReg (Region) := <B>has_any(</B>City/Region_rel<B>)</B>;
-</pre>
+```
+attribute<uint32> has_anyReg (Region) := has_any(City/Region_rel);
+```
 
 | City/Region_rel |
 |----------------:|
