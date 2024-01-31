@@ -29,22 +29,22 @@
 
 ## example
 
-<pre>
-1. parameter&lt;uint32&gt; nth_element_weighted_NrInh :=
-   <B>nth_element_weighted(</B>
+```
+1. parameter<uint32> nth_element_weighted_NrInh :=
+   nth_element_weighted(
        City/Ranking
       ,1800f
       ,float32(City/nrInhabitants)
-   <B>)</B>; result = 9
+   ); result = 9
 
-2. attribute&lt;float32&gt; nth_element_weighted_NrInhRegion (Region) := 
-   <B>nth_element_weighted(</B>
+2. attribute<float32> nth_element_weighted_NrInhRegion (Region) := 
+   nth_element_weighted(
        City/Ranking
       ,400f
       ,float32(City/nrInhabitants)
       ,City/Region_rel
-    <B>)</B>;
-</pre>
+    );
+```
 
 | City/Ranking | City/NrInhabitants | City/Region_rel |
 |-------------:|-------------------:|----------------:|
