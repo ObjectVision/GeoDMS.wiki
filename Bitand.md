@@ -24,9 +24,9 @@ The [[domain unit]] and values unit of arguments *a* and *b* must match.
 
 ## example
 
-<pre>
-attribute&lt;uint8&gt; bitandAB (ADomain) := <B>bitand(</B>A, B<B>)</B>;
-</pre>
+```
+attribute<uint8> bitandAB (ADomain) := bitand(A, B);
+```
 
 | A    | B   |**bitandAB**|
 |-----:|----:|-----------:|
