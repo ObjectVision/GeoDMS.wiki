@@ -13,9 +13,9 @@ min_elem_ifdefined(*a*, *b*, .. , *n*) is a variant of the [[min_elem]] function
 
 ## example
 
-<pre>
-attribute&lt;uint32&gt; min_elem_ifdefinedABC (MDomain) := <B>min_elem_ifdefined(</B>A, B, C<B>)</B>;
-</pre>
+```
+attribute<uint32> min_elem_ifdefinedABC (MDomain) := min_elem_ifdefined(A, B, C);
+```
 
 |A(int32)|B(int32)|C(int32)|min_elem_ifdefinedABC|
 |-------:|-------:|-------:|---------------------:|
