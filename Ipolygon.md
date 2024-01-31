@@ -14,9 +14,9 @@ ipolygon(*a*) converts the coordinates of a point [[item|tree item]] *a* with a 
 
 ## example
 
-<pre>
-attribute&lt;spoint&gt; ipolygonA (SDomain, polygon) := <B>ipolygon(</B>A<B>)</B>;
-</pre>
+```
+attribute<ipoint> ipolygonA (SDomain, polygon) := ipolygon(A);
+```
 
 | A(*fpolygon*)                                | **ipolygonA**                              |
 |----------------------------------------------|--------------------------------------------|
