@@ -32,9 +32,9 @@ The ClassifyJenksFisher results in a set of ClassBreaks that can be used in the 
 
 ## example
 
-<pre>
-attribute&lt;nrPersons&gt; classifyJfNrInh (inh_4K) := <B>ClassifyJenksFisher(</B>NrInh, inh_4K<B>)</B>;
-</pre>
+```
+attribute<nrPersons> classifyJfNrInh (inh_4K) := ClassifyJenksFisher(NrInh, inh_4K);
+```
 
 | **classifyJfNrInh** |
 |--------------------:|
