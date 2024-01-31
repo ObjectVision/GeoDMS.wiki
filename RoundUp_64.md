@@ -18,9 +18,9 @@ roundUp_64(*a*) results in a **integer data item rounded off upwards** from [[da
 
 ## example
 
-<pre>
-attribute&lt;int32&gt; roundUp_64A (ADomain) := <B>roundUp_64(</B>A<B>)</B>;
-</pre>
+```
+attribute<int32> roundUp_64A (ADomain) := roundUp_64(A);
+```
 
 | A     |**roundUp_64A**|
 |------:|--------------:|
