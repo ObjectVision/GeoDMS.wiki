@@ -20,10 +20,10 @@ An id(*domain unit*, [[relation]]) function is not implemented. Use the [[cumula
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; Region: NrofRows = 5;
-attribute&lt;Region&gt; idRegion (Region) := <B>id(</B>Region<B>)</B>;
-</pre>
+```
+unit<uint32> Region: NrofRows = 5;
+attribute<Region> idRegion (Region) := id(Region);
+```
 
 | **idRegion** |
 |-------------:|
