@@ -35,7 +35,7 @@ attribute<string> switchA (ADomain) :=
       , case(Source/floatA >  Source/floatB, 'A > B')
       , case(Source/floatA == Source/floatB, 'A = B')
       , 'Missing'
-   <B>);
+   );
 ```
 
 | A(float32) | B(float32) | **switchA**   |
