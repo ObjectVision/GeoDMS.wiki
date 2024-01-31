@@ -27,13 +27,13 @@ If there are no values to be aggregated for a group, the resulting value will be
 2. The domain of [[argument]] *a* and *relation* must match.
 
 ## example
-<pre>
-parameter&lt;uint32&gt; maxNrInh := <B>max(</B>City/NrInhabitants<B>)</B>; result = 550
-parameter&lt;uint32&gt; maxCity  := <B>max(</B>City/CityName<B>)</B>     ; result = ‘Utrecht’
+```
+parameter<uint32> maxNrInh := max(City/NrInhabitants); result = 550
+parameter<uint32> maxCity  := max(City/CityName)     ; result = ‘Utrecht’
 
-attribute&lt;uint32&gt; maxNrInhRegion    (Region) := <B>max(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
-attribute&lt;uint32&gt; maxCityNameRegion (Region) := <B>max(</B>City/CityName, City/Region_rel<B>)</B>;
-</pre>
+attribute<uint32> maxNrInhRegion    (Region) := max(City/NrInhabitants, City/Region_rel);
+attribute<uint32> maxCityNameRegion (Region) := max(City/CityName, City/Region_rel);
+```
 
 | City/NrInhabitants | City/CityName | City/Region_rel |
 |-------------------:|---------------|----------------:|
