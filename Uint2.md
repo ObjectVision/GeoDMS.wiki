@@ -10,7 +10,7 @@ This page describes the uint2() function.
 ## syntax
 
 - uint2(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*<B>u2</B>
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* <B>u2</B>
 
 ## definition
 
