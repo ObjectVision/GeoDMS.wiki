@@ -28,13 +28,13 @@ If there are no values to be aggregated for a group, the resulting value will be
 
 ## example
 
-<pre>
-parameter&lt;uint32&gt; minNrInh := <B>min(</B>City/NrInhabitants<B>)</B>; result = 175
-parameter&lt;string&gt; minCity  := <B>min(</B>City/CityName<B>)</B>;      result = ‘Amsterdam’
+```
+parameter<uint32> minNrInh := min(City/NrInhabitants); result = 175
+parameter<string> minCity  := min(City/CityName);      result = ‘Amsterdam’
 
-attribute&lt;uint32&gt; minNrInhRegion    (Region) := <B>min(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
-attribute&lt;string&gt; minCityNameRegion (Region) := <B>min(</B>City/CityName, City/Region_rel<B>)</B>;
-</pre>
+attribute<uint32> minNrInhRegion    (Region) := min(City/NrInhabitants, City/Region_rel);
+attribute<string> minCityNameRegion (Region) := min(City/CityName, City/Region_rel);
+```
 
 | City/NrInhabitants | City/CityName | City/Region_rel |
 |-------------------:|---------------|----------------:|
