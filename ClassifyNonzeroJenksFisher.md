@@ -34,9 +34,9 @@ The ClassifyNonzeroJenksFisher results in a set of ClassBreaks that can be used 
 
 ## example
 
-<pre>
-attribute&lt;nrPersons&gt; classifyNZJfNrInh  (inh_4K) := <B>ClassifyNonzeroJenksFisher(</B>NrInh, inh_4K<B>)</B>;
-</pre>
+```
+attribute<nrPersons> classifyNZJfNrInh  (inh_4K) := ClassifyNonzeroJenksFisher(NrInh, inh_4K);
+```
 
 | **classifyJfNrInh** |
 |--------------------:|
