@@ -10,7 +10,7 @@ This page describe the int32() function.
 ## syntax
 
 - int32(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*<B>i</B>
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* <B>i</B>
 
 ## definition
 
@@ -33,13 +33,13 @@ int32(*a*) results in a **32 bits(2 bytes) signed integer** [[item|tree item]] c
 
 ## example
 
-<pre>
-1. parameter&lt;int32&gt; int32Numeric1 := <B>int32(</B>1<B>)</B>;
-2. parameter&lt;int32&gt; int32Numeric1 := 1<B>i</b>;
+```
+1. parameter<int32> int32Numeric1 := int32(1);
+2. parameter<int32> int32Numeric1 := 1i;
 
-3. attribute&lt;int32&gt; int32A (ADomain) := <B>int32(</B>A<B>)</B>;
-4. attribute&lt;int32&gt; int32B (ADomain) := <B>int32(</B>B<B>)</B>;
-</pre>
+3. attribute<int32> int32A (ADomain) := int32(A);
+4. attribute<int32> int32B (ADomain) := int32(B);
+```
 
 | A(float32) | B(string)   | **int32A**  | **int32B** |
 |------------|-------------|-------------|------------|
