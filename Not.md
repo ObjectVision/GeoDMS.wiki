@@ -15,10 +15,10 @@ not(*condition*) or !*condition* results in **true values if *condition* is fals
 
 ## example
 
-<pre>
-1. attribute&lt;bool&gt; notA (LDomain) := <B>not(</B>condA<B>)</B>;
-2. attribute&lt;bool&gt; notA (LDomain) := <B>!</B>condA;
-</pre>
+```
+1. attribute<bool> notA (LDomain) := not(condA);
+2. attribute<bool> notA (LDomain) := !condA;
+```
 
 | condA | **notA**  |
 |-------|-----------|
