@@ -31,9 +31,9 @@ The explicit: *join_equal_values_uint64*, *join_equal_values_uint32*,*join_equal
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; RegionCity := <B>join_equal_values(</B>region/country_rel, city/country_rel<B>)</B>;
-</pre>
+```
+unit<uint32> RegionCity := join_equal_values(region/country_rel, city/country_rel);
+```
 
 | **first_rel**  | **second_rel**  | **nr_X_rel**  |
 |--------------:|--------------:|--------------:|
