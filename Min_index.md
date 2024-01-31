@@ -28,10 +28,10 @@ The [[values unit]] of the resulting data item should be the domain unit of [[ar
 
 ## example
 
-<pre>
-parameter&lt;City&gt; min_index_NrInh                := <B>min_index(</B>City/NrInhabitants<B>)</B>; result = 5
-attribute&lt;City&gt; min_index_NrInhRegion (Region) := <B>min_index(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
-</pre>
+```
+parameter<City> min_index_NrInh                := min_index(City/NrInhabitants); result = 5
+attribute<City> min_index_NrInhRegion (Region) := min_index(City/NrInhabitants, City/Region_rel);
+```
 
 | City/NrInhabitants | City/Region_rel |
 |-------------------:|----------------:|
