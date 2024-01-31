@@ -22,15 +22,15 @@
 
 ## example
 
-<pre>
-parameter&lt;uint32&gt; firstNrInh    := <B>first(</B>City/NrInhabitants<B>)</B>;  result = 550
-parameter&lt;string&gt; firstCityName := <B>first(</B>City/CityName<B>)</B>;       result = ‘Amsterdam’
-parameter&lt;bool&gt;   firstIsCap    := <B>first(</B>City/IsCapital<B>)</B>;      result = True
+```
+parameter<uint32> firstNrInh    := first(City/NrInhabitants);  result = 550
+parameter<string> firstCityName := first(City/CityName);       result = ‘Amsterdam’
+parameter<bool>   firstIsCap    := first(City/IsCapital);      result = True
 
-attribute&lt;uint32&gt; firstNrInhRegion    (Region) := <B>first(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
-attribute&lt;string&gt; firstCityNameRegion (Region) := <B>first(</B>City/CityName,      City/Region_rel<B>)</B>;
-attribute&lt;bool&gt;   firstIsCapital      (Region) := <B>first(</B>City/IsCapital,     City/Region_rel<B>)</B>;
-</pre>
+attribute<uint32> firstNrInhRegion    (Region) := first(City/NrInhabitants, City/Region_rel);
+attribute<string> firstCityNameRegion (Region) := first(City/CityName,      City/Region_rel);
+attribute<bool>   firstIsCapital      (Region) := first(City/IsCapital,     City/Region_rel);
+```
 
 | City/NrInhabitants | City/CityName | IsCapital | City/Region_rel |
 |-------------------:|---------------|-----------|----------------:|
