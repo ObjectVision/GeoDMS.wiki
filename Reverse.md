@@ -14,9 +14,9 @@ attributes with Numeric, Point or bool [[value type]]
 
 ## example
 
-<pre>
-attribute&lt;float32&gt; reverseA (ADomain) := reverse(A);
-</pre>
+```
+attribute<float32> reverseA (ADomain) := reverse(A);
+```
 
 | A    |**reverseA**|
 |-----:|-----------:|
