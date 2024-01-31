@@ -26,10 +26,10 @@ An attribute might contain multiple most occurring non null values. In these cas
 
 ## example 1
 
-<pre>
-parameter&lt;uint32&gt; modusLifeStyleCode                      := <B>modus</B>(City/LifeStyleCode); result = 1
-attribute&lt;uint32&gt; modusLifeStyleCodeRegion (RegionDomain) := <B>modus</B>(City/LifeStyleCode, City/Region_rel);
-</pre>
+```
+parameter<uint32> modusLifeStyleCode                      := modus(City/LifeStyleCode); result = 1
+attribute<uint32> modusLifeStyleCodeRegion (RegionDomain) := modus(City/LifeStyleCode, City/Region_rel);
+```
 
 | City/LifeStyleCode | City/Region_rel |
 |-------------------:|----------------:|
