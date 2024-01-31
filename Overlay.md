@@ -38,19 +38,19 @@ The domain unit of all attributes to be overlayed need to match. [[Null]] values
 
 ## example
 
-<pre>
-unit&lt;uint8&gt; OverlayRegios: nrofrows = 2
+```
+unit<uint8> OverlayRegios: nrofrows = 2
 {
-   attribute&lt;string&gt; names: ['NoordZuid', 'OostWest'];
+   attribute<string> names: ['NoordZuid', 'OostWest'];
 }
 container OverlayGrids
 {
-  attribute&lt;uint8&gt; NoordZuid (GridDomain): StorageName = "%projdir%/data/overlayNZ.tif";
-  attribute&lt;uint8&gt; OostWest  (GridDomain): StorageName = "%projdir%/data/overlayOW.tif";
+  attribute<uint8> NoordZuid (GridDomain): StorageName = "%projdir%/data/overlayNZ.tif";
+  attribute<uint8> OostWest  (GridDomain): StorageName = "%projdir%/data/overlayOW.tif";
 }
 
-unit&lt;uint16&gt; NoordZuidOostWest := <B>overlay(</B>OverlayRegios/names, GridDomain, OverlayGrids<B>)</B>;
-</pre>
+unit<uint16> NoordZuidOostWest := overlay(OverlayRegios/names, GridDomain, OverlayGrids);
+```
 
 *NoordZuid*:
 
