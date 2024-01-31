@@ -14,9 +14,9 @@ IsDefined(*a*) results in a boolean [[data item]] with values **True for non [[n
 
 ## example
 
-<pre>
-attribute&lt;bool&gt; IsDefinedA (ADomain) := <B>IsDefined(</B>A<B>)</B>;
-</pre>
+```
+attribute<bool> IsDefinedA (ADomain) := IsDefined(A);
+```
 
 | A(float32) |**IsDefinedA** |
 |-----------:|---------------|
