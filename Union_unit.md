@@ -23,12 +23,12 @@ Units *a*, *b*, .., *n* with value types from the group CanBeDomainUnit
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; HollandCity := <B>union_unit(</B>NHCity, ZHCity<B>)</B>;  Result = domain unit with 8 rows
+```
+unit<uint32> HollandCity := union_unit(NHCity, ZHCity);  Result = domain unit with 8 rows
 
-unit&lt;uint32&gt; NHCity: nrofrows = 3;
-unit&lt;uint32&gt; ZHCity: nrofrows = 5;
-</pre>
+unit<uint32> NHCity: nrofrows = 3;
+unit<uint32> ZHCity: nrofrows = 5;
+```
 
 ## see also
 
