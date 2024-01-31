@@ -18,9 +18,9 @@ roundDown_64(*a*) results in a **integer data item rounded off downwards** from 
 
 ## example
 
-<pre>
-attribute&lt;int32&gt; roundDown_64A (ADomain) := <B>roundDown_64(</B>A<B>)</B>;
-</pre>
+```
+attribute<int32> roundDown_64A (ADomain) := roundDown_64(A);
+```
 
 | A     |**roundDown_64A**|
 |------:|----------------:|
