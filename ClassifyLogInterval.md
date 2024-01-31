@@ -30,9 +30,9 @@ The ClassifyLogInterval results in a set of ClassBreaks that can be used in the 
 
 ## example
 
-<pre>
-attribute&lt;nrPersons&gt; classifyLiNrInh (inh_4K) := <B>ClassifyLogInterval(</B>NrInh, inh_4K<B>)</B>;
-</pre>
+```
+attribute<nrPersons> classifyLiNrInh (inh_4K) := ClassifyLogInterval(NrInh, inh_4K);
+```
 
 | **classifyLiNrInh** |
 |--------------------:|
