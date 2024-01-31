@@ -20,9 +20,9 @@ fpoint(*a*) converts the coordinates of a point [[item|tree item]] *a* to the **
 - data item or unit with PointGroup value type
 
 ## example
-<pre>
-attribute&lt;fpoint&gt; fpointA (ADomain) := <B>fpoint(</B>A<B>)</B>;
-</pre>
+```
+attribute<fpoint> fpointA (ADomain) := fpoint(A);
+```
 
 | A(*fpoint*)        |**fpointA**             |
 |-------------------:|-----------------------:|
