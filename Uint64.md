@@ -10,7 +10,7 @@ This page describes the uint64() function.
 ## syntax
 
 - uint64(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*<B>u64</B>
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* <B>u64</B>
 
 ## definition
 
@@ -33,13 +33,13 @@ uint64(*a*) results in a **64 bits(8 bytes) unsigned integer** [[item|tree item]
 
 ## example
 
-<pre>
-1. parameter&lt;uint64&gt; uint64Numeric1 := <B>uint64(</B>1<B>)</B>;
-2. parameter&lt;uint64&gt; uint64Numeric1 := 1<B>u64</B>;
+```
+1. parameter<uint64> uint64Numeric1 := uint64(1);
+2. parameter<uint64> uint64Numeric1 := 1u64;
 
-3. attribute&lt;uint64&gt; uint64A (ADomain) := <B>uint64(</B>A<B>)</B>;
-4. attribute&lt;uint64&gt; uint64B (ADomain) := <B>uint64(</B>B<B>)</B>;
-</pre>
+3. attribute<uint64> uint64A (ADomain) := uint64(A);
+4. attribute<uint64> uint64B (ADomain) := uint64(B);
+```
 
 | A(float32) | B(string)   | **uint64A** | **uint64B** |
 |-----------:|-------------|------------:|------------:|
