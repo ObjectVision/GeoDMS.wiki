@@ -18,11 +18,11 @@ rgb(*red*, *green*, *blue*) function results in a **uint32 rgb color value** wit
 
 ## example
 
-<pre>
-parameter&lt;uint8&gt;  red   := uint8(254);
-parameter&lt;uint8&gt;  green := uint8(128);
-parameter&lt;uint8&gt;  blue  := uint8(  0);
-parameter&lt;uint32&gt; rgb   := <B>rgb(</B>red, green, blue<B>)</B>;
-</pre>
+```
+parameter<uint8>  red   := uint8(254);
+parameter<uint8>  green := uint8(128);
+parameter<uint8>  blue  := uint8(  0);
+parameter<uint32> rgb   := rgb(red, green, blue);
+```
 
 *result = parameter rgb with rgb value: 254,128,0 (orange)*
