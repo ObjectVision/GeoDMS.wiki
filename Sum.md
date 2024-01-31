@@ -24,11 +24,11 @@
 
 ## example
 
-<pre>
-parameter&lt;uint32&gt;  sumNrInh                := <B>sum(</B>City/NrInhabitants<B>)</B>; result = 2250
-parameter&lt;float64&gt; sum_float64NrInh        := <B>sum_float64(</B>City/NrInhabitants<B>)</B>; result = 2250 as float64
-attribute&lt;uint32&gt;  sumNrInhRegion (Region) := <B>sum(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
-</pre>
+```
+parameter<uint32>  sumNrInh                := sum(City/NrInhabitants); result = 2250
+parameter<float64> sum_float64NrInh        := sum_float64(City/NrInhabitants); result = 2250 as float64
+attribute<uint32>  sumNrInhRegion (Region) := sum(City/NrInhabitants, City/Region_rel);
+```
 
 | City/NrInhabitants | City/Region_rel |
 |-------------------:|----------------:|
