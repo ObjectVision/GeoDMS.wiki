@@ -40,10 +40,10 @@ When 3 (or more ) indices need to be combined, chain them:
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; NHCityYear := combine(NHCity, YearDomain);
-attribute&lt;NHCityYear&gt; NHCityYear_rel (Adomain) := <B>combine_data(</B>NHCityYear, NHCity_rel, YearDomain_rel<B>)</B>;
-</pre>
+```
+unit<uint32> NHCityYear := combine(NHCity, YearDomain);
+attribute<NHCityYear> NHCityYear_rel (Adomain) := combine_data(NHCityYear, NHCity_rel, YearDomain_rel);
+```
 
 | NHCity_rel | YearDomain_rel | NHCity    | Year | **NHCityYear_rel** |
 |-----------:|---------------:|-----------|-----:|-------------------:|
