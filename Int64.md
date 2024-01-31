@@ -10,7 +10,7 @@ This page describes the int64() function.
 ## syntax
 
 - int64(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*<B>i64</B>
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* <B>i64</B>
 
 ## definition
 
@@ -32,13 +32,13 @@ int64(*a*) results in a **64 bits(8 bytes) signed integer** [[item|tree item]] c
 
 ## example
 
-<pre>
-1. parameter&lt;int64&gt; int64Numeric1 := <B>int64(</B>1<B>)</B>;
-2. parameter&lt;int64&gt; int64Numeric1 := 1<B>i64</B>;
+```
+1. parameter<int64> int64Numeric1 := int64(1);
+2. parameter<int64> int64Numeric1 := 1i64;
 
-3. attribute&lt;int64&gt; int64A (ADomain) := <B>int64(</B>A<B>)</B>;
-4. attribute&lt;int64&gt; int64B (ADomain) := <B>int64(</B>B<B>)</B>;
-</pre>
+3. attribute<int64> int64A (ADomain) := int64(A);
+4. attribute<int64> int64B (ADomain) := int64(B);
+```
 
 | A(float32) | B(string)   | **int64A**  | **int64B** |
 |------------|-------------|-------------|------------|
