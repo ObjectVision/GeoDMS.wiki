@@ -25,9 +25,9 @@ The [[value type]] of the resulting [[data item]] is float32 or float64.
 ## example
 
 ```
-1. parameter&lt;float32&gt; corrNrInhabitantsTemp                := 
+1. parameter<float32> corrNrInhabitantsTemp                := 
     corr(float32(City/NrInhabitants), City/avgDailyTemperature); result = -0.89948
-2. attribute&lt;float32&gt; corrNrInhabitantsTempRegion (Region) :=
+2. attribute<float32> corrNrInhabitantsTempRegion (Region) :=
     corr(
        float32(City/NrInhabitants)
       ,City/avgDailyTemperature
