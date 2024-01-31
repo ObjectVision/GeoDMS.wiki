@@ -17,9 +17,10 @@ If two values are identical in attribute *a*, the first occurring value receives
 ## examples
 
 ### _1. defining the index_
-<pre>
-attribute&lt;Region&gt; indexTemp (Region) := <B>index(</B>Temperature<B>)</B>;
-</pre>
+
+```
+attribute<Region> indexTemp (Region) := index(Temperature);
+```
 
 | Temperature |**indexTemp** |
 |------------:|-------------:|
@@ -36,9 +37,9 @@ attribute&lt;Region&gt; indexTemp (Region) := <B>index(</B>Temperature<B>)</B>;
 
 ### _2. using the index to sort an attribute:_
 
-<pre>
-attribute&lt;degrees&gt; Temperature_sorted (Region) := Temperature<B>[indexTemp]</B>;
-</pre>
+```
+attribute<degrees> Temperature_sorted (Region) := Temperature[indexTemp];
+```
 
 | Temperature |indexTemp |**Temperature_sorted** |
 |------------:|---------:|----------------------:|
@@ -55,18 +56,18 @@ attribute&lt;degrees&gt; Temperature_sorted (Region) := Temperature<B>[indexTemp
 
 ### _3. using index and unique to make a new sorted domain:_
 
-<pre>
-unit&lt;uint32&gt; Region: nrofrows = 7
+```
+unit<uint32> Region: nrofrows = 7
 {
-   attribute&lt;degrees&gt; Temperature :[12,11,null,11,14,null,14];
-   attribute&lt;.&gt;       indexTemp   := index(Temperature);
+   attribute<degrees> Temperature :[12,11,null,11,14,null,14];
+   attribute<.>       indexTemp   := index(Temperature);
 }
 
-unit&lt;uint32v Region_sorted := unique(Region/indexTemp )
+unit<uint32> Region_sorted := unique(Region/indexTemp)
 {
-   attribute&lt;float32&gt; Temperature:= (Region/Temperature [Region/indexTemp])[values];
+   attribute<float32> Temperature := (Region/Temperature[Region/indexTemp])[values];
 }
-</pre>
+```
 
 | Values|**Temperature**|
 |------:|--------------:|
