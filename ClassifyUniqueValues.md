@@ -30,9 +30,9 @@ This unique function works similar to the unique values function in the [[GUI|Ge
 
 ## example
 
-<pre>
-attribute&lt;nrPersons&gt; classifyUvNrInh (inh_4K) := <B>ClassifyUniqueValues(</B>NrInh, inh_4K<B>)</B>;
-</pre>
+```
+attribute<nrPersons> classifyUvNrInh (inh_4K) := ClassifyUniqueValues(NrInh, inh_4K);
+```
 
 | **classifyUvNrInh** |
 |--------------------:|
