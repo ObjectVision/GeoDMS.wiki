@@ -29,10 +29,10 @@ In the evaluation of an iif function, both *then* and *else* subexpressions are 
 
 ## example
 
-<pre>
-1. attribute&lt;float32&gt; iifAgteB (ADomain) := <B>iif(</B>A &gt;= B, 1f, 0f<B>)</B>;
-2. attribute&lt;float32&gt; iifAgteB (ADomain) := A &gt;= B <B>?</B> 1f <B>:</B> 0f;
-</pre>
+```
+1. attribute<float32> iifAgteB (ADomain) := iif(A >= B, 1f, 0f);
+2. attribute<float32> iifAgteB (ADomain) := A >= B ? 1f : 0f;
+```
 
 | A(float32) | B(float32) | iifAgteB |
 |-----------:|-----------:|---------:|
