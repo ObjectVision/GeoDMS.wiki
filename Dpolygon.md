@@ -14,9 +14,9 @@ dpolygon(*a*) converts the coordinates of a point [[item|tree item]] *a* with a 
 
 ## example
 
-<pre>
-attribute&lt;spoint&gt; dpolygonA (SDomain, polygon) := <B>dpolygon(</B>A<B>)</B>;
-</pre>
+```
+attribute<dpoint> dpolygonA (SDomain, polygon) := dpolygon(A);
+```
 
 | A(*dpolygon*)                                | **dpolygonA**                                    |
 |----------------------------------------------|--------------------------------------------------|
