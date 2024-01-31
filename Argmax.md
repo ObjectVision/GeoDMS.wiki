@@ -28,9 +28,9 @@ Data items with Numeric or string value type
     -   [[metric]]
 
 ## example
-<pre>
-attribute&lt;uint32&gt; argmaxABC (DomDomain) := <B>argmax(</B>A, B, C<B>)</B>;
-</pre>
+```
+attribute<uint32> argmaxABC (DomDomain) := argmax(A, B, C);
+```
 
 |A(int32),<BR>sequencenr: 0|B(int32),<BR>sequencenr: 1|C(int32),<BR>sequencenr: 2|argmaxABC|
 |-------------------------:|-------------------------:|-------------------------:|--------:|
