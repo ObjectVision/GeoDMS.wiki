@@ -21,10 +21,10 @@ The domain unit of [[arguments|argument]] *a* and *relation* must match.
 
 ## example
 
-<pre>
-1. parameter&lt;uint32&gt; countNrInh                := <B>count(</B>City/NrInhabitants<B>)</B>; result = 6
-2. attribute&lt;uint32&gt; countNrInhRegion (Region) := <B>count(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
-</pre>
+```
+1. parameter<uint32> countNrInh                := count(City/NrInhabitants); result = 6
+2. attribute<uint32> countNrInhRegion (Region) := count(City/NrInhabitants, City/Region_rel);
+```
 
 | City/NrInhabitants | City/Region_rel |
 |-------------------:|----------------:|
