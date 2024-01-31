@@ -19,9 +19,9 @@ Use the [[has_any]] function if not the number but the fact that entries do occu
 
 ## example
 
-<pre>
-attribute&lt;uint32&gt; pcountReg (Region) := <B>pcount(</B>City/Region_rel<B>)</B>;
-</pre>
+```
+attribute<uint32> pcountReg (Region) := pcount(City/Region_rel);
+```
 
 | City/Region_rel |
 |----------------:|
