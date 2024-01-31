@@ -22,10 +22,10 @@
 
 ## example
 
-<pre>
-parameter&lt;uint32&gt; meanNrInh                := <B>mean(</B>City/NrInhabitants<B>)</B>; result = 375
-attribute&lt;uint32&gt; meanNrInhRegion (Region) := <B>mean(</B>City/NrInhabitants, City/Region_rel<B>)</B>;
-</pre>
+```
+parameter<uint32> meanNrInh                := mean(City/NrInhabitants); result = 375
+attribute<uint32> meanNrInhRegion (Region) := mean(City/NrInhabitants, City/Region_rel);
+```
 
 | City/NrInhabitants | City/Region_rel |
 |-------------------:|----------------:|
