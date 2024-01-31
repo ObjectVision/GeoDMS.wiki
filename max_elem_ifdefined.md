@@ -13,9 +13,9 @@ max_elem_ifdefined(*a*, *b*, .. , *n*) is a variant of the [[max_elem]] function
 
 ## example
 
-<pre>
-attribute&lt;uint32&gt; max_elem_ifdefinedABC (MDomain) := <B>max_elem_ifdefined(</B>A, B, C<B>)</B>;
-</pre>
+```
+attribute<uint32> max_elem_ifdefinedABC (MDomain) := max_elem_ifdefined(A, B, C);
+```
 
 |A(int32)|B(int32)|C(int32)|max_elem_ifdefinedABC|
 |-------:|-------:|-------:|---------------------:|
