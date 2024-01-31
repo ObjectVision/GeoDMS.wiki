@@ -20,9 +20,9 @@ wpoint(*a*) converts the coordinates of a point [[item|tree item]] *a* to the **
 -   data item or unit with PointGroup value type
 
 ## example
-<pre>
-attribute&lt;wpoint&gt; wpointA (ADomain) := <B>wpoint(</B>A<B>)</B>;
-</pre>
+```
+attribute<wpoint> wpointA (ADomain) := wpoint(A);
+```
 
 | A(*fpoint*)        |**wpointA**  | 
 |-------------------:|------------:|
