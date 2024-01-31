@@ -24,9 +24,9 @@ The [[domain unit]] and values unit of arguments *a* and *b* must match.
 
 ## example
 
-<pre>
-attribute&lt;uint8&gt; bitorAB (ADomain) := <B>bitor(</B>A, B<B>)</B>;
-</pre>
+```
+attribute<uint8> bitorAB (ADomain) := bitor(A, B);
+```
 
 | A    | B   | **bitorAB** |
 |-----:|----:|------------:|
