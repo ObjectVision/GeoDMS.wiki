@@ -21,9 +21,9 @@ spoint(*a*) converts the coordinates of a point [[item|tree item]] *a* to the **
 
 ## example
 
-<pre>
-attribute&lt;spoint&gt; spointA (ADomain) := <B>spoint(</B>A<B>)</B>;
-</pre>
+```
+attribute<spoint> spointA (ADomain) := spoint(A);
+```
 
 | A(*fpoint*)        | **spointA** |
 |-------------------:|------------:|
