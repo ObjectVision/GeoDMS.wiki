@@ -28,10 +28,10 @@ This way of calculating the standard deviation is different from e.g. the ms Exc
 
 ## example
 
-<pre>
-1. parameter&lt;float32&gt; sdNrInh                := <B>sd(</B>float32(City/NrInhabitants)<B>)</B>;result = 155.46
-2. attribute&lt;float32&gt; sdNrInhRegion (Region) := <B>sd(</B>float32(City/NrInhabitants), City/Region_rel<B>)</B>;
-</pre>
+```
+1. parameter<float32> sdNrInh                := sd(float32(City/NrInhabitants));result = 155.46
+2. attribute<float32> sdNrInhRegion (Region) := sd(float32(City/NrInhabitants), City/Region_rel);
+```
 
 | City/NrInhabitants | City/Region_rel |
 |-------------------:|----------------:|
