@@ -29,9 +29,9 @@ Data items with Numeric or string value type
 
 ## example
 
-<pre>
-attribute&lt;uint32&gt; argminABC (DomDomain) := <B>argmin(</B>A, B, C<B>)</B>;
-</pre>
+```
+attribute<uint32> argminABC (DomDomain) := argmin(A, B, C);
+```
 
 |A(int32),<BR>sequencenr: 0|B(int32),<BR>sequencenr: 1|C(int32),<BR>sequencenr: 2|argminABC|
 |-------------------------:|-------------------------:|-------------------------:|--------:|
