@@ -32,9 +32,9 @@ This can be used to bind a to a given range of allowed values.
 since 2008
 
 ## example
-<pre>
-attribute&lt;uint32&gt; medianABC (ADomain) := <B>median(</B>A, B, C<B>)</B>;
-</pre>
+```
+attribute<uint32> medianABC (ADomain) := median(A, B, C);
+```
 
 |A(int32)|B(int32)|C(int32)|medianABC |
 |-------:|-------:|-------:|---------:|
