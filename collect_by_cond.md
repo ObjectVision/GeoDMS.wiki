@@ -19,16 +19,16 @@ collect_by_cond(*selection domain unit*, *condition*, *attribute*) results in a 
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
+```
+unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
 {
-   attribute&lt;string&gt; name
-   attribute&lt;uint32&gt; RegionCode;
+   attribute<string> name
+   attribute<uint32> RegionCode;
 }
-unit&lt;uint32&gt; ZHCities := select_with_attr_by_cond(City, City/RegionCode == 200);
+unit<uint32> ZHCities := select_with_attr_by_cond(City, City/RegionCode == 200);
 
-attribute&lt;string&gt; name (ZHCities) := <B>collect_by_cond(<B>ZHCities, City/RegionCode == 200<B>, City/name<B>)</B>;
-</pre>
+attribute<string> name (ZHCities) := collect_by_cond(ZHCities, City/RegionCode == 200, City/name);
+```
 
 | City/RegionCode | City/Name |
 |----------------:|-----------|
