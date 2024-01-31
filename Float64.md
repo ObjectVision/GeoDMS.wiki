@@ -10,7 +10,7 @@ This page describes the float64() function.
 ## syntax
 
 -   float64(*a*)
--   *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*<B>d</B>
+-   *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* <B>d</B>
 
 ## definition
 
