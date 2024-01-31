@@ -34,36 +34,36 @@ The *reg_count_uint16*/*reg_count_uint8* versions can be used in the same manner
 
 ## example
 
-<pre>
+```
 container reg_count
 {
    container units
    {
-      unit&lt;uint32&gt; Domain: nrofrows = 10;
-      unit&lt;uint8&gt;  RegioA: nrofrows = 5;
-      unit&lt;uint8&gt;  RegioB: nrofrows = 3;
-      unit&lt;uint8&gt;  Class:  nrofrows = 4
+      unit<uint32> Domain: nrofrows = 10;
+      unit<uint8>  RegioA: nrofrows = 5;
+      unit<uint8>  RegioB: nrofrows = 3;
+      unit<uint8>  Class:  nrofrows = 4
       {
-         attribute&lt;string&gt; label: ['Class1','Class2','Class3','Class4'];
+         attribute<string> label: ['Class1','Class2','Class3','Class4'];
       }
    }
    container regios
    {
-      attribute&lt;units/RegioA&gt; A (units/Domain): [0,0,1,2,3,0,4,2,1,0];
-      attribute&lt;units/RegioB&gt; B (units/Domain): [1,0,2,2,0,0,1,2,1,0];   
+      attribute<units/RegioA> A (units/Domain): [0,0,1,2,3,0,4,2,1,0];
+      attribute<units/RegioB> B (units/Domain): [1,0,2,2,0,0,1,2,1,0];   
    }
-   attribute&lt;units/Class&gt; src  (units/Domain): [0,1,3,2,0,1,2,1,0,3];
-   attribute&lt;string&gt;      refs (units/Class):  ['A','A','B','A'];
+   attribute<units/Class> src  (units/Domain): [0,1,3,2,0,1,2,1,0,3];
+   attribute<string>      refs (units/Class):  ['A','A','B','A'];
 
    container attributes := 
-      <B>reg_count</B>(
+      reg_count(
            src
          , units/Class/label
          , Regios
          , refs
      );
 };
-</pre>
+```
 
 | **attributes/class1** | **attributes/class2** | **attributes/class4** |
 |----------------------:|----------------------:|----------------------:|
