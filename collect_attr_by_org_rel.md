@@ -31,7 +31,7 @@ unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StoragRe
    attribute<uint32> RegionCode;
 }
 
-unit<uint32> ZHCities := select_with_attr_by_org_rel(City, City/RegionCode == 200)
+unit<uint32> ZHCities := select_with_attr_by_org_rel(City, City/RegionCode == 200);
 
 container attributes_ZHCities := collect_attr_by_org_rel(City, ZHCities, ZHCities/org_rel);
 ```
