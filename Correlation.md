@@ -24,16 +24,16 @@ The [[value type]] of the resulting [[data item]] is float32 or float64.
 
 ## example
 
-<pre>
+```
 1. parameter&lt;float32&gt; corrNrInhabitantsTemp                := 
-    <B>corr(</B>float32(City/NrInhabitants), City/avgDailyTemperature<B>)</B>; result = -0.89948
+    corr(float32(City/NrInhabitants), City/avgDailyTemperature); result = -0.89948
 2. attribute&lt;float32&gt; corrNrInhabitantsTempRegion (Region) :=
-    <B>corr(</B>
+    corr(
        float32(City/NrInhabitants)
       ,City/avgDailyTemperature
       ,City/RegionNr
-   <B>)</B>;
-</pre>
+   );
+```
 
 | City/NrInhabitants | City/avgDailyTemperature | City/Region_rel |
 |-------------------:|-------------------------:|----------------:|
