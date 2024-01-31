@@ -21,9 +21,9 @@ dpoint(*a*) converts the coordinates of a point [[item|tree item]] *a* to the **
 
 ## example
 
-<pre>
-attribute&lt;dpoint&gt; dpointA (ADomain) := <B>dpoint(</B>A<B>)</B>;
-</pre>
+```
+attribute<dpoint> dpointA (ADomain) := dpoint(A);
+```
 
 | A(*dpoint*)        | **dpointA**            |
 |-------------------:|-----------------------:|
