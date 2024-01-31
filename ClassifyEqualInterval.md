@@ -30,9 +30,9 @@ The ClassifyEqualInterval results in a set of ClassBreaks that can be used in th
 
 ## example
 
-<pre>
-attribute&lt;nrPersons&gt; classifyEiNrInh (inh_4K) := <B>ClassifyEqualInterval(</B>NrInh, inh_4K<B>)</B>;
-</pre>
+```
+attribute<nrPersons> classifyEiNrInh (inh_4K) := ClassifyEqualInterval(NrInh, inh_4K);
+```
 
 | **classifyEiNrInh** |
 |--------------------:|
