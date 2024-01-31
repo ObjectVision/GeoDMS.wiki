@@ -25,9 +25,9 @@ Data items with Numeric or string value type
 
 ## example
 
-<pre>
-attribute&lt;uint32&gt; max_elemABC (MDomain) := <B>max_elem(</B>A, B, C<B>)</B>;
-</pre>
+```
+attribute<uint32> max_elemABC (MDomain) := max_elem(A, B, C);
+```
 
 |A(int32)|B(int32)|C(int32)|max_elemABC|
 |-------:|-------:|-------:|----------:|
