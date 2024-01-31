@@ -20,9 +20,9 @@ attribute with Numeric, Point or bool [[value type]]
 
 ## example
 
-<pre>
-attribute&lt;float32&gt; sortA (CDomain) := <B>sort(</B>A<B>)</B>;
-</pre>
+```
+attribute<float32> sortA (CDomain) := sort(A);
+```
 
 | A    | **sortA**|
 |-----:|---------:|
