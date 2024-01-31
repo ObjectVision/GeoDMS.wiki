@@ -13,9 +13,10 @@ IsNull(*a*) results in a boolean [[data item]] with values **True for [[null]] a
 - data item with Numeric, Point or string [[value type]]
 
 ## example
-<pre>
-attribute&lt;bool&gt; IsNullA (ADomain) := <B>IsNull(</B>A<B>)</B>;
-</pre>
+
+```
+attribute<bool> IsNullA (ADomain) := IsNull(A);
+```
 
 | A(float32) |**IsNullA** |
 |-----------:|------------|
