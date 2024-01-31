@@ -10,7 +10,7 @@ This page describes the uint8() function.
 ## syntax
 
 - uint8(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*<B>b</B>
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* <B>b</B>
 
 ## definition
 
@@ -33,13 +33,13 @@ uint8(*a*) results in a **8 bits(1 byte) unsigned integer** [[item|tree item]] c
 
 ## example
 
-<pre>
-1. parameter&lt;uint8&gt; uint8Numeric1 := <B>uint8(</B>1<B>)</B>;
-2. parameter&lt;uint8&gt; uint8Numeric1 := <B>1b</B>;
+```
+1. parameter<uint8> uint8Numeric1 := uint8(1);
+2. parameter<uint8> uint8Numeric1 := 1b;
 
-3. attribute&lt;uint8&gt; uint8A (ADomain) := <B>uint8(</B>A<B>)</B>;
-4. attribute&lt;uint8&gt; uint8B (ADomain) := <B>uint8(</B>B<B>)</B>;
-</pre>
+3. attribute<uint8> uint8A (ADomain) := uint8(A);
+4. attribute<uint8> uint8B (ADomain) := uint8(B);
+```
 
 
 | A(float32) | B(string)   | **uint8A** | **uint8B** |
