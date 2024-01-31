@@ -29,12 +29,12 @@ union_data(*newdomain*, *att_old_domain*) can be used to convert attributes from
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; HollandCity := union_unit(NHCity, ZHCity)
+```
+unit<uint32> HollandCity := union_unit(NHCity, ZHCity)
 {
-   attribute&lt;string&gt; name := <B>union_data(</B>., NHCity/name, ZH/City/name<B>)</B>;
+   attribute<string> name := union_data(., NHCity/name, ZH/City/name);
 }
-</pre>
+```
 
 | **HollandCity/name** |
 |----------------------|
