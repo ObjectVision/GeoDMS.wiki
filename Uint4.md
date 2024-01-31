@@ -10,7 +10,7 @@ This page describes the uint4() function.
 ## syntax
 
 - uint4(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*<B>u4</B>
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* <B>u4</B>
 
 ## definition
 
