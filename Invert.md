@@ -16,9 +16,9 @@ Inverting means the resulting [[attribute]] has <B>as [[domain unit]] the [[valu
 
 ## example
 
-<pre>
-attribute&lt;Region&gt; invertRegion_rel (Region) := <B>invert(</B>City/Region_rel<B>)</B>;
-</pre>
+```
+attribute<Region> invertRegion_rel (Region) := invert(City/Region_rel);
+```
 
 | City/Region_rel |
 |----------------:|
