@@ -44,9 +44,9 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; single_polygons := <B>split_polygon(</B>multipolygon/geometry<B>)</B>;
-</pre>
+```
+unit<uint32> single_polygons := split_polygon(multipolygon/geometry);
+```
 
 ## see also
 - [[union_polygon (dissolve)]]
