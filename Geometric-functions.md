@@ -40,7 +40,8 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[bg_buffer_multi_polygon]] - *creates a buffer polygon for each polygon*
 
 _Several geometric polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
-_For example, see [[here|Polygon processing example]]._
+
+_For examples, see [[here|Polygon processing example]]._
 
 ## points/arcs
 
