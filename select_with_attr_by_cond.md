@@ -43,15 +43,15 @@ If you want to also collect attributes from a container with the same domain uni
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
+```
+unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
 {
-   attribute&lt;string&gt; name
-   attribute&lt;uint32&gt; RegionCode;
+   attribute<string> name
+   attribute<uint32> RegionCode;
 }
 
-unit&lt;uint32&gt; ZHCities := <B>select_with_attr_by_cond(</B>City, City/RegionCode == 200<B>)</B>
-</pre>
+unit<uint32> ZHCities := select_with_attr_by_cond(City, City/RegionCode == 200)
+```
 
 | City/RegionCode | City/Name |
 |----------------:|-----------|
