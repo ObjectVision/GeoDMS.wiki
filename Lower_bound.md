@@ -15,9 +15,9 @@ In the Dutch [RD coordinate system](https://nl.wikipedia.org/wiki/Rijksdriehoeks
 data item *polygon_data_item* with fpoint or dpoint [[value type]] and [[composition type|composition]] polygon
 
 ## example
-<pre>
-attribute&lt;point_rd&gt; lb (district) := <B>lower_bound(</B>district/geometry<B>)</B>;
-</pre>
+```
+attribute<point_rd> lb (district) := lower_bound(district/geometry);
+```
 
 | district/geometry      | **lb**               |
 |------------------------|----------------------|
