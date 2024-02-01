@@ -14,9 +14,9 @@ data item with bool [[value type]]
 
 ## example
 
-<pre>
-parameter&lt;bool&gt; paramTrue := <B>False<B>;
-</pre>
+```
+parameter<bool> paramTrue := False;
+```
 
 ## see also
 
