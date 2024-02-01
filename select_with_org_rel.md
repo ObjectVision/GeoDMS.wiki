@@ -42,12 +42,12 @@ See this [[overview |selection operator comparison]] for when to choose which se
 8.8.0
 
 ## example
-<pre>
-unit&lt;uint32&gt; ZHCities := <B>select_with_org_rel(</B>City/RegionCode == 200<B>)</B>
+```
+unit<uint32> ZHCities := select_with_org_rel(City/RegionCode == 200)
 {
-   attribute&lt;string&gt; name := org_rel -> Name;
+   attribute<string> name := org_rel -> Name;
 }
-</pre>
+```
 
 | City/RegionCode | City/Name |
 |----------------:|-----------|
