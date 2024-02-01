@@ -18,9 +18,9 @@ data item *a* with float32 or float64 [[value type]]
 
 ## example
 
-<pre>
-attribute&lt;float64&gt; atanAngle_rad (ADomain) := <B>atan(</B>tanAngle_rad<B>)</B>;
-</pre>
+```
+attribute<float64> atanAngle_rad (ADomain) := atan(tanAngle_rad);
+```
 
 | Angle(°) | Angle_rad(rad) |tanAngle_radA | **atanAngle_rad** |
 |---------:|---------------:|-------------:|------------------:|
