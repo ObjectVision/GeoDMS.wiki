@@ -25,22 +25,22 @@ To avoid loosing parts of the quantity, check that for each partition the total 
 
 ## example
 
-<pre>
-1. attribute &lt;float32&gt; ssum_NrInh (CityDomain) := 
-   <B>scalesum(</B>
-      City/Area  <I>// proxy variable for distribution</I> 
-     ,550f       <I>// amount to be distributed</I> 
-   <B>)</B>;
-
-2. attribute&lt;uint32&gt;  ssum_NrInh_per_region (CityDomain) := 
-   uint32(
-      <B>scalesum(</B>
-          City/Area
-         ,City/Region_rel  <I>// relation from city to region</I> 
-         ,float32(Region/NrInhabitants)
-      <B>)</B>
+```
+1. attribute<float32> ssum_NrInh (CityDomain) := 
+   scalesum(
+      City/Area  // proxy variable for distribution 
+     ,550f       // amount to be distributed 
    );
-</pre>
+
+2. attribute<uint32> ssum_NrInh_per_region (CityDomain) := 
+   uint32(
+      scalesum(
+          City/Area
+         ,City/Region_rel // relation from city to region 
+         ,float32(Region/NrInhabitants)
+      )
+   );
+```
 
 | City/Area | City/NrInhabitants | City/Region_rel |**ssum_NrInh** | **ssum_NrInh_per_region** |
 |----------:|-------------------:|----------------:|--------------:|--------------------------:|
