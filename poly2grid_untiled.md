@@ -40,10 +40,10 @@ Compared to [[poly2grid]], this poly2grid_untiled function will:
 
 ## example
 
-<pre>
-attribute&lt;source/district&gt; DistrictGrid (gridunit/gridcel_10m) := 
-   <B>poly2grid_untiled(</B>Source/District/border, gridunit/gridcel_10m<B>)</B>;
-</pre>
+```
+attribute<source/district> DistrictGrid (gridunit/gridcel_10m) := 
+   poly2grid_untiled(Source/District/border, gridunit/gridcel_10m);
+```
 
 ## see also
 
