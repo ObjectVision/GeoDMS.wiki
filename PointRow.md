@@ -18,9 +18,9 @@ data item *point data item* with a Point [[value type]]
 
 ## example
 
-<pre>
-attribute&lt;float32&gt; PointRowXY (ADomain) := <B>PointRow(</B>pointXY<B>)</B>;
-</pre>
+```
+attribute<float32> PointRowXY (ADomain) := PointRow(pointXY);
+```
 
 | pointXY          | **PointRowXY** |
 |------------------|---------------:|
