@@ -21,13 +21,13 @@ The select_data is mostly used together with the [[select_with_attr_by_cond]] fu
 7.305
 
 ## example
-<pre>
-unit&lt;uint32&gt; ZHCities := select_with_attr_by_cond(City, City/RegionCode == 200)
+```
+unit<uint32> ZHCities := select_with_attr_by_cond(City, City/RegionCode == 200)
 {
-   attribute&lt;string&gt; name := 
-      <B>select_data(</B>., City/RegionCode == 200, CityLabels/Name<B>)</B>;
+   attribute<string> name := 
+      select_data(., City/RegionCode == 200, CityLabels/Name);
 }
-</pre>
+```
 
 | City/RegionCode | CityLabels/Name |
 |----------------:|-----------------|
