@@ -16,9 +16,9 @@ data item *polygon_data_item* with fpoint or dpoint [[value type]] and [[composi
 
 ## example
 
-<pre>
-attribute&lt;point_rd&gt; ub (district) := <B>upper_bound(</B>district/geometry<B>)</B>;
-</pre>
+```
+attribute<point_rd> ub (district) := upper_bound(district/geometry);
+```
 
 | district/geometry      | **ub**               |
 |------------------------|----------------------|
