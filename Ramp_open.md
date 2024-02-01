@@ -22,9 +22,9 @@ unit *domain unit* with [[value type]] from group CanBeDomainUnit
 
 ## example
 
-<pre>
-attribute&lt;uint32&gt; ramped (City) := <B>ramp_open(</B>0, 70, City<B>)</B>;
-</pre>
+```
+attribute<uint32> ramped (City) := ramp_open(0, 70, City);
+```
 
 | **ramped** |
 |-----------:|
