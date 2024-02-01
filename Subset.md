@@ -46,12 +46,12 @@ It is possible to configure all attributes (e.g. read from a .csv file) for the 
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; ZHCities := <B>subset(</B>City/RegionCode == 200<B>)</B>
+```
+unit<uint32> ZHCities := subset(City/RegionCode == 200)
 {
-   attribute&lt;string&gt; name := City/Name[Nr_OrgEntity];
+   attribute<string> name := City/Name[Nr_OrgEntity];
 }
-</pre>
+```
 
 | City/RegionCode | City/Name |
 |----------------:|-----------|
