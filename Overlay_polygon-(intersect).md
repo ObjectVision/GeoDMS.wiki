@@ -37,6 +37,6 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; intersect := <B>overlay_polygon(</B>Building/geometry, District/geometry<B>)</B>;
-</pre>
+```
+unit<uint32> intersect := overlay_polygon(Building/geometry, District/geometry);
+```
