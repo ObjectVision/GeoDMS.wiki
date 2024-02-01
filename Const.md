@@ -29,10 +29,10 @@ The value type of argument *value* needs to match with the value type of the *va
 
 ## example
 
-<pre>
-attribute&lt;uint8&gt;  Uint8Att  (ADomain) := <B>const(</B>1b, ADomain<B>)</B>;
-attribute&lt;string&gt; StringAtt (ADomain) := <B>const(</B>'const', ADomain, string<B>)</B>;
-</pre>
+```
+attribute<uint8>  Uint8Att  (ADomain) := const(1b, ADomain);
+attribute<string> StringAtt (ADomain) := const('const', ADomain, string);
+```
 
 | **Uint8Att** | **StringAtt** |
 |-------------:|---------------|
