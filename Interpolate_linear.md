@@ -28,9 +28,9 @@ The domain units of attribute *org* and *a* must match.
 
 ## example
 
-<pre>
-attribute&lt;float32&gt; Quantity (Output) := <B>interpolate_linear(</B>Output/Yr, Decades/TimeStamp, Decades/Quantity<B>)</B>;
-</pre>
+```
+attribute<float32> Quantity (Output) := interpolate_linear(Output/Yr, Decades/TimeStamp, Decades/Quantity);
+```
 
 | Output/Yr |**Quantity** |
 |----------:|------------:|
