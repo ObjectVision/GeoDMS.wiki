@@ -36,9 +36,9 @@ This function result in problems for (integer) coordinates larger than 2^25 (aft
 
 ## example
 
-<pre>
-attribute&lt;ipoint&gt; geometry (polygon, region): = <B>partitioned_union_polygon(</B>ipolygon(district/geometry), region_rel<B>)</B>;
-</pre>
+```
+attribute<ipoint> geometry (polygon, region): = partitioned_union_polygon(ipolygon(district/geometry), region_rel);
+```
 
 ## see also
 
