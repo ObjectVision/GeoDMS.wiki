@@ -24,9 +24,9 @@ The values unit and domain unit of the *destination* and *origin* [[arguments|ar
 
 ## example
 
-<pre>
-attribute&lt;m2&gt; sqrdistOD (ADomain) := value(<B>sqrdist(</B>destination, origin<B>)</B>, m2);
-</pre>
+```
+attribute<m2> sqrdistOD (ADomain) := value(sqrdist(destination, origin), m2);
+```
 
 | destination      | origin           |**sqrdistOD**|
 |------------------|------------------|------------:|
