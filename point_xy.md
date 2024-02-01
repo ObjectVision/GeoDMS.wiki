@@ -34,6 +34,7 @@ See here for a lengthy discussion about [[XY-order]].
 14.9.0
 
 ## example
+
 ```
 attribute<point> pointXY (ADomain) := point_xy(Ycoord, Xcoord, fpoint);
 ```
