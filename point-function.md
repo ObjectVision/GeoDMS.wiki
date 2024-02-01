@@ -43,9 +43,10 @@ If this setting is configured, the order in all point functions of the configura
 5.15
 
 ## example
-<pre>
-attribute&lt;fpoint&gt; pointXY (ADomain) := <B>point(</B>Ycoord, Xcoord, fpoint<B>)</B>;
-</pre>
+
+```
+attribute<fpoint> pointXY (ADomain) := point(Ycoord, Xcoord, fpoint);
+```
 
 | Ycoord | Xcoord | **pointXY**          |
 |-------:|-------:|----------------------|
