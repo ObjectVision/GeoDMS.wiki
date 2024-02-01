@@ -41,7 +41,7 @@ version 14.3.0
 
 ## example
 
-```cpp
+```
 parameter<float32> param_null_f := null_f;
 ```
 
