@@ -22,10 +22,10 @@ data item *angle* with float32 or float64 [[value type]]
 
 ## example
 
-<pre>
-attribute&lt;float64&gt; Angle_rad    (ADomain) := Angle * pi() / 180.0;
-attribute&lt;float64&gt; cosAngle_rad (ADomain) := <B>cos(</B>Angle_rad<B>)</B>;
-</pre>
+```
+attribute<float64> Angle_rad    (ADomain) := Angle * pi() / 180.0;
+attribute<float64> cosAngle_rad (ADomain) := cos(Angle_rad);
+```
 
 | Angle(°) | Angle_rad(rad) | **cosAngle_radA** |
 |---------:|---------------:|------------------:|
