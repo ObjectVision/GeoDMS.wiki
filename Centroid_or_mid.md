@@ -25,9 +25,10 @@ In the image above the centroid is not located within the polygon. The centroid_
 data item *polygon_dataitem* with fpoint or dpoint [[value type]] and [[composition type|composition]] polygon.
 
 ## example
-<pre>
-attribute&lt;point_rd&gt; centroid_or_mid (district) := <B>centroid_or_mid(</B>district/geometry<B>)</B>;
-</pre>
+
+```
+attribute<point_rd> centroid_or_mid (district) := centroid_or_mid(district/geometry);
+```
 
 | district/geometry      |**centroid_or_mid**   |
 |------------------------|----------------------|
