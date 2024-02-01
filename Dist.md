@@ -24,9 +24,9 @@ The values unit and domain unit of the *destination* and *origin* [[arguments|ar
 
 ## example
 
-<pre>
-attribute&lt;meter&gt; distOD (ADomain) := value(<B>dist(</B>destination, origin<B>)</B>, meter);
-</pre>
+```
+attribute<meter> distOD (ADomain) := value(dist(destination, origin), meter);
+```
 
 | destination      | origin           | **distOD** |
 |------------------|------------------|-----------:|
