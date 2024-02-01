@@ -23,9 +23,9 @@ The number of values is defined by the [[cardinality]] of the [[domain unit]] ar
 
 ## example
 
-<pre>
-attribute&lt;uint32&gt; BrushColor (City) := <B>ramp_open_rgb(</B>rgb(255,255,0), rgb(0,255,0), City<B>)</B>;
-</pre>
+```
+attribute<uint32> BrushColor (City) := ramp_open_rgb(rgb(255,255,0), rgb(0,255,0), City);
+```
 
 | **BrushColor**       |
 |----------------------|
