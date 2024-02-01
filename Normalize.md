@@ -22,9 +22,9 @@ The value type of attribute *a* and literals or parameters *mean* and *sd* must 
 
 ## example
 
-<pre>
-attribute&lt;float32&gt; normalize_NrInh (City) := <B>normalize(</B>City/NrInhabitants, 0f, 1f<B>)</B>;
-</pre>
+```
+attribute<float32> normalize_NrInh (City) := normalize(City/NrInhabitants, 0f, 1f);
+```
 
 | City/NrInhabitants | **normalize_nrInh** |
 |-------------------:|--------------------:|
