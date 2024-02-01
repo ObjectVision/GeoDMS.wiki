@@ -14,8 +14,8 @@ pi() results in a float64 value: **pi (3.14159…)**.
 
 ## example
 
-<pre>
-parameter&lt;float64&gt; paramPi := <B>pi()</B>;
-</pre>
+```
+parameter<float64> paramPi := pi();
+```
 
 result: paramPi = 3.14159...
