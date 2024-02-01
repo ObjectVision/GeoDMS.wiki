@@ -20,9 +20,9 @@ The [centroid](https://en.wikipedia.org/wiki/Centroid) of a [[polygon]] does not
 
 ## example
 
-<pre>
-attribute&lt;point_rd&gt; centroid (district) := <B>centroid(</B>district/geometry<B>)</B>;
-</pre>
+```
+attribute<point_rd> centroid (district) := centroid(district/geometry);
+```
 
 | district/geometry      | **centroid**         |
 |------------------------|----------------------|
