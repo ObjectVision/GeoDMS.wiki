@@ -24,9 +24,9 @@ The value type of attribute *a* and literal / parameter *min* and *max* must mat
 
 ## example
 
-<pre>
-attribute&lt;float32&gt; rescale_NrInh (City) := <B>rescale(</B>City/NrInhabitants, 0f, 1f<B>)</B>;
-</pre>
+```
+attribute<float32> rescale_NrInh (City) := rescale(City/NrInhabitants, 0f, 1f);
+```
 
 | City/NrInhabitants | **rescale_nrInh** |
 |-------------------:|------------------:|
