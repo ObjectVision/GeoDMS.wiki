@@ -154,7 +154,7 @@ Calculated products (at least one should be specified):
 
 <details><summary>options:</summary>
 
-- The optional **node:TraceBack** (only available for **impedance_matrix_s**) produces a subitem <B>TraceBack : Node → Link</B>, a Node attribute of Node, indicating for each node which Link of the grown tree(s) traces back to the origin of startPoint Node(s).
+- The optional **node:TraceBack** (only available for **impedance_table**) produces a subitem <B>TraceBack : Node → Link</B>, a Link attribute of Node, indicating for each node which Link of the grown tree(s) traces back to the origin of startPoint Node(s).
 For the **impedance_matrix_od** function, producing this info is complicated by the fact that a traceback would be available for each origin.
 
 </details>
