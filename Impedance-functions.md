@@ -13,7 +13,7 @@ There are three preferred Impedance operations:
 
 All these operations require at least the following four arguments:
 
-- options : {∅} → String, a String parameter indicating function options, described below.
+- [[options|Impedance options]] : {∅} → String, a String parameter indicating function options, described below.
 - impedance : Link → Impedance, a Measure (Float32 or Float64) attribute of Links with the Impedance per Link.
 - f1 : Link → Node, a **Node** attribute of **Link** indicating the from node of each link.
 - f2 : Link → Node, a **Node** attribute of **Link** indicating the to node of each link.
