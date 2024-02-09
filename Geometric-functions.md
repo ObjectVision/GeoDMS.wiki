@@ -35,10 +35,12 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[add (union)]] - *the element by element union of two polygons*
 - [[union_polygon (dissolve)]] - *remove lines of adjacent polygons*
 - [[partitioned_union_polygon (dissolve by attribute)]] -  *remove lines of adjacent polygons, grouped by a relation*
-- [[bg_simplify_polygon]] - *simplify the geometry of a polygon*
+- [[bg_simplify_polygon]] - DEPRICIATED *simplify the geometry of a polygon*
+- [[bg_simplify_single_polygon]] - *simplify the geometry of a polygon*
 - [[bg_simplify_multi_polygon]] - *simplify the geometry of a multi polygon*
+- [[bg_buffer_single_polygon]] - *creates a buffer polygon for each polygon*
 - [[bg_buffer_multi_polygon]] - *creates a buffer polygon for each polygon*
-- [[bg_outer_polygon]]
+- [[bg_outer_single_polygon]]
 - [[bg_outer_multi_polygon]]
 
 _Several geometric polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
