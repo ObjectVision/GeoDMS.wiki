@@ -41,5 +41,8 @@
    - ?-2024: [Hestia](https://www.pbl.nl/modellen/hestia)
    - 2019-2021: [MONDAINE](https://energytransition.gitbook.io/esdl/projects/mondaine)
 
+### **PhD disserations:**
+ - 
 
-
+### **Scientific papers:**
+ - 
