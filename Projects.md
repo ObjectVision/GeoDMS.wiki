@@ -1,4 +1,5 @@
-## Overview of projects wherein the GeoDMS has been used:
+# Overview of projects wherein the GeoDMS has been used
+
 
 ### **Land-use Modelling:**
  - **Planbureau voor de Leefomgeving (Netherlands Environmental Assessment Agency)**
@@ -15,7 +16,7 @@
    - 2024: [2BURP (Towards Build Urban and Rural Projections)](https://github.com/ObjectVision/2BURP)
 
 
-## **Accessibility Modelling:**
+### **Accessibility Modelling:**
  - **Planbureau voor de Leefomgeving (Netherlands Environmental Assessment Agency)**
    - 2022-2024: [Toegang voor iedereen](https://www.pbl.nl/publicaties/toegang-voor-iedereen)
  - **Joint Research Centre for the European Commission**
