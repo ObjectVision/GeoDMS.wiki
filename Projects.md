@@ -1,5 +1,4 @@
-# Overview of projects wherein the GeoDMS has been used
-
+## Overview of projects wherein the GeoDMS has been used
 
 ### **Land-use Modelling:**
  - **Planbureau voor de Leefomgeving (Netherlands Environmental Assessment Agency)**
@@ -41,8 +40,8 @@
    - ?-2024: [Hestia](https://www.pbl.nl/modellen/hestia)
    - 2019-2021: [MONDAINE](https://energytransition.gitbook.io/esdl/projects/mondaine)
 
-### **PhD disserations:**
- - 
+## **PhD dissertations:**
+ - Michel Grothe (2011) 
 
-### **Scientific papers:**
+## **Scientific papers:**
  - 
