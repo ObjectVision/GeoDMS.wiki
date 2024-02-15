@@ -53,3 +53,4 @@
 - Annex
   * [[Gui scripting]]
   * [[Full test]]
+  * [[Projects]]
