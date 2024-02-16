@@ -53,7 +53,8 @@
     - 2023-2025: Development of accessibility indicators for ageing cities
 
 ## **PhD dissertations:**
- - Michel Grothe (2011) Keuze voor ruimte, ruimte voor keuze.
+ - Michel Grothe (1999) Keuze voor ruimte, ruimte voor keuze.
+ - Florian Eppink (2007) Space for Species: spatial Ecological-Economic Analyses fo Biodiversity Conservation
 
 ## **Scientific papers:**
  - 
