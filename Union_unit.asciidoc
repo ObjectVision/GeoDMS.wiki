@@ -1,4 +1,4 @@
-*[[Relational functions]] union_unit*
+[[Relational functions]] *union_unit*
 
 ## syntax
 
