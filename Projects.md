@@ -49,7 +49,7 @@
 
 
 ## **PhD dissertations:**
- - Michel Grothe (2011) Keueze voor ruimte, ruimte voor keuze.
+ - Michel Grothe (2011) Keuze voor ruimte, ruimte voor keuze.
 
 ## **Scientific papers:**
  - 
