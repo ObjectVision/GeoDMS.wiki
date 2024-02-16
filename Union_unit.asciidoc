@@ -1,5 +1,7 @@
 *[[Relational functions]] union_unit*
 
+*[[Relational functions]] id*
+
 ## syntax
 
 - union_unit(*a*, *b*, ... , *n*)
