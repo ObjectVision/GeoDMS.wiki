@@ -1,4 +1,4 @@
-## Overview of projects wherein the GeoDMS has been used
+## Overview of projects wherein the GeoDMS is in use or has been used
 
 ### **Land-use Modelling:**
  - **Planbureau voor de Leefomgeving (Netherlands Environmental Assessment Agency)**
