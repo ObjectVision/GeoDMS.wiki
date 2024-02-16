@@ -10,7 +10,7 @@ union_unit(*a*, *b*, ... , *n*) results in a uint32 [[domain unit]], based on th
 
 The number of elements of the new domain unit is the <B>sum of the number of elements</B> of the domain units: *a*, *b*, .., *n*.
 
-Use void as domain unit for parameters that need to be added to the resulting unit, see example 2. 
+Use [[void]] as domain unit for parameters that need to be added to the resulting unit, see example 2. 
 
 ## description
 
