@@ -43,9 +43,9 @@
    - 2019-2021: [MONDAINE](https://energytransition.gitbook.io/esdl/projects/mondaine)
 
 ### **Social Domain:**
- - **Together with [Stichting Infact](https://infact.eu) and [BaasGeo] (https://baasgeom.com)**
+ - **Together with [Stichting Infact](https://infact.eu) and [BaasGeo](https://baasgeom.com)**
    - 2016-2024: [WoonZorgwijzer 1..4](https://www.woonzorgwijzer.nl)
-   - 2018-2024: [WoonZorgwijzer plus varianten voor regios als Waardenland, Kennemerland/IJmond, Hart van Brabant, Leiden etc.)(https://www.woonzorgwijzer.nl/plus)   
+   - 2018-2024: [WoonZorgwijzer plus varianten voor regios als Waardenland, Kennemerland/IJmond, Hart van Brabant, Leiden etc.](https://www.woonzorgwijzer.nl/plus)   
 
 
 ## **PhD dissertations:**
