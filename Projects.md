@@ -30,7 +30,7 @@
  - **Planbureau voor de Leefomgeving (Netherlands Environmental Assessment Agency)**
    - 2022-2024: [Toegang voor iedereen](https://www.pbl.nl/publicaties/toegang-voor-iedereen)
  - **Ministerie van Binnenlandse Zaken (BZK)**
-   - 2024: Ontwikkeling VoorzieningenTool in kader project [elke regio telt](https://www.elkeregiotelt.nl).
+   - 2024: Ontwikkeling VoorzieningenTool in kader project: [Elke regio telt](https://www.elkeregiotelt.nl).
  - **Joint Research Centre for the European Commission**
    - 2023-2024: [Network Model World](https://github.com/ObjectVision/NetworkModel_World)
    - 2022-2024: CUSA2 (African infrastructure corridors)
