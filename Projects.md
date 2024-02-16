@@ -45,7 +45,7 @@
 ### **Social Domain:**
  - **Together with [Stichting Infact](https://infact.eu) and [BaasGeo](https://baasgeom.com)**
    - 2016-2024: [WoonZorgwijzer 1..4](https://www.woonzorgwijzer.nl)
-   - 2018-2024: [WoonZorgwijzer plus varianten voor regios als Waardenland, Kennemerland/IJmond, Hart van Brabant, Leiden etc.](https://www.woonzorgwijzer.nl/plus)   
+   - 2018-2024: [WoonZorgwijzer plus varianten](https://www.woonzorgwijzer.nl/plus), voor regios als Waardenland, Kennemerland/IJmond, Hart van Brabant, Leiden etc.
 
 
 ## **PhD dissertations:**
