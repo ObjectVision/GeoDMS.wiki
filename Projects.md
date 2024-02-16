@@ -49,8 +49,7 @@
  - **Together with [Stichting Infact](https://infact.eu) and [BaasGeo](https://baasgeom.com)**
    - 2016-2024: [WoonZorgwijzer 1..4](https://www.woonzorgwijzer.nl)
    - 2018-2024: [WoonZorgwijzer plus varianten](https://woonzorgwijzer.nl/plus.html), voor regios als Waardenland, Kennemerland/IJmond, Hart van Brabant, Leiden etc.
- 
- - **(City & Co)[https://www.dehaagsehogeschool.nl/onderzoek/kenniscentra/city-co]**
+ - **[City & Co](https://www.dehaagsehogeschool.nl/onderzoek/kenniscentra/city-co)**
     - 2023-2025: Development of accessibility indicators for ageing cities
 
 ## **PhD dissertations:**
