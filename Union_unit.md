@@ -1,5 +1,3 @@
-*[[Relational functions]] union_unit*
-
 *[[Relational functions]] id*
 
 ## syntax
