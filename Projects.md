@@ -49,7 +49,9 @@
  - **Together with [Stichting Infact](https://infact.eu) and [BaasGeo](https://baasgeom.com)**
    - 2016-2024: [WoonZorgwijzer 1..4](https://www.woonzorgwijzer.nl)
    - 2018-2024: [WoonZorgwijzer plus varianten](https://woonzorgwijzer.nl/plus.html), voor regios als Waardenland, Kennemerland/IJmond, Hart van Brabant, Leiden etc.
-
+ 
+ - **(City & Co)[https://www.thuas.com/research/centre-expertise/city-co?_gl=1*zs2nrd*_ga*MTg4MTYwMzY4NC4xNzA4MDg0NzI2*_ga_P2JXVS1P93*MTcwODA4NDcyNi4xLjAuMTcwODA4NDcyOC4wLjAuMA..]
+    - 2023-2025: Development of accessibility indicators for ageing cities
 
 ## **PhD dissertations:**
  - Michel Grothe (2011) Keuze voor ruimte, ruimte voor keuze.
