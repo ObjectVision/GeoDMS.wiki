@@ -45,9 +45,9 @@ The value type of all arguments must match.
 
 variant 1:
 
-<pre>
-attribute&lt;destination&gt; destination_rel  (origin) := <B>connect(</B>destination/geometry, origin/geometry<B>)</B>;
-</pre>
+```
+attribute<destination> destination_rel  (origin) := connect(destination/geometry, origin/geometry);
+```
 
 | origin/geometry  |**destination_rel** |
 |------------------|-------------------:|
