@@ -14,9 +14,9 @@ strlen(*string_dataitem*) results in an uint32 [[data item]] with the **length o
 
 ## example
 
-<pre>
-attribute&lt;uint32&gt; strlenA (ADomain) := <B>strlen(</B>A<B>)</B>;
-</pre>
+```
+attribute<uint32> strlenA (ADomain) := strlen(A);
+```
 
 | A                  |**strlenA** |
 |--------------------|-----------:|
