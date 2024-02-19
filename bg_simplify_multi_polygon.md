@@ -12,7 +12,7 @@ bg_simplify_multi_polygon(*multi_polygon_data_item, simplifyfactor*) results in 
 The *bg_* prefix of the function name indicates that the implementation of operator uses [boost geometry](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/index.html) library, more specifically, the
 [simplify](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/geometry/reference/algorithms/simplify/simplify_3.html) function.
 
-A variant _bg_simplify_single_polygon_ with the same signature can be used to simplify single polyons.
+A variant _bg_simplify_single_polygon_ with the same signature can be used to simplify single polygons.
 
 ## applies to
 
