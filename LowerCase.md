@@ -18,9 +18,9 @@ data item *string_dataitem* with string [[value type]]
 
 ## example
 
-<pre>
-attribute&lt;string&gt; LowerCaseA (ADomain) := <B>LowerCase(</B>A<B>)</B>;
-</pre>
+```
+attribute<string> LowerCaseA (ADomain) := LowerCase(A);
+```
 
 | A                  | **LowerCaseA**         |
 |--------------------|------------------------|
