@@ -22,9 +22,9 @@ The [[+ operator|add]] is also in use for numeric additions. String concatenatio
 The [[domain units|domain unit]] of all arguments must match or be [[void]] (string [literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) and [[parameters|parameter]] can be concatenated with any string data item.
 
 ## example
-<pre>
-attribute&lt;string&gt; AandB (ADomain) := A <B>+</B> B;
-</pre>
+```
+attribute<string> AandB (ADomain) := A + B;
+```
 
 | A                  | B                   |**AandB**                            |
 |--------------------|---------------------|-------------------------------------|
