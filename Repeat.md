@@ -23,9 +23,9 @@ The [[domain unit]] of data items *string_dataitem* and *number* must match ([li
 
 ## example
 
-<pre>
-attribute&lt;string&gt; repeatA (ADomain) := repeat<B>(</B>A, nr<B>)</B>;
-</pre>
+```
+attribute<string> repeatA (ADomain) := repeat(A, nr);
+```
 
 | A   | nr  |**repeatA** |
 |-----|----:|------------|
