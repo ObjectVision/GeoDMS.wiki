@@ -24,9 +24,9 @@ The [[domain unit]] of all [[arguments|argument]] must match or be [[void]] ([li
 
 ## example
 
-<pre>
-attribute&lt;string&gt; replace_valueA (ADomain) := <B>replace_value(</B>A, 'Tes', 'Taart'<B>)</B>;
-</pre>
+```
+attribute<string> replace_valueA (ADomain) := replace_value(A, 'Tes', 'Taart');
+```
 
 | A               | **replace_valueA**  |
 |-----------------|---------------------|
