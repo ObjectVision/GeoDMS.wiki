@@ -14,10 +14,10 @@
 
 ## example
 
-<pre>
-parameter&lt;string&gt; CityListParam := <B>AsDataString(</B>City/Name<B>)</B>;  
-<I> result = 'Groningen,Delfzijl,Winschoten,Leeuwarden,Dokkum,Bolsward,Emmen,Assen,Hoogeveen'</I>
-</pre>
+```
+parameter<string> CityListParam := AsDataString(City/Name);  
+  result = 'Groningen,Delfzijl,Winschoten,Leeuwarden,Dokkum,Bolsward,Emmen,Assen,Hoogeveen'
+```
 
 | City/Name    | 
 |--------------|
