@@ -14,9 +14,9 @@ ltrim(*string_dataitem*) **removes space characters** before the first non space
 
 ## example
 
-<pre>
-attribute&lt;string&gt; ltrimA (ADomain) := <B>ltrim(</B>A<B>)</B>;
-</pre>
+```
+attribute<string> ltrimA (ADomain) := ltrim(A);
+```
 
 | A                  | **ltrimA**            |
 |--------------------|-----------------------|
