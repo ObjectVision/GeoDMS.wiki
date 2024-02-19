@@ -21,12 +21,12 @@ argument, grouped by the *[[relation]]* argument. The [[domain unit]] of the res
 The domain units of arguments *string_dataitem* and *relation* must match.
 
 ## example
-<pre>
-1. parameter&lt;string&gt; CityListParam := <B>AsList(</B>City/Name, ';'<B>)</B>;  
-<I> result = 'Groningen;Delfzijl;Winschoten;Leeuwarden;Dokkum;Bolsward;Emmen;Assen;Hoogeveen'</I>
+```
+1. parameter<string> CityListParam := AsList(City/Name, ';');  
+result = 'Groningen;Delfzijl;Winschoten;Leeuwarden;Dokkum;Bolsward;Emmen;Assen;Hoogeveen'
 
-2. attribute&lt;string&gt; CityList (Region) := <B>AsList(</B>City/Name, ';', City/Region_rel<B>)</B>;
-</pre>
+2. attribute<string> CityList (Region) := AsList(City/Name, ';', City/Region_rel);
+```
 
 | City/Name    | City/Region_rel |
 |--------------|----------------:|
