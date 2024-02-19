@@ -20,12 +20,12 @@
 The domain units of arguments *string_dataitem* and *relation* must match.
 
 ## example
-<pre>
-1. parameter&lt;string&gt; CityListParam := <B>AsExprList(</B>City/Name<B>)</B>;
-<I>result = 'Groningen';'Delfzijl';'Winschoten';'Leeuwarden';'Dokkum';'Bolsward';'Emmen';'Assen';'Hoogeveen'</I>
+```
+1. parameter<string> CityListParam := AsExprList(City/Name);
+result = 'Groningen';'Delfzijl';'Winschoten';'Leeuwarden';'Dokkum';'Bolsward';'Emmen';'Assen';'Hoogeveen'
 
-2. attribute&lt;string&gt; CityList (Region) := <B>AsExprList(</B>City/Name, City/Region_rel<B>)</B>;
-</pre>
+2. attribute<string> CityList (Region) := AsExprList(City/Name, City/Region_rel);
+```
 
 | City/Name    | City/Region_rel |
 |--------------|----------------:|
