@@ -38,9 +38,9 @@ The domain unit and [[values unit]] of the *startpoint* and *endpoint* [[argumen
 - [[dyna_segment]]
 
 ## example
-<pre>
-unit&lt;uint32&gt; CalcPoint := <B>dyna_point(</B>startpoint, endpoint, 5f<B>)</B>;
-</pre>
+```
+unit<uint32> CalcPoint := dyna_point(startpoint, endpoint, 5f);
+```
 
 | startpoint      | endpoint        |
 |-----------------|-----------------|
