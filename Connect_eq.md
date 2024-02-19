@@ -43,15 +43,15 @@ To arcs/polygons with null values for the *arc_polygon_match_dataitem*, no point
 ```
 unit<uint32> location : nrofrows = 5
 {
-   attribute&lt;point_rd&gt; point      := src/location/point;
-   attribute&lt;string&gt;   streetname : ['Astreet','CRoad','BStreet','DSquare','BStreet'];
-   attribute&lt;street&gt;   street_rel := rlookup(streetname, street/values);
+   attribute<point_rd> point      := src/location/point;
+   attribute<string>   streetname : ['Astreet','CRoad','BStreet','DSquare','BStreet'];
+   attribute<street>   street_rel := rlookup(streetname, street/values);
 }
 unit<uint32> road : nrofrows = 4
 {
-   attribute&lt;point_rd&gt; line (arc) := src/road/line;
-   attribute&lt;string&gt;   streetname : ['Astreet','BStreet','CRoad','DSquare'];
-   attribute&lt;street&gt;   street_rel := rlookup(streetname, street/values);
+   attribute<point_rd> line (arc) := src/road/line;
+   attribute<string>   streetname : ['Astreet','BStreet','CRoad','DSquare'];
+   attribute<street>   street_rel := rlookup(streetname, street/values);
 }
 unit<uint32> street := unique(roadarcs/street);
 
