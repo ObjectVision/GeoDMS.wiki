@@ -30,9 +30,9 @@ The *point_dataitem_dest* argument should contain unique geometries. Use the [[u
 7.159
 
 ## example
-<pre>
-attribute&lt;dest&gt; dest_rel (org) := <B>capacitated_connect(</B>dest/geometry, dest/capacity, org/geometry, org/temp<B>)</B>;
-</pre>
+```
+attribute<dest> dest_rel (org) := capacitated_connect(dest/geometry, dest/capacity, org/geometry, org/temp);
+```
 
 | org/geometry     | org/temp | **dest_rel** |
 |------------------|---------:|-------------:|
