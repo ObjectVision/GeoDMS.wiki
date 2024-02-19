@@ -33,9 +33,9 @@ attribute *polygon_data_item* with an ipoint or spoint [[value type]].
 7.135
 
 ## example
-<pre>
-unit&lt;uint32&gt; connection := <B>polygon_connectivity(</B>district/geometry<B>)</B>;
-</pre>
+```
+unit<uint32> connection := polygon_connectivity(district/geometry);
+```
 
 | F1  | F2  |
 |-----|-----|
