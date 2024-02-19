@@ -23,9 +23,9 @@ data item *arc_polygon_dataitem* with fpoint or dpoint [[value type]] and [[comp
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; segments := <B>arc2segm(</B>road/geometry<B>)</B>;
-</pre>
+```
+unit<uint32> segments := arc2segm(road/geometry);
+```
 
 | road/geometry                                         |
 |-------------------------------------------------------|
