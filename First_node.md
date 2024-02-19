@@ -18,9 +18,9 @@ data item *arc_polygon_dataitem* with fpoint or dpoint [[value type]] and [[comp
 
 ## example
 
-<pre>
-attribute&lt;fpoint&gt; first_node (Road) := <B>first_node(</B>road/geometry<B>)</B>;
-</pre>
+```
+attribute<fpoint> first_node (Road) := first_node(road/geometry);
+```
 
 | road/geometry                                        |**first_node**        |
 |------------------------------------------------------|----------------------|
