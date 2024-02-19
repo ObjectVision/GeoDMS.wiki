@@ -26,9 +26,9 @@ If the string starts with a numeric character, an underscore is used as first ch
 
 ## example
 
-<pre>
-parameter&lt;string&gt; ValidItemName := <B>AsItemName(</B>a<B>)</B>;
-</pre>
+```
+parameter<string> ValidItemName := AsItemName(a);
+```
 
 | a              | **ValidItemName**     |
 |----------------|-----------------------|
