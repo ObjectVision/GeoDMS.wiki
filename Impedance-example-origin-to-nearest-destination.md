@@ -43,17 +43,17 @@ The [[domain unit]] of attributes *impedance*, *F1* and *F2* must match.
 7.115
 
 ## example
-<pre>
-attribute&lt;meter&gt; dist_nodeset (nodeset):= <B>impedance_table(</B>
+```
+attribute<meter> dist_nodeset (nodeset):= impedance_table(
        'bidirectional;startPoint(node_rel)'
       , LinkSet/length
       , Network/F1
       , Network/F2
       , destnoder_rel
-   <B>)</B>;
+   );
 
-attribute&lt;meter&gt; distance (origin) := dist_nodeset[network/OrgNode_rel];
-</pre>
+attribute<meter> distance (origin) := dist_nodeset[network/OrgNode_rel];
+```
 
 | length  | F1  | F2  |
 |--------:|----:|----:|
