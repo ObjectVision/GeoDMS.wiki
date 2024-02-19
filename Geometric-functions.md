@@ -41,8 +41,8 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[bg_simplify_multi_polygon]] - *simplify the geometry of a multi polygon*
 - bg_buffer_single_polygon - *creates a buffer polygon for each single polygon, see for documentation: [[bg_buffer_multi_polygon]], use as functioname: bg_buffer_single_polygon*
 - [[bg_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
-- [[bg_outer_single_polygon]]
-- [[bg_outer_multi_polygon]]
+- bg_outer_single_polygon - *selects only the outer ring of a single polygon, see for documentation: [[bg_outer_multi_polygon]], use as functioname: bg_outer_single_polygon*
+- [[bg_outer_multi_polygon]] - *selects only the outer ring of a multi polygon*
 
 _Several geometric polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
 
