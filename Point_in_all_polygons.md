@@ -26,9 +26,9 @@ The *second_rel item* contains the relation to the *polygon_data_item*.
 8.035
 
 ## example
-<pre>
-unit&lt;uint32&gt; district_relations := <B>point_in_all_polygons(</B>Pointdomain/point, district/geometry<B>)</B>;
-</pre>
+```
+unit<uint32> district_relations := point_in_all_polygons(Pointdomain/point, district/geometry);
+```
 
 | **first_rel** | **second_rel** |
 |--------------:|---------------:|
