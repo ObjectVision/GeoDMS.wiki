@@ -30,9 +30,9 @@ See [[potential with kernel]] for more information on how to configure different
 The domain unit of *grid_data_item* must be a Point value type of the group CanBeDomainUnit.
 
 ## example
-<pre>
-attribute&lt;float32&gt; proxgrid (GridDomain) := <B>proximity(</B>float32(sourcegrid), pot3Range/RelWeight<B>)</B>;
-</pre>
+```
+attribute<float32> proxgrid (GridDomain) := proximity(float32(sourcegrid), pot3Range/RelWeight);
+```
 
 *sourcegrid*
 
