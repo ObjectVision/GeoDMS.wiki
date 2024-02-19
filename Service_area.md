@@ -28,19 +28,19 @@ The function results in a relation to the nodes in the nodeset. Use the [[lookup
 The [[domain units|domain unit]] of attributes *F1* and *F2* must match.
 
 ## example
-<pre>
-attribute&lt;meter&gt;       dist           (nodeset) := dijkstra(dist, F1, F2, nr_DestNode);
-attribute&lt;destination&gt; servicearea_ns (nodeset) := 
+```
+attribute<meter>       dist           (nodeset) := dijkstra(dist, F1, F2, nr_DestNode);
+attribute<destination> servicearea_ns (nodeset) := 
    rlookup(
-      <B>service_area(</B>
+      service_area(
           F1 
          ,F2
          ,dist/TraceBack
-       <B>)</B>
+       )
        , nr_DestNode
    ); 
-attribute&lt;destination&gt; servicearea (origin) := servicearea_ns[nr_OrgNode];
-</pre>
+attribute<destination> servicearea (origin) := servicearea_ns[nr_OrgNode];
+```
 
 | F1  | F2  |
 |----:|----:|
