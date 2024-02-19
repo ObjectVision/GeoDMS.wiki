@@ -23,10 +23,10 @@
 
 ## example
 
-<pre>
-attribute&lt;string&gt; substrA  (ADomain) := <B>substr(</B>A, 1, 3<B>)</B>;
-attribute&lt;string&gt; substr2A (ADomain) := <B>substr(</B>A, 1<B>)</B>;
-</pre>
+```
+attribute<string> substrA  (ADomain) := substr(A, 1, 3);
+attribute<string> substr2A (ADomain) := substr(A, 1);
+```
 
 | A                  | **substrA** | **substr2A**          |
 |--------------------|-------------|-----------------------|
