@@ -23,9 +23,9 @@ right(A, 3) is synonym for [[substr]](A, [[strlen(|strlen]]A) - 3, 3).
 
 ## example
 
-<pre>
-attribute&lt;string&gt; rightA (ADomain) := <B>right(</B>A, 3<B>)</B>;
-</pre>
+```
+attribute<string> rightA (ADomain) := right(A, 3);
+```
 
 | A                  |**rightA**       |
 |--------------------|-----------------|
