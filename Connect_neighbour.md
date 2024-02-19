@@ -31,9 +31,9 @@ The [[domain unit]] of [[arguments|argument]] *point_dataitem* and *relation* mu
 7.047
 
 ## example
-<pre>
-attribute&lt;origin&gt; origin_rel (origin) := <B>connect_neighbour(</B>origin/geometry<B>)</B>;
-</pre>
+```
+attribute<origin> origin_rel (origin) := connect_neighbour(origin/geometry);
+```
 
 | origin/geometry  |**origin_rel** |
 |------------------|---------------|
