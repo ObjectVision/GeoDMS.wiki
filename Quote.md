@@ -14,9 +14,9 @@ data item *string_dataitem* with string [[value type]]
 
 ## example
 
-<pre>
-attribute&lt;string&gt; quoteA (ADomain) := <B>quote(</B>A<B>)</B>;
-</pre>
+```
+attribute<string> quoteA (ADomain) := quote(A);
+```
 
 | A                  | **quoteA**                  |
 |--------------------|-----------------------------|
