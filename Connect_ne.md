@@ -55,7 +55,7 @@ unit<uint32> road : nrofrows = 4
 }
 unit<uint32> street := unique(roadarcs/street);
 
-unit<uint32> connect_ne := <B>connect_ne(</B>road/line, road/street_rel, location/point, location/street_rel<B>)</B>;
+unit<uint32> connect_ne := connect_ne(road/line, road/street_rel, location/point, location/street_rel);
 ```
 
 ## see also
