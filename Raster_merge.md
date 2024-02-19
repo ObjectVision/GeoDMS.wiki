@@ -41,38 +41,38 @@ At locations with *indexmap* values >= n or outside the [[range]] of the domain 
 
 ## example
 
-<pre>
-attribute&lt;uint16&gt; indexmap (DomainM):=
+```
+attribute<uint16>; indexmap (DomainM):=
   switch(
-     case(pointRow(id(DomainM)) &lt;  2s && pointCol(id(DomainM)) &lt;  2s, 0)
-    ,case(pointRow(id(DomainM)) &gt;= 2s && pointCol(id(DomainM)) &lt;  2s, 1)
-    ,case(pointRow(id(DomainM)) &gt;= 2s && pointCol(id(DomainM)) &gt;= 2s, 2)
+     case(pointRow(id(DomainM)) <  2s && pointCol(id(DomainM)) <  2s, 0)
+    ,case(pointRow(id(DomainM)) >;= 2s && pointCol(id(DomainM)) <  2s, 1)
+    ,case(pointRow(id(DomainM)) >;= 2s && pointCol(id(DomainM)) >;= 2s, 2)
     ,3
   );
 
 container SubGrids
 {
-   unit&lt;spoint&gt; DomainA := range(DomainM, point(0s,0s), point(2s,2s));
-   unit&lt;spoint&gt; DomainB := range(DomainM, point(2s,0s), point(5s,2s));
-   unit&lt;spoint&gt; DomainC := range(DomainM, point(3s,2s), point(5s,5s));
-   unit&lt;spoint&gt; DomainD := range(DomainM, point(0s,2s), point(3s,5s));
+   unit<spoint>; DomainA := range(DomainM, point(0s,0s), point(2s,2s));
+   unit<spoint>; DomainB := range(DomainM, point(2s,0s), point(5s,2s));
+   unit<spoint>; DomainC := range(DomainM, point(3s,2s), point(5s,5s));
+   unit<spoint>; DomainD := range(DomainM, point(0s,2s), point(3s,5s));
 }
 
-unit&lt;uint8&gt; codes;
+unit<uint8>; codes;
 
-attribute&lt;codes&gt; ToBeMergedI   (SubGrids/DomainA) := const(10, SubGrids/DomainA, codes);
-attribute&lt;codes&gt; ToBeMergedII  (SubGrids/DomainB) := const(20, SubGrids/DomainB, codes);
-attribute&lt;codes&gt; ToBeMergedIII (SubGrids/DomainC) := const(30, SubGrids/DomainC, codes);
-attribute&lt;codes&gt; ToBeMergedIV  (SubGrids/DomainD) := const(40, SubGrids/DomainD, codes);
+attribute<codes>; ToBeMergedI   (SubGrids/DomainA) := const(10, SubGrids/DomainA, codes);
+attribute<codes>; ToBeMergedII  (SubGrids/DomainB) := const(20, SubGrids/DomainB, codes);
+attribute<codes>; ToBeMergedIII (SubGrids/DomainC) := const(30, SubGrids/DomainC, codes);
+attribute<codes>; ToBeMergedIV  (SubGrids/DomainD) := const(40, SubGrids/DomainD, codes);
 
 Example I:
-attribute&lt;codes&gt; raster_merged (DomainM) := 
-   <B>raster_merge(</B>DomainM, codes, ToBeMergedI, ToBeMergedII, ToBeMergedIII, ToBeMergedIV<B>)</B>;
+attribute<codes>; raster_merged (DomainM) := 
+   raster_merge(DomainM, codes, ToBeMergedI, ToBeMergedII, ToBeMergedIII, ToBeMergedIV);
 
 Example II:
-attribute&lt;codes&gt; raster_merged (DomainM) := 
-   <B>raster_merge(</B>indexmap,codes, ToBeMergedI, ToBeMergedII, ToBeMergedIII, ToBeMergedIV<B>)</B>;
-</pre>
+attribute<codes>; raster_merged (DomainM) := 
+   raster_merge(indexmap,codes, ToBeMergedI, ToBeMergedII, ToBeMergedIII, ToBeMergedIV);
+```
 
 *indexmap*
 
