@@ -28,9 +28,9 @@ library, more specifically, the [simplify](https://www.boost.org/doc/libs/1_80_0
 8.031
 
 ## example
-<pre>
-attribute&lt;fpoint&gt; geometry_simplified (polygon, district) := <B>bg_simplify_linestring(</B>road/geometry, 10.0<B>)</B>;
-</pre>
+```
+attribute<fpoint> geometry_simplified (polygon, district) := bg_simplify_linestring(road/geometry, 10.0);
+```
 
 ## see also:
 - [[bg_simplify_polygon]]
