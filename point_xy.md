@@ -10,10 +10,6 @@
 
 point(*X coordinate*, *Y coordinate*, *optional coordinate unit*) results in a two-dimensional **[[point]] [[data item]]**.
 
-## description
-
-See here for a lengthy discussion about [[XY-order]].
-
 ## conditions
 
 1. The value type of the *X coordinate* and *Y coordinate* data items must match with each other and with the *coordinate unit*:
@@ -46,3 +42,7 @@ attribute<point> pointXY (ADomain) := point_xy(Xcoord, Ycoord, fpoint);
 *ADomain, nr of rows = 5*
 
 _1) default visualisation order of point data items in the table view is YX._
+
+## see also
+* [[point_yx]]
+
