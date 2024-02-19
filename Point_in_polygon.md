@@ -26,9 +26,9 @@ The point_in_polygon function was used in earlier versions of the GeoDMS to rast
 
 ## example
 
-<pre>
-attribute&lt;district&gt; district_rel (ADomain) := <B>point_in_polygon(</B>Adomain/point, district/geometry<B>)</B>;
-</pre>
+```
+attribute<district> district_rel (ADomain) := point_in_polygon(Adomain/point, district/geometry);
+```
 
 | point            |**district_rel** |
 |------------------|----------------:|
