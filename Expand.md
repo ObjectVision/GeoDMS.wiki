@@ -23,8 +23,8 @@ Expansion means placeholders are replaced by (sub)folders on the local machine. 
 
 ## example
 
-<pre>
-parameter&lt;string&gt; LocalDataProjDir := <B>expand(</B>. ,'%localDataProjDir%'<B>)</B>;
-</pre>
+```
+parameter<string> LocalDataProjDir := expand(. ,'%localDataProjDir%');
+```
 
 *result: LocalDataDir = 'C:/LocalData/operator' (or based on the value of another %localDataProjDir% configured)*
