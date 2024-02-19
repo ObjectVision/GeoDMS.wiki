@@ -14,9 +14,9 @@ rtrim(*string_dataitem*) **removes space characters** after the last non space c
 
 ## example
 
-<pre>
-attribute&lt;string&gt; rtrimA (ADomain) := <B>rtrim(</B>A<B>)</B>;
-</pre>
+```
+attribute<string> rtrimA (ADomain) := rtrim(A);
+```
 
 | A                  | **rtrimA**             |
 |--------------------|------------------------|
