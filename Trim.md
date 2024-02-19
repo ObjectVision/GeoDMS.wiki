@@ -14,9 +14,9 @@ trim(*string_dataitem*) **removes space characters** before the first and after 
 
 ## example
 
-<pre>
-attribute&lt;string&gt; trimA (ADomain) := <B>trim(</B>A<B>)</B>;
-</pre>
+```
+attribute<string> trimA (ADomain) := trim(A);
+```
 
 | A                  |  **trimA**            |
 |--------------------|-----------------------|
