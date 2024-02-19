@@ -1,5 +1,7 @@
 *[[Geometric functions]] point function*
 
+**The point function is depreciated and will be phased out. Use the [[point_xy]] or [[point_yx]] functions in stead.**
+
 [[images/point_function.png]]
 
 ## syntax
