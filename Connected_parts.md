@@ -26,9 +26,9 @@ The domain units of [[arguments|argument]] *F1* and *F2* must match.
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; connected_parts := <B>connected_parts(</B>F1, F2<B>)</B>;
-</pre>
+```
+unit<uint32> connected_parts := connected_parts(F1, F2);
+```
 
 | F1  | F2  |
 |----:|----:|
