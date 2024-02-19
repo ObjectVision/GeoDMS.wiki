@@ -24,9 +24,9 @@ data items *polygon_data_itemA* and *polygon_data_itemA* with an ipoint or spoin
 
 ## example
 
-<pre>
-parameter&lt;ipoint&gt; NorthHolland (poly) := Land/geometry <B>+</B> Texel/geometry;
-</pre>
+```
+parameter<ipoint> NorthHolland (poly) := Land/geometry + Texel/geometry;
+```
 
 ## see also
 
