@@ -22,9 +22,9 @@ The [[domain unit]] of both [[arguments|argument]] must match or be [[void]] ([l
 
 ## example
 
-<pre>
-attribute&lt;uint32&gt; strcountA (ADomain) := <B>strcount(</B>A, 't'<B>)</B>;
-</pre>
+```
+attribute<uint32> strcountA (ADomain) := strcount(A, 't');
+```
 
 | A                  |**strcountA** |
 |--------------------|--------------|
