@@ -30,9 +30,9 @@ function.
 
 ## example
 
-<pre>
-attribute&lt;fpoint&gt; buffer_circles (polygon, district) := <B>bg_buffer_multi_point(</B>district/geometry, 10.0, 16b<B>)</B>;
-</pre>
+```
+attribute<fpoint> buffer_circles (polygon, district) := bg_buffer_multi_point(district/geometry, 10.0, 16b);
+```
 
 more examples of buffer functions can be found here: [[Buffer processing|buffer processing example]]
 
