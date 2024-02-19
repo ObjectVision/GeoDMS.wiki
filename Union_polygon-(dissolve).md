@@ -29,9 +29,9 @@ This function result in problems for (integer) coordinates larger than 2^25 (aft
 
 ## example
 
-<pre>
-parameter&lt;ipoint&gt; geometry (polygon) := <B>union_polygon(</B>ipolygon(District/geometry)<B>)</B>;
-</pre>
+```
+parameter<ipoint> geometry (polygon) := union_polygon(ipolygon(District/geometry));
+```
 
 ## see also
 
