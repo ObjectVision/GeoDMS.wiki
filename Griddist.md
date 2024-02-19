@@ -39,10 +39,10 @@ The griddist function is often used to calculate off-road travel resistances, wh
 
 ## example
 
-<pre>
-attribute&lt;GridDomain&gt; GridDomain_rel (destination);
-attribute&lt;float64&gt;    griddist       (GridDomain) := <B>griddist(</B>resistance, GridDomain_rel, const(0.0, destination)<B>)</B>;
-</pre>
+```
+attribute<GridDomain> GridDomain_rel (destination);
+attribute<float64>    griddist       (GridDomain) := griddist(resistance, GridDomain_rel, const(0.0, destination));
+```
 
 *resistance*
 
