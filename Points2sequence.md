@@ -51,9 +51,9 @@ The domain units of all arguments must match.
 
 ## example
 
-<pre>
-attribute&lt;fpoint&gt; geometry (road, arc) := <B>points2sequence(</B>point, SequenceNr, ordinal<B>)</B>;
-</pre>
+```
+attribute&lt;fpoint&gt; geometry (road, arc) := points2sequence(point, SequenceNr, ordinal);
+```
 
 | point            | SequenceNr | Ordinal |
 |------------------|-----------:|--------:|
