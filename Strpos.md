@@ -18,9 +18,9 @@ The [[domain unit]] of both arguments must match or be [[void]] ([literals](http
 
 ## example
 
-<pre>
-attribute&lt;uint32&gt; strposA (ADomain) := <B>strpos(</B>A, 't'<B>)</B>;
-</pre>
+```
+attribute<uint32> strposA (ADomain) := strpos(A, 't');
+```
 
 | A                  | **strposA** |
 |--------------------|-------------|
