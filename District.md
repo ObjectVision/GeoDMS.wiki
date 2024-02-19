@@ -28,9 +28,9 @@ The domain unit of the *grid_data_item* argument must be a Point value type of t
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; unit_district := <B>district(</B>sourcegrid<B>)</B>;
-</pre>
+```
+unit<uint32> unit_district := district(sourcegrid);
+```
 
 *sourcegrid*
 
