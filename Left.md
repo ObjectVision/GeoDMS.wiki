@@ -23,9 +23,9 @@ left(A, 3) is synonym for [[substr]](A, 0, 3).
 
 ## example
 
-<pre>
-attribute&lt;string&gt; leftA (ADomain) := <B>left(</B>A, 3<B>)</B>;
-</pre>
+```
+attribute<string> leftA (ADomain) := left(A, 3);
+```
 
 | A                  |    **leftA**    |
 |--------------------|-----------------|
