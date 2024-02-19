@@ -33,9 +33,9 @@ data items *polygon_data_itemA* and *polygon_data_itemB* with an ipoint or spoin
 7.112
 
 ## example
-<pre>
-parameter&lt;ipoint&gt; geometry (poly) := square/geometry[0] <B>-</B> union_polygon/geometry;
-</pre>
+```
+parameter<ipoint> geometry (poly) := square/geometry[0] - union_polygon/geometry;
+```
 
 ## see also
 - [[sub]]
