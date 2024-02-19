@@ -35,9 +35,9 @@ The *arcs* should contain unique geometries. Use the [[unique]] function to make
 The values type of *arcs* and *points* must match.
 
 ## example
-<pre>
-container location2road := <B>connect_info(</B>road/geometry, location/geometry<B>)</B>;
-</pre>
+```
+container location2road := connect_info(road/geometry, location/geometry);
+```
 
 | road/geometry                                         |
 |-------------------------------------------------------|
