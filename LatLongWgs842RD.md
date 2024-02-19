@@ -20,9 +20,9 @@ data item *geometry* with Point value type
 
 ## example
 
-<pre>
-attribute&lt;dpoint&gt; district_rd (DDomain, polygon) := <B>LatLongWgs842RD(</B>district_LatLong, dpoint<B>)</B>;
-</pre>
+```
+attribute<dpoint> district_rd (DDomain, polygon) := LatLongWgs842RD(district_LatLong, dpoint);
+```
 
 | district_LatLong                |          **district_rd**    |
 |---------------------------------|-----------------------------|
