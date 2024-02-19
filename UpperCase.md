@@ -18,9 +18,9 @@ data item *string_dataitem* with string [[value type]]
 
 ## example
 
-<pre>
-attribute&lt;string&gt; UpperCaseA (ADomain) := <B>UpperCase(</B>A<B>)</B>;
-</pre>
+```
+attribute<string> UpperCaseA (ADomain) := UpperCase(A);
+```
 
 | A                  |  **UpperCaseA**        |
 |--------------------|------------------------|
