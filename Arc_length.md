@@ -24,9 +24,9 @@ If you want to calculate the [perimeter](wikipedia:Perimeter "wikilink"), use a 
 
 ## example
 
-<pre>
-attribute&lt;meter&gt; road_length (Road) := <B>arc_length(</B>road/geometry, meter<B>)</B>;
-</pre>
+```
+attribute<meter> road_length (Road) := arc_length(road/geometry, meter);
+```
 
 |road/geometry                                       |road_length|
 |----------------------------------------------------|----------:|
