@@ -16,6 +16,8 @@ The *nr_angles* arguments indicates how many angles are used to make the buffer 
 The *bg_* prefix of the function name indicates that the implementation of operator uses [boost geometry](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/index.html) library, more specifically, the
 [buffer](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/geometry/reference/algorithms/buffer/buffer_4.html) function.
 
+A variant _bg_buffer_single_polygon_ with the same signature can be used to buffer single polygons.
+
 ## description
 
 The bg_buffer_multi_polygon function can be used as alternative for the [[polygon inflated]] and [[polygon deflated]] functions. The
@@ -35,8 +37,8 @@ If that does not solve the issue, we advice to first use the [[split_polygon]] f
 ## applies to
 
 - [[attribute]] *polygon_data_item* with a point [[value type]] and a [[composition type|composition]] polygon.
-- [[parameter]] *size* with a [[float64]] value type
-- parameter *nr_angles* with a [[uint8]] value type
+- [[data item]] *size* with a [[float64]] value type (until version 14.11.2 argument *size* could only be a parameter)
+- [[data item]] parameter *nr_angles* with a [[uint8]] value type (until version 14.11.2 argument *nr_angles* could only be a parameter)
 
 ## since version
 
