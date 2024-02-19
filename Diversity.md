@@ -26,9 +26,9 @@ The domain unit of the *grid_data_item* argument must be a Point value type of t
 
 ## example
 
-<pre>
-attribute&lt;uint32&gt; divgrid (GridDomain) := <B>diversity(</B>sourcegrid, 2w, 1w<B>)</B>;
-</pre>
+```
+attribute<uint32> divgrid (GridDomain) := diversity(sourcegrid, 2w, 1w);
+```
 
 *sourcegrid*
 
