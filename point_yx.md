@@ -31,7 +31,7 @@ point(*Y coordinate*, *X coordinate*, *optional coordinate unit*) results in a t
 attribute<point> pointYX (ADomain) := point_yx(Ycoord, Xcoord, fpoint);
 ```
 
-| Ycoord | Xcoord | **pointXY** 1)       |
+| Ycoord | Xcoord | **pointYX** 1)       |
 |-------:|-------:|----------------------|
 | 401331 | 115135 | **{401331, 115135}** |
 | 399476 | 111803 | **{399476, 111803}** |
