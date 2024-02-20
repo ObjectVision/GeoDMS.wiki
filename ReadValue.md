@@ -35,11 +35,11 @@ container ReadValue
 {
    parameter<string>  file: StorageName = "%projDir%/data/text.txt",  StorageType = "str";
 
-   parameter<uint32>  Value1 := ReadValue(file, uint32,  0);              <I>result = 6</I>
-   parameter<float32> Value2 := ReadValue(file, float32, Value1/ReadPos); <I>result = 9.02</I>
-   parameter<string>  Value3 := ReadValue(file, string,  Value2/ReadPos); <I>result = Test</I>
-   parameter<bool>    Value4 := ReadValue(file, bool,    Value3/ReadPos); <I>result = True</I>
-   parameter<uint32>  Value5 := ReadValue(file, uint32,  Value4/ReadPos); <I>result = 25000</I>
+   parameter<uint32>  Value1 := ReadValue(file, uint32,  0);              // result = 6
+   parameter<float32> Value2 := ReadValue(file, float32, Value1/ReadPos); // result = 9.02
+   parameter<string>  Value3 := ReadValue(file, string,  Value2/ReadPos); // result = Test
+   parameter<bool>    Value4 := ReadValue(file, bool,    Value3/ReadPos); // result = True
+   parameter<uint32>  Value5 := ReadValue(file, uint32,  Value4/ReadPos); // result = 25000
 };
 ```
 
