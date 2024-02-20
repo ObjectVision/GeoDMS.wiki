@@ -25,10 +25,10 @@ The [[composition type|composition]] need to be configured to poly. The [[Sequen
 7.130
 
 ## example
-<pre>
-parameter&lt;string&gt; param               := '{10: 41 9999 42 10 600 1 7 116 0 110}';
-parameter&lt;uint32&gt; param_uint32 (poly) := <B>uint32Seq(</B>source/param<B>)</B>;
-</pre>
+```
+parameter<string> param               := '{10: 41 9999 42 10 600 1 7 116 0 110}';
+parameter<uint32> param_uint32 (poly) := uint32Seq(source/param);
+```
 
 | param_uint32                           |
 |----------------------------------------|
