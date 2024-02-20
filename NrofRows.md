@@ -22,10 +22,10 @@ NrofRows(*domainunit*) or \#*domainunit* results in a uint32 [[parameter]] with 
 
 ## example
 
-<pre>
-1. parameter&lt;uint32&gt; rowsRegions := <B>NrofRows(</B>Region<B>)</B>; *result = 5*
-2. parameter&lt;uint32&gt; rowsRegions := <B>#</B>RegionDomain;    *result = 5*;
-</pre>
+```
+1. parameter<uint32> rowsRegions := NrofRows(Region); // result = 5
+2. parameter<uint32> rowsRegions := #RegionDomain;    // result = 5
+```
 
 | RegionDomain |
 |-------------:|
