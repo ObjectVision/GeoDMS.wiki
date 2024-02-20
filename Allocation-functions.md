@@ -50,7 +50,7 @@ When applied iteratively with a feedback from future (neigbourhood dependend) yi
 More information on the discrete allocation function can alse be found at our wiki.
 
 ## example
-<pre>
+````
 container allocate_discrete := 
    discrete_alloc(
        lu_type/name
@@ -66,10 +66,9 @@ container allocate_discrete := 
       ,FeasibleSolution
    )
  {
-    attribute&lt;lu_type&gt; alloc (GridDomain) := <B>landuse</B>[Compacted/BaseGrid];
+    attribute<lu_type> alloc (GridDomain) := landuse[Compacted/BaseGrid];
  }
-
-</pre>
+````
 ## full script
 
 -   [[full discrete alloc script]]
