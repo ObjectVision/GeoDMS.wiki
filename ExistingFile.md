@@ -20,8 +20,8 @@ If no path information is configured, the default path for both arguments is the
 
 ## example
 
-<pre>
-parameter&lt;string&gt; ExistingFile := <B>ExistingFile(</B>'c:/tmp/test.txt', 'd:/tmp/test.txt'<B>)</B>;
-</pre>
+```
+parameter<string> ExistingFile := ExistingFile('c:/tmp/test.txt', 'd:/tmp/test.txt');
+```
 
 *result: Updating this item results in the value 'd:/tmp/test.txt' if this file exists and if not in the value 'c:/tmp/test.txt'.*
