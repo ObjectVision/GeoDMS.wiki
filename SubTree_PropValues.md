@@ -1,4 +1,4 @@
-*[[MetaScript functions]] SubTree_PropValues*
+*[[Miscellaneous functions]] SubTree_PropValues*
 
 ## syntax
 
