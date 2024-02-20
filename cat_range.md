@@ -29,12 +29,12 @@ The cat_range function configures a half open range. This means the value of arg
 
 1. uint32 domain unit
 
-<pre>
-unit&lt;uint32&gt; Province := <B>cat_range(</B>uint32, 1, 13<B>)</B>
+```
+unit<uint32> Province := cat_range(uint32, 1, 13)
 {
-   attribute&lt;.&gt; id := id(.);
+   attribute<.> id := id(.);
 }
-</pre>
+```
 
 | Province/id |
 |------------:|
