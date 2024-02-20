@@ -25,9 +25,9 @@ The *source_filename* must exist, if not an error is generated.
 The folder of the *target_filename* to which the file is copied will be created, if it did not already exists.
 
 ## example
-<pre>
-parameter&lt;string&gt; InitFile := <B>InitFile(</B>'c:/tmp/test.txt', 'd:/tmp/test.txt'<B>)</B>;
-</pre>
+```
+parameter<string> InitFile := InitFile('c:/tmp/test.txt', 'd:/tmp/test.txt');
+```
 
 *result: updating this item copies the source file c:/tmp/test.txt to the target file d:/tmp/test.txt if this targetfile does not yet exists.*
 
