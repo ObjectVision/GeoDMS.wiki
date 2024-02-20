@@ -29,19 +29,19 @@ In the GeoDMS this argument is passed as a uint32 [[parameter]], see the [enumer
 
 ## example
 
-<pre>
-parameter&lt;string&gt; Text  := dquote('Corop') + ';' + dquote('CoropLabel');
-parameter&lt;string&gt; Quote :=  quote('Corop') + ';' +  quote('CoropLabel');
-parameter&lt;string&gt; Comma := dquote('Corop') + ',' + dquote('CoropLabel');
+````
+parameter<string> Text  := dquote('Corop') + ';' + dquote('CoropLabel');
+parameter<string> Quote :=  quote('Corop') + ';' +  quote('CoropLabel');
+parameter<string> Comma := dquote('Corop') + ',' + dquote('CoropLabel');
 
-<I>// the following regex_match functions check if the text parameters only</I>
-<I>// contain double quoted column names separated by semicolons</I>
-<I>// and no other characters</I>
+// the following regex_match functions check if the text parameters only
+// contain double quoted column names separated by semicolons
+// and no other characters
 
-parameter&lt;bool&gt; T := <B>regex_match(</B>text,  '"[^"]*+"(;"[^"]*+")*+'<B>)</B>; <I>result = True</I>
-parameter&lt;bool&gt; Q := <B>regex_match(</B>quote, '"[^"]*+"(;"[^"]*+")*+'<B>)</B>; <I>result = False (due to single quote)</I>
-parameter&lt;bool&gt; C := <B>regex_match(</B>comma, '"[^"]*+"(;"[^"]*+")*+'<B>)</B>; <I>result = False (due to comma)</I>
-</pre>
+parameter<bool> T := regex_match(text,  '"[^"]*+"(;"[^"]*+")*+'); // result = True
+parameter<bool> Q := regex_match(quote, '"[^"]*+"(;"[^"]*+")*+'); // result = False (due to single quote)</I>
+parameter<bool> C := regex_match(comma, '"[^"]*+"(;"[^"]*+")*+'); // result = False (due to comma)</I>
+````
 
 ## see also
 
