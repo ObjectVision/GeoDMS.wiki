@@ -16,15 +16,15 @@ There is a list of all [[properties|property]].
 
 ## example
 
-<pre>
-attribute&lt;meter&gt; A (ADomain) := B + C,  descr = "A is the sum of B and C";
+````
+attribute<meter> A (ADomain) := B + C,  descr = "A is the sum of B and C";
 {
-   parameter&lt;string&gt; name       := <B>PropValue(</B>A, 'name'<B>)</B>;       <I>result = 'A'</I>
-   parameter&lt;string&gt; valuesunit := <B>PropValue(</B>A, 'ValuesUnit'<B>)</B>; <I>result = 'meter'</I>
-   parameter&lt;string&gt; expr       := <B>PropValue(</B>A, 'expr'<B>)</B>;       <I>result = 'B + C'</I>
-   parameter&lt;string&gt; descr      := <B>PropValue(</B>A, 'descr<B>)</B>;       <I>result = 'A is the sum of B and C'</I>
+   parameter<string> name       := PropValue(A, 'name');       // result = 'A'
+   parameter<string> valuesunit := PropValue(A, 'ValuesUnit'); // result = 'meter'
+   parameter<string> expr       := PropValue(A, 'expr');       // result = 'B + C'
+   parameter<string> descr      := PropValue(A, 'descr);       // result = 'A is the sum of B and C'
 }
-</pre>
+````
 
 ## see also
 
