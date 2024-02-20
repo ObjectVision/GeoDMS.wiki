@@ -23,9 +23,9 @@ The [[values unit]] of the resulting data item and of the *valuesrange* argument
 
 ## example
 
-<pre>
-attribute &lt;float32&gt; rand (ADomain) := <B>rnd_uniform(</B>0, ADomain, range(float32, 0f, 1f)<B>)</B>;
-</pre>
+```
+attribute <float32> rand (ADomain) := rnd_uniform(0, ADomain, range(float32, 0f, 1f));
+```
 
 | **rand**     |
 |-------------:|
