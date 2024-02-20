@@ -6,10 +6,10 @@ Miscellaneous [[functions|Operators and functions]] are functions not categorize
 
 <!-- -->
 
-- [[PropValue]] - *string parameter with the value of the property*
-- [[SubItem_PropValues]]
-- [[SubTree_PropValues]]
-- [[Inherited_PropValues]]
+- [[PropValue]]            - *string parameter with the value of the property*
+- [[SubItem_PropValues]]   - *string attribute with the values of the property of the direct subitems*
+- [[SubTree_PropValues]]   - *string attribute with the value of the property of all subitems*
+- [[Inherited_PropValues]] - *string attribute with the value of the property of all subitems and inherited items*
 
 <!-- -->
 
@@ -33,4 +33,4 @@ Miscellaneous [[functions|Operators and functions]] are functions not categorize
 - [[GeoDmsBuildConfig]] - *parameter indicating if the running GeoDMS executable is a Release or Debug version*
 - [[GeoDmsPlatform]] - *parameter indicating if the running GeoDMS executable is a Win32 or X64 version*
 
-- [[FenceContainer]] - * *
+- [[FenceContainer]] - *structure used to calculate a set of items in a configured sequence*
