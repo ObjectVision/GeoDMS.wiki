@@ -14,8 +14,8 @@ The subitem function can be used to refer to a [[tree item]], see the example:
 
 ### example
 
-<pre>
-attribute&lt;uint32&gt; att (ADomain) := <B>subitem(</B>unique/Regions,'Values'<B>)</B>;
-</pre>
+```
+attribute<uint32> att (ADomain) := subitem(unique/Regions,'Values');
+```
 
 results in a reference to the values subitem of unique/Regions
