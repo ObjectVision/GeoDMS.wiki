@@ -23,16 +23,16 @@ unit AtomicRegions with [[value types|value type]]:
 The names of the regions ([[subitems|subitem]] of the third argument of the [[overlay]] function need to match with the values of the [[PartioningName]] argument.
 
 ## example
-<pre>
-unit&lt;uint8&gt; lu_type: nrofrows = 3
+````
+unit<uint8> lu_type: nrofrows = 3
 { 
-   attribute&lt;string&gt; PartioningName: ['Living','Working','Nature'];
+   attribute<string> PartioningName: ['Living','Working','Nature'];
 }
 container regionSets
 {
-   attribute&lt;regMaps/p1&gt; Nature  (DomainGrid) := regMaps/p1Map;
-   attribute&lt;regMaps/p1&gt; Living  (DomainGrid) := regMaps/p1Map;
-   attribute&lt;regMaps/p2&gt; Working (DomainGrid) := regMaps/p2Map;
+   attribute<regMaps/p1> Nature  (DomainGrid) := regMaps/p1Map;
+   attribute<regMaps/p1> Living  (DomainGrid) := regMaps/p1Map;
+   attribute<regMaps/p2> Working (DomainGrid) := regMaps/p2Map;
 }
-unit&lt;uint16&gt; AtomicRegions := overlay(lu_type/PartioningName, DomainGrid, regionSets);
-</pre>
+unit<uint16> AtomicRegions := overlay(lu_type/PartioningName, DomainGrid, regionSets);
+````
