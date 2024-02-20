@@ -58,9 +58,9 @@ The evaluation of a for_each_ind is executed when the meta/scheme information is
 
 ## examples
 
-<pre>
+```
 1: 
-container regions := <B>for_each_ind(</B> 
+container regions := for_each_ind( 
        'nedvld'                                <I>// options </I>
       ,Relational/Region/Name                  <I>// name</I>
       ,'Relational/Region/NrInhabitants[rel]'  <I>// expression</I>
@@ -68,8 +68,8 @@ container regions := <B>for_each_ind(</B> 
       ,uint32                                  <I>// values unit</I>
       ,Relational/Region/Label                 <I>// label</I>
       ,Relational/Region/Descr                 <I>// description</I>
-   <B>)</B>;
-</pre>
+   );
+```
 
 | Name         | rel | NrInhabitants | Label | Descr |
 |--------------|----:|--------------:|-------|-------|
@@ -81,48 +81,48 @@ container regions := <B>for_each_ind(</B> 
 
 *result: Container regions with a parameter for each province, with as value the NrInhabitants for this province. The name, expression, domain and values unit, label and description for these parameters are determined by the for_each_nedvld function.*
 
-<pre>
+```
 2: 
-container FactorData := <B>for_each_ind(</B> 
-       'ndvndacu'                                 <I>// options</I>
-      ,MetaData/Factors/Name                      <I>// name</I>
-      ,Geography/Albers1kmGrid                    <I>// domain unit</I>
-      ,Units                                      <I>// container with configuration of values units</I>
-      ,MetaData/Factors/ValuesUnit                <I>// values units</I>
-      ,MetaData/Factors/Descr                     <I>// description</I>
-      ,'%sourceDataProjDir%.ASC/'+FileName+'.asc' <I>// storage name</I>
-  <B>)</B>;   
-</pre>
+container FactorData := for_each_ind( 
+       'ndvndacu'                                 // options
+      ,MetaData/Factors/Name                      // name
+      ,Geography/Albers1kmGrid                    // domain unit
+      ,Units                                      // container with configuration of values units
+      ,MetaData/Factors/ValuesUnit                // values units
+      ,MetaData/Factors/Descr                     // description
+      ,'%sourceDataProjDir%.ASC/'+FileName+'.asc' // storage name
+  );   
+```
 
 *result: container Factordata with an attribute for each factor. These factors are read from .asc storages. The name, domain and values unit, description, storagename and cdf for these attributes are determined by the for_each_ndvndacu function. The values units read from the data item: MetaData/Factors/ValuesUnit(fourth argument) need to be direct subitems of the Units(third argument) container.*
 
-<pre>
+```
 3: 
-container RegionGrids := <B>for_each_ind(</B>
-       'nedvn'                                           <I>// options</I>
-      ,UniqueRegionRefs/Values                           <I>// name</I>
-      ,'JrcFactorData/'+URR/Values+'[domain/grid_rel]'   <I>// expression</I>
-      ,domain                                            <I>// domain unit</I>
-      ,Geography/Regions                                 <I>// container with configuration of values units</I>
-      ,UniqueRegionRefs/Values                           <I>// values units</I>
+container RegionGrids := for_each_ind(
+       'nedvn'                                           // options
+      ,UniqueRegionRefs/Values                           // name
+      ,'JrcFactorData/'+URR/Values+'[domain/grid_rel]'   // expression
+      ,domain                                            // domain unit
+      ,Geography/Regions                                 // container with configuration of values units
+      ,UniqueRegionRefs/Values                           // values units
   <B>)</B>; 
-</pre>
+```
 
 *result: container RegionGrids with an attribute for each UniqueRegionRefs. The name, expression, domain and values unit for these attributes are determined by the for_each_nedvn function. The values units read from the data item: UniqueRegionRefs/Values(fifth argument) need to be direct subitems of the Geography/Regions(fourth argument) container.*
 
-<pre>
+```
 4:
-container RegionGrids := <B>for_each_ind(</B>
-      'ndvdatru'                                      <I>// options</I>
-     ,period/Name                                     <I>// name</I>
-     ,griddomain                                      <I>// domain unit</I>
-     ,nrpersons                                       <I>// values unit</I>
-     ,'urban population per cell'                     <I>// description</I>
-     ,'%SourceDataDir%/pop/' + period/name + '.tif'   <I>// storage name (name of tiff files)</I>
-     ,gdal.grid                                       <I>// storage type</I>
-     ,true                                            <I>// StorageReadOnly status</I>
-     , '%SourceDataDir%/meta/' + period/name + '.html' <I>// url, name of html files</I>
-   <B>)</B>; 
-</pre>
+container RegionGrids := for_each_ind(
+      'ndvdatru'                                       // options
+     ,period/Name                                      // name
+     ,griddomain                                       // domain unit
+     ,nrpersons                                        // values unit
+     ,'urban population per cell'                      // description
+     ,'%SourceDataDir%/pop/' + period/name + '.tif'    // storage name (name of tiff files)
+     ,gdal.grid                                        // storage type
+     ,true                                             // StorageReadOnly status
+     , '%SourceDataDir%/meta/' + period/name + '.html' // url, name of html files
+   ); 
+```
 
 *result: container RegionGrids with an attribute for each period, read from a tif file per period. The StorageReadOnly property is set to True for each file. Furthermore descriptions and urls are configured for each subitem.*
