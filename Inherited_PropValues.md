@@ -22,42 +22,42 @@
 
 ## example
 
-<pre>
+```
 1.
-unit&lt;uint32&gt; Region: nrofrows = 5;
+unit<uint32> Region: nrofrows = 5;
 {
-   attribute&lt;uint32&gt; RegionNr         : [0,1,2,3,4];
-   attribute&lt;string&gt; MetaScriptName   : ['NH','ZH','UT','NB','GE'];
-   attribute&lt;uint32&gt; sumNrInhabitants : [550,1025,300,200,0];
-   attribute&lt;string&gt; RegionLabel      : ['hs: Ams','hs: DB','hs: Ut','hs:DH',null];
-   attribute&lt;string&gt; RegionDescr      : ['Texel..Gooi','Carnaval','Dom',null,null];
+   attribute<uint32> RegionNr         : [0,1,2,3,4];
+   attribute<string> MetaScriptName   : ['NH','ZH','UT','NB','GE'];
+   attribute<uint32> sumNrInhabitants : [550,1025,300,200,0];
+   attribute<string> RegionLabel      : ['hs: Ams','hs: DB','hs: Ut','hs:DH',null];
+   attribute<string> RegionDescr      : ['Texel..Gooi','Carnaval','Dom',null,null];
 }
-unit&lt;uint32&gt; PropValueSource := Region
+unit<uint32> PropValueSource := Region
 {
-   parameter&lt;string&gt; label            : ['ABC'];
-   parameter&lt;uint32&gt; sumNrInhabitants : [2,5,3,2,0];
+   parameter<string> label            : ['ABC'];
+   parameter<uint32> sumNrInhabitants : [2,5,3,2,0];
 
-   unit&lt;uint32&gt;      domainA: nrofrows = 9;
-   unit&lt;float64&gt;     valuesB := baseunit('b', float64);
+   unit<uint32>      domainA: nrofrows = 9;
+   unit<float64>     valuesB := baseunit('b', float64);
 
    container sublevel
    {
-      attribute&lt;uint32&gt; meanNrInhabitants (PropValueSource): [1,2,1,1,0];
+      attribute<uint32> meanNrInhabitants (PropValueSource): [1,2,1,1,0];
    }
 }
 
-unit&lt;uint32&gt; name := <B>Inherited_PropValues(</B>PropValueSource,'name'<B>)</B>;
-unit&lt;uint32&gt; expr := <B>Inherited_PropValues(</B>PropValueSource,'expr'<B>)</B>;
-</pre>
+unit<uint32> name := Inherited_PropValues(PropValueSource,'name');
+unit<uint32> expr := Inherited_PropValues(PropValueSource,'expr');
+```
 
-<pre>
+```
 2.
-unit&lt;uint32&gt; property : nrofrows = 2
+unit<uint32> property : nrofrows = 2
 {
-   parameter&lt;string&gt; name: ['name','expr'];
+   parameter<string> name: ['name','expr'];
 }
-unit&lt;uint32&gt; name_and_expr := <B>Inherited_PropValues(</B>PropValueSource, property/name<B>)</B>;
-</pre>
+unit<uint32> name_and_expr := Inherited_PropValues(PropValueSource, property/name);
+```
 
 | name             |
 |------------------|
