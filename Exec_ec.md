@@ -24,21 +24,21 @@ This example shows how to use the *exec_ec* function to make a list of files in 
 
 The CanGenerate parameter can be used in your expression to process all files, making sure the list of files or an error code is generated first.
 
-<pre>
+```
 container folderinfo
 {
   container impl
   {
-     parameter&lt;string&gt; FileNameDirInfo := '%LocalDataProjDir%/dirinfo_' + date +'.str';
-     parameter&lt;string&gt; DirCmdOrg       := Expand(., 'Dir '+ XmlDir +'/*.xml > ' + FileNameDirInfo);
-     parameter&lt;string&gt; DirCmd          := Replace(DirCmdOrg, '/', '\\') + ' /B';
+     parameter<string> FileNameDirInfo := '%LocalDataProjDir%/dirinfo_' + date +'.str';
+     parameter<string> DirCmdOrg       := Expand(., 'Dir '+ XmlDir +'/*.xml > ' + FileNameDirInfo);
+     parameter<string> DirCmd          := Replace(DirCmdOrg, '/', '\\') + ' /B';
    }
 
-   parameter&lt;uint32&gt; writeFileList     := 
-      <B>exec_ec(</B>Expand(., '%env:ComSpec%'), '/c ' + impl/DirCmd, Expand(., '%LocalDataProjDir%')<B>)</B>;
-   parameter&lt;bool&gt;   CanGenerate       := writeObjectenlijst == 0;
+   parameter<uint32> writeFileList     := 
+      exec_ec(Expand(., '%env:ComSpec%'), '/c ' + impl/DirCmd, Expand(., '%LocalDataProjDir%'));
+   parameter<bool>   CanGenerate       := writeObjectenlijst == 0;
 }
-</pre>
+```
 
 ## see also
 
