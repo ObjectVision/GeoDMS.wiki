@@ -8,7 +8,7 @@
 
 ## definition
 
-Get_X(*point data item*) results in a [[data item]] with the **X coordinates** of the *point data item* [[point]] data item.
+Get_X(*point data item*) results in a [[data item]] with the **X coordinates** of the *point data item*.
 
 ## applies to
 
