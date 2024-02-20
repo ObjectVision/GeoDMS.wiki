@@ -19,32 +19,33 @@ The values unit of the each MinClaim attribute with [[value type]]: uint32
 The names of the MinClaims attributes need to match with the values of the TypeNames argument.
 
 ## example
-<pre>
+````
+
 container region
 {
-   unit&lt;uint8&gt; p1: nrofrows = 1;
-   unit&lt;uint8&gt; p2: nrofrows = 2;
+   unit<uint8> p1: nrofrows = 1;
+   unit<uint8> p2: nrofrows = 2;
 }
 container claim_source
 {
-   unit&lt;float32&gt;      Meter      := BaseUnit('m', float32);
-   unit&lt;float32&gt;      Ha         := 10000.0 * Meter * Meter;
-   parameter&lt;float32&gt; nrHaPerCel := 1[claim_sources/Ha];
+   unit<float32>      Meter      := BaseUnit('m', float32);
+   unit<float32>      Ha         := 10000.0 * Meter * Meter;
+   parameter<float32> nrHaPerCel := 1[claim_sources/Ha];
    
    container p1
    {
-      attribute&lt;Ha&gt; Nature_min (region/p1) : [12];
-      attribute&lt;Ha&gt; Living_min (region/p1) :  [5];
+      attribute<Ha> Nature_min (region/p1) : [12];
+      attribute<Ha> Living_min (region/p1) :  [5];
    }
    container p2
    {
-       attribute&lt;Ha&gt; Working_min (regionMaps/p2): [6,2];
+       attribute<Ha> Working_min (regionMaps/p2): [6,2];
    }
  }
  container claims_min: Using = "claim_source"
  {
-    attribute&lt;uint32&gt; Living  (region/p1) := uint32(p1/Living_min  / nrHaPerCel);
-    attribute&lt;uint32&gt; Working (region/p2) := uint32(p2/Working_min / nrHaPerCel);
-    attribute&lt;uint32&gt; Nature  (region/p1) := uint32(p1/Nature_min  / nrHaPerCel);
+    attribute<uint32> Living  (region/p1) := uint32(p1/Living_min  / nrHaPerCel);
+    attribute<uint32> Working (region/p2) := uint32(p2/Working_min / nrHaPerCel);
+    attribute<uint32> Nature  (region/p1) := uint32(p1/Nature_min  / nrHaPerCel);
 }
-</pre>
+````
