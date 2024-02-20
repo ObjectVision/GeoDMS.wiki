@@ -33,12 +33,12 @@ In earlier GeoDMS versions also a range property was in use. This property was u
 
 1. uint32 domain unit
 
-<pre>
-unit&lt;uint32&gt; Province := <B>range(</B>uint32, 1, 13<B>)</B>
+```
+unit<uint32> Province := range(uint32, 1, 13)
 {
-   attribute&lt;.&gt; id := id(.);
+   attribute<.> id := id(.);
 }
-</pre>
+```
 
 | Province/id |
 |------------:|
@@ -59,12 +59,12 @@ unit&lt;uint32&gt; Province := <B>range(</B>uint32, 1, 13<B>)</B>
 
 2. spoint domain unit
 
-<pre>
-unit&lt;spoint&gt; GridDomain := <B>range(</B>spoint, point(10s, 14s), point(15s, 19s)<B>)</B>
+```
+unit<spoint> GridDomain := range(spoint, point(10s, 14s), point(15s, 19s))
 { 
-   attribute&lt;.&gt; id := id(.); 
+   attribute<.> id := id(.);
 }
-</pre>
+```
 
 GridDomain/id
 
