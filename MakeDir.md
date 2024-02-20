@@ -18,8 +18,8 @@ In the GeoDMS use forward slashes(/) in path names in stead of backward slashes.
 
 ## example
 
-<pre>
-parameter&lt;string&gt; MakeDir := <B>MakeDir(</B>'c:/tmp'<B>)</B>;
-</pre>
+```
+parameter<string> MakeDir := MakeDir('c:/tmp');
+```
 
 *result: updating this parameter creates a new folder: c:\tmp.*
