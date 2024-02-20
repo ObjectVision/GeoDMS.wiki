@@ -29,14 +29,14 @@ In the GeoDMS this argument is passed as a uint32 [[parameter]], see the [enumer
 7.011
 
 ## example
-<pre>
-parameter&lt;string&gt; Text := dquote('Corop') + ';' + dquote('CoropLabel')";
+````
+parameter<string> Text := dquote('Corop') + ';' + dquote('CoropLabel')";
 
-<I>// the following regex_replace function replaces double quoted headers</I>
-<I>// by the newvalue: 'NewLabel'</I>
+// the following regex_replace function replaces double quoted headers
+// by the newvalue: 'NewLabel'
 
-parameter&lt;bool&gt; NewLabels := <B>regex_replace(</B>Text, '\"[^\"]*+\"',quote('NewLabel'));
-</pre>
+parameter<bool> NewLabels := regex_replace(Text, '\"[^\"]*+\"',quote('NewLabel'));
+````
 
 *result = 'NewLabel';'NewLabel*'
 
