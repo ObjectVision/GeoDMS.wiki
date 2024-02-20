@@ -14,9 +14,9 @@ The [[domain unit]] of this attribute is the set of land use types.
 
 ## example
 
-<pre>
-unit&lt;uint8&gt; lu_type: nrofrows = 3
+````
+unit<uint8> lu_type: nrofrows = 3
 { 
-   attribute&lt;string&gt; PartioningName: ['Living','Working','Nature'];
+   attribute<string> PartioningName: ['Living','Working','Nature'];
 }
-</pre>
+````
