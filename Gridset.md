@@ -33,33 +33,33 @@ The evaluation of a gridset, like the [[BaseUnit]] is executed when the meta/sch
 If multiple [[geographic grid domains|geographic grid domain]] are needed, use the [[range]] function with arguments that might result from primary data and a gridset with arguments not dependent on primary data (see example 2). The variable arguments of the range are not part of the meta/scheme information and do not influence the speed in expanding tree items in the GUI. 
 
 ## example
-<pre>
+```
 unit&lt;fpoint&gt; rdc_m := range(fpoint, point(300000f,0f), point(625000f,280000f))
 ,  label = "rijksdriehoekmeting in meters";
 
-1. unit&lt;spoint&gt; rdc_100 := range(
-      <B>gridset(</B>
+1. unit<spoint> rdc_100 := range(
+      gridset(
           rdc_m
          ,point(  -100f,   100f, rdc_m)
          ,point(625000f, 10000f, rdc_m)
          ,spoint
-      <B>)</B>
+      )
       ,point(   0s,    0s)
       ,point(3250s, 2700s)
    );
 
-2. unit&lt;ipoint&gt; ahn_tiles_gridset :=
-      <B>gridset(</B>
+2. unit<ipoint> ahn_tiles_gridset :=
+      gridset(
                point_rd
               ,point(-0.5[m], 0.5[m], point_rd)
               ,point(0f, 0f, point_rd)
               ,ipoint
-      <B>)</B>;
-   unit&lt;ipoint&gt; ahn_tile_I:=
+      );
+   unit<ipoint> ahn_tile_I:=
       range(
             ahn_tiles_gridset
     	   ,point(bbox/y_max, bbox/x_min, point_rd)[ahn_tiles_gridset]
 	   ,point(bbox/y_max, bbox/x_min, point_rd)[ahn_tiles_gridset] 
             + point(nr_rows_int32, nr_cols_int32, ahn_tiles_gridset)
       );
-</pre>
+```
