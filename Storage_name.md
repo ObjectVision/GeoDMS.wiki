@@ -16,10 +16,10 @@ storage_name(*item_with_storage*) results in a string [[parameter]] with the **v
 
 ## example
 
-<pre>
-1. attribute&lt;uint8&gt;  griddata (GridUnit): StorageName = "%projdir%/data/testgrid.asc";
-2. parameter&lt;string&gt; storage_name := <B>storage_name(</B>griddata<B>)</B>;
-</pre>
+```
+1. attribute<uint8>  griddata (GridUnit): StorageName = "%projdir%/data/testgrid.asc";
+2. parameter<string> storage_name := storage_name(griddata);
+```
 
 *result: storage_name = 'c:/prj/tst/data/testgrid.asc'*
 
