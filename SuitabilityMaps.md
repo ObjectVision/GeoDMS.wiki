@@ -20,12 +20,12 @@ The names of the SuitabilityMap attributes need to match with the values of the 
 
 ## example
 
-<pre>
+````
 container source
 {
    container Suitability
    {
-     attribute&lt;EurM2&gt; Living (GridDomain): 
+     attribute<EurM2> Living (GridDomain): 
        [
         1 , 2,  5,  4,  3, 1,
         2,  5,  8,  9,  7, 3,
@@ -34,7 +34,7 @@ container source
         4,  9,  9,  5,  3, 2,
         2,  2,  4,  3,  1, 1
        ];
-       attribute&lt;EurM2&gt; Working (GridDomain):
+       attribute<EurM2> Working (GridDomain):
        [
         1, 1, 2,  3,  4,  6,
         2, 3, 4,  6,  8,  9,
@@ -43,7 +43,7 @@ container source
         2, 4, 5,  5,  3,  2,
         1, 1, 2,  1,  1,  1
        ];
-       attribute&lt;EurM2&gt; Nature (GridDomain):
+       attribute<EurM2> Nature (GridDomain):
        [
         3, 3, 3, 2, 2, 2,
         3, 3, 2, 2, 2, 2,
@@ -57,13 +57,13 @@ container source
 
 container Compacted
 {
-   unit&lt;uint32&gt; ADomain := select_with_org_rel(FreeLand = True), label = "allocation domain";
+   unit<uint32> ADomain := select_with_org_rel(FreeLand = True), label = "allocation domain";
 
-   unit&lt;uint32&gt; SuitabilityMaps := Adomain
+   unit<uint32> SuitabilityMaps := Adomain
    {
-      attribute&lt;EurM2&gt; Living  := Suitability/Living[ADomain/org_rel];
-      attribute&lt;EurM2&gt; Working := Suitability/Working[ADomain/org_rel];
-      attribute&lt;EurM2&gt; Nature  := Suitability/Nature[ADomain/org_rel];
+      attribute<EurM2> Living  := Suitability/Living[ADomain/org_rel];
+      attribute<EurM2> Working := Suitability/Working[ADomain/org_rel];
+      attribute<EurM2> Nature  := Suitability/Nature[ADomain/org_rel];
     }
 }
-</pre>
+````
