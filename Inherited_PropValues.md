@@ -1,4 +1,4 @@
-*[[MetaScript functions]] Inherited_PropValues*
+*[[Miscellaneous functions]] Inherited_PropValues*
 
 ## syntax
 
