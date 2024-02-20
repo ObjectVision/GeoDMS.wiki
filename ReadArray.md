@@ -36,18 +36,18 @@ Use the [[ReadValue]] function to read specific values from a text file.
 
 ## example
 
-<pre>
+```
 container ReadArray
 {
-   parameter&lt;string&gt;  file:  StorageName = "%projDir%/data/text.txt",  StorageType = "str";
+   parameter<string> file:  StorageName = "%projDir%/data/text.txt",  StorageType = "str";
 
-   unit&lt;uint32&gt; HDomain: nrofrows = 4;
-   unit&lt;uint32&gt; BDomain: nrofrows = 6;
+   unit<uint32> HDomain: nrofrows = 4;
+   unit<uint32> BDomain: nrofrows = 6;
 
-   attribute&lt;string&gt; Header   (HDomain) := <B>ReadArray(</B>File, HDomain, string, 0<B>)</B>;
-   attribute&lt;string&gt; BodyRow1 (BDomain) := <B>ReadArray(</B>File, BDomain, string, Header/ReadPos<B>)</B>;
+   attribute<string> Header   (HDomain) := ReadArray(File, HDomain, string, 0);
+   attribute<string> BodyRow1 (BDomain) := ReadArray(File, BDomain, string, Header/ReadPos);
 };
-</pre>
+```
 
 |       |       |       |      |       |     |     |
 |------:|------:|------:|-----:|------:|----:|----:|
