@@ -34,18 +34,18 @@ The position is after reading the delimiter that ended the scanning of the read 
 
 ## example
 
-<pre>
+```
 container ReadElems
 {
-   parameter&lt;string&gt;  file: StorageName = "%projDir%/data/text.txt",  StorageType = "str";
+   parameter<string> file: StorageName = "%projDir%/data/text.txt",  StorageType = "str";
 
-   unit&lt;uint32&gt;       BDomain: nrofrows = 6;
-   parameter&lt;float32&gt; Body:= ReadLines(File, BDomain, 0);
+   unit<uint32>       BDomain: nrofrows = 6;
+   parameter<float32> Body:= ReadLines(File, BDomain, 0);
 
-   attribute&lt;uint32&gt; FirstColumn (ReadLine/BDomain) := <B>ReadElems(</B>Body, uint32, const(0, BDomain)<B>)</B>;
-   attribute&lt;uint32&gt; LastColumn  (ReadLine/BDomain) := <B>ReadElems(</B>Body, uint32, FirstColumn/readPos<B>)</B>;
+   attribute<uint32> FirstColumn (ReadLine/BDomain) := ReadElems(Body, uint32, const(0, BDomain));
+   attribute<uint32> LastColumn  (ReadLine/BDomain) := ReadElems(Body, uint32, FirstColumn/readPos);
 };
-</pre>
+```
 
 |       |       |       |      |       |     |     |
 |------:|------:|------:|-----:|------:|----:|----:|
