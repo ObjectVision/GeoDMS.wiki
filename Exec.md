@@ -16,7 +16,9 @@ if the results of the exec command (for instance a list of files to be imported)
 
 ## example
 
-container calc := <B>exec(</B>'calc.exe'<B>)</B>;
+```
+container calc := exec('calc.exe');
+```
 
 <I>result: runs the Windows calculator</I>
 
