@@ -1,4 +1,4 @@
-*[[MetaScript functions]] Subitem_PropValues*
+*[[Miscellaneous functions]] Subitem_PropValues*
 
 ## syntax
 
