@@ -1,3 +1,5 @@
+*[[Miscellaneous functions]] subitem*
+
 The GeoDMS uses a hierarchical structure for [[naming|tree item name]] [[tree items|tree item]] in a configuration.
 
 *The **subitems** of item A are the items one level lower, for which tree item A is the [[parent item]].*
