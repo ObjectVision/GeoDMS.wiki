@@ -25,9 +25,11 @@ The [[value type]] of the resulting attribute is the the value type of *left_att
 7.184
 
 ## example
-<pre>
-attribute&lt;float32&gt; product (GridDomain) := <B>matr_mul(</B>left, right, GridDomain<B>)</B>;
-</pre>
+
+```
+attribute<float32> product (GridDomain) := matr_mul(left, right, GridDomain);
+```
+
 
 left
 
