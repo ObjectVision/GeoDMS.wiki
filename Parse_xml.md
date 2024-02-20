@@ -19,45 +19,44 @@ The template used as second argument of the xml_parse function may not contain a
 
 ## example
 
-<pre>
-attribute&lt;string&gt; FileName(File): ['9999OPR08012016-000001.xml','9999OPR08012016-000003.xml'];
-attribute&lt;string&gt; XmlData(File
+```
+attribute<string> FileName(File): ['9999OPR08012016-000001.xml','9999OPR08012016-000003.xml'];
+attribute<string> XmlData(File
 :   StorageType = "strfiles"
 ,   StorageName = "%SourceDataDir%/BAG";
 
 template scheme
 {
-   unit&lt;uint32&gt; bag_LVC_OpenbareRuimte
+   unit<uint32> bag_LVC_OpenbareRuimte
    {
-      attribute&lt;string&gt; bag_LVC_identificatie;
-      attribute&lt;string&gt; bag_LVC_OpenbareRuimteNaam;
-      attribute&lt;string&gt; bag_LVC_openbareRuimteType;
+      attribute<string> bag_LVC_identificatie;
+      attribute<string> bag_LVC_OpenbareRuimteNaam;
+      attribute<string> bag_LVC_openbareRuimteType;
 
-      unit&lt;uint32&gt; bag_LVC_gerelateerdeWoonplaats
+      unit<uint32> bag_LVC_gerelateerdeWoonplaats
       {
-         attribute&lt;string&gt; bag_LVC_identificatie;
+         attribute<string> bag_LVC_identificatie;
       }
 
-      attribute&lt;string&gt; bag_LVC_openbareruimteStatus;
-      attribute&lt;string&gt; bag_LVC_aanduidingRecordInactief;
-      attribute&lt;string&gt; bag_LVC_aanduidingRecordCorrectie;
-      attribute&lt;string&gt; bag_LVC_officieel;
-      attribute&lt;string&gt; bag_LVC_inOnderzoek;
-      attribute&lt;string&gt; bagtype_begindatumTijdvakGeldigheid;
-      attribute&lt;string&gt; bagtype_einddatumTijdvakGeldigheid;
-      attribute&lt;string&gt; bagtype_documentdatum;
-      attribute&lt;string&gt; bagtype_documentnummer;
+      attribute<string> bag_LVC_openbareruimteStatus;
+      attribute<string> bag_LVC_aanduidingRecordInactief;
+      attribute<string> bag_LVC_aanduidingRecordCorrectie;
+      attribute<string> bag_LVC_officieel;
+      attribute<string> bag_LVC_inOnderzoek;
+      attribute<string> bagtype_begindatumTijdvakGeldigheid;
+      attribute<string> bagtype_einddatumTijdvakGeldigheid;
+      attribute<string> bagtype_documentdatum;
+      attribute<string> bagtype_documentnummer;
    }
 }
 
-container ParsedXML := <B>parse_xml(</B>XmlData, scheme<B>)</B>;
+container ParsedXML := parse_xml(XmlData, scheme);
 
-unit&lt;uint32&gt; gerelateerdeWoonplaats := ParsedXML/bag_LVC_OpenbareRuimte/bag_LVC_gerelateerdeWoonplaats
+unit<uint32> gerelateerdeWoonplaats := ParsedXML/bag_LVC_OpenbareRuimte/bag_LVC_gerelateerdeWoonplaats
 {
-   attribute&lt;string&gt;                 identificatie      := bag_LVC_identificatie;
-   attribute&lt;gerelateerdeWoonplaats&gt; openbareruimte_rel := value(Parent_rel, ParsedXML/bag_LVC_OpenbareRuimte);
+   attribute<string>                 identificatie      := bag_LVC_identificatie;
+   attribute<gerelateerdeWoonplaats> openbareruimte_rel := value(Parent_rel, ParsedXML/bag_LVC_OpenbareRuimte);
  }
-
-</pre>
+```
 
 *This example parses two OpenbareRuimte files from the [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG) into a set of attributes for GeoDMS domain units.*
