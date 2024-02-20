@@ -24,9 +24,10 @@ The [[value type]] of the resulting [[attribute]] is the same as the value type 
 7.184
 
 ## example
-<pre>
-attribute&lt;float32&gt; invertible (GridDomain) := <B>matr_inv(</B>src<B>)</B>;
-</pre>
+
+```
+attribute<float32> invertible (GridDomain) := matr_inv(src);
+```
 
 src
 
