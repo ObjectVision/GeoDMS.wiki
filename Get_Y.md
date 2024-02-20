@@ -8,7 +8,7 @@
 
 ## definition
 
-Get_Y(*point data item*) results in a [[data item]] with the **Y coordinates** of the *point data item*.
+Get_Y(*point data item*) results in a [[data item]] with the **Y coordinates** of the [[argument]] *point data item*.
 
 ## applies to
 
