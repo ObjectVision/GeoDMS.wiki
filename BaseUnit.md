@@ -25,11 +25,12 @@ The value type of the new unit is configured as second argument.
 - *valuetype* with any value type, although usually only value types of the NumericGroup are used in base units.
 
 ## example
-'''
+
+```
 container units
 {
    unit<float32> m  := BaseUnit('meter', float32);
    unit<float32> m2 := m * m;
 }
-'''
+```
 <I> result: configured base unit <B>m</B> and used in a derived unit m2.</I>
