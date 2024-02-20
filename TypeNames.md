@@ -22,9 +22,9 @@ The names of the land use types need to match with the name of the [[subitems|su
 
 ## example
 
-<pre>
-unit&lt;uint8&gt;> lu_type: nrofrows = 3
+````
+unit<uint8> lu_type: nrofrows = 3
 {
-   attribute&lt;string&gt; Name: ['Living','Working','Nature'];`
+   attribute<string> Name: ['Living','Working','Nature'];`
 }
-</pre>
+````
