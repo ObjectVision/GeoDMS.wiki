@@ -22,35 +22,35 @@
 
 ## example
 
-<pre>
+```
 1.
 container PropValueSource
 {
-   parameter&lt;string&gt; label                     : ['ABC'];
-   parameter&lt;uint32&gt; sumNrInhabitants (ADomain): [2,5,3,2,0];
+   parameter<string> label                     : ['ABC'];
+   parameter<uint32> sumNrInhabitants (ADomain): [2,5,3,2,0];
 
-   unit&lt;uint32&gt;  domainA: nrofrows = 9;
-   unit&lt;float64&gt; valuesB:= baseunit('b',float64);
+   unit<uint32>  domainA: nrofrows = 9;
+   unit<float64> valuesB:= baseunit('b',float64);
    container sublevel
    {
-      attribute&lt;uint32&gt; meanNrInhabitants(PropValueSource): [1,2,1,1,0];
+      attribute<uint32> meanNrInhabitants(PropValueSource): [1,2,1,1,0];
    }
 }
 
-unit&lt;uint32&gt; name := <B>SubTree_PropValues(</B>PropValueSource,'name'<B>)</B>;
-unit&lt;uint32&gt; expr := <B>SubTree_PropValues(</B>PropValueSource,'Expr'<B>)</B>;
-</pre>
+unit<uint32> name := SubTree_PropValues(PropValueSource,'name');
+unit<uint32> expr := SubTree_PropValues(PropValueSource,'Expr');
+```
 
-<pre>
+```
 2.
 
-unit&lt;uint32&gt; property : nrofrows = 2
+unit<uint32> property : nrofrows = 2
 {
-   parameter&lt;string&gt; name: ['name','expr'];
+   parameter<string> name: ['name','expr'];
 }
 
-unit&lt;uint32&gt; name_and_expr := <B>SubTree_PropValues(</B>PropValueSource, property/name<B>)</B>;
-</pre>
+unit<uint32> name_and_expr := SubTree_PropValues(PropValueSource, property/name);
+```
 
 | name              |
 |-------------------|
