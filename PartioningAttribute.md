@@ -13,9 +13,9 @@ The [[domain unit]] of this attribute is the set of land use types.
 -   attribute *PartioningAttribute* with value type: uint8
 
 ## example
-<pre>
-unit&lt;uint8&gt; lu_type: nrofrows = 3
+````
+unit<uint8> lu_type: nrofrows = 3
 { 
-   attribute&lt;lu_type&gt; partioning := id(lu_type);
+   attribute<lu_type> partioning := id(lu_type);
 }
-</pre>
+````
