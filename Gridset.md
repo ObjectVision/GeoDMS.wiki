@@ -34,7 +34,7 @@ If multiple [[geographic grid domains|geographic grid domain]] are needed, use t
 
 ## example
 ```
-unit&lt;fpoint&gt; rdc_m := range(fpoint, point(300000f,0f), point(625000f,280000f))
+unit<fpoint> rdc_m := range(fpoint, point(300000f,0f), point(625000f,280000f))
 ,  label = "rijksdriehoekmeting in meters";
 
 1. unit<spoint> rdc_100 := range(
