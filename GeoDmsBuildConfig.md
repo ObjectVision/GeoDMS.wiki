@@ -14,8 +14,8 @@ GeoDmsBuildConfig() results in a string [[parameter]] indicating if the running 
 
 ## example
 
-<pre>
-parameter&lt;string&gt; GeoDmsBuildConfig := <B>GeoDmsBuildConfig()</B>;
-</pre>
+```
+parameter<string> GeoDmsBuildConfig := GeoDmsBuildConfig();
+```
 
 *result: GeoDmsBuildConfig = Release or GeoDmsBuildConfig = Debug*
