@@ -24,17 +24,17 @@ The ReadLines function also generates a uint32 parameter [[subitem]], called Rea
 
 ## example
 
-<pre>
+```
 container ReadLines
 {
-   parameter&lt;string&gt; file: StorageName = "%projDir%/data/text.txt", StorageType = "str";
+   parameter<string> file: StorageName = "%projDir%/data/text.txt", StorageType = "str";
 
-   unit&lt;uint32&gt; BDomain: nrofrows = 6;
+   unit<uint32> BDomain: nrofrows = 6;
 
-   parameter&lt;string&gt; Header             := <B>ReadLines(</B>file, void, 0<B>)</B>; <I>result = 6 9.02 Test True</I>
-   attribute&lt;string&gt; BodyRows (BDomain) := <B>ReadLines(</B>file, BDomain, Header/ReadPos<B>)</B>;
+   parameter<string> Header             := ReadLines(file, void, 0); // result = 6 9.02 Test True
+   attribute<string> BodyRows (BDomain) := ReadLines(file, BDomain, Header/ReadPos);
 };
-</pre>
+```
 
 |       |       |       |      |       |     |     |
 |------:|------:|------:|-----:|------:|----:|----:|
