@@ -14,9 +14,9 @@ execDll(*dll*, *function*) **executes the *function* in the *dll***.
 
 ## example
 
-<pre>
-container execDll := <B>execDll(</B>'C:/dev/bin/accessrun.dll','RunProcAndWait'<B>)</B>;
-</pre>
+```
+container execDll := execDll('C:/dev/bin/accessrun.dll','RunProcAndWait')
+```
 
 ## see also
 
