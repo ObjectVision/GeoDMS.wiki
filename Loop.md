@@ -19,16 +19,16 @@ Optional a stop condition can be configured. This condition need to be configure
 The loop function is used for dynamic modelling.
 
 ## example
-<pre>
+```
 template LoopTemplate
 {
-   parameter&lt;uint32&gt; NrIter;
+   parameter<uint32> NrIter;
    container currValue;
    container nextValue;`
    container results
    {
-      parameter&lt;uint16&gt; LoopWaarde := NrIter;
+      parameter<uint16> LoopWaarde := NrIter;
    }
-   container loop := <B>loop(</B>LoopTemplate, 5<B>)</B>;
+   container loop := loop(LoopTemplate, 5);
 }
-</pre>
+```
