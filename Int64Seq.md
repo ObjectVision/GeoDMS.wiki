@@ -25,10 +25,10 @@ The [[composition type|composition]] need to be configured to poly. The [[Sequen
 7.130
 
 ## example
-<pre>
-parameter&lt;string&gt; param              := '{10: 41 9999 42 10 600 1 7 116 0 110}';
-parameter&lt;int64&gt;  param_int64 (poly) := <B>int64Seq(</B>source/param<B>)</B>;
-</pre>
+```
+parameter<string> param              := '{10: 41 9999 42 10 600 1 7 116 0 110}';
+parameter<int64>  param_int64 (poly) := int64Seq(source/param);
+```
 
 | param_int64                            |
 |----------------------------------------|
