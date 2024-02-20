@@ -27,7 +27,8 @@ All SuitabilityMaps need to have the LandUnitDomain as domain unit.
 The AtomicRegionMap need to have the LandUnitDomain as domain unit.
 
 ## example
-<pre>
-attribute&lt;boolean&gt; FreeLand (GridDomain) := InRegio;
-unit&lt;uint32&gt;       ADomain               := Subset(FreeLand), label = "allocation domain";
-</pre>
+
+````
+attribute<boolean> FreeLand (GridDomain) := InRegio;
+unit<uint32>       ADomain               := Subset(FreeLand), label = "allocation domain";
+````
