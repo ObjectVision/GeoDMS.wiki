@@ -38,7 +38,7 @@ If that does not solve the issue, we advice to first use the [[split_polygon]] f
 
 - [[attribute]] *polygon_data_item* with a point [[value type]] and a [[composition type|composition]] polygon.
 - [[data item]] *size* with a [[float64]] value type (until version 14.11.2 argument *size* could only be a parameter)
-- [[data item]] parameter *nr_angles* with a [[uint8]] value type (until version 14.11.2 argument *nr_angles* could only be a parameter)
+- [[data item]] *nr_angles* with a [[uint8]] value type (until version 14.11.2 argument *nr_angles* could only be a parameter)
 
 ## since version
 
