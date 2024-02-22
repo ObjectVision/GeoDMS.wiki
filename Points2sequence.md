@@ -52,7 +52,7 @@ The domain units of all arguments must match.
 ## example
 
 ```
-attribute&lt;fpoint&gt; geometry (road, arc) := points2sequence(point, SequenceNr, ordinal);
+attribute<fpoint> geometry (road, arc) := points2sequence(point, SequenceNr, ordinal);
 ```
 
 | point            | SequenceNr | Ordinal |
