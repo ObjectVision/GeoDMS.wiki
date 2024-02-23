@@ -16,6 +16,7 @@ The following options can be set:
 **Map View**
 * **Background color**: The background color (by default white) for the [[Map View]] can be set here.
 * **Default classification ramp colors**: for default classifications in the Map View, a color ramp is used for which a start and end color can be set.
+* **Minimum pixel size for drawing polygons**: on a large scale, small polygons might become invisible. With this setting polygons that are drawn less than the configured pixel size at a certain scale are not drawn. Increasing this size makes drawing a polygon layer faster. The PenWidth/PenWorldWidth settings are not taken into account while deciding on whether or not to draw a polygon.   
 
 **Table/Statistics View**
 * **Show thousand separator**: A thousand separator in numbers can be set to make (large) numbers easier to read. 
