@@ -22,7 +22,7 @@ This toolbar consists of the following tools:
 | [[images/GUI/tools/TB_select_object.bmp]]| select elements in the active layer by left mouse-click (use Shift to add, Ctrl to deselect).|
 | [[images/GUI/tools/TB_select_rect.bmp]]| select elements in the active layer by drawing a rectangle (use Shift to add, Ctrl to deselect). Since version 15 the tool can also be used to measure the diagonal and area of the rectangle. This information is presented in the lower right corner.|
 | [[images/GUI/tools/TB_select_circle.bmp]]| select elements in the active layer by drawing a circle (use Shift to add, Ctrl to deselect). Since version 15 the tool can also be used to measure the radius and area of the circle. This information is presented in the lower right corner.|
-| [[images/GUI/tools/TB_select_poly.bmp]]| select elements in the active layer by drawing a polygon (use Shift to add, Ctrl to deselect).Since version 15 the tool can also be used to measure the distance, perimeter and area of the polygon. This information is presented in the lower right corner.|
+| [[images/GUI/tools/TB_select_poly.bmp]]| select elements in the active layer by drawing a polygon (use Shift to add, Ctrl to deselect). Since version 15 the tool can also be used to measure the distance, perimeter and area of the polygon. This information is presented in the lower right corner.|
 | [[images/GUI/tools/TB_select_district.bmp]]| select contiguous regions in the active layer by clicking on them (use Shift to add, Ctrl to deselect).|
 | [[images/GUI/tools/TB_select_all.bmp]]| select all elements in the active layer.|
 | [[images/GUI/tools/TB_select_none.bmp]]| deselect all elements in the active layer.|
