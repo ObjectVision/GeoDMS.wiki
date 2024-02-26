@@ -65,8 +65,8 @@ In this page all the menu options are briefly described.
 * **Tile Windows**: Tile the currently opened data viewers. The tab presentation is changed to the standard Windows visualization. The area for the primary data views is fully used by the viewers.     
 * **Cascade**: Cascade the currently opened data viewers. The tab presentation is changed to the standard Windows visualization.
 * **Close**: Close the active view.
-* **Close all**: Close all currently opened data views.
-* **Close all but this**: Close all opened data viewers except the currently active data view
+* **Close All**: Close all currently opened data views.
+* **Close All But This**: Close all opened data viewers except the currently active data view
 [[images/GUI/horizontal_line.png]]
 * **_Views_**: All opened data views are presented as separate menu items. The active view is presented with a blue background color in the icon. Each view can be selected from this list.
 
