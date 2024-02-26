@@ -37,11 +37,12 @@ The detail page shows the configuration syntax of the active tree item (and if a
 
 This detail page describes, if relevant, information about all sources used to calculate a data item. If a source property is configured for a data item, this information is presented, of not the data sources names (files) is presented
 
-This detail page has a toggle state with four options:
+This detail page has a toggle state with five options:
 - **Configured**: For storages for which a Source property is configured, the contents of these properties are shown. If not, the file/db names are presented.
 - **ReadOnly** : All file/db names are presented used to read data from (configured with StorageReadOnly = True).
 - **Non ReadOnly** : All file/db names are presented used to write data to. 
 - **All** : All file/db names are presented.
+- **Dataset information** : (in development) Information on the external data file(s) is presented here. A selection is made of the relevant fields and the current implementation only supports data sources read with [[gdal.vect]].
 
 ## meta information reference 
 [[images/GUI/detail_page_meta.png]]
