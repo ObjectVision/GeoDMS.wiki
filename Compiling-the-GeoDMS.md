@@ -13,7 +13,7 @@ Dependencies are easily installed using the [open-source package manager vcpkg](
 <pre>
 git clone https://github.com/Microsoft/vcpkg
 cd vcpkg
-bootstrap-vcpkg.bat
+call bootstrap-vcpkg.bat
 vcpkg integrate install
 </pre>
 
