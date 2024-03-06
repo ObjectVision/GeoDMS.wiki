@@ -1,6 +1,6 @@
 String [[functions|Operators and functions]] operate on [[data items|data item]] with a string [[value type]] like [[left]] or [[strcount]]
 
--   [[+ (concatenation)|concatenation_(+)]] - *combine two or more string values*
+-   [[+(concatenation)|concatenation_(+)]] - *combine two or more string values*
 -   [[strlen (string length)|strlen]] - *get the amount of characters in a string value*
 -   [[strlen64]] - *same as strlen, but return the value as a uint64 value*
 -   [[substr (sub string)|substr]] - *extract a part of a string value*
