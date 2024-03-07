@@ -56,4 +56,4 @@ unit<uint32> connection := polygon_connectivity(district/geometry);
 *domain connection, nr of rows = 13*
 
 ## see also
-# configuration example: [[Border polygons]]
+- configuration example: [[Border polygons]]
