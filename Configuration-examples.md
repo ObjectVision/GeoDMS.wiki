@@ -4,7 +4,7 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 
 |   **Tables**                                         |                                      |                                      |
 | :------------------------------------------ | :------------------------------------ | :------------------------------------ |
-| [[Domain unit/table|Domain unit example]] | [[Aggregation\|Aggregation example]] | [[Crosstab (pivot table)\|Crosstab]] |
+| [[Domain unit/table\|Domain unit example]] | [[Aggregation\|Aggregation example]] | [[Crosstab (pivot table)\|Crosstab]] |
 | [[Transpose]]                              | [[Unique Values]]                    | [[Convert long to wide format\|Convert OD long to wide format]] |
 
 
