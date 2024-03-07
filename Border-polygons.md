@@ -20,10 +20,10 @@ With the [[Overlay_polygon (intersect)]] function the intersections are calculat
 <li>The <I>outer_points_approach</I> uses the [[sequence2points]] function to generate the point set of the municipalities and of the Netherlands. If at least one of the points of a municipality also occurs in the point set of the Netherlands, the municipality is presented as municipality at the border (<I>gemeente_border</I>). 
 </ol> 
 
-Advise: use integer points for these approaches, as most geometric functions request integer coordinates and  to prevent rounding issues. 
+Advise: use integer points for these approaches, as most geometric functions require integer coordinates. 
  
 The first approach is time/memory consuming, the third approach is the fastest. 
-In specific cases there can be issues with this third approach, in these cases we advice the second approach.
+In specific cases there can be issues with the third approach, in these cases we advice the second approach.
  
 
 ## example
