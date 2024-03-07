@@ -44,5 +44,5 @@ Data items with Numeric, Point, or String [[value type]].
 ## see also
 
 - [[add_or_null]]
-- [[string concatenation|concatenation_(+)]]
+- [[string concatenation|concatenation]]
 - [[add polygon|Add (union)]]
