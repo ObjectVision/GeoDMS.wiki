@@ -5,12 +5,12 @@ explicitly. The units are used to [[check consistencies|Unit metric consistency]
 
 Unit consistency checks are an important feature of the GeoDMS to improve the quality of models, as modelling errors are often related with incorrect use of units and related conversion factors. See also <http://en.wikipedia.org/wiki/Units_conversion_by_factor-label>.
 
-For each [[operator/function|Operators and functions]] is defined if data of different units can be combined in a meaningful way.
+For each [[operator and function|Operators and functions]] it is specified if and how the units of the arguments must relate.
 The [[add]] operator can e.g. not meaningfully combine values expressed in meters with values expressed in seconds. These values can however be meaningfully combined with the [[divide|div]] operator, resulting in a velocity attribute with values expressed in meter per second. More information on this topic can be found on the page [dimensional analysis](wikipedia:Dimensional_analysis "wikilink").
 
 ## syntax
 
-Each unit is configured with the key word: unit. The [[value type]] is indicated between the less than (\<) and greater than (>) characters, followed by the [[name|tree item name]] of the unit e.g.
+Each unit is configured with the key word: unit. The [[element type|value type]] is indicated between the less than (\<) and greater than (>) characters, followed by the [[name|tree item name]] of the unit e.g.
 
 ```
 unit<uint32> municipality2022: nrofrows = 335
@@ -29,16 +29,16 @@ This is similar to links forming a network by having an origin node and a destin
 
 It is important to understand that the same unit can have multiple roles in one configuration. Assume we have a set of houses and a set of regions. The domain_unit house and region are configured, indicating the number of elements and order for the attributes of these domains. If we make a [[relation]] which defines for each house in which region it is located, this would result in an attribute with as domain unit house and as values unit: region. So the unit region is used for both roles.
 
-## element types
+## value types
 
-Elements can be:
+Values can be:
 -   one-dimensional
 -   two-dimensional
--   a single value
--   sequence of values
+-   a single element
+-   sequence of elements
 
-The values can be (un)signed, integer or float, or text-string (implemented as a sequence of characters).
+The elements can be (un)signed, integer or float, or utf8-text-string (implemented as a sequence of characters).
 
-Each element has a value type that determines how its value(s) is/are represented in memory and which determines its minimum and maximum value and its granularity. [[Operators and functions]] are implemented to operate on data items of (combinations of) value types.
+Each value has an element type that determines how its element(s) is/are represented in memory and which determines its minimum and maximum value and its granularity. [[Operators and functions]] are implemented to operate on data items of (combinations of) value types.
 
 Usually, different combinations are dealt with by different instantiations of an operator/function, to avoid time on processing value type conversion or larger than required memory-footprints. With [[conversion functions]], data items can be converted to other values units and value types.
