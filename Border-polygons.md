@@ -16,8 +16,10 @@ To achieve this goal, the configuration example below presents three approaches.
 Next the municipality base layer is inflated with 10 meter, using the [[bg_buffer_multi_polygon]] function. 
 With the [[Overlay_polygon (intersect)]] function the intersections are calculated between the inflated municipalities and the area outside the Netherlands. Municipalities that have intersections are presented as municipalities at the border (<I>gemeente_border</I>).</li>
 <li>The <I>polygon_connectivity_approach</I> uses the [[polygon_connectivity]] function to find the connected municipality polygons of all municipalities in the Netherlands with the area around the Netherlands. Municipalities that have connections with the area around the Netherlands are presented as municipalities at the border (<I>gemeente_border</I>).</li>
-<li>The <I>outer_points_approach</I> uses the [[sequence2points]] function to genearte the point set of the municipalities and of the Netherlands. If at least one of the points of a municipality also occurs in the point set of the Nethelands, the municipalty is presented as municipality at the border (<I>gemeente_border</I>). Advise: use integer points for this approach to prevent rounding issues. 
+<li>The <I>outer_points_approach</I> uses the [[sequence2points]] function to generate the point set of the municipalities and of the Netherlands. If at least one of the points of a municipality also occurs in the point set of the Netherlands, the municipality is presented as municipality at the border (<I>gemeente_border</I>). 
 </ol> 
+
+Advise: use integer points for these approaches, as most geometric functions request integer coordinates and  to prevent rounding issues. 
  
 The first approach is time/memory consuming, the third approach is the fastest. 
 In specific cases there can be issues with this third approach, in these cases we advice the second approach.
