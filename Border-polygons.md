@@ -5,7 +5,7 @@
 This script presents examples on how to determine the polygons of a polygon [[data item]] _A_ located at the border of polygon [[data item]] _B_.
 An example is to determine the municipalities at the border of the Netherlands, see picture:
 
-[[img ]]
+[[images/config_example_border_polygons.png]]
 
 ## three approaches
 
