@@ -34,7 +34,7 @@ container line2grid
 
    unit&lt;uint32&gt; dyna_point := dyna_point_with_ends(segments/point, segments/nextpoint, 50f)
    {
-      attribute&lt;griddomain_100&gt; griddomain_100_rel := point[poly2grid/griddomain_100];
+      attribute&lt;griddomain_100&gt; griddomain_100_rel := point[griddomain_100];
       attribute&lt;uint8&gt;          roadtype           := segments/roadtype[sequence_rel];
    }
 
