@@ -23,8 +23,6 @@ With the [[Overlay_polygon (intersect)]] function the intersections are calculat
 Advise: use integer points for these approaches, as most geometric functions require integer coordinates. 
  
 The first approach is time/memory consuming, the third approach is the fastest. 
-In specific cases there can be issues with the third approach, in these cases we advice the second approach.
- 
 
 ## example
 
