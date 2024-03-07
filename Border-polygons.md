@@ -14,7 +14,7 @@ To achieve this goal, the configuration example below presents three approaches.
 <ol>
 <li>The inflate_approach first uses the layer for the Netherlands and a large square around this layer to make a layer of the area around the Netherlands (outside_nl). 
 Next the municipality base layer is inflated with 10 meter, using the [[bg_buffer_multi_polygon]] function. 
-With the [[overlay_polygon]] function the intersections are calculated of the inflated municipalities with the area outside the Netherlands. Municipalities that have intersections are presented as municipalities at the border (gemeente_border).</li>
+With the [[Overlay_polygon (intersect)]] function the intersections are calculated of the inflated municipalities with the area outside the Netherlands. Municipalities that have intersections are presented as municipalities at the border (gemeente_border).</li>
 <li>The polygon_connectivity_approach uses the [[polygon_connectivity]] function to find the connected municipality polygons of all muncipalities in the Netherlands with the area around the Netherlands. Municipalities that have connections with the area around the Netherlands are presented as municipalities at the border (gemeente_border).</li>
 <li>The outer_points_approach uses the [[sequence2points]] function to genearte the point set of the municipalities and of the Netherlands. If at least one of the points of a municipality also occurs in the point set of the Nethelands, the municipalty is presented as municipality at the border (gemeente_border). Advise: use integer points for this approach to prevent rounding issues. 
 </ol> 
