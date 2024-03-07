@@ -9,7 +9,7 @@ An example is to determine the municipalities at the border of the Netherlands, 
 
 ## three approahes
 
-To achieve this goal, the configuration example below presents three approaches. All approaches use a municpality base layer (of 2022) of the Netherlands. From this base map a layer of the Netherlands is made with the [[union_polygon]] function.
+To achieve this goal, the configuration example below presents three approaches. All approaches use a municpality base layer (of 2022) of the Netherlands. From this base map a layer of the Netherlands is made with the [[Union_polygon (dissolve)]] function.
 
 <ol>
 <li>The inflate_approach first uses the layer for the Netherlands and a large square around this layer to make a layer of the area around the Netherlands (outside_nl). 
