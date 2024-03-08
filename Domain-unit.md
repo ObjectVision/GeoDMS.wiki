@@ -1,12 +1,14 @@
-A domain unit defines the [entity](https://en.wiktionary.org/wiki/entity) to which an [[attribute]] belongs.
+A domain unit defines a [entity](https://en.wiktionary.org/wiki/entity) that can have [[attributes|attribute]].
 
-Domain unit can be:
+The relationship between an entity and its attributes is foundational in data modeling, where the entity represents a real-world object or concept, and its attributes describe specific characteristics or properties of that entity. Essentially, attributes provide detailed information about the entity, distinguishing it from others and allowing for its analysis and understanding within a particular domain or context.
+
+A domain unit can be:
 
 - [[Geographic|Geography]], e.g. a set of countries, Nuts2 regions, or a range of raster cells.
 - Model objects, e.g. a set of houses, services, or streets. 
-- [[Class domain unit|Classification]] like Corine, EHS, Percentage_10K, often configured as domain unit of a Classification Scheme.
+- [[Class table domain|Classification]], e.g. Corine Land Cover category, EHS, Percentage_10K, often configured as domain of a reclassification table with a related brush color palette attribute.
 
-As data is often read from an external [[storage|Data Source]] (database or file) as tables, domains can be defined as being the range of rows of such external table.
+As data is often read from external [[storage|Data Source]] (database or file) as tables, domains can be defined as being the range of rows of such external table.
 
 The GeoDMS supports both [[one-dimensional (table)|one dimensional domain]] and [[two-dimensional (raster)|Two dimensional domain]] domains. The [[value type]] of the domain unit defines the number of dimensions and the [[cardinality]]. The allowed unit types can be found in the CanBeDomain column of the value type table.
 
