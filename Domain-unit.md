@@ -1,4 +1,4 @@
-A domain unit defines a [entity](https://en.wiktionary.org/wiki/entity) that can have [[attributes|attribute]].
+A domain unit defines an [entity](https://en.wiktionary.org/wiki/entity) that can have [[attributes|attribute]].
 
 The relationship between an entity and its attributes is foundational in data modeling, where the entity represents a real-world object or concept, and its attributes describe specific characteristics or properties of that entity. Essentially, attributes provide detailed information about the entity, distinguishing it from others and allowing for its analysis and understanding within a particular domain or context.
 
