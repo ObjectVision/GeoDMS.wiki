@@ -1,4 +1,4 @@
-Attributes are data items|data_item]] referring to [arrays of data values](https://en.wikipedia.org/wiki/Array_data_structure).
+Attributes are [[data items|data_item]] referring to [arrays of data values](https://en.wikipedia.org/wiki/Array_data_structure).
 Conceptually attributes are characteristics of an [entity](https://en.wiktionary.org/wiki/entity), think about a column in a table.
 
 In the GeoDMS this means that each attribute belongs to such a table, the so-called [[domain unit]].
