@@ -8,6 +8,7 @@ A domain unit can be:
 - Model objects, e.g. a set of houses, services, or streets. 
 - [[Class table domain|Classification]], e.g. Corine Land Cover category, EHS, Percentage_10K, often configured as domain of a reclassification table with a related brush color palette attribute.
 
+## domains and data-tables
 As data is often read from external [[storage|Data Source]] (database or file) as tables with rows representing different entity-members and columns representing different attributes, a domain unit can be defined as being the range of rows of such external table.
 
 The GeoDMS supports both [[one-dimensional (table)|one dimensional domain]] and [[two-dimensional (raster)|Two dimensional domain]] domains. The [[value type]] of the domain unit defines the number of dimensions and the [[cardinality]]. The allowed unit types can be found in the CanBeDomain column of the value type table.
