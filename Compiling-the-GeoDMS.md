@@ -30,7 +30,7 @@ set VCPKG_DEFAULT_TRIPLET=x64-windows
 ```
 
 ```
-vcpkg install boost boost-locale openssl-windows sqlite3[rtree] gdal ms-gsl --triplet x64-windows
+vcpkg install boost openssl-windows sqlite3[rtree] gdal ms-gsl --triplet x64-windows
 ```
 
 The vcpkg triplet you use may vary depending on the platform specifics.
@@ -39,8 +39,8 @@ Make sure to restart Microsoft Visual Studio (2022) for changes to take effect. 
 vcpkg folder and ./vcpkg update or ./vcpkg upgrade. 
 
 Known issues:
-
 -   Error: Building package atlmfc:x64-windows failed with: BUILD_FAILED -> Solution: <https://github.com/microsoft/vcpkg/issues/4257>
+-   geodms function **from_utf** results in incorrect conversion when boost-locale has icu backend, make sure `vcpkg list icu` returns empty. 
 
 #### Intel IPP
 
