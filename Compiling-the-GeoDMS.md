@@ -10,12 +10,12 @@ Clone GeoDMS from the [Github repository](https://github.com/ObjectVision/GeoDMS
 
 Dependencies are easily installed using the [open-source package manager vcpkg](https://vcpkg.io/en/index.html). Open a Developer Command Prompt, cd to the desired location for vcpkg and use the following commands to install and integrate vcpkg into Microsoft Visual Studio (2022):
 
-<pre>
+```
 git clone https://github.com/Microsoft/vcpkg
 cd vcpkg
 call bootstrap-vcpkg.bat
 vcpkg integrate install
-</pre>
+```
 
 The last command is optional, but recommended for user-wide integration.
 TODO: add vcpkg paths
@@ -25,13 +25,13 @@ Now vcpkg is installed the following three commands will install necessary GeoDM
 In case multiple Microsoft Visual Studio versions are installed, you can open a Developer Command Prompt from the Microsoft Visual Studio (2022)
 menu in Tools > Command line > Developer Command Prompt to ensure vcpkg is hooked to the right environment, and, assuming you build for x64:
 
-<pre>
+```
 set VCPKG_DEFAULT_TRIPLET=x64-windows
-</pre>
+```
 
-<pre>
+```
 vcpkg install boost boost-locale openssl-windows sqlite3[rtree] gdal ms-gsl --triplet x64-windows
-</pre>
+```
 
 The vcpkg triplet you use may vary depending on the platform specifics.
 
@@ -74,10 +74,10 @@ All build products will be placed in the bin folder depending on the chosen buil
 Python bindings are being developed in the main development git branch (currently: v14). The GeoDmsPython project produces the required Python3 bindings using pybin11.
 First make sure python 3.10 or above is installed on your system, which can be downloaded [here](https://www.python.org/downloads/). Next make sure pybind11 is installed, using command:
 
-<pre>
+```
 vcpkg install python3 --triplet x64-windows
 vcpkg install pybind11 --triplet x64-windows
-</pre>
+```
 
 Then in the GeoDmsPython project properties make sure that the include path refers correctly to your vcpkg python locations
 - C/C++ -> Additional Include Directories: 
