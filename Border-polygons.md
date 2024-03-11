@@ -12,13 +12,13 @@ This script presents examples on how to determine the polygons of a polygon [[da
 
 To achieve this goal, the configuration example below presents three approaches. All approaches use a municpality base layer (of 2022) of the Netherlands. From this base map a layer of the Netherlands is made with the [[Union_polygon (dissolve)]] function.
 
-<ol>
-<li>The <I>inflate_approach</I> starts with the layer for the Netherlands and a large square around this layer to make a layer of the area around the Netherlands (<I>outside_nl</I>). 
+
+1. The _inflate_approach_ starts with the layer for the Netherlands and a large square around this layer to make a layer of the area around the Netherlands (_outside_nl_). 
 Next the municipality base layer is inflated with 10 meter, using the [[bg_buffer_multi_polygon]] function. 
-With the [[Overlay_polygon (intersect)]] function the intersections are calculated between the inflated municipalities and the area outside the Netherlands. Municipalities that have intersections are presented as municipalities at the border (<I>gemeente_border</I>).</li>
-<li>The <I>polygon_connectivity_approach</I> uses the [[polygon_connectivity]] function to find the connected municipality polygons of all municipalities in the Netherlands with the area around the Netherlands. Municipalities that have connections with the area around the Netherlands are presented as municipalities at the border (<I>gemeente_border</I>).</li>
-<li>The <I>outer_points_approach</I> uses the [[sequence2points]] function to generate the point set of the municipalities and of the Netherlands. If at least one of the points of a municipality also occurs in the point set of the Netherlands, the municipality is presented as municipality at the border (<I>gemeente_border</I>).</li> 
-</ol> 
+With the [[Overlay_polygon (intersect)]] function the intersections are calculated between the inflated municipalities and the area outside the Netherlands. Municipalities that have intersections are presented as municipalities at the border (_gemeente_border_).
+2. The _polygon_connectivity_approach_ uses the [[polygon_connectivity]] function to find the connected municipality polygons of all municipalities in the Netherlands with the area around the Netherlands. Municipalities that have connections with the area around the Netherlands are presented as municipalities at the border (_gemeente_border_).
+3. The _outer_points_approach_ uses the [[sequence2points]] function to generate the point set of the municipalities and of the Netherlands. If at least one of the points of a municipality also occurs in the point set of the Netherlands, the municipality is presented as municipality at the border (_gemeente_border_).
+
 
 Advise: use integer points for these approaches, as most geometric functions require integer coordinates. 
  
