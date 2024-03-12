@@ -2,30 +2,30 @@
 
 ## syntax
 
-- griddist(*resistance*, *destpoint_grid_rel*, *startvalues*)
+- griddist(*impedance*, *pointset_raster_rel*, *startvalues*)
 
 ## definition
 
-griddist(*resistance*, *destpoint_grid_rel*, *startvalues*) results in an **[[impedance]]** value for each cell of a [[grid]] towards the nearest point in a pointset, summing the *resistance* of each cell part of the shortest path to the nearest point.
+griddist(*impedance*: raster-domain->flaoting, *destpoint_grid_rel*, *startvalues*) results in an **[[impedance]]** value for each cell of a [[grid]] towards the nearest point in a pointset, summing the *resistance* of each cell part of the shortest path to the nearest point.
 
 The function has three [[arguments|argument]]:
--   *resistance*, an [[attribute]] of a [[grid domain]] with the resistance value for each cell (e.g. based on slope or land use type);
--   *destpoint_grid_rel*, a [[relation]] from the pointset towards the grid domain. The pointset contains the destination locations, to which impedances are calculated. See [[point 2 grid]] for how to configure such a relation.
--   *startvalues*, the initial impedance values for the point set.
+-   *resistance*: raster->nonnegative values, an [[attribute]] of a [[raster domain]] with an impedance for each cell (e.g. based on slope and/or land use type);
+-   *pointset_raster_rel*: pointset->raster, a [[relation]] from a pointset to the raster domain. The pointset contains the locations, from which impedances are calculated. See [[point 2 grid]] for how to configure such a relation.
+-   *startvalues*: pointset->nonnegative values, the initial impedance values for the point set; can be const(0.0, pointset)
 
-The resulting [[values unit]] of the impedance item has a float32 or float64 [[value type]], based on the value type of the *resistance* and *startvalues* 
+The resulting [[values unit]] of the impedance item has a float32 or float64 [[value type]], based on the value type of the *impedance* and *startvalues* 
  arguments.
 
-The resulting [[domain unit]] is the domain unit of the *resistance* argument.
+The resulting [[domain unit]] is the domain unit of the *impedance* argument.
 
 ## description
 
-The griddist function is often used to calculate off-road travel resistances, where e.g. the land use type and the slope have an important influence on the travel time/costs.
+The griddist function is often used to calculate off-road or future accessibility, where e.g. geophysical factors are assumed to be important factors for assessing accessibility.
 
 ## conditions
 
-- The values unit of the arguments *resistance* and *startvalues* must match.
-- The domain unit of the arguments *destpoint_gridid* and *startvalues* must match.
+- The values unit of the arguments *impedance* and *startvalues* must match.
+- The domain unit of the arguments *pointset_raster_rel* and *startvalues* must match.
 
 ## since version
 
