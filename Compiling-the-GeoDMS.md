@@ -30,7 +30,7 @@ set VCPKG_DEFAULT_TRIPLET=x64-windows
 ```
 
 ```
-vcpkg install boost openssl-windows sqlite3[rtree] gdal ms-gsl --triplet x64-windows
+vcpkg install boost openssl sqlite3[rtree] gdal ms-gsl --triplet x64-windows
 ```
 
 The vcpkg triplet you use may vary depending on the platform specifics.
