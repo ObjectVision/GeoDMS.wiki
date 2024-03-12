@@ -9,7 +9,7 @@
 griddist(*impedance*, *pointset_raster_rel*, *startvalues*) results in an **[[impedance]]** value for each cell of a [[grid]] which is the lowest sum of impedances of paths towards any point in the pointset. 
 
 The function has three [[arguments|argument]]:
--   *resistance*: raster->nonnegative values, an [[attribute]] of a [[raster domain]] with an impedance for each cell (e.g. based on slope and/or land use type);
+-   *impedance*: raster->nonnegative values, an [[attribute]] of a [[raster domain]] with an impedance for each cell (e.g. based on slope and/or land use type);
 -   *pointset_raster_rel*: pointset->raster, a [[relation]] from a pointset to the raster domain. The pointset contains the locations, from which impedances are calculated. See [[point 2 grid]] for how to configure such a relation.
 -   *startvalues*: pointset->nonnegative values, the initial impedance values for the point set; can be const(0.0, pointset)
 
