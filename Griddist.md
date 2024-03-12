@@ -2,11 +2,11 @@
 
 ## syntax
 
-- griddist(*impedance*, *pointset_raster_rel*, *startvalues*)
+- griddist(*impedance*: raster->Float, *pointset_raster_rel*: pointset->raster, *startvalues*: pointset->Float)
 
 ## definition
 
-griddist(*impedance*: raster-domain->flaoting, *destpoint_grid_rel*, *startvalues*) results in an **[[impedance]]** value for each cell of a [[grid]] towards the nearest point in a pointset, summing the *resistance* of each cell part of the shortest path to the nearest point.
+griddist(*impedance*, *pointset_raster_rel*, *startvalues*) results in an **[[impedance]]** value for each cell of a [[grid]] which is the lowest sum of impedances of paths towards any point in the pointset. 
 
 The function has three [[arguments|argument]]:
 -   *resistance*: raster->nonnegative values, an [[attribute]] of a [[raster domain]] with an impedance for each cell (e.g. based on slope and/or land use type);
@@ -26,6 +26,11 @@ The griddist function is often used to calculate off-road or future accessibilit
 
 - The values unit of the arguments *impedance* and *startvalues* must match.
 - The domain unit of the arguments *pointset_raster_rel* and *startvalues* must match.
+- the values of the first and third argument cannot be negative.
+
+## See also
+
+[[impedance-functions]]
 
 ## since version
 
