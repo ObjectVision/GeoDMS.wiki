@@ -12,4 +12,4 @@ The impedance is implemented as a [[data item]] with a set of links as [[domain 
 
 ## functions
 
-Impedances are [[arguments|argument]] of the [[Impedance obsolete Dijkstra]].
+Impedances are [[arguments|argument]] of the [[Impedance-functions]].
