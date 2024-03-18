@@ -9,9 +9,10 @@
 
 bg_buffer_multi_polygon(*polygon_data_item*, *size*, *nr_angles*) results in a [[polygon]] [[data item]] with <B>buffer polygons around each polygon</B> in the *polygon_data_item*. The resulting data item has the same [[domain unit]] as the *polygon_data_item*.
 
-The *size* arguments indicates the buffer size.
+The *size* arguments indicates the buffer size, which must be a single Float64 value or a Float64 attribute with the same domain as the *polygon_data_item*.
 
-The *nr_angles* arguments indicates how many angles are used to make the buffer angles. More angles results in smoother circles but also in more data.
+The *nr_angles* arguments indicates how many angles are used to make the buffer angles, which must be a single UInt8 value or a UInt8 attribute with the same domain as the *polygon_data_item*.
+More angles results in smoother circles but also in more data.
 
 The *bg_* prefix of the function name indicates that the implementation of operator uses [boost geometry](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/index.html) library, more specifically, the
 [buffer](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/geometry/reference/algorithms/buffer/buffer_4.html) function.
