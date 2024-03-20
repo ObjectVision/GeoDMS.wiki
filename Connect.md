@@ -23,7 +23,7 @@ The figure illustrates this second variant. The dark green houses represent the 
 
 ## description
 
-The second variant is often used to build a [network](https://mathinsight.org/network_introduction) typology.
+The second variant is often used to build a [network](https://mathinsight.org/network_introduction) typology. In this variant, typically an arc connection is made with the *point_dataitem* as first point and the cut point on the *arc_polygon_dataitem* as last point.
 
 If the distance in the precision of the [[value type]] to the nearest point/arc/polygon is similar for multiple features, points are connected to the
 point/arc/polygon with the lowest [[index number|index numbers]].
