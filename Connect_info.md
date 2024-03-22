@@ -3,7 +3,6 @@
 ## syntax
 
 - connect_info(*arcs*, *points, [optional] maxSqrDist*)
-- dist_info(*arcs*, *points, [optional] maxSqrDist*)
 
 ## definition
 
