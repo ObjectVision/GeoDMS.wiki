@@ -12,6 +12,7 @@ Network [[functions|Operators and functions]] are used to build and calculate wi
 - [[connect_info]] - *information for each point on the connection to an arc/polygon data item, as made by the connect function*
 - [[connect_info_eq]] - *information for each point on the connection to an arc/polygon data item, as made by the connect_eq function*
 - [[connect_info_ne]] - *information for each point on the connection to an arc/polygon data item, as made by the connect_ne function*
+- [[dist_info]] - *variant of [[connect_info]] to only show the distance between arc/polylgon data item and points*
 - [[connected_parts]] - *the connected (sub)networks that exist in a set of links*
 - [[capacitated_connect]] - *finds the nearest point in a point data item from another point data item with a capacity constraint*
 
