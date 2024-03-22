@@ -19,7 +19,7 @@ The result contains the following attributes:
 -   CutPoint: The coordinate of the connection point on the arcs;
 -   InArc: true if the CutPoint is not the first or last point
 -   InSegm, true if the CutPoint is not an (intermediate or final) point of the sequence of points.
--   SegmID, id of the segment in the arc to which the point is connected.
+-   SegmID, the id of the segment in the arc to which the point is connected.
 
 ## description
 
@@ -78,3 +78,4 @@ container location2road := connect_info(road/geometry, location/geometry);
 - [[connect]]
 - [[connect_info_eq]]
 - [[connect_info_ne]]
+- [[dist_info]]
