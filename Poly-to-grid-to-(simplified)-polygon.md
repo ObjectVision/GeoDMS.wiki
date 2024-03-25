@@ -30,4 +30,4 @@ In the examples container of this script, you find different options:
 - [[collect_by_cond]]
 - [[union_data]]
 - [[select]]
-- [[comnine_data]]
+- [[combine_data]]
