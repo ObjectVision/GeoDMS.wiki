@@ -24,7 +24,7 @@ In the examples container of this script, you find different options:
 
 - [[poly2grid]]
 - [[points2polygon]]
-- [[impedance_table]]
+- [[impedance_table|Impedance-functions]]
 - [[connected_parts]]
 - [[point_xy]]
 - [[collect_by_cond]]
