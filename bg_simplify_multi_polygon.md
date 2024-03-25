@@ -24,7 +24,7 @@ A variant _bg_simplify_single_polygon_ with the same signature can be used to si
 1. The [[composition type|composition]] type of the *multi_polygon_data_item* item needs to be polygon.
 2. The order of points in the *multi_polygon_data_item* needs to be clockwise for exterior bounds and counter clockwise for holes in polygons (right-hand-rule).
 
-This function may result in losing the adjacency of polygons and in overlapping polygons, as shown in the figure above. We advice to be careful with functions like [[point_in_polygon]] on the resulting geometries.
+This function may result in losing the adjacency of polygons and in overlapping polygons, as shown in the figure above. We advice to be careful with functions like [[point_in_polygon]] on the resulting geometries. If you want to simplify your polygons while maintaining the topology, use the [[Poly to grid to (simplified) polygon]] script.
 
 ## since version
 
@@ -38,3 +38,4 @@ attribute<fpoint> geometry_simplified (polygon, city) := bg_simplify_multi_
 ## see also:
 - [[bg_simplify_polygon]]
 - [[bg_simplify_linestring]]
+- [[Poly to grid to (simplified) polygon]]
