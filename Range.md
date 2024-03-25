@@ -2,15 +2,17 @@
 
 ## syntax
 
-- range(*valuetype*, *startvalue*, *endvalue*)
+- range(*unit*, *startvalue*, *endvalue*)
 
 ## definition
 
-range(*valuetype*, *startvalue*, *endvalue*) **sets the range for a unit** with [[arguments|argument]]:
+range(*unit*, *startvalue*, *endvalue*) **sets the range for a unit** with [[arguments|argument]]:
 
-- *valuetype*, the [[value type]] for the configured [[unit]]
+- *unit*, a [[base unit]] or [[projection]] for the range. If no base unit or projection is needed, you can configure a default unit (like uint32 for integers)
 - *startvalue*, the lowest value of the allowed range
 - *endvalue*, the highest value of the allowed range
+
+ the [[value type]] for the configured [[unit]] is derived from the start- and endvalue.
 
 The range function configures a half open range. This means the value of argument: *startvalue* is the first value that is part of the range. Argument endvalue is the first value that falls outside the given range.
 
