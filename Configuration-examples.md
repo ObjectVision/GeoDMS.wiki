@@ -54,7 +54,7 @@ The projects can be edited, so they can also be a starting point for your own pr
 | :- | :- | :- |
 |[[Grid processing\|Grid processing example]] | [[Polygon processing\|Polygon processing example]]|[[Vector to Grid processing\|Vector to Grid processing example]] |
 | [[Buffer processing\|Buffer processing example]]| [[Network processing\|Networks processing example]]|[[BAG relate attributes and make grids\|BAG relate attributes and make grids example]] |
-| [[Overlay versus Combine data]]| | |
+| [[Overlay versus Combine data]]|Poly-to-grid-to-(simplified)-polygon| |
 
 
 ## other configurations
