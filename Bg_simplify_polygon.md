@@ -29,9 +29,9 @@ This function may result in losing the adjacency of polygons and in overlapping 
 7.409
 
 ## example
-<pre>
-attribute&lt;fpoint&gt; geometry_simplified (polygon, city) := <B>bg_simplify_polygon(</B>city/geometry, 10.0<B>)</B>;
-</pre>
+```
+attribute<fpoint> geometry_simplified (polygon, city) := bg_simplify_polygon(city/geometry, 10.0);
+```
 
 ## see also:
 - [[bg_simplify_multi_polygon]]
