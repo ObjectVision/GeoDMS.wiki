@@ -29,7 +29,7 @@ In earlier GeoDMS versions also a range property was in use. This property was u
 ## applies to
 
 - [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameter]] *valuetype* can be any value type.
-- literals or parameters *startvalue* and *endvalue* of the configured *valuetype* argument
+- literals or parameters *startvalue* and *endvalue* with the same *valuetype*. 
 
 ## example
 
