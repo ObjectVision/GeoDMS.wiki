@@ -6,7 +6,7 @@ This script can be used for two use cases:
 
 1. To simplify a polygon dataset while maintaining the topology. This means linestrings in use for multiple polygons are simplified in the same manner, resulting in a polygonset with the same topology as the source dataset (The [[Bg_simplify_polygon]] and [[bg_simplify_multi_polygon]] functions do not guarantee maintaining the topology).
 
-2. To make a set of (simplified) polygons of similar adjacent grid cells.
+2. To make a set of (simplified) polygons of adjacent grid cells with the same values.
 
 ## download
 
