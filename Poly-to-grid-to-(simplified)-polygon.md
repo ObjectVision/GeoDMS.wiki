@@ -12,7 +12,7 @@ This script can be used for two use cases:
 
 ## examples
 
-- in the examples container of this script, you find different options:
+In the examples container of this script, you find different options:
 * simplify_gridsize: simplifies the source data with the size of the grid. In this container you find options with gridsizes of 500 and 100 meter as spoint and 10 meter as ipoint.
 * simplify_m10: simplifies the source data with as simplify factor 10 meter. In this container you find options with gridsizes of 500 and 100 meter as spoint and 10 meter as ipoint.
 * simplify_m0: simplifies the source data with as simplify factor 0 meter. This means only intermediate points in straight lines are removed, as they have no effect on the shape of the feature. In this container you find options with gridsizes of 500 and 100 meter as spoint and 10 meter as ipoint.
