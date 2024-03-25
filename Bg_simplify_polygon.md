@@ -22,7 +22,7 @@ The *bg_* prefix of the function name indicates that the implementation of opera
 1. The [[composition type|composition]] type of the *polygon_data_item* item needs to be polygon.
 2. The order of points in the *polygon_data_item* needs to be clockwise for exterior bounds and counter clockwise for holes in polygons (right-hand-rule).
 
-This function may result in losing the adjacency of polygons and in overlapping polygons, as shown in the figure above. We advice to be careful with functions like [[point_in_polygon]] on the resulting geometries.
+This function may result in losing the adjacency of polygons and in overlapping polygons, as shown in the figure above. We advice to be careful with functions like [[point_in_polygon]] on the resulting geometries. If you want to simplify your polygons while maintaining the topology, use the [[Poly to grid to (simplified) polygon]] script.
 
 ## since version
 
@@ -36,3 +36,4 @@ attribute&lt;fpoint&gt; geometry_simplified (polygon, city) := <B>bg_simpli
 ## see also:
 - [[bg_simplify_multi_polygon]]
 - [[bg_simplify_linestring]]
+- [[Poly to grid to (simplified) polygon]]
