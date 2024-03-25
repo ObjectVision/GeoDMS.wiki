@@ -19,6 +19,8 @@ In the examples container of this script, you find different options:
 * simplify_m10: simplifies the source data with as simplify factor 10 meter. In this container you find options with gridsizes of 500 and 100 meter as spoint and 10 meter as ipoint.
 * simplify_m0: simplifies the source data with as simplify factor 0 meter. This means only intermediate points in straight lines are removed, as they have no effect on the shape of the feature. In this container you find options with gridsizes of 500 and 100 meter as spoint and 10 meter as ipoint.
   
+The resulting polygons in the rijksdriehoek coordinates can be requested with the item:  
+examples/simplify__size_/d_size___is_point/SimplifiedPolygons/Results/geometry.
 
 ## functions
 
