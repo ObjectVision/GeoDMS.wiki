@@ -2,19 +2,31 @@
 
 ## syntax
 
-- griddist(*impedance*: raster->Float, *pointset_raster_rel*: pointset->raster, *startvalues*: pointset->Float)
+- griddist(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster)
+- griddist(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster, *startvalues*: pointset->Float)
+- griddist_maximp(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster, *maxImp*: Float)
+- griddist_maximp(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster, *maxImp*: Float, *startvalues*: pointset->Float)
+- griddist_zonal(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster, *zoneGrid*: raster->UInt16, *zoneBarrier*: Float)
+- griddist_zonal(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster, *zoneGrid*: raster->UInt16, *zoneBarrier*: Float, *startvalues*: pointset->Float)
+- griddist_zonal_maximp(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster, *zoneGrid*: raster->UInt16, *zoneBarrier*: Float, *maxImp*: Float)
+- griddist_zonal_maximp(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster, *zoneGrid*: raster->UInt16, *zoneBarrier*: Float, *maxImp*: Float, *startvalues*: pointset->Float)
+
+Where each variant can be suffixed by an optional *_untiled* and/or an optional *_latitude_specific*, in that order.
 
 ## definition
 
-griddist(*impedance*, *pointset_raster_rel*, *startvalues*) results in an **[[impedance]]** value for each cell of a [[grid]] which is the lowest sum of impedances of paths towards any point in the pointset. 
+griddist(*impedanceGrid*, *pointset_raster_rel*, *startvalues*) results in an **[[impedance]]** value for each cell of [[raster]] which is the lowest sum of impedances of paths towards any point in the pointset. 
 
-The function has three [[arguments|argument]]:
--   *impedance*: raster->nonnegative values, an [[attribute]] of a [[raster domain]] with an impedance for each cell (e.g. based on slope and/or land use type);
--   *pointset_raster_rel*: pointset->raster, a [[relation]] from a pointset to the raster domain. The pointset contains the locations, from which impedances are calculated. See [[point 2 grid]] for how to configure such a relation.
--   *startvalues*: pointset->nonnegative values, the initial impedance values for the point set; can be const(0.0, pointset)
 
-The resulting [[values unit]] of the impedance item has a float32 or float64 [[value type]], based on the value type of the *impedance* and *startvalues* 
- arguments.
+The function can have the following arguments:
+- *impedanceGrid*: raster->nonnegative values, an [[attribute]] of a [[raster domain]] with an impedance for each cell (e.g. based on slope and/or land use type);
+- *pointset_raster_rel*: pointset->raster, a [[relation]] from a pointset to the raster domain. The pointset contains the locations, from which impedances are calculated. See [[point 2 grid]] for how to configure such a relation.
+- zonalGrid
+- boundaryImp
+- maxImp
+- *startvalues*: pointset->nonnegative values, the initial impedance values for the point set; can be const(0.0, pointset)
+
+The resulting [[values unit]] of the impedance item has a float32 or float64 [[value type]], based on the value type of the *impedance*, *startvalues*,  *boundaryImp*, and/or *maxImp* arguments.
 
 The resulting [[domain unit]] is the domain unit of the *impedance* argument.
 
