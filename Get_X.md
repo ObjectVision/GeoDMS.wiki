@@ -1,6 +1,6 @@
 *[[Geometric functions]] Get_X*
 
-**The Get_X function is disabled in the 14.15.3 version, as it resulted in grid coordinates for the id of a grid cell, even if it had a relation to a geographic coordinate system. We are reimplementing this function so it would result in coordinates in the geographic coordinate system in stead of grid coordinates in these cases.  **
+**The Get_X function is disabled in the 14.15.3 version, as it resulted in grid coordinates for the id of a grid cell, even if it had a relation to a geographic coordinate system. We are reimplementing this function so it would result in coordinates in the geographic coordinate system in stead of grid coordinates in these cases.**
 
 [[images/PointCol_function.png]]
 
