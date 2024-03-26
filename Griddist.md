@@ -3,15 +3,14 @@
 ## syntax
 
 - griddist(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster)
-- griddist(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster, *startvalues*: pointset->Float)
 - griddist_maximp(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster, *maxImp*: Float)
-- griddist_maximp(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster, *maxImp*: Float, *startvalues*: pointset->Float)
 - griddist_zonal(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster, *zoneGrid*: raster->UInt16, *zoneBarrier*: Float)
-- griddist_zonal(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster, *zoneGrid*: raster->UInt16, *zoneBarrier*: Float, *startvalues*: pointset->Float)
 - griddist_zonal_maximp(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster, *zoneGrid*: raster->UInt16, *zoneBarrier*: Float, *maxImp*: Float)
-- griddist_zonal_maximp(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster, *zoneGrid*: raster->UInt16, *zoneBarrier*: Float, *maxImp*: Float, *startvalues*: pointset->Float)
 
-Where each variant can be suffixed by an optional *_untiled* and/or an optional *_latitude_specific*, in that order.
+Where each variant:
+- can have an optional additional argument *startvalues*: pointset->Float 
+- can be suffixed by *_untiled* and/or 
+- can be suffixed by *_latitude_specific*, in that order.
 
 ## definition
 
