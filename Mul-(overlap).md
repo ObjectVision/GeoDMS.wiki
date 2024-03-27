@@ -40,5 +40,6 @@ parameter<ipoint> geometry (poly) := square/geometry[0] * union_polygon/ge
 ```
 
 ## see also
+- [[overlay polygon]]
 - [[sub (difference)]]
 - [[mul]]
