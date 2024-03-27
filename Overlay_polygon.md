@@ -17,6 +17,22 @@ The function generates three [[subitems|subitem]] for the new domain unit:
 
 In other GIS software the term intersect is often used for this operation.
 
+It is similar to:
+
+```
+unit<uint32> CartesianProduct := combine(DomainUnit(first_polygon_data_item), DomainUnit(second_polygon_data_item))
+{
+    attribute<ValuesUnit(first_polygon_data_item)> Geometry(poly) := first_polygon_data_item[first_rel] * second_polygon_data_item[second_rel];
+    attribute<bool>   IsIntersecting := area(Geometry, Float64) > 0.0;
+}
+unit<uint32> result := select(CartesianProduct/IsIntersecting)
+{
+    attribute<DomainUnit(first_polygon_data_item)> first_rel := collect_by_cond(., CartesianProduct/first_rel);
+    attribute<DomainUnit(second_polygon_data_item)> second_rel := collect_by_cond(., CartesianProduct/second_rel);
+    attribute<ValuesUnit(first_polygon_data_item)> Geometry(poly) := collect_by_cond(., CartesianProduct/Geometry);
+}
+```
+
 ## applies to
 
 attributes *first_polygon_data_item* and *second_polygon_data_item* with an ipoint or spoint [[value type]].
