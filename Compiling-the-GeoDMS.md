@@ -50,7 +50,9 @@ From setup select the latest Integrated Performance Primitives (IPP) library. Op
 
 #### GeoDMSGui
 
-Install Qt version 6.5.1 or later.
+Download and install latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt, version 6.6.x, using the Qt installer. Make sure to install MSVC compiler support and QtWebEngine component. In Visual Studio (2022) install the Qt VS Tools extension. Then make sure to add the installed Qt version using Qt VS Tools>>Qt Versions, via the folder browser navigate to qmake.exe: ie C:\Qt\6.6.2\msvc2019_64\bin\qmake.exe. Also for the project properties make sure Qt version is set to the installed version:
+![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/257e5aaf-9d30-4c28-8a3f-07fae0f25be4)
+
 
 ## building the GeoDMS DLLs
 
