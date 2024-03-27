@@ -25,14 +25,14 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[upper_bound]] - *the highest X and Y values of the points in each polygon*
 - [[center_bound]] - *the center X and Y values of the points in each polygon*
 - [[points2polygon]]
-- [[overlay_polygon (intersect)]] - *domain unit with the intersecting part of each polygon*
+- [[overlay_polygon]] - *domain unit with the intersecting part of each polygon*
 - [[split_polygon]] - *domain unit with all single polygons*
 - [[split_partitioned_union_polygon]] - *combination of [[split_polygon]] and [[partitioned_union_polygon|partitioned_union_polygon (dissolve by attribute)]]*
 - [[polygon inflated]] - *increases each polygon*
 - [[polygon deflated]] - *decreases each polygon*
 - [[polygon_connectivity]] - *domain unit with the connected polygons*
 - [[sub (difference)]] - *a cutout of a polygon in another polygon*
-- [[mul (overlap)]] - the *overlap of two arrays of polygons*
+- [[mul (polygon intersection)]] - the *overlap of two arrays of polygons*
 - [[add (union)]] - *the element by element union of two polygons*
 - [[union_polygon (dissolve)]] - *remove lines of adjacent polygons*
 - [[partitioned_union_polygon (dissolve by attribute)]] -  *remove lines of adjacent polygons, grouped by a relation*
