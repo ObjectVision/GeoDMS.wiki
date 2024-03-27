@@ -15,7 +15,7 @@ The function generates three [[subitems|subitem]] for the new domain unit:
 - first_rel: a [[relation]] for the new domain unit towards the domain of the *first_polygon_data_item*.
 - second_rel: a relation for the new domain unit towards the domain of the *second_polygon_data_item*.
 
-In other GIS software the term intersect is often used for this operation.
+In QGIS, this operation is known as `intersect`.
 
 It is similar to:
 
