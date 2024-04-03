@@ -1,8 +1,10 @@
 *[[Configuration examples]] Grid 2 polygon*
 
-Calculating with [[grid data]] is usually much faster as with [[vector data]].
+Calculating with [[grid data]] is usually much faster than with [[vector data]].
 
-If it is still useful to transform grid data into [[polygons|polygon]], see the following example:
+If you need to transform raster data to [[polygons|polygon]] vector data anyway, see the following example.
+
+If you want to simplify a covering layer of polygons into simpler once while maintaining topological relations and connectedness, which might be lost if you would call [[bg_simplify_multi_polygon]] directly, see also: https://geodms.nl/docs/poly-to-grid-to-(simplified)-polygon.html
 
 <pre>
 parameter&lt;meter&gt; gridsize := 100[meter];
