@@ -4,7 +4,7 @@ Calculating with [[grid data]] is usually much faster than with [[vector data]].
 
 If you need to transform raster data to [[polygons|polygon]] vector data anyway, see the following example.
 
-For larger rasters, asnd if you need to simplify a covering layer of polygon, while maintaining topologic relations and connectedness, which might be lost if you would call [[bg_simplify_multi_polygon]] directly, see also: https://geodms.nl/docs/poly-to-grid-to-(simplified)-polygon.html
+For larger rasters, and if you need to simplify a covering layer of polygon, while maintaining topologic relations and connectedness, which might be lost if you would call [[bg_simplify_multi_polygon]] directly, see also: https://geodms.nl/docs/poly-to-grid-to-(simplified)-polygon.html
 
 <pre>
 parameter&lt;meter&gt; gridsize := 100[meter];
