@@ -15,7 +15,7 @@ It can be:
 
 ## startPoints
 
-The optional **startPoint(Node_rel,impedance,OrgZone_rel):max_imp** specifies a set of origin zones.
+The optional **startPoint(Node_rel,impedance,OrgZone_rel,OrgZone_loc):max_imp** specifies a set of origin zones.
 
 <details><summary>options:</summary>
 
@@ -24,6 +24,8 @@ The optional **startPoint(Node_rel,impedance,OrgZone_rel):max_imp** specifies a 
 - the optional **impedance** indicates the presence of an additional argument: <B>startPoint → Impedance</B>, as departure impedance attribute of startPoint, useful mainly when origin zones contain multiple startPoints with specific departure impedances. Default value when omitted: zero.
 
 - the **OrgZone_rel**, optional for **impedance_matrix** and not allowed for **impedance_table**, indicates the presence of an additional argument: startPoint → OrgZone, an origin zone attribute of startPoint, in order to define multiple startPoints per origin zone. The default for the **impedance_matrix** function when omitted: all startPoints are considered as separate origin zones. This option is not allowed with the **impedance_table**, where all startPoints are assumed to belong to the same origin zone.
+
+- the **OrgZone_loc** is only allowed and required in combination with the **euclid(maxSqrDist)** option and indicates the presence of an additional argument: OrgZone → SPoint, indicating the location of each OrgZone for which the euclidian distance to DstZones is calculated in order to filter out od-pairs that have a squared Euclidian distance of more than maxSqrDist.
 
 - the optional **max_imp**, indicates the production of a [[subitem]] <B>OrgZone → Imp</B>, an Imp attribute of OrgZone, named **MaxImp** that contains the maximum impedance for each OrgZone for all connected DstZones. This is especially useful in combination with the **limit(OrgZone_max_mass,DstZone_mass)** option with which one can produce the distance to the n-th unit of a DstZone specific quantity. When all Nodes are considered as separate OrgZones, one can specify **startPoints:max_imp**. This option is available in GeoDMS 7.168 and later versions.
 
@@ -35,14 +37,20 @@ The optional **startPoint(Node_rel,impedance,OrgZone_rel):max_imp** specifies a 
 
 ## endPoints
 
-The optional **endPoint(Node_rel,impedance,DstZone_rel)** specifies a set of destination zones.
+The optional **endPoint(Node_rel,impedance,DstZone_rel, DstZone_loc)** specifies a set of destination zones.
 
 <details><summary>options:</summary>
 
 - the optional **Node_rel** indicates the presence of an additional argument **endPoint → Node**, a Node attribute of endPoint in order to select a subset of nodes as endPoints. Default: all Nodes are considered as separate endPoints
+
 - the optional **impedance** indicates the presence of an additional argument **endPoint → MeasureType**, an arrival impedance attribute of endPoint, useful mainly for when Destination Zones contain multiple endPoints.
+
 - the optional **DstZone_rel** indicates the presence of an additional argument **endPoint → DstZone**, a destination zone per endPoint, in order to define multiple endPoints per DstZone. Default: each endPoint is considered as a separate destination.
+
+- the **DstZone_loc** is only allowed and required in combination with the **euclid(maxSqrDist)** option and indicates the presence of an additional argument: DstZone → SPoint, indicating the location of each DstZone for which the euclidian distance from each OrgZone is calculated in order to filter out od-pairs that have a squared Euclidian distance of more than maxSqrDist.
+
 - when no additional arguments are indicated, this section should be omitted; **endPoint()** is a non-allowed syntax.
+
 - when no endPoints are specified, all Nodes are considered as separate destination zones.
 
 </details>
@@ -58,11 +66,12 @@ Optional **filters** can be applied to limit the resulting set.
 - The optional **limit(OrgZone_max_mass,DstZone_mass)** specifies that a maximum amount of destinations per origin zone will limit the route development, which requires two additional arguments:
 
     - **OrgZone → Mass or {∅} → Mass** (must have the same [[value type]] as **Impedance**), a Mass attribute of OrgZone or a single Mass parameter, that sets a maximum on the amount of Mass to be reached at the DstZones.
+
     - **DstZone → Mass or {∅} → Mass** (must have the same value type as **Impedance**), a Mass attribute of DstZone or a single Mass parameter, that indicates a Mass for each DstZone, which is accumulated until the limit is reached for each OrgZone.
 </details>
 
 ## euclidean distance filter
-The optional **euclid(maxSqrDist)** specifies the maximum Euclean search distance for destinations. The specified parameter is the search distance squared.
+The optional **euclid(maxSqrDist)** specifies the maximum Euclean search distance for destinations. The specified parameter is the maximum squared distance for an od-pair to be admittable. This option requires **startPoint(OrgZone_loc)** and **endPoint(DstZone_loc)**. 
 
 ## alternative impedance
 
