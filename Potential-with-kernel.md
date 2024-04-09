@@ -18,7 +18,7 @@ Neighborhood operations are for instance used to:
 
 ## example
 
-The example originates from a performance contest of the [Spatial Analysis department of the Vrije Universiteit Amsterdam](https://spinlab.vu.nl). In the contest a 1 km world wide grid and a 50 km kernel were used.
+The example originates from a performance contest of the [Spatial Analysis department of the Vrije Universiteit Amsterdam](https://www.geodms.nl/downloads/GeoDMS_Academy/geodms_academy_grids_20200128.zip). In the contest a 1 km world wide grid and a 50 km kernel were used.
 
 <pre>
 container contest
