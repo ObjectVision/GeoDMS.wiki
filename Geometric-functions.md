@@ -65,6 +65,7 @@ _For examples, see [[here|Polygon processing example]]._
 
 - [[arc_length]]
 - [[mls_length]]
+- [[split_multi_linestring]]
 - [[arc2segm]] *- divides an arc/polygon data item into [[segments|segment]]*
 - [[bg_simplify_linestring]] - *simplifies the geometry of an arc*
 - [[bg_buffer_linestring]] - *creates a buffer polygon for each arc*
