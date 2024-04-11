@@ -10,6 +10,8 @@ arc_length(*arc_poly_dataitem*, *valuesunit*) calculates the **length** of an [[
 
 The resulting [[values unit]] is configured as second [[argument]]. This gives an interpretation to the resulting values. It does not convert them. For example, if the coordinate system is in meters, then the resulting output are meter, but you should also configure it to be interpreted as meters. If you want kilometers as output, you'll have to manually convert it to km.
 
+Furthermore, note that multi-linestrings are sequences of points that contain <null> values as separators between linestrings and that arc-length returns <null> for any point sequence that contains one or more <null> values. For multi-linestring, use the function [[mls_length]]
+
 ## description
 
 The definition of the **outline** of a polygon is only equal to the [perimeter](wikipedia:Perimeter "wikilink") if the polygon has no islands and lakes.
