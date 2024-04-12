@@ -6,8 +6,6 @@
 
 ## definition
 
-proximity(*grid_data_item*, *kernel*) results in a **[[convolution]]** of a *grid_data_item* and a *[[kernel]]*.
-
 For each cell in the *grid_data_item*, the values of the cell and it's neighbourhood cells are multiplied with the corresponding values in the kernel taking that cell as the focal point in the kernel. The resulting cell value is the **maximum** of these multiplications.
 
 The resulting [[value type]] is float32 or float64, based on the value type of the *grid_data_item*. The resulting [[domain unit]] is the domain unit of the *grid_data_item* [[attribute]].
