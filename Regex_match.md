@@ -43,6 +43,18 @@ parameter<bool> Q := regex_match(quote, '"[^"]*+"(;"[^"]*+")*+'); // result
 parameter<bool> C := regex_match(comma, '"[^"]*+"(;"[^"]*+")*+'); // result = False (due to comma)</I>
 ````
 
+Example from the Land Use Scanner for reading TigrisXL output files. 
+```
+parameter<string> Validator := '\\s*-?\\d+(\\.\\d+)?\\s*';
+```
+This translates to:
+- zero or more spaces
+- zero or one minus sign
+- one or more digits
+- (optional: a decimal point followed by one or more digits)
+- zero or more spaces
+
+
 ## common operators
 
 * The `*` operator will match the preceding atom zero or more times
