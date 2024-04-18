@@ -43,6 +43,18 @@ parameter<bool> Q := regex_match(quote, '"[^"]*+"(;"[^"]*+")*+'); // result
 parameter<bool> C := regex_match(comma, '"[^"]*+"(;"[^"]*+")*+'); // result = False (due to comma)</I>
 ````
 
+## common operators
+
+* The `*` operator will match the preceding atom zero or more times
+* The `+` operator will match the preceding atom one or more times
+* The `?` operator will match the preceding atom zero or one times
+* The escape character `\d` is equivalent to a **digit**, whereas `\D` shall match any character **not** in that class.
+* The escape character `\w` is equivalent to a **word**, whereas `\W` shall match any character **not **in that class.
+* The escape character `\s` is equivalent to a **space**, whereas `\S` shall match any character **not **in that class.
+
+
+
+
 ## see also
 
 - [[regex_search]]
