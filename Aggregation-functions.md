@@ -14,7 +14,7 @@ Aggregation [[functions|operators and functions]] are used to aggregate [[data i
 
 - [[nth_element]] - *nth element of an ascending sorted attribute*
 - [[nth_element_weighted]] - *rank value based on the ascended weighted attribute*
-- [[rth_element]] - *the r \* (n-1)th elements of the ascending sorted attribute*
+- [[rth_element]] - *the r \* (n-1)th elements of the ascending sorted attribute. N.B. use this operator for the median.*
 
 <!-- -->
 
