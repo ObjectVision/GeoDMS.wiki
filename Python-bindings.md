@@ -5,7 +5,7 @@ GeoDMS [version 15.0.0](https://github.com/ObjectVision/GeoDMS/releases/tag/v15.
 In order to import the geodms module in python make sure the installation folder is added to your path so that the module can be found:
 ```python
 import sys
-sys.path.append('path/to/dms/installations/GeoDms15.0.0/')
+sys.path.append('C:/"Program Files"/ObjectVision/GeoDms14.15.2')
 from geodms import *
 ```
 
@@ -21,7 +21,7 @@ dms_engine = Engine()
 
 Loading a dms configuration:
 ```python
-dms_config = dms_engine.load_config('path/to/dms/config.dms')
+dms_config = dms_engine.load_config('./prj/config.dms')
 ```
 
 Get the root item of a loaded dms configuration:
