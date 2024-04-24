@@ -1,1 +1,1 @@
-GeoDMS [version 15.0.0](https://github.com/ObjectVision/GeoDMS/releases/tag/v15.0.0b) introduces the geodms module for python.
+GeoDMS [version 15.0.0](https://github.com/ObjectVision/GeoDMS/releases/tag/v15.0.0b) introduces the **geodms** module for python.
