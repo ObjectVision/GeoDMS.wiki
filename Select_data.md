@@ -8,7 +8,7 @@
 
 ## definition
 
-The select_data(domain unit, condition, attribute) function results relates the attribute [[argument]] to the *domain unit* argument, based on the  *condition* argument.
+The select_data(domain unit, condition, attribute) function relate the attribute [[argument]] to the *domain unit* argument based on the  *condition* argument.
 
 The select_data is mostly used together with the [[select_with_attr_by_cond]] function.
 
@@ -16,11 +16,11 @@ The select_data is mostly used together with the [[select_with_attr_by_cond]] fu
 
 - unit domain unit with [[value type]] [[uint32]]
 - *condition* must be a boolean attribute or [[subexpression]] resulting in boolean values.
-- attribute: an attribute that must have matching value type and [[metric]] with the resulting attribute.
+- attribute: an attribute that must have a matching value type and [[metric]] with the resulting attribute.
 
 ## since version
 
-7.305
+7.305 until 15.0.0
 
 ## example
 ```
