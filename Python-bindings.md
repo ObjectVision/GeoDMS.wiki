@@ -60,9 +60,10 @@ Update an item:
 ```python
 target_item_fullname = "dms/target/item"
 target_item = root.find(target_item_fullname)
-if example_output.is_null():
+if target_item.is_null():
   raise Exception(f"Cannot find output item: {target_item}")      
-  example_output.update()
+
+target_item.update()
 ```
 
 
