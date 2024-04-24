@@ -1,5 +1,7 @@
 *[[Selection functions]] select_data*
 
+**OBSOLETE: replaced by [[collect_by_cond]]**
+
 ## syntax
 
 - *select_data*(*[[domain unit]]*, *condition*, *[[attribute]]*)
