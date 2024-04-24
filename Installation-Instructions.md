@@ -9,16 +9,9 @@ Installing a GeoDMS application is performed in two steps:
 
 To install the GeoDMS (GUI and dll's) see the [releases page](https://github.com/ObjectVision/GeoDMS/releases).
 
-*Win32 or X64*
-The current versions of the GeoDMS are by default developed for 64 bits platforms. Older versions are available for 32 bits and 64 bits platforms. For Windows 32 bits operating systems, always install a GeoDMS version for a Win32 platform. For Windows 64 bits operating systems, both Win32 and X64 bits versions can be installed. In general it is advised to use a GeoDMS version for the 64 bits platform on a 64 bits operating systems, as it can address much larger data items.
-
-There is one exception to this rule, if a project uses [ODBC](https://nl.wikipedia.org/wiki/Open_DataBase_Connectivity) sources
-(to read for instance .mdb or .xls files) and on the local machine a 32 bits version of MsOffice is installed..
+The recent versions of the GeoDMS are 64 bits applications, built for Windows 10 and later and are no longer available for the 32 bits process model.
 
 After downloading, activate the setup program and follow the instructions. The software will be installed by default in a %ProgramFies%/ObjectVision/GeoDMS\<*versionnr*\> directory.
-
-After installing the software on some 64 bits platforms, the Program Compatibility Assistant might pop up. In these cases choose the option:
-This program installed correctly. If you notice problems with the installation afterwards, please inform us.
 
 ## Obtain and organise the project specific (original) configuration, data and documentation
 
