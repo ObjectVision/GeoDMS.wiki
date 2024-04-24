@@ -56,7 +56,14 @@ out_dir = root.find("/parameters/input/OutDir")
 out_dir.set_expr("path/to/new/out/dir")
 ```
 
-
+Update an item:
+```python
+target_item_fullname = "dms/target/item"
+target_item = root.find(target_item_fullname)
+if example_output.is_null():
+  raise Exception(f"Cannot find output item: {target_item}")      
+  example_output.update()
+```
 
 
 
