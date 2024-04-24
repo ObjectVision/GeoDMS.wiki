@@ -14,3 +14,33 @@ Retrieving the geodms version:
 dms_version = version()
 ```
 
+Initializing the geodms module:
+```python
+dms_engine = Engine()
+```
+
+Loading a dms configuration:
+```python
+dms_config = dms_engine.load_config('path/to/dms/config.dms')
+```
+
+Get the root item of a loaded dms configuration:
+```python
+root = dms_config.root()
+```
+
+Finding an item in a loaded dms configuration from the root item:
+```python
+parameters = root.find("/parameters")
+```
+
+Testing if the item is found by asserting that it is not null:
+```python
+if (parameters.is_null()):
+    raise Exception(f"Cannot find output item: '/parameters'")
+```
+
+
+
+
+
