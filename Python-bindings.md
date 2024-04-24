@@ -40,6 +40,22 @@ if (parameters.is_null()):
     raise Exception(f"Cannot find output item: '/parameters'")
 ```
 
+Get the name of a found item:
+```python
+item_name = parameters.name()
+```
+
+Get the dms expression of a found item:
+```python
+item_expr = parameters.expr()
+```
+
+Change the expression of a found item:
+```python
+out_dir = root.find("/parameters/input/OutDir")
+out_dir.set_expr("path/to/new/out/dir")
+```
+
 
 
 
