@@ -9,7 +9,7 @@ Quantitative modelling of attribute values can often be considered as some sort 
 
 # extensive quantities
 
--   should adhere to the pycnophylactic principle (further: pp), i.e.
+-   should adhere to the [pycnophylactic](https://en.wiktionary.org/wiki/pycnophylactic) principle (further: pp), i.e.
     $\\forall r: \\sum\\limits_{i} z_i \* q_i^r = Z_r$
 
 <!-- -->
