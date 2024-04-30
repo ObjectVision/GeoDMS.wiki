@@ -18,10 +18,6 @@ recollect_by_cond results in an attribute D->V having values taken from the valu
 
 ## example
 
-```
-attribute<JunctionFreeSection> JunctionFreeSection_rel := 
-   recollect_by_cond(ConnectedParts/IsJunctionFreeSection, ID(JunctionFreeSection));
-```
 
 ```
 attribute<bool>        IsDenseEnough       (domain) := recollect_by_cond(domain/IsCompactedDomain, IsDenseEnough_CD);
