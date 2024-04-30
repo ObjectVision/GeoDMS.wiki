@@ -4,6 +4,8 @@
 
 Recollects attribute values of a selection back to an original set using the condition used for the selection.
 
+Use case: covert a compacted domain back to the uncompacted domain.
+
 ## syntax
 
 1. recollect_by_cond(condition: D->Bool, values: S->V, fallbackValues: D->V)
@@ -20,3 +22,7 @@ recollect_by_cond results in an attribute D->V having values taken from the valu
 attribute<JunctionFreeSection> JunctionFreeSection_rel := 
    recollect_by_cond(ConnectedParts/IsJunctionFreeSection, ID(JunctionFreeSection));
 ```
+
+```
+attribute<bool>        IsDenseEnough       (domain) := recollect_by_cond(domain/IsCompactedDomain, IsDenseEnough_CD);
+``
