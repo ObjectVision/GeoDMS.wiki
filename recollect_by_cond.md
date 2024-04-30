@@ -20,5 +20,5 @@ recollect_by_cond results in an attribute D->V having values taken from the valu
 
 
 ```
-attribute<bool>        IsDenseEnough       (domain) := recollect_by_cond(domain/IsCompactedDomain, IsDenseEnough_CD);
-``
+attribute<bool> IsDenseEnough (domain) := recollect_by_cond(domain/IsCompactedDomain, IsDenseEnough_CD);
+```
