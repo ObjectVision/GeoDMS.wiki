@@ -5,19 +5,21 @@ Transposing a table means changing the rows to columns and columns to rows.
 ## example
 
 ```
+// Starting set, to be transposed. Woningtypes are the rows (domain unit), and the actors the columns (attributes).
 container PerActor := 
    for_each_nedv(
-	Classifications/Actors/name
-	, 'PerActorType/' + Classifications/Actors/name + '/sum'
-	, Classifications/WoningType
+	Actors/name
+	, 'PerActorType/' + Actors/name + '/sum'
+	, WoningTypes
 	, float32
    );
 
+// Transposed set. Actors are the rows (domain unit), and woningtypes the columns (attributes)
 container PerWoningType := 
    for_each_nedv(
-	Classifications/WoningType/name
-	, 'union_data(Classifications/Actors,'+replace(AsItemList('PerActor/'+Classifications/Actors/name+'[Classifications/WoningType/V/@WT@]'),'@WT@', Classifications/WoningType/Name)+')'
-	, Classifications/Actors
+	WoningTypes/name
+	, 'union_data(Actors,'+replace(AsItemList('PerActor/'+Actors/name+'[WoningTypes/V/@WT@]'),'@WT@', WoningTypes/Name)+')'
+	, Actors
 	, float32
    );
 ```
