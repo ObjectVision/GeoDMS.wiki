@@ -34,3 +34,8 @@ Miscellaneous [[functions|Operators and functions]] are functions not categorize
 - [[GeoDmsPlatform]] - *parameter indicating if the running GeoDMS executable is a Win32 or X64 version*
 
 - [[FenceContainer]] - *structure used to calculate a set of items in a configured sequence*
+
+<!-- -->
+- [[entropy]] - to be added
+- [[average_entropy]] - to be added
+
