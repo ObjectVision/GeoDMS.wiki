@@ -41,3 +41,8 @@ String [[functions|Operators and functions]] operate on [[data items|data item]]
 -   [[expand]] - *expand a placeholder*
 -   [[from_utf]] - *convert a UTF-8 formatted string to ASCII characters*
 -   [[AsItemName]] - *converts a string to a valid GeoDMS [[tree item name]]*
+
+<!-- -->
+-  [[split_piped_string]] - to be added
+-  [[split_multi_linstring]] - to be added 
+
