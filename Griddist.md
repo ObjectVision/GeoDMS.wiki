@@ -18,7 +18,7 @@ griddist(*impedanceGrid*, *pointset_raster_rel*, *startvalues*) results in an **
 
 
 The function can have the following arguments:
-- *impedanceGrid*: raster->nonnegative values, an [[attribute]] of a [[raster domain]] with an impedance for each cell (e.g. based on slope and/or land use type);
+- *impedanceGrid*: raster->nonnegative values, an [[attribute]] of a [[grid domain]] with an impedance for each cell (e.g. based on slope and/or land use type);
 - *pointset_raster_rel*: pointset->raster, a [[relation]] from a pointset to the raster domain. The pointset contains the locations, from which impedances are calculated. See [[point 2 grid]] for how to configure such a relation.
 - zonalGrid
 - boundaryImp
