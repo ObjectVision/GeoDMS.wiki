@@ -14,7 +14,7 @@ Where each variant:
 
 ## definition
 
-griddist(*impedanceGrid*, *pointset_raster_rel*, *startvalues*) results in an **[[impedance]]** value for each cell of [[raster]] which is the lowest sum of impedances of paths towards any point in the pointset. 
+griddist(*impedanceGrid*, *pointset_raster_rel*, *startvalues*) results in an **[[impedance]]** value for each cell of [[grid]] which is the lowest sum of impedances of paths towards any point in the pointset. 
 
 
 The function can have the following arguments:
