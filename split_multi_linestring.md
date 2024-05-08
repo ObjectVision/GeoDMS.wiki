@@ -6,7 +6,7 @@
 
 ## definition
 
-split_multi_linestring (*arc_poly_dataitem*) <B>results in a new uint32 [domain-unit](https://geodms.nl/docs/domain-unit.html) with polygons, split up by a null value as seperator in the arc_poly_dataitem[argument](https://geodms.nl/docs/argument.html).</B>
+split_multi_linestring (*arc_poly_dataitem*) <B>results in a new uint32 [domain-unit](https://geodms.nl/docs/domain-unit.html) with polygons, split up by a null value as separator in the arc_poly_dataitem [argument](https://geodms.nl/docs/argument.html).</B>
 
 The split_polygon functions generates two subitems:
 
