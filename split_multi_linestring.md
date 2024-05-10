@@ -5,8 +5,8 @@
 - split_multi_linestring(*arc_poly_dataitem*) 
 
 ## definition
-
-split_multi_linestring (*arc_poly_dataitem*) <B>results in a new uint32 [domain-unit](https://geodms.nl/docs/domain-unit.html) with polygons, split up by a null value as separator in the arc_poly_dataitem [argument](https://geodms.nl/docs/argument.html).</B>
+- split_multi_linestring (*arc_poly_dataitem*) <B>results in a new uint32 [domain-unit](https://geodms.nl/docs/domain-unit.html) with arcs or polygons. 
+A null coordinate in the *arc_poly_dataitem* argument is interpreted as separator. The resulting number of entries is the number of null coordinates in the arc_poly_dataitem plus 1. 
 
 The split_polygon functions generates two subitems:
 
@@ -20,4 +20,3 @@ The split_polygon functions generates two subitems:
 unit<uint32> splitted_multi_linestring := split_multi_linestring (arc_poly_dataitem);
 ```
 
-The number of entries of this unit is the number of null coordinates in the arc_poly_dataitem plus 1.
