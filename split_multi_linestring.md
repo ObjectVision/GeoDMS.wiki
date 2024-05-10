@@ -27,9 +27,8 @@ unit<uint32> splitted_multi_linestring := split_multi_linestring (arc_poly_datai
 *SourceDomain, nr of rows = 1*
 
 
-| splitted_multi_linestring|
-|----------|-------|
 |"geometry"|org_rel|
+|----------|-------|
 |{1; {100, 100}}|0|
 |{1; {200, 200}}|0|
 |{1; {300, 300}}|0|
