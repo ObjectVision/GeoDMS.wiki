@@ -20,3 +20,15 @@ The split_polygon functions generates two subitems:
 unit<uint32> splitted_multi_linestring := split_multi_linestring (arc_poly_dataitem);
 ```
 
+| **arc_poly_dataitem** |
+|-----------------------|
+|0;{5: {100, 100} {null, null} {200, 200} {null, null} {300, 300}}|
+
+*SourceDomain, nr of rows = 1*
+
+| **arc_poly_dataitem** |
+|-----------------------|
+"geometry"
+|{1; {100, 100}}|
+|{1; {200, 200}}|
+|{1; {300, 300}}|
