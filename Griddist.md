@@ -1,6 +1,8 @@
 *[[Grid functions]] griddist*
 
-The griddist is a collection of functions, used to calculate the distances in a grid. The basic variant is the <B>griddist(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster)</B>. Multiple variants are available, see the syntax topic.  
+The griddist is a collection of functions, used to calculate the distances in a grid. 
+
+The basic variant is the griddist(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster. Multiple variants are available, see the syntax topic.  
 
 ## syntax
 
