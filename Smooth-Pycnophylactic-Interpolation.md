@@ -2,12 +2,7 @@ Smooth Pycnophylactic Interpolation is a
 [disaggregation](disaggregation "wikilink") where *z*<sub>*i*</sub>
 have minimal quadratic slopes subject to the [Pycnophylactic Principle](https://en.wiktionary.org/wiki/pycnophylactic#:~:text=pycnophylactic%20(not%20comparable),preserves%20density%20within%20defined%20regions.).
 
-Mathematically: minimize
-*f*(*z*) := (*D*<sub>*x*</sub>*z*)<sup>*T*</sup>*D*<sub>*x*</sub>*z* + (*D*<sub>*y*</sub>*z*)<sup>*T*</sup>*D*<sub>*y*</sub>*z*
-subject to: $\forall r: \sum\limits_{i} z_i \* q_i^r = Z_r$, where
-*D*<sub>*x*</sub> and *D*<sub>*y*</sub> are the linear operations that
-result in the partial discrete difference in the x and y directions
-respectively.
+Mathematically: minimize $f(z) := (D_x z)^T \cdot (D_x z) +  (D_y z)^T \cdot (D_y z)$, subject to: $\forall r: \sum\limits_{i} z_i \cdot q_i^r = Z_r$, where $D_x$ and $D_y$ are the linear operations that result in the partial discrete difference in the $x$ and $y$ directions respectively.
 
 # notes
 
