@@ -1,6 +1,6 @@
 Smooth Pycnophylactic Interpolation is a
 [disaggregation](disaggregation "wikilink") where *z*<sub>*i*</sub>
-have minimal quadratic slopes subject to the Pycnophylactic Principle.
+have minimal quadratic slopes subject to the [Pycnophylactic Principle](https://en.wiktionary.org/wiki/pycnophylactic#:~:text=pycnophylactic%20(not%20comparable),preserves%20density%20within%20defined%20regions.).
 
 Mathematically: minimize
 *f*(*z*) := (*D*<sub>*x*</sub>*z*)<sup>*T*</sup>*D*<sub>*x*</sub>*z* + (*D*<sub>*y*</sub>*z*)<sup>*T*</sup>*D*<sub>*y*</sub>*z*
@@ -15,25 +15,22 @@ Since
 
 $$(\textbf{D}z) := z_{i} − z_{i−1}$$
 
-one can derive that $$\( ((D z)^T D z) = (z^T D^T D z) \sum\limits_{i1}^n(z_i - z_{i-1})^2\sum\limits_{i1}^n(z_i^2 + z_{i-1}^2 - 2 z_i z_{i-1}) z_0^2 + \sum\limits_{i1}^n(2 z_i^2 - 2 z_i z_{i-1}) - z_n^2 \)$$
+one can derive that $$\( ((D z)^T D z) = (z^T D^T D z) = \sum\limits_{i1}^n(z_i - z_{i-1})^2\sum\limits_{i1}^n(z_i^2 + z_{i-1}^2 - 2 z_i z_{i-1}) z_0^2 + \sum\limits_{i1}^n(2 z_i^2 - 2 z_i z_{i-1}) - z_n^2 \)$$
 
 and
 $$\frac{\partial f(z)}{\partial z_i} = (z^T D^T D)^T_i + (D^T D z)_i = (D^T D^{TT} z)_i + (D^T D z)_i = 2(D^T D z)_i$$
 
-this convex optimization problem can be reformulated as: $$\( \frac{\partial\[ f(z) + \sum\limits_{r} \lambda_{r} (\sum\limits_{i} z_i \*q_i^r - Z_r)}\]{\partial z_i}$$
+this convex optimization problem can be reformulated as setting to zero of: 
+$$\frac{\partial\[ f(z) + \sum\limits_{r} \lambda_{r} (\sum\limits_{i} z_i \*q_i^r - Z_r)\]}\{\partial z_i}$$
 
-# 0
-
-$$\sum\limits_{i \in \{ x, y \} } 4 z_i - 2 z_{i-1} - 2 z_{i+1} +
+$$= \sum\limits_{i \in \{ x, y \} } 4 z_i - 2 z_{i-1} - 2 z_{i+1} +
 \sum\limits_{r} \lambda_{r} q_i^r ) \),$$
 
 subject to $$\forall r: \sum\limits_{i} z_i \* q_i^r = Z_r$$
 
-from which follows that $$\( z_{x,y} = {1 \over 4} (z_{x-1,y} +$$
-$$z_{x+1,y} + z_{x,y-1} + z_{x,y+1} ) - {1 \over 8} \sum\limits_{r}$$
-$$\lambda_{r} q_i^r \)$$
+from which follows that 
+$$z_{x,y} = {1 \over 4} (z_{x-1,y} + z_{x+1,y} + z_{x,y-1} + z_{x,y+1} ) - {1 \over 8} \sum\limits_{r} \lambda_{r} q_i^r$$
 
 # Links
 
-[Tobblers work,
-1979](http://www.geog.ucsb.edu/~kclarke/Geography232/Pycno.pdf)
+[Tobblers work, 1979](http://www.geog.ucsb.edu/~kclarke/Geography232/Pycno.pdf)
