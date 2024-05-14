@@ -2,7 +2,7 @@ Smooth Pycnophylactic Interpolation is a
 [disaggregation](disaggregation "wikilink") where *z*<sub>*i*</sub>
 have minimal quadratic slopes subject to the [Pycnophylactic Principle](https://en.wiktionary.org/wiki/pycnophylactic#:~:text=pycnophylactic%20(not%20comparable),preserves%20density%20within%20defined%20regions.).
 
-Mathematically: minimize $f(z) := (D_x z)^T \cdot (D_x z) +  (D_y z)^T \cdot (D_y z)$, subject to: $\forall r: \sum\limits_{i} z_i \cdot q_i^r = Z_r$, where $D_x$ and $D_y$ are the linear operations that result in the partial discrete difference in the $x$ and $y$ directions respectively.
+Mathematically: minimize $f(z) := (D_x z)^T \cdot (D_x z) +  (D_y z)^T \cdot (D_y z)$, subject to: $\forall r: \sum\limits_{i} z_i \cdot q_i^r = Z_r$, where $D_x$ and $D_y$ are the linear operations that result in the partial discrete difference in the $x$ and $y$ directions respectively, i.e.: $(D_x z)_{x,y} = z_{x,y} - z_{x-1,y}$, and $q_i^r$ is the incidence matrix of the amount of raster cell $i$ in region $r$.
 
 # notes
 
