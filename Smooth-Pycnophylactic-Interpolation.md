@@ -8,7 +8,7 @@ ${\(D_x z\)}_{x,y}$
  = $z_{x,y} - z_{x-1,y}$
 , and $q_i^r$ is the incidence matrix with the amount of raster cell $i$ in region $r$, i.e. $\forall i: \sum\limits_{r} q_i^r = 1$
 
-See also these comments of [ChatGPT](https://chat.openai.com/share/431e72da-d4be-4845-ac96-a60e37ddc8bd)
+See also these comments of [ChatGPT](https://chat.openai.com/share/431e72da-d4be-4845-ac96-a60e37ddc8bd). Note that the derivation of $y_{ij}$ on the raster boundary seems incorrect here.
 
 # notes
 
