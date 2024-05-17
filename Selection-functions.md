@@ -1,5 +1,7 @@
 Selection [[functions|Operators and functions]] are used to create new [[domain units|domain unit]] with selection of elements from other domain units.
 
+For an overview of select operations and their recommended use, see https://github.com/ObjectVision/GeoDMS/wiki/selection-operator-comparison
+
 - [[select_with_org_rel]] or [[subset]] - *configures a new unit, based on a condition*
 - select_uint8_16_32_64_with_org_rel - *versions of the [[select_with_org_rel]] function, resulting in a unit with the explicit value type*
 - [[select]] and [[select_data OBSOLETE | select_data]] - *similar to select_with_org_rel, but faster and less memory intensive in case of dense subsets*
