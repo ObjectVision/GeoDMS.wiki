@@ -22,7 +22,8 @@ The explicit *select_uint8*, *select_uint16*, *select_uint32* and *select_uint64
 
 ## description
 
-Use the [[select_data]] function to relate [[attributes|attribute]] to the new domain unit, see the example.
+Use the [[select_data]] function to relate [[attributes|attribute]] to the new domain unit, see the example. 
+Note: select data is replaced by [[collect_by_cond]]
 
 ## applies to
 
