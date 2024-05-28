@@ -8,7 +8,7 @@ Delimited ASCII_Files are often [[csv]] files. The [[gdal.vect]] [[StorageManage
 To write data to delimited ASCII Files, use the [[TableComposer|TableComposer (write ascii file)]].
 
 ## example
-<pre>
+```cpp
 container TableChopper
 {
    parameter&lt;string&gt;  filename := '%projdir%/data/TableChopper.csv';
@@ -39,7 +39,8 @@ container TableChopper
          ,string
       );
 }
-</pre>
+```
+
 ## explanation
 
 - The *filename* [[parameter]] refers to the ASCII file being read.
