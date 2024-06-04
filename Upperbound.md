@@ -30,3 +30,4 @@ unit&lt;float32&gt; upperbound_unit_defined := <B>upperbound(</B>unit_defined
 - [[lowerbound]]
 - [[boundcenter]]
 - [[boundrange]]
+- [[upper_bound]] for the upper bound of polygon item
