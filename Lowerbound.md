@@ -31,3 +31,4 @@ unit<float32> lowerbound_unit_defined := lowerbound(unit_defined);
 - [[upperbound]]
 - [[boundcenter]]
 - [[boundrange]]
+- [[lower_bound]] for the lower bound of polygon item
