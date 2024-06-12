@@ -13,7 +13,7 @@ The for_each group represents a family of functions, used to **generate a set of
 The specific function name is dependent on the postfixes used in the for_each function name.
 
 The possible names for the specific function are derived from the following notation:<BR>
-for_each_n[e|t][d[n]v[n]][l][d][a[t]][s][c][u].
+for_each_n[e|t][d[n]v[n][vcs][vcp]][l][d][a[t]][s][c][u].
 
 In this notation the name characters within brackets are optional.
 
@@ -28,6 +28,8 @@ They represent:
 - **t**: **[[template]]** instantiated for each new item;
 - **d**\[n\]: **domain unit** for each item, with optional a n for the name of the [[container]] where the domain units can be found, in case a set of different domain units are requested;
 - **v**\[n\]: **[[values unit]]** for each item, with optional a n for the name of the container where the values units can be found, in case a set of different values units are requested;
+- **vcs**: **[[value composition]]** is sequence (aka linestring or arc) for attributes created with d[n]v[n].
+- **vcp**: **[[value composition]]** is polygon for attributes created with d[n]v[n].
 - **x**\[n\]: **[[value type]]** for the creating [[units|unit]].
 - **l**: **label** [[property]] for each new item;
 - **d**: **description** property for each new item;
