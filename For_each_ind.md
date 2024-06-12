@@ -24,6 +24,8 @@ They represent:
 - **t**: **[[template]]** instantiated for each new item;
 - **d**\[n\]: **domain unit** for each item, with optional a n for the name of the [[container]] where the domain units can be found, in case a set of different domain units are requested;
 - **v**\[n\]: **[[values unit]]** for each item, with optional a n for the name of the container where the values units can be found, in case a set of different values units are requested;
+- **vcs**: **[[value composition|composition]]** is sequence (aka linestring or arc) for attributes created with d[n]v[n].
+- **vcp**: **[[value composition|composition]]** is polygon for attributes created with d[n]v[n].
 - **x**\[n\]: **[[unit]]** spec for creating units.
 - **l**: **label** for each new item;
 - **d**: **description** for each new item;
