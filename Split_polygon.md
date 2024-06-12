@@ -45,10 +45,10 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 ## example
 
 ```
-unit<uint32> splitted_polygons := split_multi_linestring(geometry);
+unit<uint32> split_polygons := split_polygon(geometry);
 ```
 
 The number or resulting entries is based on the number of null coordinates plus 1.
 
 ## see also
-- [[split_polygon]]
+- [[split_multi_linestring]]
