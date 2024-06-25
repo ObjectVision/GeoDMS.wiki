@@ -11,6 +11,8 @@ The **condition is applied to select a set of elements of the original domain, t
 
 The resulting [[attributes|attribute]] have the same values units and [[composition types|composition]] as the source attributes, [[expressions|expression]] are made with the [[lookup]] function for each new attribute. This works similar to the [[collect_attr_by_org_rel]] function, with as difference that the collect_attr_by_cond does not use an org_rel item.
 
+This is very useful when a [[select_with_attr_by_cond]] is used, and a sub-container also needs to be selected. 
+
 
 ## applies to
 
