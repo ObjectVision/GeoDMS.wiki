@@ -48,7 +48,7 @@ To avoid memory allocation errors during calculations, set the initial size of t
     under "Performance" -> Tab Advanced -> click on \[Change...\] under "Virtual memory", select any fast drive (preferably a SSD) and
     select Custom size with a large Initial size
 - Windows 11:
-  -   Go to Windows Settings, search for 'Advanced system settings' -> Tab Advanced -> click on \[Settings...\]
+  -   Go to Windows Settings, search for 'Advanced system settings' -> click on 'view advanced system settings'. This should open System properties. There, go to the tab Advanced -> click on \[Settings...\]
     under "Performance" -> Tab Advanced -> click on \[Change...\] under "Virtual memory", select any fast drive (preferably a SSD) and
     select Custom size with a large Initial size
 
