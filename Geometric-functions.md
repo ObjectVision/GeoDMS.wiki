@@ -43,7 +43,7 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[bg_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
 - bg_outer_single_polygon - *selects only the outer ring of a single polygon, see for documentation: [[bg_outer_multi_polygon]], use as functioname: bg_outer_single_polygon*
 - [[bg_outer_multi_polygon]] - *selects only the outer ring of a multi polygon*
-- [[bg_intersect]] - * intersect the polygon arguments * 
+- [[bg_intersect]] - *intersect the polygon arguments* 
 
 _Several geometric polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
 
