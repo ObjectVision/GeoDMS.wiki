@@ -44,6 +44,10 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - bg_outer_single_polygon - *selects only the outer ring of a single polygon, see for documentation: [[bg_outer_multi_polygon]], use as functioname: bg_outer_single_polygon*
 - [[bg_outer_multi_polygon]] - *selects only the outer ring of a multi polygon*
 - [[bg_intersect]] - *intersect the polygon arguments* 
+- [[bg_difference]] - *takes the difference of the polygon arguments* 
+- [[bg_union]] - *union the polygon arguments* 
+- [[bg_xor]] - *xor the polygon arguments* 
+
 
 _Several geometric polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
 
