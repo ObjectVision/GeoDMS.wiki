@@ -49,11 +49,6 @@ berekenen en te visualiseren.
 Omdat er niet alleen behoefte bestaat aan de huidige situatie, maar ook
 aan prognoses maken we deze ook als patronen beschikbaar.
 
-De bron voor de persoonsgegevens is vaak de geanonimiseerde BRP van
-gemeentes. Essentieel daarbij is dat er op een goede manier met de
-privacy van data wordt omgegaan, zie onze [privacy
-verklaring](https://geodms.nl/downloads/Privacy/PrivacyVerklaring_20180522.pdf).
-
 ### de WoonZorgWijzer
 
 [left\|link=<https://www.woonzorgwijzer.info>](File:Wzwlogo_klein_wit.png "wikilink")
