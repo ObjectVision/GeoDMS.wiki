@@ -16,6 +16,8 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 
 ## polygon
 
+the prefix _bg__ refers to functions for the [[Boost Geometry]] library, the prefix _bp__ to function from the [[Boost Polygon]] library.
+
 - [[area]] - *calculates the surface of each polygon*
 - [[centroid]] 
 - [[centroid_or_mid]] - *the centroid if it is located within a polygon or else a mid-point of a polygon.*
