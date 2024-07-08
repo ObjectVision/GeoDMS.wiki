@@ -4,7 +4,8 @@
 
 ## syntax
 
-- overlay_polygon(*first_polygon_data_item*, *second_polygon_data_item*)
+- overlay_polygon or bp_overlay_polygon (*first_polygon_data_item*, *second_polygon_data_item*) for integer coordinates, using the [[boost polygon]] library   
+- bg_overlay_polygon (*first_polygon_data_item*, *second_polygon_data_item*) works also on floating point coordinates, using the [[boost geometry]] libraray.   
 
 ## description
 
