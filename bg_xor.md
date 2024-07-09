@@ -6,7 +6,7 @@
 
 ## description
 
-bg_xor (*polygon_data_itemA*, *polygon_data_itemB*) results in a new multi [[polygon]] [[data item]] with the **XOR** of the two *polygon_data_itemA* and *polygon_data_itemB* data items.
+bg_xor (*polygon_data_itemA*, *polygon_data_itemB*) results in a new multi [[polygon]] [[data item]] with the bitwise **XOR** of the two element by element *polygon_data_itemA* and *polygon_data_itemB* data items.
 
 ## conditions
 
