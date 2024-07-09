@@ -27,7 +27,7 @@ the prefix _bg__ refers to functions for the [[Boost Geometry]] library, the pre
 - [[upper_bound]] - *the highest X and Y values of the points in each polygon*
 - [[center_bound]] - *the center X and Y values of the points in each polygon*
 - [[points2polygon]]
-- [[overlay_polygon]] - *domain unit with the intersecting part of each polygon*
+- bg_[[overlay_polygon]] - *domain unit with the intersecting part of each polygon*
 - [[split_polygon]] - *domain unit with all single polygons*
 - [[split_partitioned_union_polygon]] - *combination of [[split_polygon]] and [[partitioned_union_polygon|partitioned_union_polygon (dissolve by attribute)]]*
 - [[polygon inflated]] - *increases each polygon*
@@ -49,7 +49,7 @@ the prefix _bg__ refers to functions for the [[Boost Geometry]] library, the pre
 - [[bg_difference]] - *takes the difference of the polygon arguments* 
 - [[bg_union]] - *union the polygon arguments* 
 - [[bg_xor]] - *xor the polygon arguments* 
-- [[bg_overlay_polygon]] - *domain unit with the intersecting part of each polygon*
+- bg_overlay_polygon - *see overlay_polygon*
 
 
 _Several geometric polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
