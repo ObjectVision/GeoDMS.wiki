@@ -12,7 +12,7 @@ bg_difference(*polygon_data_itemA*, *polygon_data_itemB*) or *polygon_data_itemA
 
 The left part of the figure illustrates the arguments: *polygon_data_itemA* and *polygon_data_itemB*.
 
-The resulting polygon (right side of the image) is the original square (*polygon_data_itemA*) minus the ditstrict *polygon_data_itemB*.
+The resulting polygon (right side of the image) is the differnce between the original square (*polygon_data_itemA*) and the ditstrict *polygon_data_itemB*.
 
 ## description
 
