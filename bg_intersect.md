@@ -1,5 +1,9 @@
+[[images/Polygon_multiply_w440.png]]
+
 ## syntax
 * bg_intersect(polygon_data_itemA, polygon_data_itemB)
+
+
 
 ## description
 bg_intersect(polygon_data_itemA, polygon_data_itemB) results in a new multi [polygon](https://github.com/ObjectVision/GeoDMS/wiki/Polygon) [data item](https://github.com/ObjectVision/GeoDMS/wiki/Data-item) with the element by element intersection of the two polygon_data_itemA and polygon_data_itemB data items.
