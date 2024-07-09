@@ -3,8 +3,6 @@
 ## syntax
 * bg_intersect(polygon_data_itemA, polygon_data_itemB)
 
-
-
 ## description
 bg_intersect(polygon_data_itemA, polygon_data_itemB) results in a new multi [polygon](https://github.com/ObjectVision/GeoDMS/wiki/Polygon) [data item](https://github.com/ObjectVision/GeoDMS/wiki/Data-item) with the element by element intersection of the two polygon_data_itemA and polygon_data_itemB data items.
 
@@ -23,5 +21,5 @@ parameter<fpoint> Intersected (poly) := bg_intersect(polygon_data_itemA, polygon
 ```
 
 ## see also
-[union_polygon (dissolve)](https://github.com/ObjectVision/GeoDMS/wiki/Union_polygon-%28dissolve%29)
+[mul_polygon (dissolve)](https://github.com/ObjectVision/GeoDMS/wiki/Union_polygon-%28dissolve%29)
 [add](https://github.com/ObjectVision/GeoDMS/wiki/Add)
