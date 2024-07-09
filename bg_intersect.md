@@ -1,3 +1,5 @@
+*[[Geometric functions]] bg_intersect*
+
 [[images/Polygon_multiply_w440.png]]
 
 ## syntax
