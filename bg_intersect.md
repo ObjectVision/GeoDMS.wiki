@@ -14,8 +14,10 @@ The [composition type](https://github.com/ObjectVision/GeoDMS/wiki/Composition) 
 15.4.0
 
 ## example
+```
 parameter<fpoint> Intersected (poly) := bg_intersect(polygon_data_itemA, polygon_data_itemB);
+```
 
-see also
+## see also
 [union_polygon (dissolve)](https://github.com/ObjectVision/GeoDMS/wiki/Union_polygon-%28dissolve%29)
 [add](https://github.com/ObjectVision/GeoDMS/wiki/Add)
