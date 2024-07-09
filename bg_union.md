@@ -1,4 +1,4 @@
-[[Geometric functions]] bg_union (union)*
+*[[Geometric functions]] bg_union (union)*
 
 ## syntax
 
