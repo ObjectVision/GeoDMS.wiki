@@ -14,7 +14,7 @@ The [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/Domain-unit) of th
 ## since version
 15.4.0
 
-* example
+## example
 parameter<fpoint> Intersected (poly) := bg_intersect(polygon_data_itemA, polygon_data_itemB);
 
 see also
