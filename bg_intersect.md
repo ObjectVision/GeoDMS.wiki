@@ -21,5 +21,4 @@ parameter<fpoint> Intersected (poly) := bg_intersect(polygon_data_itemA, polygon
 ```
 
 ## see also
-[mul_polygon (dissolve)](https://github.com/ObjectVision/GeoDMS/wiki/Union_polygon-%28dissolve%29)
-[add](https://github.com/ObjectVision/GeoDMS/wiki/Add)
+* [mul_polygon](Mul-%28polygon-intersection%29)
