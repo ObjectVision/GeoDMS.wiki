@@ -1,4 +1,4 @@
-The following script can be used for a simple convex hull with only one ring. With iterations the number of 
+The following script can be used for a simple convex hull with only one ring. With iterations the number of points can be simplified.
 
 <pre>
 container Simplified := Simplify(iter_domain, 50);  <I>// domain and number of iterations </I>
