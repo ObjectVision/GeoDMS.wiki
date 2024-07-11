@@ -9,4 +9,3 @@ See [[Poly-to-grid-to-(simplified)-polygon]] for this script.
 ## see also:
 
 - [[bg_simplify_polygon]]
-- [[simplify points in convex hull]]
