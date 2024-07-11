@@ -4,4 +4,4 @@ A convex hull is also a way of simplifing the geometry. A convex hull can be com
 
 ## example script
 
-see [[complex hull]]
+see [[complex hull|convex hull example script]]
