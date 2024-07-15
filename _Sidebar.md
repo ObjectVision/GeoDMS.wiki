@@ -17,6 +17,7 @@
    * [[RUN|User Guide GeoDMS RUN]] 
 - [[How To Model|How-To-Model]]
   * [[Configuration Basics]]
+  * [[Naming Conventions]]
   * [[Unit]]
   * [[Data Source]]
   * [[Expression]]
