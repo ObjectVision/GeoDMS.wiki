@@ -57,7 +57,7 @@ container LandUse
 The abbreviation lu means land use and is as redundant with the parent container name. Tree item names 1990, 2000, and 2010 are, however, no valid tree item names. This type of redundancy is acceptable.
 
 - **Use the suffix: _rel** in naming [[relations|Index attribute]], e.g. region_rel as attribute name for the relation of a building to a region
-- **Name objects singular**, e.g. airport instead of airports and road instead of roads. And when you use a for_each to loop over a set, you can name it in a plural, e.g., PerRegios. 
+- **Name objects singular**, e.g. airport instead of airports and road instead of roads. And when you use a for_each to loop over a set, you can name it in a plural, e.g., Regios or PerRegio. 
 - **Use capitals for acronyms**, e.g. NIP (for Nederland in Plannen)
 - **Use for abbreviation lower-case letters**, e.g. lu for land use 
 - **Limit tree item names to the most relevant information**, e.g.: heather instead of heathland
