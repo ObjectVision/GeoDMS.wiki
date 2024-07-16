@@ -11,7 +11,7 @@ bg_union (*polygon_data_itemA*, *polygon_data_itemB*) results in a new multi [[p
 ## conditions
 
 1. The [[composition type|composition]] of the [[arguments|argument]] needs to be polygon.
-2. The [[domain unit]] of the arguments must match of be [[void]].
+2. The [[domain unit]] of the arguments must match or be [[void]].
 
 ## since version
 
