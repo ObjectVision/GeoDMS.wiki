@@ -26,3 +26,4 @@ parameter<fpoint> NorthHolland (poly) := bg_union(Land/geometry, Texel/geome
 ## see also
 
 - [[add (union)]]
+- [[union_polygon]]
