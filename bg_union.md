@@ -6,7 +6,7 @@
 
 ## description
 
-bg_union (*polygon_data_itemA*, *polygon_data_itemB*) results in a new multi [[polygon]] [[data item]] with the **union** of the two *polygon_data_itemA* and *polygon_data_itemA* data items.
+bg_union (*polygon_data_itemA*, *polygon_data_itemB*) results in a new multi [[polygon]] [[data item]] with the **union** of the two *polygon_data_itemA* and *polygon_data_itemB* data items.
 
 ## conditions
 
