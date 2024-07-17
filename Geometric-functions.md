@@ -33,9 +33,9 @@ the prefix _bg__ refers to functions for the [[Boost Geometry]] library, the pre
 - [[polygon inflated]] - *increases each polygon*
 - [[polygon deflated]] - *decreases each polygon*
 - [[polygon_connectivity]] - *domain unit with the connected polygons*
-- [[sub (difference)]] - *a cutout of a polygon in another polygon*
-- [[mul (polygon intersection)]] - the *overlap of two arrays of polygons*
-- [[add (union)]] - *the element by element union of two polygons*
+- [[sub (difference)]] - *a cutout of a polygon in another polygon, where both domains match or one is void*
+- [[mul (polygon intersection)]] - the *overlap of two arrays of polygons, where both domains match or one is void*
+- [[add (union)]] - *the element by element union of two polygons, where both domains match or one is void*
 - [[union_polygon (dissolve)]] - *remove lines of adjacent polygons*
 - [[partitioned_union_polygon (dissolve by attribute)]] -  *remove lines of adjacent polygons, grouped by a relation*
 - [[bg_simplify_polygon]] - DEPRICIATED *simplify the geometry of a polygon*
@@ -45,10 +45,10 @@ the prefix _bg__ refers to functions for the [[Boost Geometry]] library, the pre
 - [[bg_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
 - bg_outer_single_polygon - *selects only the outer ring of a single polygon, see for documentation: [[bg_outer_multi_polygon]], use as functioname: bg_outer_single_polygon*
 - [[bg_outer_multi_polygon]] - *selects only the outer ring of a multi polygon*
-- [[bg_intersect]] - *intersect the polygon arguments* 
-- [[bg_difference]] - *takes the difference of the polygon arguments* 
-- [[bg_union]] - *union the polygon arguments* 
-- [[bg_xor]] - *xor the polygon arguments* 
+- [[bg_intersect]] - *intersect the polygon arguments, where both domains match or one is void* 
+- [[bg_difference]] - *takes the difference of the polygon arguments, where both domains match or one is void* 
+- [[bg_union]] - *union the polygon arguments, where both domains match or one is void* 
+- [[bg_xor]] - *xor the polygon arguments, where both domains match or one is void* 
 - [[bg_overlay_polygon]] - *see overlay_polygon*
 
 _Several geometric polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
