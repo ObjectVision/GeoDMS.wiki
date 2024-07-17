@@ -17,7 +17,7 @@ The function results in an F1 and F2 [[attribute]] with [[relations|relation]] t
 
 The relations indicate which connections exists, each connection only occurs once (a connection between polygon 0 and 1 only occurs as F1: 0 and F2: 1 and not vice versa).
 
-Use the [[multiply|Mul (overlap)]] operator for [[polygons|polygon]] to calculate the overlap between connected polygons.
+Use the [[multiply|Mul (polygon intersection)]] operator for [[polygons|polygon]] to calculate the overlap between connected polygons.
 
 ## applies to
 
