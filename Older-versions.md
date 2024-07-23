@@ -470,7 +470,7 @@ GeoDms x64 installation, click
 -   transfer of future result ownership from a operation to its awaiters
     is now protected by transfering ArgRefs as optional reference count
     holders with RAII.
--   with /S1, the [Potential](Potential) operator now
+-   with /S1, the [[Potential]] operator now
     calculates tiles Multi Threaded again (this was stalled since 7.315)
     but now with a deterministic result
 -   furthermore identical to 7.319.
