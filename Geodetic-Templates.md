@@ -3,7 +3,7 @@ implementations with common geodetic operations, such as conversion
 between geodetic coordinate and datum systems (ie: spherical
 \[longitude, latitude, height\] to WGS84 ECEF \[X, Y, Z\] frame).
 
-'''cpp
+```cpp
 [[Template]] plh2xyzVec
 {   
     [[unit]]<uint32> rowset;
@@ -18,7 +18,7 @@ between geodetic coordinate and datum systems (ie: spherical
     [[attribute]] <float64> Y (rowset) := N * [[cos]] (lat*[[pi]]()/180.0) * [[sin]] (lon*[[pi]]()/180.0);
     [[attribute]] <float64> Z (rowset) := (N-e2*N)*[[sin]] (lat * [[pi]]()/180.0);
 }
-'''
+```
 
 ```cpp
 [[Template]] plh2xyzParam
