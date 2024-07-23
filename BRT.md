@@ -1,9 +1,3 @@
-*[Open Data](Open_Data "wikilink") BRT*
-
-[<File:BRT> Adam.png](File:BRT_Adam.png "wikilink")
-
-## introductie
-
 De BRT registratie bestaat uit digitale topografische bestanden, te
 gebruiken op verschillende schaalniveaus. Het meest gedetailleerde
 niveau is de 1 op 10.000 registratie, de Top10NL. De Top10NL is ontstaan
