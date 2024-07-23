@@ -1,4 +1,4 @@
-The GeoDMS calculates and visualizes [geographic](https://github.com/ObjectVision/GeoDMS/wiki/Geography) data.
+The GeoDMS calculates and visualizes [[geographic|geography]] data.
 
 To combine grids with other [[grid|grid data]] or [[vector data]], they need refer to the same [geographical coordinate system](https://en.wikipedia.org/wiki/Geographic_coordinate_system).
 
