@@ -1,7 +1,3 @@
-*[[CalcCache]] [[Managing|CalcCache_Managing_Files]]
-
-## compress files (also advised for SourceDataDir)
-
 If possible, put the [CalcCache](CalcCache "wikilink") in a folder on a
 disk with a [NTFS](https://en.wikipedia.org/wiki/NTFS) partition. The
 [NTFS](https://en.wikipedia.org/wiki/NTFS) disk management system allows
