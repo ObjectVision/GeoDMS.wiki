@@ -1,5 +1,4 @@
-*[CalcCache](CalcCache "wikilink") [Managing
-Files](CalcCache_Managing_Files "wikilink")*
+*[[CalcCache]] [[Managing|CalcCache_Managing_Files]]
 
 ## compress files (also advised for SourceDataDir)
 
