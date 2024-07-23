@@ -31,4 +31,4 @@ the [GeoDMS](https://github.com/ObjectVision/GeoDMS) when the results need to be
 -   [[Update Mechanism]]
 -   [[Cached Results]]
 -   [[Session Specific]]
--   [[Managing Files|CalcCache_Managing_Files]]
+-   [[Managing Files|CalcCache-Managing-Files]]
