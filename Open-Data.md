@@ -6,8 +6,8 @@ Dit biedt veel mogelijkheden voor nieuwe toepassingen tegen lage kosten.
 
 Wij hebben ervaring met de volgende open data bronnen:
 - [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG): Basis Registratie Adressen en Gebouwen
-- [OSM](OSM "wikilink"): Open Street Map
-- [NWB](NWB "wikilink"): Nationaal Wegen Bestand
-- [BRT](BRT "wikilink"): Basis Registratie Topografie
-- [BRK](BRK "wikilink"): Basis Registratie Kadaster
-- [AHN](AHN "wikilink"): Actueel Hoogtebestand Nederland
+- [[OSM]]: Open Street Map
+- [[NWB]]: Nationaal Wegen Bestand
+- [[BRT]]: Basis Registratie Topografie
+- [[BRK]]: Basis Registratie Kadaster
+- [[AHN]]: Actueel Hoogtebestand Nederland
