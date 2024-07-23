@@ -1,9 +1,4 @@
-*[[Open Data]] AHN*
-
-*AHN reliëf gecombineerd met met [BAG](BAG "wikilink") en
-[BRT](BRT "wikilink")*
-
-## inhoud
+## AHN
 
 Het [Actueel Hoogtebestand Nederland (AHN)](https://www.ahn.nl) is de
 digitale hoogtekaart voor heel Nederland. Het bevat gedetailleerde en
