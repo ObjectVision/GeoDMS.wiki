@@ -1,6 +1,6 @@
 *[[Open Data]] AHN*
 
-[brt bag small.png](Ahn_brt_bag_small.png)
+[<File:Ahn> brt bag small.png](File:Ahn_brt_bag_small.png "wikilink")
 
 *AHN reliëf gecombineerd met met [BAG](BAG "wikilink") en
 [BRT](BRT "wikilink")*
