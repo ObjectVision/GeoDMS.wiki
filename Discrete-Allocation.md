@@ -1,4 +1,4 @@
-Discrete Allocation is the [[Allocation]] of resources to a set of categories.
+Discrete Allocation is the [[Allocation|Allocation functions]] of resources to a set of categories.
 
 In the context of the GeoDMS and its applications it is defined as
 finding the *X*<sub>*i**j*</sub> \>  = 0 for each land unit *i* and land
