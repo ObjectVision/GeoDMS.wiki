@@ -18,9 +18,9 @@ as proxy.
 
 - Doubly Constrained Gravity Models of Spatial Interaction 
 - [Trip Distribution](http://en.wikipedia.org/wiki/Trip_distribution) in Transport modelling is often modelled as doubly constrained gravity model
-- [Continuous Allocation](Continuous_Allocation "wikilink") where land units are sources and claims for land use are destinations.
+- [Continuous Allocation](https://github.com/ObjectVision/LandUseModelling/wiki/Continuous-Allocation) where land units are sources and claims for land use are destinations.
 
 # more Links
 
 -<http://www.pbl.nl/publicaties/2000/Iteratief_Proportioneel_Fitten__Methodiek_en_toepassing_voor_de_woonruimteverdeling_in_Geografische_Informatiesystemen_voor_de_Vijfde_Nota_Ruimtelijke_Ordening> IPF\] RIVM/PBL paper (in Dutch)
-- [LAND USE SCANNER: An integrated GIS based model for long term projections of land use in urban and rural areas, Maarten Hilferink and Piet    Rietveld](http://www.springerlink.com/content/25ejd7vyu6vbbcej/) Article on SpringerLink describing the Continuous Allocation in the [Land Use Scanner](Land_Use_Scanner "wikilink")
+- [LAND USE SCANNER: An integrated GIS based model for long term projections of land use in urban and rural areas, Maarten Hilferink and Piet    Rietveld](http://www.springerlink.com/content/25ejd7vyu6vbbcej/) Article on SpringerLink describing the Continuous Allocation in the Land Use Scanner
