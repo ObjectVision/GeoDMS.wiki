@@ -1,6 +1,6 @@
-Met een [dijkstra functie](Dijkstra_functions "wikilink") kan voor
+Met een [impedance functie](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-general-(formerly-known-as-Dijkstra)) kan voor
 iedere herkomstlocatie de reisweerstand (afstand, reistijd, ook wel
-[Impedance](Impedance "wikilink") genoemd) hier naar de
+[Impedance](https://github.com/ObjectVision/GeoDMS/wiki/Impedance-general-(formerly-known-as-Dijkstra)) genoemd) hier naar de
 dichtstbijzijnde bestemmingslocatie worden berekend.
 
 Gebruikmakend van deze analyse, kan per wegsegment worden geteld in
