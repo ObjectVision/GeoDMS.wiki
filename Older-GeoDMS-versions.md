@@ -438,7 +438,7 @@ Fixes:
 Performance improvement:
 
 -   [1021](http://mantis.objectvision.nl/view.php?id=1021):
-    [Dijkstra_functions](Dijkstra_functions "wikilink") now run
+    [[Impedance functions]] now run
     different origin zones in parallel when multiple CPU's are present.
     With 8 CPU's this maked the production of an OD table approximately
     6 times faster.
