@@ -13,7 +13,7 @@ ad 2: collect_by_cond(*selection unit*: S, *values-attribute*: D -> V) is define
  
 
 ## applies to
-* *selection domain unit*: a [unit](https://github.com/ObjectVision/GeoDMS/wiki/Unit) with [value type](https://github.com/ObjectVision/GeoDMS/wiki/Value-type) of the group CanbeDomainUnit
+* *selection domain unit*: a [[unit]] with [[value type]] of the group CanbeDomainUnit
 * *condition*: must be a boolean attribute or subexpression resulting in boolean values.
 * *attribute*: can be any attribute with the same domain unit as the condition [[argument]] 
 
