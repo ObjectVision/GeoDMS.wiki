@@ -1,9 +1,3 @@
-*[Open Data](Open_Data "wikilink") BRK*
-
-[<File:BRK.png>](File:BRK.png "wikilink")
-
-## inhoud
-
 De [Basisregistratie Kadaster
 (BRK)](https://www.kadaster.nl/zakelijk/registraties/basisregistraties/brk)
 bestaat uit de kadastrale kaart met de perceelgrenzen (zie afbeelding)
