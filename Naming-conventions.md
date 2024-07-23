@@ -1,6 +1,6 @@
 To make configurations clear (also for non-developers), maintainable, and transferable, it is strongly recommended that you follow the conventions when naming your [[tree items|tree item]]. Clear, meaningful and unambiguous naming of items in your model is essential for understanding your model's logic and maintainability. Therefore, we advise you to think about your tree item names; don't use abstract variable names like a, b, c or var1, var2, or var3.
 
-tree item names are [case insensitive](wikt:case_insensitive#English "wikilink") with regard to the normal A..Z letters from the alphabet. Name names are case-sensitive for other characters, like the Greek alphabet (allowed since version 7.315). Use lowercases for keywords like [[container]], [[attribute]] and [[unit]].
+tree item names are [[case insensitive]] with regard to the normal A..Z letters from the alphabet. Name names are case-sensitive for other characters, like the Greek alphabet (allowed since version 7.315). Use lowercases for keywords like [[container]], [[attribute]] and [[unit]].
 
 The conventions are often not binding, and the GeoDMS will not generate syntax errors if the conventions are not complied with. See [[tree item name]] for the allowed syntax for tree item names.
 
