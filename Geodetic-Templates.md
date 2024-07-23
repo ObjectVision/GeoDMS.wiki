@@ -13,10 +13,10 @@ between geodetic coordinate and datum systems (ie: spherical
     [[parameter]] <float64> a          := 6378137.0;             // WGS84 equatorial radius
     [[parameter]] <float64> f          := 1.0 / 298.257223563;   // Earth flattening
     [[parameter]] <float64> e2         := 2.0 * f - f * f;       // excentricity e (squared)
-    [[attribute]] <float64> N (rowset) := a / [[sqrt]] (1.0-e2 * [[sqr]]([[sin]](lat*[[pi]]()/180.0))); // Kromtestraal Oost-West richting
-    [[attribute]] <float64> X (rowset) := N * [[cos]](lat*[[pi]]()/180.0) * [[cos]](lon*[[pi]]()/180.0);
-    [[attribute]] <float64> Y (rowset) := N * [[cos]] (lat*[[pi]]()/180.0) * [[sin]] (lon*[[pi]]()/180.0);
-    [[attribute]] <float64> Z (rowset) := (N-e2*N)*[[sin]] (lat * [[pi]]()/180.0);
+    [[attribute]] <float64> N (rowset) := a / sqrt (1.0-e2 * sqr(sin(lat*pi()/180.0))); // Kromtestraal Oost-West richting
+    [[attribute]] <float64> X (rowset) := N * cos(lat*pi()/180.0) * cos]lon*pi()/180.0);
+    [[attribute]] <float64> Y (rowset) := N * cos (lat*pi()/180.0) * sin (lon*pi()/180.0);
+    [[attribute]] <float64> Z (rowset) := (N-e2*N)*sin (lat * pi()/180.0);
 }
 ```
 
@@ -29,10 +29,10 @@ between geodetic coordinate and datum systems (ie: spherical
     [[parameter]] <float64> a  := 6378137.0;             // WGS84 equatorial radius
     [[parameter]] <float64> f  := 1.0 / 298.257223563;   // Earth flattening
     [[parameter]] <float64> e2 := 2.0 * f - f * f;       // excentricity e (squared)
-    [[parameter]] <float64> N  := a / [[sqrt]](1.0-e2 * [[sqr]]([[sin]](lat*[[pi]]()/180.0))); // Kromtestraal Oost-West richting
-    [[parameter]] <float64> X := N * [[cos]](lat*[[pi]]()/180.0) * [[cos]](lon*[[pi]]()/180.0);
-    [[parameter]] <float64> Y := N * [[cos]](lat*[[pi]]()/180.0) * [[sin]](lon*[[pi]]()/180.0);
-    [[parameter]] <float64> Z := (N-e2*N)*[[sin]](lat * [[pi]]()/180.0);
+    [[parameter]] <float64> N  := a / sqrt(1.0-e2 * sqr(sin(lat*pi()/180.0))); // Kromtestraal Oost-West richting
+    [[parameter]] <float64> X := N * cos(lat*pi()/180.0) * cos(lon*pi()/180.0);
+    [[parameter]] <float64> Y := N * cos(lat*pi()/180.0) * sin(lon*pi()/180.0);
+    [[parameter]] <float64> Z := (N-e2*N)*sin(lat * pi()/180.0);
 }
 ```
 
