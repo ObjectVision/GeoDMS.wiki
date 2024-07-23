@@ -77,4 +77,4 @@ $({\\partial log \\sum\\limits_{j}w_{ij} \\over \\partial \\beta_p }
 
 # example
 
-[logit regression of rehousing](logit_regression_of_rehousing "wikilink").
+logit regression of rehousing logit_regression_of_rehousing "wikilink".
