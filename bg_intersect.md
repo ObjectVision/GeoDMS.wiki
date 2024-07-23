@@ -12,7 +12,7 @@ bg_intersect(polygon_data_itemA, polygon_data_itemB) results in a new multi [[po
 data items polygon_data_itemA and polygon_data_itemB.
 
 ## conditions
-The [composition type](https://github.com/ObjectVision/GeoDMS/wiki/Composition) of the [arguments](https://github.com/ObjectVision/GeoDMS/wiki/Argument) needs to be polygon. The [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/Domain-unit) of the arguments must match of be [void](https://github.com/ObjectVision/GeoDMS/wiki/Void).
+The [composition type](https://github.com/ObjectVision/GeoDMS/wiki/Composition) of the [[arguments|argument]] needs to be polygon. The [domain unit](https://github.com/ObjectVision/GeoDMS/wiki/Domain-unit) of the arguments must match of be [void](https://github.com/ObjectVision/GeoDMS/wiki/Void).
 
 ## since version
 15.4.0
