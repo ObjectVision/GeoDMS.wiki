@@ -29,8 +29,8 @@ We assume that:
 -   *Q*<sub>*g**h*</sub><sup>*r*</sup> := *f*<sub>*g*</sub> ⋅ *f*<sub>*h*</sub> ⋅ *P*<sub>*g**h*</sub>
     such that $\\sum\\limits_{h} Q^r_{gh} = G^r_g$ and
     $\\sum\\limits_{g} Q^r_{gh} = H^r_h$, to be determined by
-    [Iterative proportional
-    fitting](Iterative_proportional_fitting "wikilink")
+    [[Iterative proportional
+    fitting]]
 
 Thus:
 
