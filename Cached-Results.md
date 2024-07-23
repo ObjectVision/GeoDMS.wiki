@@ -1,12 +1,12 @@
-*[CalcCache](CalcCache "wikilink") Cached Results*
+*[[CalcCache]] Cached Results*
 
 ## storing calculation results
 
 Calculated results are stored persistently in the
-[CalcCache](CalcCache "wikilink"), if the following conditions are met:
+[[CalcCache]], if the following conditions are met:
 
--   The results relate to the calculation rule of a named [tree
-    item](tree_item "wikilink"). Results of
+-   The results relate to the calculation rule of a named [[tree
+    item]]. Results of
     sub-[expression](expression "wikilink") might be stored in the
     transient cache (only available within session) but not stored
     persistently.
