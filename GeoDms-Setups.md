@@ -112,15 +112,15 @@ GeoDms x64 installation, click
 New functions:
 
 -   ClassifyNonzeroJenksFisher as alternative for
-    [ClassifyJenksFisher](ClassifyJenksFisher "wikilink")
+    [[ClassifyJenksFisher]]
     classification
--   bg_buffer_point, see [bg_buffer](bg_buffer "wikilink")
+-   bg_buffer_point, see [[bg_buffer]]
 -   dyna_point_with_ends, dyna_segment, dyna_segment_with_ends, see
-    [dyna_point](dyna_point "wikilink")
--   [point_in_all_polygons](point_in_all_polygons "wikilink"):
+    [[dyna_point]]
+-   [[point_in_all_polygons]]:
     (D1->point, D2->polygon) -> unit<uint32> { first_rel: . -> D1;
     second_rel: . -> D2 }
--   [point_in_ranked_polygon](point_in_ranked_polygon "wikilink"), with
+-   [[point_in_ranked_polygon]], with
     known issue [<https://geodms.nl/mantis/view.php?id=302>
     302](https://geodms.nl/mantis/view.php?id=302_302 "wikilink"),
     which is fixed in 8.036
@@ -216,15 +216,15 @@ GeoDms x64 installation, click
 
 New in 7.411:
 
--   operator [AsItemName](AsItemName "wikilink")
--   operator [ReadElems](ReadElems "wikilink") now has formatting flags
+-   operator [[AsItemName]]
+-   operator [[ReadElems]] now has formatting flags
     to allow strings to contain spaces, tabs and/or comma's.
 
 Fixed:
 
 -   (partially) issues with
-    [polygon_connectivity](polygon_connectivity "wikilink"),
-    [bg_buffer](bg_buffer "wikilink"); see also: [mantis issue 265 sub
+    [[polygon_connectivity]],
+    [[bg_buffer]]; see also: [mantis issue 265 sub
     1](https://geodms.nl/mantis/view.php?id=265).
 -   Default ColorPalette is now redesigned and determined per MapView to
     produce a more consistent coloring of binary rasters and
@@ -299,10 +299,10 @@ New in 7.408:
 
 GDAL:
 
--   see [GDAL update](GDAL_update "wikilink"), especially improved
+-   see [[GDAL update]], especially improved
     support for writing to:
-    -   [csv](csv "wikilink")
-    -   [Geopackage](Geopackage "wikilink")
+    -   [[csv]]
+    -   [[Geopackage]]
 
 Fixed:
 
@@ -385,7 +385,7 @@ issue, update to 7.407 or later.
 Furthermore, now also arc and polygon feature data can be written with
 GDAL 3.
 
-new GDAL 3 functions, see also [GDAL update](GDAL_update "wikilink"):
+new GDAL 3 functions, see also [[GDAL update]]:
 
 -   writing point features and attributes to various GDAL vector targets
 -   writing raster data to TIFF via GDAL
@@ -444,7 +444,7 @@ see [241](https://geodms.nl/mantis/view.php?id=241) and
 Fixes:
 
 -   better implementation of deterministic parallel convolution, aka the
-    [Potential with kernel](Potential_with_kernel "wikilink") function.
+    [[Potential with kernel]] function.
     See issues [232](https://geodms.nl/mantis/view.php?id=232) and
     [239](https://geodms.nl/mantis/view.php?id=239)
 -   sporadious deadlocks during a long chain of batch operations,
@@ -526,15 +526,15 @@ GeoDms x64 installation, click
     of the order and tiling of the array of points. Results were
     dependent on that order for points that were in multiple
     (overlapping) polygons.
--   the [Unique](Unique "wikilink") and [Rlookup](Rlookup "wikilink")
+-   the [[Unique]] and [[Rlookup]]
     operations now also work with numeric and point sequences as values.
--   now the [StatusFlags](StatusFlags "wikilink") can also be set as
-    command line flag when starting the [GeoDMS
-    GUI](GeoDMS_GUI "wikilink")
+-   now the [[StatusFlags]] can also be set as
+    command line flag when starting the [[GeoDMS
+    GUI]]
 
 Breaking changes:
 
--   Results of [Point in polygon](Point_in_polygon "wikilink") when
+-   Results of [[Point in polygon]] when
     polygons overlap
 -   stored .fss results for tiled entities without decoupled entity
     definition and resulting segmentation need to be reproduced.
@@ -553,18 +553,18 @@ GeoDms x64 installation, click
 New calculation rule syntax:
 
 -   [UTF-8](wikipedia:UTF-8#:~:text=UTF%2D8%20is%20a%20variable,Transformation%20Format%20%E2%80%93%208%2Dbit.&text=Code%20points%20with%20lower%20numerical,are%20encoded%20using%20fewer%20bytes. "wikilink")
-    character support in [tree item names](Tree_item_name "wikilink")
+    character support in [[tree item name|tree item names]](Tree_item_name "wikilink")
 
 <!-- -->
 
--   arrow operator (->) to index an [attribute](attribute "wikilink")
-    in the [NameSpace](NameSpace "wikilink")of the [values
-    unit](values_unit "wikilink") of that index, i.e.:
+-   arrow operator (->) to index an [[attribute]]
+    in the [[NameSpace]] of the [[values
+    unit]] of that index, i.e.:
     classifications/x/name\[x_rel\] can now be written as x_rel->name.
 
 <!-- -->
 
--   [And](And "wikilink") and [Or](Or "wikilink") as binary infix
+-   [[And]] and [[Or]] as binary infix
     operators as alternative for && and \|\|.
 
 New functions:
@@ -576,8 +576,8 @@ New functions:
 
 Fixed:
 
--   issue with maxDist in [Connect](Connect "wikilink"), [Connect
-    info](Connect_info "wikilink") and dist_info.
+-   issue with maxDist in [[Connect]], [[Connect
+    info]] and dist_info.
 
 <!-- -->
 
@@ -589,21 +589,21 @@ Fixed:
 
 <!-- -->
 
--   with /S1, the results of [Potential](Potential "wikilink") were not
+-   with /S1, the results of [[Potential]] were not
     exactly deterministic as it incorrectly relied on the associativity
     of floating point addition of the overlapping tile results.
 
 Performance improvements:
 
--   ShadowTile generation (used in indexed [Lookup](Lookup "wikilink"))
-    and [Union data](Union_data "wikilink") are now done in parallel
+-   ShadowTile generation (used in indexed [[Lookup]])
+    and [[Union data]] are now done in parallel
     when /S1 is on and the element type is separable (i.e. fixed size,
     thus not string or sequence, and not sharing bits in the same byte,
     thus not Bool, UInt2 nor UInt4).
 
 BREAKING CHANGE:
 
-[ExplicitSuppliers](ExplicitSuppliers "wikilink") can no longer be used
+[[ExplicitSuppliers]] can no longer be used
 to control the execution of external processes such as with Exec('dir
 \>\> filelist') to prepare for internal value calculations. For this,
 now use EXEC_EC, which returns 0 on success or an errorcode in order to
