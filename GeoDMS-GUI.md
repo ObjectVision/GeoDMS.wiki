@@ -2,8 +2,8 @@
 
 The GeoDMS GUI is used to visualise source data, calculation results and model logic. It presents both the model results as well as the steps needed to generate the results.
 
-The GUI contains a set of viewers for [maps](wikipedia:Map#Geographic_maps "wikilink"), [tables](wikipedia:Table_(information) "wikilink") and
-[graphs](wikipedia:Wikipedia:Graphs_and_charts "wikilink"). Classifications and visualisation styles can partly be edited in the
+The GUI contains a set of viewers for [maps](https://en.wikipedia.org/wiki/Cartography), [tables](https://en.wikipedia.org/wiki/Table_(information)) and
+[graphs](https://en.wikipedia.org/wiki/Line_chart). Classifications and visualisation styles can partly be edited in the
 GUI, but will not be stored persistently (see the section [[How To Model]] for storing these settings persistently).
 
 It also contains viewers for descriptive/meta information and process schemes to show the model logic.
