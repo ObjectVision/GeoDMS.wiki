@@ -7,9 +7,9 @@ energy models talk to each other.
 The required interfaces/ coupling, required for the MONDAINE use cases
 are:
 
--   Read [Vesta](Vesta "wikilink") input from ESDL, more specifically:
+-   Read [[Vesta]] input from ESDL, more specifically:
     Heat Sources, New Buildings, and Area Measures.
--   Translate [Vesta](Vesta "wikilink") Leidraad output into ESDL,
+-   Translate [[Vesta]] Leidraad output into ESDL,
     using a python module.
 
 ## working with Vesta in the MONDAINE Suite
@@ -21,9 +21,9 @@ and then be used in other energy transition models.
 
 How that works is described on the following pages:
 
--   [Downloading and installing MONDAINE
-    Vesta](Vesta_download_Mondaine "wikilink")
--   [Using MONDAINE Vesta](Using_MONDAINE_Vesta "wikilink")
--   [Converting MONDAINE Vesta output into ESDL and uploading it to the
+-   [[Downloading and installing MONDAINE
+    Vesta|Vesta_download_Mondaine]]
+-   [[Using MONDAINE Vesta|Using_MONDAINE_Vesta]]
+-   [[Converting MONDAINE Vesta output into ESDL and uploading it to the
     MONDAINE
-    hub](Converting_MONDAINE_Vesta_output_into_ESDL "wikilink")
+    hub|Converting_MONDAINE_Vesta_output_into_ESDL]]
