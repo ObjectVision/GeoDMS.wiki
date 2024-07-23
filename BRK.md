@@ -16,10 +16,10 @@ daarvan. De geometrie bevat zowel vlakken als punten.
 ## toepassingen
 
 Wij gebruiken de BRK voor o.a. het leggen van een relatie tussen
-[BAG](BAG "wikilink") panden.
+BAG panden.
 
-In de [BAG](BAG "wikilink") is een losse schuur/stal niet verbonden met
+In de BAG is een losse schuur/stal niet verbonden met
 het pand waar via het VBO het adres aan is verbonden. Door de
-[BAG](BAG "wikilink") te relateren aan de BRK kan via het perceel
+BAG te relateren aan de BRK kan via het perceel
 worden bepaald welke panden op een zelfde perceel gelegen zijn en dus
 waarschijnlijk bij hetzelfde adres 'horen'.
