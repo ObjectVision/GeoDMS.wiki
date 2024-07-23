@@ -1,5 +1,5 @@
-[[CalcCaches]] contain files that can always be
-recalculated. Therefore [[CalcCaches]] folder (and
+[[CalcCache]] contain files that can always be
+recalculated. Therefore [[CalcCache]] folder (and
 subfolders) may be deleted without losing relevant data or information.
 
 *The only disadvantage of deleting a [[CalcCache]]
