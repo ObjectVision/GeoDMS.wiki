@@ -630,8 +630,8 @@ worked in previous versions.
 Functional and/or Breaking changes:
 
 -   Default code editor is now the default installation path for Notepad
-    ++, see [configuration of your preferred code
-    editor](Configuration_File_Editor "wikilink")
+    ++, see [[configuration of your preferred code
+    editor|Configuration File Editor]]
 
 Now Implemented:
 
