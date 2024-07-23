@@ -4,8 +4,8 @@ Het [Actueel Hoogtebestand Nederland (AHN)](https://www.ahn.nl) is de
 digitale hoogtekaart voor heel Nederland. Het bevat gedetailleerde en
 precieze hoogtegegevens.
 
-Sinds maart 2014 is het AHN beschikbaar als [Open
-Data](Open_Data "wikilink").
+Sinds maart 2014 is het AHN beschikbaar als [[Open
+Data]].
 
 ## download
 
