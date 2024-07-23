@@ -24,7 +24,7 @@ voor het gebruik van deze data.
 
 De AHN data wordt gebruiken we om:
 
--   pandhoogtes te bepalen van [BAG](BAG "wikilink") panden en daarmee
+-   pandhoogtes te bepalen van BAG panden en daarmee
     het aantal verdiepingen te schatten.
 -   de steilheid van wegen te bepalen, zie [voorbeeld in
     Gronsveld](http://maps.objectvision.nl/martin/?layers=OPENBASISKAART,MARGRATEN_GLOOING_WEGSEGMENT_50CM,&zoom=12&lat=313340.1&lon=179191.76&language=nl).
