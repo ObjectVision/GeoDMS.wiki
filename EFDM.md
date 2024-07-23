@@ -47,13 +47,13 @@ A symbol $$\sideset{_t^f}{_a^b}X$$ indicates a set of tables or
 matrices
 [<http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each>
 for
-each](http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each_for_each "wikilink")
+each](http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each_for_each)
 *f* with *a* indicating the set of rows and *b* indicating the set of
 columns or values indicating a (probabilistic) mapping from the set of
 *a*'s to the set of *b*'s, defined in a script that is instantiated
 [<http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each>
 for
-each](http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each_for_each "wikilink")
+each](http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each_for_each)
 *t*. Although Region *r* is mostly used as upper-left index, in the
 implementation it might become part of the lower-right indices, thus
 part of the rowset definitions.
@@ -75,7 +75,7 @@ Input:
 
 For each *a* and *t* use [Iterative proportional
 fitting](Iterative_proportional_fitting "wikilink") or [Continuous
-Allocation](Continuous_Allocation "wikilink") to find balancing factors
+Allocation](Continuous_Allocation) to find balancing factors
   $$\sideset{_t^{s}}{^{a}}\lambda$$ such that:
 
 $$ \forall c: \sum \limits_{rasvg} \sideset{^{rs}}{_{vg}^{ca}}H \cdot \sideset{_t^{rs}}{_vg^a} B  \cdot \sideset{_t^{rs}}{_vg}X =  \sideset{_t}{^c}D $$
