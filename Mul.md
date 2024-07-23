@@ -42,4 +42,4 @@ Data items with Numeric or Point [[Value Type]]
 
 ## see also
 - [[mul_or_null]]
-- [[Mul (polygon overlap)|Mul (overlap)]]
+- [[Mul-(polygon-intersection)]]
