@@ -26,4 +26,4 @@ How that works is described on the following pages:
 -   [[Using MONDAINE Vesta|Using_MONDAINE_Vesta]]
 -   [[Converting MONDAINE Vesta output into ESDL and uploading it to the
     MONDAINE
-    hub|Converting_MONDAINE_Vesta_output_into_ESDL]]
+    hub|Converting MONDAINE Vesta output into ESDL]]
