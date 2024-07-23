@@ -13,7 +13,7 @@ integrated modelling to assess forestry biomass feedstock availability.
 This page describes the components of Fusion as mappings of input
 datasets to resulting datasets. Each dataset is described as a mapping
 from a set of indices to a set of attributes, which can also be indices.
-Fusion is implemented in the [GeoDMS](GeoDMS "wikilink").
+Fusion is implemented in the [[GeoDMS|GeoDMS GUI]].
 
 # indices
 
