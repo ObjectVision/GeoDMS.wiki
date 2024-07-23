@@ -18,7 +18,7 @@ The definition of the **outline** of a polygon is only equal to the [perimeter](
 
 In case a polygon consits of multiple rings, the outline also contains the artificial lines needed to relate the rings, see [[polygon]] data model.
 
-If you want to calculate the [perimeter](wikipedia:Perimeter "wikilink"), use a [[split_polygon]] function first to make different polygons for all exterior rings (the outline of the lakes are still a part of the calculated arc_length).
+If you want to calculate the [[perimeter]], use a [[split_polygon]] function first to make different polygons for all exterior rings (the outline of the lakes are still a part of the calculated arc_length).
 
 ## applies to
 
