@@ -4,7 +4,7 @@ See [open options](https://gdal.org/drivers/vector/osm.html#open-options) for a 
 
 ## Read
 
-Since GeoDMS version 7408, [gdal.vect](https://github.com/ObjectVision/GeoDMS/wiki/Gdal.vect) can be used to read geopackages.
+Since GeoDMS version 7408, [[gdal.vect]] can be used to read geopackages.
 
 #### example
 
