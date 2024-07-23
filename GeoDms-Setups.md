@@ -1,4 +1,4 @@
-### Starting from GeoDMS version 8.042, releases/setups can be found at: <https://github.com/ObjectVision/GeoDMS/releases>
+### Starting from GeoDMS version 8.042, releases/setups can be found (here)[https://github.com/ObjectVision/GeoDMS/releases]
 
 ## 2022: 8.0 Series
 
