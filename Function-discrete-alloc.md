@@ -6,7 +6,7 @@
 
 ## definition
 
-The discrete_alloc [function](Operators-and-functions) is used to let the GeoDms to [discrete allocation](https://github.com/ObjectVision/LandUseModelling/wiki/Discrete-Allocation).
+The discrete_alloc function is used to let the GeoDms to [[discrete allocation]].
 
 | #  | argument          | description                                                                                    | unit type | value type   | 
 |----|-------------------|------------------------------------------------------------------------------------------------|-----------|--------------|
@@ -26,7 +26,7 @@ The discrete_alloc [function](Operators-and-functions) is used to let the GeoDms
 
 The result of the discrete_alloc function is a container with:
 
--   attribute<LandUseType> landuse(domain) an attribute that gives per land unit the resulting [land use type](Land_Use_Type "wikilink")
+-   attribute<LandUseType> landuse(domain) an attribute that gives per land unit the resulting land use type
 -   parameter<Sring> status: a text that
 -   parameter<bool> statusFlag.
 -   container shadow_prices: a container with for each LandUseType an attribute<Price> %Lut.Name%(%Lut.ClaimRegions%).
@@ -51,7 +51,7 @@ The statusFlag indicates whether a feasible allocation has been generated (witho
 
 ### total_allocated
 
-The total_allocated container presents a counting of the allocation results per [Land Use Type](Land_Use_Type "wikilink") per corresponding claim region.
+The total_allocated container presents a counting of the allocation results per Land Use Type per corresponding claim region.
 
 This is similar to what can be produced with [reg_count] (Landuse, typeNames, RegionContainer, RegionRefs).
 
