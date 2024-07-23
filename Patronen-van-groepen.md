@@ -22,7 +22,7 @@ Objecten hebben meestal een vaste locatie (denk aan gebouwen, percelen
 etc.). Het vastleggen van de exacte ligging is vaak belangrijk,
 bijvoorbeeld omdat ze een eigendomssituatie beschrijven.
 
-In het [sociale domein](Social_Domain "wikilink") draait het niet om
+In het [[sociale domein|social domain]] draait het niet om
 objecten, maar om subjecten (personen). Belangrijke verschillen tussen
 objecten en subjecten bij het maken van kaarten zijn:
 
@@ -120,7 +120,7 @@ De volgende stappen worden doorlopen om tot patroonkaarten te komen:
 [<File:Pc4topc4.png>](File:Pc4topc4.png "wikilink")
 
 Op het schaalniveau waarop data wordt aangeleverd, maken we een
-[herkomst/bestemmingsmatrix](Origin_Destination_matrix_(trip_table) "wikilink"),
+[[herkomst/bestemmingsmatrix|Impedance example origin to nearest destination]],
 waarin we de afstanden berekenen van iedere herkomst adres/postcode naar
 alle andere bestemming adressen/postcodes tot aan bijvoorbeeld 100 of
 300 meter. Dit resulteert voor iedere herkomst locatie in een set van
@@ -150,7 +150,7 @@ maar als je het kanaal niet kan oversteken zal dit een minder belangrijk
 onderdeel uitmaken van je woonomgeving. Daarom operationaliseren het
 begrip ver weg door te kijken naar feitelijke loopafstanden en berekenen
 we afstanden in de
-[herkomst/bestemmingsmatrix](Origin_Destination_matrix_(trip_table) "wikilink")
+[[herkomst/bestemmingsmatrix|Impedance example origin to nearest destination]]
 over de weg.
 
 Het resultaat van deze aggregatie bewerking is een maat voor het
@@ -160,7 +160,7 @@ groot genoeg zijn, niet meer herleidbaar naar individuele personen.
 
 Voor de [WoonZorgwijzer](https://www.woonzorgwijzer.info) zijn de
 resultaten van het model op postcode6 niveau berekend en met een
-[herkomst/bestemmingsmatrix](Origin_Destination_matrix_(trip_table) "wikilink")
+[[herkomst/bestemmingsmatrix|Impedance example origin to nearest destination]]
 (maximale afstand van 300 meter) conform deze methodiek geaggregeerd
 (ook wel uitgesmeerd genoemd).
 
@@ -172,18 +172,18 @@ te gebruiken in openbare websites.
 ##### 2.1 koppeling aan BAG panden
 
 Het resultaat van stap 1 vertalen we naar een ruimtelijk patroon met
-behulp van de [BAG.](BAG "wikilink")
+behulp van de [[BAG]]
 
 -   Als de brondata op adresniveau beschikbaar is, koppelen we deze
     m.b.v. postcode en huisnummer aan nummeraanduidingen in de
-    [BAG](BAG "wikilink"). Via de nummeraanduiding wordt een relatie
-    gelegd met een [BAG](BAG "wikilink") verblijfsobject en vervolgens
-    geaggregeerd naar het [BAG](BAG "wikilink") pand waar de
+    [[BAG]]. Via de nummeraanduiding wordt een relatie
+    gelegd met een [[BAG]] verblijfsobject en vervolgens
+    geaggregeerd naar het [[BAG]] pand waar de
     verblijfsobject in gelegen zijn.
 -   Als de brondata op pc6 niveau beschikbaar is, koppelen we deze aan
-    de nummeraanduidingen in de [BAG](BAG "wikilink") met deze
+    de nummeraanduidingen in de [[BAG]] met deze
     postcode. Net als bij het adresniveau aggregeren we deze waarden via
-    het verblijfsobject naar het [BAG](BAG "wikilink") pand niveau.
+    het verblijfsobject naar het [[BAG]] pand niveau.
 
 Hiermee wordt het resultaat van stap 1 gekoppeld is aan panden uit de
 [BAG](BAG "wikilink"), zie bijvoorbeeld de verdeling van hen het aantal
@@ -214,10 +214,10 @@ Vanuit deze kleine gridcellen bereken we nu een gebiedspatroon, gebruik
 makend van een vorm van ruimtelijke
 [interpolatie](https://nl.wikipedia.org/wiki/Interpolatie).
 
-In de [GeoDMS](GeoDMS "wikilink") maken we hiervoor gebruik van de
-[potential](potential "wikilink") functie. Deze bewerking is
+In de [[GeoDMS|GeoDMS GUI]] maken we hiervoor gebruik van de
+[[potential]] functie. Deze bewerking is
 gerelateerd aan het begrip dat in de GIS wereld
-[heatmap](wikipedia:Heat_map "wikilink") wordt genoemd.
+[[heatmap]] wordt genoemd.
 
 Zie de figuur voor een voorbeeld van het resultaat:
 
