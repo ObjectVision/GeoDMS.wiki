@@ -27,7 +27,7 @@ the [GeoDMS](https://github.com/ObjectVision/GeoDMS) when the results need to be
 ## topics
 
 -   [[Folder and Filenames|CalcCache Folder and Filenames]]
--   [[Purpose|CalcCache_Purpose]]
+-   [[Purpose|CalcCache-Purpose]]
 -   [[Update Mechanism]]
 -   [[Cached Results]]
 -   [[Session Specific]]
