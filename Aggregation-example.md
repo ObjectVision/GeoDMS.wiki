@@ -61,4 +61,4 @@ container aggregation
 
 ## see also
 
-In relational databases, SQL Group By statements are often used for aggregations. See the example [[Select-...-From-...-Group-By-...]] for more information.
+In relational databases, SQL Group By statements are often used for aggregations. See the example [[Select ... From ... Group By ...|Select-...-From-...-Group-By-...]] for more information.
