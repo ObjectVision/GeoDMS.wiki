@@ -7,7 +7,7 @@ wegennetwerk verbonden zijn.
 
 De eerste stap in het berekenen van afstanden is daarom dat de herkomst
 en bestemmingslocaties worden gekoppeld met het bestaande wegennetwerk,
-geïllustreerd door het volgende voorbeeld 👍 
+geïllustreerd door het volgende voorbeeld
 
 *figuur 1: woonlokaties, voorzieningen, wegen en water*
 
@@ -39,4 +39,4 @@ naar voorziening B.*
 
 De afstand van A naar B wordt berekend door de som van het aantal meters
 te nemen van de af te leggen vijf wegsegmenten (zie de
-[[dijkstra]] functies)
+[[Impedance obsolete Dijkstra]] functies)
