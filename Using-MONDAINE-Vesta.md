@@ -2,7 +2,7 @@ When you have downloaded in installed GeoDMS and downloaded and prepared
 the Vesta configuration and sourcedata you can begin.
 
 If you do not know how something works, you can read the GeoDMS
-tutorials in the [GeoDMS Academy](GeoDMS_Academy "wikilink").
+tutorials in the [GeoDMS Academy](https://github.com/ObjectVision/GeoDMS_Academy).
 
 ## opening a single strategy
 
