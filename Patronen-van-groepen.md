@@ -217,7 +217,7 @@ makend van een vorm van ruimtelijke
 In de [[GeoDMS|GeoDMS GUI]] maken we hiervoor gebruik van de
 [[potential]] functie. Deze bewerking is
 gerelateerd aan het begrip dat in de GIS wereld
-[[heatmap]] wordt genoemd.
+heatmap wordt genoemd.
 
 Zie de figuur voor een voorbeeld van het resultaat:
 
