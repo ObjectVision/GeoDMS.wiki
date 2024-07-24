@@ -6,7 +6,7 @@ Dit biedt veel mogelijkheden voor nieuwe toepassingen tegen lage kosten.
 
 Wij hebben ervaring met de volgende open data bronnen:
 - [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG): Basis Registratie Adressen en Gebouwen
-- [[OSM]]: Open Street Map
+- [OSM](https://www.openstreetmap.org/#map=8/52.154/5.295): Open Street Map
 - [[NWB]]: Nationaal Wegen Bestand
 - [[BRT]]: Basis Registratie Topografie
 - [[BRK]]: Basis Registratie Kadaster
