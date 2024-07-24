@@ -111,7 +111,7 @@ Stamtabellen
 -   product: {RWb, RWp, TWb, TWp, KDb, KDp, AS, DK, KK, VT}
 -   zichtjaar
 -   woninginvestering
-    [sawec:woninginvesting](sawec:woninginvesting "wikilink"):
+    [[sawec woninginvesting]]:
     -   per bouwdeel (8x): verbetering 1->2, 1->3 of 2->3,of niet van
         toepassing
     -   per functioneel-product (10x); installatie met gerelateerde
@@ -349,10 +349,10 @@ mogelijkheden om snel te rekenen en vervolgens mogelijke verbeterpunten.
 
 Het datamodel van de GeoDMS bestaat uit
 
--   [Entiteiten](Domain_unit "wikilink"). Een entiteit is een
+-   [[Entiteiten|Domain unit]]. Een entiteit is een
     value-range met metriek of projectie informatie, met een eventuele
     segmentatie van die range (aka tiling).
--   [Attributen](Attribute "wikilink"). Een attribuut is een mappings
+-   [[Attributen|Attribute]]. Een attribuut is een mappings
     tussen twee entiteiten, geoperationaliseerd als gesegmenteerde
     arrays van data-elementen.
 
@@ -411,8 +411,8 @@ verschillende data-segmenten over verschillende threads verdeeld worden.
 
 Zie ook:
 
--   [<https://www.geodms.nl/GeoDMS_Academy>](GeoDMS_Academy "wikilink")
--   [<https://www.geodms.nl/Value_based_calculating>](Value_based_calculating "wikilink")
+-   [https://www.geodms.nl/GeoDMS_Academy](https://www.geodms.nl/GeoDMS_Academy)
+-   [[Value based calculating|Value based calculating]]
 -   <https://nl.wikipedia.org/wiki/Functioneel_programmeren>
 -   Taskflow: A Parallel and Heterogeneous Task Programming System Using
     Modern C++ - Tsung-Wei Huang
