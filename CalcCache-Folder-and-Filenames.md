@@ -20,7 +20,7 @@ following picture shows the root folder of the 64 bits CalcCache of a
 The root folder contains the file: *CacheInfo.dmsdata*. This file
 contains meta information on the stored files, including time stamps
 used to find out if these files are still valid. Small [[data
-items|data_item]] and the
+items|data item]] and the
 [[cardinality]] of some [[units|unit]]
 are also stored in this file.
 
