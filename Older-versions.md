@@ -159,8 +159,7 @@ We concluded 2021 with the 7.400, which is compiled with Visual Studio
 We started building and using GDAL 3.04 by vcpkg, which includes recent
 drivers for GeoPackage, netCDF, but also the openssl that we started
 using in 7.326. vcpkg allows us to have a completely working debug and
-release build of GDAL 3, which makes debugging easier. See also: [[GDAL
-update]]
+release build of GDAL 3, which makes debugging easier. See also: [[GDAL update issues]]
 
 ### 2022-09-01: GeoDms Version 7.414
 
@@ -283,7 +282,7 @@ New in 7.408:
 
 GDAL:
 
--   see [[GDAL update]], especially improved
+-   see [[GDAL update issues]], especially improved
     support for writing to:
     -   [[csv]]
     -   [[Geopackage]]
@@ -369,7 +368,7 @@ issue, update to 7.407 or later.
 Furthermore, now also arc and polygon feature data can be written with
 GDAL 3.
 
-new GDAL 3 functions, see also [[GDAL update]]:
+new GDAL 3 functions, see also [[GDAL update issues]]:
 
 -   writing point features and attributes to various GDAL vector targets
 -   writing raster data to TIFF via GDAL
@@ -506,19 +505,18 @@ GeoDms x64 installation, click
     more equal for different sized entities
 -   With MT1 on, transformations on separable segments larger than 4096
     elements are processed parallel in sub-segments of 4096 items each.
--   [[Point in polygon]] is now independent
+-   [[Point in polygon|Point_in_polygon]] is now independent
     of the order and tiling of the array of points. Results were
     dependent on that order for points that were in multiple
     (overlapping) polygons.
 -   the [[Unique]] and [[Rlookup]]
     operations now also work with numeric and point sequences as values.
 -   now the [StatusFlags](StatusFlags "wikilink") can also be set as
-    command line flag when starting the [[GeoDMS
-    GUI]]
+    command line flag when starting the [[GeoDMS GUI]]
 
 Breaking changes:
 
--   Results of [[Point in polygon]] when
+-   Results of [[Point in polygon|Point_in_polygon]] when
     polygons overlap
 -   stored .fss results for tiled entities without decoupled entity
     definition and resulting segmentation need to be reproduced.
@@ -537,13 +535,12 @@ GeoDms x64 installation, click
 New calculation rule syntax:
 
 -   [UTF-8](wikipedia:UTF-8#:~:text=UTF%2D8%20is%20a%20variable,Transformation%20Format%20%E2%80%93%208%2Dbit.&text=Code%20points%20with%20lower%20numerical,are%20encoded%20using%20fewer%20bytes. "wikilink")
-    character support in [tree item names](Tree_item_name "wikilink")
+    character support in [[tree item names|Tree item name]]
 
 <!-- -->
 
--   arrow operator (-\>) to index an [attribute](attribute "wikilink")
-    in the [[NameSpace]] of the [[values
-    unit]] of that index, i.e.:
+-   arrow operator (-\>) to index an [[attribute]]
+    in the [[NameSpace]] of the [[values unit]] of that index, i.e.:
     classifications/x/name\[x_rel\] can now be written as x_rel-\>name.
 
 <!-- -->
@@ -560,8 +557,7 @@ New functions:
 
 Fixed:
 
--   issue with maxDist in [[Connect]], [[Connect
-    info]] and dist_info.
+-   issue with maxDist in [[Connect]], [[Connect info]] and dist_info.
 
 <!-- -->
 
@@ -580,7 +576,7 @@ Fixed:
 Performance improvements:
 
 -   ShadowTile generation (used in indexed [[Lookup]])
-    and [[Union data]] are now done in parallel
+    and [[Union data|Union_data]] are now done in parallel
     when /S1 is on and the element type is separable (i.e. fixed size,
     thus not string or sequence, and not sharing bits in the same byte,
     thus not Bool, UInt2 nor UInt4).
