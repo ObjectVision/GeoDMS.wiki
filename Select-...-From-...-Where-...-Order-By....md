@@ -4,5 +4,5 @@ The *Select ... From ... Where ... Order By* statement is used to select one or 
 
 In GeoDMS configure this type of Statements in two steps:
 
-1. First configure the [[Select ... From ... Where ...]] part of the statement.
-2. For the resulting selection configure the [[Select ... From ... Order By...]] part.
+1. First configure the [[Select ... From ... Where ...|Select-...-From-...-Where-...]] part of the statement.
+2. For the resulting selection configure the [[Select ... From ... Order By...|Select-...-From-...-Order-By...]] part.
