@@ -15,14 +15,14 @@ The BRK extract consists of simply one tool:
 -   [[GeoDMS GUI]] version 7.130 or later, see [[GeoDms Setups]]
 -   Internal ram: 16 Gb or more (as the BRK is a very large dataset)
 -   Hard disk space: 70 Gbyte or more
--   Access rights to your LocalDataDir (C:\\LocalData) and SourceDataDir (default C:\\SourceData). If not, adjust these [[placeholders]] within the [[GeoDMS GUI]] > Tools > Options.
+-   Access rights to your LocalDataDir (C:\\LocalData) and SourceDataDir (default C:\\SourceData). If not, adjust these [[placeholders|Folders and Placeholders]] within the [[GeoDMS GUI]] > Tools > Options.
 
 ## how to use this script
 
 1. Download the BRK file from [PDOK](http://www.pdok.nl)
 2. Extract the .gml files from the .zip file to a local folder, with the naming convention: %SourceDataDir%/BRK/date:
--   The %SourceDataDir% is a [[placeholder]] for the SourceData folder on your local disk. By default, the path: C:/SourceData is used. You can choose another path for your SourceData, but then you have to configure this new path in the [[GeoDMS GUI]] > Tools > Options > SourceDataDir control.
--   Use for the date [[placeholder]] the date of your download with as format: yyyymmdd.
+-   The %SourceDataDir% is a [[placeholder|Folders and Placeholders]] for the SourceData folder on your local disk. By default, the path: C:/SourceData is used. You can choose another path for your SourceData, but then you have to configure this new path in the [[GeoDMS GUI]] > Tools > Options > SourceDataDir control.
+-   Use for the date [[placeholder|Folders and Placeholders]] the date of your download with as format: yyyymmdd.
 3. Open the Gml2FSS.dms file from the script (in the cfg subfolder of your chosen project folder) in a text editor, configure the date of your download (see 2) in line 68 for the parameter date (yyyymmdd) and save your file. Now open Gml2FSS.dms using GeoDMS and navigate to */Brondata/BRK/import/perceel_fss/src/AKRKADASTRALEGEMEENTECODE* and double-click on it (this might take a while to calculate!). This isnecessary to generate the perceel.gfs file, this file contains the geometry of the dataset.
 4. Open the newly-generated perceel.gfs file in a text editor. You'll find this file in %SourceDataDir%/BRK/date and edit the following lines.
 
