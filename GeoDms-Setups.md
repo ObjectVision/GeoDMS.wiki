@@ -574,7 +574,7 @@ New functions:
 
 Fixed:
 
--   issue with maxDist in [[Connect]], [[Connect info]] and dist_info.
+-   issue with maxDist in [[connect]], [[connect_info]] and dist_info.
 
 <!-- -->
 
