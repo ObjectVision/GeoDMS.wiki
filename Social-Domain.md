@@ -20,7 +20,7 @@ Eén van de eerste toepassingen was het programma RELEVANT (REsidential
 Location EValuation ANalysis Tool). Met deze tool werden geschikte
 woningen voor ouderen in kaart gebracht, rekening houdend met
 loopafstanden naar relevante voorzieningen. De functies van deze tool
-zijn inmiddels geïntegreerd in de [GeoDMS](GeoDMS "wikilink") omgeving
+zijn inmiddels geïntegreerd in de [GeoDMS](https://github.com/ObjectVision/GeoDMS) omgeving
 en uitgebreid met functionaliteiten om Vraag en Aanbod in het bede
 domein van Wonen, Zorg en Welzijn in kaart te brengen en te analyseren.
 
@@ -43,7 +43,7 @@ Voor het bepalen van de vraag maken we gebruik van:
 
 Op basis van demografische data kan inzicht worden verkregen in de
 ruimtelijke verdeling van leeftijdsgroepen. Wij gebruiken hiervoor een
-methode om [patronen van groepen](patronen_van_groepen "wikilink") te
+methode om [[patronen van groepen]] te
 berekenen en te visualiseren.
 
 Omdat er niet alleen behoefte bestaat aan de huidige situatie, maar ook
@@ -67,8 +67,8 @@ zijn er vele toepassingen in andere provincies, regio's en gemeenten,
 zie [WoonZorgwijzer](https://www.woonzorgwijzer.info), sectie
 toepassingen.
 
-Voor dit instrument maken we gebruik van onze methode om [patronen van
-groepen](patronen_van_groepen "wikilink") te berekenen en te
+Voor dit instrument maken we gebruik van onze methode om [[patronen van
+groepen]] te berekenen en te
 visualiseren.
 
 ## aanbodzijde
@@ -79,11 +79,11 @@ Denk daarbij aan vragen als:
 
 -   **fysieke kenmerken**: In hoeverre zijn de woningen geschikt voor
     wonen met mobiliteisbeperkingen, rollator en/of rolstoel?
--   **[bereikbaarheid
-    voorzieningen](bereikbaarheid_voorzieningen "wikilink")**: Zijn
+-   **bereikbaarheid
+    voorzieningen: Zijn
     dagelijkse voorzieningen als supermarkt en openbaar vervoer, maar
     ook zorg en welzijnsvoorzieningen op loopafstand bereikbaar?
--   **[looproutes](looproutes "wikilink")**: In hoeverre is de openbare
+-   **[[looproutes]]**: In hoeverre is de openbare
     ruimte voldoende toegankelijke om de voorzieningen ook te kunnen
     bereiken?
 
@@ -108,7 +108,7 @@ Deze samenwerking vraagt ons inziens om een vertrouwen tussen partners
 en het delen van informatie kan daarbij een belangrijke spelen. Daarom
 streven wij ernaar om de informatie producten die we beschikbaar stellen
 zo open mogelijk beschikbaar te stellen ([open
-websites](Webmapping "wikilink")). De vraag gerichte informatie, die
+websites](https://en.wikipedia.org/wiki/Web_mapping)). De vraag gerichte informatie, die
 gebaseerd is op persoonsgegevens, zijn daarbij altijd zo bewerkt dat ze
 niet meer naar personen herleidbaar zijn en dat de persoonsgegevens
 vertaald zijn naar gebiedsgegevens.
@@ -120,7 +120,7 @@ kijken/beter benutten* van
 ## toepassingen
 
 De toepassingen in het sociaal domein maken we momenteel vooral
-beschikbaar via [open websites](Webmapping "wikilink") met vooral
+beschikbaar via [open websites](https://en.wikipedia.org/wiki/Web_mapping) met vooral
 kaartbeelden. Zie bijvoorbeeld:
 
 [left\|link=<https://wonenenzorgopdekaart.nl>](File:WonenEnZorgOpDeKaart.png "wikilink")
