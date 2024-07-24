@@ -21,9 +21,6 @@ and then be used in other energy transition models.
 
 How that works is described on the following pages:
 
--   [[Downloading and installing MONDAINE
-    Vesta|Vesta_download_Mondaine]]
--   [[Using MONDAINE Vesta|Using_MONDAINE_Vesta]]
--   [[Converting MONDAINE Vesta output into ESDL and uploading it to the
-    MONDAINE
-    hub|Converting MONDAINE Vesta output into ESDL]]
+-   [[Downloading and installing MONDAINE Vesta|Vesta download Mondaine]]
+-   [[Using MONDAINE Vesta|Using MONDAINE Vesta]]
+-   [[Converting MONDAINE Vesta output into ESDL and uploading it to the MONDAINE hub|Converting MONDAINE Vesta output into ESDL]]
