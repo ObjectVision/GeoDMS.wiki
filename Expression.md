@@ -25,4 +25,4 @@ Much attention in the development of the GeoDMS is being paid to efficient calcu
 -   [[calculation management]]
 -   [[algorithmic techniques]]
 -   [[programming architecture]]
--   [[system architecture]]
+-   [[system architecture|GeoDMS-Engine]]
