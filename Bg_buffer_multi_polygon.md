@@ -31,7 +31,7 @@ If only the buffer polygon without the orginal polygon is needed, use the [[sub 
 
 The bg_buffer_multi_polygon does not always work correctly with holes and lakes if polygon geometries are not valid. If self-interactions occur in polygons we noticed unexpected results. 
 
-We advice to use e.g. QGis to check the validity of your polygons before applying the bg_buffer_multi_polygon function. Within the GeoDMS you can use the [[mul (overlap)]] function (first and second argument are the same) to clean your polygon topology. 
+We advice to use e.g. QGis to check the validity of your polygons before applying the bg_buffer_multi_polygon function. Within the GeoDMS you can use the [[Mul (polygon intersection)]] function (first and second argument are the same) to clean your polygon topology. 
 
 If that does not solve the issue, we advice to first use the [[split_polygon]] function to make a set with single polygons first and perform the bg_buffer_multi_polygon function on the single polygons. 
 
