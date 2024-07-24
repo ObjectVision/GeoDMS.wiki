@@ -5,16 +5,14 @@
 Calculated results are stored persistently in the
 [[CalcCache]], if the following conditions are met:
 
--   The results relate to the calculation rule of a named [[tree
-    item]]. Results of
+-   The results relate to the calculation rule of a named [[tree item]]. Results of
     sub-[[expression]] might be stored in the
     transient cache (only available within session) but not stored
     persistently.
 -   The data size of the results exceeds a specified threshold (small
     results are by default not stored, see StoreData
     [[property]]). The threshold has a default value
-    of 4.000 bytes. This value can be changed in the [[GeoDMS
-    GUI]] with the Tools > Options menu. Open the
+    of 4.000 bytes. This value can be changed in the [[GeoDMS GUI]] with the Tools > Options menu. Open the
     Current Configuration tab and edit the *Minimum size for DataItem
     specific swapfiles in the CalcCache* option. It is advised to keep
     this value limited.
@@ -22,16 +20,12 @@ Calculated results are stored persistently in the
 -   For the derivation of the results, no
     [[session-specific]] function was used.
 -   The calculation result is not a [[data item]]
-    that results directly from a [[composite
-    function]] (both root result and
+    that results directly from a [[composite function]] (both root result and
     [[subitem]]) or a direct reference thereto.
-    Results derived indirectly from a [[composite
-    function]], will be stored
+    Results derived indirectly from a [[composite function]], will be stored
     persistently if they meet all other conditions.
 
-Calculation Results from [[MetaScript
-functions|MetaScript_functions]] are new [[tree
-items]], for which resulting data can be stored in
+Calculation Results from [[MetaScript functions]] are new [[tree items]], for which resulting data can be stored in
 the CalcCache, if they meet the above conditions.
 
 ## transient CalcCache
@@ -50,8 +44,7 @@ condition two (data size) does not longer apply. Use the StoreData
 [property](property "wikilink") to store results that have a data size
 less than the threshold, but are time consuming to recalculate. If the
 StoreData [[property]] is not configured (or
-explicitly configured as "False"), only [[data
-items]] with a data size above the threshold are
+explicitly configured as "False"), only [[data items|data item]] with a data size above the threshold are
 stored.
 
 == FreeData property (default value = "True" since version 7.122) == The
