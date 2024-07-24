@@ -13,6 +13,6 @@ In case your computer runs out of (virtual) memory, the user can adapt their Win
 -   [[Vcruntime140 1 dll missing]]
 -   [[Api-ms-win-crt-runtime-I1-1-0.dll is missing]]
 -   [[red items when opening a configuration]]
--   [[WindowsSystem Error CreateFileHandleForRwView Errorcode 32...]]
+-   [[WindowsSystem Error CreateFileHandleForRwView Errorcode 32...|WindowsSystem-Error-CreateFileHandleForRwView-Errorcode-32...]]
 -   [[Error in delayed loading a dll]]
 -   [[Notepad++ command line parameters not working]]
