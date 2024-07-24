@@ -21,4 +21,4 @@ The GeoDmsGui.exe opens the DLL before reading a configuration file in
 order to display the SplashScreen.
 The usual name and location of the DLL can be overridden by the
 DmsProjectDll key in the general section of the
-[Config.ini](Config.ini "wikilink")
+[[Config.ini]]
