@@ -1,7 +1,6 @@
 This section describes the planned developments in the GeoDMS software:
 - [[Polygon and Arcs]]
 - [[Metadata (url property) in external browser]]
-- [[imGui]] new GUI
 
 ## see also
 - [[Under Study]]
