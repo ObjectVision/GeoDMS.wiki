@@ -114,7 +114,7 @@ New functions:
 -   ClassifyNonzeroJenksFisher as alternative for
     [[ClassifyJenksFisher]]
     classification
--   [[bg buffer point]]
+-   [[bg_buffer_point]]
 -   dyna_point_with_ends, dyna_segment, dyna_segment_with_ends, see
     [[dyna_point]]
 -   [[point_in_all_polygons]]:
@@ -224,7 +224,7 @@ Fixed:
 
 -   (partially) issues with
     [[polygon_connectivity]],
-    [[bg buffer point]]; see also: [mantis issue 265 sub
+    [[bg_buffer_point]]; see also: [mantis issue 265 sub
     1](https://geodms.nl/mantis/view.php?id=265).
 -   Default ColorPalette is now redesigned and determined per MapView to
     produce a more consistent coloring of binary rasters and
