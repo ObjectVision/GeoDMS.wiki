@@ -67,8 +67,7 @@ zijn er vele toepassingen in andere provincies, regio's en gemeenten,
 zie [WoonZorgwijzer](https://www.woonzorgwijzer.info), sectie
 toepassingen.
 
-Voor dit instrument maken we gebruik van onze methode om [[patronen van
-groepen]] te berekenen en te
+Voor dit instrument maken we gebruik van onze methode om [[patronen van groepen]] te berekenen en te
 visualiseren.
 
 ## aanbodzijde
