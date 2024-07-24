@@ -29,7 +29,6 @@ This script explores different [[polygon]] processing operations, using differen
 - [[partitioned_union_polygon (dissolve by attribute)]] -  *remove lines of adjacent polygons, grouped by a relation*
 
 Test:
-- [[split_union_polygon]]
 - [[bg_buffer_linestring]]
 - [[bg_buffer_multi_point]]
 - [[bg_buffer_multi_polygon]]
@@ -63,7 +62,7 @@ Test:
 - [[split_partitioned_union_polygon_filtered]]
 - [[split_polygon]]
 - [[split_polygon_deflated]]
-- [[split_union_polygon]]
+- [[split_partitioned_union_polygon]]
 - [[union_polygon]]
 - [[union_polygon_filtered]]
 
