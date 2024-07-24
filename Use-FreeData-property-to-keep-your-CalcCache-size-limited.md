@@ -6,8 +6,7 @@ by default not any longer stored persistently in the
 [[property]] is changed to: true.
 
 By configuring the FreeData [[property]] to false,
-calculation results, if they meet [[all other
-conditions|Cached_Results]], are stored persistently in the
+calculation results, if they meet [[all other conditions|Cached Results]], are stored persistently in the
 [[CalcCache]]. If the
 [[property]] is configured for an
 [[item|tree item]] it applies to this item and all it's
