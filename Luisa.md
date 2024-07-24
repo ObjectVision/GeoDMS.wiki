@@ -6,7 +6,7 @@
 Scanner and the
 [Clue](http://www.ivm.vu.nl/en/Organisation/departments/spatial-analysis-decision-support/Clue/index.aspx)
 model, is a framework for [Land Use
-Modelling](Land_Use_Modelling "wikilink") at a European scale.
+Modelling](https://github.com/ObjectVision/LandUseModelling/wiki) at a European scale.
 
 It is available as part of the Land-Use-based Integrated Sustainability
 Assessment Modelling ([LUISA](https://ec.europa.eu/jrc/en/luisa)),
@@ -16,7 +16,7 @@ formerly known as Land Use Modeling Plantform (LUMP).
 
 -   European scale: 100 meter grid level (approximately 2.700.000.000
     cells) or 1000 meter grid level (approximately 24.000.000 cells)
--   [Land Use Types](Land_Use_Types "wikilink") for urban, nature,
+-   [[Land Use Types|Endogenous Land Use Types]] for urban, nature,
     argicultural and water
 -   Claims at nuts2 or aggregated levels, resulting from other models
     (Leitap, Image).
