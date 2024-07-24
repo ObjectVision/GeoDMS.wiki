@@ -114,7 +114,7 @@ New functions:
 -   ClassifyNonzeroJenksFisher as alternative for
     [[ClassifyJenksFisher]]
     classification
--   bg_buffer_point, see [[bg_buffer]]
+-   [[bg buffer point]]
 -   dyna_point_with_ends, dyna_segment, dyna_segment_with_ends, see
     [[dyna_point]]
 -   [[point_in_all_polygons]]:
@@ -224,7 +224,7 @@ Fixed:
 
 -   (partially) issues with
     [[polygon_connectivity]],
-    [[bg_buffer]]; see also: [mantis issue 265 sub
+    [[bg buffer point]]; see also: [mantis issue 265 sub
     1](https://geodms.nl/mantis/view.php?id=265).
 -   Default ColorPalette is now redesigned and determined per MapView to
     produce a more consistent coloring of binary rasters and
@@ -299,7 +299,7 @@ New in 7.408:
 
 GDAL:
 
--   see [[GDAL update]], especially improved
+-   see GDAL update, especially improved
     support for writing to:
     -   [[csv]]
     -   [[Geopackage]]
@@ -385,7 +385,7 @@ issue, update to 7.407 or later.
 Furthermore, now also arc and polygon feature data can be written with
 GDAL 3.
 
-new GDAL 3 functions, see also [[GDAL update]]:
+new GDAL 3 functions, see also GDAL update:
 
 -   writing point features and attributes to various GDAL vector targets
 -   writing raster data to TIFF via GDAL
