@@ -44,5 +44,5 @@ String [[functions|Operators and functions]] operate on [[data items|data item]]
 
 <!-- -->
 -  [[split_piped_string]] - to be added
--  [[split_multi_linstring]] - to be added 
+-  [[split_multi_linestring]]
 
