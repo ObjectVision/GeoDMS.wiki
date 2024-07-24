@@ -6,7 +6,7 @@
 
 ## description
 
-bg_union (*polygon_data_itemA*, *polygon_data_itemB*) results in a new multi [[polygon]] [[data item]] with the **union** of the two *polygon_data_itemA* and *polygon_data_itemB* data items. Similar to adding to numbers. In other words, row for row. Whereas, [[union_polygon]] aggregates similar to [[sum]] over multiple rows.
+bg_union (*polygon_data_itemA*, *polygon_data_itemB*) results in a new multi [[polygon]] [[data item]] with the **union** of the two *polygon_data_itemA* and *polygon_data_itemB* data items. Similar to adding to numbers. In other words, row for row. Whereas, [[Union_polygon (dissolve)]] aggregates similar to [[sum]] over multiple rows.
 
 ## conditions
 
@@ -26,4 +26,4 @@ parameter<fpoint> NorthHolland (poly) := bg_union(Land/geometry, Texel/geome
 ## see also
 
 - [[add (union)]]
-- [[union_polygon]]
+- [[Union_polygon (dissolve)]]
