@@ -2,7 +2,7 @@ Discrete Allocation is the [[Allocation|Allocation functions]] of resources to a
 
 In the context of the GeoDMS and its applications it is defined as
 finding the *X*<sub>*i**j*</sub> \>  = 0 for each land unit *i* and land
-use type *j* that solve the following [[Semi Assignment Problem]] for given suitabilities
+use type *j* that solve the following [Semi Assignment Problem](https://www.sciencedirect.com/science/article/pii/030505489600010X) for given suitabilities
 *S*<sub>*i**j*</sub>:
 
 $max \sum\limits\_{ij}{X\_{ij} S\_{ij}} \ subject to
@@ -23,6 +23,6 @@ In the GeoDms, discrete allocation can be done with the [[discrete_alloc functio
 
 In [[Luisa]], the suitabilities for discrete allocation are called Transition Potentials and there  are three [Model Traits](https://github.com/ObjectVision/LandUseModelling/wiki/ModelTraits) for calculating them:
 
-- [[Mnl100]] (the default and mostly used)
-- [[Split100]]
-- [[Linear100]]
+- [nl100]() (the default and mostly used)
+- [Split100]()
+- [Linear100]()
