@@ -8,9 +8,9 @@ population in an neighborhood is important.
 
 Using administrative areas has some disadvantages.
 
-Therefore we implemented within the [GeoDMS](GeoDMS "wikilink")
+Therefore we implemented within the [GeoDMS](https://github.com/ObjectVision/GeoDMS)
 technics to present a [clear and spatially explict
-view](Patronen_van_groepen "wikilink") on the distribution of
+view|Patronen van groepen]] on the distribution of
 population characteristics, in which data can never be related to
 individual persons.
 
