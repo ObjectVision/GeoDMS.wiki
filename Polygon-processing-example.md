@@ -33,7 +33,7 @@ Test:
 - [[bg_buffer_multi_point]]
 - [[bg_buffer_multi_polygon]]
 - [[bg_buffer_point]]
-- [[bg_buffer_polygon]]
+- [[bg_buffer__multi_polygon]]
 - [[bg_intersect]]
 - [[bg_simplify_linestring]]
 - [[bg_simplify_multi_polygon]]
