@@ -13,8 +13,8 @@ As the GeoDMS works with semantic arrays, new [[domain units|domain unit]] need 
 
 ## examples
 
--   [[Select ... From ...]]
--   [[Select ... From ... Where ...]]
+-   [[Select ... From ...|Select-...-From-...]]
+-   [[Select ... From ... Where ...|Select-...-From-...-Where-...]]
 -   [[Select ... From ... Order By...]]
 -   [[Select ... From ... Where ... Order By...]]
 -   [[Distinct]]
