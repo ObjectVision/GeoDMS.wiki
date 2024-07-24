@@ -3,7 +3,7 @@
 [[GeoDMS|Home]]
 
 - [[Software|Software]]
-  * [Releases](https://github.com/ObjectVision/GeoDMS/releases "wikilink")
+  * [Releases](https://github.com/ObjectVision/GeoDMS/releases)
      * [[Older versions]]
   * [[License|License]]
   * [[System Requirements|System Requirements]]
