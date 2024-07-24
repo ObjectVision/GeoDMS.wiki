@@ -1,7 +1,6 @@
 [[Exogenous Land Use Types]] are types of
 land use that are not allocated by the an
-allocation model in contrast to [[Endogenous
-Land Use Types]].
+allocation model in contrast to [[Endogenous Land Use Types]].
 
 Examples are:
 
