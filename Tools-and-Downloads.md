@@ -22,11 +22,11 @@ With our [BAG Toolkit](https://github.com/ObjectVision/BAG-Tools/wiki) you can p
 
 ### BRK Toolkit
 
-With our [BRK_Extract](BRK_Extract "wikilink") you can process the [BRK](BRK "wikilink")
+With our [[BRK Extract]] you can process the [[BRK]]
 
 ### MONDAINE-Vesta
 
-Within the [MONDAINE](MONDAINE "wikilink") project we have edited the Vesta model to used within the MONDAINE suite. This means that it can be used for several use cases and has output that can be converted into the ESDL-language and then be used in other energy transition models. How that works is described on the [MONDAINE](MONDAINE "wikilink") page.
+Within the [[MONDAINE]] project we have edited the Vesta model to used within the MONDAINE suite. This means that it can be used for several use cases and has output that can be converted into the ESDL-language and then be used in other energy transition models. How that works is described on the [[MONDAINE]] page.
 
 ## learning the GeoDMS
 
