@@ -42,7 +42,7 @@ thus:
 ` C_j.first  := C_k.first    - heap(j,k).top.first // reduce coordinate-j of the splitter to enable the reallocation of one unit from j to k`
 ` C_j.second := C_k.second   - i*(j-k)             // update the epsilon component of the shadow price`
 
-Note that the C_j on this page is [aka](aka "wikilink") lambda_j.
+Note that the C_j on this page is also known as lambda_j.
 
 # links
 
