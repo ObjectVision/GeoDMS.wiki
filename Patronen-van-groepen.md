@@ -15,8 +15,8 @@ Deze pagina beschrijft het hoe en waarom van deze methode.
 Kaarten worden traditioneel veel gebruikt in het fysieke domein om
 objecten weer te geven, zie bijvoorbeeld:
 
-[300px](File:FysiekDomeinBagBRK.png "wikilink") *[BAG](BAG "wikilink")
-panden en percelen uit de [BRK](BRK "wikilink")*
+[300px](File:FysiekDomeinBagBRK.png "wikilink") *[BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1)
+panden en percelen uit de [[BRK]]*
 
 Objecten hebben meestal een vaste locatie (denk aan gebouwen, percelen
 etc.). Het vastleggen van de exacte ligging is vaak belangrijk,
@@ -53,7 +53,7 @@ Informatie over personen wordt geaggregeerd naar postcodegebieden,
 buurten, wijken, gemeentes etc. Op het gebiedsniveau worden kaarten
 gemaakt zoals in het volgende voorbeeld:
 
-[\|300px](File:Administratief.png "wikilink") a*antal inwoners per CBS
+[\|300px](File:Administratief.png "wikilink") aantal inwoners per CBS
 buurt in de gemeente Leiden*
 
 Het werken met administratieve indelingen heeft een aantal voordelen:
@@ -172,21 +172,21 @@ te gebruiken in openbare websites.
 ##### 2.1 koppeling aan BAG panden
 
 Het resultaat van stap 1 vertalen we naar een ruimtelijk patroon met
-behulp van de [[BAG]]
+behulp van de [BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1)
 
 -   Als de brondata op adresniveau beschikbaar is, koppelen we deze
     m.b.v. postcode en huisnummer aan nummeraanduidingen in de
-    [[BAG]]. Via de nummeraanduiding wordt een relatie
-    gelegd met een [[BAG]] verblijfsobject en vervolgens
-    geaggregeerd naar het [[BAG]] pand waar de
+    [BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1). Via de nummeraanduiding wordt een relatie
+    gelegd met een [BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1) verblijfsobject en vervolgens
+    geaggregeerd naar het [BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1) pand waar de
     verblijfsobject in gelegen zijn.
 -   Als de brondata op pc6 niveau beschikbaar is, koppelen we deze aan
-    de nummeraanduidingen in de [[BAG]] met deze
+    de nummeraanduidingen in de [BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1) met deze
     postcode. Net als bij het adresniveau aggregeren we deze waarden via
-    het verblijfsobject naar het [[BAG]] pand niveau.
+    het verblijfsobject naar het [BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1) pand niveau.
 
 Hiermee wordt het resultaat van stap 1 gekoppeld is aan panden uit de
-[BAG](BAG "wikilink"), zie bijvoorbeeld de verdeling van hen het aantal
+[BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1), zie bijvoorbeeld de verdeling van hen het aantal
 verwachte personen met een somatische aandoening (bron:
 [WoonZorgwijzer](https://www.woonzorgwijzer.info)):
 
