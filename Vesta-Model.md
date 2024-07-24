@@ -14,13 +14,13 @@ emission, compliance and public finance at the national level.
 The demand for energy is modelled geographically specific for:
 residential objects, business locations and greenhouses. Changes in the
 built environment are taken into account by using the results of the
-[Land Use Scanner.](Ruimtescanner "wikilink")
+Land Use Scanner.
 
 Not included are: industrial usage and roofless agriculture.
 
 ## data
 
-Vesta uses only open data.The [BAG](BAG "wikilink") (Basisregister
+Vesta uses only open data.The [[BAG]] (Basisregister
 Adressen en Gebouwen) is used to calculate the energy usage for each
 residential and business building.
 
