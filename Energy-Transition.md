@@ -7,8 +7,7 @@ choosing optimal alternatives.
 
 ## the built environment
 
-Together with [PBL](https://www.pbl.nl) we develop the [[Vesta
-Model]], a spatially explicit model that matches
+Together with [PBL](https://www.pbl.nl) we develop the [[Vesta Model]], a spatially explicit model that matches
 future projected demand for energy in the built environment to options
 for local and zonal energy supply.
 
