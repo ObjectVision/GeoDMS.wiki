@@ -39,11 +39,11 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 
 #### Operators based on the [[boost geometry]] library (usually faster and can process float64 (a.k.a. double) coordinates):
 - [[bg_simplify_polygon]] - DEPRICIATED *simplify the geometry of a polygon*
-- [[bg_simplify_single_polygon]] - *simplify the geometry of a single polygon, see for documentation: [[bg_simplify_multi_polygon]]*
+- bg_simplify_single_polygon - *simplify the geometry of a single polygon, see for documentation: [[bg_simplify_multi_polygon]]*
 - [[bg_simplify_multi_polygon]] - *simplify the geometry of a multi polygon*
-- [[bg_buffer_single_polygon]] - *creates a buffer polygon for each single polygon; see for documentation: [[bg_buffer_multi_polygon]]*
+- bg_buffer_single_polygon - *creates a buffer polygon for each single polygon; see for documentation: [[bg_buffer_multi_polygon]]*
 - [[bg_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
-- [[bg_outer_single_polygon]] - *selects only the outer ring of a single polygon; see for documentation: [[bg_outer_multi_polygon]]*
+- bg_outer_single_polygon - *selects only the outer ring of a single polygon; see for documentation: [[bg_outer_multi_polygon]]*
 - [[bg_outer_multi_polygon]] - *selects only the outer ring of a multi polygon*
 - [[bg_intersect]] - *intersect the polygon arguments, where both domains match, or one is void* 
 - [[bg_difference]] - *takes the difference of the polygon arguments, where both domains match or one is void* 
