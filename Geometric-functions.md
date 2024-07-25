@@ -25,7 +25,6 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[upper_bound]] - *the highest X and Y values of the points in each polygon*
 - [[center_bound]] - *the center X and Y values of the points in each polygon*
 - [[points2polygon]]
-- [[Bg_buffer_multi_polygon]] or [[Bg_buffer_multi_polygon]] - *domain unit with the intersecting part of each polygon*
 
 #### Operators based on the [[boost polygon]] library (usually slower than the _bg__-variants, and can only process integer coordinates):
 - [[bp_split_polygon]] (or old syntax [[split_polygon]]) - *domain unit with all single polygons*
