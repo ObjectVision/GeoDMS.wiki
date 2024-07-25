@@ -25,6 +25,9 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[upper_bound]] - *the highest X and Y values of the points in each polygon*
 - [[center_bound]] - *the center X and Y values of the points in each polygon*
 - [[points2polygon]]
+- [[sub (difference)]] - *a cutout of a polygon in another polygon, where both domains match or one is void*
+- [[mul (polygon intersection)]] - the *overlap of two arrays of polygons, where both domains match or one is void*
+- [[add (union)]] - *the element-by-element union of two polygons, where both domains match or one is void*
 
 #### Operators based on the [[boost polygon]] library (usually slower than the _bg__-variants, and can only process integer coordinates):
 - [[bp_split_polygon]] (or old syntax [[split_polygon]]) - *domain unit with all single polygons*
@@ -32,9 +35,6 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[polygon inflated]] - *increases each polygon*
 - [[polygon deflated]] - *decreases each polygon*
 - [[polygon_connectivity]] - *domain unit with the connected polygons*
-- [[sub (difference)]] - *a cutout of a polygon in another polygon, where both domains match or one is void*
-- [[mul (polygon intersection)]] - the *overlap of two arrays of polygons, where both domains match or one is void*
-- [[add (union)]] - *the element-by-element union of two polygons, where both domains match or one is void*
 - [[bp_union_polygon]] (or old syntax [[union_polygon (dissolve)]] or [[partitioned_union_polygon (dissolve by attribute)]]) - *remove lines of adjacent polygons, optionally grouped by a relation**
 
 #### Operators based on the [[boost geometry]] library (usually faster and can process float64 (a.k.a. double) coordinates):
