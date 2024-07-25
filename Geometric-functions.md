@@ -50,6 +50,10 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[bg_xor]] - *xor the polygon arguments, where both domains match or one is void* 
 - [[bg_overlay_polygon]] - *see overlay_polygon*
 - [[bg_simplify_polygon]] - DEPRICIATED *simplify the geometry of a polygon*
+- [[bg_split_polygon]]
+- [[bg_union_polygon]]
+- [[bg_split_union_polygon]]
+- [[bg_polygon]]
 
 _Several boost polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
 
