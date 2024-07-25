@@ -16,8 +16,6 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 
 ## polygon
 
-the prefix _bg__ refers to functions for the [[Boost Geometry]] library, the prefix _bp__ to function from the [[Boost Polygon]] library.
-
 - [[area]] - *calculates the surface of each polygon*
 - [[centroid]] 
 - [[centroid_or_mid]] - *the centroid if it is located within a polygon or else a mid-point of a polygon.*
@@ -28,24 +26,28 @@ the prefix _bg__ refers to functions for the [[Boost Geometry]] library, the pre
 - [[center_bound]] - *the center X and Y values of the points in each polygon*
 - [[points2polygon]]
 - [[Bg_buffer_multi_polygon]] or [[Bg_buffer_multi_polygon]] - *domain unit with the intersecting part of each polygon*
-- [[split_polygon]] - *domain unit with all single polygons*
-- [[split_partitioned_union_polygon]] - *combination of [[split_polygon]] and [[partitioned_union_polygon|partitioned_union_polygon (dissolve by attribute)]]*
+
+#### Operators based on the [[boost polygon]] library (usually slower than the _bg__-variants, and can only process integer coordinates):
+- [[bp_split_polygon]] (or old syntax [[split_polygon]]) - *domain unit with all single polygons*
+- [[bp_split_union_polygon]] (or old syntax [[split_partitioned_union_polygon]]) - *combination of [[split_polygon]] and [[partitioned_union_polygon|partitioned_union_polygon (dissolve by attribute)]]*
 - [[polygon inflated]] - *increases each polygon*
 - [[polygon deflated]] - *decreases each polygon*
 - [[polygon_connectivity]] - *domain unit with the connected polygons*
 - [[sub (difference)]] - *a cutout of a polygon in another polygon, where both domains match or one is void*
 - [[mul (polygon intersection)]] - the *overlap of two arrays of polygons, where both domains match or one is void*
-- [[add (union)]] - *the element by element union of two polygons, where both domains match or one is void*
-- [[union_polygon (dissolve)]] - *remove lines of adjacent polygons*
-- [[partitioned_union_polygon (dissolve by attribute)]] -  *remove lines of adjacent polygons, grouped by a relation*
+- [[add (union)]] - *the element-by-element union of two polygons, where both domains match or one is void*
+- [[bp_union_polygon]] (or old syntax [[union_polygon (dissolve)]]) - *remove lines of adjacent polygons*
+- [[bp_union_polygon]] (or old syntax [[partitioned_union_polygon (dissolve by attribute)]]) -  *remove lines of adjacent polygons, grouped by a relation*
+
+#### Operators based on the [[boost geometry]] library (usually faster and can process float64 (a.k.a. double) coordinates):
 - [[bg_simplify_polygon]] - DEPRICIATED *simplify the geometry of a polygon*
-- bg_simplify_single_polygon - *simplify the geometry of a single polygon, see for documentation: [[bg_simplify_multi_polygon]], use as functioname: bg_simplify_single_polygon*
+- [[bg_simplify_single_polygon]] - *simplify the geometry of a single polygon, see for documentation: [[bg_simplify_multi_polygon]]*
 - [[bg_simplify_multi_polygon]] - *simplify the geometry of a multi polygon*
-- bg_buffer_single_polygon - *creates a buffer polygon for each single polygon, see for documentation: [[bg_buffer_multi_polygon]], use as functioname: bg_buffer_single_polygon*
+- [[bg_buffer_single_polygon]] - *creates a buffer polygon for each single polygon; see for documentation: [[bg_buffer_multi_polygon]]*
 - [[bg_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
-- bg_outer_single_polygon - *selects only the outer ring of a single polygon, see for documentation: [[bg_outer_multi_polygon]], use as functioname: bg_outer_single_polygon*
+- [[bg_outer_single_polygon]] - *selects only the outer ring of a single polygon; see for documentation: [[bg_outer_multi_polygon]]*
 - [[bg_outer_multi_polygon]] - *selects only the outer ring of a multi polygon*
-- [[bg_intersect]] - *intersect the polygon arguments, where both domains match or one is void* 
+- [[bg_intersect]] - *intersect the polygon arguments, where both domains match, or one is void* 
 - [[bg_difference]] - *takes the difference of the polygon arguments, where both domains match or one is void* 
 - [[bg_union]] - *union the polygon arguments, where both domains match or one is void* 
 - [[bg_xor]] - *xor the polygon arguments, where both domains match or one is void* 
