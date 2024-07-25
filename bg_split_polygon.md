@@ -26,7 +26,7 @@ The split_polygon functions generate two (and since GeoDMS 8) three subitems:
 
 ## conditions
 
-1. The [[composition type|composition]] of the *polygon_data_item* argument needs to be polygon with an ipoint or spoint [[value type]].
+1. The [[composition type|composition]] of the *polygon_data_item* argument needs to be a polygon with an ipoint, spoint, fpoint, or dpoint [[value type]].
 2. The domain unit of the *polygon_data_item* [[argument]] must be of value type uint32.
 
 ## function type
