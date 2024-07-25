@@ -39,6 +39,8 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[bp_overlay_polygon]] (or old syntax [[overlay_polygon]]
 - [[bp_polygon]]
 
+_Several boost polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
+
 #### Operators based on the [[boost geometry]] library (usually faster and can process float64 (a.k.a. double) coordinates):
 - bg_simplify_single_polygon - *simplify the geometry of a single polygon, see for documentation: [[bg_simplify_multi_polygon]]*
 - [[bg_simplify_multi_polygon]] - *simplify the geometry of a multi polygon*
@@ -56,8 +58,6 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[bg_union_polygon]]
 - [[bg_split_union_polygon]]
 - [[bg_polygon]]
-
-_Several boost polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
 
 _For examples, see [[here|Polygon processing example]]._
 
