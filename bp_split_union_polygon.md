@@ -27,8 +27,8 @@ where P is a GeoDms point type with signed integer coordinates, i.e. 16, 32, or 
 ## example
 
 ```
-unit<uint32> split_dissolve := bp_split_union_polygon(multipolygon/geometry, id(multipolygon));
 unit<uint32> split_dissolve := bp_split_union_polygon(multipolygon/geometry);
+unit<uint32> split_dissolve := bp_split_union_polygon(multipolygon/geometry, multipolygon/regio_rel));
 ```
 
 ## see also
