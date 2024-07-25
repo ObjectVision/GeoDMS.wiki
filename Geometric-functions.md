@@ -12,7 +12,6 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[dist(ance)|dist]] - *calculate the distance between two point sets*
 - [[sq(ua)r(e)dist(ance)|sqrdist]] - *calculate the square distance between two arrays of points*
 - [[bg_buffer_point]] - *creates a buffer polygon for each point in a pointset*
-
 - [[point|point function]] - *DEPRECIATED: make a point attribute based on an X and Y attribute*
 
 ## polygon
