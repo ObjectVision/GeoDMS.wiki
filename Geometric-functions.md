@@ -2,7 +2,6 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 
 ## point
 
-- [[point|point function]] - *DEPRECIATED: make a point attribute based on an X and Y attribute*
 - [[point_xy]] - *make a point attribute based on an X and Y attribute*
 - [[point_yx]] - *make a point attribute based on an Y and X attribute*
 - [[point_isNearby]] - *compare if two points are (almost) the same location*
@@ -13,6 +12,8 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[dist(ance)|dist]] - *calculate the distance between two point sets*
 - [[sq(ua)r(e)dist(ance)|sqrdist]] - *calculate the square distance between two arrays of points*
 - [[bg_buffer_point]] - *creates a buffer polygon for each point in a pointset*
+
+- [[point|point function]] - *DEPRECIATED: make a point attribute based on an X and Y attribute*
 
 ## polygon
 
@@ -38,7 +39,6 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[bp_union_polygon]] (or old syntax [[union_polygon (dissolve)]] or [[partitioned_union_polygon (dissolve by attribute)]]) - *remove lines of adjacent polygons, optionally grouped by a relation**
 
 #### Operators based on the [[boost geometry]] library (usually faster and can process float64 (a.k.a. double) coordinates):
-- [[bg_simplify_polygon]] - DEPRICIATED *simplify the geometry of a polygon*
 - bg_simplify_single_polygon - *simplify the geometry of a single polygon, see for documentation: [[bg_simplify_multi_polygon]]*
 - [[bg_simplify_multi_polygon]] - *simplify the geometry of a multi polygon*
 - bg_buffer_single_polygon - *creates a buffer polygon for each single polygon; see for documentation: [[bg_buffer_multi_polygon]]*
@@ -50,6 +50,7 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[bg_union]] - *union the polygon arguments, where both domains match or one is void* 
 - [[bg_xor]] - *xor the polygon arguments, where both domains match or one is void* 
 - [[bg_overlay_polygon]] - *see overlay_polygon*
+- [[bg_simplify_polygon]] - DEPRICIATED *simplify the geometry of a polygon*
 
 _Several geometric polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
 
