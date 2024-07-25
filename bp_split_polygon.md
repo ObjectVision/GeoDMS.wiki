@@ -35,7 +35,7 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 
 - bp_split_polygon(D->*P) -> S { geometry: S->*P; polygon_rel: S->D }
 
-where P is a GeoDms point type with signed integer coordinates, i.e. 16, 32, or 64-bit signed integers. S is a resulting uint32 set of split polygons, and D is the original domain.
+where P is a GeoDms point type with signed integer coordinates, i.e. 16, 32, or 64-bit signed integers. S is the resulting uint32 set of split polygons, and D is the domain of the argument.
 
 ## since version
 
