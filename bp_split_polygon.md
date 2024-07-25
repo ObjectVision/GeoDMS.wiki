@@ -40,7 +40,7 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 
 ## since version
 
-7.042
+15.6.0
 
 ## example
 
