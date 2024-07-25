@@ -51,7 +51,7 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[bg_overlay_polygon]] - *see overlay_polygon*
 - [[bg_simplify_polygon]] - DEPRICIATED *simplify the geometry of a polygon*
 
-_Several geometric polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
+_Several boost polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
 
 _For examples, see [[here|Polygon processing example]]._
 
