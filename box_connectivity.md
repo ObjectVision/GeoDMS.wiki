@@ -15,7 +15,21 @@ The function results in an F1 and F2 [[attribute]] with [[relations|relation]] t
 
 The relations indicate which connections exists, each connection only occurs once (a connection between polygon 0 and 1 only occurs as F1: 0 and F2: 1 and not vice versa).
 
-Use the [[multiply|Mul (polygon intersection)]] operator for [[polygons|polygon]] to calculate the overlap between connected polygons.
+This could be very useful to speed up partitioned unions, where the result of this operator can serve as the approximate partition.
+
+<details><summary>see example</summary>
+
+```
+unit<uint32> SomePolygonSet 
+{
+	attribute<fpoint> geometry (poly);
+	unit<uint32> BoxedConnectivity := box_connectivity(Lower_Bound(geometry), Upper_Bound(geometry));
+	unit<uint32> ConnectParts      := connected_parts(BoxedConnectivity/F1, BoxedConnectivity/F2);
+}
+unit<uint32> SplitUnionedSet := bp_split_union_polygon(SomePolygonSet/geometry[rdc_cm], SomePolygonSet/ConnectParts/Part_rel);
+```
+
+</details>
 
 ## conditions
 
