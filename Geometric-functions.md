@@ -28,6 +28,7 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[sub (difference)]] - *a cutout of a polygon in another polygon, where both domains match or one is void*
 - [[mul (polygon intersection)]] - the *overlap of two arrays of polygons, where both domains match or one is void*
 - [[add (union)]] - *the element-by-element union of two polygons, where both domains match or one is void*
+- [[box_connectivity]] - *domain unit with the connected polygons based on their bounding box (this should be less precise but faster than [[polygon_connectivity]])*
 
 #### Operators based on the [[boost polygon]] library (usually slower than the _bg__-variants, and can only process integer coordinates):
 - [[bp_split_polygon]] (or old syntax [[split_polygon]]) - *domain unit with all single polygons*
