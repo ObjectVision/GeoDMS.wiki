@@ -43,3 +43,6 @@ attribute<fpoint> geometry (polygon, region) := bg_union_polygon(district/ge
 ```
 
 ## see also
+- [[bp_union_polygon]], - [[bp_split_union_polygon]], - [[bp_split_polygon]]
+- [[cgal_union_polygon]], - [[cgal_split_union_polygon]], - [[cgal_split_polygon]]
+- [[geos_union_polygon]], - [[geos_split_union_polygon]], - [[geos_split_polygon]]
