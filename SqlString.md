@@ -11,6 +11,22 @@ We advice to make complex selections, for instance with substrings, within the G
 
 The SqlString property can not be used to modify data, UPDATE, SELECT INTO and DELETE statements are not allowed.
 
+<details> 
+<summary>NOTE: SQL does not like it when the FROM table name starts with a number. To circumvent this, you can double-quote it. See this example: </summary> 
+
+```
+unit<uint32> CSV
+:	StorageName     = "%DataDir%/20221207_Planniveau_bewerk_20221208.csv"
+,	StorageType     = "gdal.vect"
+,	StorageReadOnly = "true"
+,	SqlString       = "SELECT * FROM \"20221207_Planniveau_bewerk_20221208\" WHERE rdnewx <> ''"
+{
+}
+```
+</details>
+
+
+
 ## Examples
 
 ### Example 1
