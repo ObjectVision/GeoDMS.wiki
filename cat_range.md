@@ -2,13 +2,15 @@
 
 ## syntax
 
-- cat_range(*valuetype*, *startvalue*, *endvalue*)
+- cat_range(*valuetype\**, *startvalue*, *endvalue*)
+
+\* optional
 
 ## definition
 
 range(*valuetype*, *startvalue*, *endvalue*) **sets the range for a [[categorical unit]]** with [[arguments|argument]]:
 
-- *valuetype*, the [[value type]] for the configured [[unit]]
+- *valuetype*, the optional [[value type]] for the configured [[unit]]
 - *startvalue*, the lowest value of the allowed range
 - *endvalue*, the highest value of the allowed range
 
@@ -31,6 +33,14 @@ The cat_range function configures a half open range. This means the value of arg
 
 ```
 unit<uint32> Province := cat_range(uint32, 1, 13)
+{
+   attribute<.> id := id(.);
+}
+```
+
+Or shorter:
+```
+unit<uint32> Province := cat_range(1, 13)
 {
    attribute<.> id := id(.);
 }
