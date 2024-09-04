@@ -39,5 +39,5 @@ Miscellaneous [[functions|Operators and functions]] are functions not categorize
 - [[entropy]] - to be added
 - [[average_entropy]] - to be added
 
-- [[time stamp]]
+- [[Time stamp]]
 
