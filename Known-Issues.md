@@ -15,4 +15,5 @@ In case your computer runs out of (virtual) memory, the user can adapt their Win
 -   [[red items when opening a configuration]]
 -   [[WindowsSystem Error CreateFileHandleForRwView Errorcode 32...|WindowsSystem-Error-CreateFileHandleForRwView-Errorcode-32...]]
 -   [[Error in delayed loading a dll]]
+-   [[Exception Processing message, 0xc0000005 Unexpected parameters]]
 -   [[Notepad++ command line parameters not working]]
