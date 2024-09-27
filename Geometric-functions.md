@@ -59,6 +59,7 @@ _Several boost polygon functions can be combined in a single operator; for the f
 - [[bg_union_polygon]]
 - [[bg_split_union_polygon]]
 - [[bg_polygon]]
+- [[bg_polygon_connectivity]]
 
 _For examples, see [[here|Polygon processing example]]._
 
