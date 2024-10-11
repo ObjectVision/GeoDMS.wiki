@@ -7,9 +7,9 @@
 
 ## syntax
 
--   [[discrete_alloc_np]](*TypeNames*: (LUT: Uint8)->ItemName, *LandUnitDomain*, *SuitabilityMaps*: for each *TypeNames* { *LandUnitDomain*->Int32 }, *MinClaims*: for each *TypeNames* { -> UInt32 }, *MaxClaims*: for each *TypeNames* { -> UInt32 }, *Threshold*: ->Int32)
--   [[discrete_alloc_sp]](*TypeNames*: (LUT: Uint8)->ItemName, *LandUnitDomain*, *SuitabilityMaps*: for each *TypeNames* { *LandUnitDomain*->Int32 }, *Regions*: UInt16 domain, *RegionMap*: *LandUnitDomain*->*Regions*, *MinClaims*: for each *TypeNames* { *Regions* -> UInt32 }, *MaxClaims*: for each *TypeNames* { *Regions* -> UInt32 }, *Threshold*: ->Int32)
--   [[discrete_alloc]](*TypeNames*: (LUT: Uint8)->ItemName, *LandUnitDomain*, *SuitabilityMaps*: for each *TypeNames* { *LandUnitDomain*->Int32 }, *PartioningAttribute*: LUT->P, *PartioningName*: P->itemname, *AtomicRegions*: UInt16 domain with for each *PartioningName* { *AtomicRegions*->UInt8 }, *AtomicRegionMap*: *LandUnitDomain*->*AtomicRegions*, *MinClaims*: for each *TypeNames* { Domain of *PartioningAttribute* -> UInt32 }, *MaxClaims*: for each *TypeNames* { Domain of *PartioningAttribute* -> UInt32 }, *Threshold*: ->Int32)
+-   [[discrete_alloc_np|Function discrete alloc np]](*TypeNames*: (LUT: Uint8)->ItemName, *LandUnitDomain*, *SuitabilityMaps*: for each *TypeNames* { *LandUnitDomain*->Int32 }, *MinClaims*: for each *TypeNames* { -> UInt32 }, *MaxClaims*: for each *TypeNames* { -> UInt32 }, *Threshold*: ->Int32)
+-   [[discrete_alloc_sp|Function discrete alloc sp]](*TypeNames*: (LUT: Uint8)->ItemName, *LandUnitDomain*, *SuitabilityMaps*: for each *TypeNames* { *LandUnitDomain*->Int32 }, *Regions*: UInt16 domain, *RegionMap*: *LandUnitDomain*->*Regions*, *MinClaims*: for each *TypeNames* { *Regions* -> UInt32 }, *MaxClaims*: for each *TypeNames* { *Regions* -> UInt32 }, *Threshold*: ->Int32)
+-   [[discrete_alloc|Function discrete alloc]](*TypeNames*: (LUT: Uint8)->ItemName, *LandUnitDomain*, *SuitabilityMaps*: for each *TypeNames* { *LandUnitDomain*->Int32 }, *PartioningAttribute*: LUT->P, *PartioningName*: P->itemname, *AtomicRegions*: UInt16 domain with for each *PartioningName* { *AtomicRegions*->UInt8 }, *AtomicRegionMap*: *LandUnitDomain*->*AtomicRegions*, *MinClaims*: for each *TypeNames* { Domain of *PartioningAttribute* -> UInt32 }, *MaxClaims*: for each *TypeNames* { Domain of *PartioningAttribute* -> UInt32 }, *Threshold*: ->Int32)
 
 -   [[discrete_alloc_np_16]]()
 -   [[discrete_alloc_sp_16]]()
