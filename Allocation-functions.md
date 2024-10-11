@@ -13,7 +13,8 @@
   - *MinClaims*: for each *TypeNames* { -> UInt32 }, 
   - *MaxClaims*: for each *TypeNames* { -> UInt32 }, 
   - *Threshold*: ->Int32)
--   [[discrete_alloc_sp|Function discrete alloc sp]](
+
+- [[discrete_alloc_sp|Function discrete alloc sp]](
   - *TypeNames*: (LUT: Uint8)->ItemName, *LandUnitDomain*, 
   - **SuitabilityMaps*: for each *TypeNames* { *LandUnitDomain*->Int32 }, 
   - **Regions*: UInt16 domain, 
@@ -22,7 +23,7 @@
   - **MaxClaims*: for each *TypeNames* { *Regions* -> UInt32 }, 
   - **Threshold*: ->Int32)
 
--   [[discrete_alloc|Function discrete alloc]](
+- [[discrete_alloc|Function discrete alloc]](
   - **TypeNames*: (LUT: Uint8)->ItemName, 
   - **LandUnitDomain*, 
   - **SuitabilityMaps*: for each *TypeNames* { *LandUnitDomain*->Int32 }, 
