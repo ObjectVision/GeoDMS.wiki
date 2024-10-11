@@ -8,7 +8,7 @@
 
 The discrete_alloc function is used to let the GeoDms to [[discrete allocation]].
 
-| #  | argument          | description                                                                                    | unit type | value type   | 
+| #  | argument          | description                                                                                    | type | value type   | 
 |----|-------------------|------------------------------------------------------------------------------------------------|-----------|--------------|
 | 1  | TypeNames         | This attribute contains the land-use type names.                                               | attribute | string       |
 | 2  | LandUnitDomain    | This domain unit defines the set of land units. It can be of any value type but usually defines a grid domain. | unit      | uint32       |
