@@ -7,21 +7,21 @@
 
 ## syntax
 
--   discrete_alloc(*TypeNames*, *LandUnitDomain*, *SuitabilityMaps*, *PartioningAttribute*, *PartioningName*, *AtomicRegions*, *AtomicRegionMap*, *MinClaims*, *MaxClaims*, *Threshold*, *FeasibleSolution*)
--   discrete_alloc_sp()
--   discrete_alloc_np()
+-   [[discrete_alloc_np]](*TypeNames*: (LUT: Uint8)->ItemName, *LandUnitDomain*, *SuitabilityMaps*: for each *TypeNames* { *LandUnitDomain*->Int32 }, *MinClaims*: for each *TypeNames* { -> UInt32 }, *MaxClaims*: for each *TypeNames* { -> UInt32 }, *Threshold*: ->Int32)
+-   [[discrete_alloc_sp]](*TypeNames*: (LUT: Uint8)->ItemName, *LandUnitDomain*, *SuitabilityMaps*: for each *TypeNames* { *LandUnitDomain*->Int32 }, *Regions*: UInt16 domain, *RegionMap*: *LandUnitDomain*->*Regions*, *MinClaims*: for each *TypeNames* { *Regions* -> UInt32 }, *MaxClaims*: for each *TypeNames* { *Regions* -> UInt32 }, *Threshold*: ->Int32)
+-   [[discrete_alloc]](*TypeNames*: (LUT: Uint8)->ItemName, *LandUnitDomain*, *SuitabilityMaps*: for each *TypeNames* { *LandUnitDomain*->Int32 }, *PartioningAttribute*: LUT->P, *PartioningName*: P->itemname, *AtomicRegions*: UInt16 domain with for each *PartioningName* { *AtomicRegions*->UInt8 }, *AtomicRegionMap*: *LandUnitDomain*->*AtomicRegions*, *MinClaims*: for each *TypeNames* { Domain of *PartioningAttribute* -> UInt32 }, *MaxClaims*: for each *TypeNames* { Domain of *PartioningAttribute* -> UInt32 }, *Threshold*: ->Int32)
 
--   discrete_alloc_e6(*TypeNames*, *LandUnitDomain*, *SuitabilityMaps*, *PartioningAttribute*, *PartioningName*, *AtomicRegions*, *AtomicRegionMap*, *MinClaims*, *MaxClaims*, *Threshold*, *FeasibleSolution*)
--   discrete_alloc_sp_e6()
--   discrete_alloc_np_e6()
+-   [[discrete_alloc_np_16]]()
+-   [[discrete_alloc_sp_16]]()
+-   [[discrete_alloc_16]](*TypeNames*: (LUT: Uint16)->ItemName, *LandUnitDomain*, *SuitabilityMaps*: for each *TypeNames* { *LandUnitDomain*->Int32 }, *PartioningAttribute*: LUT->P, *PartioningName*: P->itemname, *AtomicRegions*: UInt16 domain with for each *PartioningName* { *AtomicRegions*->UInt8 }, *AtomicRegionMap*: *LandUnitDomain*->*AtomicRegions*, *MinClaims*: for each *TypeNames* { Domain of *PartioningAttribute* -> UInt32 }, *MaxClaims*: for each *TypeNames* { Domain of *PartioningAttribute* -> UInt32 }, *Threshold*: ->Int32)
 
 -   greedy_alloc()
 -   greedy_alloc_sp()
 -   greedy_alloc_np()
 
--   greedy_alloc_e6()
--   greedy_alloc_sp_e6()
--   greedy_alloc_np_e6()
+-   greedy_alloc_16()
+-   greedy_alloc_sp_16()
+-   greedy_alloc_np_16()
 
 ## definition
 
