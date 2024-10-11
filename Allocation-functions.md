@@ -8,6 +8,20 @@
 ## syntax
 
 -   discrete_alloc(*TypeNames*, *LandUnitDomain*, *SuitabilityMaps*, *PartioningAttribute*, *PartioningName*, *AtomicRegions*, *AtomicRegionMap*, *MinClaims*, *MaxClaims*, *Threshold*, *FeasibleSolution*)
+-   discrete_alloc_sp()
+-   discrete_alloc_np()
+
+-   discrete_alloc_e6(*TypeNames*, *LandUnitDomain*, *SuitabilityMaps*, *PartioningAttribute*, *PartioningName*, *AtomicRegions*, *AtomicRegionMap*, *MinClaims*, *MaxClaims*, *Threshold*, *FeasibleSolution*)
+-   discrete_alloc_sp_e6()
+-   discrete_alloc_np_e6()
+
+-   greedy_alloc()
+-   greedy_alloc_sp()
+-   greedy_alloc_np()
+
+-   greedy_alloc_e6()
+-   greedy_alloc_sp_e6()
+-   greedy_alloc_np_e6()
 
 ## definition
 
