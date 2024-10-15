@@ -3,4 +3,11 @@ This function allows for the specification of a partitioning for which the minim
 
 
 It arguments are:
+- *TypeNames*: (LUT: Uint8)->ItemName, *LandUnitDomain*, 
+- **SuitabilityMaps*: for each *TypeNames* { *LandUnitDomain*->Int32 }, 
+- **Regions*: UInt16 domain, 
+- **RegionMap*: *LandUnitDomain*->*Regions*, 
+- **MinClaims*: for each *TypeNames* { *Regions* -> UInt32 }, 
+- **MaxClaims*: for each *TypeNames* { *Regions* -> UInt32 }, 
+- **Threshold*: ->Int32)
 
