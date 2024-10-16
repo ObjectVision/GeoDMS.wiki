@@ -22,5 +22,6 @@ as proxy.
 
 # more Links
 
--<http://www.pbl.nl/publicaties/2000/Iteratief_Proportioneel_Fitten__Methodiek_en_toepassing_voor_de_woonruimteverdeling_in_Geografische_Informatiesystemen_voor_de_Vijfde_Nota_Ruimtelijke_Ordening> IPF\] RIVM/PBL paper (in Dutch)
+- [IPF RIVM/PBL paper](http://www.pbl.nl/publicaties/2000/Iteratief_Proportioneel_Fitten__Methodiek_en_toepassing_voor_de_woonruimteverdeling_in_Geografische_Informatiesystemen_voor_de_Vijfde_Nota_Ruimtelijke_Ordening) (in Dutch)
 - [LAND USE SCANNER: An integrated GIS based model for long term projections of land use in urban and rural areas, Maarten Hilferink and Piet    Rietveld](http://www.springerlink.com/content/25ejd7vyu6vbbcej/) Article on SpringerLink describing the Continuous Allocation in the Land Use Scanner
+- [video on the number type of exact solutions](https://www.youtube.com/watch?v=-uIwboK4nwE)
