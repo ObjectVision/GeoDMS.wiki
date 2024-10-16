@@ -16,7 +16,7 @@ This operator returns the value of the *n*th element of ranked attribute *a*, wh
 
 ## applies to
 
-- attribute *a* with numeric (uint2, uint4, uint8, uint32 or bool [[value type]])
+- attribute *a* with numeric (uint2, uint4, uint8, uint32, float32, or bool [[value type]])
 - attribute *n* with uint32 value type
 - *relation* with [[value type]] of the group CanBeDomainUnit
 
