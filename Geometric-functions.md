@@ -16,8 +16,8 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 
 ## polygon
 
-- [[area]] - *calculates the surface of each polygon*
-- [[centroid]] 
+- [[area]] - *calculates the surface area of each polygon*
+- [[centroid]] - *center of mass of each polygon*
 - [[centroid_or_mid]] - *the centroid if it is located within a polygon or else a mid-point of a polygon.*
 - [[poly2grid]] - *a grid representation of polygons*
 - [[poly2grid_untiled]] - *a grid representation of polygons*
@@ -26,7 +26,7 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[lower_bound]] - *the lowest X and Y values of the points in each polygon*
 - [[upper_bound]] - *the highest X and Y values of the points in each polygon*
 - [[center_bound]] - *the center X and Y values of the points in each polygon*
-- [[points2polygon]]
+- [[points2polygon]] - *functions to create polygons from sequences of points*
 - [[sub (difference)]] - *a cutout of a polygon in another polygon, where both domains match or one is void*
 - [[mul (polygon intersection)]] - the *overlap of two arrays of polygons, where both domains match or one is void*
 - [[add (union)]] - *the element-by-element union of two polygons, where both domains match or one is void*
