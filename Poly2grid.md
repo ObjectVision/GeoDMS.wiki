@@ -61,3 +61,5 @@ attribute<source/district> DistrictGrid (gridunit/gridcel_10m) :=
 
 - example [[Polygon to grid]]
 - [[poly2grid_untiled]]
+- [[poly2allgrids]]
+- [[poly2allgrids_uint64]]
