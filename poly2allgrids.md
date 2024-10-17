@@ -1,5 +1,3 @@
-# Syntax
-
 ```
 poly2allgrids(poly: polyDomain->*points, rasterDomain)
 ```
