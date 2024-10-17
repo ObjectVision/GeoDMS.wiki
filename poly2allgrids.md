@@ -13,7 +13,7 @@ unit<uint32> _ {
 }
 ```
 # Conditions
-- `poly `must have value composition `polygon`, aka `poly`, or `arc`.
+- `poly `must have value composition `polygon`, aka `poly`, or `arc`, i,e. must contain sequences of points.
 - The `rasterDomain `must be related to the same geographic projection as the values unit of `poly`.
 - This function will fail if the number of raster-cells in polygons is larger than 2^32-2. If you are uncertain that this will not be the case, use [[poly2allgrids_uint64]]
 
