@@ -6,41 +6,11 @@ Clone GeoDMS from the [Github repository](https://github.com/ObjectVision/GeoDMS
 
 ## setting up external dependencies
 
-###### **vcpkg: openssl, gdal and boost**
+###### **vcpkg: boost, cgal, gdal,  geos, openssl and pybind11**
 
-Dependencies are easily installed using the [open-source package manager vcpkg](https://vcpkg.io/en/index.html). Open a Developer Command Prompt, cd to the desired location for vcpkg and use the following commands to install and integrate vcpkg into Microsoft Visual Studio (2022):
+Dependencies can be installed using the [open-source package manager vcpkg](https://vcpkg.io/en/index.html). For Visual Studio 2022 and newer vcpkg can be installed using Visual Studio Installer, which installs vcpkg in `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg`. Geodms makes use of manifest mode, using `vcpkg.json` in the root directory of the repo. When compiling geodms using the next steps `vcpkg.exe` should be used as package manager for missing dependencies.
 
-```
-git clone https://github.com/Microsoft/vcpkg
-cd vcpkg
-call bootstrap-vcpkg.bat
-vcpkg integrate install
-```
-
-The last command is optional, but recommended for user-wide integration.
-TODO: add vcpkg paths
-
-Now vcpkg is installed the following three commands will install necessary GeoDMS dependencies: openssl (https requests for wms background layers), gdal and boost.
-
-In case multiple Microsoft Visual Studio versions are installed, you can open a Developer Command Prompt from the Microsoft Visual Studio (2022)
-menu in Tools > Command line > Developer Command Prompt to ensure vcpkg is hooked to the right environment, and, assuming you build for x64:
-
-```
-set VCPKG_DEFAULT_TRIPLET=x64-windows
-```
-
-```
-vcpkg install boost openssl sqlite3[rtree] gdal ms-gsl --triplet x64-windows
-```
-
-The vcpkg triplet you use may vary depending on the platform specifics.
-
-Make sure to restart Microsoft Visual Studio (2022) for changes to take effect. To update further down the line use git pull from within the
-vcpkg folder and ./vcpkg update or ./vcpkg upgrade. 
-
-Known issues:
--   Error: Building package atlmfc:x64-windows failed with: BUILD_FAILED -> Solution: <https://github.com/microsoft/vcpkg/issues/4257>
--   geodms function **from_utf** results in incorrect conversion when boost-locale has icu backend, make sure `vcpkg list icu` returns empty. 
+In case of missing dependencies it may be so that `vcpkg` is not properly integrated on the system. Open a commandprompt in the install location of `vcpkg` and issue the command: `vcpkg.exe integrate install`. This should now make `vcpkg` available and dependencies should begin to download when starting compilation.
 
 #### Intel IPP
 
