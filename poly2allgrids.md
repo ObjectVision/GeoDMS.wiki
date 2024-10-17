@@ -12,7 +12,7 @@ unit<uint32> _ {
 ```
 # Description
 
-This function results in a cross-table having for each polygon all raster-centres that are inside that polygon, allowing for raster-centres to be found in multiple (overlapping) polygons, unlike the result of [[poly2grid]], which only represents one polygon per raster-centre.
+This function results in a cross-table having for each polygon all raster-cell-centres that are inside that polygon, allowing for raster-cell-centres to be found in multiple (overlapping) polygons, unlike the result of [[poly2grid]], which can only represent one polygon per raster-cell-centre.
 
 Note that the attribute `polygon_rel` is only created when polyDomain is non-void.
 
