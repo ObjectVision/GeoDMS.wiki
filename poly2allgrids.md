@@ -16,4 +16,4 @@ Note that the attribute `polygon_rel` is only created when polyDomain is non-voi
 
 # See also 
 - [#295](https://github.com/ObjectVision/GeoDMS/issues/295)
-- [[poly2allgrids]]
+- [[poly2allgrids_uint64]]
