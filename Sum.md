@@ -4,7 +4,7 @@
 
 - sum(*a*)
 - sum(*a*, *relation*)
-- sum_x(a) or sum_x(a, relation) where x in {(|u)int(8|16|32|64), float64, (i|u|d)point }
+- `sum_x(a)` or `sum_x(a, relation)` where x in {`(|u)int(8|16|32|64)`, `float64`, `(i|u|d)point` }
 
 ## definition
 
