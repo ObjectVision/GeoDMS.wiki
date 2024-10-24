@@ -84,6 +84,8 @@ _For examples, see [[here|Polygon processing example]]._
 - [[mls_length]]
 - [[split_multi_linestring]]
 - [[arc2segm]] *- divides an arc/polygon data item into [[segments|segment]]*
+- [[arc2segm_uint64]] *- a variant of the arc2segm function resulting in uint64 data items*
+
 - [[bg_simplify_linestring]] - *simplifies the geometry of an arc*
 - [[bg_buffer_linestring]] - *creates a buffer polygon for each arc*
 - [[bg_buffer_multi_point]]- *creates a buffer polygon for each coordinate of the arc/polygon*
