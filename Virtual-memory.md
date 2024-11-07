@@ -1,5 +1,4 @@
-Virtual memory in the Windows OS can be defined as the amount of physical RAM plus space allocated on hard drives to which memory in physical RAM can be temporarily moved to, sometimes known as swapfile, in order to avoid running out of memory. This can be very useful if you are for instance running a model 
-that encompasses the the whole world. 
+Virtual memory in the Windows OS can be defined as the amount of physical RAM plus space allocated on hard drives to which memory in physical RAM can be temporarily moved, sometimes known as pagefile (a.k.a. swapfile, or memory mapped file), in order to avoid running out of memory. This can be very useful if you are running a model that processes large data sets.
 
 The virtual memory on Windows OS can be expanded in Windows 10 or 11 as follows:
 - go to the Windows taskbar search area, type SystemPropertiesAdvanced.exe and click the executable.
