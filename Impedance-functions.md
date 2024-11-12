@@ -2,7 +2,7 @@
 
 There are four impedance functions:
 
-- **impedance_table(...)**: when all given startPoints have to be considered as a **single** origin zone, resulting in:
+- **[[impedance_table(...)]]**: when all given startPoints have to be considered as a **single** origin zone, resulting in:
     - an `attribute` DstZone->Impedance with the lowest route Impedance per destination zone.
     - optional attributes as sub-items depending on the used options.
     - so the result is a table with for each origin the impedance to the nearest destination.
