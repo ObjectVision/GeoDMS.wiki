@@ -9,7 +9,7 @@ There are four impedance functions:
 - **impedance_matrix(...)** when startPoints can relate to **multiple** origin zones, resulting in
     - a `unit<uint32>` reflecting the set of all or all found od-pairs
     - optional attributes as sub-items depending on the used options.
-- **impedance_matrix_od64(...)**, similar to **impedance_matrix_od(...)**, but resulting in a `unit<uint64>` in order to accommodate more than $2^{32} − 2$ od-pairs.
+- **impedance_matrix_od64(...)**, similar to **impedance_matrix(...)**, but resulting in a `unit<uint64>` in order to accommodate more than $2^{32} − 2$ od-pairs.
 - [[griddist]] using an implied network between neighbouring raster cell centers to do something similar to **impedance_table(...)** with less effort.
 
 All these operations require at least the following four arguments:
