@@ -1,10 +1,10 @@
-Another simple version of the https://github.com/ObjectVision/GeoDMS/wiki/Allocation-functions 
-This function allows for the specification of a partitioning for which the minimum and maximum claims are specified.
+Another simple version of the [[allocation functions ]].
+This function specifies a single partitioning for defining minimum and maximum claims.
 
 _sp = single partitioning_
 
 
-It arguments are:
+Its arguments are:
 - *TypeNames*: (LUT: Uint8)->ItemName, *LandUnitDomain*, 
 - **SuitabilityMaps*: for each *TypeNames* { *LandUnitDomain*->Int32 }, 
 - **Regions*: UInt16 domain, 
