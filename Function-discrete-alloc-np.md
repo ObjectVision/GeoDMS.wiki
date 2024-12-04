@@ -1,4 +1,4 @@
-This function is the simplest version of the https://github.com/ObjectVision/GeoDMS/wiki/Allocation-functions
+This function is the simplest version of the [[allocation functions]].
 
 _np = no partitioning_
 
