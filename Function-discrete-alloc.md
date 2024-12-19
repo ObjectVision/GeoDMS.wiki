@@ -1,4 +1,4 @@
-
+[[Allocation-functions]]
 
 ## syntax
 
