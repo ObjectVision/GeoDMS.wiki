@@ -1,5 +1,6 @@
 Note: This is a Final draft document and for discussion purposes. Stated
-proposals and guidelines are not binding to the SAWEC team nor PBL.
+proposals and guidelines are not binding to the SAWEC team nor PBL/TNO.
+Context: Technische aanbevelingen m.b.t.ontwikkeling SAWEC 2.0 d.d. 15-04-2021.
 
 ### ICT context
 
