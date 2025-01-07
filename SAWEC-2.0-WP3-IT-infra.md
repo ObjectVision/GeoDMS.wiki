@@ -1,10 +1,10 @@
 Note: This is a Final draft document and for discussion purposes. Stated
 proposals and guidelines are not binding to the SAWEC team nor PBL/TNO.
-Context: Technische aanbevelingen m.b.t.ontwikkeling SAWEC 2.0 d.d. 15-04-2021.
+Context: Technische aanbevelingen m.b.t.ontwikkeling SAWEC 2.0 d.d. 06-04-2021.
 
-### ICT context
+# ICT context
 
-#### Rekencontext
+## Rekencontext
 
 -   7 tot 9 miljoen woningen obv BAG verblijfsobjecten met wonen als
     gebruiksdoel, met een jaarlijkse mutatie obv met Ruimtescanner
@@ -31,7 +31,7 @@ SAWEC 2.0 moet:
     met geschaalde budgetten en ambities binnen 2 uur door kunnen
     rekenen
 
-#### Architectuurcontext
+## Architectuurcontext
 
 -   zie documentatie NEV-Rekensysteem
     -   aan te roepen vanuit een batch file
@@ -46,9 +46,9 @@ SAWEC 2.0 moet:
 -   stand alone, of op 1 Azure machine
 -   schaalbaar naar rekenen met k machines op Azure.
 
-### Uitwerking rekenstructuur
+# Uitwerking rekenstructuur
 
-#### Belangrijkste Entiteiten (tabellen) en Attributen
+## Belangrijkste Entiteiten (tabellen) en Attributen
 
 zie ook document 20210222_Woningdataflow.pdf
 
@@ -137,7 +137,7 @@ Overige brondata
 -   (dynamische) klimaatkaarten
 -   ingroeikaarten warmtenetten.
 
-#### In tabelvorm of rekenregels uit te werken:
+## In tabelvorm of rekenregels uit te werken:
 
 -   functionele vraag:
     -   hoe wordt die berekend voor verschillende bouwdeel kwaliteiten?
@@ -186,7 +186,7 @@ Overige brondata
     door activeringscriteria en toepasbaarheid van gerelateerde
     woninginvesteringen.
 
-#### Onzekerheid attribuutwaarden
+## Onzekerheid attribuutwaarden
 
 Binnen de context van 1 run worden alle waarden van attributen (van
 woningen en opties voor woningen) als vast per tijdstap verondersteld en
@@ -221,7 +221,7 @@ verdelingsvraagstukken onderbelicht wanneer in een buurt met 50%
 huur/koop en 50% laag/hoog inkomen deze attribuutwaarden onafhankelijk
 worden gesampled.
 
-#### Gebruik en bediening, use cases
+## Gebruik en bediening, use cases
 
 SAWEC dient allereerst gebruikt te kunnen worden om met extern
 ingestelde parameters een tijdreeks door te rekenen en resultaten in
@@ -262,7 +262,7 @@ Aanvullend zal SAWEC gebruikt worden tbv
         indicatoren een tijdreeks tabel gevormd moet worden tbv
         gemakkelijkere verwerking tot tijdreeks grafieken,.
 
-#### Invoer en parameterisatie
+## Invoer en parameterisatie
 
 invoer data bestanden, waaronder parameter files in .csv format
 omvatten:
@@ -298,7 +298,7 @@ Dit dient in het Functioneel Ontwerp of elders verder uitgewerkt te
 worden met een technische beschrijving van de belangrijkste te lezen
 .csv bestanden. met opslaglocatie, filenaam, formaat, en attribuut namen
 
-#### Uitvoer
+## Uitvoer
 
 Extensieve statistieken van de gesimuleerde woning-samples met ten
 minste functionele vraag per gebruiksdoel en metervraag per
@@ -309,7 +309,7 @@ Dit dient in het Functioneel Ontwerp of elders verder uitgewerkt te
 worden met een technische beschrijving van de belangrijkste resulterende
 .csv bestanden. met opslaglocatie, filenaam, formaat, en attribuut namen
 
-#### KEV interactie
+## KEV interactie
 
 -   Mbv de GUI van het NEV-RekenSysteem kan worden gekozen voor welk
     project, scenario, en model.run jaren gerekend moet worden. Mbv
@@ -336,7 +336,7 @@ worden met een technische beschrijving van de belangrijkste resulterende
 Dit dient in het Functioneel Ontwerp of elders verder uitgewerkt te
 worden.
 
-### Performance en geheugenbeheer
+# Performance en geheugenbeheer
 
 Hierbij een overzicht van technieken en methoden om aan de gestelde
 rekentijden te kunnen gaan voldoen.
@@ -344,9 +344,9 @@ rekentijden te kunnen gaan voldoen.
 Allereerst een beschrijving van de huidige architectuur, technieken en
 mogelijkheden om snel te rekenen en vervolgens mogelijke verbeterpunten.
 
-#### Huidige GeoDMS technieken tbv het snel toepassen van rekenmodellen.
+## Huidige GeoDMS technieken tbv het snel toepassen van rekenmodellen.
 
-##### Rekenen met arrays
+### Rekenen met arrays
 
 Het datamodel van de GeoDMS bestaat uit
 
@@ -401,7 +401,7 @@ wanneer een rekentaak gereed komt, wordt dit opnieuw geëvalueerd. Een
 data-value wordt bewaard totdat het laatste gebruik in een rekentaak
 geëindigd is.
 
-##### Data segmentatie
+### Data segmentatie
 
 Teneinde grote datasets beter behapbaar en in meerdere threads
 bewerkbaar te maken, kan de value-range van een entiteit gesegmenteerd
@@ -421,9 +421,9 @@ Zie ook:
 -   Rust programming language concepts
     <https://en.wikipedia.org/wiki/Rust_(programming_language)>
 
-#### Verbeteropties
+## Verbeteropties
 
-##### Virtuele data segmenten en pipelining
+### Virtuele data segmenten en pipelining
 
 De huidige GeoDMS strategie van eenmalig berekenen en tot laatste
 gebruik bewaren van data-values is niet optimaal voor eenvoudig te
@@ -443,7 +443,7 @@ aanvraag kunnen (her)berekenen, waarbij de gebruikende operatie (die nu
 een tile-read lock houdt) een shared owner is van het data-value
 segment.
 
-##### Slimmere herschrijving van rekenregels.
+### Slimmere herschrijving van rekenregels.
 
 Voordat rekenregels toegepast worden, vindt eerst toepassing van
 herschrijfregels plaats, waarmee o.a. sommige reken-operaties in termen
@@ -464,7 +464,7 @@ worden en constant is per categorie van woningen, kan voorkomen dat voor
 een concrete subset van woningen en woningOpties voor ieder woning
 dezelfde berekening gemaakt wordt.
 
-##### Parallellisatie en sampling
+### Parallellisatie en sampling
 
 Met parallellisatie wordt hier bedoeld: het over meerdere Azure Windows
 10 machines verdelen van rekentaken teneinde sneller rekenresultaten te
@@ -485,7 +485,7 @@ de keuzes wenselijk. Dit speelt met name bij:
     investeringsbeslissingen bij een eventueel resterend quotum van de
     woningen een maatregel wordt toegepast.
 
-##### Distributie van gescheiden rekentaken
+### Distributie van gescheiden rekentaken
 
 Wanneer SAWEC met een reeks van verschillende scenario-instellingen
 gedraaid moet worden, zoals bij een gevoeligheidsanalyse, is
@@ -495,7 +495,7 @@ Een gemeenschappelijke lijst van taken en het gedistribueerde oppakken
 van die taken en wegschrijven van resultaten in een gedeelde folder tbv
 postprocessing volstaat.
 
-##### Random distributie van rekenwerk met restricties
+### Random distributie van rekenwerk met restricties
 
 Woning overstijgende subsidieregelingen en ambities kunnen beschouwd
 worden als een op de uitkomsten van toepassing zijnde restrictie met een
@@ -519,7 +519,7 @@ SQRT(m/k) = SQRT(m\*k) woningen. Het wordt aanvaardbaar geacht om deze
 afwijkingen te negeren en regelingen pro rato gedistribueerd toe te
 passen.
 
-##### Dedicated distribution:
+### Dedicated distribution:
 
 Functionele afwegingen:
 
@@ -528,7 +528,7 @@ Functionele afwegingen:
 
 key words: random sampling, task picking
 
-#### Berekeningen specifiek voor geactiveerde woningen
+### Berekeningen specifiek voor geactiveerde woningen
 
 Afwegingen voor een beperkte subset van alle woningen leiden tot status
 updates van kenmerken van die woningen. Een snelle operatie die woning
@@ -556,11 +556,10 @@ is van de rekenuitkomsten van andere woningen.
     workstation, dus wanneer k=1.
 -   een synchronisatie functie zal moeten worden toegevoegd dat een
     proces laat wachten op de gereedkoming van k resultaten (files in
-    een gedeelde netwerk-folder), waarna gedistributeerde berekening
+    een gedeelde netwerk-folder), waarna gedistribueerde berekening
     zich voort zet, bijvoorbeeld met een volgend jaar of iteratie
--
 
-##### Structured Dataflows
+### Structured Dataflows
 
 Verwerking van huidige dataflow kan leiden tot veel items igv loop
 unrolling en lang vasthouden van grote tussenresultaten tbv gebruik in
@@ -603,12 +602,12 @@ Zie ook:
     Modern C++ - Tsung-Wei Huang
     <https://www.youtube.com/watch?v=MX15huP5DsM&t=2050s>
 
-#### Horizontaal en verticaal schalen.
+## Horizontaal en verticaal schalen.
 
 [thumb\|horizontal vertical
 architecture\|alt=\|600x600px\|none](File:Screenshot_2021-02-17_14.26.25.png "wikilink")
 
-##### Verticaal schalen: rekenproces verdelen over meer cores en RAM op 1 computer.
+### Verticaal schalen: rekenproces verdelen over meer cores en RAM op 1 computer.
 
 Plafond wordt bepaald door:
 
@@ -620,7 +619,7 @@ Bij het huidig aanbod op Azure lijken de rekenkosten bij horizontaal
 schalen lineair op te lopen tot aan 256 Cores in stappen van \[8 cores +
 16 GB \].
 
-##### Horizontaal schalen: rekenproces verdelen over meerdere deelprocessen zodat verdeling over meerdere computers mogelijk wordt,
+### Horizontaal schalen: rekenproces verdelen over meerdere deelprocessen zodat verdeling over meerdere computers mogelijk wordt,
 
 vereist onafhankelijkheid of tenminste beperkte afhankelijkheid van de
 deelprocessen
@@ -634,7 +633,7 @@ Plafond wordt bepaald door:
 -   zinvolle grootte van een woning partities
 -   of aantal runs
 
-##### Kosten
+### Kosten
 
 kosten azure \[128/256 Cores + 64 GB\] ram x 1 uur versus 16/32 x \[8
 cores + 16 GB \] x 2 uur zijn min of meer gelijk.
@@ -642,7 +641,7 @@ cores + 16 GB \] x 2 uur zijn min of meer gelijk.
 Zolang een proces met verticaal schalen kan worden versneld, lijkt dit
 eenvoudiger en effectiever.
 
-#### inschatting performance en performance verbeteringen
+## inschatting performance en performance verbeteringen
 
 De uiteindelijke rekentijd hangt van veel factoren af en het is lastig
 daar vooraf harde garanties voor te kunnen geven. Wel kan op basis van
@@ -674,7 +673,7 @@ Uitgangspunten:
 -   conclusie: 8 uur \* 100 / 10 / 4 = 20 uur op 1 machine, 1 uur op
     ongeveer 32 machines en 12 minuten op ongeveer 256 machines.
 
-## Conclusie
+# Conclusie
 
 Gestelde rekendoelen zijn haalbaar.
 
