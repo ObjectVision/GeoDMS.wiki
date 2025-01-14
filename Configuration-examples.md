@@ -25,7 +25,7 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 |:-|:-|:-|
 | [[Geographic grid domain]]|[[Potential with kernel]]|[[Point 2 Grid]] |
 |[[Grid 2 Point]] |[[Explicit Tiling]] | [[Rotate Scale Shear a grid]]|
-|[[Grid 2 polygon\|Grid 2 polygon example]] | | |
+|[[Grid 2 polygon\|Grid 2 polygon example]] | [[Focal statistics]] | |
 
 
 | **Data sources** | |
