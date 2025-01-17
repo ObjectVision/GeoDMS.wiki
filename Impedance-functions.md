@@ -36,3 +36,4 @@ Note that Impedance functions can run different OrgZones in parallel, up to the 
 - [[Impedance additional]]
 - [[Impedance future]]
 - [[Impedance links]]
+- [[Impedance examples|Dijkstra-examples]]
