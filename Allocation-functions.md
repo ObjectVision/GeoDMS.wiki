@@ -50,13 +50,13 @@
   - **MaxClaims*: for each *TypeNames* { Domain of *PartioningAttribute* -> UInt32 }, 
   - **Threshold*: ->Int32)
 
--   [[greedy_alloc_np]]()
--   [[greedy_alloc_sp]]()
--   [[greedy_alloc]]()
+-   [[greedy_alloc_np]]
+-   [[greedy_alloc_sp]]
+-   [[greedy_alloc]]
 
--   [[greedy_alloc_np_16]]()
--   [[greedy_alloc_sp_16]]()
--   [[greedy_alloc_16]]()
+-   [[greedy_alloc_np_16]]
+-   [[greedy_alloc_sp_16]]
+-   [[greedy_alloc_16]]
 
 ## definition
 
