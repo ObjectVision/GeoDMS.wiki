@@ -8,19 +8,23 @@ Clone GeoDMS from the [Github repository](https://github.com/ObjectVision/GeoDMS
 
 ###### **vcpkg: boost, cgal, gdal,  geos, OpenSSL and pybind11**
 
-Dependencies can be installed using the [open-source package manager vcpkg](https://vcpkg.io/en/index.html). For Visual Studio 2022 and newer vcpkg can be installed using Visual Studio Installer, which installs vcpkg in `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg`. Geodms makes use of manifest mode, using `vcpkg.json` in the root directory of the repo. When compiling geodms using the next steps `vcpkg.exe` should be used as package manager for missing dependencies.
+Dependencies can be installed using the [open-source package manager vcpkg](https://vcpkg.io/en/index.html). For Visual Studio 2022 and newer, vcpkg can be installed using Visual Studio Installer, which installs vcpkg in `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg`. Geodms makes use of manifest mode, using `vcpkg.json` in the root directory of the repo. When compiling GeoDMS using the following steps, `vcpkg.exe` should be used as a package manager for missing dependencies.
 
-In case of missing dependencies it may be so that `vcpkg` is not properly integrated on the system. Open a commandprompt in the install location of `vcpkg` and issue the command: `vcpkg.exe integrate install`. This should now make `vcpkg` available and dependencies should begin to download when starting compilation.
+In case of missing dependencies, it may be so that `vcpkg` is not properly integrated into the system. Open a command-prompt in the install location of `vcpkg` and issue the command: `vcpkg.exe integrate install`. This should now make `vcpkg` available, and dependencies should begin to download when starting compilation.
 
 #### Intel IPP
 
-Download the Intel® oneAPI Base Toolkit [here](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html).
-From setup select the latest Integrated Performance Primitives (IPP) library. Open the Microsoft Visual Studio (2022) project file located in
-/geo/dll/GeoDLL.vcxproj and set the IPP paths on lines 49, 55 and 59.
+- Download the Intel® oneAPI Base Toolkit [here](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html).
+- During the setup, manually choose which component to install. Here, only select the Integrated Performance Primitives (IPP) library. 
+- Open the Microsoft Visual Studio (2022) project file located in `/geo/dll/GeoDLL.vcxproj` and set the IPP paths on lines 49, 55 and 59.
 
 #### GeoDMSGui
 
-Download and install latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt, version 6.6.x, using the Qt installer. Make sure to install MSVC compiler support and QtWebEngine component. In Visual Studio (2022) install the Qt VS Tools extension. Then make sure to add the installed Qt version using Qt VS Tools>>Qt Versions, via the folder browser navigate to qmake.exe: ie C:\Qt\6.6.2\msvc2019_64\bin\qmake.exe. Also for the project properties make sure Qt version is set to the installed version:
+- Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt, version 6.6.x, using the Qt installer. Make sure to install MSVC compiler support and QtWebEngine component. 
+- In Visual Studio (2022), install the Qt VS Tools extension. 
+- Then make sure to add the installed Qt version using Qt VS Tools>>Qt Versions
+- Via the folder browser, navigate to qmake.exe: ie 'C:\Qt\6.6.2\msvc2019_64\bin\qmake.exe'. 
+- Also, for the project properties, make sure the Qt version is set to the installed version:
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/257e5aaf-9d30-4c28-8a3f-07fae0f25be4)
 
 
