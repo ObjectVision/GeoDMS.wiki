@@ -7,7 +7,7 @@ Clone GeoDMS from the [Github repository](https://github.com/ObjectVision/GeoDMS
 ## setting up external dependencies
 
 
-###### **vcpkg: boost, cgal, gdal,  geos, OpenSSL and pybind11**
+#### **vcpkg: boost, cgal, gdal,  geos, OpenSSL and pybind11**
 
 Dependencies can be installed using the [open-source package manager vcpkg](https://vcpkg.io/en/index.html). However, for Visual Studio 2022 and newer, vcpkg can be installed using Visual Studio Installer, which installs vcpkg in `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg`. GeoDMS makes use of manifest mode, using `vcpkg.json` in the root directory of the repository. When compiling GeoDMS using the steps on this page, `vcpkg.exe` should be used as a package manager for missing dependencies. To ensure that Visual Studio 'knows' where to get these missing dependencies, vcpkg has to be properly integrated into the system. In order to do this:
 - Open a command-prompt in the install location of vcpkg, e.g. `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg` and issue the command: `vcpkg.exe integrate install`. This should now make vcpkg available, and dependencies should begin to download when you start compiling.
