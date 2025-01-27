@@ -11,6 +11,9 @@ Clone GeoDMS from the [Github repository](https://github.com/ObjectVision/GeoDMS
 
 <mark style="background-color: yellow">Dependencies can be installed using the [open-source package manager vcpkg](https://vcpkg.io/en/index.html). For Visual Studio 2022 and newer, vcpkg can be installed using Visual Studio Installer, which installs vcpkg in `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg`. Geodms makes use of manifest mode, using `vcpkg.json` in the root directory of the repo. When compiling GeoDMS using the following steps, `vcpkg.exe` should be used as a package manager for missing dependencies. In case of missing dependencies, it may be so that vcpkg is not properly integrated into the system. Open a command-prompt in the install location of vcpkg and issue the command: `vcpkg.exe integrate install`. This should now make vcpkg available, and dependencies should begin to download when starting compilation.</mark> 
 
+![image](https://github.com/user-attachments/assets/6996eda1-b8db-40e5-a040-78c65bdab683)
+
+
 #### Intel IPP
 
 - Download the Intel® oneAPI Base Toolkit [here](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html).
