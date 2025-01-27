@@ -19,7 +19,7 @@ Clone GeoDMS from the [Github repository](https://github.com/ObjectVision/GeoDMS
 
 #### GeoDMSGui
 
-- Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt, <mark style="background-color: yellow">version 6.8.x</mark>, using the Qt installer. You can deselect all components, except MSVC 2022 64-bit and Qt WebEngine, from the extensions. 
+- Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt, <mark style="background-color: yellow">version 6.8.x</mark>, using the Qt installer. You can deselect all components, except MSVC 2022 64-bit and Qt WebEngine, from the extensions. This will take a while.
 - In Visual Studio (2022), install the Qt VS Tools extension. 
 - Then make sure to add the installed Qt version using Qt VS Tools>>Qt Versions
 - Via the folder browser, navigate to `qmake.exe`: ie `C:\Qt\6.6.2\msvc2019_64\bin\qmake.exe`. 
