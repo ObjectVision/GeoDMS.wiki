@@ -6,11 +6,10 @@ Clone GeoDMS from the [Github repository](https://github.com/ObjectVision/GeoDMS
 
 ## setting up external dependencies
 
+
 ###### **vcpkg: boost, cgal, gdal,  geos, OpenSSL and pybind11**
 
-Dependencies can be installed using the [open-source package manager vcpkg](https://vcpkg.io/en/index.html). For Visual Studio 2022 and newer, vcpkg can be installed using Visual Studio Installer, which installs vcpkg in `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg`. Geodms makes use of manifest mode, using `vcpkg.json` in the root directory of the repo. When compiling GeoDMS using the following steps, `vcpkg.exe` should be used as a package manager for missing dependencies.
-
-In case of missing dependencies, it may be so that `vcpkg` is not properly integrated into the system. Open a command-prompt in the install location of `vcpkg` and issue the command: `vcpkg.exe integrate install`. This should now make `vcpkg` available, and dependencies should begin to download when starting compilation.
+<mark style="background-color: yellow">Dependencies can be installed using the [open-source package manager vcpkg](https://vcpkg.io/en/index.html). For Visual Studio 2022 and newer, vcpkg can be installed using Visual Studio Installer, which installs vcpkg in `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg`. Geodms makes use of manifest mode, using `vcpkg.json` in the root directory of the repo. When compiling GeoDMS using the following steps, `vcpkg.exe` should be used as a package manager for missing dependencies. In case of missing dependencies, it may be so that vcpkg is not properly integrated into the system. Open a command-prompt in the install location of vcpkg and issue the command: `vcpkg.exe integrate install`. This should now make vcpkg available, and dependencies should begin to download when starting compilation.</mark> 
 
 #### Intel IPP
 
@@ -23,16 +22,16 @@ In case of missing dependencies, it may be so that `vcpkg` is not properly integ
 - Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt, <mark style="background-color: yellow">version 6.8.x</mark>, using the Qt installer. You can deselect all components, except MSVC 2022 64-bit and Qt WebEngine, from the extensions. 
 - In Visual Studio (2022), install the Qt VS Tools extension. 
 - Then make sure to add the installed Qt version using Qt VS Tools>>Qt Versions
-- Via the folder browser, navigate to qmake.exe: ie 'C:\Qt\6.6.2\msvc2019_64\bin\qmake.exe'. 
+- Via the folder browser, navigate to `qmake.exe`: ie `C:\Qt\6.6.2\msvc2019_64\bin\qmake.exe`. 
 - Also, for the project properties, make sure the Qt version is set to the installed version:
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/257e5aaf-9d30-4c28-8a3f-07fae0f25be4)
 
 
 ## building the GeoDMS DLLs
 
-Open the solution file "geodms/trunk/all22.sln" in Microsoft Visual Studio (2022). You see that GeoDMS consists of various projects from
-which we will create .dll files. There are four build configurations: a Release and Debug version in both x64 and Win32. Use ctrl-shift-b to
-build the whole solution, or alternatively follow these steps as roadmap to build GeoDmsRun.exe:
+Open the solution file `geodms/trunk/all22.sln` in Microsoft Visual Studio (2022). You see that GeoDMS consists of various projects from
+which we will create `.dll` files. There are four build configurations: a Release and Debug version in both x64 and Win32. Use ctrl-shift-b to
+build the whole solution, or alternatively follow these steps as a roadmap to build GeoDmsRun.exe:
 
 1. Rtc (Runtime Core Library)
 2. Sym (configuration syntax parser and producer of an internal representation of a model and its calculation rules.)
@@ -44,25 +43,25 @@ build the whole solution, or alternatively follow these steps as roadmap to buil
 8. Shv (Viewer Components (TableViewer, MapViewer) and related Carets, and Graphic Components.)
 9. And finally: GeoDmsRun.exe, and GeoDmsGuiQt.exe
 
-All build products will be placed in the bin folder depending on the chosen build configuration, for instance the "GeoDmsRun.exe" file may reside in the: geodms/bin/Release/x64 folder.
+All build products will be placed in the bin folder depending on the chosen build configuration; for instance, the `GeoDmsRun.exe` file may reside in the: `geodms/bin/Release/x64` folder.
 
 ## Python bindings (work in progress)
 Python bindings are being developed in the main development git branch (currently: v14). The GeoDmsPython project produces the required Python3 bindings using pybin11.
-First make sure python 3.10 or above is installed on your system, which can be downloaded [here](https://www.python.org/downloads/). Next make sure pybind11 is installed, using command:
+First, make sure Python 3.10 or above is installed on your system, which can be downloaded [here](https://www.python.org/downloads/). Next, make sure pybind11 is installed using command:
 
 ```
 vcpkg install python3 --triplet x64-windows
 vcpkg install pybind11 --triplet x64-windows
 ```
 
-Then in the GeoDmsPython project properties make sure that the include path refers correctly to your vcpkg python locations
+Then, in the GeoDmsPython project properties, make sure that the include path refers correctly to your vcpkg python locations
 - C/C++ -> Additional Include Directories: 
 ![image](https://github.com/ObjectVision/GeoDMS/assets/2284361/43b39724-032c-47cd-af08-3dcd142d85f5)
 
 If all is setup, GeoDmsPython project can be build without errors, the output will be named geodms.pyd in the output folder (python dynamic module).
 
 Now open a terminal in the build folder where geodms.pyd is located and type "python" which will start up python in command line mode.
-To test the geodms module import the version function:
+To test the geodms module, import the version function:
 
 ```python
 from geodms import version
@@ -77,12 +76,12 @@ version()
 Which should return a proper version string, which depends on the build time and type:
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/549fd537-293a-42de-8152-c5f3d6f81067)
 
-Additionally, you can run LoadConfigFromPython.py, located in the LoadConfigFromPython project folder.
+Additionally, you can run LoadConfigFromPython.py, which is located in the LoadConfigFromPython project folder.
 
 ## Native Linux compilation (work in progress)
 Native Linux compilation is being prepared in the linux_gcc branch. 
 
-Steps that i did to get somewhere are:
+The steps that I did to get somewhere are:
 * Install WSL (Ubuntu) and set ssh on port 23
 ```
 sudo apt update
