@@ -24,7 +24,7 @@ Clone GeoDMS from the [Github repository](https://github.com/ObjectVision/GeoDMS
 ![image](https://github.com/user-attachments/assets/491e84e5-76e4-43b1-bb5f-7ffc60ea21e7)
 
 
-- Then make sure to add the installed Qt version using Options >  Qt > Versions. Then Add > click the ... to open the file browser. Here, navigate to `qmake.exe`: ie `C:\Qt\6.8.0\msvc2019_64\bin\qmake.exe`. 
+- Then make sure to add the installed Qt version using Tools>Options>Qt>Versions. Then click Add and click the ... to open the file browser. Here, navigate to `qmake.exe`: ie `C:\Qt\6.8.0\msvc2019_64\bin\qmake.exe`. 
 - Also, for the project properties, make sure the Qt version is set to the installed version:
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/257e5aaf-9d30-4c28-8a3f-07fae0f25be4)
 
