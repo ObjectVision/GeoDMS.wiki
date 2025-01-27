@@ -23,12 +23,12 @@ Dependencies can be installed using the [open-source package manager vcpkg](http
 
 #### GeoDMSGui
 
-- Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt (<mark style="background-color: yellow">version 6.8.0 as of January 2025)</mark>, using the Qt installer. You can deselect all components, except `MSVC 2022 64-bit` and `Qt WebEngine`, from the extensions. This will take a while.
+- Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt (<mark style="background-color: yellow">version 6.8.0 as of January 2025)</mark>, using the Qt installer. You can deselect all components, except `MSVC 2022 64-bit` and `Qt WebEngine`, from the extensions for the specific version you want. This will take a while.
 - In Visual Studio (2022), install the `Qt Visual Studio Tools` extension. When you click install, the installation will start when you close Visual Studio.
 ![image](https://github.com/user-attachments/assets/491e84e5-76e4-43b1-bb5f-7ffc60ea21e7)
 
 
-- Then make sure to add the installed Qt version using Tools>Options>Qt>Versions. Then click Add and click the ... to open the file browser. Here, navigate to `qmake.exe`: ie `C:\Qt\6.8.0\msvc2019_64\bin\qmake.exe`. 
+- Then make sure to add the installed Qt version using Tools>Options>Qt>Versions. Then click Add and click the ... to open the file browser. Here, navigate to `qmake.exe`: i.e. `C:\Qt\6.8.0\msvc2019_64\bin\qmake.exe`. 
 - Also, for the project properties, make sure the Qt version is set to the installed version. For this, go to the solution explorer > right-click on 'GeoDmsGuiQt', select properties at the bottom, go to Qt Project Settings, and set the 'Qt Installation' value to the installed Qt version from the previous step.
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/257e5aaf-9d30-4c28-8a3f-07fae0f25be4)
 
@@ -53,18 +53,18 @@ All build products will be placed in the bin folder depending on the chosen buil
 
 ## Python bindings (work in progress)
 Python bindings are being developed in the main development git branch (currently: v14). The GeoDmsPython project produces the required Python3 bindings using pybin11.
-First, make sure Python 3.10 or above is installed on your system, which can be downloaded [here](https://www.python.org/downloads/). Next, make sure pybind11 is installed using command:
+First, make sure Python 3.10 or above is installed on your system, which can be downloaded [here](https://www.python.org/downloads/). Next, make sure pybind11 is installed using the command:
 
 ```
 vcpkg install python3 --triplet x64-windows
 vcpkg install pybind11 --triplet x64-windows
 ```
 
-Then, in the GeoDmsPython project properties, make sure that the include path refers correctly to your vcpkg python locations
+Then, in the GeoDmsPython project properties, make sure that the included path refers correctly to your vcpkg python locations
 - C/C++ -> Additional Include Directories: 
 ![image](https://github.com/ObjectVision/GeoDMS/assets/2284361/43b39724-032c-47cd-af08-3dcd142d85f5)
 
-If all is setup, GeoDmsPython project can be build without errors, the output will be named geodms.pyd in the output folder (python dynamic module).
+If all is set up, GeoDmsPython project can be built without errors; the output will be named geodms.pyd in the output folder (python dynamic module).
 
 Now open a terminal in the build folder where geodms.pyd is located and type "python" which will start up python in command line mode.
 To test the geodms module, import the version function:
