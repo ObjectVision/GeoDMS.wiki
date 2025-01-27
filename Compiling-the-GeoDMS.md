@@ -16,7 +16,7 @@ In case of missing dependencies, it may be so that `vcpkg` is not properly integ
 
 - Download the Intel® oneAPI Base Toolkit [here](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html).
 - During the setup, manually choose which component to install. Here, only select the Integrated Performance Primitives (IPP) library. 
-- Open the Microsoft Visual Studio (2022) project file located in the GeoDMS-clone `/geo/dll/GeoDLL.vcxproj` and set the IPP paths on lines 49, 54 and 59.
+- <mark style="background-color: blue">Open the Microsoft Visual Studio (2022) project file located in the GeoDMS-clone `/geo/dll/GeoDLL.vcxproj` and set the IPP paths on lines 49, 54 and 59.</mark> 
 
 #### GeoDMSGui
 
