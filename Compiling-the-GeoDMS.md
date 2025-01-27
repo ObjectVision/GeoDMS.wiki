@@ -1,4 +1,4 @@
-This page describes how to compile GeoDmsRun.exe from source on Windows. The process is bound to change through an ongoing effort to make the source code more accessible to the open source community. Compilation is performed using Microsoft Visual Studio (2022) which can be downloaded [here](https://visualstudio.microsoft.com/vs/community/). Make sure to also install the latest versions of additional components: C++ MFC and C++ ATL. This document is written as a chronological guide.
+This page describes how to compile GeoDmsRun.exe from source on Windows. The process is bound to change through an ongoing effort to make the source code more accessible to the open-source community. The compilation is performed using Microsoft Visual Studio (2022), which can be downloaded [here](https://visualstudio.microsoft.com/vs/community/). During the installation of VS2022, make sure to install the latest versions of additional components: C++, MFC, and C++ ATL. This document is written as a chronological guide.
 
 ## Clone GeoDMS from Github
 
@@ -6,7 +6,7 @@ Clone GeoDMS from the [Github repository](https://github.com/ObjectVision/GeoDMS
 
 ## setting up external dependencies
 
-###### **vcpkg: boost, cgal, gdal,  geos, openssl and pybind11**
+###### **vcpkg: boost, cgal, gdal,  geos, OpenSSL and pybind11**
 
 Dependencies can be installed using the [open-source package manager vcpkg](https://vcpkg.io/en/index.html). For Visual Studio 2022 and newer vcpkg can be installed using Visual Studio Installer, which installs vcpkg in `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg`. Geodms makes use of manifest mode, using `vcpkg.json` in the root directory of the repo. When compiling geodms using the next steps `vcpkg.exe` should be used as package manager for missing dependencies.
 
