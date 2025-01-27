@@ -16,11 +16,11 @@ In case of missing dependencies, it may be so that `vcpkg` is not properly integ
 
 - Download the Intel® oneAPI Base Toolkit [here](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html).
 - During the setup, manually choose which component to install. Here, only select the Integrated Performance Primitives (IPP) library. 
-- <mark style="background-color: blue">Open the Microsoft Visual Studio (2022) project file located in the GeoDMS-clone `/geo/dll/GeoDLL.vcxproj` and set the IPP paths on lines 49, 54 and 59.</mark> 
+- <mark style="background-color: yellow">Open the Microsoft Visual Studio (2022) project file located in the GeoDMS-clone `/geo/dll/GeoDLL.vcxproj` and set the IPP paths on lines 49, 54 and 59.</mark> 
 
 #### GeoDMSGui
 
-- Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt, version 6.6.x, using the Qt installer. Make sure to install MSVC compiler support and QtWebEngine component. 
+- Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt, <mark style="background-color: yellow">version 6.6.x</mark>, using the Qt installer. You can deselect all components, except MSVC 2022 64-bit and Qt WebEngine, from the extensions. 
 - In Visual Studio (2022), install the Qt VS Tools extension. 
 - Then make sure to add the installed Qt version using Qt VS Tools>>Qt Versions
 - Via the folder browser, navigate to qmake.exe: ie 'C:\Qt\6.6.2\msvc2019_64\bin\qmake.exe'. 
