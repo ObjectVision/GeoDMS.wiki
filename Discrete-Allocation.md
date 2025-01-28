@@ -4,9 +4,7 @@ In the context of the GeoDMS and its applications, it is defined as finding the 
 
 $max \sum\limits\_{ij}{X\_{ij} S\_{ij}}$ 
 
-subject to:
-
-for each claim $j$:
+subject to for each claim $j$:
 
 $ClaimMin_j \le \sum\limits\_{i}{X\_{ij}} \le ClaimMax_j$ and for each
 land unit $i$: $\sum\limits\_{j}{X\_{ij}} = 1$
