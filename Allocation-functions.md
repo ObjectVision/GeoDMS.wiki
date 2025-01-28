@@ -1,9 +1,9 @@
 *Allocation [[functions|Operators and functions]] discrete_alloc*
 
-[Land Use Allocation](https://github.com/ObjectVision/LandUseModelling/wiki/Allocation) is the process of the assignment of land resources to various usage purposes. It is used to find the allocation of land use to land units that maximize total suitability, given a set of claims, when endogenous interactions are disregarded. The following two allocation processes are distinguished:
+[Land-use allocation](https://github.com/ObjectVision/LandUseModelling/wiki) is the process of the assignment of land resources for various usage purposes. It is used to find the allocation of land use to land units that maximize total suitability, given a set of claims, when endogenous interactions are disregarded. The following two allocation processes are distinguished:
 
 1.  *continuous*: each unit of land is allocated to a percentage, indicating the expected value of each land use type for this land unit. The continuous allocation (aka probabilistic allocation) can be configured with the [[loop]] operator; see, for example, the Land Use Scanner Student Edition configuration.
-2.  *discrete*: each unit of land is allocated to one out of a limited set of land use types. Use the discrete_alloc function, described in this page, for this allocation process.
+2.  *discrete*: each unit of land is allocated to one out of a limited set of land use types. Use the discrete_alloc function, described on this page, for this allocation process.
 
 ## syntax
 
@@ -83,7 +83,7 @@ The discrete_alloc function has 11 [[arguments|argument]]:
 
 The function results in the following set of subitems:
 
--   **landuse**: the attribute containing the allocated land use types for the land units. The values unit of this attribute is set of land use types,     the domain unit is the LandUnitDomain. If the LandUnitDomain is configured as a subset of an original land use [[grid]] domain, a [[lookup]] function can be used to relate the allocated results to the original land use grid (see the example).
+-   **landuse**: the attribute containing the allocated land use types for the land units. The values unit of this attribute is a set of land use types; the domain unit is the LandUnitDomain. If the LandUnitDomain is configured as a subset of an original land use [[grid]] domain, a [[lookup]] function can be used to relate the allocated results to the original land use grid (see the example).
 -   **status**: a string parameter describing whether the function resulted in an optimal solution or not. In the latter case, the reason why an optimal solution could not be reached is indicated.
 -   **statusflag**: a boolean parameter with the value True if the function resulted in an optimal solution and False in all other cases.
 -   **shadow_prices**: a container with [[subitems|subitem]] for each land use type. These subitems are attributes containing the shadow_prices for each land use type. The value type of these prices is int32. The domain units are the domain units of the claims for these land use types.
