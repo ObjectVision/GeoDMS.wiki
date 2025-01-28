@@ -6,8 +6,11 @@ $max \sum\limits\_{ij}{X\_{ij} S\_{ij}}$
 
 subject to for each claim $j$:
 
-$ClaimMin_j \le \sum\limits\_{i}{X\_{ij}} \le ClaimMax_j$ and for each
-land unit $i$: $\sum\limits\_{j}{X\_{ij}} = 1$
+$ClaimMin_j \le \sum\limits\_{i}{X\_{ij}} \le ClaimMax_j$ 
+
+and for each land unit $i$: 
+
+$\sum\limits\_{j}{X\_{ij}} = 1$
 
 Thus, $X_{ij}$ represents whether land unit $i$ is allocated to land use type $j$ and only one single allocation per land unit is allowed. It is used to find the allocation of land use to land units that maximize total suitability when endogenous interactions are disregarded.
 
