@@ -6,7 +6,7 @@
 
 ## definition
 
-The discrete_alloc function is used to let the GeoDms to [[discrete allocation]].
+The discrete_alloc function is used to let the GeoDms to [discrete allocation](https://github.com/ObjectVision/LandUseModelling/wiki/Discrete-Allocation).
 
 | #  | argument          | description                                                                                    | type | value type   | 
 |----|-------------------|------------------------------------------------------------------------------------------------|-----------|--------------|
