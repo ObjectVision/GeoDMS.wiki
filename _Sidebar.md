@@ -10,6 +10,7 @@
   * [[Installation Instructions|Installation Instructions]]
   * [[Folders and Placeholders|Folders and Placeholders]]
   * [[Configuration File Editor|Configuration File Editor]]
+  * [[Compiling the GeoDMS]]
   * [[Known Issues]]
 - [[User Guide|User-Guide]]
    * [[GUI|User Guide GeoDMS GUI]]
