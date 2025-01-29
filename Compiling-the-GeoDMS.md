@@ -19,8 +19,8 @@ Dependencies can be installed using the [open-source package manager vcpkg](http
 
 - Download the Intel® oneAPI Base Toolkit [here](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html).
 - During the setup, manually choose which component to install. Here, only select the Integrated Performance Primitives (IPP) library. 
-- <mark style="background-color: yellow">Open the Microsoft Visual Studio (2022) project file located in the GeoDMS-clone `/geo/dll/GeoDLL.vcxproj` and set the IPP paths on lines 49, 54 and 59.</mark> 
-
+- [optional] In case of installing the IPP library to a custom location, adjust the paths accordingly in the GeoDMS local clone in file `/geo/dll/GeoDLL.vcxproj` for _AdditionalIncludeDirectories_ and _AdditionalLibraryDirectories_ properties.
+ 
 #### GeoDMSGui
 
 - Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt (<mark style="background-color: yellow">version 6.8.0 as of January 2025)</mark>, using the Qt installer. You can deselect all components, except `MSVC 2022 64-bit` and `Qt WebEngine`, from the extensions for the specific version you want. This will take a while.
