@@ -1,8 +1,10 @@
 This page describes how to compile GeoDmsRun.exe from source on Windows. The process is bound to change through an ongoing effort to make the source code more accessible to the open-source community. The compilation is performed using Microsoft Visual Studio (2022), which can be downloaded [here](https://visualstudio.microsoft.com/vs/community/). During the installation of VS2022, make sure to install the latest versions of additional components:
 * C++ core desktop features
-* C++ ATL for latest vxxx build tools
+* C++ ATL for latest vXXX build tools
 * Windows Universal CRT SDK
 * Windows 10/11 SDK.
+
+N.B. make sure your Windows username does not contain spaces, [[here is a tutorial on how to change it in case it does contain spaces|change windows username]].
 
 This document is written as a chronological guide.
 
@@ -12,7 +14,6 @@ Clone GeoDMS from the [Github repository](https://github.com/ObjectVision/GeoDMS
 
 ## setting up external dependencies
 
-
 #### **vcpkg: boost, cgal, gdal,  geos, OpenSSL and pybind11**
 
 Dependencies can be installed using the [open-source package manager vcpkg](https://vcpkg.io/en/index.html). However, for Visual Studio 2022 and newer, vcpkg can be installed using Visual Studio Installer, which installs vcpkg in `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg`. GeoDMS makes use of manifest mode, using `vcpkg.json` in the root directory of the repository. When compiling GeoDMS using the steps on this page, `vcpkg.exe` should be used as a package manager for missing dependencies. To ensure that Visual Studio 'knows' where to get these missing dependencies, vcpkg has to be properly integrated into the system. In order to do this:
@@ -20,12 +21,11 @@ Dependencies can be installed using the [open-source package manager vcpkg](http
 
 ![image](https://github.com/user-attachments/assets/6996eda1-b8db-40e5-a040-78c65bdab683)
 
-
 #### Intel IPP
 
 - Download the Intel® oneAPI Base Toolkit [here](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html).
 - During the setup, manually choose which component to install. Here, only select the Integrated Performance Primitives (IPP) library. 
-- [optional] In case of installing the IPP library to a custom location, adjust the paths accordingly in the GeoDMS local clone in file `/geo/dll/GeoDLL.vcxproj` for _AdditionalIncludeDirectories_ and _AdditionalLibraryDirectories_ properties.
+- [Optional] In case of installing the IPP library to a custom location, adjust the paths accordingly in the GeoDMS local clone in file `/geo/dll/GeoDLL.vcxproj` for _AdditionalIncludeDirectories_ and _AdditionalLibraryDirectories_ properties.
  
 #### GeoDMSGui
 
@@ -33,11 +33,9 @@ Dependencies can be installed using the [open-source package manager vcpkg](http
 - In Visual Studio (2022), install the `Qt Visual Studio Tools` extension. When you click install, the installation will start when you close Visual Studio.
 ![image](https://github.com/user-attachments/assets/491e84e5-76e4-43b1-bb5f-7ffc60ea21e7)
 
-
 - Then make sure to add the installed Qt version using Tools>Options>Qt>Versions. Then click Add and click the ... to open the file browser. Here, navigate to `qmake.exe`: i.e. `C:\Qt\6.8.0\msvc2019_64\bin\qmake.exe`. 
 - Also, for the project properties, make sure the Qt version is set to the installed version. For this, go to the solution explorer > right-click on 'GeoDmsGuiQt', select properties at the bottom, go to Qt Project Settings, and set the 'Qt Installation' value to the installed Qt version from the previous step.
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/257e5aaf-9d30-4c28-8a3f-07fae0f25be4)
-
 
 ## building the GeoDMS DLLs
 
