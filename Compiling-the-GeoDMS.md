@@ -4,8 +4,6 @@ This page describes how to compile GeoDmsRun.exe from source on Windows. The pro
 * Windows Universal CRT SDK
 * Windows 10/11 SDK.
 
-In order to build the python bindings make sure that you either have a working python3 version installed and available over the command line or make sure your Windows username does not contain spaces [[here is a tutorial on how to change it in case it does contain spaces|change windows username]].
-
 This document is written as a chronological guide.
 
 ## clone GeoDMS from Github
@@ -20,6 +18,8 @@ Dependencies can be installed using the [open-source package manager vcpkg](http
 - Open a command-prompt in the install location of vcpkg, e.g. `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg` and issue the command: `vcpkg.exe integrate install`. This should now make vcpkg available, and dependencies should begin to download when you start compiling.
 
 ![image](https://github.com/user-attachments/assets/6996eda1-b8db-40e5-a040-78c65bdab683)
+
+In order for vcpkg to properly build the python bindings make sure that you either have a working python3 version installed and available over the command line or make sure your Windows username does not contain spaces [[here is a tutorial on how to change it in case it does contain spaces|change windows username]].
 
 #### Intel IPP
 
