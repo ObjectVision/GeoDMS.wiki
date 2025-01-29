@@ -4,7 +4,7 @@ This page describes how to compile GeoDmsRun.exe from source on Windows. The pro
 * Windows Universal CRT SDK
 * Windows 10/11 SDK.
 
-N.B. make sure your Windows username does not contain spaces, [[here is a tutorial on how to change it in case it does contain spaces|change windows username]].
+In order to build the python bindings make sure that you either have a working python3 version installed and available over the command line or make sure your Windows username does not contain spaces [[here is a tutorial on how to change it in case it does contain spaces|change windows username]].
 
 This document is written as a chronological guide.
 
