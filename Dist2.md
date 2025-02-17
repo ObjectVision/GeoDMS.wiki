@@ -16,7 +16,7 @@ The dist2 function is mainly used in the configuration of a [[kernel]], used for
 
 ## applies to
 
-- [[data item]], usually a [[parameter]], *point_data_item* with Point [[value type]]
+- [[data item]], must be a [[parameter]] *point_data_item* with spoint [[value type]]
 - [[unit]] *values unit* with numeric value type
 
 ## example
