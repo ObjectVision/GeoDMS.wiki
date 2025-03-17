@@ -27,17 +27,19 @@ In order for vcpkg to properly build the python bindings make sure that you eith
  
 #### GeoDMSGui
 
-- Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt (<mark style="background-color: yellow">version 6.8.0 as of January 2025)</mark>, using the Qt installer. You can deselect all components, except `MSVC 2022 64-bit` and `Qt WebEngine`, from the extensions for the specific version you want.
+- Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt (<mark style="background-color: yellow">version 6.8.0 as of January 2025)</mark>, using the Qt installer. You can deselect all components, except `MSVC 2022 64-bit` and `Qt WebEngine`, from the extensions for the specific version you want. As Additional Libraries, select `Qt Positioning` and `Qt WebChannel`. 
 
-  ![image](https://github.com/user-attachments/assets/02a29e93-35fc-4290-a556-75085dc89bac)
+  ![image](https://github.com/user-attachments/assets/02a29e93-35fc-4290-a556-75085dc89bac) ![image](https://github.com/user-attachments/assets/75bdd9db-f004-4b89-9ecf-b6e863079636)
 
-- In Visual Studio (2022), install the `Qt Visual Studio Tools` extension. When you click install, the installation will start when you close Visual Studio.
+- In Visual Studio (2022), install the `Qt Visual Studio Tools` extension. When you click install, the installation will start when you close Visual Studio. 
 
   ![image](https://github.com/user-attachments/assets/491e84e5-76e4-43b1-bb5f-7ffc60ea21e7)
 
+
 - Then make sure to add the installed Qt version using Tools>Options>Qt>Versions. Then click Add and click the ... to open the file browser. Here, navigate to `qmake.exe`: e.g. `C:\Qt\6.8.0\msvc2019_64\bin\qmake.exe`. 
 - Also, for the project properties, make sure the Qt version is set to the installed version. For this, go to the solution explorer > right-click on 'GeoDmsGuiQt', select properties at the bottom, go to Qt Project Settings, and set the 'Qt Installation' value to the installed Qt version from the previous step.
-![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/257e5aaf-9d30-4c28-8a3f-07fae0f25be4)
+
+  ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/257e5aaf-9d30-4c28-8a3f-07fae0f25be4)
 
 ## building the GeoDMS DLLs
 
