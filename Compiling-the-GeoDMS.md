@@ -15,7 +15,7 @@ Clone GeoDMS from the [Github repository](https://github.com/ObjectVision/GeoDMS
 Dependencies can be installed using the [open-source package manager vcpkg](https://vcpkg.io/en/index.html). However, for Visual Studio 2022 and newer, vcpkg can be installed using Visual Studio Installer, which installs vcpkg in `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg`. GeoDMS makes use of manifest mode, using `vcpkg.json` in the root directory of the repository. When compiling GeoDMS using the steps on this page, `vcpkg.exe` should be used as a package manager for missing dependencies. To ensure that Visual Studio 'knows' where to get these missing dependencies, vcpkg has to be properly integrated into the system. In order to do this:
 - Open a command-prompt in the install location of vcpkg, e.g. `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg` and issue the command: `vcpkg.exe integrate install`. This should now make vcpkg available, and dependencies should begin to download when you start compiling.
 
-![image](https://github.com/user-attachments/assets/6996eda1-b8db-40e5-a040-78c65bdab683)
+  ![image](https://github.com/user-attachments/assets/6996eda1-b8db-40e5-a040-78c65bdab683)
 
 In order for vcpkg to properly build the python bindings make sure that you either have a working python3 version installed and available over the command line or make sure your Windows username does not contain spaces [[here is a tutorial on how to change it in case it does contain spaces|change windows username]].
 
@@ -29,10 +29,11 @@ In order for vcpkg to properly build the python bindings make sure that you eith
 
 - Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt (<mark style="background-color: yellow">version 6.8.0 as of January 2025)</mark>, using the Qt installer. You can deselect all components, except `MSVC 2022 64-bit` and `Qt WebEngine`, from the extensions for the specific version you want.
 
-![image](https://github.com/user-attachments/assets/02a29e93-35fc-4290-a556-75085dc89bac)
+  ![image](https://github.com/user-attachments/assets/02a29e93-35fc-4290-a556-75085dc89bac)
 
 - In Visual Studio (2022), install the `Qt Visual Studio Tools` extension. When you click install, the installation will start when you close Visual Studio.
-![image](https://github.com/user-attachments/assets/491e84e5-76e4-43b1-bb5f-7ffc60ea21e7)
+
+  ![image](https://github.com/user-attachments/assets/491e84e5-76e4-43b1-bb5f-7ffc60ea21e7)
 
 - Then make sure to add the installed Qt version using Tools>Options>Qt>Versions. Then click Add and click the ... to open the file browser. Here, navigate to `qmake.exe`: e.g. `C:\Qt\6.8.0\msvc2019_64\bin\qmake.exe`. 
 - Also, for the project properties, make sure the Qt version is set to the installed version. For this, go to the solution explorer > right-click on 'GeoDmsGuiQt', select properties at the bottom, go to Qt Project Settings, and set the 'Qt Installation' value to the installed Qt version from the previous step.
