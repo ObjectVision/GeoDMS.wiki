@@ -92,6 +92,7 @@ Additionally, you can run LoadConfigFromPython.py, which is located in the LoadC
 
 ## Native Linux compilation (work in progress)
 Native Linux compilation is being prepared in the linux_gcc branch. 
+If you don't want to follow this path for now, you can unload the rtc_linux project in the solution explorer.
 
 The steps that I did to get somewhere are:
 * Install WSL (Ubuntu) and set ssh on port 23
