@@ -6,7 +6,7 @@
 
 ## definition
 
-join_near_values(*geometry_first*, *geometry_second*, dist) results in a [[uint32]] [[domain unit]] that represents each combination of geometry_first and geometry_second for which the distance is less than the configured *dist* parameter.  
+join_near_values(*geometry_first*, *geometry_second*, *dist*) results in a [[uint32]] [[domain unit]] that represents each combination of geometry_first and geometry_second for which the distance is less than the configured *dist* parameter.  
 The function results in two subitems being attributes of this domain:
 
 - *first_rel*  : the [[index numbers]] of each row of the [[domain unit]] of the first geometry with a distance to the second geometry of less than the configured *dist* attribute.
