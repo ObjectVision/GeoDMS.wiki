@@ -12,7 +12,7 @@ Selection functions van be found on the separate page: [[Selection functions]].
 - [[rjoin]] - *using a foreign key to find the relevant entries, combining lookup and rlookup*
 - [[join_equal_values]] - *find all combinations of A and B wherfe A.x_rel is equal to B.x_rel*
 - [[join_equal_values_uint8_16_32_64]] - *find all combinations of A and B wherfe A.x_rel is equal to B.x_rel, resulting in a domain unit with the explicit value type*
-
+- [[join_near_values]] - **
 <!-- -->
 
 - [[index]] - *an index number based on a sort order*
