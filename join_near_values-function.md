@@ -17,7 +17,7 @@ The function results in two subitems being attributes of this domain:
 
 - *geometry_first* : a [[point]] [[data item]]
 - *geometry_second*: a [[point]] [[data item]]
-- dist: a float64 [[parameter]]
+- *dist*: a float64 [[parameter]]
 
 ## conditions
 
