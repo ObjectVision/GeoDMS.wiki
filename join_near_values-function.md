@@ -32,7 +32,7 @@ unit<uint32> ZipCodesNearby_m50 := join_near_values(zipcode/geometry, zipcode/ge
 ```
 
 | **first_rel** | **second_rel**  |
-|--------------:|--------------:||
+|--------------:|--------------:|
 | **0**         | **0**         |
 | **1**         | **1**         |
 | **2**         | **0**         |
