@@ -22,7 +22,7 @@ The function results in two subitems being attributes of this domain:
 ## conditions
 
 1. The [[values unit]] of the [[arguments|argument]]: *geometry_first* and *geometry_second* must match.
-2. The [[domain unit]] of arguments: *geometry_first* and *geometry_second* must be zero based.
+2. The [[domain unit]] of the arguments: *geometry_first* and *geometry_second* must be zero based.
 
 
 ## example
