@@ -2,7 +2,7 @@
 
 ## syntax
 
-- join_near_values(*geometry_first*, *geometry_second*, dist)
+- join_near_values(*geometry_first*, *geometry_second*, *dist*)
 
 ## definition
 
