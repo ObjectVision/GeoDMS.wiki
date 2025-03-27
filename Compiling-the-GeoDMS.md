@@ -126,8 +126,8 @@ setup(
     version="17.0.3",
     packages=["geodms"],
     include_package_data=True,
-    install_requires=[],  # Add any dependencies if needed
-    cmdclass={'install': CustomInstall},  # Custom install command to handle DLLs
+    install_requires=[],
+    cmdclass={'install': CustomInstall},
 )
 ```
 
