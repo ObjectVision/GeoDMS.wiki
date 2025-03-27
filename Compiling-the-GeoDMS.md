@@ -94,6 +94,7 @@ Additionally, you can run LoadConfigFromPython.py, which is located in the LoadC
 
 # Distribution: steps to produce a wheel file
 Folder structure should look as follows:
+```
 ├── geodms/
 │   ├── gdaldata
 │   ├── proj4data
@@ -103,6 +104,7 @@ Folder structure should look as follows:
 │   ├── zstd.dll
 ├── MANIFEST.in
 ├── setup.py
+```
 
 With MANIFEST.in containing the following includes:
 ```
