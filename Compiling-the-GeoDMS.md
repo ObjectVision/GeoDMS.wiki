@@ -131,8 +131,11 @@ setup(
 )
 ```
 
-Make sure the wheel module is installed:
-`pip install wheel`
+Make sure the setuptools and wheel module are installed:
+```
+pip install wheel
+pip install setuptools
+```
 
 Build the wheel:
 `python setup.py bdist_wheel`
