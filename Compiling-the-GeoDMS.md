@@ -92,6 +92,60 @@ Which should return a proper version string, which depends on the build time and
 
 Additionally, you can run LoadConfigFromPython.py, which is located in the LoadConfigFromPython project folder.
 
+# Distribution: steps to produce a wheel file
+Folder structure should look as follows:
+├── geodms/
+│   ├── gdaldata
+│   ├── proj4data
+│   ├── geodms.pyd
+│   ├── geos.dll
+│   ├── ...
+│   ├── zstd.dll
+├── MANIFEST.in
+├── setup.py
+
+With MANIFEST.in containing the following includes:
+```
+recursive-include . *
+```
+
+And setup.py containing the following code:
+```python
+from setuptools import setup, Extension
+import os
+from setuptools.command.install import install
+
+class CustomInstall(install):
+    def run(self):
+        install.run(self)
+
+setup(
+    name="geodms",
+    version="17.0.3",
+    packages=["geodms"],
+    include_package_data=True,
+    install_requires=[],  # Add any dependencies if needed
+    cmdclass={'install': CustomInstall},  # Custom install command to handle DLLs
+)
+```
+
+Make sure the wheel module is installed:
+`pip install wheel`
+
+Build the wheel:
+`python setup.py bdist_wheel`
+
+Test wheel installation:
+`pip install ./dist/geodms-17.0.3-py3-none-any.whl`
+
+Test code:
+```python
+from geodms import geodms
+
+print(geodms.version())
+```
+
+
 ## Native Linux compilation (work in progress)
 Native Linux compilation is being prepared in the linux_gcc branch. 
 If you don't want to follow this path for now, you can unload the rtc_linux project in the solution explorer.
