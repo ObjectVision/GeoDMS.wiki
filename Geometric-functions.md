@@ -44,6 +44,9 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[bp_union_polygon]] (or old syntax [[union_polygon (dissolve)]] or [[partitioned_union_polygon (dissolve by attribute)]]) - *remove lines of adjacent polygons, optionally grouped by a relation**
 - [[bp_overlay_polygon]] (or old syntax [[overlay_polygon]]
 - [[bp_polygon]]
+- [[bp_union]] plus operator, automatically chosen if + is used, and using spoint or ipoint coordinates.
+- [[bp_difference]] min operator, automatically chosen if - is used, and using spoint or ipoint coordinates.
+- [[bp_xor]]
 
 _Several boost polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
 
@@ -55,8 +58,8 @@ _Several boost polygon functions can be combined in a single operator; for the f
 - bg_outer_single_polygon - *selects only the outer ring of a single polygon; see for documentation: [[bg_outer_multi_polygon]]*
 - [[bg_outer_multi_polygon]] - *selects only the outer ring of a multi polygon*
 - [[bg_intersect]] - *intersect the polygon arguments, where both domains match, or one is void* 
-- [[bg_difference]] - *takes the difference of the polygon arguments, where both domains match or one is void* 
-- [[bg_union]] - *union the polygon arguments, where both domains match or one is void* 
+- [[bg_difference]] - *takes the difference of the polygon arguments, where both domains match or one is void*. min operator, automatically chosen if - is used, and using fpoint or dpoint coordinates.
+- [[bg_union]] - *union the polygon arguments, where both domains match or one is void* plus operator, automatically chosen if + is used, and using fpoint or dpoint coordinates.
 - [[bg_xor]] - *xor the polygon arguments, where both domains match or one is void* 
 - [[bg_overlay_polygon]] - *see overlay_polygon*
 - [[bg_simplify_polygon]] - DEPRICIATED *simplify the geometry of a polygon*
