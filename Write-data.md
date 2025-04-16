@@ -26,20 +26,20 @@ attribute<bool>   Make_per_AdminDomain      (AdminDomain) := IsDefined(poly2grid
 
 
 
-<pre>
+```
 container WithContext
 {
    template export
    {
       <I>// begin case parameters</I>
-      parameter&lt;uint32&gt; n;
+      parameter<uint32> n;
       <I>// end case parameters</I>
 
-      unit&lt;uint32&gt; i := range(uint32, 0, n)
+      unit<uint32> i := range(uint32, 0, n)
       ,  StorageName = "= '%LocalDataProjDir%' + PropValue(., 'FullName') + '/i.dbf'"
       {
-         attribute&lt;uint32&gt;  sqr  := id(i) * id(i);
-         attribute&lt;float64&gt; sqrt := sqrt(float64(sqr));
+         attribute<uint32>  sqr  := id(i) * id(i);
+         attribute<float64> sqrt := sqrt(float64(sqr));
       }
    }
    container exports
@@ -48,7 +48,7 @@ container WithContext
       container b := export(40);
    }
 }
-</pre>
+```
 
 ## file and folder
 
