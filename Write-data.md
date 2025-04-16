@@ -14,14 +14,24 @@ The last two properties work hierarchically. If configured to a parent item, the
 Native tif-driver:
 ```
 attribute<bool>   Make_per_AdminDomain      (AdminDomain) := IsDefined(poly2grid(WindBuffer, AdminDomain))
-, StorageName = "='%LocalDataProjDir%/BaseData/Grondgebruik/BGT/IsAutoWegBuffer.tif'"
+, StorageName = "%LocalDataProjDir%/BaseData/Grondgebruik/BGT/IsAutoWegBuffer.tif"
 , StorageType = "tif";
 ```
 Gdal tif-driver:
 ```
 attribute<bool>   Make_per_AdminDomain      (AdminDomain) := IsDefined(poly2grid(WindBuffer, AdminDomain))
-, StorageName = "='%LocalDataProjDir%/BaseData/Grondgebruik/BGT/IsAutoWegBuffer.tif'"
+, StorageName = "%LocalDataProjDir%/BaseData/Grondgebruik/BGT/IsAutoWegBuffer.tif"
 , StorageType = "gdalwrite.grid";
+```
+
+Gdal vector-driver:
+```
+unit<uint32> Municipalities := SomeOtherUnit
+, StorageName = "%LocalDataProjDir%/BaseData/Municipalities.shp"
+, StorageType = "gdalwrite.vect"
+{
+   attribute<rdc>   geometry (poly) := SomeOtherUnit/geometry;
+}
 ```
 
 
