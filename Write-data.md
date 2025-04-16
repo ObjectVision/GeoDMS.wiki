@@ -45,40 +45,10 @@ Container RegionSets
 ```
 
 
-
-```
-container WithContext
-{
-   template export
-   {
-      // begin case parameters
-      parameter<uint32> n;
-      // end case parameters
-
-      unit<uint32> i := range(uint32, 0, n)
-      ,  StorageName = "= '%LocalDataProjDir%' + PropValue(., 'FullName') + '/i.dbf'"
-      {
-         attribute<uint32>  sqr  := id(i) * id(i);
-         attribute<float64> sqrt := sqrt(float64(sqr));
-      }
-   }
-   container exports
-   {
-      container a := export(30);
-      container b := export(40);
-   }
-}
-```
-
 ## file and folder
 
 The StorageName property configures both the folder and the file name for the export. If the item for which the StorageName is configured is updated, the
-resulting storage will be made. In the example, a file i.dbf is written when item i is updated. The folder consists of two components:
-
--   %LocalDataProjDir%, a [[placeholder|Folders and Placeholders]] referring to the LocalDataProjDir on your local machine
--   [[PropValue]] (., 'FullName'), a context string referring to the full path of the parent of the item with the StorageName. By using this context string, the resulting folder for the two case instantions will differ.
-
-We would suggest always configuring both folder and file names. If no folder is configured, the storage will be written to your %ConfigDir%. If no file is configured, an error is generated.
+resulting storage will be made. We suggest always configuring both folder and file names. If no folder is configured, the storage will be written to your %ConfigDir%. If no file is configured, an error is generated.
 
 Since GeoDMSVersion 7.140, you can also add the _%configname%_ placeholder to your folder name.
 This is useful if your project consists of multiple configurations (e.g. Vesta).
