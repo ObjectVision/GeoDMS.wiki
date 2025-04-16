@@ -11,6 +11,19 @@ The last two properties work hierarchical, if configured to a parent item they a
 
 ## example
 
+Native tif-driver:
+```
+attribute<bool>   Make_per_AdminDomain      (AdminDomain) := IsDefined(poly2grid(WindBuffer, AdminDomain))
+, StorageName = "='%LocalDataProjDir%/BaseData/Grondgebruik/BGT/IsAutoWegBuffer.tif'"
+, StorageType = "tif";
+```
+Gdal tif-driver:
+```
+attribute<bool>   Make_per_AdminDomain      (AdminDomain) := IsDefined(poly2grid(WindBuffer, AdminDomain))
+, StorageName = "='%LocalDataProjDir%/BaseData/Grondgebruik/BGT/IsAutoWegBuffer.tif'"
+, StorageType = "gdalwrite.grid";
+```
+
 <pre>
 container WithContext
 {
