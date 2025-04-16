@@ -5,6 +5,7 @@ Data is written to a storage with a [[StorageManager]] if:
 -   An [[expression]] is configured for the data item, or derived from it's parent item.
 -   The property [[DisableStorage]] is not configured or set or set to false (default value).
 -   The property [[StorageReadOnly]] is not configured or set to false (default value).
+-   For GeoDMS versions since 17.x.x, the property [[StorageType]] = "" needs to be set explicitly to write. Recommended settings are StorageType = "gdalwrite.grid" and "gdalwrite.vect" for grids and vectors, respectively.
 
 The last two properties work hierarchical, if configured to a parent item they also apply to each of their [[subitems|subitem]]. They can be overruled for specific subitems.
 
