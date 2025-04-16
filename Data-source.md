@@ -1,7 +1,7 @@
 A typical workflow for a GeoDMS project is to
-- [[read data]] from a (set of) data source(s) (files/databases). [Look here for more information on how to configure](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2A%2C-Loading-different-data-sources)
+- [[read data]] from a (set of) data source(s) (files/databases). [Look here for more information on how to configure this](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2A%2C-Loading-different-data-sources)
 - calculate results in memory, using [arrays](https://en.wikipedia.org/wiki/Array_data_structure)
-- view results and or [[write data]] to files/databases. [Look here for more information on how to configure](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2B%2C-Storing-different-data-sources).
+- view results and or [[write data]] to files/databases. [Look here for more information on how to configure this](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-2B%2C-Storing-different-data-sources).
 
 So-called [[StorageManagers|StorageManager]] are used to read data from and write data to files/databases.
 
