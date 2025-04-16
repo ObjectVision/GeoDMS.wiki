@@ -5,7 +5,7 @@ Data is written to a storage with a [[StorageManager]] if:
 -   An [[expression]] is configured for the data item or derived from its parent item.
 -   The property [[DisableStorage]] is not configured or set or set to false (default value).
 -   The property [[StorageReadOnly]] is not configured or set to false (default value).
--   For GeoDMS versions since 17.x.x, the property [[StorageType]] = "" needs to be set explicitly to write. Recommended settings are StorageType = "gdalwrite.grid" and "gdalwrite.vect" for grids and vectors, respectively.
+-   For GeoDMS versions since 17.x.x, the property [[StorageType]] = "" needs to be set explicitly to write. Recommended settings are StorageType = "gdalwrite.grid" and "gdalwrite.vect" for grids and vectors, respectively. For the native tif-driver set it to "tif".
 
 The last two properties work hierarchically. If configured to a parent item, they also apply to each of their [[subitems|subitem]]. They can be overruled for specific subitems.
 
@@ -58,7 +58,7 @@ resulting storage will be made. In the example, a file i.dbf is written when ite
 -   %LocalDataProjDir%, a [[placeholder|Folders and Placeholders]] referring to the LocalDataProjDir on your local machine
 -   [[PropValue]] (., 'FullName'), a context string referring to the full path of the parent of the item with the StorageName. By using this context string, the resulting folder for the two case instantions will differ.
 
-We advise always configuring both folder and file names. If no folder is configured, the storage will be written to your %ConfigDir%. If no file is configured, an error is generated.
+We would suggest always configuring both folder and file names. If no folder is configured, the storage will be written to your %ConfigDir%. If no file is configured, an error is generated.
 
-Since GeoDMSVersion 7.140, it is also possible to add the _%configname%_ placeholder to your folder name.
+Since GeoDMSVersion 7.140, you can also add the _%configname%_ placeholder to your folder name.
 This is useful if your project consists of multiple configurations (e.g. Vesta).
