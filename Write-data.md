@@ -32,6 +32,16 @@ unit<uint32> Municipalities := SomeOtherUnit
 {
    attribute<rdc>   geometry (poly) := SomeOtherUnit/geometry;
 }
+
+Container RegionSets
+, StorageName = "%LocalDataProjDir%/BaseData/RegionSets.gpkg"
+, StorageType = "gdalwrite.vect"
+{
+   unit<uint32> Municipalities := SomeOtherUnit   
+   {
+      attribute<rdc>   geometry (poly) := SomeOtherUnit/geometry;
+   }
+}
 ```
 
 
