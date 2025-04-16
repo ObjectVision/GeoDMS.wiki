@@ -31,9 +31,9 @@ container WithContext
 {
    template export
    {
-      <I>// begin case parameters</I>
+      // begin case parameters
       parameter<uint32> n;
-      <I>// end case parameters</I>
+      // end case parameters
 
       unit<uint32> i := range(uint32, 0, n)
       ,  StorageName = "= '%LocalDataProjDir%' + PropValue(., 'FullName') + '/i.dbf'"
