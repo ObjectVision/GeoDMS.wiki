@@ -17,6 +17,11 @@ The function generates three [[subitems|subitem]] for the new domain unit:
 
 In QGIS, this operation is known as `intersect`.
 
+Suggestion:
+Set as the right-side argument the set with the largest cardinality. This should give the most efficient result.
+
+
+
 It is similar to:
 
 ```
