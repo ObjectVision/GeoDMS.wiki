@@ -29,7 +29,7 @@ In order for vcpkg to properly build the python bindings make sure that you eith
 
 - Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt (<mark style="background-color: yellow">version 6.9.0 as of May 2025)</mark>, using the Qt installer. You can deselect all components, except `MSVC 2022 64-bit` in the Qt/Qt x.x.x folder.
 
-  ![image](https://github.com/user-attachments/assets/02a29e93-35fc-4290-a556-75085dc89bac) ![image](https://github.com/user-attachments/assets/75bdd9db-f004-4b89-9ecf-b6e863079636)
+![image](https://github.com/user-attachments/assets/e2562cdd-4ee2-4bdf-b77b-72d5b7591306)
 
 - In Visual Studio (2022), install the `Qt Visual Studio Tools` extension. When you click install, the installation will start when you close Visual Studio. 
 
