@@ -36,28 +36,28 @@ In order for vcpkg to properly build the python bindings make sure that you eith
   ![image](https://github.com/user-attachments/assets/491e84e5-76e4-43b1-bb5f-7ffc60ea21e7)
 
 
-- Then make sure to add the installed Qt version using Tools>Options>Qt>Versions. Then click Add and click the ... to open the file browser. Here, navigate to `qmake.exe`: e.g. `C:\Qt\6.8.0\msvc2019_64\bin\qmake.exe`. 
-- Also, for the project properties, make sure the Qt version is set to the installed version. For this, go to the solution explorer > right-click on 'GeoDmsGuiQt', select properties at the bottom, go to Qt Project Settings, and set the 'Qt Installation' value to the installed Qt version from the previous step.
+- Then make sure to add the installed Qt version using Tools>Options>Qt>Versions. Then click Add and click the ... to open the file browser. Here, navigate to `qmake.exe`: e.g. `C:\Qt\6.9.0\msvc2019_64\bin\qmake.exe`. 
+Also, for the project properties, make sure the Qt version is set to the installed version. To do this, go to the Solution Explorer> right-click on 'GeoDmsGuiQt', select properties at the bottom, go to Qt Project Settings, and set the 'Qt Installation' value to the installed Qt version from the previous step.
 
   ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/257e5aaf-9d30-4c28-8a3f-07fae0f25be4)
 
 ## building the GeoDMS DLLs
 
 Open the solution file `geodms/trunk/all22.sln` in Microsoft Visual Studio (2022). You see that GeoDMS consists of various projects from
-which we will create `.dll` files. There are four build configurations: a Release and Debug version in both x64 and Win32. Use ctrl-shift-b to
-build the whole solution, or alternatively follow these steps as a roadmap to build GeoDmsRun.exe:
+which we will create `.dll` files. There are four build configurations: a Release and Debug version in both x64 and Win32. Use Ctrl-Shift-B to
+build the whole solution, or alternatively, follow these steps as a roadmap to build GeoDmsRun.exe:
 
 1. Rtc (Runtime Core Library)
 2. Sym (configuration syntax parser and producer of an internal representation of a model and its calculation rules.)
-3. Tic (Tree Item Classes, Data Items and Units and related services.)
+3. Tic (Tree Item Classes, Data Items, Units and related services.)
 4. Stx (configuration syntax parser and producer of an internal representation of a model and its calculation rules.)
-5. Stg (Storage Managers, providing a generic interface to GDAL, Proj, and native Storage Implementations including .shp and .dbf the TIFF lib, and ODBC connections.)
+5. Stg (Storage Managers, providing a generic interface to GDAL, Proj, and native Storage Implementations, including .shp and .dbf, the TIFF lib, and ODBC connections.)
 6. Clc (implementation of common operators)
 7. Geo (implementation of geometric and network operators, such as Dijkstra functions, raster convolution, polygon and arc operations)
 8. Shv (Viewer Components (TableViewer, MapViewer) and related Carets, and Graphic Components.)
 9. And finally: GeoDmsRun.exe, and GeoDmsGuiQt.exe
 
-All build products will be placed in the bin folder depending on the chosen build configuration; for instance, the `GeoDmsRun.exe` file may reside in the: `geodms/bin/Release/x64` folder.
+Depending on the chosen build configuration, all build products will be placed in the bin folder; for instance, the `GeoDmsRun.exe` file may reside in the `geodms/bin/Release/x64` folder.
 
 ## Python bindings (work in progress)
 Python bindings are being developed in the main development git branch (currently: v14). The GeoDmsPython project produces the required Python3 bindings using pybin11.
@@ -74,7 +74,7 @@ Then, in the GeoDmsPython project properties, make sure that the included path r
 
 If all is set up, GeoDmsPython project can be built without errors; the output will be named geodms.pyd in the output folder (python dynamic module).
 
-Now open a terminal in the build folder where geodms.pyd is located and type "python" which will start up python in command line mode.
+Now open a terminal in the build folder where geodms.pyd is located and type "python," which will start Python in command-line mode.
 To test the geodms module, import the version function:
 
 ```python
