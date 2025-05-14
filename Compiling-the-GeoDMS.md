@@ -27,7 +27,7 @@ In order for vcpkg to properly build the python bindings make sure that you eith
  
 #### GeoDMSGui
 
-- Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt (<mark style="background-color: yellow">version 6.8.0 as of January 2025)</mark>, using the Qt installer. You can deselect all components, except `MSVC 2022 64-bit` and `Qt WebEngine`, from the extensions for the specific version you want. As Additional Libraries, select `Qt Positioning` and `Qt WebChannel`. 
+- Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt (<mark style="background-color: yellow">version 6.9.0 as of May 2025)</mark>, using the Qt installer. You can deselect all components, except `MSVC 2022 64-bit` in the Qt/Qt x.x.x folder.
 
   ![image](https://github.com/user-attachments/assets/02a29e93-35fc-4290-a556-75085dc89bac) ![image](https://github.com/user-attachments/assets/75bdd9db-f004-4b89-9ecf-b6e863079636)
 
