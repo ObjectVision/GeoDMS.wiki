@@ -29,15 +29,15 @@ The [GeoDMS academy](https://github.com/ObjectVision/GeoDMS_Academy/wiki) is ava
 The GeoDMS is extensively used in policy applications, some major users are:
 - **Planbureau voor de Leefomgeving (Netherlands Environmental Assessment Agency)**
   - _Land-use modelling_
-    - RuimteScanner: [Koomen, E., Rijken, B., & Claassens, J. (2024). RuimteScanner 2.0: Systeembeschrijving van een exploratief ruimtelijk allocatiemodel voor actoren, objecten en grondgebruik. Spinlab Research Memorandum; SL-24, Vrije Universiteit Amsterdam, Amsterdam, 2024.](https://doi.org/10.13140/RG.2.2.30442.29129) 
-    - [Planmonitor NOVI 2023](https://www.pbl.nl/publicaties/planmonitor-novi-2023)
-    - [Ruimtelijke Verkenningen 2023](https://www.pbl.nl/publicaties/vier-scenarios-voor-de-inrichting-van-nederland-in-2050)
-    - [Actualisatie landgebruik Deltascenario's 2023](https://research.vu.nl/en/publications/actualisering-landgebruik-deltascenarios-2023)
+    - [RuimteScanner 2.0: Systeembeschrijving, 2024](https://doi.org/10.13140/RG.2.2.30442.29129) 
+    - [Planmonitor NOVI, 2023](https://www.pbl.nl/publicaties/planmonitor-novi-2023)
+    - [Ruimtelijke Verkenningen, 2023](https://www.pbl.nl/publicaties/vier-scenarios-voor-de-inrichting-van-nederland-in-2050)
+    - [Actualisatie landgebruik Deltascenario's, 2023](https://research.vu.nl/en/publications/actualisering-landgebruik-deltascenarios-2023)
     - [Grove opgaven in beperkte ruimte, 2021](https://www.pbl.nl/publicaties/grote-opgaven-in-een-beperkte-ruimte)
-    - [Actualisatie landgebruik Deltascenario's 2017](https://research.vu.nl/en/publications/actualisering-landgebruiksimulatie-deltascenarios-achtergronddocu)
+    - [Actualisatie landgebruik Deltascenario's, 2017](https://research.vu.nl/en/publications/actualisering-landgebruiksimulatie-deltascenarios-achtergronddocu)
   - _Accessibility modelling_
-    - [Beter bereikbaar](https://www.pbl.nl/publicaties/beter-bereikbaar)
-    - [Toegang voor iedereen](https://www.pbl.nl/publicaties/toegang-voor-iedereen)
+    - [Beter bereikbaar?, 2024](https://www.pbl.nl/publicaties/beter-bereikbaar)
+    - [Toegang voor iedereen?, 2022](https://www.pbl.nl/publicaties/toegang-voor-iedereen)
   - _Energy modelling_
     - [Actualisatie startanalyse aardgasvrije buurten, 2025](https://www.pbl.nl/publicaties/actualisatie-startanalyse-aardgasvrije-buurten-2025)
     - [Startanalyse aardgasvrije buurten, 2020](https://www.pbl.nl/publicaties/startanalyse-aardgasvrije-buurten-2020)
@@ -46,8 +46,8 @@ The GeoDMS is extensively used in policy applications, some major users are:
     - [2UP](https://www.pbl.nl/modellen/2up-towards-an-urban-preview)
 - **Joint Research Centre for the European Commission**
   - _Land-use modelling_
-    - LUISA
-    - LUISA-BEES
+    - [LUISA](https://data.jrc.ec.europa.eu/collection/luisa)
+    - [LUISA-BEES](https://publications.jrc.ec.europa.eu/repository/handle/JRC123172)
   - _Population modelling_
     - CRISP
   - _Accessibility modelling_
