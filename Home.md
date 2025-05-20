@@ -55,6 +55,6 @@ The GeoDMS is extensively used in policy applications, some major users are:
     - European network model
     - World wide network model to develop functional urban/rural areas
 - **Deltares**
-- *TNO**
-- *Provincie Noord Holland**
-- *WZW applications**
+- **TNO**
+- **Provincie Noord Holland**
+- **WZW applications**
