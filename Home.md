@@ -57,4 +57,4 @@ The GeoDMS is extensively used in policy applications, some major users are:
 - **Deltares**
 - **TNO**
 - **Provincie Noord-Holland**
-- **WZW applications**
+- **[WoonZorgWijzer applications](https://woonzorgwijzer.nl/)**
