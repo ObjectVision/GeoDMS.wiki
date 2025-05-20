@@ -7,7 +7,7 @@ The GeoDMS is a software framework for (spatial) modelling, used for:
 - [Energy modelling](https://www.pbl.nl/modellen/vesta)
 - [Visualisation and projection of target groups](https://woonzorgwijzer.nl)
 
-[[images/GUI/qt.png]]
+![image](https://github.com/user-attachments/assets/bb7a96df-d70a-47fc-8e67-6365dc538676)
 
 ## features
 
