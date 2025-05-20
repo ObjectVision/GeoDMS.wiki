@@ -58,4 +58,4 @@ The GeoDMS is extensively used in policy applications, some major users are:
 - **TNO**
 - **Provincie Noord-Holland**
 - **[WoonZorgWijzer applications](https://woonzorgwijzer.nl/)**
-  - Provincies: [Zuid-Holland](https://zh.woonzorgwijzer.nl/app/map/1), [Noord-Holland](https://nh.woonzorgwijzer.nl/app/map/1), [Noord-Brabant](https://nb.woonzorgwijzer.nl/app/map/1)
+  - **Provincies**: [Zuid-Holland](https://zh.woonzorgwijzer.nl/app/map/1), [Noord-Holland](https://nh.woonzorgwijzer.nl/app/map/1), [Noord-Brabant](https://nb.woonzorgwijzer.nl/app/map/1), [Gelderland](https://ge.woonzorgwijzer.nl/app/map/1)
