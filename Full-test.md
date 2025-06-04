@@ -12,8 +12,7 @@ full.py -version 17.4.6 -MT1 S1 -MT2 S2 -MT3 S3
 Invoking the above command runs all defined tests for version 17.4.6 under multithreading settings S1 S2 S3. At the end of the testingprocess a final report is produced. The profiler gathers the results of the version currently tested plus results of all geodms versions with semantic version number smaller or equal to the currently tested version. A final report looks as follows:
 ![image](https://github.com/user-attachments/assets/4a51d355-c162-4269-bfd6-9abaad565755)
 
-
-Each test ends with one of three states: "OK", "TIMEOUT" or other.
+Each test ends with one of three states: "OK":green, "TIMEOUT":grey or "Failed":red. Success of a test is determined depending on the test by the return code of the invoked runtime, binary file comparison, geodms test calculation rule or TIMEOUT. The TIMEOUT is default being hit when a test runs more than one hour.
 
 For each release a full test is performed, checking:
 - if the results of projects are still the same/comparable
