@@ -14,11 +14,6 @@ Invoking the above command runs all defined tests for version 17.4.6 under multi
 
 Each test ends with one of three states: "OK":green, "TIMEOUT":grey or "Failed":red. Success of a test is determined depending on the test by the return code of the invoked runtime, binary file comparison, geodms test calculation rule or TIMEOUT. The TIMEOUT is default being hit when a test runs more than one hour.
 
-For each release a full test is performed, checking:
-- if the results of projects are still the same/comparable
-- the performance of projects
-- the highest committed RAM memory charged
-
 # Process
 A setup can already be made available on the [Releases](https://github.com/ObjectVision/GeoDMS/releases) page before the test results are ready, but then as pre-lease.   
 After the tests results are checked and published, the version may become the (latest) release. 
