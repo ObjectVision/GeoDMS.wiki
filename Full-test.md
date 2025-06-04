@@ -28,33 +28,43 @@ Tests are named as follows: t[number]_[optional:major]_[optional:minor]_[name]. 
 # Current tests
 name|owner|repo|item|success
 :-- | :-- | :-- | :-- | :-- 
-T010 Operator test (multiple MT variants)|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-T050 Storage Write Shape Polygon Folder Compare|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-T060 Storage BAGSnapshot Utrecht GeoPackage Compare|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-T100 network connect|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-T102 network od pc6 sparse|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-T151 conversie bl rd test|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-T1630 expandtests (multiple MT variants)|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-T1640 value info|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t1642 value info group by|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t1742 command statistics|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t200 grid Poly2Grid|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t300 xml ReadParse|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t301 BAG ResidentialType|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t405 1 NetworkModel PBL prepare data|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest||
-t405 2 NetworkModel PBL indicators|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest||
-t410 NetworkModel EU indicators|Jip|https://github.com/ObjectVision/NetworkModel_EU; branch: RegressieTest||
-t530 Hestia Zeewolde in 3 PG's||git repo: https://github.com/RuudvandenWijngaart/VestaDV<br>branch: GeoDmsFullTest_Hestia2024<br>file: Runs/hestiarun.dms<br>item: /t530_hestia2024/result_html<br>ConfigOption: %HestiaDataDir%=E:\sourceData\SD51<br>SourceData from https://pbl.sliksvn.com/vesta/SD51||
-t611 lus demo 2023 results test|Jip|http://svn.objectvision.nl/public/geodms/prj/lus_demo||
-t640 1 RSopen prepare base data|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; ||
-t640 2 RSopen MakeVariantData|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen;||
-t640 3 RSopen indicator results test|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen;||
+t010_operator_test (multiple MT variants)|Martin|https://github.com/ObjectVision/GeoDMS-Test||
+t050_Storage_Write_Shape_Polygon_Folder_Compare|Martin|https://github.com/ObjectVision/GeoDMS-Test||
+t060_Storage_BAGSnapshot_Utrecht_GeoPackage_Compare|Martin|https://github.com/ObjectVision/GeoDMS-Test||
+t100_network_connect|Martin|https://github.com/ObjectVision/GeoDMS-Test||
+t101_network_od_pc4_dense|Martin|https://github.com/ObjectVision/GeoDMS-Test||
+t102_network_od_pc6_sparse|Martin|https://github.com/ObjectVision/GeoDMS-Test||
+t151_conversie_bl_rd_test|Martin|https://github.com/ObjectVision/GeoDMS-Test||
+t200_grid_Poly2Grid|Martin|https://github.com/ObjectVision/GeoDMS-Test||
+t300_xml_ReadParse|Martin|https://github.com/ObjectVision/GeoDMS-Test||
+t301_BAG_ResidentialType|Martin|https://github.com/ObjectVision/GeoDMS-Test||
+t405_1_NetworkModel PBL_prepare_data|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest||
+t405_2_1_NetworkModel_PBL_zonder_fence|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest||
+t405_2_2_NetworkModel_PBL_indicator_zonder_fence|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest||
+t405_3_1_NetworkModel_PBL_met_fence|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest||
+t405_3_2_NetworkModel_PBL_indicator_met_fence|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest||
+t410_NetworkModel_EU_indicator_results_test|Jip|https://github.com/ObjectVision/NetworkModel_EU; branch: RegressieTest||
+t611_lus_demo_2023_results_test|Jip|http://svn.objectvision.nl/public/geodms/prj/lus_demo||
+t641_1_1_RSopen_prepare_base_data_Generate_Run1|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; ||
+t641_1_2_RSopen_prepare_base_data|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; ||
+t641_2_RSopen_MakeVariantData_Generate_Run1|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; ||
+t641_2_RSopen_MakeVariantData|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; ||
+t641_3_RSopen_indicator_results_test_Generate|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; ||
+t641_3_RSopen_indicator_results_test_result_html|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; ||
 t710 2UP indicator results zonder CalCache|Erik|||
 t711 2UP indicator results met CalCache|Erik|||
 t720 2BURP|Jip|||
 t810 ValLuisa Czech LU POP|Erik|||
 t910 cusa2 Africa test|Jip|OVSRV5, based on JRC-GitBranch||
 
+old:
+t530 Hestia Zeewolde in 3 PG's||git repo: https://github.com/RuudvandenWijngaart/VestaDV<br>branch: GeoDmsFullTest_Hestia2024<br>file: Runs/hestiarun.dms<br>item: /t530_hestia2024/result_html<br>ConfigOption: %HestiaDataDir%=E:\sourceData\SD51<br>SourceData from https://pbl.sliksvn.com/vesta/SD51||
+t640 1 RSopen prepare base data|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; ||
+t640 2 RSopen MakeVariantData|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen;||
+t640 3 RSopen indicator results test|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen;||
 
-
-
+gui:
+T1630 expandtests (multiple MT variants)|Martin|https://github.com/ObjectVision/GeoDMS-Test||
+T1640 value info|Martin|https://github.com/ObjectVision/GeoDMS-Test||
+t1642 value info group by|Martin|https://github.com/ObjectVision/GeoDMS-Test||
+t1742 command statistics|Martin|https://github.com/ObjectVision/GeoDMS-Test||
