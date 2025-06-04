@@ -59,12 +59,3 @@ t1630_expandtests_(multiple MT variants)|Martin|[link](https://github.com/Object
 t1640_value_info|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
 t1642_value_info_group_by|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
 t1742_command_statistics|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
-
-old:
-t530 Hestia Zeewolde in 3 PG's||git repo: https://github.com/RuudvandenWijngaart/VestaDV<br>branch: GeoDmsFullTest_Hestia2024<br>file: Runs/hestiarun.dms<br>item: /t530_hestia2024/result_html<br>ConfigOption: %HestiaDataDir%=E:\sourceData\SD51<br>SourceData from https://pbl.sliksvn.com/vesta/SD51||
-t640 1 RSopen prepare base data|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; ||
-t640 2 RSopen MakeVariantData|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen;||
-t640 3 RSopen indicator results test|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen;||
-
-gui:
-
