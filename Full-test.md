@@ -27,16 +27,16 @@ Tests are named as follows: t[number]_[optional:major]_[optional:minor]_[name]. 
 # Current tests
 name|owner|repo|item|success
 :-- | :-- | :-- | :-- | :-- 
-t010_operator_test (multiple MT variants)|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t050_Storage_Write_Shape_Polygon_Folder_Compare|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t060_Storage_BAGSnapshot_Utrecht_GeoPackage_Compare|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t100_network_connect|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t101_network_od_pc4_dense|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t102_network_od_pc6_sparse|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t151_conversie_bl_rd_test|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t200_grid_Poly2Grid|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t300_xml_ReadParse|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t301_BAG_ResidentialType|Martin|https://github.com/ObjectVision/GeoDMS-Test||
+t010_operator_test (multiple MT variants)|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
+t050_Storage_Write_Shape_Polygon_Folder_Compare|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
+t060_Storage_BAGSnapshot_Utrecht_GeoPackage_Compare|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
+t100_network_connect|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
+t101_network_od_pc4_dense|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
+t102_network_od_pc6_sparse|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
+t151_conversie_bl_rd_test|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
+t200_grid_Poly2Grid|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
+t300_xml_ReadParse|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
+t301_BAG_ResidentialType|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
 t405_1_NetworkModel PBL_prepare_data|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest||
 t405_2_1_NetworkModel_PBL_zonder_fence|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest||
 t405_2_2_NetworkModel_PBL_indicator_zonder_fence|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest||
