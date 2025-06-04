@@ -54,7 +54,7 @@ t710 2UP indicator results zonder CalCache|Erik|||
 t711 2UP indicator results met CalCache|Erik|||
 t720 2BURP|Jip|||
 t810 ValLuisa Czech LU POP|Erik|||
-t910 cusa2 Africa test|Jip|OVSRV5, based on JRC-GitBranch||
+t910 cusa2 Africa test|Jip|[link](https://github.com/ObjectVision/cusa2_Africa)||
 
 old:
 t530 Hestia Zeewolde in 3 PG's||git repo: https://github.com/RuudvandenWijngaart/VestaDV<br>branch: GeoDmsFullTest_Hestia2024<br>file: Runs/hestiarun.dms<br>item: /t530_hestia2024/result_html<br>ConfigOption: %HestiaDataDir%=E:\sourceData\SD51<br>SourceData from https://pbl.sliksvn.com/vesta/SD51||
