@@ -26,6 +26,25 @@ attribute<meter> A (ADomain) := B + C,  descr = "A is the sum of 
 }
 ````
 
+This could be very convenient when decoupling data into a write and a read.
+
+```
+unit<uint64> CALC := unique_uint64(OD_pair_rel)
+, StorageName = "='%LocalDataProjDir%/Temp/'+LeftStr+RightStr+'.fss'"
+{
+	attribute<Euro>                 Price                       := Min_Index -> Price;
+}
+
+unit<uint64> Result
+: StorageName = "=PropValue(CALC, 'StorageName')"
+, StorageReadOnly = "true"
+{
+	attribute<Euro>                 Price;
+}
+
+```
+
+
 ## see also
 
 - [[SubItem_PropValues]]
