@@ -14,6 +14,10 @@ Invoking the above command runs all defined tests for version 17.4.6 under multi
 
 Each test ends with one of three states: "OK":green, "TIMEOUT":grey or "Failed":red. Success of a test is determined depending on the test by the return code of the invoked runtime, binary file comparison, geodms test calculation rule or TIMEOUT. The TIMEOUT is default being hit when a test runs more than one hour.
 
+Rows denote a given test, columns denote a given combination of geodms version and multithreading settings. Each row-col test element gives the status at first but can be expanded by clicking on the arrow-dropdown for more details. The whole row can be expanded by clicking on the test name. Each row-col test element has three tools: the file-tool shows the log of the given test. The globe-tool copies the used geodmsrun command to clipboard and the line-tool opens a figure with full profiles of the current test and all tests to the right of that row-col test element. The figure for t401_1_NetworkModel_PBL_prepare_data looks for instance as follows:
+![image](https://github.com/user-attachments/assets/a8328fb0-f0d2-43b8-9ada-d72f78a8eaa3)
+
+
 # Process
 A setup can already be made available on the [Releases](https://github.com/ObjectVision/GeoDMS/releases) page before the test results are ready, but then as pre-lease.   
 After the tests results are checked and published, the version may become the (latest) release. 
