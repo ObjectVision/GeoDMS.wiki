@@ -1,8 +1,11 @@
 # Introduction
 Geodms release candidates go through multiple stages of testing where the full test is the final stage. The full test consists of a series of regression tests that range from small operator tests to larger project tests.
 
+
 # How the testing works
 Regression testing is performed using the following profiler: https://github.com/ObjectVision/GeoDMS/tree/v17/profiler, written in python. This profiler samples a user defined process every second until the process ends. Key variables for each sample are: cpu-usage, commit charge, number of threads, total-read and total-write.
+
+Each test can end with three states succeed or fail. The state 
 
 
 For each release a full test is performed, checking:
@@ -13,6 +16,9 @@ For each release a full test is performed, checking:
 # Process
 A setup can already be made available on the [Releases](https://github.com/ObjectVision/GeoDMS/releases) page before the test results are ready, but then as pre-lease.   
 After the tests results are checked and published, the version may become the (latest) release. 
+
+# Test naming convention
+Tests are named as follows: t[number]_[optional:major]_[optional:minor]_[name]. Examples of valid test names are: t010_operator_test, t405_1_NetworkModel_PBL_prepare_data and T405_2_1_NetworkModel_PBL_zonderFence.
 
 # Current tests
 
