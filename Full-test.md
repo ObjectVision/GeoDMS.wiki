@@ -52,7 +52,7 @@ t641_3_RSopen_indicator_results_test_Generate|Jip|[link](https://github.com/Obje
 t641_3_RSopen_indicator_results_test_result_html|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
 t710 2UP indicator results zonder CalCache|Erik|||
 t711 2UP indicator results met CalCache|Erik|||
-t720 2BURP|Jip|||
+t720 2BURP|Jip|[link](https://github.com/ObjectVision/2BURP/tree/RegressionTest)||
 t810 ValLuisa Czech LU POP|Erik|[link](https://github.com/ObjectVision/valuisa)||
 t910 cusa2 Africa test|Jip|[link](https://github.com/ObjectVision/cusa2_Africa)||
 
