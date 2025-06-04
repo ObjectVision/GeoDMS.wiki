@@ -26,7 +26,7 @@ attribute<meter> A (ADomain) := B + C,  descr = "A is the sum of 
 }
 ````
 
-This could be very convenient when decoupling data into a write and a read.
+This can be particularly convenient when decoupling data into a write and a read, especially when a complex storage name is configured. 
 
 ```
 unit<uint64> CALC := unique_uint64(OD_pair_rel)
