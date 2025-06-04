@@ -43,7 +43,7 @@ t405_2_2_NetworkModel_PBL_indicator_zonder_fence|Jip|[link](https://github.com/O
 t405_3_1_NetworkModel_PBL_met_fence|Jip|[link](https://github.com/ObjectVision/NetworkModel_PBL/tree/RegressieTest)||
 t405_3_2_NetworkModel_PBL_indicator_met_fence|Jip|[link](https://github.com/ObjectVision/NetworkModel_PBL/tree/RegressieTest)||
 t410_NetworkModel_EU_indicator_results_test|Jip|[link](https://github.com/ObjectVision/NetworkModel_EU/tree/RegressieTest)||
-t611_lus_demo_2023_results_test|Jip|http://svn.objectvision.nl/public/geodms/prj/lus_demo||
+t611_lus_demo_2023_results_test|Jip|[link](http://svn.objectvision.nl/public/geodms/prj/lus_demo)||
 t641_1_1_RSopen_prepare_base_data_Generate_Run1|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
 t641_1_2_RSopen_prepare_base_data|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
 t641_2_RSopen_MakeVariantData_Generate_Run1|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
