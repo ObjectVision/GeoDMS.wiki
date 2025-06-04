@@ -50,11 +50,15 @@ t641_2_RSopen_MakeVariantData_Generate_Run1|Jip|[link](https://github.com/Object
 t641_2_RSopen_MakeVariantData|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
 t641_3_RSopen_indicator_results_test_Generate|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
 t641_3_RSopen_indicator_results_test_result_html|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
-t710 2UP indicator results zonder CalCache|Erik|||
-t711 2UP indicator results met CalCache|Erik|||
-t720 2BURP|Jip|[link](https://github.com/ObjectVision/2BURP/tree/RegressionTest)||
-t810 ValLuisa Czech LU POP|Erik|[link](https://github.com/ObjectVision/valuisa)||
-t910 cusa2 Africa test|Jip|[link](https://github.com/ObjectVision/cusa2_Africa)||
+t710_2UP_indicator_results_zonder_CalCache|Erik|||
+t711_2UP_indicator_results_met_CalCache|Erik|||
+t720_2BURP|Jip|[link](https://github.com/ObjectVision/2BURP/tree/RegressionTest)||
+t810_ValLuisa_Czech_LU_POP|Erik|[link](https://github.com/ObjectVision/valuisa)||
+t910_cusa2_Africa_test|Jip|[link](https://github.com/ObjectVision/cusa2_Africa)||
+t1630_expandtests_(multiple MT variants)|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
+t1640_value_info|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
+t1642_value_info_group_by|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
+t1742_command_statistics|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
 
 old:
 t530 Hestia Zeewolde in 3 PG's||git repo: https://github.com/RuudvandenWijngaart/VestaDV<br>branch: GeoDmsFullTest_Hestia2024<br>file: Runs/hestiarun.dms<br>item: /t530_hestia2024/result_html<br>ConfigOption: %HestiaDataDir%=E:\sourceData\SD51<br>SourceData from https://pbl.sliksvn.com/vesta/SD51||
@@ -63,7 +67,4 @@ t640 2 RSopen MakeVariantData|Jip|774b78d4, git repo: https://github.com/ObjectV
 t640 3 RSopen indicator results test|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen;||
 
 gui:
-T1630 expandtests (multiple MT variants)|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-T1640 value info|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t1642 value info group by|Martin|https://github.com/ObjectVision/GeoDMS-Test||
-t1742 command statistics|Martin|https://github.com/ObjectVision/GeoDMS-Test||
+
