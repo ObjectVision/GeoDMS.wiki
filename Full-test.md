@@ -44,12 +44,12 @@ t405_3_1_NetworkModel_PBL_met_fence|Jip|https://github.com/ObjectVision/NetworkM
 t405_3_2_NetworkModel_PBL_indicator_met_fence|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest||
 t410_NetworkModel_EU_indicator_results_test|Jip|https://github.com/ObjectVision/NetworkModel_EU; branch: RegressieTest||
 t611_lus_demo_2023_results_test|Jip|http://svn.objectvision.nl/public/geodms/prj/lus_demo||
-t641_1_1_RSopen_prepare_base_data_Generate_Run1|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; ||
-t641_1_2_RSopen_prepare_base_data|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; ||
-t641_2_RSopen_MakeVariantData_Generate_Run1|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; ||
-t641_2_RSopen_MakeVariantData|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; ||
-t641_3_RSopen_indicator_results_test_Generate|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; ||
-t641_3_RSopen_indicator_results_test_result_html|Jip|774b78d4, git repo: https://github.com/ObjectVision/RSopen; ||
+t641_1_1_RSopen_prepare_base_data_Generate_Run1|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
+t641_1_2_RSopen_prepare_base_data|Jip|774b78d4,[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
+t641_2_RSopen_MakeVariantData_Generate_Run1|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
+t641_2_RSopen_MakeVariantData|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
+t641_3_RSopen_indicator_results_test_Generate|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
+t641_3_RSopen_indicator_results_test_result_html|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
 t710 2UP indicator results zonder CalCache|Erik|||
 t711 2UP indicator results met CalCache|Erik|||
 t720 2BURP|Jip|||
