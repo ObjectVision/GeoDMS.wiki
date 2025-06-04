@@ -37,11 +37,11 @@ t151_conversie_bl_rd_test|Martin|[link](https://github.com/ObjectVision/GeoDMS-T
 t200_grid_Poly2Grid|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
 t300_xml_ReadParse|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
 t301_BAG_ResidentialType|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
-t405_1_NetworkModel PBL_prepare_data|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest||
-t405_2_1_NetworkModel_PBL_zonder_fence|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest||
-t405_2_2_NetworkModel_PBL_indicator_zonder_fence|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest||
-t405_3_1_NetworkModel_PBL_met_fence|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest||
-t405_3_2_NetworkModel_PBL_indicator_met_fence|Jip|https://github.com/ObjectVision/NetworkModel_PBL; branch: RegressieTest||
+t405_1_NetworkModel PBL_prepare_data|Jip|[link](https://github.com/ObjectVision/NetworkModel_PBL/tree/RegressieTest)||
+t405_2_1_NetworkModel_PBL_zonder_fence|Jip|[link](https://github.com/ObjectVision/NetworkModel_PBL/tree/RegressieTest)||
+t405_2_2_NetworkModel_PBL_indicator_zonder_fence|Jip|[link](https://github.com/ObjectVision/NetworkModel_PBL/tree/RegressieTest)||
+t405_3_1_NetworkModel_PBL_met_fence|Jip|[link](https://github.com/ObjectVision/NetworkModel_PBL/tree/RegressieTest)||
+t405_3_2_NetworkModel_PBL_indicator_met_fence|Jip|[link](https://github.com/ObjectVision/NetworkModel_PBL/tree/RegressieTest)||
 t410_NetworkModel_EU_indicator_results_test|Jip|https://github.com/ObjectVision/NetworkModel_EU; branch: RegressieTest||
 t611_lus_demo_2023_results_test|Jip|http://svn.objectvision.nl/public/geodms/prj/lus_demo||
 t641_1_1_RSopen_prepare_base_data_Generate_Run1|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
