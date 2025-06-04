@@ -1,4 +1,7 @@
-# What is tested
+# Introduction
+Geodms release candidates go through multiple stages of testing. The full test is comprised of a series of regression tests that range from small operator tests to larger project tests.
+
+# How the testing works
 For each release a full test is performed, checking:
 - if the results of projects are still the same/comparable
 - the performance of projects
