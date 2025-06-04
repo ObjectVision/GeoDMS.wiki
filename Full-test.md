@@ -1,7 +1,6 @@
 # Introduction
 Geodms release candidates go through multiple stages of testing where the full test is the final stage. The full test consists of a series of regression tests that range from small operator tests to larger project tests.
 
-
 # How the testing works
 Regression testing is performed using the following profiler: https://github.com/ObjectVision/GeoDMS/tree/v17/profiler, written in python. This profiler samples a user defined process every second until the process ends. Key variables for each sample are: cpu-usage, commit charge, number of threads, total-read and total-write.
 
