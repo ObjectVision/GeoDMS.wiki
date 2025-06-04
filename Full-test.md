@@ -53,7 +53,7 @@ t641_3_RSopen_indicator_results_test_result_html|Jip|[link](https://github.com/O
 t710 2UP indicator results zonder CalCache|Erik|||
 t711 2UP indicator results met CalCache|Erik|||
 t720 2BURP|Jip|||
-t810 ValLuisa Czech LU POP|Erik|||
+t810 ValLuisa Czech LU POP|Erik|[link](https://github.com/ObjectVision/valuisa)||
 t910 cusa2 Africa test|Jip|[link](https://github.com/ObjectVision/cusa2_Africa)||
 
 old:
