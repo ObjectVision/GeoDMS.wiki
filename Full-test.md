@@ -27,7 +27,7 @@ Tests are named as follows: t[number]_[optional:major]_[optional:minor]_[name]. 
 # Current tests
 name|owner|repo|item|success
 :-- | :-- | :-- | :-- | :-- 
-t010_operator_test (multiple MT variants)|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
+t010_operator_test|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
 t050_Storage_Write_Shape_Polygon_Folder_Compare|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
 t060_Storage_BAGSnapshot_Utrecht_GeoPackage_Compare|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
 t100_network_connect|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
@@ -55,7 +55,7 @@ t711_2UP_indicator_results_met_CalCache|Erik|||
 t720_2BURP|Jip|[link](https://github.com/ObjectVision/2BURP/tree/RegressionTest)||
 t810_ValLuisa_Czech_LU_POP|Erik|[link](https://github.com/ObjectVision/valuisa)||
 t910_cusa2_Africa_test|Jip|[link](https://github.com/ObjectVision/cusa2_Africa)||
-t1630_expandtests_(multiple MT variants)|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
+t1630_expandtests|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
 t1640_value_info|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
 t1642_value_info_group_by|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
 t1742_command_statistics|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
