@@ -6,7 +6,7 @@
 
 ## definition
 
-dist2(*point_data_item*, *values unit*) results in a new [[attribute]] of a [[grid domain]] with the **distances** to the *point_data_item* [[argument]].
+dist2(*point_data_item*, *values unit*) results in a new [[attribute]] of a [[grid domain]] with the **squared distances** to the *point_data_item* [[argument]].
 
 The *values unit* argument is the [[values unit]] of the resulting attribute.
 
