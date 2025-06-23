@@ -47,6 +47,7 @@ Examples how to convert coordinates can be found [[here|coordinate conversions]]
 
 -   [[value]]
 -   [[convert]]
+-   [[rounded_convert]]
 
 <!-- -->
 
