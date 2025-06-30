@@ -20,7 +20,7 @@ classify(*a*, *ClassBreak*) results in a **classified data item** with the [[ind
 ## example
 
 ```
-attribute<m_5K> classifyNrInh (DistrictDomain) := classify(NrInh, inh_4K/ClassBreaks);
+attribute<inh_4K> classifyNrInh (DistrictDomain) := classify(NrInh, inh_4K/ClassBreaks);
 ```
 
 | NrInh |ClassifyNrInh|
