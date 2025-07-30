@@ -26,7 +26,7 @@ In order for vcpkg to properly build the python bindings make sure that you eith
 
 - Download the Intel® oneAPI Base Toolkit online installer [here](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html).
 - Run the installer and select "Custom Installation" and click Customize. Make sure Integrated Performance Primitives (IPP) is selected and unselect all other options components. 
-- [Optional] In case of installing the IPP library to a custom location, adjust the paths accordingly in the GeoDMS local clone in file `/geo/dll/GeoDLL.vcxproj` for _AdditionalIncludeDirectories_ and _AdditionalLibraryDirectories_ properties.
+- [Optional] In case of installing the IPP library to a custom location, adjust the paths _C:\Program Files (x86)\Intel\oneAPI\ipp_ accordingly in the GeoDMS local clone in file `/geo/dll/GeoDLL.vcxproj` for _AdditionalIncludeDirectories_ and _AdditionalLibraryDirectories_ properties.
  
 ## Install the QT Gui framework
 
