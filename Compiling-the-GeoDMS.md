@@ -41,7 +41,10 @@ In order for vcpkg to properly build the python bindings make sure that you eith
   ![image](https://github.com/user-attachments/assets/491e84e5-76e4-43b1-bb5f-7ffc60ea21e7)
 
 
-- Restart Visual Studio (2022). Then make sure to add the installed Qt version using Tools>Options>Qt>Qt Versions. Then click Add and click the ... to open the file browser. Here, navigate to `qmake.exe`: e.g. `C:\Qt\6.9.0\msvc2019_64\bin\qmake.exe`. 
+- Restart Visual Studio (2022). Then make sure to add the installed Qt version using Tools>Options>Qt>Qt Versions. Then click Add and click the ... to open the file browser. Here, navigate to `qmake.exe`: e.g. `C:\Qt\6.9.0\msvc2019_64\bin\qmake.exe`: 
+
+<img width="712" height="481" alt="image" src="https://github.com/user-attachments/assets/340f7cdc-ec9b-43da-b090-3940f1bfb4e5" />
+
 
 - Open the GeoDMS solution file _all22.sln_ in Visual Studio (2022).
 
