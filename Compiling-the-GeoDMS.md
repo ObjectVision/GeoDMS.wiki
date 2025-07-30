@@ -7,7 +7,7 @@ Our recommended compilation platform is Microsoft Visual Studio (2022) community
 
 
 
-## clone GeoDMS from Github
+## Get the GeoDMS source code
 
 Clone GeoDMS from the [Github repository](https://github.com/ObjectVision/GeoDMS).
 
