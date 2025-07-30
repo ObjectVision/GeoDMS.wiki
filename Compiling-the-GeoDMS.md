@@ -45,7 +45,7 @@ In order for vcpkg to properly build the python bindings make sure that you eith
 
 - Open the GeoDMS solution file _all22.sln_ in Visual Studio (2022).
 
-- In the Solution Explorer right-click GeoDmsGuiQt > Properties, make sure the Qt version is set to the installed version. To do this, go to the Solution Explorer> right-click on 'GeoDmsGuiQt', select properties at the bottom, go to Qt Project Settings, and set the 'Qt Installation' value to the installed Qt version from the previous step.
+- In the Solution Explorer right-click GeoDmsGuiQt > click Properties, go to Qt Project Settings and in the Qt Installation field make sure the correct Qt version is set. To do this, go to the Solution Explorer> right-click on 'GeoDmsGuiQt', select properties at the bottom, go to Qt Project Settings, and set the 'Qt Installation' value to the installed Qt version from the previous step.
 
   ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/257e5aaf-9d30-4c28-8a3f-07fae0f25be4)
 
