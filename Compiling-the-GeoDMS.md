@@ -54,8 +54,15 @@ In order for vcpkg to properly build the python bindings make sure that you eith
 
 ## Building GeoDMS
 
-Open the solution file `geodms/trunk/all22.sln` in Microsoft Visual Studio (2022). You see that GeoDMS consists of various projects from
-which we will create `.dll` files. There are four build configurations: a Release and Debug version in both x64 and Win32. Right-click GeoDmsRun from the Solution Explorer window and click "Set as Startup Project". In order to build GeoDmsRun either go to option: Build > Build Solution or use the hotkey Ctrl-Shift-B, or alternatively, right-click each individual component of GeoDMS and select Build in the following order:
+- Open the solution file `geodms/trunk/all22.sln` in Microsoft Visual Studio (2022). You see that GeoDMS consists of various projects from
+which we will create `.dll` files. 
+
+- Select Release as x64:
+<img width="648" height="77" alt="image" src="https://github.com/user-attachments/assets/eac2f333-9950-4825-b4c7-4b37a7bfc283" />
+
+- Right-click GeoDmsRun from the Solution Explorer window and click "Set as Startup Project". In order to build GeoDmsRun either go to option: Build > Build Solution or use the hotkey Ctrl-Shift-B
+
+- (optional) Or  alternatively, right-click each individual component of GeoDMS and select Build in the following order:
 
 1. Rtc (Runtime Core Library)
 2. Sym (configuration syntax parser and producer of an internal representation of a model and its calculation rules.)
