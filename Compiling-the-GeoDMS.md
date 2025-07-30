@@ -1,6 +1,5 @@
-This page describes how to compile GeoDmsRun.exe from source on Windows. The process is bound to change through an ongoing effort to make the source code more accessible to the open-source community. The compilation is performed using Microsoft Visual Studio (2022), which can be downloaded [here](https://visualstudio.microsoft.com/vs/community/). During the installation of VS2022, make sure to install the latest versions of additional components:
-
-![image](https://github.com/user-attachments/assets/ab6cb0c4-f752-4ed7-b21c-d6daa405635e)
+This page describes how to compile GeoDmsRun.exe from source on Windows. The process is bound to change through an ongoing effort to make the source code more accessible to the open-source community, stuck with a step or see something that is incomplete? Feel free to open an [issue](https://github.com/ObjectVision/GeoDMS/issues)!. For compilation platform we recommend using Microsoft Visual Studio (2022) community edition, which can be downloaded [here](https://visualstudio.microsoft.com/vs/community/). Make sure the "Desktop development with C++" is installed:
+<img width="889" height="414" alt="image" src="https://github.com/user-attachments/assets/48303cdf-c38f-4be6-a452-7c090f4721b8" />
 
 This document is written as a chronological guide.
 
