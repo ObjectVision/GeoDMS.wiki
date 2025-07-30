@@ -11,7 +11,7 @@ Our recommended compilation platform is Microsoft Visual Studio (2022) community
 
 Clone GeoDMS from the [Github repository](https://github.com/ObjectVision/GeoDMS).
 
-## setting up external dependencies
+## Setting up external dependencies
 
 #### **vcpkg: boost, cgal, gdal,  geos, OpenSSL and pybind11**
 
