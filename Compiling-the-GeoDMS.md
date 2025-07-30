@@ -64,6 +64,8 @@ which we will create `.dll` files.
 
 - (optional) Or  alternatively, right-click each individual component of GeoDMS and select Build in the following order:
 
+TODO: add unload / reload information
+
 1. Rtc (Runtime Core Library)
 2. Sym (configuration syntax parser and producer of an internal representation of a model and its calculation rules.)
 3. Tic (Tree Item Classes, Data Items, Units and related services.)
