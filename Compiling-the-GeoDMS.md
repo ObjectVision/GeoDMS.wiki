@@ -44,11 +44,10 @@ Also, for the project properties, make sure the Qt version is set to the install
 
   ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/257e5aaf-9d30-4c28-8a3f-07fae0f25be4)
 
-## building the GeoDMS DLLs
+## Building GeoDMS
 
 Open the solution file `geodms/trunk/all22.sln` in Microsoft Visual Studio (2022). You see that GeoDMS consists of various projects from
-which we will create `.dll` files. There are four build configurations: a Release and Debug version in both x64 and Win32. Use Ctrl-Shift-B to
-build the whole solution, or alternatively, follow these steps as a roadmap to build GeoDmsRun.exe:
+which we will create `.dll` files. There are four build configurations: a Release and Debug version in both x64 and Win32. Right-click GeoDmsRun from the Solution Explorer window and click "Set as Startup Project". In order to build GeoDmsRun either go to option: Build > Build Solution or use the hotkey Ctrl-Shift-B, or alternatively, right-click each individual component of GeoDMS and select Build in the following order:
 
 1. Rtc (Runtime Core Library)
 2. Sym (configuration syntax parser and producer of an internal representation of a model and its calculation rules.)
