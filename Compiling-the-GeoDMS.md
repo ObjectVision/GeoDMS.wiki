@@ -30,6 +30,8 @@ In order for vcpkg to properly build the python bindings make sure that you eith
  
 ## Install the QT Gui framework
 
+- Make sure you have created a QT user account [here](https://login.qt.io/register), this is needer during installation. 
+
 - Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt (<mark style="background-color: yellow">version 6.9.0 as of May 2025)</mark>, using the Qt installer. You can deselect all components, except `MSVC 2022 64-bit` in the Qt/Qt x.x.x folder.
 
 ![image](https://github.com/user-attachments/assets/e2562cdd-4ee2-4bdf-b77b-72d5b7591306)
