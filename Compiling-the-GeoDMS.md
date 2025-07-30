@@ -58,7 +58,7 @@ In order for vcpkg to properly build the python bindings make sure that you eith
 which we will create `.dll` files. 
 
 - Select Release as x64:
-<img width="648" height="77" alt="image" src="https://github.com/user-attachments/assets/eac2f333-9950-4825-b4c7-4b37a7bfc283" />
+<img width="463" height="86" alt="image" src="https://github.com/user-attachments/assets/f0f77725-27fe-4621-a2ec-2e94522ceec2" />
 
 - Right-click GeoDmsRun from the Solution Explorer window and click "Set as Startup Project". In order to build GeoDmsRun either go to option: Build > Build Solution or use the hotkey Ctrl-Shift-B
 
