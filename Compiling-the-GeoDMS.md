@@ -36,7 +36,7 @@ In order for vcpkg to properly build the python bindings make sure that you eith
 
 ![image](https://github.com/user-attachments/assets/e2562cdd-4ee2-4bdf-b77b-72d5b7591306)
 
-- In Visual Studio (2022), install the `Qt Visual Studio Tools` extension. When you click install, the installation will start when you close Visual Studio. 
+- In Visual Studio (2022), install the `Qt Visual Studio Tools` extension using menu: Extensions > Manage Extensions and search for Qt Visual Studio Tools. Click install and close Visual Studio in order to start the extension installation. 
 
   ![image](https://github.com/user-attachments/assets/491e84e5-76e4-43b1-bb5f-7ffc60ea21e7)
 
