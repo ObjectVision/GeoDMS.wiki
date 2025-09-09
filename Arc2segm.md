@@ -15,7 +15,7 @@ The function results in a new [[domain unit]] with two [[subitems|subitem]]:
 
 ## description
 
-The arc2segm function is used to split up an arc geometry from which intermediates need to become nodes in a network.
+The arc2segm function is used to split an arc geometry into intermediates that become nodes in a network. This operator can also be applied to polygons; however, when the set includes lakes, it generates "lines" for the connecting lines. 
 
 ## applies to
 
