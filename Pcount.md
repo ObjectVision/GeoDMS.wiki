@@ -6,6 +6,7 @@
 - pcount_uint8(*a*), pcount_uint16(*a*), pcount_uint32(*a*), pcount_uint64(*a*)
 
 ## description
+pcount is short for partition count, and is used to obtain a count for each possible value of a relational atttribute, i.e. an attribute with values than is or can be the domain of other attributes.
 
 - pcount(a) is defined as the count of the **number of entries** of a [[relation]] in the related [[domain unit]]. The values type is the cardinality type of the values of the domain of *a*:
   - Int8, UInt8 -> UInt8; 
