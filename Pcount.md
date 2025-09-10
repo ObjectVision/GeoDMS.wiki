@@ -3,7 +3,7 @@
 ## syntax
 
 - pcount(*a*)
-- pcount_uint(8|16|32|64)(a)
+- pcount_uint8(*a*), pcount_uint16(*a*), pcount_uint32(*a*), pcount_uint64(*a*)
 
 ## description
 
