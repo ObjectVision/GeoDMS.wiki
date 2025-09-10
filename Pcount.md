@@ -6,7 +6,7 @@
 - pcount_uint8(*a*), pcount_uint16(*a*), pcount_uint32(*a*), pcount_uint64(*a*)
 
 ## description
-pcount is short for partition count, and is used to obtain a count for each possible value of a relational atttribute, i.e. an attribute with values than is or can be the domain of other attributes.
+pcount is short for partition count, and is used to obtain a count for each possible value of a relational attribute, i.e. an attribute with values than is or can be the domain of other attributes.
 
 The domain of the results of these functions is set to the values unit of the argument *a*.
 
