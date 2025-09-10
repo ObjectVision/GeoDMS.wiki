@@ -17,7 +17,7 @@ The domain of the results of these functions is set to the values unit of the ar
   - Int64, UInt64, IPoint, UPoint -> UInt64.
 - pcount_uint(8|16|32|64)(a) are pcount variants resulting in uint8, uint16, uint32, or uint64 [[data items|data item]] respectively, which saves memory when one knows that the number of occurrences of each value of *a* does not exceed the maximum number of the specified values type.
 
-Use the [[has_any]](a) function if only the occurence of values is required.
+Use the [[has_any]] (*a*) function if only the occurence of values is required.
 
 ## applies to
 
