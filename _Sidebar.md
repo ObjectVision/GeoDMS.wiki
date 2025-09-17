@@ -1,5 +1,3 @@
-[[images/logo_ov.png]]
-
 [[GeoDMS|Home]]
 
 - [[Software|Software]]
