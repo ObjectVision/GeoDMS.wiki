@@ -13,13 +13,13 @@ In SQL Create Table statements are used to define new tables. The Create Table s
 
 looks like this:
 
-<pre>
+```
 Create Table Building(
    Id               Text Primary Key,
    ConstructionTear Integer,
    Footprint        Double
 );
-</pre>
+```
 
 This statement only creates the table with the three fields. It does not add data to this table. Use [SQL](https://en.wikipedia.org/wiki/SQL) Insert Into statements to add data to these tables.
 
@@ -29,14 +29,14 @@ The SQL Create Table statement is, in GeoDMS terms, similar to defining a new [[
 Defining such a unit in the GeoDMS is usually combined with reading/configuring the data. The data can be read from
 multiple storage formats (see [[StorageManagers|StorageManager]], but for small amounts of data also from the configuration. The following example presents the configuration of the Building entity in the GeoDMS with it's [[attributes|attribute]] and data:
 
-<pre>
-unit&lt;uint32&gt; Building: NrOfRows = 4
+```
+unit<uint32> Building: NrOfRows = 4
 {
-    attribute&lt;string&gt;     Id:               ['bui001','bui002','bui003','bui004'];
-    attribute&lt;units/year&gt; ConstructionYear: [2010,2012,2015,2016];
-    attribute&lt;units/m2&gt;   Footprint:        [100,300,250,150];
+    attribute<string>     Id:               ['bui001','bui002','bui003','bui004'];
+    attribute<units/year> ConstructionYear: [2010,2012,2015,2016];
+    attribute<units/m2>   Footprint:        [100,300,250,150];
 }
-</pre>
+```
 
 The Building entity is configured as a unit32 domain unit. As the data is read from the configuration, the number of rows need to be configured.
 
@@ -50,21 +50,21 @@ In the GeoDMS [primary keys](https://en.wikipedia.org/wiki/Relational_database#P
 
 The presented configuration structure with primary data configured between square brackets is not so user-friendly for editing tables, as the data is not presented in a tabular structure to the editor. A more editor friendly configuration of the same data is presented in the following example:
 
-<pre>
-unit&lt;uint32> Building: NrOfRows = 4
+```
+unit<uint32> Building: NrOfRows = 4
 {
-    attribute&lt;string&gt;      id               := data/element/values[value(id(.) * data/nrAttr, data/element)];
-    attribute&lt;units/year&gt;  ConstructionYear := 
+    attribute<string>      id               := data/element/values[value(id(.) * data/nrAttr, data/element)];
+    attribute<units/year>  ConstructionYear := 
        value(data/element/values[value(id(.) * data/nrAttr + 1, data/element)], units/year);
-    attribute&lt;units/m2&gt;    Footprint        := 
+    attribute<units/m2>    Footprint        := 
        value(data/element/values[value(id(.) * data/nrAttr + 2, data/element)], units/m2);
     container data
     {
-        parameter&lt;uint32&gt; nrAttr := 3;
-        unit&lt;uint32&gt; element := Range(uint32, 0, nrAttr * #Building)
+        parameter<uint32> nrAttr := 3;
+        unit<uint32> element := Range(uint32, 0, nrAttr * #Building)
         {
-           attribute&lt;string&gt; values: [<I>
-              //    id  , ConstructionYear, Footprint </I>                
+           attribute<string> values: [
+              //    id  , ConstructionYear, Footprint                 
                'bui001' , '2010' ,'100'
               ,'bui002' , '2012' ,'300'
               ,'bui003' , '2015' ,'250'
@@ -73,6 +73,6 @@ unit&lt;uint32> Building: NrOfRows = 4
         }
     }
 }
-</pre>
+```
 
 With this way of configuring, data can easily be edited as a table.

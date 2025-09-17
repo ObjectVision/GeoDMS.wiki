@@ -16,13 +16,13 @@ This statement can be applied on our [[Relational model versus Semantic arrays]]
 
 GeoDMS configuration (the Appartment domain unit is configured in a src container):
 
-<pre>
-unit&lt;uint32&gt; singleAttSelection := 
+```
+unit<uint32> singleAttSelection := 
    select_with_attr_by_cond(
       DDL_Create/Apartment
      ,DDL_Create/Apartment/Town == 'BTown'
    );
-</pre>
+```
 
 In the example the [[select_with_attr_by_cond]] function is used to select elements from the DDL_Create/Apartment domain unit. The part _with_attr_ in the function name indicates all attributes from the first argument (DDL_Create/Apartment) become available for the selection domain. The condition is configured as second argument.
 
@@ -40,10 +40,10 @@ This statement can be applied on our relation model, resulting in the following 
 
 GeoDMS configuration (the Appartment domain unit is configured in a src container):
 
-<pre>
+```
 unit<uint32> MultipleAttSelection := 
    select_with_attr_by_cond(
       DDL_Create/Apartment
      ,DDL_Create/Apartment/ZipCode == 'AA6681' && DDL_Create/Apartment/Number == 3
    );
-</pre>
+```

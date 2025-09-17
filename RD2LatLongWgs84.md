@@ -6,8 +6,8 @@
 
 ## definition
 
-RD2LatLongWgs84(*geometry*, *value type*) converts the [[geometry]] [[argument]], expressed in the <B>[Dutch RD coordinate system](http://nl.wikipedia.org/wiki/RijksdriehoekscoB6rdinaten) towards the [Wgs84](http://en.wikipedia.org/wiki/World_Geodetic_System)
-projection</B> of the [LatLong coordinate system](http://en.wikipedia.org/wiki/Geographic_coordinate_system).
+RD2LatLongWgs84(*geometry*, *value type*) converts the [[geometry]] [[argument]], expressed in the [Dutch RD coordinate system](http://nl.wikipedia.org/wiki/RijksdriehoekscoB6rdinaten) towards the [Wgs84](http://en.wikipedia.org/wiki/World_Geodetic_System)
+projection of the [LatLong coordinate system](http://en.wikipedia.org/wiki/Geographic_coordinate_system).
 
 The second optional argument is the *[[value type]]* of the resulting [[data item]].
 

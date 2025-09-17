@@ -6,31 +6,31 @@ In the GeoDMS this can also be done based on a [[relational attribute|relation]]
 
 ## example
 
-<pre>
+```
 container dissolve
 {
-   unit&lt;float32> meter    := baseunit('meter', float32);
-   unit&lt;fpoint&gt;  point_rd_base;
-   unit&lt;fpoint&gt;  point_rd := 
+   unit<float32> meter    := baseunit('meter', float32);
+   unit<fpoint>  point_rd_base;
+   unit<fpoint>  point_rd := 
       range(point_rd_base, point(300000[meter],0[meter]), point(625000[meter],280000[meter]));
 
-   unit&lt;uint32&gt; municipality
+   unit<uint32> municipality
    : StorageName      = "%SourceDataDir%/CBS/2017/gem_2017.shp"
    , StorageType      = "gdal.vect"
    , StorageReadOnly  = "True"
   {
-      attribute&lt;point_rd&gt; geometry (polygon);
-      attribute&lt;string&gt;   name;
-      attribute&lt;string&gt;   regionname;
-      attribute&lt;region&gt;   region_rel := rlookup(regionname, region /values);
+      attribute<point_rd> geometry (polygon);
+      attribute<string>   name;
+      attribute<string>   regionname;
+      attribute<region>   region_rel := rlookup(regionname, region /values);
    }
-   unit&lt;uint32> region := unique(municipality/regionname)
+   unit<uint32> region := unique(municipality/regionname)
    {
-    <B>attribute&lt;point_rd&gt; geometry (polygon) := 
-        partitioned_union_polygon(ipolygon(municipality/geometry), municipality/region_rel)[point_rd];</B>
+    attribute<point_rd> geometry (polygon) := 
+        partitioned_union_polygon(ipolygon(municipality/geometry), municipality/region_rel)[point_rd];
    }
 }
-</pre>
+```
 
 ## explanation
 

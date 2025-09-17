@@ -22,25 +22,25 @@ We advice to configure the [[split_polygon]] function first on polygons with mul
 
 The polygon example a describes a data structure where each element in a domain unit is related to one or multiple polygon geometries. In these cases two domain units are necessary (such a structure could also apply to arcs):
 
-<pre>
+```
 container administrative
 {
-   unit&lt;uint8&gt; province
+   unit<uint8> province
    :  NrofRows   = 13
    ,  DialogData = "ProvinceShapes/prvnr"
    ,  DialogType = "Map"
    {
-      attribute&lt;string&gt; label: 
+      attribute<string> label: 
          ['Abroad','Groningen','Friesland','Drenthe','Overijssel','Gelderland','Utrecht',
           'Noord-Holland','Zuid-Holland','Zeeland','Noord-Brabant','Limburg','Flevoland'];`
    }
-   unit&lt;uint32&gt; ProvinceShape: StorageName = "%projDir%/data/Geography/prv.dbf"
+   unit<uint32> ProvinceShape: StorageName = "%projDir%/data/Geography/prv.dbf"
    {
-      attribute&lt;point_rd&gt; geometry (polygon) : StorageName = "%projDir%/data/Geography/prv.shp";
-      attribute&lt;province&gt; prvnr;
+      attribute<point_rd> geometry (polygon) : StorageName = "%projDir%/data/Geography/prv.shp";
+      attribute<province> prvnr;
    }
 }
-</pre>
+```
 
 The following two [[domain units|domain unit]] are configured:
 

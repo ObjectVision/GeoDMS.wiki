@@ -6,7 +6,7 @@
 
 ## definition
 
-center_bound(*polygon_data_item*) results in a [[point]] [[data item]] with the <B>center of the bounding box</B> of the *polygon_data_item*.
+center_bound(*polygon_data_item*) results in a [[point]] [[data item]] with the center of the bounding box of the *polygon_data_item*.
 
 ## applies to
 

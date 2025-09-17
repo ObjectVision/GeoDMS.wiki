@@ -26,9 +26,9 @@ Since GeoDMS version 7.015 this is done with the [[value]] function, see [[Confi
 
 ## example
 
-<pre>
-unit&lt;fpoint&gt; rdc_meter: range = "[{300000, 0}, {625000, 280000})";
-unit&lt;spoint&gt; rdc_100 :=
+```
+unit<fpoint> rdc_meter: range = "[{300000, 0}, {625000, 280000})";
+unit<spoint> rdc_100 :=
    range(
       gridset(
           rdc_meter
@@ -38,8 +38,8 @@ unit&lt;spoint&gt; rdc_100 :=
       ), point(0s,0s), point(3250s, 2700s)
    );
 
-unit&lt;fpoint&gt; projFactor := <B>GetProjectionFactor(</B>rdc_100<B>)</B>;
-</pre>
+unit<fpoint> projFactor := GetProjectionFactor(rdc_100);
+```
 
 *result: projFactor = [(-100.0, 100.0)]*.
 

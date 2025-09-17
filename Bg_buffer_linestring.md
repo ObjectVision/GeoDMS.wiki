@@ -8,7 +8,7 @@
 
 ## definition
 
-bg_buffer_linestring(*point_data_item*, *size*, *nr_angles*) results in a [[polygon]] [[data item]] with <B>buffer polygons around each arc</B> in the *arc_data_item*. The resulting data item has the same [[domain unit]] as the *arc_data_item*, with [[composition type|composition]] type poly.
+bg_buffer_linestring(*point_data_item*, *size*, *nr_angles*) results in a [[polygon]] [[data item]] with buffer polygons around each arc in the *arc_data_item*. The resulting data item has the same [[domain unit]] as the *arc_data_item*, with [[composition type|composition]] type poly.
 
 The *size* argument indicates the buffer size.
 

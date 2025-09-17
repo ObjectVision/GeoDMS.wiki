@@ -6,7 +6,7 @@ MainMenu -> Tools -> Options dialog. There are also editable user and/or machine
 Here follows a list of all sections and keys that are read and stored by the GeoDMS. After each key the default value is given, if any.
 If a default value is OK, you don't have to include the related key.
 
-<pre>
+```
 [general]
 DmsProjectDLL=%projdir%/bin/DmsProject.dll ; default OK, Used by GeoDmsGui.exe to find the project specific GuiElements
 ConfigPointColRow=0                        ; default OK for the Land Use Scanner. Determines that point functions and point config data is interpreted as [Row,Col]
@@ -43,11 +43,11 @@ Hide0=0              ; Indicator that the user requested sup
 Hide1=0              ; Indicator that the user requested suppression of a SourceDescr explanation
 Hide2=0              ; Indicator that the user requested suppression of the CopyRight notification
 
-</pre>
+```
 
 The following settings that are now stored in the user specific HKEY_CURRENT_USER/Software/ObjectVision/Dms:
 
-<pre>
+```
 [HKEY_CURRENT_USER/Software/ObjectVision/Dms]
 DmsEditor     = C:\Program Files\Crimson Editor\cedt.exe /L:%L "%F"
 ErrBoxHeight  = 508
@@ -69,7 +69,7 @@ const
  SF_DetailsVisible  =  32;
  SF_EventLogVisible =  64;
  SF_ToolBarVisible  = 128;
-</pre>
+```
 
 Furthermore, a list of recently opened configurations is maintained in HKEY_CURRENT_USER/Software/ObjectVision/Dms/RecentFiles.
 

@@ -56,7 +56,7 @@ attribute<ipoint> building_inflated_i_16D75 (polygon, source/bld) := polygo
 // angles are rounded off with 16 points per angle.
 // inflates using a diagonal kernel (diamond shaped).
 
-attribute&lt;ipoint&gt; building_inflated_4HV75 (polygon, source/bld) := polygon_i4HV(bld/border, 75d);
+attribute<ipoint> building_inflated_4HV75 (polygon, source/bld) := polygon_i4HV(bld/border, 75d);
 // inflates building borders with 75 units in the coordinate system
 // angles are rounded off with 4 points per angle
 // inflates using a horizonal-vertical kernel (square shaped).

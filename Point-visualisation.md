@@ -1,12 +1,12 @@
 ## available [[visualisation styles|visualisation style]] [[subitems|subitem]] for [[point]] data
 
-<pre>
-parameter&lt;uint32&gt;  SymbolColor      := rgb(255,0,0)  , DialogType = "<B>SymbolColor</B>";
-parameter&lt;float32&gt; SymbolSize       := 8f            , DialogType = "<B>SymbolSize</B>";
-parameter&lt;meter&gt;   SymbolWorldSize  := 10[meter]     , DialogType = "<B>SymbolWorldSize</B>";
-parameter&lt;string&gt;  SymbolFont       := 'GeoDMS Font' , DialogType = "<B>SymbolFont</B>";
-parameter&lt;int16&gt;   SymbolIndex      := 35s           , DialogType = "<B>SymbolIndex</B>";
-</pre>
+```
+parameter<uint32>  SymbolColor      := rgb(255,0,0)  , DialogType = "SymbolColor";
+parameter<float32> SymbolSize       := 8f            , DialogType = "SymbolSize";
+parameter<meter>   SymbolWorldSize  := 10[meter]     , DialogType = "SymbolWorldSize";
+parameter<string>  SymbolFont       := 'GeoDMS Font' , DialogType = "SymbolFont";
+parameter<int16>   SymbolIndex      := 35s           , DialogType = "SymbolIndex";
+```
 
 Description:
 

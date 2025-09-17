@@ -7,7 +7,7 @@
 
 ## definition
 
-bg_outer_multi_polygon(*polygon_data_item*) results in a [[polygon]] [[data item]] with the <B>outer ring of each polygon</B> in the *polygon_data_item*. The resulting data item has the same [[domain unit]] as the *polygon_data_item*.
+bg_outer_multi_polygon(*polygon_data_item*) results in a [[polygon]] [[data item]] with the outer ring of each polygon in the *polygon_data_item*. The resulting data item has the same [[domain unit]] as the *polygon_data_item*.
 
 
 The *bg_* prefix of the function name indicates that the implementation of operator uses [boost geometry](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/index.html) library.

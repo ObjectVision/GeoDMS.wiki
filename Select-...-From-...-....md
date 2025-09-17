@@ -20,16 +20,16 @@ The resulting domain unit in the GeoDMS of an cross join SQL statement can be co
 
 ## Example 
 
-<pre>
-  unit&lt;uint32&gt; CartesianProduct := combine(src/Appartment,src/Building)
+```
+  unit<uint32> CartesianProduct := combine(src/Appartment,src/Building)
   {
-    attribute&lt;string&gt; AppartmentId  := src/Appartment/Id[nr_1];
-    attribute&lt;string&gt; Street        := src/Appartment/Street[nr_1];
-    attribute&lt;uint32&gt; Number        := src/Appartment/Number[nr_1];
-    attribute&lt;string&gt; ZipCode       := src/Appartment/ZipCode[nr_1];
-    attribute&lt;string&gt; Town          := src/Appartment/Town[nr_1];
+    attribute<string> AppartmentId  := src/Appartment/Id[nr_1];
+    attribute<string> Street        := src/Appartment/Street[nr_1];
+    attribute<uint32> Number        := src/Appartment/Number[nr_1];
+    attribute<string> ZipCode       := src/Appartment/ZipCode[nr_1];
+    attribute<string> Town          := src/Appartment/Town[nr_1];
  
-    attribute&lt;units/Year&gt; ConstructionYear := src/Building/ConstructionYear[nr_2];
-    attribute&lt;units/m2&gt;   Footprint        := src/Building/Footprint[nr_2];
+    attribute<units/Year> ConstructionYear := src/Building/ConstructionYear[nr_2];
+    attribute<units/m2>   Footprint        := src/Building/Footprint[nr_2];
  }
-</pre>
+```

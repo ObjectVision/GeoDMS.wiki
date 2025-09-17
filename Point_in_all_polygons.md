@@ -10,7 +10,7 @@
 
 point_in_all_polygons(*point_data_item*, *polygon_data_item*) results in a new [[uint32]] [[domain unit]] with two subitems: *first_rel* and *second_rel*.
 
-These subitems indicate <B>which point is located in which polygons</B>, as a point can be located in multiple polygons and a polygon can container multiple points, this is an *n* to *n* relation.
+These subitems indicate which point is located in which polygons, as a point can be located in multiple polygons and a polygon can container multiple points, this is an *n* to *n* relation.
 
 The *first_rel item* contains the [[relation]] to the *point_data_item*.
 

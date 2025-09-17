@@ -6,7 +6,7 @@
 
 ## definition
 
-combine_data(*combined_domain*, *a_rel*, *b_rel*) results in an [[attribute]] with [[index numbers]] to the *combined_domain* [[argument]], <B>combining the values of [[data items|data item]] *a_rel* and *b_rel*.</B>
+combine_data(*combined_domain*, *a_rel*, *b_rel*) results in an [[attribute]] with [[index numbers]] to the *combined_domain* [[argument]], combining the values of [[data items|data item]] *a_rel* and *b_rel*.
 
 ## description
 

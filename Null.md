@@ -2,7 +2,7 @@
 
 The keyword Null is used in the GeoDMS to indicate [missing data](https://en.wikipedia.org/wiki/Missing_data).
 
-The constant: null_<I>suffix</I> can be used in expressions, it is important to use the version with the correct [[value type]], see the following table:
+The constant: null_suffix can be used in expressions, it is important to use the version with the correct [[value type]], see the following table:
 
 | <sup>Value type</sup> | <sup>Name</sup> |
 | :--                       | :--                 |
@@ -25,11 +25,11 @@ The constant: null_<I>suffix</I> can be used in expressions, it is important to 
 
 ## syntax
 
-- null_<I>suffix</I>
+- null_suffix
 
 ## definition
 
-null_<I>suffix</I> results in the null data value for the [[value type]] defined by the suffix.
+null_suffix results in the null data value for the [[value type]] defined by the suffix.
 
 ## applies to
 

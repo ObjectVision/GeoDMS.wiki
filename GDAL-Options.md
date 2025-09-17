@@ -12,12 +12,12 @@ Open/read options are configured with [[tree item name]]: _GDAL_Options_.
 
 The following examples show how to configure the option for reading a [[csv]] file without a header:
 
-<pre>
-1. parameter&lt;string&gt; <B>GDAL_Options</B>: [ 'HEADERS=NO'];
+```
+1. parameter<string> GDAL_Options: [ 'HEADERS=NO'];
 
-2. unit&lt;uint32&gt; optionSet := range(uint32, 0, 1);
-   attribute&lt;string&gt; <B>GDAL_Options</B> (optionSet) : [ 'HEADERS=NO'];
-</pre>
+2. unit<uint32> optionSet := range(uint32, 0, 1);
+   attribute<string> GDAL_Options (optionSet) : [ 'HEADERS=NO'];
+```
 
 ## create/write options
 
@@ -25,24 +25,24 @@ Create/write options are configured with [[tree item name]]: _GDAL_LayerCreation
 
 The following examples show how to configure the option for writing a [[csv]] file with a comma as separator:
 
-<pre>
-1. parameter&lt;string&gt; <B>GDAL_LayerCreationOptions</B>: [ 'SEPARATOR=COMMA'];
+```
+1. parameter<string> GDAL_LayerCreationOptions: [ 'SEPARATOR=COMMA'];
 
-2. unit&lt;uint32&gt; optionSet := range(uint32, 0, 1);
-   attribute&lt;string&gt; <B>GDAL_LayerCreationOptions</B> (optionSet) : [ 'SEPARATOR=COMMA'];
-</pre>
+2. unit<uint32> optionSet := range(uint32, 0, 1);
+   attribute<string> GDAL_LayerCreationOptions (optionSet) : [ 'SEPARATOR=COMMA'];
+```
 
 ## configuration options
 GDAL configuration options are configured with [[tree item name]]: _GDAL_ConfigurationOptions_.
 For instance setting SQLite journal file to 'OFF':
-<pre>
-1. parameter&lt;string&gt; <B>GDAL_ConfigurationOptions</B>: ['OGR_SQLITE_JOURNAL=OFF'];
-</pre>
+```
+1. parameter<string> GDAL_ConfigurationOptions: ['OGR_SQLITE_JOURNAL=OFF'];
+```
 
 ## combining options
 Options can be combined, for multiple options always use an [[attribute]]. The following example shows the configuration of reading a geoTiff with LZW compression, predictor level 2 and multithreading:
 
-<pre>
-unit&lt;uint32&gt; optionSet := range(uint32, 0, 3);
-attribute&lt;string&gt; GDAL_Options (optionSet): ['NUM_THREADS=ALL_CPUS', 'COMPRESS=LZW', 'PREDICTOR=2'];
-</pre>
+```
+unit<uint32> optionSet := range(uint32, 0, 3);
+attribute<string> GDAL_Options (optionSet): ['NUM_THREADS=ALL_CPUS', 'COMPRESS=LZW', 'PREDICTOR=2'];
+```

@@ -47,7 +47,7 @@ unit<uint32> Region := unique(City/RegionCode)
 | **300**           | Utrecht       |
 | **400**           | Noord Brabant |
 
-*domain <B>Region</B>, nr of rows = 5*
+*domain Region, nr of rows = 5*
 
 ## see also
 

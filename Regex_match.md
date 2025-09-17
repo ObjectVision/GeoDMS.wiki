@@ -39,8 +39,8 @@ parameter<string> Comma := dquote('Corop') + ',' + dquote('CoropLabel');
 // and no other characters
 
 parameter<bool> T := regex_match(text,  '"[^"]*+"(;"[^"]*+")*+'); // result = True
-parameter<bool> Q := regex_match(quote, '"[^"]*+"(;"[^"]*+")*+'); // result = False (due to single quote)</I>
-parameter<bool> C := regex_match(comma, '"[^"]*+"(;"[^"]*+")*+'); // result = False (due to comma)</I>
+parameter<bool> Q := regex_match(quote, '"[^"]*+"(;"[^"]*+")*+'); // result = False (due to single quote)
+parameter<bool> C := regex_match(comma, '"[^"]*+"(;"[^"]*+")*+'); // result = False (due to comma)
 ````
 
 Example from the Land Use Scanner for reading TigrisXL output files. 

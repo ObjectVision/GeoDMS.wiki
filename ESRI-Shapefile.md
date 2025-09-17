@@ -27,31 +27,31 @@ The GeoDMS supports two ways of reading ESRI Shapefiles:
 #### examples 
 <details><summary>how to configure reading point, polygon and arc data with gdal.vect:</summary>
 
-<pre>
-unit&lt;uint32&gt; location
+```
+unit<uint32> location
 :  StorageName = "%projDir%/vectordata/points.shp"
-,  <B>StorageType = "gdal.vect"</B>
+,  StorageType = "gdal.vect"
 {
-   attribute&lt;point_rd&gt; geometry;
-   attribute&lt;string&gt;   name;
+   attribute<point_rd> geometry;
+   attribute<string>   name;
 }
 
-unit&lt;uint32&gt; region
+unit<uint32> region
 :  StorageName = "%projDir%/vectordata/region.shp"
-,  <B>StorageType = "gdal.vect"</B>
+,  StorageType = "gdal.vect"
 {
-   attribute&lt;point_rd&gt; geometry (<B>polygon</B>);
-   attribute&lt;string&gt;   name;
+   attribute<point_rd> geometry (polygon);
+   attribute<string>   name;
 }
 
-unit&lt;uint32&gt; road
+unit<uint32> road
 :  StorageName = "%projDir%/vectordata/road.shp"
-,  <B>StorageType = "gdal.vect"</B>
+,  StorageType = "gdal.vect"
 {
-   attribute&lt;point_rd&gt; geometry (<B>arc</B>);
-   attribute&lt;string&gt;   name;
+   attribute<point_rd> geometry (arc);
+   attribute<string>   name;
 }
-</pre>
+```
 
 The .shp file is configured as [[StorageName]] for the [[domain unit]].
 
@@ -75,25 +75,25 @@ Shapefiles can also still be read with the GeoDMS specific shapefile/dbf Storage
 #### examples 
 <details><summary>how to configure reading point, polygon and arc data with shapefile/dbf StorageManager:</summary>
 
-<pre>
-unit&lt;uint32&gt; location: StorageName = "<B>%projDir%/data/location.dbf</B>"
+```
+unit<uint32> location: StorageName = "%projDir%/data/location.dbf"
 {
-   attribute&lt;point_rd&gt; geometry: StorageName = "<B>%projDir%/data/location.shp</B>";
-   attribute&lt;string&gt;   name;
+   attribute<point_rd> geometry: StorageName = "%projDir%/data/location.shp";
+   attribute<string>   name;
 }
 
-unit&lt;uint32> region: StorageName = "<B>%projDir%/data/region.dbf</B>"
+unit<uint32> region: StorageName = "%projDir%/data/region.dbf"
 {
-   attribute&lt;point_rd&gt; region (<B>polygon</B>): StorageName = "<B>%projDir%/data/region.shp</B>";
-   attribute&lt;string&gt;   name;
+   attribute<point_rd> region (polygon): StorageName = "%projDir%/data/region.shp";
+   attribute<string>   name;
 }
 
-unit&lt;uint32&gt; road:  StorageName = "<B>%projDir%/data/road.dbf</B>"
+unit<uint32> road:  StorageName = "%projDir%/data/road.dbf"
 {
-   attribute&lt;point_rd&gt; geometry (<B>arc</B>): StorageName = "<B>%projDir%/data/road.shp</B>";
-   attribute&lt;string&gt;   name;
+   attribute<point_rd> geometry (arc): StorageName = "%projDir%/data/road.shp";
+   attribute<string>   name;
 }
-</pre>
+```
 
 The dbf file is configured as StorageName of the domain unit. The number of elements is read from this file. 
 
@@ -118,31 +118,31 @@ The GeoDMS supports two ways of writing ESRI Shapefiles:
 #### examples
 <details><summary>how to configure writing point, polygon and arc data with gdal.vect:</summary>
 
-<pre>
-unit&lt;uint32&gt; location := SourceData/location
+```
+unit<uint32> location := SourceData/location
 ,  StorageName = "%LocalalDataProjDir%/export/points.shp"
-,  <B>StorageType = "gdalwrite.vect"</B>
+,  StorageType = "gdalwrite.vect"
 {
-   attribute&lt;point_rd&gt; geometry := SourceData/location/geometry;
-   attribute&lt;string&gt;   name     := SourceData/location/name;
+   attribute<point_rd> geometry := SourceData/location/geometry;
+   attribute<string>   name     := SourceData/location/name;
 }
 
-unit&lt;uint32&gt; region := SourceData/region
+unit<uint32> region := SourceData/region
 :  StorageName = "%projDir%/vectordata/region.shp"
-,  <B>StorageType = "gdalwrite.vect"</B>
+,  StorageType = "gdalwrite.vect"
 {
-   attribute&lt;point_rd&gt; geometry (<B>polygon</B>) := SourceData/region/geometry;
-   attribute&lt;string&gt;   name               := SourceData/region/name;
+   attribute<point_rd> geometry (polygon) := SourceData/region/geometry;
+   attribute<string>   name               := SourceData/region/name;
 }
 
-unit&lt;uint32&gt; road
+unit<uint32> road
 :  StorageName = "%projDir%/vectordata/road.shp"
-,  <B>StorageType = "gdalwrite.vect"</B>
+,  StorageType = "gdalwrite.vect"
 {
-   attribute&lt;point_rd&gt; geometry (<B>arc</B>) := SourceData/road/geometry;
-   attribute&lt;string&gt;   name           := SourceData/road/name;
+   attribute<point_rd> geometry (arc) := SourceData/road/geometry;
+   attribute<string>   name           := SourceData/road/name;
 }
-</pre>
+```
 
 The [[feature attribute]] is written to the .shp file (in the examples _geometry_).
 
@@ -161,21 +161,21 @@ See: <https://gdal.org/drivers/vector/shapefile.html#layer-creation-options> for
 
 <details><summary>example on how to configure a write option:</summary>
 
-<pre>
+```
 container with_index
 {
-   unit&lt;uint32> optionSet := range(uint32, 0, 1);
-   attribute&lt;string> <B>GDAL_LayerCreationOptions (optionSet) : ["SPATIAL_INDEX=YES"]</B>;
+   unit<uint32> optionSet := range(uint32, 0, 1);
+   attribute<string> GDAL_LayerCreationOptions (optionSet) : ["SPATIAL_INDEX=YES"];
 
-   unit&lt;uint32&gt; location := SourceData/location
+   unit<uint32> location := SourceData/location
    ,  StorageName = "%LocalalDataProjDir%/export/points.shp"
    ,  StorageType = "gdalwrite.vect"
    {
-      attribute&lt;point_rd&gt; geometry := SourceData/location/geometry;
-      attribute&lt;string&gt;   name     := SourceData/location/name;
+      attribute<point_rd> geometry := SourceData/location/geometry;
+      attribute<string>   name     := SourceData/location/name;
    }
 }
-</pre> 
+``` 
 
 This example shows how to export an ESRI Shapefile with a spatial index file (.qix) extensie.
 </details> 
@@ -189,31 +189,31 @@ Shapefiles can also still be written with the GeoDMS specific shapefile/dbf Stor
 
 The example shows how to export an ESRI Shapefile with a spatial index file (.qix) extensie. Furthermore the resulting .dbf file is resized to an optimal size, this we advice especially for all ESRI Shapefiles to keep the size of the .dbf file limited. 
 
-<pre>
+```
 container export
 {
-   unit&lt;uint32&gt optionSet := range(uint32, 0, 2);
-   attribute&lt;string&gt; GDAL_LayerCreationOptions (optionSet) : ["SPATIAL_INDEX=YES","RESIZE=YES"];
+   unit<uint32&gt optionSet := range(uint32, 0, 2);
+   attribute<string> GDAL_LayerCreationOptions (optionSet) : ["SPATIAL_INDEX=YES","RESIZE=YES"];
 
-   unit&lt;uint32&gt; location := SourceData/location, StorageName = "<B>%projDir%/data/location.dbf</B>"
+   unit<uint32> location := SourceData/location, StorageName = "%projDir%/data/location.dbf"
    {
-      attribute&lt;point_rd&gt; geometry := SourceData/Location/geometry, StorageName = "<B>%projDir%/data/location.shp</B>";
-      attribute&lt;string&gt;   name     := SourceData/Location/name;
+      attribute<point_rd> geometry := SourceData/Location/geometry, StorageName = "%projDir%/data/location.shp";
+      attribute<string>   name     := SourceData/Location/name;
    }
    
-   unit&lt;uint32> region := SourceData/region, StorageName = "<B>%projDir%/data/region.dbf</B>"
+   unit<uint32> region := SourceData/region, StorageName = "%projDir%/data/region.dbf"
    {
-      attribute&lt;point_rd&gt; region (<B>polygon</B>) := SourceData/region/geometry,  StorageName = "<B>%projDir%/data/region.shp</B>";
-      attribute&lt;string&gt;   name             := SourceData/region/name;
+      attribute<point_rd> region (polygon) := SourceData/region/geometry,  StorageName = "%projDir%/data/region.shp";
+      attribute<string>   name             := SourceData/region/name;
    }
 
-   unit&lt;uint32&gt; road := SourceData/road,  StorageName = "<B>%projDir%/data/road.dbf</B>"
+   unit<uint32> road := SourceData/road,  StorageName = "%projDir%/data/road.dbf"
    {
-      attribute&lt;point_rd&gt; geometry (<B>arc</B>) := SourceData/road/geometry, StorageName = "<B>%projDir%/data/road.shp</B>";
-      attribute&lt;string&gt;   name           := SourceData/road/name;
+      attribute<point_rd> geometry (arc) := SourceData/road/geometry, StorageName = "%projDir%/data/road.shp";
+      attribute<string>   name           := SourceData/road/name;
    }
 }
-</pre>
+```
 
 The dbf file is configured as StorageName of the domain unit. The attributes (with supported .[[dbf]] [[value types|value type]]) are written to the .dbf file with this filename.
 

@@ -1,13 +1,13 @@
 *[[Relational functions]] subset*
 
-<pre>
+```
 Starting form version 8.6.0, we advice to use the select_with_attr_by_org_rel or 
 select_with_attr_by_cond functions in stead of the subset function, for 2 reasons:
 - it is easier to configure new attributes for the resulting domain.
 - the select_with_attr_by_org_rel function results in a subitem org_rel, meeting our naming conventions.
 
 In the future the subset function becomes obsolete.
-</pre>
+```
 
 ## syntax
 
@@ -70,7 +70,7 @@ unit<uint32> ZHCities := subset(City/RegionCode == 200)
 | 1                     | Rotterdam     |
 | 3                     | Den Haag      |
 
-*domain <B>ZHCities</B>, nr of rows = 2*
+*domain ZHCities, nr of rows = 2*
 
 ## example, selecting all attributes
 

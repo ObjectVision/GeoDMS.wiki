@@ -10,45 +10,45 @@ For each class of a class unit, [[visualisation styles|visualisation style]] (li
 The following examples show the configuration of Classification Schemes for Numerical (1.1 and 1.2) and Categorical (2) data:
 
 *example 1.1: Numerical data, explicitly defined colors*
-<pre>
-unit&lt;float32&gt; meter := baseunit('m', float32)
-,   <B>cdf</B> = "Classifications/m_4K/ClassBreaks";
+```
+unit<float32> meter := baseunit('m', float32)
+,   cdf = "Classifications/m_4K/ClassBreaks";
 
-unit&lt;uint8&gt; m_4K: NrofRows = 4
+unit<uint8> m_4K: NrofRows = 4
 {
-  attribute&lt;meter&gt; ClassBreaks: DialogType = "Classification",
+  attribute<meter> ClassBreaks: DialogType = "Classification",
       [0, 200, 400, 800];
-  attribute&lt;uint32&gt; SymbolColor: DialogType = "SymbolColor",
+  attribute<uint32> SymbolColor: DialogType = "SymbolColor",
       [rgb(128,255,0), rgb(0,128,0), rgb(0,64,128), rgb(255,0,0)];
-  attribute&lt;string&gt; Labels: DialogType = "LabelText",
+  attribute<string> Labels: DialogType = "LabelText",
       ['0 - 200 meter','200 - 400 meter','400 - 800 meter','>= 800 meter'];
 }
-</pre>
+```
 
 *example 1.2: Numerical data, multiple color ramp*
-<pre>
+```
 unit<uint8> Ratio_12K: nrofrows = 12
 {
    attribute ClassBreaks: DialogType = "Classification", [ 0,.5,.55,.575,.6,.625,.65,.675,.7,.725,.75,.8];
-   attribute&lt;int32&gt; b := max_elem(int32(0),min_elem(int32(255),( ramp(-120,int32(250), .))));
-   attribute&lt;int32&gt; r := max_elem(int32(0),min_elem(int32(255),( ramp(int32(250),-120, .))));
-   attribute&lt;int32&gt; g := max_elem(int32(0),min_elem(int32(255),( (int32(250) - b - r) *int32(2))));
+   attribute<int32> b := max_elem(int32(0),min_elem(int32(255),( ramp(-120,int32(250), .))));
+   attribute<int32> r := max_elem(int32(0),min_elem(int32(255),( ramp(int32(250),-120, .))));
+   attribute<int32> g := max_elem(int32(0),min_elem(int32(255),( (int32(250) - b - r) *int32(2))));
 	
-   attribute&lt;uint32&gt;  BrushColor := rgb(r,g,b) ,DialogType = "BrushColor";
+   attribute<uint32>  BrushColor := rgb(r,g,b) ,DialogType = "BrushColor";
 )
-</pre>
+```
 
 *example 2: Categorical data*
 
-<pre>
-unit&lt;uint8&gt; LS_pres: nrofrows = 3
+```
+unit<uint8> LS_pres: nrofrows = 3
 {
-   attribute&lt;uint32&gt; BrushColor: DialogType = "BrushColor",
+   attribute<uint32> BrushColor: DialogType = "BrushColor",
       [rgb(255,255,198),rgb(0,0,200),rgb(0,215,0)];
-   attribute&lt;string&gt; Label: DialogType = "LabelText",
+   attribute<string> Label: DialogType = "LabelText",
       ['Low','Medium','High'];
 }
-</pre>
+```
 
 In the 1.1 example, a [[values unit]] meter is configured with [[metric]]: meter. Such quantity values units are usually configured in a Units container. For this values unit a [[cdf]] [[property]] is configured, referring to a class break [[attribute]], usually called ClassBreaks (or
 Classes), of a Classification Scheme. By configuring this cdf property, the GeoDMS will use this Classification Scheme by default for all [[data items|data item]] with this values unit, to classify the data for the map view.

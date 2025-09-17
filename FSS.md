@@ -12,36 +12,36 @@ We therefore advice to use the FSS as exchange format between GeoDMS projects.
 
 ### Writing FSS:
 
-<pre>
-unit&lt;uint32&gt; place := XML/woonplaats/ParsedXML/bag_LVC_Woonplaats
+```
+unit<uint32> place := XML/woonplaats/ParsedXML/bag_LVC_Woonplaats
 ,   StorageName = "= FSSDir + '/place.fss'"
 {
-   attribute&lt;rdc_mm&gt; geom (polygon) := XML/woonplaats/geoBuilder/result;
-   attribute&lt;string&gt; id             := bag_LVC_identificatie;
-   attribute&lt;string&gt; name           := bag_LVC_woonplaatsNaam;
+   attribute<rdc_mm> geom (polygon) := XML/woonplaats/geoBuilder/result;
+   attribute<string> id             := bag_LVC_identificatie;
+   attribute<string> name           := bag_LVC_woonplaatsNaam;
    container meta
    {
-      attribute&lt;string&gt; status (..) := bag_LVC_woonplaatsStatus;
+      attribute<string> status (..) := bag_LVC_woonplaatsStatus;
    }
 }
-</pre>
+```
 ### Reading FSS:
 
-<pre>
-unit&lt;uint32> place
+```
+unit<uint32> place
 :   StorageName     = "= FSSDir + '/place.fss'"
 ,   StorageReadOnly = "True"
 {
-   attribute&lt;geometries/rdc_mm&gt; geom (polygon);
-   attribute&lt;string&gt;            id;
-   attribute&lt;string&gt;            name;
+   attribute<geometries/rdc_mm> geom (polygon);
+   attribute<string>            id;
+   attribute<string>            name;
 
    container meta
    {
-      attribute&lt;string&gt; status (..);
+      attribute<string> status (..);
    }
 }
-</pre>
+```
 A FSS Storage always need to configured for a [[unit]] as in the storage the number of entries is stored. Configuring a FSS for a container results in an error while reading the data.
 
 The three [[attributes|attribute]] geom, id and name are stored as files with their name and .dmsdata extension in the woonplaats.fss folder (or with their name and a consecutive number in case of [[tiled/segmented data|tile]].
@@ -51,14 +51,14 @@ The attribute status is stored in a subfolder woonplaats.fss/meta. If data is st
 The [[value types|value type]] of the attribute read from the fss files need to match with the value type of the writing configuration script. Use this script to determine these value types and the hierarchy of the fss storage.
 
 #### Reading FSS with a subfolder using a for each loop
-<pre>
-unit&lt;uint32&gt; place
+```
+unit<uint32> place
 : StorageName     = "= FSSDir + '/place.fss'"
 , StorageReadOnly = "True"
 {
-  attribute&lt;geometries/rdc_mm&gt; geom (polygon);
-  attribute&lt;string&gt;            id;
-  attribute&lt;string&gt;            name;
+  attribute<geometries/rdc_mm> geom (polygon);
+  attribute<string>            id;
+  attribute<string>            name;
 
   container meta :=
       for_each_ndv(
@@ -67,4 +67,4 @@ unit&lt;uint32&gt; place
          , string
       );
 }
-</pre>
+```

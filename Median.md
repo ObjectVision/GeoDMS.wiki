@@ -6,14 +6,14 @@ The [median](https://en.wikipedia.org/wiki/Median) of an [[attribute]] in the Ge
 
 The median function in the GeoDMS calculates the middle value for each row of three given attributes.
 Thus median(a, b, c) := 
-<pre>
+```
 median(a, interval([[min_elem]](b, c), [[max_elem]](b, c))) :=<BR> 
-a &lt; min_elem(b, c)<BR> 
+a < min_elem(b, c)<BR> 
 &nbsp;&nbsp;&nbsp;   ? min_elem(b, c)<BR> 
-&nbsp;&nbsp;&nbsp;   : max_elem(b, c) &lt; a <BR>
+&nbsp;&nbsp;&nbsp;   : max_elem(b, c) < a <BR>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      ? max_elem(b, c) <BR>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      : a<BR>
-</pre>
+```
 This can be used to bind a to a given range of allowed values.
 
 ## syntax

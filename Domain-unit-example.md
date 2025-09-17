@@ -9,13 +9,13 @@ Domain units can be configured in a GeoDMS configuration in three ways:
 ### explicitly configuring the cardinality and order in the configuration
 
 *example*
-<pre>
-unit&lt;uint8&gt; direction: nrofrows = 4
+```
+unit<uint8> direction: nrofrows = 4
 {
-   attribute&lt;string&gt; name  : ['North','East','South','West'];`
-   attribute&lt;string&gt; label := Name;`
+   attribute<string> name  : ['North','East','South','West'];`
+   attribute<string> label := Name;`
 }
-</pre>
+```
 
 In this example the domain unit direction is configured with 4 entries (rows).
 
@@ -29,9 +29,9 @@ as [[data source]].
 
 *Example*
 
-<pre>
-unit&lt;uint32&gt; region := unique(GridDomain/regioncode);
-</pre>
+```
+unit<uint32> region := unique(GridDomain/regioncode);
+```
 
 In this example the domain unit region is derived from the unique occurrences of the regioncode attribute of a GridDomain domain unit.
 
@@ -43,11 +43,11 @@ Except from the unique function, domain units are also often defined with the [[
 
 *Example*
 
-<pre>
-unit&lt;uint32&gt; region
+```
+unit<uint32> region
 : StorageName = "%SourceDataProjDir%/region.shp"
 , StorageType = "gdal.vect";
-</pre>
+```
 
 In this example the cardinality and order of the values in the domain unit are derived from the region [[Shapefile|ESRI Shapefile]].
 

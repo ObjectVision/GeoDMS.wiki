@@ -1,7 +1,7 @@
-<pre>
+```
 Note !!! : The Xdb StorageManager is not supported at the moment, 
 as .txt files in Unix format are not correctly interpreted.
-</pre>
+```
 
 ## non-delimited fixed-length files
 
@@ -14,13 +14,13 @@ This StorageManager reads data from two different files, with the same file name
 
 Example:
 
-<pre>
-unit&lt;uint32&gt; Table: StorageName = "%SourceDataDir%/ASCII/XDB.xdb"
+```
+unit<uint32> Table: StorageName = "%SourceDataDir%/ASCII/XDB.xdb"
 {
-   attribute&lt;int32&gt;   IntegerAtt;
-   attribute&lt;float32&gt; FloatAtt;
+   attribute<int32>   IntegerAtt;
+   attribute<float32> FloatAtt;
 }
-</pre>
+```
 
 Only a reference need to be configured to the .xdb file. The accompanying .txt file needs to be located in the same folder.
 
@@ -30,11 +30,11 @@ Use the [[gdal_vect StorageManager|gdal.vect]] to read data from and write data 
 
 Example: XDB.xdb:
 
-<pre>
+```
 5 0
 IntegerAtt 5 1
 FloatAtt 7 9
-</pre>
+```
 
 The first row always contains two values separated by a space:
 - The first value determines the number of rows with primary data in the .txt file and is used to determine the NrOfRows of the [[domain unit]] used for these data values. In the example, this number is **5**.
@@ -56,10 +56,10 @@ In the example the codes 1 (int32) are used for the IntegerAtt and 9 (Float32) f
 
 The .txt file accompanying the .xdb file looks as follows: XDB.txt:
 
-<pre>
+```
    0        0
    1        1
  256  9999999
 -100       -2.5
 9999       99.9
-</pre>
+```

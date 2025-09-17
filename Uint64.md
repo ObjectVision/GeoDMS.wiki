@@ -10,7 +10,7 @@ This page describes the uint64() function.
 ## syntax
 
 - uint64(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* <B>u64</B>
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* u64
 
 ## definition
 

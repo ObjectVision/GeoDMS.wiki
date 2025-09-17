@@ -6,19 +6,19 @@ Relational attributes can be made in different ways, two examples that occur oft
 
 ## example 1, relation based on (external) code attributes
 
-<pre>
+```
 container administrative
 {
-   unit&lt;uint32&gt; neighborhood
+   unit<uint32> neighborhood
    :  StorageName = "%SourceDataDir%/CBS/2017/neighborhood"
    ,  StorageType = "gdal.vect"
   {
-     attribute&lt;string&gt;       municipality_code;
-     attribute&lt;municipality&gt; <B>municipality_rel</B> := rlookup(municipality_code, municipality/values);
+     attribute<string>       municipality_code;
+     attribute<municipality> municipality_rel := rlookup(municipality_code, municipality/values);
   }
-  unit&lt;uint32&gt; municipality := unique(neighborhood/municipality_code);
+  unit<uint32> municipality := unique(neighborhood/municipality_code);
 }
-</pre>
+```
 *Explanation:*
 
 The example presents how an external code can be used to configure a relation. In the example the external code municipality_code is read from a [[storage|source]]. Based on
@@ -29,24 +29,24 @@ The resulting relation: **municipality_rel** attribute, configured with the [[rl
 
 ## example 2, relation based on geometry (point in polygon)
 
-<pre>
+```
 container bag
 {
-   unit&lt;uint32&gt; vbo
+   unit<uint32> vbo
    :  StorageName = "%SourceDataDir%/BAG/20170101/vbo.shp"
    ,  StorageType = "gdal.vect"
   {
-     attribute&lt;point_rd&gt;     geometry;
-     attribute&lt;municipality&gt; <B>municipality_rel</B> := point_in_polygon(geometry, municipality/geometry);
+     attribute<point_rd>     geometry;
+     attribute<municipality> municipality_rel := point_in_polygon(geometry, municipality/geometry);
   }
-  unit&lt;uint32&gt; municipality
+  unit<uint32> municipality
    :  StorageName = "%SourceDataDir%/CSB/2017/municipality.shp"
    ,  StorageType = "gdal.vect"
   {
-     attribute&lt;point_rd&gt; geometry (poly);
+     attribute<point_rd> geometry (poly);
   }
 }
-</pre>
+```
 
 *Explanation:*
 

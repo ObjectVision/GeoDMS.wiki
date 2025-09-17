@@ -6,7 +6,7 @@
 
 ## definition
 
-sqrdist(*destination*, *origin*) calculates the <B>square distance (as the crow flies) between *origin* and *destination* [[points|point]]</B> of the same [[domain unit]].
+sqrdist(*destination*, *origin*) calculates the square distance (as the crow flies) between *origin* and *destination* [[points|point]] of the same [[domain unit]].
 
 The resulting [[data item]] has a float32 [[value type]] without [[metric]]. Use the [[value]] function to convert the result to the requested [[values unit]].
 

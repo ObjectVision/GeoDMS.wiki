@@ -17,11 +17,11 @@ GetMetricFactor(*values unit*) results in a float64 [[data item]] with the **fac
 5.44
 
 ## example
-<pre>
-unit&lt;float32&gt;      ha           := 10000.0 * m * m;
-unit&lt;float32&gt;      per_ha       := 1.0 / ha;
-parameter&lt;float64&gt; MetricFactor := <B>GetMetricFactor(</B>per_ha<B>)</B>;
-</pre>
+```
+unit<float32>      ha           := 10000.0 * m * m;
+unit<float32>      per_ha       := 1.0 / ha;
+parameter<float64> MetricFactor := GetMetricFactor(per_ha);
+```
 
 *result: MetricFactor = 0.0001*
 

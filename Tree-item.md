@@ -26,9 +26,9 @@ Properties can be configured as relevant characteristics for an item. To configu
 
 ## example
 
-<pre>
-attribute&lt;meter&gt; length (road) := arc_length(geometry), descr = "length of the road";
-</pre>
+```
+attribute<meter> length (road) := arc_length(geometry), descr = "length of the road";
+```
 
 In the example an [[attribute]] tree item is configured with as:
 

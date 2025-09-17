@@ -1,4 +1,4 @@
-A feature [[attribute]] is a an attribute referring to a [[geographic|geography]] location. It refers to <B>one or a sequence of coordinates</B>.
+A feature [[attribute]] is a an attribute referring to a [[geographic|geography]] location. It refers to one or a sequence of coordinates.
 The feature type for a country is usually the coordinates of the boundary, for a road the start/end location and one or more intermediates and for an address in the [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG) the coordinate of the location. 
 
 The [[value type]] of a feature attribute is a value type from the PointGroup.
@@ -9,14 +9,14 @@ Although the concept feature attribute contains the word attribute, it can also 
 
 For feature attributes it is advised to use the name: [[geometry]]. If another name is used, the feature attribute need to be configured for the vector [[domain unit]] with the following syntax:
 
-<pre>
-unit&lt;uint32&gt; house
-: DialogType = "<B>map</B>"
-, DialogData = "<B>location</B>"
+```
+unit<uint32> house
+: DialogType = "map"
+, DialogData = "location"
 { 
-   attribute&lt;point_rd&gt; location;
+   attribute<point_rd> location;
 }
-</pre>
+```
 
 In this example the name location is used as feature attribute. As this is not the default name geometry, the configuration with the [[DialogType]] and DialogData properties is necessary.
 

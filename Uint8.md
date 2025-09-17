@@ -10,7 +10,7 @@ This page describes the uint8() function.
 ## syntax
 
 - uint8(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* <B>b</B>
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* b
 
 ## definition
 

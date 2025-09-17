@@ -6,7 +6,7 @@
 
 ## definition
 
-RD2LatLongEd50(*geometry*, *value type*) converts the [[geometry]] [[argument]], expressed in the <B>[Dutch RD coordinate system](http://nl.wikipedia.org/wiki/RijksdriehoekscoB6rdinaten) towards the [Ed50 projection](https://en.wikipedia.org/wiki/ED50)</B> of the
+RD2LatLongEd50(*geometry*, *value type*) converts the [[geometry]] [[argument]], expressed in the [Dutch RD coordinate system](http://nl.wikipedia.org/wiki/RijksdriehoekscoB6rdinaten) towards the [Ed50 projection](https://en.wikipedia.org/wiki/ED50) of the
 [LatLong coordinate system](https://en.wikipedia.org/wiki/Geographic_coordinate_system).
 
 The second optional argument is the *[[value type]]* of the resulting [[data item]].

@@ -2,7 +2,7 @@ The [[TableChopper|TableChopper (read ascii file)]] can be used to read ASCII fi
 
 The next example script assumes a point as decimal separator.
 
-<pre>
+```
 container data := 
    for_each_nedv(
        Field/Name
@@ -17,10 +17,10 @@ container data := 
       ,Domain
       ,string
    );
-</pre>
+```
 To read files with a comma as separator, edit the following code:
 
-<pre>
+```
 container data :=
    for_each_nedv(
         Field/Name
@@ -35,7 +35,7 @@ container data :=
        ,Domain
        ,string
   );
-</pre>
+```
 
 Be aware of the last [[argument]] of the [[ReadElems]] function (in bold and italic). This last argument is optional, with two possible
 values:

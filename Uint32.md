@@ -10,7 +10,7 @@ This page describes the uint32() function.
 ## syntax
 
 - uint32(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* <B>u</B>
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* u
 
 ## description
 

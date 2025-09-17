@@ -17,7 +17,7 @@ The command consists of the following parts:
 -   *C:\\data\\PcDitch\\bel\\pd121.prx:* a fourth parameter, refering to a file with a set of other model parameters.
 
 Configuration to execute the executable:
-<pre>
+```
 container ConfigurationSettings
 {
   container ACSL_exe: Descr = "c:\\acsl\\math\\amath";
@@ -36,7 +36,7 @@ container Command
            DESCR(ModelParameters)`
         );
 }
-</pre>
+```
 
 The external component is configured to the Execute container. The function EXEC executes the ACSL executable with the set of parameters.
 The configuration element DESCR(ACSL_exe) is configured to use the value of the description property of the ACSL_exe item in the [[expression]] It also makes the GeoDMS aware the ModelScript has become a supplier of the Execute item.
@@ -45,11 +45,11 @@ The configuration element DESCR(ACSL_exe) is configured to use the value of the 
 
 Functions written in scripts in Ms Access databases can also be executed. A necessary precondition to execute a Ms Access function is to add an Eval function in the Ms Access database containing the function to be executed. This Eval function need to look as follows:
 
-<pre>
+```
 Function DoAction(ByVal VarAction As Variant)
    Eval (VarAction)
 End Function
-</pre>
+```
 
 From a GeoDMS configuration this DoAction function can now be executed. The function can call any other function in the same database (be aware, only function, no subroutines).
 
@@ -61,11 +61,11 @@ Two GeoDMS functions can be used, both run a MsAccess application with a given d
 Example:
 
 container PrepareDatabase
-<pre>
+```
 {
-   parameter&lt;string&gt; codeDb         := fullPathName(System/Database, System/Database/MetaDbFullName);
-   parameter&lt;string&gt; dataDir        := fullPathName(System/Database, System/Database/DbDirectory);
-   parameter&lt;string&gt; sourceTemplate := dataDir + '/Sources/Elpen_Template.mdb';
+   parameter<string> codeDb         := fullPathName(System/Database, System/Database/MetaDbFullName);
+   parameter<string> dataDir        := fullPathName(System/Database, System/Database/DbDirectory);
+   parameter<string> sourceTemplate := dataDir + '/Sources/Elpen_Template.mdb';
    container FSS:
      := EXEC_VIS_ACCESS_ACTION_DB(
          codeDb
@@ -76,6 +76,6 @@ container PrepareDatabase
         )'
      );
 }
-</pre>
+```
 
 The first parameter of the EXEC_VIS_ACCESS_ACTION_DB operator is the codeDb [[parameter]]. This parameter has an expression configured that results in a full path name of the MsAccess database file. Within this database the function ImportFSSSourceFiles is called, the second parameter in the expression. The function ImportFSSSourceFiles should occur in the database. This function requests three parameters, configured between the brackets in the function call. The Eval function in MsAccess requests parameters to be quoted. Therefore, each function parameter is configured with the quote function.

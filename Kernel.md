@@ -9,17 +9,17 @@ Kernels are usually configured in the GeoDMS configurations.
 
 The following kernel is also used in the [[Potential with kernel]] example.
 
-<pre>
+```
 container kernel
 {
-   unit&lt;uint32&gt; Dist2Range;
-   unit&lt;spoint&gt; pot50km := range(spoint, point(-50s, -50s), point(51s, 51s))
+   unit<uint32> Dist2Range;
+   unit<spoint> pot50km := range(spoint, point(-50s, -50s), point(51s, 51s))
    {
-      attribute&lt;Dist2Range&gt; distMatr  := dist2(point(0s, 0s, .), Dist2Range);
-      attribute&lt;float32&gt;    AbsWeight := distMatr <= 2500 ? 1f : 0f;
+      attribute<Dist2Range> distMatr  := dist2(point(0s, 0s, .), Dist2Range);
+      attribute<float32>    AbsWeight := distMatr <= 2500 ? 1f : 0f;
    }
 }
-</pre>
+```
 
 This basic kernel defines a grid with 101 * 101 = 10.201 cells.
 
@@ -34,9 +34,9 @@ As in this AbsWeight attribute only the values 0 and 1 occur, potentials functio
 
 The next example shows the configuration of an weight attribute with a [distance decay function](https://en.wikipedia.org/wiki/Distance_decay), in which the weights diminish as a function of the distance:
 
-<pre>
-attribute&lt;float32&gt; AbsWeightDistDecay := distMatr <= 2500 ? 1f / float32(distMatr) : 0f;
-</pre>
+```
+attribute<float32> AbsWeightDistDecay := distMatr <= 2500 ? 1f / float32(distMatr) : 0f;
+```
 
 As the distMatr [[attribute]] calculates square distances, this function models a [distance decay function](https://en.wikipedia.org/wiki/Distance_decay) with an exponent of 2. Like the basic kernel, all cells with a distance of more than 50 cells towards the center cell will get a zero value.
 
@@ -50,6 +50,6 @@ If a [[potential]] function is used to spread a certain amount over a region, it
 
 To achieve this, the sum of the weight values need to sum up to the value 1. This can be achieved with a relative weight attribute as configured in the next example.
 
-<pre>
-attribute&lt;float32&gt; RelWeight := scalesum(AbsWeightDistDecay, 1f);
-</pre>
+```
+attribute<float32> RelWeight := scalesum(AbsWeightDistDecay, 1f);
+```

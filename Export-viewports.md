@@ -27,30 +27,30 @@ MapView Viewports can be exported with the [[GUI|GeoDMS GUI]]) in two ways:
 
 The settings for the export need to be configured in the ExportSettings container. See the following example script:
 
-<pre>
+```
 container ExportSettings
 { 
-   parameter&lt;string&gt;  FileNameBase := "'resultfolder/resultfile'";
-   parameter&lt;float64&gt; width  := 24; 
-   parameter&lt;float64&gt; height := 18;
+   parameter<string>  FileNameBase := "'resultfolder/resultfile'";
+   parameter<float64> width  := 24; 
+   parameter<float64> height := 18;
 
-   parameter&lt;dpoint&gt;  PaperSize := Point(height / 100.0, width / 100.0)
+   parameter<dpoint>  PaperSize := Point(height / 100.0, width / 100.0)
    ,  url = "about: papersize is defined as height * width";
 
-   parameter&lt;float64&gt; ScaleDenom:   [50000];
-   parameter&lt;float64&gt; Scale := 1.0 / ScaleDenom;
-   parameter&lt;float64&gt; dwsc : [null];
-   parameter&lt;dpoint&gt;  DotWorldSize := point(dwsc, dwsc);
+   parameter<float64> ScaleDenom:   [50000];
+   parameter<float64> Scale := 1.0 / ScaleDenom;
+   parameter<float64> dwsc : [null];
+   parameter<dpoint>  DotWorldSize := point(dwsc, dwsc);
    
-   parameter&lt;float64&gt; dpi: = 600;
-   parameter&lt;dpoint&gt;  DotSize := Point(0.0254 / dpi,0.0254 / dpi);
+   parameter<float64> dpi: = 600;
+   parameter<dpoint>  DotSize := Point(0.0254 / dpi,0.0254 / dpi);
    
-   parameter&lt;float64&gt; ViewFactor: = 1.0;
-   parameter&lt;ipoint&gt;  MaxNrSubDotsPerTile: [(4096, 4096)];
+   parameter<float64> ViewFactor: = 1.0;
+   parameter<ipoint>  MaxNrSubDotsPerTile: [(4096, 4096)];
 
-   parameter&lt;uint32&gt;  NrSubDotsPerDot := 1;
+   parameter<uint32>  NrSubDotsPerDot := 1;
 }
-</pre>
+```
 
 ## script parameters
 

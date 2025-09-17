@@ -28,9 +28,9 @@ As it is possible to read multiple data formats with GDAL, a specific driver nee
 
 The default behavior is that GDAL tries to open the dataset based on the the file/database extension. The first driver that successfully manages to open the given dataset is used for further reading. It is possible to overrule this driver, e.g. if you want to open a dataset specifically with the netCDF driver use:
 
-<pre>
-parameter&lt;string&gt; GDAL_Driver : ['netCDF'];
-</pre>
+```
+parameter<string> GDAL_Driver : ['netCDF'];
+```
 
 ### options
 There are various driver specific [[options|GDAL Options]] available to modify the behavior of a driver. 

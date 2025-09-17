@@ -10,7 +10,7 @@ This page describe the int32() function.
 ## syntax
 
 - int32(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* <B>i</B>
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* i
 
 ## definition
 

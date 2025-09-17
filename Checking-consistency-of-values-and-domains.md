@@ -17,13 +17,13 @@ Data items with calculation rules that result in ordinal [[relations|relation]] 
 
 The following example illustrates this:
 
-<pre>
-unit&lt;uint8&gt; EnergyRegion: NrofRows = 30;
-unit&lt;uint8&gt; Province:     NrofRows = 12;
+```
+unit<uint8> EnergyRegion: NrofRows = 30;
+unit<uint8> Province:     NrofRows = 12;
 
-attribute&lt;EnergyRegion&gt; EnergyRegion_rel (city) := modus(neighboorhoud/EnergyRegion_rel, neighboorhoud/city_rel);
-attribute&lt;EnergyRegion&gt; province_rel     (city) := modus(neighboorhoud/province_rel, neighboorhoud/city_rel);
-</pre>
+attribute<EnergyRegion> EnergyRegion_rel (city) := modus(neighboorhoud/EnergyRegion_rel, neighboorhoud/city_rel);
+attribute<EnergyRegion> province_rel     (city) := modus(neighboorhoud/province_rel, neighboorhoud/city_rel);
+```
 
 The first [[data item]] has an [[expression]] resulting in an [[attribute]] with as [[domain unit]] *city* and as [[values unit]] *EnergyRegion*. This is correctly configured.
 

@@ -13,15 +13,15 @@ To make the GeoDMS aware that a sequence of coordinates need to be interpreted a
 The following example shows the configuration of a [[domain unit]] road, in which each road is represented by one arc.
 The data is read from an [[ESRI ShapeFile]] with [[gdal.vect]].
 
-<pre>
-unit&lt;uint32&gt; road
+```
+unit<uint32> road
 :  StorageName = "%SourceDataDir%/OSM/road.shp"
 ,  StorageType = "gdal.vect"
 {
-   attribute&lt;point_rd&gt; geometry (arc);
-   attribute&lt;string&gt;   name;
+   attribute<point_rd> geometry (arc);
+   attribute<string>   name;
 }
-</pre>
+```
 
 ## see also
 - [[point]]

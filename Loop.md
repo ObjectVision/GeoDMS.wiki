@@ -6,7 +6,7 @@
 
 ## definition
 
-loop(*template*, *number*) results in **a set of instantiated <I>[[templates|template]]</I>**.
+loop(*template*, *number*) results in **a set of instantiated [[templates|template]]**.
 
 The number of instantiations is specified by the *number* [[argument]]. This *number* is a maximum, a stop condition could result in less instantiations.
 

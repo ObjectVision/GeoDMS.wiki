@@ -16,7 +16,7 @@ nearest point in the *point_dataitem* not being the point itself and being a poi
 
 The connect_neighbour is a special variant of the first variant of the [[connect]] function.
 
-The connect(*point_dataitem*, *point_dataitem*) function results in a relation to the nearest point, usually the same point. The connect_neighbour function results in the relation to the nearest point, <B>not</B> being the same point.
+The connect(*point_dataitem*, *point_dataitem*) function results in a relation to the nearest point, usually the same point. The connect_neighbour function results in the relation to the nearest point, not being the same point.
 
 ## applies to
 

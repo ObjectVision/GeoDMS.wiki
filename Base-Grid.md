@@ -5,21 +5,21 @@ subset only contains the cells that are relevant. A Base Grid attribute is confi
 one-dimensional subset domain (usually a uint32 [[domain unit]]). This basegrid is used to convert the results at the subset domain back to the original grid domain. This is necessary for the visualisation in a Map View.
 
 ## *example*
-<pre>
-attribute&lt;bool&gt; IsAllocatable (GridDomain) := LandUseType == luEndogenous
+```
+attribute<bool> IsAllocatable (GridDomain) := LandUseType == luEndogenous
 
-unit&lt;uint32&gt; FreeLandCells := select_with_org_rel(IsAllocatable)
+unit<uint32> FreeLandCells := select_with_org_rel(IsAllocatable)
 {
-   attribute&lt;FreeLandCells&gt; permutation                  := rnd_permutation(0, rnd_FreeLandCells);
-   attribute&lt;GridDomain&gt;    org_rel2     (FreeLandCells) := org_rel[permutation];
-   attribute&lt;FreeLandCells&gt; BaseGrid     (GridDomain)    := invert(org_rel2);
+   attribute<FreeLandCells> permutation                  := rnd_permutation(0, rnd_FreeLandCells);
+   attribute<GridDomain>    org_rel2     (FreeLandCells) := org_rel[permutation];
+   attribute<FreeLandCells> BaseGrid     (GridDomain)    := invert(org_rel2);
 }
 
-attribute&lt;dollar_ha>                     Residential  (FreeLandCells) 
+attribute<dollar_ha>                     Residential  (FreeLandCells) 
    := SuitabilityMap/Residential[FreeLandCells/nr_OrgEntity2];
-attribute&lt;Classifications/LU/Endogenous> landuse_grid (GridDomain)    
+attribute<Classifications/LU/Endogenous> landuse_grid (GridDomain)    
    := landuse[Compact/FreeLandCells/BaseGrid];
-</pre>
+```
 
 -   The **IsAllocatable** attribute is a boolean attribute defining the condition for the selection of allocatable cells.
 -   The **FreeLandCells** [[unit]] is the domain unit of the allocatable cells. A random permutation is used in this domain to process all grid cells in a random order. This is usefull if the suitability maps are not distinctive enough, resulting in multiple cells with the same suitability. The random order prevents in this situation an allocation mainly derived from the grid cell coordinate.

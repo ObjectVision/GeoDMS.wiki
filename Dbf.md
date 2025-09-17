@@ -20,32 +20,32 @@ The GeoDMS supports two ways of reading dbf files:
 The following example shows how to read a .dbf file with [[gdal.vect]].
 
 #### example:
-<pre>
-unit&lt;uint32&gt; table: StorageName = "%projDir%/data/DBF.dbf"
-,  <B>StorageType     = "gdal.vect"</B>
+```
+unit<uint32> table: StorageName = "%projDir%/data/DBF.dbf"
+,  StorageType     = "gdal.vect"
 ,  StorageReadOnly = "True"
 {
-  attribute&lt;int32&gt;   IntegerAtt;
-  attribute&lt;float32&gt; FloatAtt;
-  attribute&lt;bool&gt;    BoolAtt;
-  attribute&lt;string&gt;  StringAtt;
+  attribute<int32>   IntegerAtt;
+  attribute<float32> FloatAtt;
+  attribute<bool>    BoolAtt;
+  attribute<string>  StringAtt;
 }
-</pre>
+```
 
 ### dbf storagemanager
 The following example shows how to read a .dbf file with the dbf storagemanager.
 
 #### example:
-<pre>
-unit&lt;uint32&gt; table: StorageName = "%projDir%/data/DBF.dbf"
+```
+unit<uint32> table: StorageName = "%projDir%/data/DBF.dbf"
 ,  StorageReadOnly = "True"
 {
-   attribute&lt;int32&gt;   IntegerAtt;
-   attribute&lt;float32&gt; FloatAtt;
-   attribute&lt;bool&gt;    BoolAtt;
-   attribute&lt;string&gt;  StringAtt;
+   attribute<int32>   IntegerAtt;
+   attribute<float32> FloatAtt;
+   attribute<bool>    BoolAtt;
+   attribute<string>  StringAtt;
 }
-</pre>
+```
 
 ## Write
 The GeoDMS supports two ways of writing dbf files:
@@ -60,31 +60,31 @@ We advise to write attributes to dbf file that do not have [[null]] values, as s
 The following example shows how to write a .dbf file with the [[gdalwrite.vect]].
 
 #### example:
-<pre>
-unit &lt;uint32&gt; pc6_export := src/pc6
+```
+unit <uint32> pc6_export := src/pc6
 ,  StorageName     = "%localDataProjDir%/export_table.dbf"
-,  <B>StorageType     = "gdalwrite.vect"</B>
+,  StorageType     = "gdalwrite.vect"
 ,  StorageReadOnly = "false"
 {
-   attribute&lt;uint32&gt;  IntegerAtt := const(1, .);
-   attribute&lt;float32&gt; FloatAtt   := const(1f, .);
-   attribute&lt;string&gt;  StringAtt  := const('A', .);
-   attribute&lt;bool&gt;    BoolAtt    := const(true, .);
+   attribute<uint32>  IntegerAtt := const(1, .);
+   attribute<float32> FloatAtt   := const(1f, .);
+   attribute<string>  StringAtt  := const('A', .);
+   attribute<bool>    BoolAtt    := const(true, .);
 }
-</pre>
+```
 
 ### dbf storagemanager
 The following example shows how to write a .dbf file with the dbf storagemanager.
 
 #### example:
-<pre>
-unit &lt;uint32&gt; pc6_export := src/pc6
+```
+unit <uint32> pc6_export := src/pc6
 ,  StorageName     = "%localDataProjDir%/export_table.dbf"
 ,  StorageReadOnly = "false"
 {
-   attribute&lt;uint32&gt;  IntegerAtt := const(1, .);
-   attribute&lt;float32&gt; FloatAtt   := const(1f, .);
-   attribute&lt;string&gt;  StringAtt  := const('A', .);
-   attribute&lt;bool&gt;    BoolAtt    := const(true, .);
+   attribute<uint32>  IntegerAtt := const(1, .);
+   attribute<float32> FloatAtt   := const(1f, .);
+   attribute<string>  StringAtt  := const('A', .);
+   attribute<bool>    BoolAtt    := const(true, .);
 }
-</pre>
+```

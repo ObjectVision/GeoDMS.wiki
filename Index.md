@@ -6,7 +6,7 @@
 
 ## definition
 
-index(*a*) results in an index [[attribute]] based on the <B>sort order of the values in attribute *a*</B>.
+index(*a*) results in an index [[attribute]] based on the sort order of the values in attribute *a*.
 
 If two values are identical in attribute *a*, the first occurring value receives the lowest [[index number|index numbers]].
 

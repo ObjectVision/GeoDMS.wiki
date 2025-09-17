@@ -11,7 +11,7 @@ The first section is obligatory and indicates the allowed traversal direction of
 It can be:
 - **directed**: only routes from a start point to an endpoint that traverses each link forward from node f1 to node f2 are considered and not vice versa.
 - **bidirectional**: also, backward traversal is considered through each link, from node f2 to node f1.
-- **bidirectional(link_flag)**: indicates an additional argument <B>Link → Bool</B>, a boolean [[attribute]] of <B>Link</B>, that indicates for each link if it is to be considered as bidirectional. False indicates forward traversal only. 
+- **bidirectional(link_flag)**: indicates an additional argument Link → Bool, a boolean [[attribute]] of Link, that indicates for each link if it is to be considered as bidirectional. False indicates forward traversal only. 
 
 ## startPoints
 
@@ -19,15 +19,15 @@ The optional **startPoint(Node_rel,impedance,OrgZone_rel,OrgZone_loc):max_imp** 
 
 <details><summary>options:</summary>
 
-- the **Node_rel**, optional for **impedance_matrix_od**, indicates the presence of an additional argument: <B>startPoint → Node</B>, a Node attribute of startPoint in order to select a subset of nodes as startPoints. Required for the **impedance_table** function. Default: when omitted with the **impedance_matrix** function, all Nodes are considered as startPoints and **startPoint** := **Node**.
+- the **Node_rel**, optional for **impedance_matrix_od**, indicates the presence of an additional argument: startPoint → Node, a Node attribute of startPoint in order to select a subset of nodes as startPoints. Required for the **impedance_table** function. Default: when omitted with the **impedance_matrix** function, all Nodes are considered as startPoints and **startPoint** := **Node**.
 
-- the optional **impedance** indicates the presence of an additional argument: <B>startPoint → Impedance</B>, as departure impedance attribute of startPoint, useful mainly when origin zones contain multiple startPoints with specific departure impedances. Default value when omitted: zero.
+- the optional **impedance** indicates the presence of an additional argument: startPoint → Impedance, as departure impedance attribute of startPoint, useful mainly when origin zones contain multiple startPoints with specific departure impedances. Default value when omitted: zero.
 
 - the **OrgZone_rel**, optional for **impedance_matrix** and not allowed for **impedance_table**, indicates the presence of an additional argument: startPoint → OrgZone, an origin zone attribute of startPoint, in order to define multiple startPoints per origin zone. The default for the **impedance_matrix** function when omitted: all startPoints are considered as separate origin zones. This option is not allowed with the **impedance_table**, where all startPoints are assumed to belong to the same origin zone.
 
 - the **OrgZone_loc** is only allowed and required in combination with the **euclid(maxSqrDist)** option and indicates the presence of an additional argument: OrgZone → SPoint, indicating the location of each OrgZone for which the euclidian distance to DstZones is calculated in order to filter out od-pairs that have a squared Euclidian distance of more than maxSqrDist.
 
-- the optional **max_imp**, indicates the production of a [[subitem]] <B>OrgZone → Imp</B>, an Imp attribute of OrgZone, named **MaxImp** that contains the maximum impedance for each OrgZone for all connected DstZones. This is especially useful in combination with the **limit(OrgZone_max_mass,DstZone_mass)** option with which one can produce the distance to the n-th unit of a DstZone specific quantity. When all Nodes are considered as separate OrgZones, one can specify **startPoints:max_imp**. This option is available in GeoDMS 7.168 and later versions.
+- the optional **max_imp**, indicates the production of a [[subitem]] OrgZone → Imp, an Imp attribute of OrgZone, named **MaxImp** that contains the maximum impedance for each OrgZone for all connected DstZones. This is especially useful in combination with the **limit(OrgZone_max_mass,DstZone_mass)** option with which one can produce the distance to the n-th unit of a DstZone specific quantity. When all Nodes are considered as separate OrgZones, one can specify **startPoints:max_imp**. This option is available in GeoDMS 7.168 and later versions.
 
 - when no additional arguments are indicated, this section should be omitted; **startPoint()** is a non-allowed syntax.
 
@@ -84,7 +84,7 @@ The optional **alternative(link_imp, link_attr):alt_imp,link_ttr** specifies tha
 - the optional product **alt_imp** indicates the production of an Impedance2 attribute of the resulting od-pair entity named **alt_imp** with the total alternative impedance of the found route for each od-pair.
 - the optional product **link_attr** indicates the production of an Impedance3 attribute of the resulting od-pair entity named **link_attr** with the total $e_l$ of the found route for each od-pair.
 - when this section is omitted, the original Impedance is used in the interaction calculation and the unit Impedance2 is set to be equal to Impedance.
-- when no filtering applies, some od-pairs may represent combinations without connecting routes. The impedance is MAX_VALUE&lt;ImpType&gt; there but the alt_imp is [[null]] there. Both values will not be taken into account in an interaction distribution.
+- when no filtering applies, some od-pairs may represent combinations without connecting routes. The impedance is MAX_VALUE<ImpType> there but the alt_imp is [[null]] there. Both values will not be taken into account in an interaction distribution.
 
 </details>
 
@@ -163,7 +163,7 @@ Calculated products (at least one should be specified):
 
 <details><summary>options:</summary>
 
-- The optional **node:TraceBack** (only available for **impedance_table**) produces a subitem <B>TraceBack : Node → Link</B>, a Link attribute of Node, indicating for each node which Link of the grown tree(s) traces back to the origin of startPoint Node(s).
+- The optional **node:TraceBack** (only available for **impedance_table**) produces a subitem TraceBack : Node → Link, a Link attribute of Node, indicating for each node which Link of the grown tree(s) traces back to the origin of startPoint Node(s).
 For the **impedance_matrix_od** function, producing this info is complicated by the fact that a traceback would be available for each origin.
 
 </details>
@@ -211,7 +211,7 @@ attribute<float32> t_ij := !IsDefined(alt_imp) ? 0.0f : distDecay == 0.
     - **max_elem(impedance, min_imp[DstZone_rel])** when **min_imp** is given per destination zone, or just
     - **max_elem(impedance, min_imp)** when it is a single value parameter, applied for all od-pairs.
 
-- The </B>*M*<sub>*ij*</sub></B> can then be calculated with
+- The *M*<sub>*ij*</sub> can then be calculated with
 
 ```
 attribute<float32> M_ij := D_i[OrgZone_rel] <= 0.0f ? 0.0f : t_ij*D_i[OrgZone_rel]^(demand_alpha-1.0f);

@@ -7,16 +7,16 @@ If a default classification scheme is configured for a values unit, it is by def
 The default classification can be overruled for a data item, by configuring the cdf property for the data item for which the classification scheme needs to be overruled.
 
 ## example
-<pre>
-unit&lt;uint32&gt; meter := BaseUnit(Meter,float32), cdf  = "m_dist/ClassBreaks";
+```
+unit<uint32> meter := BaseUnit(Meter,float32), cdf  = "m_dist/ClassBreaks";
 
-unit&lt;uint8&gt; m_dist: nrofrows = 3
+unit<uint8> m_dist: nrofrows = 3
 {
-   attribute&lt;meter&gt; ClassBreaks: DialogType = "Classification",
+   attribute<meter> ClassBreaks: DialogType = "Classification",
       [   0, 1000, 2500];
-   attribute&lt;uint32&gt; BrushColor:  DialogType = "BrushColor",
+   attribute<uint32> BrushColor:  DialogType = "BrushColor",
       [rgb(  0,192,  0),rgb( 51,205,  0),rgb(102,217,  0)];
-   attribute&lt;string&gt; Label: DialogType = "LabelText",
+   attribute<string> Label: DialogType = "LabelText",
       ['0 .. 1 km','1 .. 2 km',,'>=2.5 km'];
 }
-</pre>
+```

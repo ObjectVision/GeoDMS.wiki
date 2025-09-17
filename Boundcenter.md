@@ -18,10 +18,10 @@ If not, the boundcenter results in the default minimum value for the [[value typ
 
 ## example
 
-<pre>
-unit&lt;float32&gt; unit_defined             := range(float32, 2.0, 7.5);
-unit&lt;float32&gt; boundcenter_unit_defined := <B>boundcenter(</B>unit_defined<B>)</B>;
-</pre>
+```
+unit<float32> unit_defined             := range(float32, 2.0, 7.5);
+unit<float32> boundcenter_unit_defined := boundcenter(unit_defined);
+```
 
 *result boundcenter_unit_defined = 2.0*
 

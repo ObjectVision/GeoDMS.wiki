@@ -8,7 +8,7 @@ Since GeoDMS version 7408, [[gdal.vect]] can be used to read geopackages.
 
 #### example
 
-<pre>
+```
 container osm
 :  StorageName     = "%projdir%/data/flevoland-latest.osm.pbf"
 ,  StorageType     = "gdal.vect"
@@ -16,7 +16,7 @@ container osm
 ,  SyncMode        = "AllTables"
 {
 }
-</pre>
+```
 
 This configures a .pbf file. The SyncMode [[property]] indicates all tables are read from the .pbf file. All tables become [[domain units|Domain-unit]] and [[parent items|Parent-item]] for all [attributes](https://github.com/ObjectVision/GeoDMS/wiki/Attribute). These attributes can be configured explicitly or are read with a default [value type](https://github.com/ObjectVision/GeoDMS/wiki/Value-type).
 
@@ -24,8 +24,8 @@ This configures a .pbf file. The SyncMode [[property]] indicates all tables are 
 
 The following example shows how to configure an open option to allow for in memory filesize of 500MB instead of the default 100MB, following the OSM driver.
 
-<pre>
-unit&lt;uint32&gt; optionSet := range(uint32, 0, 1);
-attribute&lt;string&gt; GDAL_Options (optionSet) : ['MAX_TMPFILE_SIZE=500'];
-</pre>
+```
+unit<uint32> optionSet := range(uint32, 0, 1);
+attribute<string> GDAL_Options (optionSet) : ['MAX_TMPFILE_SIZE=500'];
+```
 

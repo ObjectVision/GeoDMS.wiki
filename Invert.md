@@ -8,7 +8,7 @@
 
 invert(a) inverts the *[[relation]]* [[argument]].
 
-Inverting means the resulting [[attribute]] has <B>as [[domain unit]] the [[values unit]] and as values unit the domain unit</B> of the *relation* argument.
+Inverting means the resulting [[attribute]] has as [[domain unit]] the [[values unit]] and as values unit the domain unit of the *relation* argument.
 
 ## applies to
 

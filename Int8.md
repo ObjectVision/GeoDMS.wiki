@@ -10,7 +10,7 @@ This page describes the int8() function.
 ## syntax
 
 - int8(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*<B> c</B>
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* c
 
 ## definition
 

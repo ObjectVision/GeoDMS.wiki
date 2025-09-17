@@ -1,18 +1,18 @@
 [Arc Info Binary Grid](https://en.wikipedia.org/wiki/Esri_grid) Files can be read with gdal.grid.
 
 ## example
-<pre>
-unit&lt;wpoint&gt; aig
+```
+unit<wpoint> aig
 : StorageName = "%sourcedatadir%/aigrid_test"
 , StorageType = "gdal.grid"
 , DialogData  = "Geography/WorldBaseUnit"
 {
-   unit&lt;wpoint&gt; World1kmGrid := TiledUnit(
+   unit<wpoint> World1kmGrid := TiledUnit(
          point(uint16(1024), uint16(1024), aig)
       );
-   attribute&lt;uint8&gt; ReadData (World1kmGrid);
+   attribute<uint8> ReadData (World1kmGrid);
 }
-</pre>
+```
 
 The StorageName property refers to the folder with the grid data. The [[projection]] information is also read from this folder.
 

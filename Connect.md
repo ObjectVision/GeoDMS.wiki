@@ -70,9 +70,9 @@ attribute<destination> destination_rel  (origin) := connect(destination/geom
 
 variant 2:
 
-<pre>
-unit&lt;uint32&gt; location2road := <B>connect(</B>road/geometry, location/geometry<B>)</B>;
-</pre>
+```
+unit<uint32> location2road := connect(road/geometry, location/geometry);
+```
 
 | road/geometry                                         |
 |-------------------------------------------------------|

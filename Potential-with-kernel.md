@@ -20,47 +20,47 @@ Neighborhood operations are for instance used to:
 
 The example originates from a performance contest of the [Spatial Analysis department of the Vrije Universiteit Amsterdam](https://www.geodms.nl/downloads/VU/Ov_for_SpaceToGo_Contest.pdf). In the contest a 1 km world wide grid and a 50 km kernel were used.
 
-<pre>
+```
 container contest
 {   
-   unit&lt;fpoint&gt;  WorldBaseUnit;
-   unit&lt;float32&gt; potential;
+   unit<fpoint>  WorldBaseUnit;
+   unit<float32> potential;
 
    container Kernel
    {
-      unit&lt;uint32&gt; Dist2Range;
-      unit&lt;spoint&gt; pot50km := range(spoint, point(-50s, -50s), point(51s, 51s))
+      unit<uint32> Dist2Range;
+      unit<spoint> pot50km := range(spoint, point(-50s, -50s), point(51s, 51s))
       {
-         attribute&lt;Dist2Range&gt; distMatr  := dist2(point(0s, 0s, .), Dist2Range);
-         attribute&lt;Potentiaal&gt; AbsWeight := distMatr <= 2500 ? 1s : 0s;
+         attribute<Dist2Range> distMatr  := dist2(point(0s, 0s, .), Dist2Range);
+         attribute<Potentiaal> AbsWeight := distMatr <= 2500 ? 1s : 0s;
       }
    }
    container SourceData
    {
-      unit&lt;wpoint&gt; wetlands
+      unit<wpoint> wetlands
       :   Descr           = "Arc/Info binary grid"
       ,   StorageName     = "%sourcedatadir%/SpaceToGo/wetlands1"
       ,   StorageType     = "gdal.grid"
       ,   DialogData      = "WorldBaseUnit"
       ,   StorageReadOnly = "True"
       {
-          unit&lt;wpoint&gt;     World1kmGrid := TiledUnit(point(1024w, 1024w,.));
-          attribute&lt;uint8&gt; ReadData  (World1kmGrid);
-          attribute&lt;bool&gt;  IsWetLand (World1kmGrid) := ReadData == 1b;
+          unit<wpoint>     World1kmGrid := TiledUnit(point(1024w, 1024w,.));
+          attribute<uint8> ReadData  (World1kmGrid);
+          attribute<bool>  IsWetLand (World1kmGrid) := ReadData == 1b;
       }
   }
   container Result
   {
-    <B>attribute&lt;float32&gt; Potential50km (SourceData/wetlands/World1kmGrid) := 
+    attribute<float32> Potential50km (SourceData/wetlands/World1kmGrid) := 
        potential(
             float32(SourceData/wetlands/IsWetLand)
-           ,float32(kernel/pot50km/AbsWeight)</B>
+           ,float32(kernel/pot50km/AbsWeight)
        )
      ,  StorageName = "%LocalDataProjDir%/Potential50km_float32.tif";
    }
-}</B>
+}
 
-</pre>
+```
 
 ## explanation
 

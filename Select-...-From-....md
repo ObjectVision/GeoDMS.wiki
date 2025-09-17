@@ -12,27 +12,27 @@ For such a SQL statement, in the GeoDMS no new [[domain unit]] needs to be confi
 
 *example 1:*
 
-<pre>
+```
 container result
 {
-   attribute&lt;string&gt; Street  (src/Appartment) := src/Appartment/Street;
-   attribute&lt;uint32&gt; Number  (src/Appartment) := src/Appartment/Number;
-   attribute&lt;string&gt; ZipCode (src/Appartment) := src/Appartment/ZipCode;
-   attribute&lt;string&gt; Town    (src/Appartment) := src/Appartment/Town;
+   attribute<string> Street  (src/Appartment) := src/Appartment/Street;
+   attribute<uint32> Number  (src/Appartment) := src/Appartment/Number;
+   attribute<string> ZipCode (src/Appartment) := src/Appartment/ZipCode;
+   attribute<string> Town    (src/Appartment) := src/Appartment/Town;
 }
-</pre>
+```
 
 *example 2:*
 
-<pre>
-unit&lt;uint32&gt; resultdomain := src/Appartment
+```
+unit<uint32> resultdomain := src/Appartment
 {
-   attribute&lt;string&gt; Street  := src/Appartment/Street;
-   attribute&lt;uint32&gt; Number  := src/Appartment/Number;
-   attribute&lt;string&gt; ZipCode := src/Appartment/ZipCode;
-   attribute&lt;string&gt; Town    := src/Appartment/Town;
+   attribute<string> Street  := src/Appartment/Street;
+   attribute<uint32> Number  := src/Appartment/Number;
+   attribute<string> ZipCode := src/Appartment/ZipCode;
+   attribute<string> Town    := src/Appartment/Town;
  }
-</pre>
+```
 
 In the first example a result container is configured. The [[subitems|subitem]] are the fields to be selected. As the resulting items are identical to the source items, the simple equal to (=) operator is used in the [[expressions|expression]]. The domain units of the resulting items are not their parent items, therefore they need to be configured explicitly.
 

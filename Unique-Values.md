@@ -4,21 +4,21 @@ This example shows how to read data from a .csv file and make a [[domain unit]] 
 
 ## example
 
-<pre>
+```
 container SourceData
 {
-   unit&lt;uint32&gt; indicators
+   unit<uint32> indicators
    : StorageName     = "%SourceDataProjDir%/Indicators/datapacakage.csv"
    , StorageType     = "gdal.vect"
    , StorageReadOnly = "True"
    {
-      attribute&lt;string&gt;           HeatOption; <I>// HeatOption must be an attribute in the csv file </I>
-      attribute&lt;HeatOptionUnique&gt; HeatOptionUnique_rel := rlookup(HeatOption, HeatOptionUnique/values);
+      attribute<string>           HeatOption; // HeatOption must be an attribute in the csv file 
+      attribute<HeatOptionUnique> HeatOptionUnique_rel := rlookup(HeatOption, HeatOptionUnique/values);
    }
 
-   unit&lt;uint32&gt; HeatOptionUnique := unique(indicators/HeatOption)
+   unit<uint32> HeatOptionUnique := unique(indicators/HeatOption)
    {
-      attribute&lt;uint32&gt; number := pcount(indicators/HeatOptionUnique_rel);
+      attribute<uint32> number := pcount(indicators/HeatOptionUnique_rel);
    }
 }
-</pre>
+```

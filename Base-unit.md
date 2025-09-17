@@ -10,10 +10,10 @@ BaseUnits are configured with the [[BaseUnit]] function.
 
 ## example
 
-<pre>
-unit&lt;float32&gt; meter  := BaseUnit('meter','float64');
-unit&lt;float64&gt; second := BaseUnit('seconde','float64');
-</pre>
+```
+unit<float32> meter  := BaseUnit('meter','float64');
+unit<float64> second := BaseUnit('seconde','float64');
+```
 
 In the examples two [[values units|values unit]] are configured as base units. The [[value type|value type]] of the first unit is float32, of the second float64.
 

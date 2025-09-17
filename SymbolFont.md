@@ -13,18 +13,18 @@ Use the SymbolIndex [[parameter]] to configure a character from this set, see th
 
 ### example character in font
 
-<pre>
-parameter&lt;int16&gt; SymbolIndex := 35s, DialogType = "<B>SymbolIndex</B>"; // results in character 35, a house symbol.
-</pre>
+```
+parameter<int16> SymbolIndex := 35s, DialogType = "SymbolIndex"; // results in character 35, a house symbol.
+```
 
 ## other fonts
 
 Other fonts can be used as well. They need to be configured with the SymbolFont parameter, see exanple:
 
-<pre>
-parameter&lt;string&gt; SymbolFont := 'Tahoma'   , DialogType = "<B>SymbolFont</B>";
-parameter&lt;string&gt; SymbolFont := 'Wingdings', DialogType = "<B>SymbolFont</B>";
-</pre>
+```
+parameter<string> SymbolFont := 'Tahoma'   , DialogType = "SymbolFont";
+parameter<string> SymbolFont := 'Wingdings', DialogType = "SymbolFont";
+```
 
 Use e.g. MsWord > Insert > Symbols to find the SymbolIndex for a specific character in the installed font.
 

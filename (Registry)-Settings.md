@@ -5,14 +5,14 @@ The settings are in use for all projects and installed GeoDMS versions on your l
 ## registry path
 
 The path for most of the settings in the registry is: 
-<pre>
+```
 Computer\HKEY_CURRENT_USER\Software\ObjectVision\%ComputerName%\GeoDMS.
-</pre>
+```
 
 This means the settings are user and machine specific. Only the set of recent files is located in:
-<pre>
+```
 Computer\HKEY_CURRENT_USER\Software\ObjectVision\DMS\RecentFiles 
-</pre>
+```
 
 In earlier versions settings were also stored in Computer\\HKEY_CURRENT_USER\\Software\\ObjectVision\\DMS. You might find some settings here, but new GeoDMS versions do not use these anymore.
 
@@ -37,14 +37,14 @@ In earlier versions settings were also stored in Computer\\HKEY_CURRENT_USER\\So
 
 Multiple other entries might be stored in the registry. These are configuration settings from a specific configuration that can be used in other projects as well. Use the following syntax to configure such settings:
 
-<pre>
+```
 container ConfigSettings 
 {
    container Overridable 
    {
-      parameter&lt;string&gt; CBSDir: ['%sourceDataDir%/CBS'];
+      parameter<string> CBSDir: ['%sourceDataDir%/CBS'];
    }
 }
-</pre>
+```
 
 The values for these settings can be edited with the [[GUI|GeoDMS GUI]], Tools > Options > Tab: Configuration

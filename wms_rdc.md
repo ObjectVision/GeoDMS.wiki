@@ -9,21 +9,21 @@ The example presents how a [[coordinate system is configured|How to configure a 
 
 ## script
 
-<pre>
-unit&lt;fpoint&gt; point_rd_base  
+```
+unit<fpoint> point_rd_base  
    : DialogData = "wmts_layer" 
    , Format     = "EPSG:28992";
 
-unit&lt;fpoint&gt; point_rd := range(point_rd_base, point(300000[m],0[m]), point(625000[m],280000[m]));
+unit<fpoint> point_rd := range(point_rd_base, point(300000[m],0[m]), point(625000[m],280000[m]));
 
 container wmts_layer 
 {
-  parameter &lt;uint32&gt; nr_att :=  8;
-  parameter &lt;uint32&gt; nr_row := 15;
+  parameter <uint32> nr_att :=  8;
+  parameter <uint32> nr_row := 15;
 
-  unit&lt;uint32&gt; TileMatrixEl := range(uint32, 0, nr_att * nr_row)
+  unit<uint32> TileMatrixEl := range(uint32, 0, nr_att * nr_row)
    {
-      attribute&lt;string&gt; values:      
+      attribute<string> values:      
         //name         , ScaleDen    , Top        , Left      ,Width ,Height , MatrixWidth, MatrixHeight</span>
       [
         'EPSG:28992:0' ,'12288000'   ,'-285401.92', '903402.0', '256' ,'256' ,    '1'  ,    '1'
@@ -43,32 +43,32 @@ container wmts_layer 
        ,'EPSG:28992:14',     '750'   ,'-285401.92', '903402.0', '256' ,'256' ,'16384'  ,'16384'
      ] ;
    }
-    unit&lt;uint32&gt; TileMatrix := range(uint32, 0, nr_row)
+    unit<uint32> TileMatrix := range(uint32, 0, nr_row)
    {
-      attribute&lt;.&gt;       id               := id(.);
-      attribute&lt;string&gt;  name             := TileMatrixEl/values[value(id * nr_att + 0, TileMatrixEl)];
-      attribute&lt;float64&gt; ScaleDenominator := float64(TileMatrixEl/values[value(id * nr_att + 1, TileMatrixEl)]);
-      attribute&lt;float64&gt; LeftCoord        := float64(TileMatrixEl/values[value(id * nr_att + 2, TileMatrixEl)]);
-      attribute&lt;float64&gt; TopCoord         := float64(TileMatrixEl/values[value(id * nr_att + 3, TileMatrixEl)]);
-      attribute&lt;uint16&gt;  TileWidth        :=  uint16(TileMatrixEl/values[value(id * nr_att + 4, TileMatrixEl)]);
-      attribute&lt;uint16&gt;  TileHeight       :=  uint16(TileMatrixEl/values[value(id * nr_att + 5, TileMatrixEl)]);
-      attribute&lt;uint32&gt;  MatrixWidth      :=  uint32(TileMatrixEl/values[value(id * nr_att + 6, TileMatrixEl)]);
-      attribute&lt;uint32&gt;  MatrixHeight     :=  uint32(TileMatrixEl/values[value(id * nr_att + 7, TileMatrixEl)]);
+      attribute<.>       id               := id(.);
+      attribute<string>  name             := TileMatrixEl/values[value(id * nr_att + 0, TileMatrixEl)];
+      attribute<float64> ScaleDenominator := float64(TileMatrixEl/values[value(id * nr_att + 1, TileMatrixEl)]);
+      attribute<float64> LeftCoord        := float64(TileMatrixEl/values[value(id * nr_att + 2, TileMatrixEl)]);
+      attribute<float64> TopCoord         := float64(TileMatrixEl/values[value(id * nr_att + 3, TileMatrixEl)]);
+      attribute<uint16>  TileWidth        :=  uint16(TileMatrixEl/values[value(id * nr_att + 4, TileMatrixEl)]);
+      attribute<uint16>  TileHeight       :=  uint16(TileMatrixEl/values[value(id * nr_att + 5, TileMatrixEl)]);
+      attribute<uint32>  MatrixWidth      :=  uint32(TileMatrixEl/values[value(id * nr_att + 6, TileMatrixEl)]);
+      attribute<uint32>  MatrixHeight     :=  uint32(TileMatrixEl/values[value(id * nr_att + 7, TileMatrixEl)]);
    }
 
     // Different examples of tested layers </span>
-    parameter&lt;string&gt; layer  := 'grijs';
-    // parameter&lt;string&gt; layer  := 'pastel'; </span>
-    // parameter&lt;string&gt; layer  := 'standaard'; </span>
-    // parameter&lt;string&gt; layer  := 'water'; </span>
+    parameter<string> layer  := 'grijs';
+    // parameter<string> layer  := 'pastel'; </span>
+    // parameter<string> layer  := 'standaard'; </span>
+    // parameter<string> layer  := 'water'; </span>
   
-    // parameter&lt;string&gt; layer  := 'Actueel_ortho25'; </span> 
-    // parameter&lt;string&gt; image_format := 'jpeg'; </span>
+    // parameter<string> layer  := 'Actueel_ortho25'; </span> 
+    // parameter<string> image_format := 'jpeg'; </span>
 
-    parameter&lt;string&gt; image_format := 'png8';
-    parameter&lt;string&gt; host := 'service.pdok.nl';
+    parameter<string> image_format := 'png8';
+    parameter<string> host := 'service.pdok.nl';
 
-    parameter&lt;string&gt; target := '/brt/achtergrondkaart/wmts/v2_0'
+    parameter<string> target := '/brt/achtergrondkaart/wmts/v2_0'
        '?SERVICE=WMTS'
        '&REQUEST=GetTile'
        '&VERSION=1.0.0'
@@ -80,7 +80,7 @@ container wmts_layer 
        '&FORMAT=image/'+image_format
   ;
 }
-</pre>
+```
 
 ## explanation
 

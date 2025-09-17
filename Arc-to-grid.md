@@ -18,28 +18,28 @@ In the resulting grid three attribute are configured:
 - _roadtype_: an attribute of the original arc set made available for each cell. As a cell can contain multiple dyna_points, an aggregation method needs to be configured, in this example the [[modus]].        
 
 ## example
-<pre>
+```
 container line2grid
 {
-   unit&lt;uint32&gt; arc: StorageName = "%SourceDataDir/OSM/roads.gpkg", StorageType = "gdal.vect"
+   unit<uint32> arc: StorageName = "%SourceDataDir/OSM/roads.gpkg", StorageType = "gdal.vect"
    {
-      attribute&lt;geometries/rdc&gt; geometry (arc) ;
-      attribute&lt;uint8&gt;          roadtype; 
+      attribute<geometries/rdc> geometry (arc) ;
+      attribute<uint8>          roadtype; 
    }
 
-   unit&lt;uint32&gt; segments := arc2segm(arc/geometry)
+   unit<uint32> segments := arc2segm(arc/geometry)
    {
-      attribute&lt;uint8&gt; roadtype:= arc/roadtype[sequence_rel];
+      attribute<uint8> roadtype:= arc/roadtype[sequence_rel];
    }
 
-   unit&lt;uint32&gt; dyna_point := dyna_point_with_ends(segments/point, segments/nextpoint, 50f)
+   unit<uint32> dyna_point := dyna_point_with_ends(segments/point, segments/nextpoint, 50f)
    {
-      attribute&lt;griddomain_100&gt; griddomain_100_rel := point[griddomain_100];
-      attribute&lt;uint8&gt;          roadtype           := segments/roadtype[sequence_rel];
+      attribute<griddomain_100> griddomain_100_rel := point[griddomain_100];
+      attribute<uint8>          roadtype           := segments/roadtype[sequence_rel];
    }
 
-   attribute&lt;dyna_point&gt; dyna_point_rel (griddomain_100) := invert(dyna_point/griddomain_100_rel);
-   attribute&lt;bool&gt;       is_road        (griddomain_100) := has_any(dyna_point/griddomain_100_rel);
-   attribute&lt;uint8&gt;      roadtype       (griddomain_100) := modus(dyna_point/roadtype, dyna_point/griddomain_100_rel);
+   attribute<dyna_point> dyna_point_rel (griddomain_100) := invert(dyna_point/griddomain_100_rel);
+   attribute<bool>       is_road        (griddomain_100) := has_any(dyna_point/griddomain_100_rel);
+   attribute<uint8>      roadtype       (griddomain_100) := modus(dyna_point/roadtype, dyna_point/griddomain_100_rel);
 }
-</pre>
+```

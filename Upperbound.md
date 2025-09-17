@@ -18,10 +18,10 @@ If not, the upperbound results in the default maximum value for the [[value type
 
 ## example
 
-<pre>
-unit&lt;float32&gt; unit_defined            := range(float32, 2.0, 7.5);
-unit&lt;float32&gt; upperbound_unit_defined := <B>upperbound(</B>unit_defined<B>)</B>;
-</pre>
+```
+unit<float32> unit_defined            := range(float32, 2.0, 7.5);
+unit<float32> upperbound_unit_defined := upperbound(unit_defined);
+```
 
 *result upperbound_unit_defined = 7.5*
 

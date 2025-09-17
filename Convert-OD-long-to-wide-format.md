@@ -18,7 +18,7 @@ unit<uint32> Header : nrofrows = 1
 }
 
 unit<uint32> Matrix_met_header := union_unit(Header, Matrix_Array) 
-//This unit can easily be exported to csv and used in other applications.</I>
+//This unit can easily be exported to csv and used in other applications.
 {
     attribute<string> org_name           := union_data(., const('',Header), Matrix_Array/org_name);
     attribute<string> values             := union_data(., Header/dest_name, Matrix_Array/impedance_min_list);

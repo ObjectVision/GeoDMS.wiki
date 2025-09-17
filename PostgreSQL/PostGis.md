@@ -5,21 +5,21 @@ The [PostGIS](https://en.wikipedia.org/wiki/PostGIS) extension need to be instal
 
 Example:
 
-<pre>
+```
 container PostGreSQL
  :  StorageName = "PG:host='localhost' port='5432' user='dms' password='dms' dbname='geo'"
  ,  StorageType = "gdal.vect"
  {
     container administrative
     {
-        unit&lt;uint32&gt; municipality: SqlString = "SELECT geom, name FROM cbs.munic ORDER BY code"
+        unit<uint32> municipality: SqlString = "SELECT geom, name FROM cbs.munic ORDER BY code"
         {
-            attribute&lt;point_rd&gt; geom (polygon);
-            attribute&lt;string&gt;   name;
+            attribute<point_rd> geom (polygon);
+            attribute<string>   name;
         }        
     }
 }
-</pre>
+```
 
 The database geo is configured to the container PostgresSQL. The [[StorageName]] must configure the parameters: host, port, user, password and dbname.
 

@@ -1,10 +1,10 @@
 *[[Network functions]] obsolete: Dijkstra OD*
 
-<pre>
+```
 Starting from GeoDMS version 7.115, a new set of dijkstra functions replace the ones described below.
 The documentation of the old versions is still available for backward compatibility,
 the old functions will become obsolete in future versions.
-</pre>
+```
 
 ## syntax
 
@@ -64,14 +64,14 @@ The relations the to origin(originn_nr) and destination(destination_nr) domain u
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; od := <B>dijkstra_od(</B>dist, F1, F2
+```
+unit<uint32> od := dijkstra_od(dist, F1, F2
        , nr_OrgNode,  const(0, ODomain, m), id(ODomain)
        , nr_DestNode, const(0, DDomain, m), id(DDomain)
-   <B>)</B>;
-<I>// replace this obsolete syntax to</I>
+   );
+// replace this obsolete syntax to
 
-unit&lt;uint32&gt; odd := <B>dijkstra_m(</B>
+unit<uint32> odd := dijkstra_m(
       'bidirectional;startPoint(Node_rel);endPoint(Node_rel);od:impedance
       ,OrgZone_rel,DstZone_rel
      , dist
@@ -79,12 +79,12 @@ unit&lt;uint32&gt; odd := <B>dijkstra_m(</B>
      , F2
      , network/nr_OrgNode
      , network/nr_DestNode
-   <B>)</B>
+   )
 {
-   attribute&lt;ODomain&gt; originn_nr      :=     id(OD) / #DDomain;
-   attribute&lt;DDomain&gt; destination_rel := mod(id(OD) , #DDomain);
+   attribute<ODomain> originn_nr      :=     id(OD) / #DDomain;
+   attribute<DDomain> destination_rel := mod(id(OD) , #DDomain);
 }
-</pre>
+```
 
 | dist    | F1  | F2  |
 |--------:|----:|----:|

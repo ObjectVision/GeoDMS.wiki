@@ -16,9 +16,9 @@ This page describes the ValuesUnit() function.
 ValuesUnit(*a*) results in a unit with a reference to the **[[values unit]]** of attribute *a*.
 
 ## example
-<pre>
-unit&lt;uint32&gt; RefADomain := <B>ValuesUnit(</B>A<B>)</B>;
-</pre>
+```
+unit<uint32> RefADomain := ValuesUnit(A);
+```
 
 ## see also
 

@@ -5,18 +5,18 @@ template.
 
 Case parameters in the GeoDMS can be any [[tree item]] (not only [[parameters|parameter]]). They are not explicitly marked in the GeoDMS syntax. Therefore it is a good habit to mark the begin and the end of the case parameters with comments, as in  this example.
 
-<pre>
+```
 Template CombineDistWithANDcond
 {
-  <I>// begin case parameters</I>
-  attribute&lt;meter&gt; dist1 (bag/vbo);
-  attribute&lt;meter&gt; dist2 (bag/vbo);
-  <I>// end case parameters</I>
+  // begin case parameters
+  attribute<meter> dist1 (bag/vbo);
+  attribute<meter> dist2 (bag/vbo);
+  // end case parameters
 
-  attribute&gt;meter&gt; farest_dist (bag/vbo) := max_elem(dist1, dist1);
+  attribute>meter> farest_dist (bag/vbo) := max_elem(dist1, dist1);
   container aggregations := Aggtemplate(farest_dist);
 }
-</pre>
+```
 
 In this example dist1 and dist2 are the case parameters:
 

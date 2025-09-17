@@ -25,10 +25,10 @@ container ReadOpbrengsten_perOP  :=
 
 ### No missing data
 
-<pre>
-attribute&lt;city&gt; city_rel (neighborhood) := rlookup(city_code, regions/city/city_code)
-, <B>IntegrityCheck</B> = "isDefined(city_rel)";
-</pre>
+```
+attribute<city> city_rel (neighborhood) := rlookup(city_code, regions/city/city_code)
+, IntegrityCheck = "isDefined(city_rel)";
+```
 
 The [[attribute]] uses the [[rlookup]] function to find the [[relation]] to the regions/city [[domain unit]].<BR> 
 The configured IntegrityCheck checks if for each neighborhood a city is found.
@@ -37,9 +37,9 @@ In such an IntegrityCheck it is allowed to refer to the item for which the Integ
 
 ### Recent version
 
-<pre>
+```
 container root: IntegrityCheck = "GeoDmsVersion() >= 7.123"
-</pre>
+```
 
 This IntegrityCheck at the root container of the configuration checks if the configuration is opened in a GeoDMS version 7.123 or later.
 

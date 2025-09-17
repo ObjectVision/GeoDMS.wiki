@@ -16,12 +16,12 @@ Use the keyword include, preceded by a \# character and the configuration file, 
 
 ## example
 
-<pre>
+```
 container LandUseAllocationProject
 {
-   #include &lt;Units.dms&gt;
-   #include &lt;Classifications.dms&gt;
-   #include &lt;SourceData.dms&gt;
-   #include &lt;ScenarioComponents.dms&gt;
+   #include <Units.dms>
+   #include <Classifications.dms>
+   #include <SourceData.dms>
+   #include <ScenarioComponents.dms>
 }
-</pre>
+```

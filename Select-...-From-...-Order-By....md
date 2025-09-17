@@ -20,17 +20,17 @@ The index attribute is used in the lookup functions for each requested attribute
 
 GeoDMS configuration (the Appartment domain unit is configured in a src container):
 
-<pre>
-attribute&lt;src/Appartment&gt; ZipOrderAtt (src/Appartment) := index(src/Appartment/ZipCode);
+```
+attribute<src/Appartment> ZipOrderAtt (src/Appartment) := index(src/Appartment/ZipCode);
 
-unit&lt;uint32> ZipOrder := unique(ZipOrderAtt)
+unit<uint32> ZipOrder := unique(ZipOrderAtt)
 {
-   attribute&lt;string&gt; Street  := (src/Apartment/Street[ZipOrderAtt])[Values];
-   attribute&lt;uint32&gt; Number  := (src/Apartment/Number[ZipOrderAtt])[Values];
-   attribute&lt;string&gt; ZipCode := (src/Apartment/ZipCode[ZipOrderAtt])[Values];
-   attribute&lt;string&gt; Town    := (src/Apartment/Town[ZipOrderAtt])[Values];
+   attribute<string> Street  := (src/Apartment/Street[ZipOrderAtt])[Values];
+   attribute<uint32> Number  := (src/Apartment/Number[ZipOrderAtt])[Values];
+   attribute<string> ZipCode := (src/Apartment/ZipCode[ZipOrderAtt])[Values];
+   attribute<string> Town    := (src/Apartment/Town[ZipOrderAtt])[Values];
 }
-</pre>
+```
 
 The resulting domain is sorted by ZipCode. For elements with the same ZipCode, the order in the source domain is maintained.
 
@@ -42,9 +42,9 @@ Assume the following SQL Statement:
 
 The GeoDMS configuration is similar to the single attribute ordering example, with one exception. The index function in the GeoDMS does not support multiple arguments. Therefore concatenate the ZipCode and Number attributes as strings, see the example:
 
-<pre>
-attribute&lt;src/Appartment&gt; ZipNumberOrderAtt (src/Appartment) := 
+```
+attribute<src/Appartment> ZipNumberOrderAtt (src/Appartment) := 
    index(src/Appartment/ZipCode + '_' + string(src/Appartment/Number));
-</pre>
+```
 
 This ZipNumberOrderAtt attribute can now be used in the [[lookup]] functions in the same way as the ZipOrderAtt in the single attribute ordering example.

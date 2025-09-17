@@ -4,7 +4,7 @@ In the regex_match, regex_search and regex_replace functions an optional flag pa
 
 In the GeoDMS this argument is passed as uint32 parameter, see the next enumeration for how these parameter values relate to the described flags.
 
-<pre>
+```
 match_default          = 0,
 match_not_bol          = 1, /* 0x00000001: is not start of line */
 match_not_eol          = match_not_bol << 1, /* 0x00000002: last is not end of line */

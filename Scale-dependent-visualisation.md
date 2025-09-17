@@ -3,15 +3,15 @@ Layers in the map view can be made [[visible|visualisation style]] within a defi
 The MinPixSize and MaxPixSize [[subitem]] [[parameters|parameter]] for the [[domain unit]] of the layer can be used for scale dependent visualisation.
 
 ## Example
-<pre>
-unit&lt;uint32&gt; house
+```
+unit<uint32> house
 :   StorageName = "%SourceDataDir%/house.csv"
 ,   StorageType = "gdal.vect"
 {
-   parameter&lt;float32&gt; ZoomInLimit  :=   0.00025f, DialogType = "<B>MinPixSize</B>";
-   parameter&lt;float32&gt; ZoomOutLimit := 200.0f    , DialogType = "<B>MaxPixSize</B>";
+   parameter<float32> ZoomInLimit  :=   0.00025f, DialogType = "MinPixSize";
+   parameter<float32> ZoomOutLimit := 200.0f    , DialogType = "MaxPixSize";
 }
-</pre>
+```
 
 The ZoomInLimit parameter(The name of the subitem parameters have no functional meaning, but for transparency reasons it is advised to use clear names) with the [[property]] [[DialogType]] configured to "MinPixSize", configures the lower limit of the zoom range for all data items with house as domain unit.The ZoomOutLimit with the property DialogType configured to "MaxPixSize" configures the upper limit.
 

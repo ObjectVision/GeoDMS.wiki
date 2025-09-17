@@ -12,13 +12,13 @@ This statement can be applied on our [[relation model|Relational model versus Se
 
 In the GeoDMS the aggregated domain unit first needs to be configured. It can consist of a set of known defined values (e.g. all months of the year or all cities in the region, 1) or be derived from the data (2).
 
-<pre>
-1. unit&lt;uint32&gt; DefinedTownDomain: nrofrows = 3
+```
+1. unit<uint32> DefinedTownDomain: nrofrows = 3
    {
-      attribute&lt;string&gt; values: ['BTown','AVillage','CCity'];
+      attribute<string> values: ['BTown','AVillage','CCity'];
    }
-2. unit&lt;uint32&gt; DerivedTownDomain := unique(src/Appartment/Town);
-</pre>
+2. unit<uint32> DerivedTownDomain := unique(src/Appartment/Town);
+```
 
 In this article the DefinedTownDomain will be used as aggregated unit.
 
@@ -27,17 +27,17 @@ To aggregate fields from the source (Appartment) domain towards the aggregated (
 Relations  are often made with the [[rlookup]] function. This function relates an [[attribute]] in the source domain (in our example the
 attribute: Town) to the values in the aggregated domain and results in the index numbers of the aggregated domain:
 
-<pre>
-attribute&lt;DefinedTownDomain&gt; DefinedTownDomain_rel (src/Appartment) := 
+```
+attribute<DefinedTownDomain> DefinedTownDomain_rel (src/Appartment) := 
    rlookup(src/Appartment/Town, DefinedTownDomain/Values);
-</pre>
+```
 
 This new attribute has as [[values unit]] the index numbers of the DefinedTownDomain and as domain unit Appartment. The postfix _rel is a 
 [[naming convention|naming conventions]] to indicate the result is a relational attribute that can be used to aggregate data from the Appartment domain towards the DefinedTownDomain:
 
-<pre>
-attribute&lt;units/m2&gt; TownSurface (DefinedTownDomain) := sum(src/Appartment/Surface, DefinedTownDomain_rel);
-</pre>
+```
+attribute<units/m2> TownSurface (DefinedTownDomain) := sum(src/Appartment/Surface, DefinedTownDomain_rel);
+```
 
 Resulting in the sum of the surfaces of the apartments per town. In CCity there are no apartments, so the result for this entry will be zero.
 

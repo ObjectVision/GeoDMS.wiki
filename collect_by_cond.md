@@ -50,7 +50,7 @@ attribute<string> name (ZHCities) := collect_by_cond(ZHCities, City/RegionCode 
 |**Rotterdam** |
 |**Den Haag**  |
 
-*domain <B>ZHCities</B>, nr of rows = 2*
+*domain ZHCities, nr of rows = 2*
 
 ## see also
 

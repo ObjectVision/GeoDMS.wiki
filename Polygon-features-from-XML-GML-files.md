@@ -4,12 +4,12 @@ This example shows how polygon data can be read and processed from a [GML](https
 
 We advice to put the templates in a separate configuration file.
 
-<pre>
+```
 container pand
 {
-attribute&lt;string&gt; FileName(File):
+attribute<string> FileName(File):
    ['9999PND08012016-000001.xml','9999PND008012016-000003.xml'];
-attribute&lt;String&gt; XmlData (File)
+attribute<String> XmlData (File)
 :   StorageType = "strfiles"
 ,   StorageName = "%SourceDataDir%/BAG";
 
@@ -18,38 +18,38 @@ container geoBuilder := ProcessGmlPolygon(ParsedXML/bag_LVC_pand,false);
 
 template scheme
 {
-  unit&lt;uint32&gt; bag_LVC_pand 
+  unit<uint32> bag_LVC_pand 
   {
-     attribute&lt;string&gt; bag_LVC_identificatie;
+     attribute<string> bag_LVC_identificatie;
 
-     unit&lt;uint32&gt; gml_Polygon 
+     unit<uint32> gml_Polygon 
      {
-        unit&lt;uint32&gt; gml_posList
+        unit<uint32> gml_posList
         {
-           attribute&lt;string&gt; srsDimension;
-           attribute&lt;string&gt; count;
+           attribute<string> srsDimension;
+           attribute<string> count;
         }
      }
-     unit&lt;uint32&gt; gml_Interior 
+     unit<uint32> gml_Interior 
      {
-        unit&lt;uint32&gt; gml_posList
+        unit<uint32> gml_posList
         {
-           attribute&lt;string&gt; srsDimension;
-           attribute&lt;string&gt; count;
+           attribute<string> srsDimension;
+           attribute<string> count;
         }
      }
  }
 }
-<I>// templates for processing polygon geometries</I>
+// templates for processing polygon geometries
 template ProcessGmlPolygon
 {
-<I>// begin case parameters</I>
-unit&lt;uint32&gt;    gmlContext;
-parameter&lt;bool&gt; hasMultiplePolygons;
-<I>// end case parameters</I>
+// begin case parameters
+unit<uint32>    gmlContext;
+parameter<bool> hasMultiplePolygons;
+// end case parameters
 
 container impl := ProcessGmlPolygonImpl(gmlContext/gml_Polygon);
-parameter&lt;string&gt; geometry_expr:= hasMultiplePolygons
+parameter<string> geometry_expr:= hasMultiplePolygons
    ?   'templates/optimized_union(
            impl/gmlPolygon
          , gmlContext
@@ -63,14 +63,14 @@ parameter&lt;string&gt; geometry_expr:= hasMultiplePolygons
         , impl/gmlPolygon/Parent_rel
        )';
 container geometry := = geometry_expr;
-attribute&lt;rdc_mm&gt; result (gmlContext, polygon) := geometry/result;
+attribute<rdc_mm> result (gmlContext, polygon) := geometry/result;
 }
 
 template ProcessGmlPolygonImpl
 {
-<I>// begin case parameters</I>
-unit&lt;uint32&gt; gmlPolygon;
-<I>// end case parameters</I>
+// begin case parameters
+unit<uint32> gmlPolygon;
+// end case parameters
 
 container Exterior := ProcessLinearRing(gmlPolygon, true);
 container Interior := ProcessLinearRing(gmlPolygon/gml_Interior, false);
@@ -83,10 +83,10 @@ container Polygon  := ProcessPolygon(
 
 template ProcessLinearRing
 {
-<I>// begin case parameters </I>
-unit&lt;uint32&gt; parsedXMLsrc;
-parameter&lt;bool&gt; isExt; // exterior
-<I>// end case parameters </I>
+// begin case parameters 
+unit<uint32> parsedXMLsrc;
+parameter<bool> isExt; // exterior
+// end case parameters 
 
 container impl 
 {
@@ -98,51 +98,51 @@ container impl
      , parsedXMLsrc/gml_posList/Parent_rel
      );
  }
- attribute&lt;rdc_mm&gt; geometry_mm(poly,parsedXMLsrc) := impl/union/result;
+ attribute<rdc_mm> geometry_mm(poly,parsedXMLsrc) := impl/union/result;
 }
 
 template ProcessPosList
 {
-<I>// begin case parameters </I>
-unit&lt;uint32&gt; posList;
-parameter&lt;bool&gt; isExterior;
-<I>// end case parameters </I>
+// begin case parameters 
+unit<uint32> posList;
+parameter<bool> isExterior;
+// end case parameters 
 
-unit&lt;uint32&gt; impl := posList
+unit<uint32> impl := posList
 {
-   attribute&lt;string&gt;  values := _ValuesTable/Values[value_rel];
-   attribute&lt;string&gt;  str_sequence := 
+   attribute<string>  values := _ValuesTable/Values[value_rel];
+   attribute<string>  str_sequence := 
       '{'+string(uint32(count) * uint32(srsDimension)) +':'+ values +'}'
    ,  IntegrityCheck = "srsDimension == '2' || srsDimension == '3'";
-   attribute&lt;Float64&gt; f64_sequence(poly) := Float64Seq(str_sequence);
+   attribute<Float64> f64_sequence(poly) := Float64Seq(str_sequence);
 
-   unit&lt;uint32&gt; posListunit := range(uint32, 0, #posList)
+   unit<uint32> posListunit := range(uint32, 0, #posList)
    {
-      attribute&lt;uint32&gt; nrCoordPerPoint := 
+      attribute<uint32> nrCoordPerPoint := 
          union_data(posListunit, uint32(srsDimension));
    }
-   unit&lt;uint32&gt; coordinates := 
+   unit<uint32> coordinates := 
       sequence2points(union_data(posListunit, f64_sequence));
 
-   unit&lt;uint32&gt; p := 
+   unit<uint32> p := 
       select_with_org_rel(
                coordinates/ordinal 
              % posListunit/nrCoordPerPoint[coordinates/SequenceNr] == 0
             )
    {
-      attribute&lt;float64&gt;      x    := coordinates/point[org_rel];
-      attribute&lt;float64&gt;      y    := coordinates/point[org_rel + 1];
-      attribute&lt;rdc_mm&gt;       p_mm := 
+      attribute<float64>      x    := coordinates/point[org_rel];
+      attribute<float64>      y    := coordinates/point[org_rel + 1];
+      attribute<rdc_mm>       p_mm := 
          point(Round(y * 1000.0), Round(x * 1000.0), rdc_mm);
-      attribute&lt;posListunit&gt;  s    := 
+      attribute<posListunit>  s    := 
          coordinates/SequenceNr[org_rel];
-      attribute&lt;uint32&gt;       fo   := 
+      attribute<uint32>       fo   := 
            coordinates/ordinal[org_rel]
          / posListunit/nrCoordPerPoint[s];
-      attribute&lt;uint32&gt;       ro   := 
+      attribute<uint32>       ro   := 
          pcount(s)[s]- fo - 1;
    }
-   attribute&lt;rdc_mm&gt; geometry_mm (poly) := 
+   attribute<rdc_mm> geometry_mm (poly) := 
       union_data(
                   posList
                 , points2sequence_pso(
@@ -153,105 +153,105 @@ unit&lt;uint32&gt; impl := posList
                   )
                 );
 }
-attribute&lt;rdc_mm&gt; result (posList, poly) := impl/geometry_mm[rdc_mm];
+attribute<rdc_mm> result (posList, poly) := impl/geometry_mm[rdc_mm];
 }
 
 template ProcessPolygon
 {
-<I>// begin case parameters </I>
-unit&lt;uint32&gt;        Exterior;
-attribute&lt;rdc_mm&gt;   ExtGeometry(Exterior, poly);
-unit&lt;uint32&gt;        Interior;
-attribute&lt;rdc_mm&gt;   IntGeometry(Interior, poly);
-attribute&lt;Exterior&gt; Parent_rel(Interior);
-<I>// end case parameters</I>
+// begin case parameters 
+unit<uint32>        Exterior;
+attribute<rdc_mm>   ExtGeometry(Exterior, poly);
+unit<uint32>        Interior;
+attribute<rdc_mm>   IntGeometry(Interior, poly);
+attribute<Exterior> Parent_rel(Interior);
+// end case parameters
 container impl
 {
    container IntUnion := optimized_union(
       Interior, Exterior, IntGeometry, Parent_rel
       );
-   attribute&lt;uint32&gt; count(Exterior) := pcount(parent_rel);
+   attribute<uint32> count(Exterior) := pcount(parent_rel);
 
-   unit&lt;uint32&gt; ExtCopy := range(Exterior, 0, #Exterior)
+   unit<uint32> ExtCopy := range(Exterior, 0, #Exterior)
    {
-      attribute&lt;uint32&gt; count2 := union_data(., count);
+      attribute<uint32> count2 := union_data(., count);
    }
-   unit&lt;uint32&gt; nonTrivialExterior := select_with_org_rel(ExtCopy/count2 &gt; 0)
+   unit<uint32> nonTrivialExterior := select_with_org_rel(ExtCopy/count2 > 0)
    {
-      attribute&lt;Exterior&gt; Exterior_rel := 
+      attribute<Exterior> Exterior_rel := 
          value(org_rel, Exterior);
-      attribute&lt;rdc_mm&gt;   diff(poly)   := 
+      attribute<rdc_mm>   diff(poly)   := 
         ExtGeometry[Exterior_rel]- IntUnion/result[Exterior_rel];
-      attribute&lt;rdc_mm&gt; result(poly,Exterior) := 
+      attribute<rdc_mm> result(poly,Exterior) := 
          impl/nonTrivialExterior/diff[
             invert(impl/nonTrivialExterior/Exterior_rel)
          ];
    }
-attribute&lt;rdc_mm&gt; result(poly,Exterior) := impl/count == 0 
+attribute<rdc_mm> result(poly,Exterior) := impl/count == 0 
    ? ExtGeometry 
    : impl/result;
-attribute&lt;int32&gt;  area  (Exterior)      := area(result, Int32);
+attribute<int32>  area  (Exterior)      := area(result, Int32);
 }
 
 template union 
 {
-<I>// begin case parameters </I>
-unit&lt;uint32&gt; child;
-unit&lt;uint32&gt; parent;
-attribute&lt;rdc_mm&gt; geometry(child, poly);
-attribute&lt;parent&gt; parent_rel(child);
-<I>// end case parameters </I>
+// begin case parameters 
+unit<uint32> child;
+unit<uint32> parent;
+attribute<rdc_mm> geometry(child, poly);
+attribute<parent> parent_rel(child);
+// end case parameters 
 
-attribute&lt;rdc_mm&gt; result(poly,parent) := 
+attribute<rdc_mm> result(poly,parent) := 
    partitioned_union_polygon(geometry, parent_rel);
 }
 
 template optimized_union
 {
-<I>// begin case parameters </I>
-unit&lt;uint32&gt; child;
-unit&lt;uint32&gt; parent;
-attribute&lt;rdc_mm&gt; geometry(child, poly);
-attribute&lt;parent&gt; parent_rel(child);
-<I>// end case parameters </I>
+// begin case parameters 
+unit<uint32> child;
+unit<uint32> parent;
+attribute<rdc_mm> geometry(child, poly);
+attribute<parent> parent_rel(child);
+// end case parameters 
 
 container impl 
 {
-   attribute&lt;uint32&gt; count(parent) := pcount(parent_rel);
-   unit&lt;uint32&gt; childCopy := range(child, 0, #child);
+   attribute<uint32> count(parent) := pcount(parent_rel);
+   unit<uint32> childCopy := range(child, 0, #child);
 
-   unit&lt;uint32&gt; nonTrivialChild := 
+   unit<uint32> nonTrivialChild := 
       select_with_org_rel((count != 1)[union_data(childCopy, parent_rel)])
    {
-      attribute&lt;child&gt; child_rel := value(org_rel, child);
-      attribute&lt;rdc_mm&gt; union(poly,parent) := 
+      attribute<child> child_rel := value(org_rel, child);
+      attribute<rdc_mm> union(poly,parent) := 
          partitioned_union_polygon(
               geometry[child_rel]
             , parent_rel[child_rel]
          );
    }
 }
-attribute&lt;rdc_mm&gt; result (poly,parent) := impl/count &lt;= 1 
+attribute<rdc_mm> result (poly,parent) := impl/count <= 1 
    ? geometry[invert(parent_rel)] 
    : impl/nonTrivialChild/union;
-attribute&lt;Int32&gt;  area   (parent)      := area(result, Int32);
+attribute<Int32>  area   (parent)      := area(result, Int32);
 }
 
 template one2one_union 
 {
-<I>// begin case parameters </I>
-unit&lt;uint32&gt; child;
-unit&lt;uint32&gt; parent;
-attribute&lt;rdc_mm&gt; geometry(child, poly);
-attribute&lt;parent&gt; parent_rel(child);
-<I>// end case parameters </I>
+// begin case parameters 
+unit<uint32> child;
+unit<uint32> parent;
+attribute<rdc_mm> geometry(child, poly);
+attribute<parent> parent_rel(child);
+// end case parameters 
 
 container impl 
 {
-   parameter&lt;bool&gt; Check := 
+   parameter<bool> Check := 
       (#child == #parent) && all(parent_rel == ID(child));
 }
-attribute&lt;rdc_mm&gt; result(poly,parent) := union_data(parent, geometry)
+attribute<rdc_mm> result(poly,parent) := union_data(parent, geometry)
 , IntegrityCheck = "impl/Check";
 }
-</pre>
+```

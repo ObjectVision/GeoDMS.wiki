@@ -17,16 +17,16 @@ The following example shows how to read a (Geo)Tiff file with [[gdal.grid]].
 The (GeoTiff) file contains the data of a tile of the [AHN](https://www.ahn.nl), in this case: 26az2.tiff.
 
 #### example
-<pre>
-unit&lt;spoint&gt; AHNTile
+```
+unit<spoint> AHNTile
 :   StorageName = "%SourceDataDir%/AHN/26az2.tif" 
 ,   StorageType = "gdal.grid" 
 ,   DialogData  = "Geografie/rdc" 
 {    
-   attribute&lt;float32&gt; GridData;    
-   attribute&lt;float32&gt; ReadData (subdomain); 
+   attribute<float32> GridData;    
+   attribute<float32> ReadData (subdomain); 
 }
-</pre>
+```
 
 The primary data is read from the 26az2.tif file. The [[projection]] information can also be read from this file, or from a 26az2.tfw file in the same folder. The DialogData property needs to refer to the [[unit for the coordinate system|how to configure a coordinate system]] (RD, LatLong
 etc) to inform the GeoDMS on how to relate the projection information from the GeoTiff to the coordinate system of the configuration.
@@ -52,15 +52,15 @@ The following example shows how to read a (Geo)Tiff file with the tiff [[Storage
 
 The (GeoTiff) file is one tile of the [AHN](https://www.ahn.nl), in this case: 26az2.tiff.
 
-<pre>
-unit&lt;spoint&gt; AHNTile
+```
+unit<spoint> AHNTile
 :   StorageName = "%SourceDataDir%/AHN/26az2.tif" 
 ,   DialogData  = "Geografie/rdc" 
 {
-   attribute&lt;float32&gt; GridData;
-   attribute&lt;float32&gt; ReadData (subdomain); 
+   attribute<float32> GridData;
+   attribute<float32> ReadData (subdomain); 
 }
-</pre>
+```
 
 The configuration is quite similar to the [[gdal.grid]] variant, only the StorageType does not have to be configured. 
 
@@ -74,14 +74,14 @@ The essence of a TrueColor Tiff is that the GridData contains a color value (rgb
 
 #### example:
 
-<pre>
-unit&lt;spoint&gt; referentie_tiff
+```
+unit<spoint> referentie_tiff
 :  StorageName = "%projDir%/data/tif/kaart.tif"
 ,  DialogData  = "Geography/point_rd"
 {
-   attribute&lt;uint32&gt; GridData: DialogType ="BrushColor";
+   attribute<uint32> GridData: DialogType ="BrushColor";
 }
-</pre>
+```
 
 The property DialogType = "BrushColor" is configured to inform the GeoDMS the grid values are interpreted as colors and can be used directly to visualise grid cells in the map view.
 
@@ -93,19 +93,19 @@ Palette based can at the moment only be read with the tiff StorageManager.
 
 #### example:
 
-<pre>
-unit&lt;uint4&gt; colorindex;
+```
+unit<uint4> colorindex;
 {
-   attribute&lt;uint32&gt; palette := Grid/PaletteData,  DialogType = "BrushColor";
+   attribute<uint32> palette := Grid/PaletteData,  DialogType = "BrushColor";
 }
-unit&lt;spoint&gt; referentie_tiff
+unit<spoint> referentie_tiff
 :   StorageName = "%projdir%/data/tiff_pa.tif"
 ,   DialogData  = "Geography/point_rd"                    
 {
-   attribute&lt;colorindex&gt;  GridData;
-   attribute&lt;units/color&gt; PaletteData (colorindex);
+   attribute<colorindex>  GridData;
+   attribute<units/color> PaletteData (colorindex);
 }
-</pre>
+```
 
 The subitem named GridData refers to the index numbers. The subitem named PaletteData is an attribute with a domain unit that is unifiable with the values unit of the GridData attribute. The PaletteData is also read from or written to the Tiff file.
 
@@ -122,19 +122,19 @@ If a SqlString = "number" is configured, a relation is made (if possible) betwee
 
 2) Multiple bands
 The following example shows how to read multiple bands (only with gdal.grid)
-<pre> 
-unit&lt;uint32&gt; grid_uint8_nth_band
+``` 
+unit<uint32> grid_uint8_nth_band
 :  StorageName     = "%SourceDataDir%/intput/tiff_uint32.tif"
 ,  StorageType     = "gdal.grid"
 ,  DialogData      = "units/point_rd"
 ,  StorageReadOnly = "True"
 {
-   attribute&lt;uint8&gt; Red     : SqlString="BANDS=1";
-   attribute&lt;uint8&gt; Blue    : SqlString="BANDS=2";
-   attribute&lt;uint8&gt; Green   : SqlString="BANDS=3";
-   attribute&lt;uint8&gt; Magenta : SqlString="BANDS=4";
+   attribute<uint8> Red     : SqlString="BANDS=1";
+   attribute<uint8> Blue    : SqlString="BANDS=2";
+   attribute<uint8> Green   : SqlString="BANDS=3";
+   attribute<uint8> Magenta : SqlString="BANDS=4";
 }
-</pre>
+```
 
 ## Write
 
@@ -151,14 +151,14 @@ The GeoDMS supports two ways of writing (Geo)Tiff files:
 The following example shows how to write a (Geo)Tiff file with [[gdalwrite.grid]].
 
 #### example
-<pre>
-unit&lt;spoint&gt; Export_AHNTile := AHNTile
+```
+unit<spoint> Export_AHNTile := AHNTile
 : StorageName = "%LocalDataProjDir%/AHN/26az2.tif" 
 , StorageType = "gdalwrite.grid"
 {
-   attribute&lt;float32&gt; GridData := AHNTile/Export_AHNTile;
+   attribute<float32> GridData := AHNTile/Export_AHNTile;
 }
-</pre>
+```
 
 #### options
 
@@ -171,13 +171,13 @@ See: <https://gdal.org/drivers/raster/gtiff.html#creation-options> for a full li
 The following example shows how to write a (Geo)Tiff file with the tiff.
 
 #### example 
-<pre>
-unit&lt;spoint&gt; AHNTile
+```
+unit<spoint> AHNTile
 : StorageName = "%LocalDataProjDir%/AHN/26az2.tif" 
 {
-   attribute&lt;float32&gt; GridData:= AHNTile/Export_AHNTile;
+   attribute<float32> GridData:= AHNTile/Export_AHNTile;
 }
-</pre>
+```
 
 In the same way as with reading, the configuration for writing GeoTiff files is quite similar to the [[gdalwrite.grid]] variant, only the StorageType does not have to be configured.
 
@@ -191,23 +191,23 @@ Palette based can at the moment only be written with the tiff StorageManager.
 
 #### example:
 
-<pre>
-unit&lt;uint4&gt; colorindex
+```
+unit<uint4> colorindex
 {
-   attribute&lt;units/color&gt; palette := Grid/PaletteData, DialogType = "BrushColor";
+   attribute<units/color> palette := Grid/PaletteData, DialogType = "BrushColor";
 }
-unit&lt;spoint&gt; Read:
+unit<spoint> Read:
    StorageName     = "%projdir%/data/tiff_pa.tif", 
    DialogData      = "units/point_rd",
    StorageReadOnly = "True"
 {
-   attribute&lt;colorindex&gt;  GridData;
-   attribute&lt;units/color&gt; PaletteData (colorindex);
+   attribute<colorindex>  GridData;
+   attribute<units/color> PaletteData (colorindex);
 }
 container Write: StorageName = "%localDataProjDir%/regr_results/tiff_pa.tif", ExplicitSuppliers = "Read"
 {
-   attribute&lt;colorindex&gt;  GridData    (Grid)       := Grid/GridData;
-   attribute&lt;units/color&gt; PaletteData (colorindex) := Grid/PaletteData;
+   attribute<colorindex>  GridData    (Grid)       := Grid/GridData;
+   attribute<units/color> PaletteData (colorindex) := Grid/PaletteData;
 }
-</pre>
+```
 

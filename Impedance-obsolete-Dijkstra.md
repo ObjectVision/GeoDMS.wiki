@@ -1,10 +1,10 @@
 *[[Network functions]] obsolete: dijkstra *
 
-<pre>
+```
 Starting from GeoDMS version 7.115, a new set of dijkstra functions replace the ones described below. 
 The documentation of the old versions is still available for backward compatibility, 
 the old functions will become obsolete in future versions.
-</pre>
+```
 
 ## syntax
 
@@ -46,16 +46,16 @@ The domain units of attributes *impedance*, *F1* and *F2* must match.
 
 ## example
 
-<pre>
-attribute&lt;meter&gt; dist_nodeset (nodeset) := <B>dijkstra(</B>dist ,F1 ,F2, DestNode_rel<B>)</B>;  
-<I>// replace this obsolete syntax for the new dijkstra functions to:   
+```
+attribute<meter> dist_nodeset (nodeset) := dijkstra(dist ,F1 ,F2, DestNode_rel);  
+// replace this obsolete syntax for the new dijkstra functions to:   
    // dijkstra_s(  
    //    'bidirectional;startPoint(Node_rel);node:TraceBack'  
    //   , LinkSet/length, Network/F1, Network/F2, destnoder_rel  
-   // )</I>  
+   // )  
   
-attribute&lt;meter&gt; distance (origin) := dist_nodeset[network/OrgNode_rel];
-</pre>
+attribute<meter> distance (origin) := dist_nodeset[network/OrgNode_rel];
+```
 
 | length  | F1  | F2  |
 |---------|----:|----:|

@@ -10,7 +10,7 @@ example).
 - To finalize the definition of an item, configure a [semicolon (;)](https://en.wikipedia.org/wiki/Semicolon) character.
 
 ## example
-<pre>
-parameter&lt;periods&gt; nrPeriods  := 4;
-parameter&lt;string&gt;  RegionName := "Europe";
-</pre>
+```
+parameter<periods> nrPeriods  := 4;
+parameter<string>  RegionName := "Europe";
+```

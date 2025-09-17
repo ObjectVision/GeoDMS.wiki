@@ -7,7 +7,7 @@
 
 ## definition
 
-bg_buffer_multi_polygon(*polygon_data_item*, *size*, *nr_angles*) results in a [[polygon]] [[data item]] with <B>buffer polygons around each polygon</B> in the *polygon_data_item*. The resulting data item has the same [[domain unit]] as the *polygon_data_item*.
+bg_buffer_multi_polygon(*polygon_data_item*, *size*, *nr_angles*) results in a [[polygon]] [[data item]] with buffer polygons around each polygon in the *polygon_data_item*. The resulting data item has the same [[domain unit]] as the *polygon_data_item*.
 
 The *size* arguments indicates the buffer size, which must be a single Float64 value or a Float64 attribute with the same domain as the *polygon_data_item*.
 

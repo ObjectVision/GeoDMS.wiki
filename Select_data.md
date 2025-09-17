@@ -48,7 +48,7 @@ unit<uint32> ZHCities := select_with_attr_by_cond(City, City/RegionCode == 
 | **Rotterdam**     |
 | **Den Haag**      |
 
-*domain <B>ZHCities</B>, nr of rows = 2*
+*domain ZHCities, nr of rows = 2*
 
 ## see also
 

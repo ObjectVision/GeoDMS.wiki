@@ -10,7 +10,7 @@ This page describes the int64() function.
 ## syntax
 
 - int64(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* <B>i64</B>
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* i64
 
 ## definition
 

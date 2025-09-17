@@ -33,4 +33,4 @@ container units
    unit<float32> m2 := m * m;
 }
 ```
-<I> result: configured base unit <B>m</B> and used in a derived unit m2.</I>
+ result: configured base unit m and used in a derived unit m2.

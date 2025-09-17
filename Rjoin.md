@@ -6,7 +6,7 @@
 
 ## definition
 
-rjoin(*foreign_key*, *primary_key*, *values*) results in an [[attribute]] with the <B>values of [[argument]] *values* for the [[domain unit]] of argument *foreign_key*</B>.
+rjoin(*foreign_key*, *primary_key*, *values*) results in an [[attribute]] with the values of [[argument]] *values* for the [[domain unit]] of argument *foreign_key*.
 
 The resulting [[data item]] has the same [[values unit]] as the *values* argument and the same domain unit as the *foreign_key* argument.
 

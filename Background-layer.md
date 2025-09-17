@@ -13,10 +13,10 @@ The background layerset is configured with the [[DialogData]] property for the [
 
 *Example:*
 
-<pre>
-unit&lt;fpoint&gt; point_rd := baseunit('m', fpoint)
+```
+unit<fpoint> point_rd := baseunit('m', fpoint)
 ,  DialogData = "SourceData/reference/level_III/Amsterdam/map_bw;SourceData/reference/level_III/Utrecht/map_bw";
-</pre>
+```
 
 In the example two [[data items|data item]] are configured as Background Layer, of which ten are scale dependent. A semicolon(;)
 character is used as delimiter between the item names.

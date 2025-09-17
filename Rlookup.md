@@ -6,7 +6,7 @@
 
 ## definition
 
-rlookup(*foreign_key*, *primary_key*) results in a <B>[[relation]] from the [[domain unit]] of the *foreign_key* [[argument]] towards the domain unit of the *primary key* argument</B> 
+rlookup(*foreign_key*, *primary_key*) results in a [[relation]] from the [[domain unit]] of the *foreign_key* [[argument]] towards the domain unit of the *primary key* argument 
 
 ## applies to
 

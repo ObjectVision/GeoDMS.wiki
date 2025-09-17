@@ -17,9 +17,9 @@ DomainUnit(*a*) results in a unit with a reference to the **domain unit** of att
 
 ## example
 
-<pre>
-unit&lt;uint32&gt; RefADomain := <B>DomainUnit(</B>A<B>)</B>;
-</pre>
+```
+unit<uint32> RefADomain := DomainUnit(A);
+```
 
 ## see also
 

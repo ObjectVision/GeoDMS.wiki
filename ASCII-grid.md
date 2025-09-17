@@ -14,15 +14,15 @@ The number of rows and columns, the [[projection]] information and the no data v
 
 Example, projection information derived from header:
 
-<pre>
-unit&lt;uint32&gt; GridDomain: StorageName = "%projdir%/data/testgrid.asc"
+```
+unit<uint32> GridDomain: StorageName = "%projdir%/data/testgrid.asc"
 {
-   attribute&lt;uint32&gt; GridData;
+   attribute<uint32> GridData;
 }
-</pre>
+```
 
 The subitem GridData is the attribute with the data from the ASCII grid file.
 
 The [[grid domain]] can also be explicitly configured. Configuration with an explicitly configured GridDomain, the configuration of the ASCII grid file would be:
 
-<pre>attribute&lt;uint32&gt; GridData (GridDomain): StorageName = "%projdir%/data/testgrid.asc";</pre>
+```attribute<uint32> GridData (GridDomain): StorageName = "%projdir%/data/testgrid.asc";```

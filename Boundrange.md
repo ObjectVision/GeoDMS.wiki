@@ -16,10 +16,10 @@ The [[values unit]] of the resulting parameter is the *[[unit]]* argument
 
 ## example
 
-<pre>
-unit&lt;float32&gt;      domainB: nrofrows = 6;
-parameter&lt;domainB&gt; boundrange_domainB := <B>boundrange(</B>domainB<B>)</B>;
-</pre>
+```
+unit<float32>      domainB: nrofrows = 6;
+parameter<domainB> boundrange_domainB := boundrange(domainB);
+```
 
 *result boundrange_domainB = 6*
 

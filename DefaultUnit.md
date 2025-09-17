@@ -10,6 +10,6 @@ DefaultUnit(valuetype) results in a unit with as [[value type]] the **[literal](
 
 ## example
 
-<pre>
-unit&lt;string&gt; unit_str := <B>DefaultUnit(</B>'string'<B>)</B>;
-</pre>
+```
+unit<string> unit_str := DefaultUnit('string');
+```

@@ -26,18 +26,18 @@ In [relational database](https://en.wikipedia.org/wiki/Relational_database) term
 In the GeoDMS the resulting domain unit needs to be configured explicitly with a [[relational function|relational functions]] or [[selection function|selection functions]] (for example with [[select_with_org_rel]] for a selection of data elements of an origin domain).
 
 Examples
-<pre>
-unit&lt;uint32&gt; building
+```
+unit<uint32> building
 :   StorageName = "%SourceDataDir%/BAG/pand.shp"
 ,   StorageType = "gdal.vect"
 {
-   attribute&lt;fpoint&gt; geometry;
-   attribute&lt;uint32&gt; buildingyear;
+   attribute<fpoint> geometry;
+   attribute<uint32> buildingyear;
 }
 
-unit&lt;uint8&gt; ehs_class: NrOfRows = 8
+unit<uint8> ehs_class: NrOfRows = 8
 {
-    attribute&lt;uint32&gt; color:
+    attribute<uint32> color:
    [
        rgb(255,  0,  0)
       ,rgb(255,128,  0)
@@ -49,7 +49,7 @@ unit&lt;uint8&gt; ehs_class: NrOfRows = 8
       ,rgb(  0,  0,  0)
    ];
 }
-</pre>
+```
 
 In the first example (building) the data is read from a [Shapefile](https://nl.wikipedia.org/wiki/Shapefile), the number of
 elements of the domain unit [[cardinality]] is derived from the number of records in the Shapefile.

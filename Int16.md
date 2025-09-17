@@ -10,7 +10,7 @@ This page describes the int16() function.
 ## syntax
 
 - int16(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*<B>s</B>
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*s
 
 ## definition
 

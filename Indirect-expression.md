@@ -6,9 +6,9 @@ An indirect expression is defined as an expression in which one or more elements
 
 ## syntax
 
-<pre>
-attribute&lt;bool&gt; total (rdc_100l) := ='or('+asItemList(ggEndogenous/Name)+')';
-</pre>
+```
+attribute<bool> total (rdc_100l) := ='or('+asItemList(ggEndogenous/Name)+')';
+```
 
 An indirect expression always starts with an equals sign (**=**) character. In these expressions two elements are distinguished:
 

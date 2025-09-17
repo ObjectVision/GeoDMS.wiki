@@ -6,12 +6,12 @@ The example presents how to configure all [[arguments|argument]] and the functio
 
 ## example
 
-<pre>
+```
 container allocation
 {
-  unit&lt;fpoint&gt; TestCoords: Range = "[{300000, 0}, {625000, 280000})";
+  unit<fpoint> TestCoords: Range = "[{300000, 0}, {625000, 280000})";
 
-  unit&lt;spoint&gt; DomainGrid := range(
+  unit<spoint> DomainGrid := range(
         gridset(TestCoords, point(  -500f, 500f, TestCoords), point(625000f, 10000f, TestCoords), spoint)
       , point(0s, 0s)
       , point(6s, 6s)
@@ -20,14 +20,14 @@ container allocation
   
   container source
   {
-     unit&lt;int32&gt; EurM2:   range    = "[int32, 0, 20)";
-     unit&lt;uint8&gt; lu_type: NrOfRows = 3
+     unit<int32> EurM2:   range    = "[int32, 0, 20)";
+     unit<uint8> lu_type: NrOfRows = 3
      {
-        attribute&lt;string&gt;  Name:           ['Living', 'Working', 'Nature'];
-        attribute&lt;string&gt;  PartioningName: ['Living', 'Working', 'Nature'];
-        attribute&lt;lu_type&gt; partioning    := id(lu_type);
+        attribute<string>  Name:           ['Living', 'Working', 'Nature'];
+        attribute<string>  PartioningName: ['Living', 'Working', 'Nature'];
+        attribute<lu_type> partioning    := id(lu_type);
       }
-      attribute&lt;lu_type&gt; landuse (DomainGrid):
+      attribute<lu_type> landuse (DomainGrid):
       [
        2, 2, 2, 1, null, null,
        2, 2, 0, 0, null, 1,
@@ -38,7 +38,7 @@ container allocation
       ];
       container Suitability
       {
-         attribute&lt;EurM2&gt; Living (DomainGrid): 
+         attribute<EurM2> Living (DomainGrid): 
          [
           1,  2,  5, 4,  3, -1,
           2,  5,  8, 9,  7, 3,
@@ -47,7 +47,7 @@ container allocation
           4,  9,  9, 5,  3, 2,
           2,  2,  4, 3,  1, 1
          ];
-         attribute&lt;EurM2&gt; Working (DomainGrid):
+         attribute<EurM2> Working (DomainGrid):
          [
           1, 1, 2, 3,  4, -6,
           2, 3, 4, 6,  8,  9,
@@ -56,7 +56,7 @@ container allocation
           2, 4, 5, 5,  3,  2,
           1, 1, 2, 1,  1,  1
          ];
-         attribute&lt;EurM2&gt; Nature (DomainGrid):
+         attribute<EurM2> Nature (DomainGrid):
          [
           3, 3, 3, 2, 2, -2,
           3, 3, 2, 2, 2, 2,
@@ -68,52 +68,52 @@ container allocation
       }
       container regMaps
       {
-         unit&lt;uint8&gt; p1: NrOfRows = 1;
-         unit&lt;uint8&gt; p2: NrOfRows = 2;
+         unit<uint8> p1: NrOfRows = 1;
+         unit<uint8> p2: NrOfRows = 2;
 
-         attribute&lt;p1&gt; p1Map (DomainGrid) := const(0, DomainGrid, p1);
-         attribute&lt;p2&gt; p2Map (DomainGrid) := pointRow(id(DomainGrid)) &lt; 4s ? 0[p2] : 1[p2];
+         attribute<p1> p1Map (DomainGrid) := const(0, DomainGrid, p1);
+         attribute<p2> p2Map (DomainGrid) := pointRow(id(DomainGrid)) < 4s ? 0[p2] : 1[p2];
       }
       container claim_sources
       {
-         unit&lt;float32&gt; Meter := BaseUnit('m', float32);
-         unit&lt;float32&gt; Ha    := 10000.0 * Meter * Meter;
+         unit<float32> Meter := BaseUnit('m', float32);
+         unit<float32> Ha    := 10000.0 * Meter * Meter;
 
          container p1
          {
-            attribute&lt;Ha&gt; Nature_min (regMaps/p1): [12];
-            attribute&lt;Ha&gt; Nature_max (regMaps/p1): [20];
-            attribute&lt;Ha&gt; Living_min (regMaps/p1):  [5];
-            attribute&lt;Ha&gt; Living_max (regMaps/p1):  [9];
+            attribute<Ha> Nature_min (regMaps/p1): [12];
+            attribute<Ha> Nature_max (regMaps/p1): [20];
+            attribute<Ha> Living_min (regMaps/p1):  [5];
+            attribute<Ha> Living_max (regMaps/p1):  [9];
          }
          container p2
          {
-            attribute&lt;Ha&gt; Working_min (regMaps/p2):  [6,2];
-            attribute&lt;Ha&gt; Working_max (regMaps/p2): [10,4];
+            attribute<Ha> Working_min (regMaps/p2):  [6,2];
+            attribute<Ha> Working_max (regMaps/p2): [10,4];
          }
       }
-      parameter&lt;float32&gt; nrHaPerCel := 1[claim_sources/Ha];
+      parameter<float32> nrHaPerCel := 1[claim_sources/Ha];
       container claims_min
       {
-         attribute&lt;uint32&gt; Living  (regMaps/p1) := uint32(claim_sources/p1/Living_min  / nrHaPerCel);
-         attribute&lt;uint32&gt; Working (regMaps/p2) := uint32(claim_sources/p2/Working_min / nrHaPerCel);
-         attribute&lt;uint32&gt; Nature  (regMaps/p1) := uint32(claim_sources/p1/Nature_min  / nrHaPerCel);
+         attribute<uint32> Living  (regMaps/p1) := uint32(claim_sources/p1/Living_min  / nrHaPerCel);
+         attribute<uint32> Working (regMaps/p2) := uint32(claim_sources/p2/Working_min / nrHaPerCel);
+         attribute<uint32> Nature  (regMaps/p1) := uint32(claim_sources/p1/Nature_min  / nrHaPerCel);
       }
       container claims_max
       {
-         attribute&lt;uint32&gt; Living  (regMaps/p1) := uint32(claim_sources/p1/Living_max  / nrHaPerCel);
-         attribute&lt;uint32&gt; Working (regMaps/p2) := uint32(claim_sources/p2/Working_max / nrHaPerCel);
-         attribute&lt;uint32&gt; Nature  (regMaps/p1) := uint32(claim_sources/p1/Nature_max  / nrHaPerCel);
+         attribute<uint32> Living  (regMaps/p1) := uint32(claim_sources/p1/Living_max  / nrHaPerCel);
+         attribute<uint32> Working (regMaps/p2) := uint32(claim_sources/p2/Working_max / nrHaPerCel);
+         attribute<uint32> Nature  (regMaps/p1) := uint32(claim_sources/p1/Nature_max  / nrHaPerCel);
       }
       container regionSets
       {
-         attribute&lt;regMaps/p1&gt; Nature  (DomainGrid) := regMaps/p1Map;
-         attribute&lt;regMaps/p1&gt; Living  (DomainGrid) := regMaps/p1Map;
-         attribute&lt;regMaps/p2&gt; Working (DomainGrid) := regMaps/p2Map;
+         attribute<regMaps/p1> Nature  (DomainGrid) := regMaps/p1Map;
+         attribute<regMaps/p1> Living  (DomainGrid) := regMaps/p1Map;
+         attribute<regMaps/p2> Working (DomainGrid) := regMaps/p2Map;
       }
-      unit&lt;uint16&gt; AtomicRegions := overlay(lu_type/PartioningName, DomainGrid, regionSets);
+      unit<uint16> AtomicRegions := overlay(lu_type/PartioningName, DomainGrid, regionSets);
 
-      attribute&lt;Bool&gt; InRegio (DomainGrid):
+      attribute<Bool> InRegio (DomainGrid):
       [
        True, True, True, True, False, True,
        True, True, True, True, False, True,
@@ -122,26 +122,26 @@ container allocation
        True, True, True, True, False, True,
        True, True, True, True, True,  True
       ];
-      attribute&lt;Bool&gt; FreeLand (DomainGrid) := InRegio;
+      attribute<Bool> FreeLand (DomainGrid) := InRegio;
 
       container Compacted
       {
-         unit&lt;uint32&gt; ADomain := select_with_org_rel(FreeLand = True), label = "allocation domain";
+         unit<uint32> ADomain := select_with_org_rel(FreeLand = True), label = "allocation domain";
  
-         attribute&lt;ADomain&gt; BaseGrid (DomainGrid) := invert(ADomain/org_rel);
+         attribute<ADomain> BaseGrid (DomainGrid) := invert(ADomain/org_rel);
  
          container SuitabilityMaps
          {
-            attribute&lt;EurM2&gt; Living  (ADomain) := source/Suitability/Living[ADomain/nr_orgEntity];
-            attribute&lt;EurM2&gt; Working (ADomain) := source/Suitability/Working[ADomain/nr_orgEntity];
-            attribute&lt;EurM2&gt; Nature  (ADomain) := source/Suitability/Nature[ADomain/nr_orgEntity];
+            attribute<EurM2> Living  (ADomain) := source/Suitability/Living[ADomain/nr_orgEntity];
+            attribute<EurM2> Working (ADomain) := source/Suitability/Working[ADomain/nr_orgEntity];
+            attribute<EurM2> Nature  (ADomain) := source/Suitability/Nature[ADomain/nr_orgEntity];
          }
-         attribute&lt;AtomicRegions&gt; AtomicRegionMap (ADomain) := AtomicRegions/UnionData[ADomain/nr_orgEntity];
+         attribute<AtomicRegions> AtomicRegionMap (ADomain) := AtomicRegions/UnionData[ADomain/nr_orgEntity];
       }
-      parameter&lt;EurM2&gt; treshold := 0[EurM2];
+      parameter<EurM2> treshold := 0[EurM2];
       container FeasibleSolution;
   }
-  <B>container allocate_discrete := discrete_alloc(
+  container allocate_discrete := discrete_alloc(
          source/lu_type/name
         ,source/Compacted/ADomain
         ,source/Compacted/SuitabilityMaps
@@ -155,10 +155,10 @@ container allocation
         ,source/FeasibleSolution
      )
    {
-      attribute&lt;Source/lu_type&gt; alloc (DomainGrid) := landuse[Source/Compacted/BaseGrid];
-   }</B>
+      attribute<Source/lu_type> alloc (DomainGrid) := landuse[Source/Compacted/BaseGrid];
+   }
 }
-</pre>
+```
 
 ## result
 

@@ -4,16 +4,16 @@ The FileGeoDatabase is a database format from [ESRI](https://www.esri.com/en-us/
 Gdal.vect can be used to read a FileGeoDatabase. 
 
 Example:
-<pre>
+```
 container TestFGDB 
 :   StorageName     = "%projdir%/data/test_fgdb.gdb"
-,   <B>StorageType     = "gdal.vect"</B>
+,   StorageType     = "gdal.vect"
 ,   StorageReadOnly = "True"
 ,   SyncMode        = "AllTables"
 {
-    unit&lt;uint32&gt; Query: SqlString = "SELECT * FROM base_tbl WHERE OBJECTID_1 <= 3 ORDER BY id";
+    unit<uint32> Query: SqlString = "SELECT * FROM base_tbl WHERE OBJECTID_1 <= 3 ORDER BY id";
 }
-</pre>
+```
 
 This configuration results in a set of endogenous items for each table and each field in the test_fgdb File Geodatabase. For each table within
 the GeoDMS a [[domain unit]] is created, used as parent and domain unit for the fields in this table. For each field an [[attribute]] is

@@ -16,9 +16,9 @@ For a SQL Distinct statement in the GeoDMS a new [[domain unit]] needs to be con
 
 GeoDMS configuration (the Appartment domain unit is configured in a src container):
 
-<pre>
-unit&lt;uint32&gt; Town := unique(src/Appartment/Town);
-</pre>
+```
+unit<uint32> Town := unique(src/Appartment/Town);
+```
 
 ## multiple attributes selection
 
@@ -28,6 +28,6 @@ Assume the following SQL Statement:
 
 The GeoDMS [[unique]] function does not support multiple [[arguments|argument]]. Therefore concatenate the Town and ZipCode attributes, see the example:
 
-<pre>
-unit&lt;uint32&gt; TownZipCode := unique(src/Appartment/Town + '_' + src/Appartment/ZipCode);
-</pre>
+```
+unit<uint32> TownZipCode := unique(src/Appartment/Town + '_' + src/Appartment/ZipCode);
+```

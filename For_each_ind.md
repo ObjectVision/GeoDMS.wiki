@@ -8,7 +8,7 @@
 
 The for_each_ind(*options*, *other_arguments*) group, the successor of the [[for_each]] function group, represents a family of functions, used to **generate a set of [[items|tree item]]** for each element of a [[domain unit]].
 
-The suffix _ind indicates the for_each_ind is an indirect variant, in which the first [[argument]] *options* is a string of characters with the following options:<B>
+The suffix _ind indicates the for_each_ind is an indirect variant, in which the first [[argument]] *options* is a string of characters with the following options:
 n[e|t][d[n]v[n]][l][d][a[t][r]][s][c][u].
 
 In this notation the name characters within brackets are optional.
@@ -63,13 +63,13 @@ The evaluation of a for_each_ind is executed when the meta/scheme information is
 ```
 1: 
 container regions := for_each_ind( 
-       'nedvld'                                <I>// options </I>
-      ,Relational/Region/Name                  <I>// name</I>
-      ,'Relational/Region/NrInhabitants[rel]'  <I>// expression</I>
-      ,void                                    <I>// domain unit</I>
-      ,uint32                                  <I>// values unit</I>
-      ,Relational/Region/Label                 <I>// label</I>
-      ,Relational/Region/Descr                 <I>// description</I>
+       'nedvld'                                // options 
+      ,Relational/Region/Name                  // name
+      ,'Relational/Region/NrInhabitants[rel]'  // expression
+      ,void                                    // domain unit
+      ,uint32                                  // values unit
+      ,Relational/Region/Label                 // label
+      ,Relational/Region/Descr                 // description
    );
 ```
 
@@ -107,7 +107,7 @@ container RegionGrids := for_each_ind(
       ,domain                                            // domain unit
       ,Geography/Regions                                 // container with configuration of values units
       ,UniqueRegionRefs/Values                           // values units
-  <B>)</B>; 
+  ); 
 ```
 
 *result: container RegionGrids with an attribute for each UniqueRegionRefs. The name, expression, domain and values unit for these attributes are determined by the for_each_nedvn function. The values units read from the data item: UniqueRegionRefs/Values(fifth argument) need to be direct subitems of the Geography/Regions(fourth argument) container.*

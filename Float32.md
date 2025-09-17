@@ -10,7 +10,7 @@ This page describes the float32() function.
 ## syntax
 
 - float32(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*<B>f</B>
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))*f
 
 ## definition
 

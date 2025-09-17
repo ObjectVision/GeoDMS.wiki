@@ -10,7 +10,7 @@ _Until 8.7.0 the format property was used instead of SpatialReference._
 ## example
 The following example shows how to configure the Dutch coordinate system ([Rijksdriehoekmeting](https://nl.wikipedia.org/wiki/Rijksdriehoekscoördinaten)):
 
-<pre>
-unit&lt;float32&gt; m := baseunit('m', float32);
-unit&lt;fpoint&gt; point_rd_base: <B>SpatialReference = "EPSG:28992"</B>; 
-</pre>
+```
+unit<float32> m := baseunit('m', float32);
+unit<fpoint> point_rd_base: SpatialReference = "EPSG:28992"; 
+```

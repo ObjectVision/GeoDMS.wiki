@@ -6,49 +6,49 @@ If you need to transform zonal data for a small or medium raster to [[polygon|po
 
 For larger rasters, and if you need to simplify a covering layer of polygon, while maintaining topologic relations and connectedness, which might be lost if you would call [[bg_simplify_multi_polygon]] directly, see also: https://geodms.nl/docs/poly-to-grid-to-(simplified)-polygon.html
 
-<pre>
-parameter&lt;meter&gt; gridsize := 100[meter];
+```
+parameter<meter> gridsize := 100[meter];
 
-unit&lt;spoint&gt; griddomain
+unit<spoint> griddomain
 : StorageName = "%SourceDataDir%/src_grid.tif"
 , StorageType = "gdal.grid"
 , DialogData  = "Geografie/rdc"
 {
-  attribute&lt;float32&gt; GridData;
+  attribute<float32> GridData;
 }
 
-unit&lt;uint32&gt; polydomain := select_with_org_rel(IsDefined(griddomain/GridData))
+unit<uint32> polydomain := select_with_org_rel(IsDefined(griddomain/GridData))
 {
-   attribute&lt;rdc&gt; point_rdc       := org_rel[rdc];
-   attribute&lt;rdc&gt; geometry (poly) := points2sequence(pointset/point, pointset/sequence, pointset/ordinal);
+   attribute<rdc> point_rdc       := org_rel[rdc];
+   attribute<rdc> geometry (poly) := points2sequence(pointset/point, pointset/sequence, pointset/ordinal);
 
-   unit&lt;uint32&gt; pointset := union_unit(.,.,.,.,.)
+   unit<uint32> pointset := union_unit(.,.,.,.,.)
    {
-       attribute&lt;rdc&gt;    point    := union_data(.
-          , point_rdc                                         <I>// left top </I>
-          , point_rdc + point(gridsize, 0[meter], rdc)        <I>// right top </I>
-          , point_rdc + point(gridsize, -gridsize, rdc)       <I>// right bottom </I>
-          , point_rdc + point(0[meter], -gridsize, rdc)       <I>// left bottom </I>
-          , point_rdc                                         <I>// left top </I>
+       attribute<rdc>    point    := union_data(.
+          , point_rdc                                         // left top 
+          , point_rdc + point(gridsize, 0[meter], rdc)        // right top 
+          , point_rdc + point(gridsize, -gridsize, rdc)       // right bottom 
+          , point_rdc + point(0[meter], -gridsize, rdc)       // left bottom 
+          , point_rdc                                         // left top 
        );
-       attribute&lt;..&gt;     sequence := union_data(., id(..), id(..), id(..), id(..), id(..))[uint32];
-       attribute&lt;uint32&gt; ordinal  := 
+       attribute<..>     sequence := union_data(., id(..), id(..), id(..), id(..), id(..))[uint32];
+       attribute<uint32> ordinal  := 
           union_data(., const(0,..), const(1,..), const(2,..), const(3,..), const(4,..));
     }
 }
-</pre>
+```
 
-<pre>
+```
 With yx-coord the point-defintion is:
 
-attribute&lt;rdc&gt;    point    := union_data(.
+attribute<rdc>    point    := union_data(.
    , point_rdc
    , point_rdc + point(0[meter] , gridsize, rdc)
    , point_rdc + point(-gridsize, gridsize, rdc)
    , point_rdc + point(-gridsize, 0[meter], rdc)
    , point_rdc
 );
-</pre>
+```
 ## explanation
 
 This example results in a set of square polygons for each grid cell with non missing data in the GridData [[attribute]]. The selection with the isDefined

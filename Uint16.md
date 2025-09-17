@@ -10,7 +10,7 @@ This page describes the uint16() function.
 ## syntax
 
 - uint16(*a*)
-- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* <B>w</B>
+- *[literal](https://en.wikipedia.org/wiki/Literal_(computer_programming))* w
 
 ## definition
 

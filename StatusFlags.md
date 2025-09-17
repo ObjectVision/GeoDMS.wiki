@@ -37,8 +37,8 @@ StatusFlags need to be placed after the name of the executable and the optional 
 SatusFlags selves can be configured in any order.
 
 ## example
-<pre>
-"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" <B>/S1 /S2</B> "C:\prj\cfg\dms.dms" /Results
-</pre>
+```
+"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" /S1 /S2 "C:\prj\cfg\dms.dms" /Results
+```
 
 runs the GeoDMSRun with Multi Tasking flags 1 and 2 set

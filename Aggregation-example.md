@@ -10,54 +10,54 @@ To make the aggregation, a [[relation]] is needed that relates the source domain
 
 *Example*
 
-<pre>
+```
 container aggregation
 {
    container units
    {
-      unit&lt;uint32&gt;  nr_inh := BaseUnit('inhabitant', uint32);
-      unit&lt;float32&gt; ratio  := float32(nr_inh) / float32(nr_inh);
-      unit&lt;float32&gt; perc   := 100f * ratio;
+      unit<uint32>  nr_inh := BaseUnit('inhabitant', uint32);
+      unit<float32> ratio  := float32(nr_inh) / float32(nr_inh);
+      unit<float32> perc   := 100f * ratio;
    }
-   unit&lt;uint32&gt; neighborhood
+   unit<uint32> neighborhood
    : StorageName = "%SourceDataDir%/CBS/2017/neighborhood"
    , StorageType = "gdal.vect"
   {
-     attribute&lt;string&gt;       code;
-     attribute&lt;units/nr_inh&gt; nr_inhabitants
-     attribute&lt;units/perc&gt;   perc_0_14_yr;
+     attribute<string>       code;
+     attribute<units/nr_inh> nr_inhabitants
+     attribute<units/perc>   perc_0_14_yr;
 
-      <I>// defined(_def) variants used to set missing values to zero</I>
-     attribute&lt;units/nr_inh&gt; nr_inhabitants_def := 
-        nr_inhabitants &gt;= 0i ? nr_inhabitants[units/nr_inh] : 0[units/nr_inh] / 0;
-     attribute&lt;units/perc&gt;   perc_0_14_yr_def   :=  (perc_0_14_yr &gt;= 0i && perc_0_14_yr &lt;= 100i) 
+      // defined(_def) variants used to set missing values to zero
+     attribute<units/nr_inh> nr_inhabitants_def := 
+        nr_inhabitants >= 0i ? nr_inhabitants[units/nr_inh] : 0[units/nr_inh] / 0;
+     attribute<units/perc>   perc_0_14_yr_def   :=  (perc_0_14_yr >= 0i && perc_0_14_yr <= 100i) 
            ? perc_0_14_yr[units/perc] 
            : 0[units/perc] / 0f;
 
-     attribute&lt;string&gt;       municipality_code := substr(neighborhood/code,0,5);
-     attribute&lt;municipality&gt; municipality_rel  := rlookup(municipality_code, municipality/values);
+     attribute<string>       municipality_code := substr(neighborhood/code,0,5);
+     attribute<municipality> municipality_rel  := rlookup(municipality_code, municipality/values);
   }
-  unit&lt;uint32&gt; municipality := unique(neighborhood/municipality_code)
+  unit<uint32> municipality := unique(neighborhood/municipality_code)
   {
-     attribute&lt;units/nr_inh&gt; sum_nr_inhabitants         := 
-       <B>sum</B>(neighborhood/nr_inhabitants_def , neighborhood/municipality_rel);
-     attribute&lt;units/perc&gt;   mean_perc_0_14_yr          := 
-       <B>mean</B>(neighborhood/P_00_14_JR_DEF, neighborhood/municipality_rel);
-     attribute&lt;units/perc&gt;   mean_weighted_perc_0_14_yr := 
-        <B>sum</B>(neighborhood/P_00_14_JR_DEF * float32(buurt/AANT_INW_DEF) , neighborhood/municipality_rel) 
-      / <B>sum</B>(float32(buurt/AANT_INW_DEF), neighborhood/municipality_rel);
+     attribute<units/nr_inh> sum_nr_inhabitants         := 
+       sum(neighborhood/nr_inhabitants_def , neighborhood/municipality_rel);
+     attribute<units/perc>   mean_perc_0_14_yr          := 
+       mean(neighborhood/P_00_14_JR_DEF, neighborhood/municipality_rel);
+     attribute<units/perc>   mean_weighted_perc_0_14_yr := 
+        sum(neighborhood/P_00_14_JR_DEF * float32(buurt/AANT_INW_DEF) , neighborhood/municipality_rel) 
+      / sum(float32(buurt/AANT_INW_DEF), neighborhood/municipality_rel);
   }
 }
-</pre>
+```
 ## explanation
 
--   The [[attributes|attribute]] <I>nr_inhabitants</I> and <I>perc_0_14_yr</I> are aggregated from the neighborhood towards the  municipality domain.
--   For that reason a *municipality_rel* [[relational attribute|relation]] is configured with as domain unit : <I>neighborhood</I> and as [[values unit]] : <I>municipality</I>. The data is calculated with the [[rlookup]] function.
--   For the nr_inhabitants attribute the actual aggregation is configured with the [[sum]] function, resulting in the <I>sum_nr_inhabitants</I> attribute.
+-   The [[attributes|attribute]] nr_inhabitants and perc_0_14_yr are aggregated from the neighborhood towards the  municipality domain.
+-   For that reason a *municipality_rel* [[relational attribute|relation]] is configured with as domain unit : neighborhood and as [[values unit]] : municipality. The data is calculated with the [[rlookup]] function.
+-   For the nr_inhabitants attribute the actual aggregation is configured with the [[sum]] function, resulting in the sum_nr_inhabitants attribute.
 -   For the perc_0_14_yr attribute two aggregations are configured:
 
-1.  <I>mean_perc_0_14_yr</I> : the aggregation is configured with the [[mean]] function, resulting in the mean <I>perc_0_14_yr</I> attribute of all neighborhoods in a municipality.
-2.  <I>mean_weighted_perc_0_14_yr</I>: the aggregation is configured with two sum functions, resulting in the weighted mean <I>perc_0_14_yr</I> attribute of all neighborhoods in a municipality. The nr_inhabitants is used as weight.
+1.  mean_perc_0_14_yr : the aggregation is configured with the [[mean]] function, resulting in the mean perc_0_14_yr attribute of all neighborhoods in a municipality.
+2.  mean_weighted_perc_0_14_yr: the aggregation is configured with two sum functions, resulting in the weighted mean perc_0_14_yr attribute of all neighborhoods in a municipality. The nr_inhabitants is used as weight.
 
 ## see also
 

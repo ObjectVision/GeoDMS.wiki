@@ -1,24 +1,24 @@
 The following script can be used for a simple convex hull with only one ring. With iterations the number of points can be simplified.
 
-<pre>
-container Simplified := Simplify(iter_domain, 50);  <I>// domain and number of iterations </I>
+```
+container Simplified := Simplify(iter_domain, 50);  // domain and number of iterations 
  
 template Simplify
 {
-   <I>// begin case parameters</I>
-   unit&lt;uint32&gt; iter_domain;
-   parameter&lt;uint32&gt; nrIterations;
-   <I>// end case parameters</I>
+   // begin case parameters
+   unit<uint32> iter_domain;
+   parameter<uint32> nrIterations;
+   // end case parameters
    
-   unit&lt;uint32&gt; iter := range(uint32, 0, nrIterations)
+   unit<uint32> iter := range(uint32, 0, nrIterations)
    {
-      attribute&lt;string&gt; name     := 'I' + string(id(.));
-      attribute&lt;string&gt; PrevName := MakeDefined(name[id(.)-1], 'StartingState');
+      attribute<string> name     := 'I' + string(id(.));
+      attribute<string> PrevName := MakeDefined(name[id(.)-1], 'StartingState');
    }
 
    container StartingState 
    {
-      unit&lt;uint32&gt; NextValue := sequence2points(iter_domain/geometry_rd);
+      unit<uint32> NextValue := sequence2points(iter_domain/geometry_rd);
    }
 
    container Iters     := for_each_ne(Iter/name, 'IterT('+Iter/PrevName+', iter_domain)');
@@ -26,67 +26,67 @@ template Simplify
            
   template IterT 
   {
-       &lt;I&gt;//  begin case parameters&lt;/I&gt;
+       //  begin case parameters
        container PrevIterator;
-       unit&lt;uint32&gt; domain;
-       &lt;I&gt;//  end case parameters&lt;/I&gt;
+       unit<uint32> domain;
+       //  end case parameters
 
-       unit&lt;uint32&gt;  PrevValue   := PrevIterator/NextValue;
+       unit<uint32>  PrevValue   := PrevIterator/NextValue;
        container     ConvexHullT := MakeConvexHullT(domain, PrevValue);
-       unit&lt;uint32&gt;  NextValue   := ConvexHullT/sequence/Convex_hull_points;
+       unit<uint32>  NextValue   := ConvexHullT/sequence/Convex_hull_points;
   }
 
   container MakeFinal 
    {
-      unit &lt;uint32&gt; domain_with_endpoints := union_unit(iter_domain, LastIter/NextValue)
+      unit <uint32> domain_with_endpoints := union_unit(iter_domain, LastIter/NextValue)
       {
-         attribute&lt;geometries/rdc&gt; point := 
+         attribute<geometries/rdc> point := 
            union_data(., LastIter/NextValue/point, first(LastIter/NextValue/point, LastIter/NextValue/SequenceNr));
-         attribute&lt;uint32&gt;         SequenceNr := union_data(., LastIter/NextValue/SequenceNr, ID(Iteratie_domain));
+         attribute<uint32>         SequenceNr := union_data(., LastIter/NextValue/SequenceNr, ID(Iteratie_domain));
       }
-      attribute&lt;geometries/rdc&gt; convex_hull (iter_domain, poly) := 
+      attribute<geometries/rdc> convex_hull (iter_domain, poly) := 
          points2sequence(domain_with_endpoints /point, domain_with_endpoints /SequenceNr);
     }
    
   template MakeConvexHullT
    {
-       &lt;I&gt;//  begin case parameters&lt;/I&gt;
-        unit&lt;uint32&gt; domain;
-        unit&lt;uint32&gt; seq;
-       &lt;I&gt;//  end case parameters&lt;/I&gt;
+       //  begin case parameters
+        unit<uint32> domain;
+        unit<uint32> seq;
+       //  end case parameters
 
-        unit&lt;uint32&gt; sequence := seq
+        unit<uint32> sequence := seq
         {
-           attribute&lt;geometries/rdc&gt;  point              := seq/point;
-           attribute&lt;uint32&gt;          SequenceNr         := seq/SequenceNr;
+           attribute<geometries/rdc>  point              := seq/point;
+           attribute<uint32>          SequenceNr         := seq/SequenceNr;
 
-           attribute&lt;uint32&gt;          min_index (domain) := min_index(id(.), SequenceNr);
-           attribute&lt;uint32&gt;          max_index (domain) := max_index(id(.), SequenceNr);
+           attribute<uint32>          min_index (domain) := min_index(id(.), SequenceNr);
+           attribute<uint32>          max_index (domain) := max_index(id(.), SequenceNr);
 
-           attribute&lt;bool&gt;            IsFirst  := id(.) == min_index[SequenceNr];
-           attribute&lt;bool&gt;            IsLast   := id(.) == max_index[SequenceNr];
-           attribute&lt;uint32&gt;          prev_id  := IsFirst ? rjoin(SequenceNr, id(domain), max_index) : ID(.)-1;
-           attribute&lt;uint32&gt;          next_id  := Islast  ? rjoin(SequenceNr, id(domain), min_index) : ID(.)+1;
-           attribute&lt;geometries/rdc&gt;  A        := point[prev_id];
-           attribute&lt;geometries/rdc&gt;  B        := point;
-           attribute&lt;geometries/rdc&gt;  C        := point[next_id];
-           attribute&lt;geometries/rdc&gt;  p        := B - A;
-           attribute&lt;geometries/rdc&gt;  q        := C - B;
+           attribute<bool>            IsFirst  := id(.) == min_index[SequenceNr];
+           attribute<bool>            IsLast   := id(.) == max_index[SequenceNr];
+           attribute<uint32>          prev_id  := IsFirst ? rjoin(SequenceNr, id(domain), max_index) : ID(.)-1;
+           attribute<uint32>          next_id  := Islast  ? rjoin(SequenceNr, id(domain), min_index) : ID(.)+1;
+           attribute<geometries/rdc>  A        := point[prev_id];
+           attribute<geometries/rdc>  B        := point;
+           attribute<geometries/rdc>  C        := point[next_id];
+           attribute<geometries/rdc>  p        := B - A;
+           attribute<geometries/rdc>  q        := C - B;
 
-           attribute&lt;float32&gt;         Px       := pointcol(P);
-           attribute&lt;float32&gt;         Py       := pointrow(P);
-           attribute&lt;float32&gt;         Qx       := pointcol(Q);
-           attribute&lt;float32&gt;         Qy       := pointrow(Q);
+           attribute<float32>         Px       := pointcol(P);
+           attribute<float32>         Py       := pointrow(P);
+           attribute<float32>         Qx       := pointcol(Q);
+           attribute<float32>         Qy       := pointrow(Q);
            
-           attribute&lt;float32&gt;         det      := Px*Qy - Py*Qx;
+           attribute<float32>         det      := Px*Qy - Py*Qx;
            
-           unit&lt;uint32&gt; Convex_hull_points := 
-              select_with_org_rel(det &lt;= 0f && (point != rjoin(prev_id, id(.), point)))
+           unit<uint32> Convex_hull_points := 
+              select_with_org_rel(det <= 0f && (point != rjoin(prev_id, id(.), point)))
            {
-              attribute&lt;geometries/rdc&gt; point       := ../point[org_rel];
-              attribute&lt;uint32&gt;         SequenceNr  := ../SequenceNr[org_rel];
+              attribute<geometries/rdc> point       := ../point[org_rel];
+              attribute<uint32>         SequenceNr  := ../SequenceNr[org_rel];
            }
       }
    }
 }
-</pre>
+```

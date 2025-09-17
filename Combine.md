@@ -6,7 +6,7 @@
 
 ## definition
 
-combine(*a*, *b*, ... , *n*) results in a uint32 [[domain unit]] with the <B>[cartesian product](https://en.wikipedia.org/wiki/Cartesian_product)</B> of the domain units *a*, *b*, ..., *n*.
+combine(*a*, *b*, ... , *n*) results in a uint32 [[domain unit]] with the [cartesian product](https://en.wikipedia.org/wiki/Cartesian_product) of the domain units *a*, *b*, ..., *n*.
 
 The number of elements of the new domain unit is the multiplication of the number of elements of *a*, *b*, ..., *n*.
 

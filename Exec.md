@@ -20,7 +20,7 @@ if the results of the exec command (for instance a list of files to be imported)
 container calc := exec('calc.exe');
 ```
 
-<I>result: runs the Windows calculator</I>
+result: runs the Windows calculator
 
 ## see also
 
