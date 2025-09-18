@@ -10,15 +10,17 @@ argmax(*a*, *b*, .. , *n*) results in a uint32 [[data item]] with the order numb
 
 The [[domain unit]] of the resulting item is the same as the domain units of all arguments of the function.
 
-The [[values unit]] of the resulting item is [[value type]] of the domain unit of all arguments of the function. But is by default a uint32. For other value types use for example *argmax_uint8(a, b, .. , n).*
+The [[values unit]] of the resulting item is [[value type]] of the domain unit of all arguments of the function. But it is by default a uint32. For other value types use for example *argmax_uint8(a, b, .. , n).*
 
-If the highest value occurs more than once, the function results the first order number.
+If the highest value occurs more than once, the function returns the first order number.
 
 [[null]] is considered lower than any other value.
 
+NB, also consider the other ArgMax options: [[argmax_alldefined]] and [[argmax_ifdefined]]
+
 ## applies to
 
-Data items with Numeric or string value type
+Data items with a numeric or string value type
 
 ## conditions
 
