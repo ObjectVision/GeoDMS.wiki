@@ -7,3 +7,21 @@ Use placeholders in path names, like %SourceDataDir%, to make the configurations
 
 For some StorageManagers, the file extension indicates which StorageManager will be used (.dbf, .shp, .tif). This can be overruled with the
 [[StorageType]] property.
+
+Tip: use the [[PropValue]] operator when decoupling data into a write and a read, especially when a complex storage name is configured. 
+
+```
+unit<uint64> CALC := unique_uint64(OD_pair_rel)
+, StorageName = "='%LocalDataProjDir%/Temp/'+LeftStr+RightStr+'.fss'"
+{
+	attribute<Euro>                 Price                       := Min_Index -> Price;
+}
+
+unit<uint64> Result
+: StorageName = "=PropValue(CALC, 'StorageName')"
+, StorageReadOnly = "true"
+{
+	attribute<Euro>                 Price;
+}
+
+```
