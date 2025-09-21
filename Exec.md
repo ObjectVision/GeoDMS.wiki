@@ -4,6 +4,8 @@
 
 - exec(*command*)
 
+Note: this function is withdrawn since GeoDms 18.0.0. Use the exec_ec function and check its resulting error code at the point of usage of the result that the command is supposed to generate.
+
 ## definition
 
 exec(*command*) **executes** the *command* [[argument]].
