@@ -36,7 +36,7 @@ container folderinfo
 
    parameter<uint32> writeFileList     := 
       exec_ec(Expand(., '%env:ComSpec%'), '/c ' + impl/DirCmd, Expand(., '%LocalDataProjDir%'));
-   parameter<bool>   CanGenerate       := writeObjectenlijst == 0;
+   parameter<bool>   CanGenerate       := writeFileList== 0;
 }
 ```
 
