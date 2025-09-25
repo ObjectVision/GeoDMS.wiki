@@ -24,7 +24,7 @@ attribute *polygon_data_item* with an ipoint or spoint [[value type]]
 ## example
 
 ```
-unit<uint32> split_dissolve := split_partitioned_union_polygon(multipolygon/geometry, id(multipolygon))
+unit<uint32> split_dissolve := split_partitioned_union_polygon(multipolygon/geometry, id(multipolygon));
 ```
 
 ## see also
