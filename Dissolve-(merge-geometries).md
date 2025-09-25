@@ -22,12 +22,11 @@ container dissolve
       attribute<point_rd> geometry (polygon);
       attribute<string>   name;
       attribute<string>   regionname;
-      attribute<region>   region_rel := rlookup(regionname, region /values);
+      attribute<region>   region_rel := rlookup(regionname, region/values);
    }
    unit<uint32> region := unique(municipality/regionname)
    {
-    attribute<point_rd> geometry (polygon) := 
-        partitioned_union_polygon(ipolygon(municipality/geometry), municipality/region_rel)[point_rd];
+    attribute<point_rd> geometry (polygon) := geos_union_polygon(municipality/geometry, municipality/region_rel);
    }
 }
 ```
@@ -36,5 +35,5 @@ container dissolve
 
 The example presents two domains: municipality and region. A [[relation]] is configured (region_rel) relating the municipality domain unit to the region  domain.
 
-The actual dissolving is done in the bold line. The [[partitioned_union_polygon|Partitioned_union_polygon (dissolve by attribute)]]
-is used to dissolve the geometries of a municipality for a region. The [[ipolygon]] conversion function is used as these vector functions only work on integer coordinates. The casting back to [point_rd] at the end of the [[expression]] is used to convert the integer coordinates back to the point_rd [[values unit]].
+The actual dissolving is done in the bold line. The [[geos_union_polygon|Partitioned_union_polygon (dissolve by attribute)]]
+is used to dissolve the geometries of a municipality for a region. 
