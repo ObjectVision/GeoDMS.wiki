@@ -29,7 +29,7 @@ The [[metric]] of the [[values unit]] argument must match with the square of the
 ## example
 
 ```
-attribute<m2> surface (district) := area(district/geometry, m2);
+attribute<m2> surface (district) := area(district/geometry, m2);
 ```
 
 | district/geometry       | **surface** |
