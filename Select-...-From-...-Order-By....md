@@ -6,7 +6,7 @@ The *Select ... From ... Order By* statement is used to select one or more [[att
 
 Assume the following SQL Statement:
 
-**Select** Street, Number, Zipcode, Town **From** Appartment **Order By** ZipCode
+**Select** Street, Number, Zipcode, Town **From** Appartment **Order By** ZipCode
 
 This statement can be applied on our [[relation model|Relational model versus Semantic arrays]], resulting in the following data:
 
@@ -21,14 +21,14 @@ The index attribute is used in the lookup functions for each requested attribute
 GeoDMS configuration (the Appartment domain unit is configured in a src container):
 
 ```
-attribute<src/Appartment> ZipOrderAtt (src/Appartment) := index(src/Appartment/ZipCode);
+attribute<src/Appartment> ZipOrderAtt (src/Appartment) := index(src/Appartment/ZipCode);
 
-unit<uint32> ZipOrder := unique(ZipOrderAtt)
+unit<uint32> ZipOrder := unique(ZipOrderAtt)
 {
-   attribute<string> Street  := (src/Apartment/Street[ZipOrderAtt])[Values];
-   attribute<uint32> Number  := (src/Apartment/Number[ZipOrderAtt])[Values];
-   attribute<string> ZipCode := (src/Apartment/ZipCode[ZipOrderAtt])[Values];
-   attribute<string> Town    := (src/Apartment/Town[ZipOrderAtt])[Values];
+   attribute<string> Street  := (src/Apartment/Street[ZipOrderAtt])[Values];
+   attribute<uint32> Number  := (src/Apartment/Number[ZipOrderAtt])[Values];
+   attribute<string> ZipCode := (src/Apartment/ZipCode[ZipOrderAtt])[Values];
+   attribute<string> Town    := (src/Apartment/Town[ZipOrderAtt])[Values];
 }
 ```
 
@@ -38,13 +38,13 @@ The resulting domain is sorted by ZipCode. For elements with the same ZipCode, t
 
 Assume the following SQL Statement:
 
-**Select** Street, Number, Zipcode, Town **From** Appartment **Order By** ZipCode, Number
+**Select** Street, Number, Zipcode, Town **From** Appartment **Order By** ZipCode, Number
 
 The GeoDMS configuration is similar to the single attribute ordering example, with one exception. The index function in the GeoDMS does not support multiple arguments. Therefore concatenate the ZipCode and Number attributes as strings, see the example:
 
 ```
-attribute<src/Appartment> ZipNumberOrderAtt (src/Appartment) := 
-   index(src/Appartment/ZipCode + '_' + string(src/Appartment/Number));
+attribute<src/Appartment> ZipNumberOrderAtt (src/Appartment) := 
+   index(src/Appartment/ZipCode + '_' + string(src/Appartment/Number));
 ```
 
 This ZipNumberOrderAtt attribute can now be used in the [[lookup]] functions in the same way as the ZipOrderAtt in the single attribute ordering example.

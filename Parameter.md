@@ -11,6 +11,6 @@ example).
 
 ## example
 ```
-parameter<periods> nrPeriods  := 4;
-parameter<string>  RegionName := "Europe";
+parameter<periods> nrPeriods  := 4;
+parameter<string>  RegionName := "Europe";
 ```

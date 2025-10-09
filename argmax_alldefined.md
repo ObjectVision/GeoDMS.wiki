@@ -14,7 +14,7 @@ argmax_alldefined(*a*, *b*, .. , *n*) is a variant of the [[argmax]] function re
 
 ## example
 ```
-attribute<uint32> argmax_alldefinedABC (DomDomain) := argmax_alldefined(A, B, C);
+attribute<uint32> argmax_alldefinedABC (DomDomain) := argmax_alldefined(A, B, C);
 ```
 
 |A(int32),<BR>sequencenr: 0|B(int32),<BR>sequencenr: 1|C(int32),<BR>sequencenr: 2|argmax_alldefinedABC|

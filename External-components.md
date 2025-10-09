@@ -6,7 +6,7 @@ The GeoDMS can execute external executables (with and without parameters) and sc
 
 This paragraph presents an example on how to execute an external executable. In this example an executable: _C:\\acsl\\math\\amath.exe_ need to be executed with a set of parameters. Example:
 
-`C:\acsl\math\amath.exe -I C:\data\PcDitch\bel\PCD_WP_v3.m -P C:\data\PcDitch\bel\pd121.prx`
+`C:\acsl\math\amath.exe -I C:\data\PcDitch\bel\PCD_WP_v3.m -P C:\data\PcDitch\bel\pd121.prx`
 
 The command consists of the following parts:
 
@@ -20,21 +20,21 @@ Configuration to execute the executable:
 ```
 container ConfigurationSettings
 {
-  container ACSL_exe: Descr = "c:\\acsl\\math\\amath";
-  container Data_Dir: Descr = "c:\\data\\PcDitch\\bel\\";
+  container ACSL_exe: Descr = "c:\\acsl\\math\\amath";
+  container Data_Dir: Descr = "c:\\data\\PcDitch\\bel\\";
 }
 container Command
 {
-    container ModelScript:     Descr = "PCD_WP_v3.m";
-    container ModelParameters: Descr = "pd121.prx";
-    container Execute: Using = "ConfigurationSettings"
-    , := EXEC(
-           DESCR(ACSL_exe) +  ' -I ' + `
-           DESCR(Data_Dir) + `
-           DESCR(ModelScript) + '  -P ' + `
-           DESCR(Data_Dir) + `
-           DESCR(ModelParameters)`
-        );
+    container ModelScript:     Descr = "PCD_WP_v3.m";
+    container ModelParameters: Descr = "pd121.prx";
+    container Execute: Using = "ConfigurationSettings"
+    , := EXEC(
+           DESCR(ACSL_exe) +  ' -I ' + `
+           DESCR(Data_Dir) + `
+           DESCR(ModelScript) + '  -P ' + `
+           DESCR(Data_Dir) + `
+           DESCR(ModelParameters)`
+        );
 }
 ```
 
@@ -46,9 +46,9 @@ The configuration element DESCR(ACSL_exe) is configured to use the value of the 
 Functions written in scripts in Ms Access databases can also be executed. A necessary precondition to execute a Ms Access function is to add an Eval function in the Ms Access database containing the function to be executed. This Eval function need to look as follows:
 
 ```
-Function DoAction(ByVal VarAction As Variant)
-   Eval (VarAction)
-End Function
+Function DoAction(ByVal VarAction As Variant)
+   Eval (VarAction)
+End Function
 ```
 
 From a GeoDMS configuration this DoAction function can now be executed. The function can call any other function in the same database (be aware, only function, no subroutines).
@@ -60,21 +60,21 @@ Two GeoDMS functions can be used, both run a MsAccess application with a given d
 
 Example:
 
-container PrepareDatabase
+container PrepareDatabase
 ```
 {
-   parameter<string> codeDb         := fullPathName(System/Database, System/Database/MetaDbFullName);
-   parameter<string> dataDir        := fullPathName(System/Database, System/Database/DbDirectory);
-   parameter<string> sourceTemplate := dataDir + '/Sources/Elpen_Template.mdb';
-   container FSS:
-     := EXEC_VIS_ACCESS_ACTION_DB(
-         codeDb
-        ,'ImportFSSSourceFiles('
-            + quote(dataDir + '/Elpen_FSS.mdb')
-            + ',' + quote(sourceTemplate)
-            + ',' + quote(dataDir + '/Sources')  + '
-        )'
-     );
+   parameter<string> codeDb         := fullPathName(System/Database, System/Database/MetaDbFullName);
+   parameter<string> dataDir        := fullPathName(System/Database, System/Database/DbDirectory);
+   parameter<string> sourceTemplate := dataDir + '/Sources/Elpen_Template.mdb';
+   container FSS:
+     := EXEC_VIS_ACCESS_ACTION_DB(
+         codeDb
+        ,'ImportFSSSourceFiles('
+            + quote(dataDir + '/Elpen_FSS.mdb')
+            + ',' + quote(sourceTemplate)
+            + ',' + quote(dataDir + '/Sources')  + '
+        )'
+     );
 }
 ```
 

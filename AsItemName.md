@@ -27,7 +27,7 @@ If the string starts with a numeric character, an underscore is used as first ch
 ## example
 
 ```
-parameter<string> ValidItemName := AsItemName(a);
+parameter<string> ValidItemName := AsItemName(a);
 ```
 
 | a              | **ValidItemName**     |

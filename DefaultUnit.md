@@ -11,5 +11,5 @@ DefaultUnit(valuetype) results in a unit with as [[value type]] the **[literal](
 ## example
 
 ```
-unit<string> unit_str := DefaultUnit('string');
+unit<string> unit_str := DefaultUnit('string');
 ```

@@ -20,8 +20,8 @@ The conditions need to match with regard to their [[domain unit]] or be [[void]]
 ## example
 
 ```
-1. attribute<bool> condA_and_condB (LDomain) := and(condA, condB);
-2. attribute<bool> condA_and_condB (LDomain) := condA && condB;
+1. attribute<bool> condA_and_condB (LDomain) := and(condA, condB);
+2. attribute<bool> condA_and_condB (LDomain) := condA && condB;
 ```
 
 | condA | condB |**condA_and_condB**|

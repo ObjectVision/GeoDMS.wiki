@@ -47,9 +47,9 @@ It is possible to configure all attributes (e.g. read from a .csv file) for the 
 ## example
 
 ```
-unit<uint32> ZHCities := subset(City/RegionCode == 200)
+unit<uint32> ZHCities := subset(City/RegionCode == 200)
 {
-   attribute<string> name := City/Name[Nr_OrgEntity];
+   attribute<string> name := City/Name[Nr_OrgEntity];
 }
 ```
 

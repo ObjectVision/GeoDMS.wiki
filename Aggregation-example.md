@@ -13,40 +13,40 @@ To make the aggregation, a [[relation]] is needed that relates the source domain
 ```
 container aggregation
 {
-   container units
-   {
-      unit<uint32>  nr_inh := BaseUnit('inhabitant', uint32);
-      unit<float32> ratio  := float32(nr_inh) / float32(nr_inh);
-      unit<float32> perc   := 100f * ratio;
-   }
-   unit<uint32> neighborhood
-   : StorageName = "%SourceDataDir%/CBS/2017/neighborhood"
-   , StorageType = "gdal.vect"
-  {
-     attribute<string>       code;
-     attribute<units/nr_inh> nr_inhabitants
-     attribute<units/perc>   perc_0_14_yr;
+   container units
+   {
+      unit<uint32>  nr_inh := BaseUnit('inhabitant', uint32);
+      unit<float32> ratio  := float32(nr_inh) / float32(nr_inh);
+      unit<float32> perc   := 100f * ratio;
+   }
+   unit<uint32> neighborhood
+   : StorageName = "%SourceDataDir%/CBS/2017/neighborhood"
+   , StorageType = "gdal.vect"
+  {
+     attribute<string>       code;
+     attribute<units/nr_inh> nr_inhabitants
+     attribute<units/perc>   perc_0_14_yr;
 
-      // defined(_def) variants used to set missing values to zero
-     attribute<units/nr_inh> nr_inhabitants_def := 
-        nr_inhabitants >= 0i ? nr_inhabitants[units/nr_inh] : 0[units/nr_inh] / 0;
-     attribute<units/perc>   perc_0_14_yr_def   :=  (perc_0_14_yr >= 0i && perc_0_14_yr <= 100i) 
-           ? perc_0_14_yr[units/perc] 
-           : 0[units/perc] / 0f;
+      // defined(_def) variants used to set missing values to zero
+     attribute<units/nr_inh> nr_inhabitants_def := 
+        nr_inhabitants >= 0i ? nr_inhabitants[units/nr_inh] : 0[units/nr_inh] / 0;
+     attribute<units/perc>   perc_0_14_yr_def   :=  (perc_0_14_yr >= 0i && perc_0_14_yr <= 100i) 
+           ? perc_0_14_yr[units/perc] 
+           : 0[units/perc] / 0f;
 
-     attribute<string>       municipality_code := substr(neighborhood/code,0,5);
-     attribute<municipality> municipality_rel  := rlookup(municipality_code, municipality/values);
-  }
-  unit<uint32> municipality := unique(neighborhood/municipality_code)
-  {
-     attribute<units/nr_inh> sum_nr_inhabitants         := 
-       sum(neighborhood/nr_inhabitants_def , neighborhood/municipality_rel);
-     attribute<units/perc>   mean_perc_0_14_yr          := 
-       mean(neighborhood/P_00_14_JR_DEF, neighborhood/municipality_rel);
-     attribute<units/perc>   mean_weighted_perc_0_14_yr := 
-        sum(neighborhood/P_00_14_JR_DEF * float32(buurt/AANT_INW_DEF) , neighborhood/municipality_rel) 
-      / sum(float32(buurt/AANT_INW_DEF), neighborhood/municipality_rel);
-  }
+     attribute<string>       municipality_code := substr(neighborhood/code,0,5);
+     attribute<municipality> municipality_rel  := rlookup(municipality_code, municipality/values);
+  }
+  unit<uint32> municipality := unique(neighborhood/municipality_code)
+  {
+     attribute<units/nr_inh> sum_nr_inhabitants         := 
+       sum(neighborhood/nr_inhabitants_def , neighborhood/municipality_rel);
+     attribute<units/perc>   mean_perc_0_14_yr          := 
+       mean(neighborhood/P_00_14_JR_DEF, neighborhood/municipality_rel);
+     attribute<units/perc>   mean_weighted_perc_0_14_yr := 
+        sum(neighborhood/P_00_14_JR_DEF * float32(buurt/AANT_INW_DEF) , neighborhood/municipality_rel) 
+      / sum(float32(buurt/AANT_INW_DEF), neighborhood/municipality_rel);
+  }
 }
 ```
 ## explanation

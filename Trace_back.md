@@ -29,17 +29,17 @@ The [[domain unit]] of attributes *F1* and *F2* must match.
 ## example
 
 ```
-attribute<meter> dist (NodeSet) := dijkstra(dist, F1, F2, nr_DestNode);
-attribute<nr_pers> flow (LinkSet) :=
-   value(
-      trace_back(
-           F1
-         , F2
-         , dist/TraceBack
-         , pcount(nr_OrgNode)
-      )
-      , nr_pers
-   );
+attribute<meter> dist (NodeSet) := dijkstra(dist, F1, F2, nr_DestNode);
+attribute<nr_pers> flow (LinkSet) :=
+   value(
+      trace_back(
+           F1
+         , F2
+         , dist/TraceBack
+         , pcount(nr_OrgNode)
+      )
+      , nr_pers
+   );
 ```
 
 | F1  | F2  |**flow**|

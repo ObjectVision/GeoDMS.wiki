@@ -11,14 +11,14 @@ The conventions are often not binding, and the GeoDMS will not generate syntax e
 
 
 ```
-container InhabitantsPerRegion
+container InhabitantsPerRegion
 {
-    container Year1999
-    { 
-        attribute<nrInhabitants> InhGroningen1999 (region);
-        attribute<nrInhabitants> InhFriesland1999 (region);
-        attribute<nrInhabitants> InhDrenthe1999   (region);
-    }
+    container Year1999
+    { 
+        attribute<nrInhabitants> InhGroningen1999 (region);
+        attribute<nrInhabitants> InhFriesland1999 (region);
+        attribute<nrInhabitants> InhDrenthe1999   (region);
+    }
 }
 ```
 
@@ -30,14 +30,14 @@ In this example, two types of redundancies occur:
 The preferable configuration is:
 
 ```
-container InhabitantsPerRegion
+container InhabitantsPerRegion
 {
-    container Year1999
-    { 
-        attribute<nrInhabitants> Groningen (region);
-        attribute<nrInhabitants> Friesland (region);
-        attribute<nrInhabitants> Drenthe   (region);
-    }
+    container Year1999
+    { 
+        attribute<nrInhabitants> Groningen (region);
+        attribute<nrInhabitants> Friesland (region);
+        attribute<nrInhabitants> Drenthe   (region);
+    }
 }
 ```
 
@@ -46,11 +46,11 @@ The full name of the second attribute is now InhabitantsPerRegion/Year1999/Fries
 The exception to this rule is when the tree item names consist only of numeric characters. The following example illustrates this:
 
 ```
-container LandUse
-{ 
-   attribute<ha> lu1990 (Nl100mGrid);
-   attribute<ha> lu2000 (Nl100mGrid);
-   attribute<ha> lu2010 (Nl100mGrid);
+container LandUse
+{ 
+   attribute<ha> lu1990 (Nl100mGrid);
+   attribute<ha> lu2000 (Nl100mGrid);
+   attribute<ha> lu2010 (Nl100mGrid);
 }
 ```
 
@@ -131,7 +131,7 @@ These different unit types are configured in various containers, often referred 
 * A **ClassBreaks** item, with the class boundaries translated into class numbers. The DialogType property for this attribute needs to be configured with the value *Classification*. Example:
 
 ```
-attribute<km> ClassBreaks: DialogType = "Classification", [0,200,400,800]; 
+attribute<km> ClassBreaks: DialogType = "Classification", [0,200,400,800]; 
 ```
 
 The [[values unit]] of this class item (in the example km) should correspond with the values unit of the data to be classified. The first class receives a value of 0, the second class receives a value of 1, and so on.
@@ -141,8 +141,8 @@ For classified data, no class item needs to be configured (e.g. region keys).
 * A **Label** item with the labels used for the classes (in the legend of the map view and in the table view). The DialogType property for this attribute should be configured with the value *LabelText*. Example:
 
 ```
-attribute<string> Label: DialogType = "LabelText",
-    ['0 - 200','200 - 400','400 - 800','> 800']; 
+attribute<string> Label: DialogType = "LabelText",
+    ['0 - 200','200 - 400','400 - 800','> 800']; 
 ```
 
 The value unit of this Label item is a string value unit.
@@ -150,7 +150,7 @@ The value unit of this Label item is a string value unit.
 *  A set of possible style items for the visualisation of the classes in a map view. These are attributes configuring the [[visualisation styles|Visualisation Style]] for each class. Example:
 
 ```
-attribute<uint32> SymbolColor : [rgb(128,255,0),rgb(0,128,0),rgb(0,64,128),rgb(255,0,0)], DialogType = "SymbolColor";
+attribute<uint32> SymbolColor : [rgb(128,255,0),rgb(0,128,0),rgb(0,64,128),rgb(255,0,0)], DialogType = "SymbolColor";
 ```
 
 This item configures the colours used for each class. Please review the visualisation style for the possible style items.

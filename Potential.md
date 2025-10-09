@@ -33,7 +33,7 @@ The domain unit of *grid_data_item* must be a Point value type of the group CanB
 
 ## example
 ```
-attribute<float32> potgrid (GridDomain) := potential(float32(sourcegrid), pot3Range/RelWeight);
+attribute<float32> potgrid (GridDomain) := potential(float32(sourcegrid), pot3Range/RelWeight);
 ```
 
 *sourcegrid*

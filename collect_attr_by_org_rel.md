@@ -27,11 +27,11 @@ Between versions 8.5.2 and 8.7.2 the name [[relate_attr]] was used for the colle
 ```
 unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
 {
-   attribute<string> name
-   attribute<uint32> RegionCode;
+   attribute<string> name
+   attribute<uint32> RegionCode;
 }
 
-unit<uint32> ZHCities := select_with_attr_by_org_rel(City, City/RegionCode == 200);
+unit<uint32> ZHCities := select_with_attr_by_org_rel(City, City/RegionCode == 200);
 
 container attributes_ZHCities := collect_attr_by_org_rel(City, ZHCities, ZHCities/org_rel);
 ```

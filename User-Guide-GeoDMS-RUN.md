@@ -10,19 +10,19 @@ To run the [[GeoDMSRun]], activate the Command Prompt Window. The GeoDMSRun.exe 
 1: Update the result item in the *C:\prj\test\cfg\stam.dms* configuration
 
 ```
-"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\prj\test\cfg\stam.dms" /result
+"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\prj\test\cfg\stam.dms" /result
 ```
 
 2: Update the *Arithmetics/plus/test_attr* and *Arithmetics/sub/test_attr* items in the *C:\prj\test\cfg\operator.dms* configuration
 
 ```
-"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\prj\test\cfg\operator.dms" /Arithmetics/plus/test_attr /Arithmetics/sub/test_attr       
+"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\prj\test\cfg\operator.dms" /Arithmetics/plus/test_attr /Arithmetics/sub/test_attr       
 ```
 
 3: Update the results item in the *C:\prj\test\cfg\stam.dms* configuration with log information stored in the *C:\tmp\log.txt* file.
 
 ```
-"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "/LC:\tmp\log.txt" "C:\prj\test\cfg\stam.dms" /result
+"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "/LC:\tmp\log.txt" "C:\prj\test\cfg\stam.dms" /result
 ```
 
 
@@ -30,7 +30,7 @@ To run the [[GeoDMSRun]], activate the Command Prompt Window. The GeoDMSRun.exe 
 these are not the default settings).
 
 ```
-"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" /S1 /S2 "C:\prj\test\cfg\stam.dms" /result
+"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" /S1 /S2 "C:\prj\test\cfg\stam.dms" /result
 ```
 
 Quotes in the examples are needed for the file names, as spaces may occur in these names. In the [[tree item]] names
@@ -55,11 +55,11 @@ see the following two examples:
 box
 
 ```
-"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\prj\test\cfg\stam.dms"  @statistics /results/att
+"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\prj\test\cfg\stam.dms"  @statistics /results/att
 ```
 
 2: Generate the statistics for the results/att item in the *C:\prj\test\cfg\stam.dms* configuration and write the results to the file: D:\log\stat_att.txt
 
 ```
-"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\svn\GeoDMS\dev\webgen\cfg\dms.dms" <BR> @statistics /results/att @file D:\log\stat_att.txt
+"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\svn\GeoDMS\dev\webgen\cfg\dms.dms" <BR> @statistics /results/att @file D:\log\stat_att.txt
 ```

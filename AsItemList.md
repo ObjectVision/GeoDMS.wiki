@@ -22,10 +22,10 @@ The domain units of the arguments *string_dataitem* and *relation* must match.
 ## example
 
 ```
-1. parameter<string> CityListParam := AsItemList(City/Name); 
-result = 'Groningen,Delfzijl,Winschoten,Leeuwarden,Dokkum,Bolsward,Emmen,Assen,Hoogeveen'
+1. parameter<string> CityListParam := AsItemList(City/Name); 
+result = 'Groningen,Delfzijl,Winschoten,Leeuwarden,Dokkum,Bolsward,Emmen,Assen,Hoogeveen'
 
-2. attribute<string> CityList (Region) := AsItemList(City/Name, City/Region_rel);
+2. attribute<string> CityList (Region) := AsItemList(City/Name, City/Region_rel);
 ```
 
 | City/Name    | City/Region_rel |

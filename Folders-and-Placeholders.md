@@ -18,7 +18,7 @@ The last column in the next table presents the expanded values for a project fol
 
 Placeholder | Description | Default Value | Expanded Value (example)
 :-|:-|:-|:-
-%currentDir% | The folder of the root configuration file that is opened by the GUI. For shipped configurations, this is usually the cfg subfolder of the projDir |   | C:/prj/nl_later\cfg
+%currentDir% | The folder of the root configuration file that is opened by the GUI. For shipped configurations, this is usually the cfg subfolder of the projDir |   | C:/prj/nl_later\cfg
 %exeDir% | The folder in which the software is installed. | non-overridable | C:/Program Files/ObjectVision/GeoDMS
 %programFiles32% | The folder that contains the (32-bit) programs, known as the value of %env:Program Files (x86)% or if that is empty (such as on 32-bit platforms): the value of %env:Program Files% (see %env:xxx% below). | non-overridable | c:/Program Files
 %projDir% | The full name of the project-specific folder containing the (original) configuration, data and documentation folders. non-overridable | %currentDir%\.. | C:/prj/nl_later
@@ -27,8 +27,8 @@ Placeholder | Description | Default Value | Expanded Value (example)
 %dataDir% | The base folder containing the project-specific primary data files, often also organised in subfolders. | %sourceDataProjDir%\data | C:/prj/nl_later/data
 %[localdatadir](localdatadir)% | The default base folder used for the project-specific localDataProjDirs. The local data folder is written to the Windows Registry (HKE_CURRENT_USER/Software/ObjectVision/DMS). | C:/LocalData | C:/LocalData
 %LocalDataProjDir% | The folder used for the project-specific (intermediate) results and exports. Views are exported to this folder unless otherwise configured in an ExportSettings container of a view definition. | %localDataDir%/%projName% | C:/LocalData/nl_later
-%[sourcedatadir](sourcedatadir)% |   | c:/SourceData |  
-%sourceDataProjDir% |   | %sourceDataDir%/%projName% |  
+%[sourcedatadir](sourcedatadir)% |   | c:/SourceData |  
+%sourceDataProjDir% |   | %sourceDataDir%/%projName% |  
 %CalcCacheDir% | The folder used for the for project-specific (intermediate) results. | %localDataProjDir%/ CalcCache | C:/LocalData/nl_later/CalcCache
 %DateTime% | Resolves %DateTime% placeholder to current time in local system time using the format: YYYY-m-D_H-M-S (available since GeoDMS 8.044) | non-overridable
 

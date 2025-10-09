@@ -9,25 +9,25 @@ In the GeoDMS this can also be done based on a [[relational attribute|relation]]
 ```
 container dissolve
 {
-   unit<float32> meter    := baseunit('meter', float32);
-   unit<fpoint>  point_rd_base;
-   unit<fpoint>  point_rd := 
-      range(point_rd_base, point(300000[meter],0[meter]), point(625000[meter],280000[meter]));
+   unit<float32> meter    := baseunit('meter', float32);
+   unit<fpoint>  point_rd_base;
+   unit<fpoint>  point_rd := 
+      range(point_rd_base, point(300000[meter],0[meter]), point(625000[meter],280000[meter]));
 
-   unit<uint32> municipality
-   : StorageName      = "%SourceDataDir%/CBS/2017/gem_2017.shp"
-   , StorageType      = "gdal.vect"
-   , StorageReadOnly  = "True"
-  {
-      attribute<point_rd> geometry (polygon);
-      attribute<string>   name;
-      attribute<string>   regionname;
-      attribute<region>   region_rel := rlookup(regionname, region/values);
-   }
-   unit<uint32> region := unique(municipality/regionname)
-   {
-    attribute<point_rd> geometry (polygon) := geos_union_polygon(municipality/geometry, municipality/region_rel);
-   }
+   unit<uint32> municipality
+   : StorageName      = "%SourceDataDir%/CBS/2017/gem_2017.shp"
+   , StorageType      = "gdal.vect"
+   , StorageReadOnly  = "True"
+  {
+      attribute<point_rd> geometry (polygon);
+      attribute<string>   name;
+      attribute<string>   regionname;
+      attribute<region>   region_rel := rlookup(regionname, region/values);
+   }
+   unit<uint32> region := unique(municipality/regionname)
+   {
+    attribute<point_rd> geometry (polygon) := geos_union_polygon(municipality/geometry, municipality/region_rel);
+   }
 }
 ```
 

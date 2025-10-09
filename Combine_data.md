@@ -34,15 +34,15 @@ combine_data can only be used to combine two indices
 
 When 3 (or more ) indices need to be combined, chain them:
 
-- unit<uint32>   BC               := combine_unit(B,  C);
-- unit<uint32>   ABC              := combine_unit(A, BC);
-- attribute<ABC> ABC_rel (domain) := combine_data(ABC, domain/A_rel, combine_data(BC, domain/B_rel, domain/C_rel));
+- unit<uint32>   BC               := combine_unit(B,  C);
+- unit<uint32>   ABC              := combine_unit(A, BC);
+- attribute<ABC> ABC_rel (domain) := combine_data(ABC, domain/A_rel, combine_data(BC, domain/B_rel, domain/C_rel));
 
 ## example
 
 ```
-unit<uint32> NHCityYear := combine(NHCity, YearDomain);
-attribute<NHCityYear> NHCityYear_rel (Adomain) := combine_data(NHCityYear, NHCity_rel, YearDomain_rel);
+unit<uint32> NHCityYear := combine(NHCity, YearDomain);
+attribute<NHCityYear> NHCityYear_rel (Adomain) := combine_data(NHCityYear, NHCity_rel, YearDomain_rel);
 ```
 
 | NHCity_rel | YearDomain_rel | NHCity    | Year | **NHCityYear_rel** |

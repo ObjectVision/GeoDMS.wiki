@@ -62,15 +62,15 @@ The evaluation of a for_each_ind is executed when the meta/scheme information is
 
 ```
 1: 
-container regions := for_each_ind( 
-       'nedvld'                                // options 
-      ,Relational/Region/Name                  // name
-      ,'Relational/Region/NrInhabitants[rel]'  // expression
-      ,void                                    // domain unit
-      ,uint32                                  // values unit
-      ,Relational/Region/Label                 // label
-      ,Relational/Region/Descr                 // description
-   );
+container regions := for_each_ind( 
+       'nedvld'                                // options 
+      ,Relational/Region/Name                  // name
+      ,'Relational/Region/NrInhabitants[rel]'  // expression
+      ,void                                    // domain unit
+      ,uint32                                  // values unit
+      ,Relational/Region/Label                 // label
+      ,Relational/Region/Descr                 // description
+   );
 ```
 
 | Name         | rel | NrInhabitants | Label | Descr |
@@ -85,46 +85,46 @@ container regions := for_each_ind( 
 
 ```
 2: 
-container FactorData := for_each_ind( 
-       'ndvndacu'                                 // options
-      ,MetaData/Factors/Name                      // name
-      ,Geography/Albers1kmGrid                    // domain unit
-      ,Units                                      // container with configuration of values units
-      ,MetaData/Factors/ValuesUnit                // values units
-      ,MetaData/Factors/Descr                     // description
-      ,'%sourceDataProjDir%.ASC/'+FileName+'.asc' // storage name
-  );   
+container FactorData := for_each_ind( 
+       'ndvndacu'                                 // options
+      ,MetaData/Factors/Name                      // name
+      ,Geography/Albers1kmGrid                    // domain unit
+      ,Units                                      // container with configuration of values units
+      ,MetaData/Factors/ValuesUnit                // values units
+      ,MetaData/Factors/Descr                     // description
+      ,'%sourceDataProjDir%.ASC/'+FileName+'.asc' // storage name
+  );   
 ```
 
 *result: container Factordata with an attribute for each factor. These factors are read from .asc storages. The name, domain and values unit, description, storagename and cdf for these attributes are determined by the for_each_ndvndacu function. The values units read from the data item: MetaData/Factors/ValuesUnit(fourth argument) need to be direct subitems of the Units(third argument) container.*
 
 ```
 3: 
-container RegionGrids := for_each_ind(
-       'nedvn'                                           // options
-      ,UniqueRegionRefs/Values                           // name
-      ,'JrcFactorData/'+URR/Values+'[domain/grid_rel]'   // expression
-      ,domain                                            // domain unit
-      ,Geography/Regions                                 // container with configuration of values units
-      ,UniqueRegionRefs/Values                           // values units
-  ); 
+container RegionGrids := for_each_ind(
+       'nedvn'                                           // options
+      ,UniqueRegionRefs/Values                           // name
+      ,'JrcFactorData/'+URR/Values+'[domain/grid_rel]'   // expression
+      ,domain                                            // domain unit
+      ,Geography/Regions                                 // container with configuration of values units
+      ,UniqueRegionRefs/Values                           // values units
+  ); 
 ```
 
 *result: container RegionGrids with an attribute for each UniqueRegionRefs. The name, expression, domain and values unit for these attributes are determined by the for_each_nedvn function. The values units read from the data item: UniqueRegionRefs/Values(fifth argument) need to be direct subitems of the Geography/Regions(fourth argument) container.*
 
 ```
 4:
-container RegionGrids := for_each_ind(
-      'ndvdatru'                                       // options
-     ,period/Name                                      // name
-     ,griddomain                                       // domain unit
-     ,nrpersons                                        // values unit
-     ,'urban population per cell'                      // description
-     ,'%SourceDataDir%/pop/' + period/name + '.tif'    // storage name (name of tiff files)
-     ,gdal.grid                                        // storage type
-     ,true                                             // StorageReadOnly status
-     , '%SourceDataDir%/meta/' + period/name + '.html' // url, name of html files
-   ); 
+container RegionGrids := for_each_ind(
+      'ndvdatru'                                       // options
+     ,period/Name                                      // name
+     ,griddomain                                       // domain unit
+     ,nrpersons                                        // values unit
+     ,'urban population per cell'                      // description
+     ,'%SourceDataDir%/pop/' + period/name + '.tif'    // storage name (name of tiff files)
+     ,gdal.grid                                        // storage type
+     ,true                                             // StorageReadOnly status
+     , '%SourceDataDir%/meta/' + period/name + '.html' // url, name of html files
+   ); 
 ```
 
 *result: container RegionGrids with an attribute for each period, read from a tif file per period. The StorageReadOnly property is set to True for each file. Furthermore descriptions and urls are configured for each subitem.*

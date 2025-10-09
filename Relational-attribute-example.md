@@ -7,16 +7,16 @@ Relational attributes can be made in different ways, two examples that occur oft
 ## example 1, relation based on (external) code attributes
 
 ```
-container administrative
+container administrative
 {
-   unit<uint32> neighborhood
-   :  StorageName = "%SourceDataDir%/CBS/2017/neighborhood"
-   ,  StorageType = "gdal.vect"
-  {
-     attribute<string>       municipality_code;
-     attribute<municipality> municipality_rel := rlookup(municipality_code, municipality/values);
-  }
-  unit<uint32> municipality := unique(neighborhood/municipality_code);
+   unit<uint32> neighborhood
+   :  StorageName = "%SourceDataDir%/CBS/2017/neighborhood"
+   ,  StorageType = "gdal.vect"
+  {
+     attribute<string>       municipality_code;
+     attribute<municipality> municipality_rel := rlookup(municipality_code, municipality/values);
+  }
+  unit<uint32> municipality := unique(neighborhood/municipality_code);
 }
 ```
 *Explanation:*
@@ -30,21 +30,21 @@ The resulting relation: **municipality_rel** attribute, configured with the [[rl
 ## example 2, relation based on geometry (point in polygon)
 
 ```
-container bag
+container bag
 {
-   unit<uint32> vbo
-   :  StorageName = "%SourceDataDir%/BAG/20170101/vbo.shp"
-   ,  StorageType = "gdal.vect"
-  {
-     attribute<point_rd>     geometry;
-     attribute<municipality> municipality_rel := point_in_polygon(geometry, municipality/geometry);
-  }
-  unit<uint32> municipality
-   :  StorageName = "%SourceDataDir%/CSB/2017/municipality.shp"
-   ,  StorageType = "gdal.vect"
-  {
-     attribute<point_rd> geometry (poly);
-  }
+   unit<uint32> vbo
+   :  StorageName = "%SourceDataDir%/BAG/20170101/vbo.shp"
+   ,  StorageType = "gdal.vect"
+  {
+     attribute<point_rd>     geometry;
+     attribute<municipality> municipality_rel := point_in_polygon(geometry, municipality/geometry);
+  }
+  unit<uint32> municipality
+   :  StorageName = "%SourceDataDir%/CSB/2017/municipality.shp"
+   ,  StorageType = "gdal.vect"
+  {
+     attribute<point_rd> geometry (poly);
+  }
 }
 ```
 

@@ -15,11 +15,11 @@ The data is read from an [[ESRI ShapeFile]] with [[gdal.vect]].
 
 ```
 unit<uint32> road
-:  StorageName = "%SourceDataDir%/OSM/road.shp"
+:  StorageName = "%SourceDataDir%/OSM/road.shp"
 ,  StorageType = "gdal.vect"
 {
    attribute<point_rd> geometry (arc);
-   attribute<string>   name;
+   attribute<string>   name;
 }
 ```
 

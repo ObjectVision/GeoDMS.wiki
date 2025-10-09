@@ -23,7 +23,7 @@ The values type of *arcs* and *points* must match.
 
 ## example
 ```
-attribute<float32> dist2road (location) := dist_info(road/geometry, location/geometry);
+attribute<float32> dist2road (location) := dist_info(road/geometry, location/geometry);
 ```
 
 | road/geometry                                         |

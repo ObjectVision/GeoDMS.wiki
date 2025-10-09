@@ -14,7 +14,7 @@ argmax_ifdefined(*a*, *b*, .. , *n*) is a variant of the [[argmax]] function res
 
 ## example
 ```
-attribute<uint32> argmax_ifdefinedABC (DomDomain) := argmax_ifdefined(A, B, C);
+attribute<uint32> argmax_ifdefinedABC (DomDomain) := argmax_ifdefined(A, B, C);
 ```
 
 |A(int32),<BR>sequencenr: 0|B(int32),<BR>sequencenr: 1|C(int32),<BR>sequencenr: 2|argmax_ifdefinedABC|

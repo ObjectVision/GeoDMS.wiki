@@ -17,7 +17,7 @@ log(*a*) results in [[null]] values for negative or zero values of [[data item]]
 ## example
 
 ```
-attribute<float32> lnA (ADomain) := log(A);
+attribute<float32> lnA (ADomain) := log(A);
 ```
 
 | A   | **lnA**  |

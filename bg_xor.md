@@ -19,7 +19,7 @@ bg_xor (*polygon_data_itemA*, *polygon_data_itemB*) results in a new multi [[pol
 ## example
 
 ```
-parameter<fpoint> Xor (poly) := bg_xor(Land/geometry, LandWithTexel/geometry);
+parameter<fpoint> Xor (poly) := bg_xor(Land/geometry, LandWithTexel/geometry);
 ```
 
 ## see also

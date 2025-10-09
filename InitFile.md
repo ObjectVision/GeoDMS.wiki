@@ -26,7 +26,7 @@ The folder of the *target_filename* to which the file is copied will be created,
 
 ## example
 ```
-parameter<string> InitFile := InitFile('c:/tmp/test.txt', 'd:/tmp/test.txt');
+parameter<string> InitFile := InitFile('c:/tmp/test.txt', 'd:/tmp/test.txt');
 ```
 
 *result: updating this item copies the source file c:/tmp/test.txt to the target file d:/tmp/test.txt if this targetfile does not yet exists.*

@@ -14,7 +14,7 @@ Download the desired GeoDMS version from
 [GeoDms Releases](https://github.com/ObjectVision/GeoDMS/releases) and execute the following
 command from the directory where you saved the setup program:
 
-`$ wine GeoDms14.3.2-Setup-x64.exe`
+`$ wine GeoDms14.3.2-Setup-x64.exe`
 
 **Note: the filename of the setup program will vary for different
 versions of GeoDMS**
@@ -42,7 +42,7 @@ GeoDmsRun.exe are running smoothly, should you test using GeoDmsGui.exe.
 Wine supports extensive debugging features. These can be activated using
 the following command-line syntax:
 
-`$ WINEDEBUG=+relay,+seh,+tid,+loaddll wine GeoDmsRun.exe [/LLogFileName] {ConfigFileName} {ItemNames} > {DebugLogFile} 2>&1`
+`$ WINEDEBUG=+relay,+seh,+tid,+loaddll wine GeoDmsRun.exe [/LLogFileName] {ConfigFileName} {ItemNames} > {DebugLogFile} 2>&1`
 
 Notes:
 

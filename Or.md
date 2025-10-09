@@ -21,8 +21,8 @@ The conditions need to match with regard to their [[domain unit]] or be [[void]]
 ## example
 
 ```
-1. attribute<bool> condA_or_condB (LDomain) := or(condA, condB);
-2. attribute<bool> condA_or_condB (LDomain) := condA && condB;
+1. attribute<bool> condA_or_condB (LDomain) := or(condA, condB);
+2. attribute<bool> condA_or_condB (LDomain) := condA && condB;
 ```
 
 | condA | condB |**condA_or_condB**|

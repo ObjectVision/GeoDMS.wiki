@@ -24,9 +24,9 @@ By configuring visualisation styles items as subitem of the values_unit of the i
 
 *Example:*
 ```
-unit<string> vrz_lbl: DialogType = "LabelText"`
+unit<string> vrz_lbl: DialogType = "LabelText"`
 {
-  parameter<float32> LabelSize := 8[fontsize], DialogType = "LabelSize";
+  parameter<float32> LabelSize := 8[fontsize], DialogType = "LabelSize";
 }
 ```
 
@@ -46,10 +46,10 @@ For each data_item or it's domain unit visualisation styles can be configured, o
 If a visualisation style is configured as subitem of a Geographic domain unit, the style will be applied for the all data items of the same domain unit. Example:
 
 ```
-attribute<point_rd> locatie := point(PresYCoord, PresXCoord, point_rd)
+attribute<point_rd> locatie := point(PresYCoord, PresXCoord, point_rd)
 {
-  parameter<uint32>  SymbolColor := rgb(255,0,0), DialogType = "SymbolColor"
-  parameter<float32> SymbolSize  := float32(8),   DialogType = "SymbolSize";
+  parameter<uint32>  SymbolColor := rgb(255,0,0), DialogType = "SymbolColor"
+  parameter<float32> SymbolSize  := float32(8),   DialogType = "SymbolSize";
 }
 ```
 

@@ -32,7 +32,7 @@ data items *polygon_data_itemA* and *polygon_data_itemB*
 
 ## example
 ```
-parameter<ipoint> geometry (poly) := bg_difference(square/geometry[0], union_polygon/geometry);
+parameter<ipoint> geometry (poly) := bg_difference(square/geometry[0], union_polygon/geometry);
 ```
 
 ## see also

@@ -2,15 +2,15 @@
 
 ## example
 ```
-unit<wpoint> aig
-: StorageName = "%sourcedatadir%/aigrid_test"
-, StorageType = "gdal.grid"
-, DialogData  = "Geography/WorldBaseUnit"
+unit<wpoint> aig
+: StorageName = "%sourcedatadir%/aigrid_test"
+, StorageType = "gdal.grid"
+, DialogData  = "Geography/WorldBaseUnit"
 {
-   unit<wpoint> World1kmGrid := TiledUnit(
-         point(uint16(1024), uint16(1024), aig)
-      );
-   attribute<uint8> ReadData (World1kmGrid);
+   unit<wpoint> World1kmGrid := TiledUnit(
+         point(uint16(1024), uint16(1024), aig)
+      );
+   attribute<uint8> ReadData (World1kmGrid);
 }
 ```
 

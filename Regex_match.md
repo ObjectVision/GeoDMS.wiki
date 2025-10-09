@@ -30,17 +30,17 @@ In the GeoDMS this argument is passed as a uint32 [[parameter]], see the [enumer
 ## example
 
 ````
-parameter<string> Text  := dquote('Corop') + ';' + dquote('CoropLabel');
-parameter<string> Quote :=  quote('Corop') + ';' +  quote('CoropLabel');
-parameter<string> Comma := dquote('Corop') + ',' + dquote('CoropLabel');
+parameter<string> Text  := dquote('Corop') + ';' + dquote('CoropLabel');
+parameter<string> Quote :=  quote('Corop') + ';' +  quote('CoropLabel');
+parameter<string> Comma := dquote('Corop') + ',' + dquote('CoropLabel');
 
-// the following regex_match functions check if the text parameters only
-// contain double quoted column names separated by semicolons
-// and no other characters
+// the following regex_match functions check if the text parameters only
+// contain double quoted column names separated by semicolons
+// and no other characters
 
-parameter<bool> T := regex_match(text,  '"[^"]*+"(;"[^"]*+")*+'); // result = True
-parameter<bool> Q := regex_match(quote, '"[^"]*+"(;"[^"]*+")*+'); // result = False (due to single quote)
-parameter<bool> C := regex_match(comma, '"[^"]*+"(;"[^"]*+")*+'); // result = False (due to comma)
+parameter<bool> T := regex_match(text,  '"[^"]*+"(;"[^"]*+")*+'); // result = True
+parameter<bool> Q := regex_match(quote, '"[^"]*+"(;"[^"]*+")*+'); // result = False (due to single quote)
+parameter<bool> C := regex_match(comma, '"[^"]*+"(;"[^"]*+")*+'); // result = False (due to comma)
 ````
 
 Example from the Land Use Scanner for reading TigrisXL output files. 

@@ -34,7 +34,7 @@ investments and natural succession processes.
 
 ## partners
 
-The EUClueScanner has been developed  in two projects, commissioned by:
+The EUClueScanner has been developed  in two projects, commissioned by:
 
 -   [DG Environment of the European
     Commission](https://ec.europa.eu/environment/index_en)

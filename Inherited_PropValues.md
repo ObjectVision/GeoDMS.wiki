@@ -76,16 +76,16 @@ unit<uint32> name_and_expr := Inherited_PropValues(PropValueSource, property/nam
 
 | expr                  |
 |-----------------------|
-|                       |
-|                       |
-|                       |
+|                       |
+|                       |
+|                       |
 | baseunit('b',float64) |
-|                       |
-|                       |
-|                       |
-|                       |
-|                       |
-|                       |
+|                       |
+|                       |
+|                       |
+|                       |
+|                       |
+|                       |
 
 *domain expr, nr of rows = 10*
 

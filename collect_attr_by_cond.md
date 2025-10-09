@@ -29,13 +29,13 @@ This is very useful when a [[select_with_attr_by_cond]] is used, and a sub-conta
 ```
 unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
 {
-   attribute<string> name
-   attribute<uint32> RegionCode;
+   attribute<string> name
+   attribute<uint32> RegionCode;
 }
 
-unit<uint32> ZHCities := select_with_attr_by_cond(City, City/RegionCode == 200);
+unit<uint32> ZHCities := select_with_attr_by_cond(City, City/RegionCode == 200);
 
-container attributes_ZHCities := collect_attr_by_cond(City, ZHCities, City/RegionCode == 200);
+container attributes_ZHCities := collect_attr_by_cond(City, ZHCities, City/RegionCode == 200);
 ```
 
 | City/RegionCode | City/Name |

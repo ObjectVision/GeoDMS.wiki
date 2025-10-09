@@ -17,7 +17,7 @@ ValuesUnit(*a*) results in a unit with a reference to the **[[values unit]]** of
 
 ## example
 ```
-unit<uint32> RefADomain := ValuesUnit(A);
+unit<uint32> RefADomain := ValuesUnit(A);
 ```
 
 ## see also

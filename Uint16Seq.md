@@ -26,10 +26,10 @@ The [[composition type|composition]] need to be configured to poly. The [[Sequen
 
 ## example
 ```
-parameter<string> param               := '{10: 41 9999 42 10 600 1 7 116 0 110}';
+parameter<string> param               := '{10: 41 9999 42 10 600 1 7 116 0 110}';
 parameter<uint16> param_uint16 (poly) := uint16Seq(source/param);
 ```
 
 | param_uint16                           |
 |----------------------------------------|
-| **{10: 41 9999 42 10 600 7 116 0 110}**|
+| **{10: 41 9999 42 10 600 7 116 0 110}**|

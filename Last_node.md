@@ -19,7 +19,7 @@ data item *arc_polygon_dataitem* with fpoint or dpoint [[value type]] and [[comp
 ## example
 
 ```
-attribute<fpoint> last_node (Road) := last_node(road/geometry);
+attribute<fpoint> last_node (Road) := last_node(road/geometry);
 ```
 
 | road/geometry                                         |**last_node**         |

@@ -28,7 +28,7 @@ We are aware of the following issues related to the following formats:
 
 ## GeoJSON
 
-- [found in 7.410; fixed in 7.411] writing multiple attributes results in error: *Committing Data (writing to storage) Failed, FailReason  gdal Error: error(1): Invalid index : -1*
+- [found in 7.410; fixed in 7.411] writing multiple attributes results in error: *Committing Data (writing to storage) Failed, FailReason  gdal Error: error(1): Invalid index : -1*
 
 ## Tiff
 

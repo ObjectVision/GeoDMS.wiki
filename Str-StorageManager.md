@@ -8,8 +8,8 @@ The values of a string data item can be read from and written to a (set of) ASCI
 Example:
 ```
 parameter<string> StringParam
-:  StorageName = "%projDir%/data/file01.txt"
-,  StorageType = "str";
+:  StorageName = "%projDir%/data/file01.txt"
+,  StorageType = "str";
 ```
 
 In this example the data for the parameter StringParam is read from the file file01.txt. Both [[StorageName]] and [[StorageType]] properties need to be configured for this parameter:
@@ -24,13 +24,13 @@ This StorageManager is also used in the [[TableChopper|TableChopper (read ascii 
 Example:
 
 ```
-unit<uint32> FileSet: nrofrows = 5
+unit<uint32> FileSet: nrofrows = 5
 {
-   attribut<string> StringAtt
-   :  StorageName = "%projDir%/data/StrFiles"
-   ,  StorageType = "strfiles";
-   attribute<string> FileName:
-      ['file01.kml','file02.kml','file03.kml','file04.kml','file05.kml'];
+   attribut<string> StringAtt
+   :  StorageName = "%projDir%/data/StrFiles"
+   ,  StorageType = "strfiles";
+   attribute<string> FileName:
+      ['file01.kml','file02.kml','file03.kml','file04.kml','file05.kml'];
 }
 ```
 

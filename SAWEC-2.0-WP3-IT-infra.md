@@ -429,8 +429,8 @@ De huidige GeoDMS strategie van eenmalig berekenen en tot laatste
 gebruik bewaren van data-values is niet optimaal voor eenvoudig te
 (re)genereren data-values, zoals in
 
-`attribute`<kW>` Aansluitwaarde(woning) := const(3[kW], woning);`
-`attribute`<kW>` NetCapaciteit (woning)):= Aansluitwaarde * GelijktijdigheidsFactor[woning_Categorie];`
+`attribute`<kW>` Aansluitwaarde(woning) := const(3[kW], woning);`
+`attribute`<kW>` NetCapaciteit (woning)):= Aansluitwaarde * GelijktijdigheidsFactor[woning_Categorie];`
 
 Ook is het wenselijk pipelining van data-flow per segment uit te gaan
 voeren teneinde niet alle data-value segmenten van tussenresultaten

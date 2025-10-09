@@ -33,11 +33,11 @@ data item or unit with Numeric, uint2, uint4, bool or string value type
 
 ## example
 ```
-1. parameter<float32> float32Numeric1 := float32(1);
-2. parameter<float32> float32Numeric1 := 1f;
+1. parameter<float32> float32Numeric1 := float32(1);
+2. parameter<float32> float32Numeric1 := 1f;
 
-3. attribute<float32> float32A (ADomain) := float32(A);    `
-4. attribute<float32> float32B (ADomain) := float32(B);
+3. attribute<float32> float32A (ADomain) := float32(A);    `
+4. attribute<float32> float32B (ADomain) := float32(B);
 ```
 
 | A(float32) | B(string)   | **float32A** | **float32B** |

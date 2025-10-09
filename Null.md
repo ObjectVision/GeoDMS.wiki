@@ -42,7 +42,7 @@ version 14.3.0
 ## example
 
 ```
-parameter<float32> param_null_f := null_f;
+parameter<float32> param_null_f := null_f;
 ```
 
-result: param_null_f = null
+result: param_null_f = null

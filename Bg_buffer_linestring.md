@@ -32,7 +32,7 @@ function.
 ## example
 
 ```
-attribute<fpoint> arc_buffer (poly, arcset) := bg_buffer_linestring(arcset/geometry, 10.0, 16b);
+attribute<fpoint> arc_buffer (poly, arcset) := bg_buffer_linestring(arcset/geometry, 10.0, 16b);
 ```
 
 more examples of buffer functions can be found here: [[Buffer processing|Buffer processing example]]

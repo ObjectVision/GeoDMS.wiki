@@ -7,34 +7,34 @@ If you need to transform zonal data for a small or medium raster to [[polygon|po
 For larger rasters, and if you need to simplify a covering layer of polygon, while maintaining topologic relations and connectedness, which might be lost if you would call [[bg_simplify_multi_polygon]] directly, see also: https://geodms.nl/docs/poly-to-grid-to-(simplified)-polygon.html
 
 ```
-parameter<meter> gridsize := 100[meter];
+parameter<meter> gridsize := 100[meter];
 
-unit<spoint> griddomain
-: StorageName = "%SourceDataDir%/src_grid.tif"
-, StorageType = "gdal.grid"
-, DialogData  = "Geografie/rdc"
+unit<spoint> griddomain
+: StorageName = "%SourceDataDir%/src_grid.tif"
+, StorageType = "gdal.grid"
+, DialogData  = "Geografie/rdc"
 {
-  attribute<float32> GridData;
+  attribute<float32> GridData;
 }
 
-unit<uint32> polydomain := select_with_org_rel(IsDefined(griddomain/GridData))
+unit<uint32> polydomain := select_with_org_rel(IsDefined(griddomain/GridData))
 {
-   attribute<rdc> point_rdc       := org_rel[rdc];
-   attribute<rdc> geometry (poly) := points2sequence(pointset/point, pointset/sequence, pointset/ordinal);
+   attribute<rdc> point_rdc       := org_rel[rdc];
+   attribute<rdc> geometry (poly) := points2sequence(pointset/point, pointset/sequence, pointset/ordinal);
 
-   unit<uint32> pointset := union_unit(.,.,.,.,.)
-   {
-       attribute<rdc>    point    := union_data(.
-          , point_rdc                                         // left top 
-          , point_rdc + point(gridsize, 0[meter], rdc)        // right top 
-          , point_rdc + point(gridsize, -gridsize, rdc)       // right bottom 
-          , point_rdc + point(0[meter], -gridsize, rdc)       // left bottom 
-          , point_rdc                                         // left top 
-       );
-       attribute<..>     sequence := union_data(., id(..), id(..), id(..), id(..), id(..))[uint32];
-       attribute<uint32> ordinal  := 
-          union_data(., const(0,..), const(1,..), const(2,..), const(3,..), const(4,..));
-    }
+   unit<uint32> pointset := union_unit(.,.,.,.,.)
+   {
+       attribute<rdc>    point    := union_data(.
+          , point_rdc                                         // left top 
+          , point_rdc + point(gridsize, 0[meter], rdc)        // right top 
+          , point_rdc + point(gridsize, -gridsize, rdc)       // right bottom 
+          , point_rdc + point(0[meter], -gridsize, rdc)       // left bottom 
+          , point_rdc                                         // left top 
+       );
+       attribute<..>     sequence := union_data(., id(..), id(..), id(..), id(..), id(..))[uint32];
+       attribute<uint32> ordinal  := 
+          union_data(., const(0,..), const(1,..), const(2,..), const(3,..), const(4,..));
+    }
 }
 ```
 

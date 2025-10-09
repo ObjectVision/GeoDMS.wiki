@@ -8,15 +8,15 @@ The default classification can be overruled for a data item, by configuring the 
 
 ## example
 ```
-unit<uint32> meter := BaseUnit(Meter,float32), cdf  = "m_dist/ClassBreaks";
+unit<uint32> meter := BaseUnit(Meter,float32), cdf  = "m_dist/ClassBreaks";
 
-unit<uint8> m_dist: nrofrows = 3
+unit<uint8> m_dist: nrofrows = 3
 {
-   attribute<meter> ClassBreaks: DialogType = "Classification",
-      [   0, 1000, 2500];
-   attribute<uint32> BrushColor:  DialogType = "BrushColor",
-      [rgb(  0,192,  0),rgb( 51,205,  0),rgb(102,217,  0)];
-   attribute<string> Label: DialogType = "LabelText",
-      ['0 .. 1 km','1 .. 2 km',,'>=2.5 km'];
+   attribute<meter> ClassBreaks: DialogType = "Classification",
+      [   0, 1000, 2500];
+   attribute<uint32> BrushColor:  DialogType = "BrushColor",
+      [rgb(  0,192,  0),rgb( 51,205,  0),rgb(102,217,  0)];
+   attribute<string> Label: DialogType = "LabelText",
+      ['0 .. 1 km','1 .. 2 km',,'>=2.5 km'];
 }
 ```

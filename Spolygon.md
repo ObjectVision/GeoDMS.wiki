@@ -15,7 +15,7 @@ spolygon(*a*) converts the coordinates of a point [[item|tree item]] *a* with a 
 ## example
 
 ```
-attribute<spoint> spolygonA (SDomain, polygon) := spolygon(A);
+attribute<spoint> spolygonA (SDomain, polygon) := spolygon(A);
 ```
 
 | A(*fpolygon*)                                |  **spolygonA**                       |

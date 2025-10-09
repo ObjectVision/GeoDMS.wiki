@@ -21,8 +21,8 @@ Use the [[reverse]] function on a sorted string to sort in descending order (see
 ## example
 
 ```
-1. attribute<string> sortA_asc  (ADomain) := sort_str(A);
-2. attribute<string> sortA_desc (ADomain) := reverse(sortA_asc);
+1. attribute<string> sortA_asc  (ADomain) := sort_str(A);
+2. attribute<string> sortA_desc (ADomain) := reverse(sortA_asc);
 ```
 
 | A                  | **sortA_asc**          | **srtA_desc**          |

@@ -7,6 +7,6 @@ Cleaning a [[polygon]] [[geometry]] has two purposes:
 Cleaning a polygon geometry can be configured with the [[partitioned_union_polygon (dissolve by attribute)]] function, see example:
 
 ```
-attribute<LatLong_mdegrees> Geometry_mdegrees_clean (polygon, domain) := 
-   partitioned_union_polygon(Geometry_mdegrees, id(domain));
+attribute<LatLong_mdegrees> Geometry_mdegrees_clean (polygon, domain) := 
+   partitioned_union_polygon(Geometry_mdegrees, id(domain));
 ```

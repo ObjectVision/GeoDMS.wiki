@@ -22,7 +22,7 @@ data item *geometry* and with Point value type
 ## example
 
 ```
-attribute<dpoint> district_LatLongEd50 (DDomain, polygon) := RD2LatLongEd50(district_rd, dpoint);
+attribute<dpoint> district_LatLongEd50 (DDomain, polygon) := RD2LatLongEd50(district_rd, dpoint);
 ```
 
 | district_rd             | **district_LatLongEd50**            |

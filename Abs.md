@@ -15,7 +15,7 @@ Data item with int8, int16, int32, float32 or float64 [[value type]]
 
 ## example
 
-```1. attribute<float32> absA (ADomain) := abs(A);```
+```1. attribute<float32> absA (ADomain) := abs(A);```
 
 | A   |**absA** |
 |----:|--------:|

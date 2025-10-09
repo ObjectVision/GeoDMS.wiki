@@ -14,16 +14,16 @@ Since 6.045 (read) and 7.408 (write) we use the [[GDAL]] library to read data fr
 The following example show the configuration of the [[dbf]] StorageManager for reading data form a _region.dbf_ file.  
 
 ```
-unit<uint32> Table
-:   StorageName     = "%SourceDataDir%/CBS/region.dbf"
-,   StorageType     = "dbf"
-,   Source          = "dbf example source"
-,   StorageReadOnly = "True"
-,   SyncMode        = "None"
-,   SqlString       = "SELECT * FROM TestTable ORDER BY ID"
+unit<uint32> Table
+:   StorageName     = "%SourceDataDir%/CBS/region.dbf"
+,   StorageType     = "dbf"
+,   Source          = "dbf example source"
+,   StorageReadOnly = "True"
+,   SyncMode        = "None"
+,   SqlString       = "SELECT * FROM TestTable ORDER BY ID"
 {
-     attribute<int32> att;
-     attribute<int32> att2 := att * att, DisableStorage = "True";          `
+     attribute<int32> att;
+     attribute<int32> att2 := att * att, DisableStorage = "True";          `
 }
 ```
 

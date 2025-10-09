@@ -47,5 +47,5 @@ unit<uint32> result := select(CartesianProduct/IsIntersecting)
 ## example
 
 ```
-unit<uint32> intersect := bg_overlay_polygon(Building/geometry, District/geometry);
+unit<uint32> intersect := bg_overlay_polygon(Building/geometry, District/geometry);
 ```

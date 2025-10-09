@@ -21,7 +21,7 @@ wpoint(*a*) converts the coordinates of a point [[item|tree item]] *a* to the **
 
 ## example
 ```
-attribute<wpoint> wpointA (ADomain) := wpoint(A);
+attribute<wpoint> wpointA (ADomain) := wpoint(A);
 ```
 
 | A(*fpoint*)        |**wpointA**  | 

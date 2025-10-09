@@ -27,7 +27,7 @@ The [[value type]] of the resulting attribute is the the value type of *left_att
 ## example
 
 ```
-attribute<float32> product (GridDomain) := matr_mul(left, right, GridDomain);
+attribute<float32> product (GridDomain) := matr_mul(left, right, GridDomain);
 ```
 
 

@@ -25,5 +25,5 @@ complement is a bitwise operation.
 ## example
 
 ```
-attribute<uint8> complementA (ADomain) := complement(A);
+attribute<uint8> complementA (ADomain) := complement(A);
 ```

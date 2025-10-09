@@ -14,13 +14,13 @@ The [[feature attribute]] of point [[vector data]] always refers to **one** coor
 Vector point data is often read from a [[ESRI Shapefile]] or [[Geopackage]]. X and Y [[attributes|attribute]] can also easily be read as numeric attributes from a [[data source]] and combined with a [[point function]] to a [[feature attribute]], as in the next example.
 
 ```
-unit<uint32> residence
-:  StorageName = "=System/DbName"
-,  SqlString   = "SELECT * FROM Residences ORDER BY id"
+unit<uint32> residence
+:  StorageName = "=System/DbName"
+,  SqlString   = "SELECT * FROM Residences ORDER BY id"
 {
-   attribute<coord_rd> x;
-   attribute<coord_rd> y;
-   attribute<point_rd> geometry := point(x, y, point_rd);
+   attribute<coord_rd> x;
+   attribute<coord_rd> y;
+   attribute<point_rd> geometry := point(x, y, point_rd);
 }
 ```
 

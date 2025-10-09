@@ -29,7 +29,7 @@ The from_utf function can be used in string comparisons, for instance to compare
 ## example
 
 ```
-attribute<string> from_utf (TextDomain) := from_utf(a);
+attribute<string> from_utf (TextDomain) := from_utf(a);
 ```
 
 |a|	b|	c|	d|	e|	f|	g| **from_utf**|

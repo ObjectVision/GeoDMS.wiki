@@ -29,10 +29,10 @@ Configuration files can also contain (small parts) of primary data.
 For small data items like case [[parameters|parameter]] or class boundaries/labels in classifications it is common to store these values in configuration files, see example:
 
 ```
-<uint32> ClassUnit : nrofrows = 4 
+<uint32> ClassUnit : nrofrows = 4 
 {
-   attribute<meter>  ClassBreaks : DialogType = "Classification", [0,200,400,800];
-   attribute<string> Label       : DialogType = "LabelText",      ['0 - 200','200 - 400','400 - 800','> 800'];
+   attribute<meter>  ClassBreaks : DialogType = "Classification", [0,200,400,800];
+   attribute<string> Label       : DialogType = "LabelText",      ['0 - 200','200 - 400','400 - 800','> 800'];
 }
 ```
 
@@ -45,9 +45,9 @@ Primary data for [[data items|data item]] is configured between square brackets 
 To configure two dimensional data items (coodinates), use the following syntax
 
 ```
-unit<uint32> PointSet : nrofrows = 4 
+unit<uint32> PointSet : nrofrows = 4 
 {
-   attribute<fpoint> geometry : 
+   attribute<fpoint> geometry : 
    [
       {0,0},{1,1},{2,2},{3,3}
    ];
@@ -59,26 +59,26 @@ unit<uint32> PointSet : nrofrows = 4 
 Configuring attribute values as in the earlier example is not so user-friendly for tabular data with multiple attributes. With the following configuration example, primary data can be stored in a configuration file and be edited as a table:
 
 ```
-unit<uint32> supermarket: NrOfRows = 3
+unit<uint32> supermarket: NrOfRows = 3
 {
-    parameter<uint32> nrAttr := 5;
-    unit<uint32> elem := range(uint32, 0, nrAttr *#supermarkt) // domain of all cells in a table`
-    {
-        attribute<string> values: [
-        // 'name'      ,'street'           ,'housenr' ,'zipcode'  ,'place'
-           'Plusmarkt' ,'Amerikaplein'     , '2'      ,'6269DA'   ,'Margraten',
-          ,'Lidl'      ,'Wilhelminastraat' ,'63'      ,'6245AV'   ,'Eijsden',
-          ,'Spar'      ,'Dalestraat'       ,'23'      ,'6262NP'   ,'Banholt'
-        ];
-    }
-    attribute<.> id := id(.);
+    parameter<uint32> nrAttr := 5;
+    unit<uint32> elem := range(uint32, 0, nrAttr *#supermarkt) // domain of all cells in a table`
+    {
+        attribute<string> values: [
+        // 'name'      ,'street'           ,'housenr' ,'zipcode'  ,'place'
+           'Plusmarkt' ,'Amerikaplein'     , '2'      ,'6269DA'   ,'Margraten',
+          ,'Lidl'      ,'Wilhelminastraat' ,'63'      ,'6245AV'   ,'Eijsden',
+          ,'Spar'      ,'Dalestraat'       ,'23'      ,'6262NP'   ,'Banholt'
+        ];
+    }
+    attribute<.> id := id(.);
 
-    attribute<string> name    := elem/values[value(id * nrAttr + 0, elem)];
-    attribute<string> street  := elem/values[value(id * nrAttr + 1, elem)];
-    attribute<uint32> housenr := uint32(elem/values[value(id * nrAttr + 2, elem)]);
-    attribute<string> zipcode := elem/values[value(id * nrAttr + 3, elem)];
-    attribute<string> place   := elem/values[value(id * nrAttr + 4, elem)];
-   }
+    attribute<string> name    := elem/values[value(id * nrAttr + 0, elem)];
+    attribute<string> street  := elem/values[value(id * nrAttr + 1, elem)];
+    attribute<uint32> housenr := uint32(elem/values[value(id * nrAttr + 2, elem)]);
+    attribute<string> zipcode := elem/values[value(id * nrAttr + 3, elem)];
+    attribute<string> place   := elem/values[value(id * nrAttr + 4, elem)];
+   }
 }
 ```
 

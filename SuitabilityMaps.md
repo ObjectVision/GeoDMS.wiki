@@ -21,49 +21,49 @@ The names of the SuitabilityMap attributes need to match with the values of the 
 ## example
 
 ````
-container source
+container source
 {
-   container Suitability
-   {
-     attribute<EurM2> Living (GridDomain): 
-       [
-        1 , 2,  5,  4,  3, 1,
-        2,  5,  8,  9,  7, 3,
-        4, 10, 12, 13, 12, 6,
-        5, 11, 13, 14, 12, 6,
-        4,  9,  9,  5,  3, 2,
-        2,  2,  4,  3,  1, 1
-       ];
-       attribute<EurM2> Working (GridDomain):
-       [
-        1, 1, 2,  3,  4,  6,
-        2, 3, 4,  6,  8,  9,
-        2, 4, 9, 11, 12, 10,
-        1, 3, 5,  9, 10,  6,
-        2, 4, 5,  5,  3,  2,
-        1, 1, 2,  1,  1,  1
-       ];
-       attribute<EurM2> Nature (GridDomain):
-       [
-        3, 3, 3, 2, 2, 2,
-        3, 3, 2, 2, 2, 2,
-        3, 2, 1, 1, 1, 1,
-        3, 2, 1, 1 ,1, 2,
-        3, 3, 2, 1, 2, 2,
-        3, 3, 3, 3, 3, 3
-       ];
-    }
+   container Suitability
+   {
+     attribute<EurM2> Living (GridDomain): 
+       [
+        1 , 2,  5,  4,  3, 1,
+        2,  5,  8,  9,  7, 3,
+        4, 10, 12, 13, 12, 6,
+        5, 11, 13, 14, 12, 6,
+        4,  9,  9,  5,  3, 2,
+        2,  2,  4,  3,  1, 1
+       ];
+       attribute<EurM2> Working (GridDomain):
+       [
+        1, 1, 2,  3,  4,  6,
+        2, 3, 4,  6,  8,  9,
+        2, 4, 9, 11, 12, 10,
+        1, 3, 5,  9, 10,  6,
+        2, 4, 5,  5,  3,  2,
+        1, 1, 2,  1,  1,  1
+       ];
+       attribute<EurM2> Nature (GridDomain):
+       [
+        3, 3, 3, 2, 2, 2,
+        3, 3, 2, 2, 2, 2,
+        3, 2, 1, 1, 1, 1,
+        3, 2, 1, 1 ,1, 2,
+        3, 3, 2, 1, 2, 2,
+        3, 3, 3, 3, 3, 3
+       ];
+    }
 }
 
-container Compacted
+container Compacted
 {
-   unit<uint32> ADomain := select_with_org_rel(FreeLand = True), label = "allocation domain";
+   unit<uint32> ADomain := select_with_org_rel(FreeLand = True), label = "allocation domain";
 
-   unit<uint32> SuitabilityMaps := Adomain
-   {
-      attribute<EurM2> Living  := Suitability/Living[ADomain/org_rel];
-      attribute<EurM2> Working := Suitability/Working[ADomain/org_rel];
-      attribute<EurM2> Nature  := Suitability/Nature[ADomain/org_rel];
-    }
+   unit<uint32> SuitabilityMaps := Adomain
+   {
+      attribute<EurM2> Living  := Suitability/Living[ADomain/org_rel];
+      attribute<EurM2> Working := Suitability/Working[ADomain/org_rel];
+      attribute<EurM2> Nature  := Suitability/Nature[ADomain/org_rel];
+    }
 }
 ````

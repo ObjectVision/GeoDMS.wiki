@@ -18,13 +18,13 @@ The (GeoTiff) file contains the data of a tile of the [AHN](https://www.ahn.nl),
 
 #### example
 ```
-unit<spoint> AHNTile
-:   StorageName = "%SourceDataDir%/AHN/26az2.tif" 
-,   StorageType = "gdal.grid" 
-,   DialogData  = "Geografie/rdc" 
-{    
-   attribute<float32> GridData;    
-   attribute<float32> ReadData (subdomain); 
+unit<spoint> AHNTile
+:   StorageName = "%SourceDataDir%/AHN/26az2.tif" 
+,   StorageType = "gdal.grid" 
+,   DialogData  = "Geografie/rdc" 
+{    
+   attribute<float32> GridData;    
+   attribute<float32> ReadData (subdomain); 
 }
 ```
 
@@ -53,12 +53,12 @@ The following example shows how to read a (Geo)Tiff file with the tiff [[Storage
 The (GeoTiff) file is one tile of the [AHN](https://www.ahn.nl), in this case: 26az2.tiff.
 
 ```
-unit<spoint> AHNTile
-:   StorageName = "%SourceDataDir%/AHN/26az2.tif" 
-,   DialogData  = "Geografie/rdc" 
+unit<spoint> AHNTile
+:   StorageName = "%SourceDataDir%/AHN/26az2.tif" 
+,   DialogData  = "Geografie/rdc" 
 {
-   attribute<float32> GridData;
-   attribute<float32> ReadData (subdomain); 
+   attribute<float32> GridData;
+   attribute<float32> ReadData (subdomain); 
 }
 ```
 
@@ -75,11 +75,11 @@ The essence of a TrueColor Tiff is that the GridData contains a color value (rgb
 #### example:
 
 ```
-unit<spoint> referentie_tiff
-:  StorageName = "%projDir%/data/tif/kaart.tif"
-,  DialogData  = "Geography/point_rd"
+unit<spoint> referentie_tiff
+:  StorageName = "%projDir%/data/tif/kaart.tif"
+,  DialogData  = "Geography/point_rd"
 {
-   attribute<uint32> GridData: DialogType ="BrushColor";
+   attribute<uint32> GridData: DialogType ="BrushColor";
 }
 ```
 
@@ -94,16 +94,16 @@ Palette based can at the moment only be read with the tiff StorageManager.
 #### example:
 
 ```
-unit<uint4> colorindex;
+unit<uint4> colorindex;
 {
-   attribute<uint32> palette := Grid/PaletteData,  DialogType = "BrushColor";
+   attribute<uint32> palette := Grid/PaletteData,  DialogType = "BrushColor";
 }
-unit<spoint> referentie_tiff
-:   StorageName = "%projdir%/data/tiff_pa.tif"
-,   DialogData  = "Geography/point_rd"                    
+unit<spoint> referentie_tiff
+:   StorageName = "%projdir%/data/tiff_pa.tif"
+,   DialogData  = "Geography/point_rd"                    
 {
-   attribute<colorindex>  GridData;
-   attribute<units/color> PaletteData (colorindex);
+   attribute<colorindex>  GridData;
+   attribute<units/color> PaletteData (colorindex);
 }
 ```
 
@@ -152,11 +152,11 @@ The following example shows how to write a (Geo)Tiff file with [[gdalwrite.grid]
 
 #### example
 ```
-unit<spoint> Export_AHNTile := AHNTile
-: StorageName = "%LocalDataProjDir%/AHN/26az2.tif" 
-, StorageType = "gdalwrite.grid"
+unit<spoint> Export_AHNTile := AHNTile
+: StorageName = "%LocalDataProjDir%/AHN/26az2.tif" 
+, StorageType = "gdalwrite.grid"
 {
-   attribute<float32> GridData := AHNTile/Export_AHNTile;
+   attribute<float32> GridData := AHNTile/Export_AHNTile;
 }
 ```
 
@@ -172,10 +172,10 @@ The following example shows how to write a (Geo)Tiff file with the tiff.
 
 #### example 
 ```
-unit<spoint> AHNTile
-: StorageName = "%LocalDataProjDir%/AHN/26az2.tif" 
+unit<spoint> AHNTile
+: StorageName = "%LocalDataProjDir%/AHN/26az2.tif" 
 {
-   attribute<float32> GridData:= AHNTile/Export_AHNTile;
+   attribute<float32> GridData:= AHNTile/Export_AHNTile;
 }
 ```
 

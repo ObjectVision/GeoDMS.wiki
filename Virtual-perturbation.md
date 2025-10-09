@@ -7,10 +7,10 @@ facet (j,k) is equal
 
 or formally:
 
-` (R1):`
-` (S_ij + C_j ) - (S_ik + C_k) <> (S_lj + C_j ) - (S_lk + C_k) unless i==l OR j==k which is equivalent to`
-` (S_ij - S_ik) + (C_j  - C_k) <> (S_lj - S_lk) + ( C_j - C_k) unless i==l OR j==k which is equivalent to`
-` (S_ij - S_ik)                <> (S_lj - S_lk) unless i==l OR j==k.`
+` (R1):`
+` (S_ij + C_j ) - (S_ik + C_k) <> (S_lj + C_j ) - (S_lk + C_k) unless i==l OR j==k which is equivalent to`
+` (S_ij - S_ik) + (C_j  - C_k) <> (S_lj - S_lk) + ( C_j - C_k) unless i==l OR j==k which is equivalent to`
+` (S_ij - S_ik)                <> (S_lj - S_lk) unless i==l OR j==k.`
 
 This is achieved by applying symbolic pertubations to the cost values
 and require some administration which points are compared.
@@ -39,8 +39,8 @@ of the used operators:
 
 thus:
 
-` C_j.first  := C_k.first    - heap(j,k).top.first // reduce coordinate-j of the splitter to enable the reallocation of one unit from j to k`
-` C_j.second := C_k.second   - i*(j-k)             // update the epsilon component of the shadow price`
+` C_j.first  := C_k.first    - heap(j,k).top.first // reduce coordinate-j of the splitter to enable the reallocation of one unit from j to k`
+` C_j.second := C_k.second   - i*(j-k)             // update the epsilon component of the shadow price`
 
 Note that the C_j on this page is also known as lambda_j.
 

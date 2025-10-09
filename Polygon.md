@@ -25,20 +25,20 @@ The polygon example a describes a data structure where each element in a domain 
 ```
 container administrative
 {
-   unit<uint8> province
-   :  NrofRows   = 13
-   ,  DialogData = "ProvinceShapes/prvnr"
-   ,  DialogType = "Map"
-   {
-      attribute<string> label: 
+   unit<uint8> province
+   :  NrofRows   = 13
+   ,  DialogData = "ProvinceShapes/prvnr"
+   ,  DialogType = "Map"
+   {
+      attribute<string> label: 
          ['Abroad','Groningen','Friesland','Drenthe','Overijssel','Gelderland','Utrecht',
           'Noord-Holland','Zuid-Holland','Zeeland','Noord-Brabant','Limburg','Flevoland'];`
-   }
-   unit<uint32> ProvinceShape: StorageName = "%projDir%/data/Geography/prv.dbf"
-   {
-      attribute<point_rd> geometry (polygon) : StorageName = "%projDir%/data/Geography/prv.shp";
-      attribute<province> prvnr;
-   }
+   }
+   unit<uint32> ProvinceShape: StorageName = "%projDir%/data/Geography/prv.dbf"
+   {
+      attribute<point_rd> geometry (polygon) : StorageName = "%projDir%/data/Geography/prv.shp";
+      attribute<province> prvnr;
+   }
 }
 ```
 

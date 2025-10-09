@@ -7,17 +7,17 @@ Example:
 
 ```
 container PostGreSQL
- :  StorageName = "PG:host='localhost' port='5432' user='dms' password='dms' dbname='geo'"
- ,  StorageType = "gdal.vect"
- {
-    container administrative
-    {
-        unit<uint32> municipality: SqlString = "SELECT geom, name FROM cbs.munic ORDER BY code"
-        {
-            attribute<point_rd> geom (polygon);
-            attribute<string>   name;
-        }        
-    }
+ :  StorageName = "PG:host='localhost' port='5432' user='dms' password='dms' dbname='geo'"
+ ,  StorageType = "gdal.vect"
+ {
+    container administrative
+    {
+        unit<uint32> municipality: SqlString = "SELECT geom, name FROM cbs.munic ORDER BY code"
+        {
+            attribute<point_rd> geom (polygon);
+            attribute<string>   name;
+        }        
+    }
 }
 ```
 

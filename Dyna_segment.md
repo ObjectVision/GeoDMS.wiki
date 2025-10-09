@@ -41,7 +41,7 @@ The domain unit and [[values unit]] of the *startpoint* and *endpoint* [[argumen
 ## example
 
 ```
-unit<uint32> CalcSegment := dyna_segment(startpoint, endpoint, 5f);
+unit<uint32> CalcSegment := dyna_segment(startpoint, endpoint, 5f);
 ```
 
 | startpoint      | endpoint        |

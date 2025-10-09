@@ -38,8 +38,8 @@ where P is a GeoDms point type with signed integer coordinates, i.e. 16, 32, or 
 ## example
 
 ```
-parameter<fpoint> geometry (polygon) := bg_union_polygon(district/geometry);
-attribute<fpoint> geometry (polygon, region) := bg_union_polygon(district/geometry, district/region_rel);
+parameter<fpoint> geometry (polygon) := bg_union_polygon(district/geometry);
+attribute<fpoint> geometry (polygon, region) := bg_union_polygon(district/geometry, district/region_rel);
 ```
 
 ## see also

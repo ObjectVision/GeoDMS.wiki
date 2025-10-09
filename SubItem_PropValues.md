@@ -63,11 +63,11 @@ unit<uint32> name_and_expr := SubItem_PropValues(PropValueSource, property/name)
 
 | expr                  |
 |-----------------------|
-|                       |
-|                       |
-|                       |
+|                       |
+|                       |
+|                       |
 | baseunit('b',float64) |
-|                       |
+|                       |
 
 *domain expr, nr of rows = 5*
 

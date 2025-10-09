@@ -2,7 +2,7 @@ _Relational model versus Semantic arrays [[DML]]_
 
 The basic *Select ... From ...* statement is used to select one or more attributes from a table. Assume the following SQL Statement:
 
-**Select** Street, Number, Zipcode, Town **From** Appartment
+**Select** Street, Number, Zipcode, Town **From** Appartment
 
 This statement can be applied on our relation model, resulting in the following data:
 
@@ -13,25 +13,25 @@ For such a SQL statement, in the GeoDMS no new [[domain unit]] needs to be confi
 *example 1:*
 
 ```
-container result
+container result
 {
-   attribute<string> Street  (src/Appartment) := src/Appartment/Street;
-   attribute<uint32> Number  (src/Appartment) := src/Appartment/Number;
-   attribute<string> ZipCode (src/Appartment) := src/Appartment/ZipCode;
-   attribute<string> Town    (src/Appartment) := src/Appartment/Town;
+   attribute<string> Street  (src/Appartment) := src/Appartment/Street;
+   attribute<uint32> Number  (src/Appartment) := src/Appartment/Number;
+   attribute<string> ZipCode (src/Appartment) := src/Appartment/ZipCode;
+   attribute<string> Town    (src/Appartment) := src/Appartment/Town;
 }
 ```
 
 *example 2:*
 
 ```
-unit<uint32> resultdomain := src/Appartment
+unit<uint32> resultdomain := src/Appartment
 {
-   attribute<string> Street  := src/Appartment/Street;
-   attribute<uint32> Number  := src/Appartment/Number;
-   attribute<string> ZipCode := src/Appartment/ZipCode;
-   attribute<string> Town    := src/Appartment/Town;
- }
+   attribute<string> Street  := src/Appartment/Street;
+   attribute<uint32> Number  := src/Appartment/Number;
+   attribute<string> ZipCode := src/Appartment/ZipCode;
+   attribute<string> Town    := src/Appartment/Town;
+ }
 ```
 
 In the first example a result container is configured. The [[subitems|subitem]] are the fields to be selected. As the resulting items are identical to the source items, the simple equal to (=) operator is used in the [[expressions|expression]]. The domain units of the resulting items are not their parent items, therefore they need to be configured explicitly.

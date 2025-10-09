@@ -14,7 +14,7 @@ Use the SymbolIndex [[parameter]] to configure a character from this set, see th
 ### example character in font
 
 ```
-parameter<int16> SymbolIndex := 35s, DialogType = "SymbolIndex"; // results in character 35, a house symbol.
+parameter<int16> SymbolIndex := 35s, DialogType = "SymbolIndex"; // results in character 35, a house symbol.
 ```
 
 ## other fonts

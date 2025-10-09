@@ -5,9 +5,9 @@ A case or [[template]] instantion is defined as using a template in an expressio
 *Example:*
 
 ```
-container Cases
+container Cases
 {
-    container FarestDistSuper_PT := CombineDistWithANDcond(DistSupermarket/dist, DistPublicTransport/dist);
+    container FarestDistSuper_PT := CombineDistWithANDcond(DistSupermarket/dist, DistPublicTransport/dist);
 }
 ```
 

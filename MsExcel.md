@@ -3,15 +3,15 @@
 Example:
 ```
 unit<uint32> Range
-:   StorageName = "DRIVER={Microsoft Excel Driver (*.xls)};DBQ=%projDir%/data/Sheet.xls"
-,   StorageType = "ODBC"
-,   SqlString   = "SELECT * FROM ImportSection ORDER BY ID"
-,   SyncMode    = "All"
+:   StorageName = "DRIVER={Microsoft Excel Driver (*.xls)};DBQ=%projDir%/data/Sheet.xls"
+,   StorageType = "ODBC"
+,   SqlString   = "SELECT * FROM ImportSection ORDER BY ID"
+,   SyncMode    = "All"
 {
-      attribute<int32>   IntegerAtt;
-      attribute<float32> FloatAtt;
-      attribute<bool>    BoolAtt;
-      attribute<string>  StringAtt;
+      attribute<int32>   IntegerAtt;
+      attribute<float32> FloatAtt;
+      attribute<bool>    BoolAtt;
+      attribute<string>  StringAtt;
 }
 ```
 

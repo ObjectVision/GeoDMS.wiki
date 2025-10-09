@@ -25,12 +25,12 @@ ad 2: collect_by_cond(*selection unit*: S, *values-attribute*: D -> V) is define
 ```
 unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StorageReadOnly = "True"
 {
-   attribute<string> name;
-   attribute<uint32> RegionCode;
+   attribute<string> name;
+   attribute<uint32> RegionCode;
 }
-unit<uint32> ZHCities := select_with_attr_by_cond(City, City/RegionCode == 200);
+unit<uint32> ZHCities := select_with_attr_by_cond(City, City/RegionCode == 200);
 
-attribute<string> name (ZHCities) := collect_by_cond(ZHCities, City/RegionCode == 200, City/name);
+attribute<string> name (ZHCities) := collect_by_cond(ZHCities, City/RegionCode == 200, City/name);
 ```
 
 | City/RegionCode | City/Name |

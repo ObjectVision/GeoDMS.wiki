@@ -29,17 +29,17 @@ The [[domain units|domain unit]] of attributes *F1* and *F2* must match.
 
 ## example
 ```
-attribute<meter>       dist           (nodeset) := dijkstra(dist, F1, F2, nr_DestNode);
-attribute<destination> servicearea_ns (nodeset) := 
-   rlookup(
-      service_area(
-          F1 
-         ,F2
-         ,dist/TraceBack
-       )
-       , nr_DestNode
-   ); 
-attribute<destination> servicearea (origin) := servicearea_ns[nr_OrgNode];
+attribute<meter>       dist           (nodeset) := dijkstra(dist, F1, F2, nr_DestNode);
+attribute<destination> servicearea_ns (nodeset) := 
+   rlookup(
+      service_area(
+          F1 
+         ,F2
+         ,dist/TraceBack
+       )
+       , nr_DestNode
+   ); 
+attribute<destination> servicearea (origin) := servicearea_ns[nr_OrgNode];
 ```
 
 | F1  | F2  |

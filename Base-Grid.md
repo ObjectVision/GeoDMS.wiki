@@ -6,19 +6,19 @@ one-dimensional subset domain (usually a uint32 [[domain unit]]). This basegrid 
 
 ## *example*
 ```
-attribute<bool> IsAllocatable (GridDomain) := LandUseType == luEndogenous
+attribute<bool> IsAllocatable (GridDomain) := LandUseType == luEndogenous
 
-unit<uint32> FreeLandCells := select_with_org_rel(IsAllocatable)
+unit<uint32> FreeLandCells := select_with_org_rel(IsAllocatable)
 {
-   attribute<FreeLandCells> permutation                  := rnd_permutation(0, rnd_FreeLandCells);
-   attribute<GridDomain>    org_rel2     (FreeLandCells) := org_rel[permutation];
-   attribute<FreeLandCells> BaseGrid     (GridDomain)    := invert(org_rel2);
+   attribute<FreeLandCells> permutation                  := rnd_permutation(0, rnd_FreeLandCells);
+   attribute<GridDomain>    org_rel2     (FreeLandCells) := org_rel[permutation];
+   attribute<FreeLandCells> BaseGrid     (GridDomain)    := invert(org_rel2);
 }
 
-attribute<dollar_ha>                     Residential  (FreeLandCells) 
-   := SuitabilityMap/Residential[FreeLandCells/nr_OrgEntity2];
-attribute<Classifications/LU/Endogenous> landuse_grid (GridDomain)    
-   := landuse[Compact/FreeLandCells/BaseGrid];
+attribute<dollar_ha>                     Residential  (FreeLandCells) 
+   := SuitabilityMap/Residential[FreeLandCells/nr_OrgEntity2];
+attribute<Classifications/LU/Endogenous> landuse_grid (GridDomain)    
+   := landuse[Compact/FreeLandCells/BaseGrid];
 ```
 
 -   The **IsAllocatable** attribute is a boolean attribute defining the condition for the selection of allocatable cells.

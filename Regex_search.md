@@ -30,11 +30,11 @@ In the GeoDMS this argument is passed as a uint32 [[parameter]], see the [enumer
 
 ## example
 ````
-parameter<string> TextOk := dquote('Corop') + ';' + dquote('CoropLabel');
-// the following regex_search function searches the TextOk
-// parameter by the configured syntax
+parameter<string> TextOk := dquote('Corop') + ';' + dquote('CoropLabel');
+// the following regex_search function searches the TextOk
+// parameter by the configured syntax
 
-parameter<bool> FindSubString := regex_search(Regex_match/TextOk,'"[^"]*+"',0); // result = "Corop"
+parameter<bool> FindSubString := regex_search(Regex_match/TextOk,'"[^"]*+"',0); // result = "Corop"
 ````
 ## see also
 

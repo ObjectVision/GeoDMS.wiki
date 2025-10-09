@@ -35,7 +35,7 @@ The first argument (*option*) indicates from which *optionvalue* [[attribute]] t
 ## example
 ```
 unit<float32> eur;
-attribute<eur> TransportCosts (ADomain) := merge(TransportOption, eur, car, public, bike);
+attribute<eur> TransportCosts (ADomain) := merge(TransportOption, eur, car, public, bike);
 ```
 
 Transport<BR>Option|car(eur),<BR>sequencenr: 0|public(eur),<BR>sequencenr: 1|bike(eur),<BR>sequencenr: 2|**Transport Costs**|

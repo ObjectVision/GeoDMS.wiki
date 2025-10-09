@@ -11,17 +11,17 @@ The following examples show the configuration of Classification Schemes for Nume
 
 *example 1.1: Numerical data, explicitly defined colors*
 ```
-unit<float32> meter := baseunit('m', float32)
-,   cdf = "Classifications/m_4K/ClassBreaks";
+unit<float32> meter := baseunit('m', float32)
+,   cdf = "Classifications/m_4K/ClassBreaks";
 
-unit<uint8> m_4K: NrofRows = 4
+unit<uint8> m_4K: NrofRows = 4
 {
-  attribute<meter> ClassBreaks: DialogType = "Classification",
-      [0, 200, 400, 800];
-  attribute<uint32> SymbolColor: DialogType = "SymbolColor",
-      [rgb(128,255,0), rgb(0,128,0), rgb(0,64,128), rgb(255,0,0)];
-  attribute<string> Labels: DialogType = "LabelText",
-      ['0 - 200 meter','200 - 400 meter','400 - 800 meter','>= 800 meter'];
+  attribute<meter> ClassBreaks: DialogType = "Classification",
+      [0, 200, 400, 800];
+  attribute<uint32> SymbolColor: DialogType = "SymbolColor",
+      [rgb(128,255,0), rgb(0,128,0), rgb(0,64,128), rgb(255,0,0)];
+  attribute<string> Labels: DialogType = "LabelText",
+      ['0 - 200 meter','200 - 400 meter','400 - 800 meter','>= 800 meter'];
 }
 ```
 
@@ -41,12 +41,12 @@ unit<uint8> Ratio_12K: nrofrows = 12
 *example 2: Categorical data*
 
 ```
-unit<uint8> LS_pres: nrofrows = 3
+unit<uint8> LS_pres: nrofrows = 3
 {
-   attribute<uint32> BrushColor: DialogType = "BrushColor",
-      [rgb(255,255,198),rgb(0,0,200),rgb(0,215,0)];
-   attribute<string> Label: DialogType = "LabelText",
-      ['Low','Medium','High'];
+   attribute<uint32> BrushColor: DialogType = "BrushColor",
+      [rgb(255,255,198),rgb(0,0,200),rgb(0,215,0)];
+   attribute<string> Label: DialogType = "LabelText",
+      ['Low','Medium','High'];
 }
 ```
 

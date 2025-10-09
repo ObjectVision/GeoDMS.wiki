@@ -31,10 +31,10 @@ The combine-functions combine a maximum of six domain units. Use a combine in a 
 ## example
 
 ```
-unit<uint32> NHCityYear := combine(NHCity, YearDomain)
-{ 
-   attribute<string> NHCity_name := NHCity/name[first_rel];
-   attribute<string> Year        := YearDomain/Year[second_rel];
+unit<uint32> NHCityYear := combine(NHCity, YearDomain)
+{ 
+   attribute<string> NHCity_name := NHCity/name[first_rel];
+   attribute<string> Year        := YearDomain/Year[second_rel];
 }
 ````
 

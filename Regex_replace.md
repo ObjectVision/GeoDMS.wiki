@@ -30,12 +30,12 @@ In the GeoDMS this argument is passed as a uint32 [[parameter]], see the [enumer
 
 ## example
 ````
-parameter<string> Text := dquote('Corop') + ';' + dquote('CoropLabel')";
+parameter<string> Text := dquote('Corop') + ';' + dquote('CoropLabel')";
 
-// the following regex_replace function replaces double quoted headers
-// by the newvalue: 'NewLabel'
+// the following regex_replace function replaces double quoted headers
+// by the newvalue: 'NewLabel'
 
-parameter<bool> NewLabels := regex_replace(Text, '\"[^\"]*+\"',quote('NewLabel'));
+parameter<bool> NewLabels := regex_replace(Text, '\"[^\"]*+\"',quote('NewLabel'));
 ````
 
 *result = 'NewLabel';'NewLabel*'

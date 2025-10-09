@@ -23,7 +23,7 @@ The [[domain units|domain unit]] of all arguments must match or be [[void]] (str
 
 ## example
 ```
-attribute<string> AandB (ADomain) := A + B;
+attribute<string> AandB (ADomain) := A + B;
 ```
 
 | A                  | B                   |**AandB**                            |

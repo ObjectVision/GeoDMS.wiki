@@ -29,8 +29,8 @@ This way of calculating the variance is different from e.g. the ms Excel VAR fun
 ## example
 
 ```
-1. parameter<float32> varNrInh                := var(float32(City/NrInhabitants)); result = 24166.67
-2. attribute<float32> varNrInhRegion (Region) := var(float32(City/NrInhabitants), City/Region_rel);
+1. parameter<float32> varNrInh                := var(float32(City/NrInhabitants)); result = 24166.67
+2. attribute<float32> varNrInhRegion (Region) := var(float32(City/NrInhabitants), City/Region_rel);
 ```
 
 | City/NrInhabitants | City/Region_rel |

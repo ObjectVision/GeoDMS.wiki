@@ -83,8 +83,8 @@ Python bindings are being developed in the main development git branch (currentl
 First, make sure Python 3.10 or above is installed on your system, which can be downloaded [here](https://www.python.org/downloads/). Next, make sure pybind11 is installed using the command:
 
 ```
-vcpkg install python3 --triplet x64-windows
-vcpkg install pybind11 --triplet x64-windows
+vcpkg install python3 --triplet x64-windows
+vcpkg install pybind11 --triplet x64-windows
 ```
 
 Then, in the GeoDmsPython project properties, make sure that the included path refers correctly to your vcpkg python locations

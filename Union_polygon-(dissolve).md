@@ -30,7 +30,7 @@ This function result in problems for (integer) coordinates larger than 2^25 (aft
 ## example
 
 ```
-parameter<ipoint> geometry (polygon) := union_polygon(ipolygon(District/geometry));
+parameter<ipoint> geometry (polygon) := union_polygon(ipolygon(District/geometry));
 ```
 
 ## see also

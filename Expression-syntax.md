@@ -10,10 +10,10 @@ Expressions are not quoted in this syntax.
 See the following examples:
 
 ```
-attribute<NrHa>   ForestAndNature (rdc_100l) := LandUseClass/Forest + LandUseClass/Nature;
-unit<float32>     meter                      := baseunit('m', float32);
-parameter<string> capitol                    := 'Amsterdam';
-parameter<meter>  marathon                   := 42195[meter];
+attribute<NrHa>   ForestAndNature (rdc_100l) := LandUseClass/Forest + LandUseClass/Nature;
+unit<float32>     meter                      := baseunit('m', float32);
+parameter<string> capitol                    := 'Amsterdam';
+parameter<meter>  marathon                   := 42195[meter];
 ```
 
 ### original syntax
@@ -22,10 +22,10 @@ The original syntax (and only syntax until GeoDMS Version 7.104) is to configure
 
 See the following examples:
 ```
-attribute<NrHa>   ForestAndNature (rdc_100l) : expr = "LandUseClass/Forest + LandUseClass/Nature";
-unit<float32>     m                          : expr = "baseunit('m', float32)";
-parameter<string> capitol                    : expr = "'Amsterdam'";
-parameter<meter>  marathon                   : expr = "42195[meter]";
+attribute<NrHa>   ForestAndNature (rdc_100l) : expr = "LandUseClass/Forest + LandUseClass/Nature";
+unit<float32>     m                          : expr = "baseunit('m', float32)";
+parameter<string> capitol                    : expr = "'Amsterdam'";
+parameter<meter>  marathon                   : expr = "42195[meter]";
 ```
 
 This syntax is still valid, but the new syntax is advised since GeoDMS version 7.105 as:

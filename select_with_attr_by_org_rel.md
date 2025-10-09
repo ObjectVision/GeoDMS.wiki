@@ -45,11 +45,11 @@ See this [[overview |selection operator comparison]] for when to choose which se
 ```
 unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
 {
-   attribute<string> name
-   attribute<uint32> RegionCode;
+   attribute<string> name
+   attribute<uint32> RegionCode;
 }
 
-unit<uint32> ZHCities := select_with_attr_by_org_rel(City, City/RegionCode == 200)
+unit<uint32> ZHCities := select_with_attr_by_org_rel(City, City/RegionCode == 200)
 ```
 
 | City/RegionCode | City/Name |

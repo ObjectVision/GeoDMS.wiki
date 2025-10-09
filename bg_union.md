@@ -20,7 +20,7 @@ bg_union (*polygon_data_itemA*, *polygon_data_itemB*) results in a new multi [[p
 ## example
 
 ```
-parameter<fpoint> NorthHolland (poly) := bg_union(Land/geometry, Texel/geometry);
+parameter<fpoint> NorthHolland (poly) := bg_union(Land/geometry, Texel/geometry);
 ```
 
 ## see also

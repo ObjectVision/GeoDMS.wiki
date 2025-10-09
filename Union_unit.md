@@ -27,10 +27,10 @@ Units *a*, *b*, .., *n* with value types from the group CanBeDomainUnit
 
 1: union two domain units
 ```
-unit<uint32> HollandCity := union_unit(NHCity, ZHCity);  Result = domain unit with 8 rows
+unit<uint32> HollandCity := union_unit(NHCity, ZHCity);  Result = domain unit with 8 rows
 
-unit<uint32> NHCity: nrofrows = 3;
-unit<uint32> ZHCity: nrofrows = 5;
+unit<uint32> NHCity: nrofrows = 3;
+unit<uint32> ZHCity: nrofrows = 5;
 ```
 
 2: union a domain unit and a void domain (to be able to use [[union_data]] to union an [[attribute]] and a [[parameter]])  

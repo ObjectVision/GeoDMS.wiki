@@ -15,10 +15,10 @@ This StorageManager reads data from two different files, with the same file name
 Example:
 
 ```
-unit<uint32> Table: StorageName = "%SourceDataDir%/ASCII/XDB.xdb"
+unit<uint32> Table: StorageName = "%SourceDataDir%/ASCII/XDB.xdb"
 {
-   attribute<int32>   IntegerAtt;
-   attribute<float32> FloatAtt;
+   attribute<int32>   IntegerAtt;
+   attribute<float32> FloatAtt;
 }
 ```
 
@@ -31,9 +31,9 @@ Use the [[gdal_vect StorageManager|gdal.vect]] to read data from and write data 
 Example: XDB.xdb:
 
 ```
-5 0
-IntegerAtt 5 1
-FloatAtt 7 9
+5 0
+IntegerAtt 5 1
+FloatAtt 7 9
 ```
 
 The first row always contains two values separated by a space:
@@ -57,9 +57,9 @@ In the example the codes 1 (int32) are used for the IntegerAtt and 9 (Float32) f
 The .txt file accompanying the .xdb file looks as follows: XDB.txt:
 
 ```
-   0        0
-   1        1
- 256  9999999
--100       -2.5
-9999       99.9
+   0        0
+   1        1
+ 256  9999999
+-100       -2.5
+9999       99.9
 ```

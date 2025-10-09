@@ -42,7 +42,7 @@ unit<uint32> SplitUnionedSet := bp_split_union_polygon(SomePolygonSet/geometry[r
 
 ## example
 ```
-unit<uint32> connection := box_connectivity(lower_bound(district/geometry), upper_bound(district/geometry));
+unit<uint32> connection := box_connectivity(lower_bound(district/geometry), upper_bound(district/geometry));
 ```
 
 ## see also

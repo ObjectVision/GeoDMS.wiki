@@ -15,7 +15,7 @@ Data item or [[unit]] with Numeric [[value type]]
 ## example
 
 ```
-attribute<float32> sqrA (ADomain) := sqr(A);
+attribute<float32> sqrA (ADomain) := sqr(A);
 ```
 
 | A   | **sqrA**   | 

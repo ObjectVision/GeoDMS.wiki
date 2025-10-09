@@ -8,17 +8,17 @@ If a default value is OK, you don't have to include the related key.
 
 ```
 [general]
-DmsProjectDLL=%projdir%/bin/DmsProject.dll ; default OK, Used by GeoDmsGui.exe to find the project specific GuiElements
-ConfigPointColRow=0                        ; default OK for the Land Use Scanner. Determines that point functions and point config data is interpreted as [Row,Col]
+DmsProjectDLL=%projdir%/bin/DmsProject.dll ; default OK, Used by GeoDmsGui.exe to find the project specific GuiElements
+ConfigPointColRow=0                        ; default OK for the Land Use Scanner. Determines that point functions and point config data is interpreted as [Row,Col]
 
 [configuration]
-classifications=Classifications            ; default OK, can refer to multiple containers separated by ';'
-geography=geography                        ; default NOT OK for the Land Use Scanner. Should be /Geografie for NLL2.0
-units=Units                                ; default OK, can refer to multiple containers separated by ';'
+classifications=Classifications            ; default OK, can refer to multiple containers separated by ';'
+geography=geography                        ; default NOT OK for the Land Use Scanner. Should be /Geografie for NLL2.0
+units=Units                                ; default OK, can refer to multiple containers separated by ';'
 
-[Case management]
-TemplateContainers= ; should be Rekenschemas in NLL2.0, can refer to multiple containers separated by ';'. Used By GeoDmsGui.exe in TfrmNewCase
-CaseContainer=Cases ; default OK
+[Case management]
+TemplateContainers= ; should be Rekenschemas in NLL2.0, can refer to multiple containers separated by ';'. Used By GeoDmsGui.exe in TfrmNewCase
+CaseContainer=Cases ; default OK
 
 [Directories]
 orgconfig=@
@@ -29,46 +29,46 @@ LocalDataProjDir=%LocalDataDir%/%projName%
 SourceDataProjDir=%SourceDataDir%/%projName%
 
 [Colors]
-NoData=8421504       ; $808080 = clGrey, NoDataColor is Obsolete`
-Background=16777215  ; $FFFFFF = clWhiteValid=16711680 ; $FF0000 = clBue`
-Invalidated=16711935 ; $FF00FF = clPurpleFailed=255 ; $0000FF = clRed`
-Exogenic=65280       ; $00FF00 = clGreenOperator=0 ; $000000 = clBlack`
-RampStart=16711680   ; $FF0000 = clBlueRampEnd=255 ; $0000FF = clRed`
+NoData=8421504       ; $808080 = clGrey, NoDataColor is Obsolete`
+Background=16777215  ; $FFFFFF = clWhiteValid=16711680 ; $FF0000 = clBue`
+Invalidated=16711935 ; $FF00FF = clPurpleFailed=255 ; $0000FF = clRed`
+Exogenic=65280       ; $00FF00 = clGreenOperator=0 ; $000000 = clBlack`
+RampStart=16711680   ; $FF0000 = clBlueRampEnd=255 ; $0000FF = clRed`
 
 [CalcCache]
-SwapfileMinSize=4000 ; See CalcCache management
+SwapfileMinSize=4000 ; See CalcCache management
 
 [messages]
-Hide0=0              ; Indicator that the user requested suppression of Optional Info on Disclaimer
-Hide1=0              ; Indicator that the user requested suppression of a SourceDescr explanation
-Hide2=0              ; Indicator that the user requested suppression of the CopyRight notification
+Hide0=0              ; Indicator that the user requested suppression of Optional Info on Disclaimer
+Hide1=0              ; Indicator that the user requested suppression of a SourceDescr explanation
+Hide2=0              ; Indicator that the user requested suppression of the CopyRight notification
 
 ```
 
-The following settings that are now stored in the user specific HKEY_CURRENT_USER/Software/ObjectVision/Dms:
+The following settings that are now stored in the user specific HKEY_CURRENT_USER/Software/ObjectVision/Dms:
 
 ```
 [HKEY_CURRENT_USER/Software/ObjectVision/Dms]
-DmsEditor     = C:\Program Files\Crimson Editor\cedt.exe /L:%L "%F"
-ErrBoxHeight  = 508
-ErrBoxWidth   = 300
-GeneralUrl    = https://www.geodms.nl
-HelpFileUrl   = https://www.geodms.nl
+DmsEditor     = C:\Program Files\Crimson Editor\cedt.exe /L:%L "%F"
+ErrBoxHeight  = 508
+ErrBoxWidth   = 300
+GeneralUrl    = https://www.geodms.nl
+HelpFileUrl   = https://www.geodms.nl
 LastConfigFile=
-LocalDataDir  = C:\LocalData
-SourceDataDir = C:\SourceData
-StatusFlags   = 134 ; default= SF_SuspendForGUI + SF_ShowStateColors + SF_ToolBarVisible )
+LocalDataDir  = C:\LocalData
+SourceDataDir = C:\SourceData
+StatusFlags   = 134 ; default= SF_SuspendForGUI + SF_ShowStateColors + SF_ToolBarVisible )
 
-StatusFlags can be any combination of the following enumeration values:
+StatusFlags can be any combination of the following enumeration values:
 const
- SF_AdminMode       =   1;
- SF_SuspendForGUI   =   2;
- SF_ShowStateColors =   4;
- SF_TraceLogFile    =   8;
- SF_TreeViewVisible =  16;
- SF_DetailsVisible  =  32;
- SF_EventLogVisible =  64;
- SF_ToolBarVisible  = 128;
+ SF_AdminMode       =   1;
+ SF_SuspendForGUI   =   2;
+ SF_ShowStateColors =   4;
+ SF_TraceLogFile    =   8;
+ SF_TreeViewVisible =  16;
+ SF_DetailsVisible  =  32;
+ SF_EventLogVisible =  64;
+ SF_ToolBarVisible  = 128;
 ```
 
 Furthermore, a list of recently opened configurations is maintained in HKEY_CURRENT_USER/Software/ObjectVision/Dms/RecentFiles.

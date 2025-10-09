@@ -38,7 +38,7 @@ SatusFlags selves can be configured in any order.
 
 ## example
 ```
-"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" /S1 /S2 "C:\prj\cfg\dms.dms" /Results
+"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" /S1 /S2 "C:\prj\cfg\dms.dms" /Results
 ```
 
 runs the GeoDMSRun with Multi Tasking flags 1 and 2 set

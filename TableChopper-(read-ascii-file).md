@@ -11,33 +11,33 @@ To write data to delimited ASCII Files, use the [[TableComposer|TableComposer (w
 ```cpp
 container TableChopper
 {
-   parameter<string>  filename := '%projdir%/data/TableChopper.csv';
-   unit<uint8>        domain : nrofrows = 5;
-   parameter<string>  fieldseparator := ';';
+   parameter<string>  filename := '%projdir%/data/TableChopper.csv';
+   unit<uint8>        domain : nrofrows = 5;
+   parameter<string>  fieldseparator := ';';
 
-   parameter<string> filedata
-   :   StorageType = "str"
-   ,   StorageName = "=filename";
+   parameter<string> filedata
+   :   StorageType = "str"
+   ,   StorageName = "=filename";
 
-   parameter<string> headerline := readLines(filedata, void, 0);
+   parameter<string> headerline := readLines(filedata, void, 0);
 
-   unit<uint32>field := Range(uint32, 0, strcount(headerline, fieldseparator) + 1)
-   {
-      attribute<string> name := ReadArray(headerline , field, string, 0);
-   }
-        
-   attribute<string> bodylines (domain) := readLines(filedata, domain, headerline/ReadPos);
+   unit<uint32>field := Range(uint32, 0, strcount(headerline, fieldseparator) + 1)
+   {
+      attribute<string> name := ReadArray(headerline , field, string, 0);
+   }
+        
+   attribute<string> bodylines (domain) := readLines(filedata, domain, headerline/ReadPos);
 
-   container data := for_each_nedv(
-          field/name
-         ,'ReadElems(
-             BodyLines
-            ,string
-           ,'+ MakeDefined(field/name[id(field)-1] + '/ReadPos','const(0, domain)')+'
-         )'
-         ,domain
-         ,string
-      );
+   container data := for_each_nedv(
+          field/name
+         ,'ReadElems(
+             BodyLines
+            ,string
+           ,'+ MakeDefined(field/name[id(field)-1] + '/ReadPos','const(0, domain)')+'
+         )'
+         ,domain
+         ,string
+      );
 }
 ```
 

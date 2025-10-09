@@ -27,27 +27,27 @@ In the GeoDMS the resulting domain unit needs to be configured explicitly with a
 
 Examples
 ```
-unit<uint32> building
-:   StorageName = "%SourceDataDir%/BAG/pand.shp"
-,   StorageType = "gdal.vect"
+unit<uint32> building
+:   StorageName = "%SourceDataDir%/BAG/pand.shp"
+,   StorageType = "gdal.vect"
 {
-   attribute<fpoint> geometry;
-   attribute<uint32> buildingyear;
+   attribute<fpoint> geometry;
+   attribute<uint32> buildingyear;
 }
 
-unit<uint8> ehs_class: NrOfRows = 8
+unit<uint8> ehs_class: NrOfRows = 8
 {
-    attribute<uint32> color:
-   [
-       rgb(255,  0,  0)
-      ,rgb(255,128,  0)
-      ,rgb(255,255,  0)
-      ,rgb(128,128,128)
-      ,rgb(  0,255,255)
-      ,rgb(  0,  0,255)
-      ,rgb(  0,255,  0)
-      ,rgb(  0,  0,  0)
-   ];
+    attribute<uint32> color:
+   [
+       rgb(255,  0,  0)
+      ,rgb(255,128,  0)
+      ,rgb(255,255,  0)
+      ,rgb(128,128,128)
+      ,rgb(  0,255,255)
+      ,rgb(  0,  0,255)
+      ,rgb(  0,255,  0)
+      ,rgb(  0,  0,  0)
+   ];
 }
 ```
 

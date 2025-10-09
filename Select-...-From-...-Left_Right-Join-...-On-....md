@@ -9,10 +9,10 @@ A typical left join in our [[relation model|Relational model versus Semantic arr
 The following SQL Statement relates the ZipCode information to all Appartments:
 
 ```
-Select Appartment.Id, Appartment.Street, Appartment.Number, Appartment.ZipCode
-     , Appartment.Town, ZipCode.AverageTemperature
-From Appartment
-Left Join ZipCode ON Appartment.ZipCode = ZipCode.ZipCode
+Select Appartment.Id, Appartment.Street, Appartment.Number, Appartment.ZipCode
+     , Appartment.Town, ZipCode.AverageTemperature
+From Appartment
+Left Join ZipCode ON Appartment.ZipCode = ZipCode.ZipCode
 ```
 
 resulting in the following data:
@@ -30,13 +30,13 @@ Left/right joins are usually used to relate data to a defined domain with null v
 As left joins are mostly used to relate data to existing domains, there is usually no need to configure new domain units. The following example show how to configure the left join SQL Statement in GeoDMS syntax:
 
 ```
-unit<uint32> resultdomain := src/Appartment
+unit<uint32> resultdomain := src/Appartment
 {
-  attribute<string> AppartmentId       := src/Appartment/Id;
-  attribute<string> Street             := src/Appartment/Street;
-  attribute<uint32> Number             := src/Appartment/Number;
-  attribute<string> ZipCode            := src/Appartment/ZipCode;
-  attribute<string> AverageTemperature := rjoin(ZipCode, src/PC6/ZipCode, src/PC6/AverageTemperature);
+  attribute<string> AppartmentId       := src/Appartment/Id;
+  attribute<string> Street             := src/Appartment/Street;
+  attribute<uint32> Number             := src/Appartment/Number;
+  attribute<string> ZipCode            := src/Appartment/ZipCode;
+  attribute<string> AverageTemperature := rjoin(ZipCode, src/PC6/ZipCode, src/PC6/AverageTemperature);
 }
 ```
 

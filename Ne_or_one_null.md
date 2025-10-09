@@ -26,7 +26,7 @@ Data items with Numeric, Point, or string [[value type]]
 ## example
 
 ```
-1. attribute<bool> neAB (CDomain) := ne_or_one_null(A, B);
+1. attribute<bool> neAB (CDomain) := ne_or_one_null(A, B);
 ```
 
 ## see also

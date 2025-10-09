@@ -55,21 +55,21 @@ container grid
    unit<fpoint> rdc_meter := range(rdc_meter_base, point(300000[m], 0[m]), point(625000[m],280000[m]));
 
    // configure the cardinality for the grid domain
-   parameter<int16> nrofrows := int16(3250);
-   parameter<int16> nrofcols := int16(2700);
+   parameter<int16> nrofrows := int16(3250);
+   parameter<int16> nrofcols := int16(2700);
 
    // configure the grid domain
    unit<spoint> rdc_100m
-   := range(
-         gridset(
-            rdc_meter
-           ,point(float32(-100), float32(100), rdc_meter)
-           ,point(float32(625000), float32(10000), rdc_meter)
-           ,spoint
-         )
-         ,point(int16(0), int16(0))
-         ,point(nrofrows, nrofcols)
-      );
+   := range(
+         gridset(
+            rdc_meter
+           ,point(float32(-100), float32(100), rdc_meter)
+           ,point(float32(625000), float32(10000), rdc_meter)
+           ,spoint
+         )
+         ,point(int16(0), int16(0))
+         ,point(nrofrows, nrofcols)
+      );
 }
 1) before version 8.70, use the property Format in stead of SpatialReference.
 ```
@@ -90,8 +90,8 @@ container grid
    unit<fpoint> rdc_meter := range(rdc_meter_base, point(0[m], 300000[m]), point(280000[m],625000[m]))
 
    // configure the cardinality for the grid domain
-   parameter<int16> nrofrows := int16(3250);
-   parameter<int16> nrofcols := int16(2700);
+   parameter<int16> nrofrows := int16(3250);
+   parameter<int16> nrofcols := int16(2700);
 
    // configure the grid domain
    unit<spoint> rdc_100m

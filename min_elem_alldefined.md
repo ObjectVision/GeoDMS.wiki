@@ -14,7 +14,7 @@ min_elem_alldefined(*a*, *b*, .. , *n*) is a variant of the [[min_elem]] functio
 ## example
 
 ```
-attribute<uint32> min_elem_alldefinedABC (MDomain) := min_elem_alldefined(A, B, C);
+attribute<uint32> min_elem_alldefinedABC (MDomain) := min_elem_alldefined(A, B, C);
 ```
 
 |A(int32)|B(int32)|C(int32)|min_elem_alldefinedABC|

@@ -37,11 +37,11 @@ data item or unit with Numeric, uint2, uint4, bool or string value type
 
 ## example
 ```
-1. parameter<float64> float64Numeric1 := float64(1);
-2. parameter<float64> float64Numeric1 := 1d;
+1. parameter<float64> float64Numeric1 := float64(1);
+2. parameter<float64> float64Numeric1 := 1d;
 
-3. attribute<float64> float64A (ADomain) := float64(A);
-4. attribute<float64> float64B (ADomain) := float64(B);
+3. attribute<float64> float64A (ADomain) := float64(A);
+4. attribute<float64> float64B (ADomain) := float64(B);
 ```
 
 | A(float64) | B(string)   |**float64A** | **float64B** | 

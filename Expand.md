@@ -24,7 +24,7 @@ Expansion means placeholders are replaced by (sub)folders on the local machine. 
 ## example
 
 ```
-parameter<string> LocalDataProjDir := expand(. ,'%localDataProjDir%');
+parameter<string> LocalDataProjDir := expand(. ,'%localDataProjDir%');
 ```
 
 *result: LocalDataDir = 'C:/LocalData/operator' (or based on the value of another %localDataProjDir% configured)*

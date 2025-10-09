@@ -15,7 +15,7 @@ data item with bool [[value type]]
 ## example
 
 ```
-parameter<bool> paramTrue := False;
+parameter<bool> paramTrue := False;
 ```
 
 ## see also

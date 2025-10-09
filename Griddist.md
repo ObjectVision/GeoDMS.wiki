@@ -60,8 +60,8 @@ The griddist function is often used to calculate off-road or future accessibilit
 ## example
 
 ```
-attribute<GridDomain> GridDomain_rel (destination);
-attribute<float64>    griddist       (GridDomain) := griddist(resistance, GridDomain_rel, const(0.0, destination));
+attribute<GridDomain> GridDomain_rel (destination);
+attribute<float64>    griddist       (GridDomain) := griddist(resistance, GridDomain_rel, const(0.0, destination));
 ```
 
 *resistance*

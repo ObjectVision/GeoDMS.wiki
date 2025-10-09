@@ -19,7 +19,7 @@ if the results of the exec command (for instance a list of files to be imported)
 ## example
 
 ```
-container calc := exec('calc.exe');
+container calc := exec('calc.exe');
 ```
 
 result: runs the Windows calculator

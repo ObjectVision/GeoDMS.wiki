@@ -55,8 +55,8 @@ The [[range]] function can be used as alternative for the NrOfRows property and 
 The NrofRows [[property]], due to historical reasons, has a little different syntax (no double quotes) as a normal property, see the example
 
 ```
-unit<uint8> WeekDays: NrofRows = 7
+unit<uint8> WeekDays: NrofRows = 7
 {
-   attribute<string> name : ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+   attribute<string> name : ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 }
 ```

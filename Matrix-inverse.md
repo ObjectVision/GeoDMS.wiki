@@ -26,7 +26,7 @@ The [[value type]] of the resulting [[attribute]] is the same as the value type 
 ## example
 
 ```
-attribute<float32> invertible (GridDomain) := matr_inv(src);
+attribute<float32> invertible (GridDomain) := matr_inv(src);
 ```
 
 src

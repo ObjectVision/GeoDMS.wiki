@@ -9,67 +9,67 @@ The TableComposer is used to write data, use the [[TableChopper|TableChopper (re
 1) container for exporting header with names and values in .csv file
 
 ```
-container TableComposer
+container TableComposer
 {
-   // assume ExportDomain is a configured domain unit with two attributes as subitems: id & dist
-  unit<uint32> context := ExportDomain; 
-  parameter<string> fieldlist      := 'id;Dist';
-  parameter<string> fieldseparator := ';';
-  parameter<string> filename       := '%LocalDataProjDir%/dist.csv';
+   // assume ExportDomain is a configured domain unit with two attributes as subitems: id & dist
+  unit<uint32> context := ExportDomain; 
+  parameter<string> fieldlist      := 'id;Dist';
+  parameter<string> fieldseparator := ';';
+  parameter<string> filename       := '%LocalDataProjDir%/dist.csv';
 
-  unit<uint32> field := range(uint32, 0,strcount(fieldlist, ';') +1)
-  {
-      attribute<string> name := ReadArray(FieldList, ., string, 0);
-  }
+  unit<uint32> field := range(uint32, 0,strcount(fieldlist, ';') +1)
+  {
+      attribute<string> name := ReadArray(FieldList, ., string, 0);
+  }
 
-  parameter<string> newline := '\n';
-  parameter<string> header  := FieldList;
-  attribute<string> body (context) := = AsList(
-        +'string(context/' + field/name + ')',' + '+quote(fieldseparator)+' +'
-     );
- 
-  parameter<string> result := header + newline + AsList(body, newline)
-  ,  StorageName = "= filename"
-  ,  StorageType = "str";
+  parameter<string> newline := '\n';
+  parameter<string> header  := FieldList;
+  attribute<string> body (context) := = AsList(
+        +'string(context/' + field/name + ')',' + '+quote(fieldseparator)+' +'
+     );
+ 
+  parameter<string> result := header + newline + AsList(body, newline)
+  ,  StorageName = "= filename"
+  ,  StorageType = "str";
 }
 ```
 
 2) template for exporting header with names and metric and values in .csv file
 
 ```
- template TableComposerWithMetric
- {
-    // begin case parameters ;
-    unit<uint32> table;
-    parameter<string> fieldlist;
-    parameter<string> filename;
-     // end case parameters ;
+ template TableComposerWithMetric
+ {
+    // begin case parameters ;
+    unit<uint32> table;
+    parameter<string> fieldlist;
+    parameter<string> filename;
+     // end case parameters ;
 
-     container impl: isHidden = "True"
-     {
-         unit<uint32> field := range(uint32,0,strcount(fieldlist,';')+1)
-         {
-            attribute<string> FieldDescr  := ReadArray(fieldlist,.,string,0);
-            attribute<uint32> SepPos      := strpos(FieldDescr, ':');
-            attribute<string> name        := IsDefined(SepPos) ? substr(FieldDescr, 0, SepPos): FieldDescr;
-            attribute<string> NameInTable 
-               := IsDefined(SepPos) ? substr(FieldDescr, SepPos+1, strlen(FieldDescr)) : FieldDescr;
-            attribute<string> metric      :=  
+     container impl: isHidden = "True"
+     {
+         unit<uint32> field := range(uint32,0,strcount(fieldlist,';')+1)
+         {
+            attribute<string> FieldDescr  := ReadArray(fieldlist,.,string,0);
+            attribute<uint32> SepPos      := strpos(FieldDescr, ':');
+            attribute<string> name        := IsDefined(SepPos) ? substr(FieldDescr, 0, SepPos): FieldDescr;
+            attribute<string> NameInTable 
+               := IsDefined(SepPos) ? substr(FieldDescr, SepPos+1, strlen(FieldDescr)) : FieldDescr;
+            attribute<string> metric      :=  
                ='union_data(.,'+
-                    AsList('+PropValue(ValuesUnit(table/'+impl/Field/NameInTable+'),'+quote('metric') + ')', ',') +
-                ')';
-           }
-        }
-        parameter<string> header 
-           := AsList(Quote(impl/Field/name +(impl/field/metric==*?* : ' [' + impl/Field/metric +']')), ';');
+                    AsList('+PropValue(ValuesUnit(table/'+impl/Field/NameInTable+'),'+quote('metric') + ')', ',') +
+                ')';
+           }
+        }
+        parameter<string> header 
+           := AsList(Quote(impl/Field/name +(impl/field/metric==*?* : ' [' + impl/Field/metric +']')), ';');
 
-        parameter<string> body_expr    
-           := AsList('AsExprList(table/' + impl/field/NameInTable + ', id(table))',' + *;* + ');
-        attribute<string> body (table) := = body_expr;
-        parameter<string> result := header + '\n' + AsList(body+'\n', '')
-        , StorageName  = "=filename"
-        , StorageType  = "str";
- }
+        parameter<string> body_expr    
+           := AsList('AsExprList(table/' + impl/field/NameInTable + ', id(table))',' + *;* + ');
+        attribute<string> body (table) := = body_expr;
+        parameter<string> result := header + '\n' + AsList(body+'\n', '')
+        , StorageName  = "=filename"
+        , StorageType  = "str";
+ }
 ```
 
 ## Explanation
@@ -93,13 +93,13 @@ With the [[AsList]] function, the concatenated values are combined to one string
 Other [[properties|property]] can also be exported to the delimited ASCII file. The example shows how to add an extra line between the header and the body with the [[metric]] of the attributes to be exported.
 
 ```
-parameter<string> metric := = AsList(
-       quote('[')+'+PropValue(
-         ValuesUnit(context/' + field/name +')
-         ,' + quote('metric') + '
-      ) + ' + quote(']' )
-      , '+' + quote(fieldseparator) + '+' 
-   );
+parameter<string> metric := = AsList(
+       quote('[')+'+PropValue(
+         ValuesUnit(context/' + field/name +')
+         ,' + quote('metric') + '
+      ) + ' + quote(']' )
+      , '+' + quote(fieldseparator) + '+' 
+   );
 ```
 
 This parameter results in the metric of each exported attribute between square brackets, separated by the fieldseparator parameter.
@@ -107,7 +107,7 @@ This parameter results in the metric of each exported attribute between square b
 To add this parameter to the resulting file, replace the configuration of the resulting parameter result by:
 
 ```
-parameter<string> result := header + newline + metric + newline + AsList(body, newline)
-,  StorageName = "=FileName"
-,  StorageType = "str";
+parameter<string> result := header + newline + metric + newline + AsList(body, newline)
+,  StorageName = "=FileName"
+,  StorageType = "str";
 ```

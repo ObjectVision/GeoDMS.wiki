@@ -7,11 +7,11 @@ In order to get tij and Mij, the calculated interaction potential and trip flow 
 - When no alternative link impedance is given, define it as an extra sub-item of the resulting od-pair unit:
 
 ```
-attribute<float32> t_ij := impedance >= 1e+38f
-? 0f
-: distDecay == 0f
-  ? 1f
-  : impedance^-distDecay;
+attribute<float32> t_ij := impedance >= 1e+38f
+? 0f
+: distDecay == 0f
+  ? 1f
+  : impedance^-distDecay;
 ```
 
 Note that tij \>=max_dist only for od-pairs without available route, which only appears in results when no filtering option was used. If
@@ -24,11 +24,11 @@ attribute<float32> t_ij := impedance^-distDecay;
 - When alternative(link_imp):alt_imp is used, use:
 
 ```
-attribute<float32> t_ij := !IsDefined(alt_imp)
-   ? 0f
-   : distDecay == 0f
-      ? 1f
-      : alt_imp^-distDecay;
+attribute<float32> t_ij := !IsDefined(alt_imp)
+   ? 0f
+   : distDecay == 0f
+      ? 1f
+      : alt_imp^-distDecay;
 ```
 
 When OrgZone_min or DstZone_min were specified, replace the last impedance measure (impedance or alt_imp) by
@@ -40,17 +40,17 @@ When OrgZone_min or DstZone_min were specified, replace the last impedance measu
 The Mij can then be calculated with
 
 ```
-attribute<float32> M_ij := D_i[OrgZone_rel] <= 0f
-   ? 0f
-   : t_ij * D_i[OrgZone_rel]^(demand_alpha - 1.0f);
+attribute<float32> M_ij := D_i[OrgZone_rel] <= 0f
+   ? 0f
+   : t_ij * D_i[OrgZone_rel]^(demand_alpha - 1.0f);
 ```
 
 if the demand for each zone i is assumed to be inelastic, i.e. demand_alpha == 0f, this can be simplified to
 
 ```
-attribute<float32> M_ij := D_i[OrgZone_rel] <= 0f
-  ? 0f
-  : t_ij * (1f / D_i)[OrgZone_rel];
+attribute<float32> M_ij := D_i[OrgZone_rel] <= 0f
+  ? 0f
+  : t_ij * (1f / D_i)[OrgZone_rel];
 ```
 
 ## see also

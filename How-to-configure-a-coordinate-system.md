@@ -7,23 +7,23 @@ _Until 8.7.0 the format property was used instead of SpatialReference._
 
 1) default order of Y, X in point functions, see [[XY order]]: 
 ```
-unit<float32> m := baseunit('m', float32);
-unit<fpoint> point_rd_base
- :  DialogData       = "ngr_layer"
- ,  SpatialReference = "EPSG:28992"; 
+unit<float32> m := baseunit('m', float32);
+unit<fpoint> point_rd_base
+ :  DialogData       = "ngr_layer"
+ ,  SpatialReference = "EPSG:28992"; 
 
-unit<fpoint> point_rd := range(point_rd_base, point(300000[m],0[m]), point(625000[m],280000[m]));
+unit<fpoint> point_rd := range(point_rd_base, point(300000[m],0[m]), point(625000[m],280000[m]));
 ```
 
 
 2) X, Y order in point functions, see [[XY order]]:
 ```
-unit<float32> m := baseunit('m', float32);
-unit<fpoint> point_rd_base
- :  DialogData       = "ngr_layer"
- ,  SpatialReference = "EPSG:28992"; 
+unit<float32> m := baseunit('m', float32);
+unit<fpoint> point_rd_base
+ :  DialogData       = "ngr_layer"
+ ,  SpatialReference = "EPSG:28992"; 
 
-unit<fpoint> point_rd := range(point_rd_base, point(0[m],300000[m]), point(280000[m],625000[m]));
+unit<fpoint> point_rd := range(point_rd_base, point(0[m],300000[m]), point(280000[m],625000[m]));
 ```
 
 ### explanation

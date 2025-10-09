@@ -20,15 +20,15 @@ The loop function is used for dynamic modelling.
 
 ## example
 ```
-template LoopTemplate
+template LoopTemplate
 {
-   parameter<uint32> NrIter;
-   container currValue;
-   container nextValue;`
-   container results
-   {
-      parameter<uint16> LoopWaarde := NrIter;
-   }
-   container loop := loop(LoopTemplate, 5);
+   parameter<uint32> NrIter;
+   container currValue;
+   container nextValue;`
+   container results
+   {
+      parameter<uint16> LoopWaarde := NrIter;
+   }
+   container loop := loop(LoopTemplate, 5);
 }
 ```

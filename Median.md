@@ -32,7 +32,7 @@ since 2008
 
 ## example
 ```
-attribute<uint32> medianABC (ADomain) := median(A, B, C);
+attribute<uint32> medianABC (ADomain) := median(A, B, C);
 ```
 
 |A(int32)|B(int32)|C(int32)|medianABC |

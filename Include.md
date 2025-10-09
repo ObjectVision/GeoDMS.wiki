@@ -17,11 +17,11 @@ Use the keyword include, preceded by a \# character and the configuration file, 
 ## example
 
 ```
-container LandUseAllocationProject
+container LandUseAllocationProject
 {
-   #include <Units.dms>
-   #include <Classifications.dms>
-   #include <SourceData.dms>
-   #include <ScenarioComponents.dms>
+   #include <Units.dms>
+   #include <Classifications.dms>
+   #include <SourceData.dms>
+   #include <ScenarioComponents.dms>
 }
 ```

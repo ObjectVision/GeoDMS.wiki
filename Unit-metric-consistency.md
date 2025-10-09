@@ -7,35 +7,35 @@ Three types of consistency checks are illustrated by the next example:
 ```
 container UnitConsistencies
 {
-   container Units
-   {
-      unit<uint32>  NrInhabitants      := BaseUnit('NrInhabitants', 'uint32');
-      unit<uint32>  NrCows             := BaseUnit('NrCows', 'uint32');
-      unit<float32> NrHa               := BaseUnit('NrHa', 'float32');
-      unit<float32> NrInhabitantsPerHa := NrInhabitants / NrHa;
-   }
-   container RegionalInformation
-   :  Using       = "Units",
-   ,  StorageName = "%projDir%/data/regionalinfo.mdb"
-   {
-      unit<uint32> Country: SqlString = "SELECT * FROM Country ORDER BY CountryID"
-      {
-         attribute<NrInhabitants> Inhabitants;
-         attribute<NrCows>        Cows;
-         attribute<NrHa>          Area;
-      }
-      unit<uint32> EU15:  SqlString = "SELECT * FROM EU15 ORDER BY EU15ID"
-      {
-         attribute<NrInhabitants> Inhabitants;
-         attribute<NrHa>          Area;
-      }
-      container Calculations: Using = "RegionalInformation"`
-      {
-         attribute<uint32>             SumInhabitantsAndCows  (Country) := Country/Inhabitants + Country/Cows;
-         attribute<NrInhabitants>      SumInhabitants         (Country) := Country/Inhabitants + EU15/Inhabitants;
-         attribute<NrInhabitantsPerHa> NrInhabitantsPerHa     (Country) := Country/Inhabitants / Country/Area;
-      }
-   }
+   container Units
+   {
+      unit<uint32>  NrInhabitants      := BaseUnit('NrInhabitants', 'uint32');
+      unit<uint32>  NrCows             := BaseUnit('NrCows', 'uint32');
+      unit<float32> NrHa               := BaseUnit('NrHa', 'float32');
+      unit<float32> NrInhabitantsPerHa := NrInhabitants / NrHa;
+   }
+   container RegionalInformation
+   :  Using       = "Units",
+   ,  StorageName = "%projDir%/data/regionalinfo.mdb"
+   {
+      unit<uint32> Country: SqlString = "SELECT * FROM Country ORDER BY CountryID"
+      {
+         attribute<NrInhabitants> Inhabitants;
+         attribute<NrCows>        Cows;
+         attribute<NrHa>          Area;
+      }
+      unit<uint32> EU15:  SqlString = "SELECT * FROM EU15 ORDER BY EU15ID"
+      {
+         attribute<NrInhabitants> Inhabitants;
+         attribute<NrHa>          Area;
+      }
+      container Calculations: Using = "RegionalInformation"`
+      {
+         attribute<uint32>             SumInhabitantsAndCows  (Country) := Country/Inhabitants + Country/Cows;
+         attribute<NrInhabitants>      SumInhabitants         (Country) := Country/Inhabitants + EU15/Inhabitants;
+         attribute<NrInhabitantsPerHa> NrInhabitantsPerHa     (Country) := Country/Inhabitants / Country/Area;
+      }
+   }
 }
 ```
 
@@ -98,7 +98,7 @@ The number of inhabitants supplier in the expression need to be converted to a f
 The following expression will solve the problem:
 
 ```
-:= float32(Country/Inhabitants) / CountryInfo/Area;
+:= float32(Country/Inhabitants) / CountryInfo/Area;
 ```
 
 With this expression the attribute NrInhabitantsPerHa can be calculated.

@@ -46,7 +46,7 @@ The value type of all arguments must match.
 variant 1:
 
 ```
-attribute<destination> destination_rel  (origin) := connect(destination/geometry, origin/geometry);
+attribute<destination> destination_rel  (origin) := connect(destination/geometry, origin/geometry);
 ```
 
 | origin/geometry  |**destination_rel** |
@@ -71,7 +71,7 @@ attribute<destination> destination_rel  (origin) := connect(destination/geom
 variant 2:
 
 ```
-unit<uint32> location2road := connect(road/geometry, location/geometry);
+unit<uint32> location2road := connect(road/geometry, location/geometry);
 ```
 
 | road/geometry                                         |

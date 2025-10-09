@@ -31,7 +31,7 @@ The *point_dataitem_dest* argument should contain unique geometries. Use the [[u
 
 ## example
 ```
-attribute<dest> dest_rel (org) := capacitated_connect(dest/geometry, dest/capacity, org/geometry, org/temp);
+attribute<dest> dest_rel (org) := capacitated_connect(dest/geometry, dest/capacity, org/geometry, org/temp);
 ```
 
 | org/geometry     | org/temp | **dest_rel** |

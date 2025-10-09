@@ -6,7 +6,7 @@ The *Select Distinct ... From ...* statement is used to select unique occurrence
 
 Assume the following SQL Statement:
 
-**Select Distinct** Town **From** Appartment
+**Select Distinct** Town **From** Appartment
 
 This statement can be applied on our [relation model](http://wiki.objectvision.nl/index.php/Relational_model_versus_Semantic_arrays), resulting in the following data:
 
@@ -17,17 +17,17 @@ For a SQL Distinct statement in the GeoDMS a new [[domain unit]] needs to be con
 GeoDMS configuration (the Appartment domain unit is configured in a src container):
 
 ```
-unit<uint32> Town := unique(src/Appartment/Town);
+unit<uint32> Town := unique(src/Appartment/Town);
 ```
 
 ## multiple attributes selection
 
 Assume the following SQL Statement:
 
-**Select Distinct** Town, ZipCode **From** Appartment
+**Select Distinct** Town, ZipCode **From** Appartment
 
 The GeoDMS [[unique]] function does not support multiple [[arguments|argument]]. Therefore concatenate the Town and ZipCode attributes, see the example:
 
 ```
-unit<uint32> TownZipCode := unique(src/Appartment/Town + '_' + src/Appartment/ZipCode);
+unit<uint32> TownZipCode := unique(src/Appartment/Town + '_' + src/Appartment/ZipCode);
 ```

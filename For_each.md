@@ -64,14 +64,14 @@ The evaluation of a for_each is executed when the meta/scheme information is gen
 
 ### Example 1
 ```
-container regions := for_each_nedvld(> 
-       Relational/Region/Name                 // name
-      ,'Relational/Region/NrInhabitants[rel]' // expression
-      ,void                                   // domain unit
-      ,uint32                                 // values unit
-      ,Relational/Region/Label                // label
-      ,Relational/Region/Descr                // description
-   );
+container regions := for_each_nedvld(> 
+       Relational/Region/Name                 // name
+      ,'Relational/Region/NrInhabitants[rel]' // expression
+      ,void                                   // domain unit
+      ,uint32                                 // values unit
+      ,Relational/Region/Label                // label
+      ,Relational/Region/Descr                // description
+   );
 ```
 
 | Name         | rel | NrInhabitants | Label | Descr |
@@ -86,27 +86,27 @@ container regions := for_each_nedvld(> 
 
 ### Example 2
 ```
-container FactorData := for_each_ndvnda( 
-       MetaData/Factors/Name                      // name
-      ,Geography/Albers1kmGrid                    // domain unit
-      ,Units                                      // container with configuration of values units
-      ,MetaData/Factors/ValuesUnit                // values units
-      ,MetaData/Factors/Descr                     // description
-      ,'%sourceDataProjDir%/'+FileName+'.tif'     // storage name
-  );   
+container FactorData := for_each_ndvnda( 
+       MetaData/Factors/Name                      // name
+      ,Geography/Albers1kmGrid                    // domain unit
+      ,Units                                      // container with configuration of values units
+      ,MetaData/Factors/ValuesUnit                // values units
+      ,MetaData/Factors/Descr                     // description
+      ,'%sourceDataProjDir%/'+FileName+'.tif'     // storage name
+  );   
 ```
 
 *result: container Factordata with an attribute for each factor. These factors are read from .tif storages. The name, domain and values unit, description, storagename and cdf for these attributes are determined by the for_each_ndvndacu function. The values units read from the data item: MetaData/Factors/ValuesUnit(fourth argument) need to be direct subitems of the Units(third argument) container.*
 
 ### Example 3
 ```
-container RegionGrids := for_each_nedvn(
-       UniqueRegionRefs/Values                             // name
-      ,'JrcFactorData/' + URR/Values + '[domain/grid_rel]' // expression
-      ,domain                                              // domain unit
-      ,Geography/Regions                                   // container with configuration of values units
-      ,UniqueRegionRefs/Values                             // values units
-); 
+container RegionGrids := for_each_nedvn(
+       UniqueRegionRefs/Values                             // name
+      ,'JrcFactorData/' + URR/Values + '[domain/grid_rel]' // expression
+      ,domain                                              // domain unit
+      ,Geography/Regions                                   // container with configuration of values units
+      ,UniqueRegionRefs/Values                             // values units
+); 
 ```
 
 *result: container RegionGrids with an attribute for each UniqueRegionRefs. The name, expression, domain and values unit for these attributes are determined by the for_each_nedvn function. The values units read from the data item: UniqueRegionRefs/Values(fifth argument) need to be direct subitems of the Geography/Regions(fourth argument) container.*
@@ -114,20 +114,20 @@ container RegionGrids := for_each_nedvn(
 
 ### Example 4
 ```
-container Distmatrices_100m := for_each_nex(
-    Matrix/name
-   ,'Distmatrices/Impl_100m/' + Matrix/name + '/PotRange'
-   ,spoint
+container Distmatrices_100m := for_each_nex(
+    Matrix/name
+   ,'Distmatrices/Impl_100m/' + Matrix/name + '/PotRange'
+   ,spoint
 );
 ```
 
 ### Example 5
 ```
-container Read_Shapefiles := for_each_nxat(
-    Classifications/Services/name
-   ,uint32
-   ,'%ProjDir%/Data/cor/'+ Corridor_name +'/src/' + Services/name +'_' + Corridor_name +'_bb_200km.shp'
-   ,"gdal.vect"
+container Read_Shapefiles := for_each_nxat(
+    Classifications/Services/name
+   ,uint32
+   ,'%ProjDir%/Data/cor/'+ Corridor_name +'/src/' + Services/name +'_' + Corridor_name +'_bb_200km.shp'
+   ,"gdal.vect"
 );
 ```
 

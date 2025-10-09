@@ -1,10 +1,10 @@
 Available [[visualisation style]] [[subitems|subitem]] for [[arc]] data:
 
 ```
-parameter<uint32> PenColor      := rgb(255,0,0), DialogType = "PenColor";
-parameter<int16>  PenWidth      := 2s          , DialogType = "PenWidth";
-parameter<meter>  PenWorldWidth := 5[meter]    , DialogType = "PenWorldWidth";
-parameter<int16>  PenStyle      := 0s          , DialogType = "PenStyle";
+parameter<uint32> PenColor      := rgb(255,0,0), DialogType = "PenColor";
+parameter<int16>  PenWidth      := 2s          , DialogType = "PenWidth";
+parameter<meter>  PenWorldWidth := 5[meter]    , DialogType = "PenWorldWidth";
+parameter<int16>  PenStyle      := 0s          , DialogType = "PenStyle";
 ```
 
 ## description

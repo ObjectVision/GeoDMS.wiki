@@ -45,7 +45,7 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 ## example
 
 ```
-unit<uint32> split_polygons := split_polygon(geometry);
+unit<uint32> split_polygons := split_polygon(geometry);
 ```
 
 The number or resulting entries is based on the number of null coordinates plus 1.

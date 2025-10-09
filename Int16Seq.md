@@ -27,7 +27,7 @@ The [[composition type|composition]] need to be configured to poly. The [[Sequen
 ## example
 
 ```
-parameter<string> param              := '{10: 41 9999 42 10 600 1 7 116 0 110}';
+parameter<string> param              := '{10: 41 9999 42 10 600 1 7 116 0 110}';
 parameter<int16>  param_int16 (poly) := int16Seq(source/param);
 ```
 

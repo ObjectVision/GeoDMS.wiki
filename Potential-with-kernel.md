@@ -21,43 +21,43 @@ Neighborhood operations are for instance used to:
 The example originates from a performance contest of the [Spatial Analysis department of the Vrije Universiteit Amsterdam](https://www.geodms.nl/downloads/VU/Ov_for_SpaceToGo_Contest.pdf). In the contest a 1 km world wide grid and a 50 km kernel were used.
 
 ```
-container contest
-{   
-   unit<fpoint>  WorldBaseUnit;
-   unit<float32> potential;
+container contest
+{   
+   unit<fpoint>  WorldBaseUnit;
+   unit<float32> potential;
 
-   container Kernel
-   {
-      unit<uint32> Dist2Range;
-      unit<spoint> pot50km := range(spoint, point(-50s, -50s), point(51s, 51s))
-      {
-         attribute<Dist2Range> distMatr  := dist2(point(0s, 0s, .), Dist2Range);
-         attribute<Potentiaal> AbsWeight := distMatr <= 2500 ? 1s : 0s;
-      }
-   }
-   container SourceData
-   {
-      unit<wpoint> wetlands
-      :   Descr           = "Arc/Info binary grid"
-      ,   StorageName     = "%sourcedatadir%/SpaceToGo/wetlands1"
-      ,   StorageType     = "gdal.grid"
-      ,   DialogData      = "WorldBaseUnit"
-      ,   StorageReadOnly = "True"
-      {
-          unit<wpoint>     World1kmGrid := TiledUnit(point(1024w, 1024w,.));
-          attribute<uint8> ReadData  (World1kmGrid);
-          attribute<bool>  IsWetLand (World1kmGrid) := ReadData == 1b;
-      }
-  }
-  container Result
-  {
-    attribute<float32> Potential50km (SourceData/wetlands/World1kmGrid) := 
+   container Kernel
+   {
+      unit<uint32> Dist2Range;
+      unit<spoint> pot50km := range(spoint, point(-50s, -50s), point(51s, 51s))
+      {
+         attribute<Dist2Range> distMatr  := dist2(point(0s, 0s, .), Dist2Range);
+         attribute<Potentiaal> AbsWeight := distMatr <= 2500 ? 1s : 0s;
+      }
+   }
+   container SourceData
+   {
+      unit<wpoint> wetlands
+      :   Descr           = "Arc/Info binary grid"
+      ,   StorageName     = "%sourcedatadir%/SpaceToGo/wetlands1"
+      ,   StorageType     = "gdal.grid"
+      ,   DialogData      = "WorldBaseUnit"
+      ,   StorageReadOnly = "True"
+      {
+          unit<wpoint>     World1kmGrid := TiledUnit(point(1024w, 1024w,.));
+          attribute<uint8> ReadData  (World1kmGrid);
+          attribute<bool>  IsWetLand (World1kmGrid) := ReadData == 1b;
+      }
+  }
+  container Result
+  {
+    attribute<float32> Potential50km (SourceData/wetlands/World1kmGrid) := 
        potential(
-            float32(SourceData/wetlands/IsWetLand)
-           ,float32(kernel/pot50km/AbsWeight)
-       )
-     ,  StorageName = "%LocalDataProjDir%/Potential50km_float32.tif";
-   }
+            float32(SourceData/wetlands/IsWetLand)
+           ,float32(kernel/pot50km/AbsWeight)
+       )
+     ,  StorageName = "%LocalDataProjDir%/Potential50km_float32.tif";
+   }
 }
 
 ```

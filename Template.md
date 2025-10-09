@@ -18,16 +18,16 @@ The following example shows a template used to:
 -   [[Instantiate another template|Case instantiation]] that aggregates the results to different spatial levels
 
 ```
-Template CombineDistWithANDcond
+Template CombineDistWithANDcond
 {
-  // begin case parameters
-  attribute<meter> dist1 (bag/vbo);
-  attribute<meter> dist2 (bag/vbo);
-  // end case parameters
+  // begin case parameters
+  attribute<meter> dist1 (bag/vbo);
+  attribute<meter> dist2 (bag/vbo);
+  // end case parameters
 
-  attribute<meter> farest_dist (bag/vbo) := max_elem(dist1, dist1);
+  attribute<meter> farest_dist (bag/vbo) := max_elem(dist1, dist1);
 
-  container aggregations := Aggtemplate(farest_dist);
+  container aggregations := Aggtemplate(farest_dist);
 }
 ```
 
@@ -54,7 +54,7 @@ This way a nested structure of templates calling other templates can be set up.
 Until GeoDMS version 7.120 the syntax:
 
 ```
-container templateName: IsTemplate = "True"
+container templateName: IsTemplate = "True"
 ```
 
 was used.

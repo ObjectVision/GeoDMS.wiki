@@ -1,12 +1,12 @@
 For [[point]] and [[polygon]] data, labels can be visualised in the map view. Available [[visualisation style]] [[subitems|subitem]] for labels:
 
 ```
-parameter<string>  LabelText      := 'Netherlands'   , DialogType = "LabelText";
-parameter<uint32>  LabelColor     := rgb(255,0,0)    , DialogType = "LabelColor";
-parameter<uint32>  LabelBackColor := rgb(255,255,0)  , DialogType = "LabelBackColor";
-parameter<float32> LabelSize      := 8f              , DialogType = "LabelSize"
-parameter<meter>   LabelWorldSize := 10[meter]       , DialogType = "LabelWorldSize";
-parameter<string>  LabelFont      := 'Arial'         , DialogType = "LabelFont";
+parameter<string>  LabelText      := 'Netherlands'   , DialogType = "LabelText";
+parameter<uint32>  LabelColor     := rgb(255,0,0)    , DialogType = "LabelColor";
+parameter<uint32>  LabelBackColor := rgb(255,255,0)  , DialogType = "LabelBackColor";
+parameter<float32> LabelSize      := 8f              , DialogType = "LabelSize"
+parameter<meter>   LabelWorldSize := 10[meter]       , DialogType = "LabelWorldSize";
+parameter<string>  LabelFont      := 'Arial'         , DialogType = "LabelFont";
 ```
 
 ## description

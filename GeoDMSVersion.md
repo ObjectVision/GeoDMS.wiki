@@ -35,7 +35,7 @@ The first semantic version number is 8.5.0 in order to order well with earlier v
 ## example
 
 ```
-parameter<float64> GeoDMSVersion := GeoDMSVersion();
+parameter<float64> GeoDMSVersion := GeoDMSVersion();
 ```
 
 *result: GeoDMSVersion = 5.61*

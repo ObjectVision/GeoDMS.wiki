@@ -15,7 +15,7 @@ data item *polygon_data_item* with fpoint or dpoint [[value type]] and [[composi
 ## example
 
 ```
-attribute<point_rd> cb (district) := center_bound(district/geometry);
+attribute<point_rd> cb (district) := center_bound(district/geometry);
 ```
 
 | district/geometry      | **cb**               |

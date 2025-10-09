@@ -47,7 +47,7 @@ If that does not solve the issue, we advice to first use the [[split_polygon]] f
 
 ## example
 ```
-attribute<fpoint> polygon_buffer (polygon, district) := bg_buffer_multi_polygon(polyset/geometry, 10.0, 16b);
+attribute<fpoint> polygon_buffer (polygon, district) := bg_buffer_multi_polygon(polyset/geometry, 10.0, 16b);
 ```
 
 more examples of buffer functions can be found here: [[Buffer processing|Buffer processing example]]

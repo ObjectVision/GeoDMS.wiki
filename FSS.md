@@ -13,33 +13,33 @@ We therefore advice to use the FSS as exchange format between GeoDMS projects.
 ### Writing FSS:
 
 ```
-unit<uint32> place := XML/woonplaats/ParsedXML/bag_LVC_Woonplaats
-,   StorageName = "= FSSDir + '/place.fss'"
+unit<uint32> place := XML/woonplaats/ParsedXML/bag_LVC_Woonplaats
+,   StorageName = "= FSSDir + '/place.fss'"
 {
-   attribute<rdc_mm> geom (polygon) := XML/woonplaats/geoBuilder/result;
-   attribute<string> id             := bag_LVC_identificatie;
-   attribute<string> name           := bag_LVC_woonplaatsNaam;
-   container meta
-   {
-      attribute<string> status (..) := bag_LVC_woonplaatsStatus;
-   }
+   attribute<rdc_mm> geom (polygon) := XML/woonplaats/geoBuilder/result;
+   attribute<string> id             := bag_LVC_identificatie;
+   attribute<string> name           := bag_LVC_woonplaatsNaam;
+   container meta
+   {
+      attribute<string> status (..) := bag_LVC_woonplaatsStatus;
+   }
 }
 ```
 ### Reading FSS:
 
 ```
 unit<uint32> place
-:   StorageName     = "= FSSDir + '/place.fss'"
-,   StorageReadOnly = "True"
+:   StorageName     = "= FSSDir + '/place.fss'"
+,   StorageReadOnly = "True"
 {
-   attribute<geometries/rdc_mm> geom (polygon);
-   attribute<string>            id;
-   attribute<string>            name;
+   attribute<geometries/rdc_mm> geom (polygon);
+   attribute<string>            id;
+   attribute<string>            name;
 
-   container meta
-   {
-      attribute<string> status (..);
-   }
+   container meta
+   {
+      attribute<string> status (..);
+   }
 }
 ```
 A FSS Storage always need to configured for a [[unit]] as in the storage the number of entries is stored. Configuring a FSS for a container results in an error while reading the data.
@@ -52,19 +52,19 @@ The [[value types|value type]] of the attribute read from the fss files need to 
 
 #### Reading FSS with a subfolder using a for each loop
 ```
-unit<uint32> place
-: StorageName     = "= FSSDir + '/place.fss'"
-, StorageReadOnly = "True"
+unit<uint32> place
+: StorageName     = "= FSSDir + '/place.fss'"
+, StorageReadOnly = "True"
 {
-  attribute<geometries/rdc_mm> geom (polygon);
-  attribute<string>            id;
-  attribute<string>            name;
+  attribute<geometries/rdc_mm> geom (polygon);
+  attribute<string>            id;
+  attribute<string>            name;
 
-  container meta :=
-      for_each_ndv(
-          status_types/name
-         , place
-         , string
-      );
+  container meta :=
+      for_each_ndv(
+          status_types/name
+         , place
+         , string
+      );
 }
 ```

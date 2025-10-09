@@ -27,7 +27,7 @@ The [[value type]] of the resulting [[attribute]] is the same as the value type 
 ## example
 
 ```
-attribute<float32> covariance (GridDomain) := matr_var(src, GridDomain);
+attribute<float32> covariance (GridDomain) := matr_var(src, GridDomain);
 ```
 
 src

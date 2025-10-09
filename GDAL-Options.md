@@ -43,6 +43,6 @@ For instance setting SQLite journal file to 'OFF':
 Options can be combined, for multiple options always use an [[attribute]]. The following example shows the configuration of reading a geoTiff with LZW compression, predictor level 2 and multithreading:
 
 ```
-unit<uint32> optionSet := range(uint32, 0, 3);
-attribute<string> GDAL_Options (optionSet): ['NUM_THREADS=ALL_CPUS', 'COMPRESS=LZW', 'PREDICTOR=2'];
+unit<uint32> optionSet := range(uint32, 0, 3);
+attribute<string> GDAL_Options (optionSet): ['NUM_THREADS=ALL_CPUS', 'COMPRESS=LZW', 'PREDICTOR=2'];
 ```

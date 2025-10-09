@@ -27,10 +27,10 @@ The value type of the new unit is configured as second argument.
 ## example
 
 ```
-container units
+container units
 {
-   unit<float32> m  := BaseUnit('meter', float32);
-   unit<float32> m2 := m * m;
+   unit<float32> m  := BaseUnit('meter', float32);
+   unit<float32> m2 := m * m;
 }
 ```
  result: configured base unit m and used in a derived unit m2.

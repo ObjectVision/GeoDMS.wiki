@@ -30,72 +30,72 @@ The following two examples show how to configure a geographic [[Grid Domain]] ba
 **I** (default order of **Y, X**):
 
 ```
-unit<fpoint> rdc_meter: Range = "[{300000, 0}, {625000, 280000})";
+unit<fpoint> rdc_meter: Range = "[{300000, 0}, {625000, 280000})";
 
-parameter<rdc_meter> TopLeftCoord := point(float32(625000), float32(10000), rdc_meter);
+parameter<rdc_meter> TopLeftCoord := point(float32(625000), float32(10000), rdc_meter);
 
-parameter<int16> nrofrows := int16(3250);
-parameter<int16> nrofcols := int16(2700);
+parameter<int16> nrofrows := int16(3250);
+parameter<int16> nrofcols := int16(2700);
 
-unit<spoint> rdc_100m
-:=  range(
-      gridset(
-         rdc_meter
-        ,point(float32(-100), float32(100), rdc_meter)
-        ,TopLeftCoord
-        ,spoint
-      )
-      ,point(int16(0), int16(0))
-      ,point(nrofrows, nrofcols)
-   )
-,  Descr = "rdCoords/100m van NW naar SE (3250 rows, 2700 cols)";
+unit<spoint> rdc_100m
+:=  range(
+      gridset(
+         rdc_meter
+        ,point(float32(-100), float32(100), rdc_meter)
+        ,TopLeftCoord
+        ,spoint
+      )
+      ,point(int16(0), int16(0))
+      ,point(nrofrows, nrofcols)
+   )
+,  Descr = "rdCoords/100m van NW naar SE (3250 rows, 2700 cols)";
 ```
 
 **II** (order overruled to **X, Y**):
 
 ```
-unit<point> rdc_meter: Range = "[{0, 300000}, {280000, 625000})";
+unit<point> rdc_meter: Range = "[{0, 300000}, {280000, 625000})";
 
-parameter<rdc_meter> TopLeftCoord := point(float32(10000), float32(625000), rdc_meter);
+parameter<rdc_meter> TopLeftCoord := point(float32(10000), float32(625000), rdc_meter);
 
-parameter<int16> nrofrows := int16(3250);
-parameter<int16> nrofcols := int16(2700);
+parameter<int16> nrofrows := int16(3250);
+parameter<int16> nrofcols := int16(2700);
 
-unit<spoint> rdc_100m
- :=  range(
-       gridset(
-          rdc_meter
-         ,point(float32(100), float32(-100), rdc_meter)
-         ,TopLeftCoord
-         ,spoint
-       )
-       ,point(int16(0), int16(0))
-       ,point(nrofcols, nrofrows)
-   )
-,  Descr = "rdCoords/100m van NW naar SE (3250 rows, 2700 cols)";
+unit<spoint> rdc_100m
+ :=  range(
+       gridset(
+          rdc_meter
+         ,point(float32(100), float32(-100), rdc_meter)
+         ,TopLeftCoord
+         ,spoint
+       )
+       ,point(int16(0), int16(0))
+       ,point(nrofcols, nrofrows)
+   )
+,  Descr = "rdCoords/100m van NW naar SE (3250 rows, 2700 cols)";
 ```
 
 **III** (advised from GeoDMS 14.9.0):
 
 ```
-unit<fpoint> rdc_meter := Range(fpoint, point_xy(0, 300000), point_xy(280000, 625000));
+unit<fpoint> rdc_meter := Range(fpoint, point_xy(0, 300000), point_xy(280000, 625000));
 
-parameter<rdc_meter> TopLeftCoord := point_xy(float32(10000), float32(625000), rdc_meter);
+parameter<rdc_meter> TopLeftCoord := point_xy(float32(10000), float32(625000), rdc_meter);
 
-parameter<int16> nrofrows := int16(3250);
-parameter<int16> nrofcols := int16(2700);
+parameter<int16> nrofrows := int16(3250);
+parameter<int16> nrofcols := int16(2700);
 
-unit<spoint> rdc_100m
- :=  range(
-       gridset(
-          rdc_meter
-         ,point_xy(float32(100), float32(-100), rdc_meter)
-         ,TopLeftCoord
-         ,spoint
-       )
-       ,point_xy(int16(0), int16(0))
-       ,point_xy(nrofcols, nrofrows)
-   )
-,  Descr = "rdCoords/100m van NW naar SE (3250 rows, 2700 cols)";
+unit<spoint> rdc_100m
+ :=  range(
+       gridset(
+          rdc_meter
+         ,point_xy(float32(100), float32(-100), rdc_meter)
+         ,TopLeftCoord
+         ,spoint
+       )
+       ,point_xy(int16(0), int16(0))
+       ,point_xy(nrofcols, nrofrows)
+   )
+,  Descr = "rdCoords/100m van NW naar SE (3250 rows, 2700 cols)";
 ```
 

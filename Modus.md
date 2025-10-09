@@ -27,8 +27,8 @@ An attribute might contain multiple most occurring non null values. In these cas
 ## example 1
 
 ```
-parameter<uint32> modusLifeStyleCode                      := modus(City/LifeStyleCode); result = 1
-attribute<uint32> modusLifeStyleCodeRegion (RegionDomain) := modus(City/LifeStyleCode, City/Region_rel);
+parameter<uint32> modusLifeStyleCode                      := modus(City/LifeStyleCode); result = 1
+attribute<uint32> modusLifeStyleCodeRegion (RegionDomain) := modus(City/LifeStyleCode, City/Region_rel);
 ```
 
 | City/LifeStyleCode | City/Region_rel |
@@ -56,10 +56,10 @@ attribute<uint32> modusLifeStyleCodeRegion (RegionDomain) := modus(City/Life
 ## example 2
 
 ```
-parameter<uint32> modusSeqA := modus(City/SeqA); result = 1
-parameter<uint32> modusSeqB := modus(City/SeqB); result = 1
-parameter<uint32> modusSeqC := modus(City/SeqC); result = 1
-parameter<uint32> modusSeqD := modus(City/SeqD); result = 1
+parameter<uint32> modusSeqA := modus(City/SeqA); result = 1
+parameter<uint32> modusSeqB := modus(City/SeqB); result = 1
+parameter<uint32> modusSeqC := modus(City/SeqC); result = 1
+parameter<uint32> modusSeqD := modus(City/SeqD); result = 1
 ```
 
 | City/LifeStyleCode | City/Region_rel |

@@ -29,6 +29,6 @@ The AtomicRegionMap need to have the LandUnitDomain as domain unit.
 ## example
 
 ````
-attribute<boolean> FreeLand (GridDomain) := InRegio;
-unit<uint32>       ADomain               := Subset(FreeLand), label = "allocation domain";
+attribute<boolean> FreeLand (GridDomain) := InRegio;
+unit<uint32>       ADomain               := Subset(FreeLand), label = "allocation domain";
 ````

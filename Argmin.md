@@ -30,7 +30,7 @@ Data items with Numeric or string value type
 ## example
 
 ```
-attribute<uint32> argminABC (DomDomain) := argmin(A, B, C);
+attribute<uint32> argminABC (DomDomain) := argmin(A, B, C);
 ```
 
 |A(int32),<BR>sequencenr: 0|B(int32),<BR>sequencenr: 1|C(int32),<BR>sequencenr: 2|argminABC|

@@ -23,29 +23,29 @@ The names of the MinClaims attributes need to match with the values of the TypeN
 
 container region
 {
-   unit<uint8> p1: nrofrows = 1;
-   unit<uint8> p2: nrofrows = 2;
+   unit<uint8> p1: nrofrows = 1;
+   unit<uint8> p2: nrofrows = 2;
 }
-container claim_source
+container claim_source
 {
-   unit<float32>      Meter      := BaseUnit('m', float32);
-   unit<float32>      Ha         := 10000.0 * Meter * Meter;
-   parameter<float32> nrHaPerCel := 1[claim_sources/Ha];
-   
-   container p1
-   {
-      attribute<Ha> Nature_min (region/p1) : [12];
-      attribute<Ha> Living_min (region/p1) :  [5];
-   }
-   container p2
-   {
-       attribute<Ha> Working_min (regionMaps/p2): [6,2];
-   }
- }
- container claims_min: Using = "claim_source"
- {
-    attribute<uint32> Living  (region/p1) := uint32(p1/Living_min  / nrHaPerCel);
-    attribute<uint32> Working (region/p2) := uint32(p2/Working_min / nrHaPerCel);
-    attribute<uint32> Nature  (region/p1) := uint32(p1/Nature_min  / nrHaPerCel);
+   unit<float32>      Meter      := BaseUnit('m', float32);
+   unit<float32>      Ha         := 10000.0 * Meter * Meter;
+   parameter<float32> nrHaPerCel := 1[claim_sources/Ha];
+   
+   container p1
+   {
+      attribute<Ha> Nature_min (region/p1) : [12];
+      attribute<Ha> Living_min (region/p1) :  [5];
+   }
+   container p2
+   {
+       attribute<Ha> Working_min (regionMaps/p2): [6,2];
+   }
+ }
+ container claims_min: Using = "claim_source"
+ {
+    attribute<uint32> Living  (region/p1) := uint32(p1/Living_min  / nrHaPerCel);
+    attribute<uint32> Working (region/p2) := uint32(p2/Working_min / nrHaPerCel);
+    attribute<uint32> Nature  (region/p1) := uint32(p1/Nature_min  / nrHaPerCel);
 }
 ````

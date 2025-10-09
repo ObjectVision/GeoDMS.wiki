@@ -11,11 +11,11 @@ There are two options to convert [[vector data]] between different coordinate sy
 2. Use configured [EPSG codes](https://en.wikipedia.org/wiki/EPSG_Geodetic_Parameter_Dataset):
 
 ```
-unit<upoint> rdc_base   : SpatialReference = "EPSG:28992";
-unit<dpoint> wgs84_base : SpatialReference = "EPSG:4326";
+unit<upoint> rdc_base   : SpatialReference = "EPSG:28992";
+unit<dpoint> wgs84_base : SpatialReference = "EPSG:4326";
 
-parameter<rdc_base>    rdc_point   := point(390390, 111612, rdc_base);
-parameter<wgs84_base> wgs84_point := convert(rdc_point, wgs84_base);
+parameter<rdc_base>    rdc_point   := point(390390, 111612, rdc_base);
+parameter<wgs84_base> wgs84_point := convert(rdc_point, wgs84_base);
 ```
 
 _Until 8.7.0 the format property was used instead of SpatialReference._
@@ -35,16 +35,16 @@ conversions within a coordinate system, for instance to integer coordinates or f
 
 See the following example (default order of Y, X in point functions, see [[XY order]]:
 ```
-unit<float32> m               := baseunit('m', float32), label = "meter";
-unit<fpoint>  point_rd_base   : SpatialReference = "EPSG:28992";
-unit<fpoint>  point_rd        := range(point_rd_base, point(300000[m],0[m]), point(625000[m],280000[m]));
-unit<ipoint>  point_rd_ipoint := ipoint(point_rd);
-unit<ipoint>  point_rd_hectom := //values unit for rijkdsriehoek coordinates in hectometers
-  gridset(point_rd, point(100f, 100f, point_rd), point(0f, 0f, point_rd), ipoint);
+unit<float32> m               := baseunit('m', float32), label = "meter";
+unit<fpoint>  point_rd_base   : SpatialReference = "EPSG:28992";
+unit<fpoint>  point_rd        := range(point_rd_base, point(300000[m],0[m]), point(625000[m],280000[m]));
+unit<ipoint>  point_rd_ipoint := ipoint(point_rd);
+unit<ipoint>  point_rd_hectom := //values unit for rijkdsriehoek coordinates in hectometers
+  gridset(point_rd, point(100f, 100f, point_rd), point(0f, 0f, point_rd), ipoint);
 
-attribute<point_rd>        geometry        (DomainUnit, polygon);
-attribute<point_rd_ipoint> geometry_ipoint (DomainUnit, polygon) := geometry[point_rd_ipoint];
-attribute<point_rd_hectom> geometry_hectom (DomainUnit, polygon) := geometry[point_rd_hectom];
+attribute<point_rd>        geometry        (DomainUnit, polygon);
+attribute<point_rd_ipoint> geometry_ipoint (DomainUnit, polygon) := geometry[point_rd_ipoint];
+attribute<point_rd_hectom> geometry_hectom (DomainUnit, polygon) := geometry[point_rd_hectom];
 ```
 
 The point_rd_ipoint && point_rd_hectom values units are configured based on the base unit of this coordinate system: point_rd (in meters).

@@ -4,8 +4,8 @@ Available [[visualisation style]] [[subitems|subitem]] for [[polygon]] data: For
 Available visualisation style subitems for the interior of the polygon:
 
 ```
-parameter<uint32> BrushColor := rgb(255,0,0), DialogType = "BrushColor";
-parameter<int16>  HatchStyle := 0s          , DialogType = "HatchStyle";
+parameter<uint32> BrushColor := rgb(255,0,0), DialogType = "BrushColor";
+parameter<int16>  HatchStyle := 0s          , DialogType = "HatchStyle";
 ```
 
 ## description

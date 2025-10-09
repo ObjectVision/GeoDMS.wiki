@@ -30,24 +30,24 @@ unit<uint32> Municipalities := SomeOtherUnit
 , StorageName = "%LocalDataProjDir%/BaseData/Municipalities.shp"
 , StorageType = "gdalwrite.vect"
 {
-   attribute<rdc>   geometry (poly) := SomeOtherUnit/geometry;
+   attribute<rdc>   geometry (poly) := SomeOtherUnit/geometry;
 }
 
 Container RegionSets
 , StorageName = "%LocalDataProjDir%/BaseData/RegionSets.gpkg"
 , StorageType = "gdalwrite.vect"
 {
-   unit<uint32> Municipalities := SomeOtherUnit   
-   {
-      attribute<rdc>   geometry (poly) := SomeOtherUnit/geometry;
-   }
+   unit<uint32> Municipalities := SomeOtherUnit   
+   {
+      attribute<rdc>   geometry (poly) := SomeOtherUnit/geometry;
+   }
 }
 
 unit<uint32> Municipality_Data := Municipalities 
 , StorageName = "%LocalDataProjDir%/BaseData/Municipalities.csv"
 , StorageType = "gdalwrite.vect"
 {
-   attribute<uint32>   nr_inhabitants := Municipalities /nr_inhabitants;
+   attribute<uint32>   nr_inhabitants := Municipalities /nr_inhabitants;
 }
 ```
 

@@ -22,7 +22,7 @@ ipoint(*a*) converts the coordinates of a point [[item|tree item]] *a* to the **
 ## example
 
 ```
-attribute<ipoint> ipointA (ADomain) := ipoint(A);
+attribute<ipoint> ipointA (ADomain) := ipoint(A);
 ```
 
 | A(*fpoint*)        | **ipointA**            | 

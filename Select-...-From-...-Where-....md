@@ -8,7 +8,7 @@ In the GeoDMS first a new [[domain unit]] needs to be configured with the e.g. t
 
 Assume the following SQL Statement:
 
-**Select** Street, Number, Zipcode, Town **From** Appartment **Where** Town = 'BTown'
+**Select** Street, Number, Zipcode, Town **From** Appartment **Where** Town = 'BTown'
 
 This statement can be applied on our [[Relational model versus Semantic arrays]], resulting in the following data:
 
@@ -17,7 +17,7 @@ This statement can be applied on our [[Relational model versus Semantic arrays]]
 GeoDMS configuration (the Appartment domain unit is configured in a src container):
 
 ```
-unit<uint32> singleAttSelection := 
+unit<uint32> singleAttSelection := 
    select_with_attr_by_cond(
       DDL_Create/Apartment
      ,DDL_Create/Apartment/Town == 'BTown'
@@ -32,7 +32,7 @@ Other [[selection functions]] can also be used.
 
 Assume the following SQL Statement:
 
-**Select** Street, Number, Zipcode, Town **From** Appartment **Where** ZipCode = 'AA6681' **And** Number = 3
+**Select** Street, Number, Zipcode, Town **From** Appartment **Where** ZipCode = 'AA6681' **And** Number = 3
 
 This statement can be applied on our relation model, resulting in the following data:
 

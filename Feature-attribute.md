@@ -10,11 +10,11 @@ Although the concept feature attribute contains the word attribute, it can also 
 For feature attributes it is advised to use the name: [[geometry]]. If another name is used, the feature attribute need to be configured for the vector [[domain unit]] with the following syntax:
 
 ```
-unit<uint32> house
-: DialogType = "map"
-, DialogData = "location"
-{ 
-   attribute<point_rd> location;
+unit<uint32> house
+: DialogType = "map"
+, DialogData = "location"
+{ 
+   attribute<point_rd> location;
 }
 ```
 

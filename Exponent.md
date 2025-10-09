@@ -17,7 +17,7 @@ exp(*exponent*) results in [[null]] values for the values of [[data item]] *expo
 ## example
 
 ```
-attribute<float32> expA (ADomain) := exp(A);
+attribute<float32> expA (ADomain) := exp(A);
 ```
 
 | A   | **expA**     |

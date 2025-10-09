@@ -9,22 +9,22 @@ container ExampleProject
 {
    container Units
    {
-       unit<float32> m  := BaseUnit('m', float32),  cdf  = "Classifications/M3K/Classes";
-       unit<float32> m2 := m * m;
-   }
-   #include <Classifications.dms>
-   container SourceData: Using = "Units"
-   {
-       // BAG is the registration of buildings and addresses in the Netherlands
-       container BAG
-       {
-           unit<uint32> vbo: StorageName = "%SourceDataDir/BagSnapshot/20190101/vbo.fss"
-           {
-               attribute<string>   identificatie;
-               attribute<units/m2> oppervlakte;
-           }
-       }
-   }
+       unit<float32> m  := BaseUnit('m', float32),  cdf  = "Classifications/M3K/Classes";
+       unit<float32> m2 := m * m;
+   }
+   #include <Classifications.dms>
+   container SourceData: Using = "Units"
+   {
+       // BAG is the registration of buildings and addresses in the Netherlands
+       container BAG
+       {
+           unit<uint32> vbo: StorageName = "%SourceDataDir/BagSnapshot/20190101/vbo.fss"
+           {
+               attribute<string>   identificatie;
+               attribute<units/m2> oppervlakte;
+           }
+       }
+   }
 }
 ```
 

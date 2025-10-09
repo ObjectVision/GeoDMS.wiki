@@ -13,7 +13,7 @@ GeoDmsPlatform() results in a string [[parameter]] indicating if the running Geo
 ## example
 
 ```
-parameter<string> GeoDmsPlatform := GeoDmsPlatform();
+parameter<string> GeoDmsPlatform := GeoDmsPlatform();
 ```
 
 *result: GeoDmsPlatform = Win32 or GeoDmsPlatform = X64*

@@ -14,7 +14,7 @@ argmin_alldefined(*a*, *b*, .. , *n*) is a variant of the [[argmin]] function re
 
 ## example
 ```
-attribute<uint32> argmin_alldefinedABC (DomDomain) := argmin_alldefined(A, B, C);
+attribute<uint32> argmin_alldefinedABC (DomDomain) := argmin_alldefined(A, B, C);
 ```
 
 |A(int32),<BR>sequencenr: 0|B(int32),<BR>sequencenr: 1|C(int32),<BR>sequencenr: 2|argmin_alldefinedABC|

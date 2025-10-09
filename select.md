@@ -35,9 +35,9 @@ Use the [[collect_by_cond]] function to relate [[attributes|attribute]] to the n
 ## example
 
 ```
-unit<uint32> ZHCities := select(City/RegionCode == 200)
+unit<uint32> ZHCities := select(City/RegionCode == 200)
 {
-   attribute<string> name := collect_by_cond(., City/RegionCode == 200, City/Name);
+   attribute<string> name := collect_by_cond(., City/RegionCode == 200, City/Name);
 }
 ```
 

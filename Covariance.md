@@ -25,14 +25,14 @@ The [[value type]] of the resulting [[data item]] is float32 or float64.
 ## example
 
 ```
-1. parameter<float32> covNrInhabitantsTemp                := 
-   cov(float32(City/NrInhabitants), City/avgDailyTemperature); result = -156.25
-2. attribute<float32> covNrInhabitantsTempRegion (Region) :=
+1. parameter<float32> covNrInhabitantsTemp                := 
+   cov(float32(City/NrInhabitants), City/avgDailyTemperature); result = -156.25
+2. attribute<float32> covNrInhabitantsTempRegion (Region) :=
    cov(
-       float32(City/NrInhabitants)
-     , City/avgDailyTemperature
-     , City/RegionNr
-  );
+       float32(City/NrInhabitants)
+     , City/avgDailyTemperature
+     , City/RegionNr
+  );
 ```
 
 | City/NrInhabitants | City/avgDailyTemperature | City/Region_rel |

@@ -100,23 +100,23 @@ More information on the discrete allocation function can also be found in our wi
 
 ## example
 ````
-container allocate_discrete := 
-   discrete_alloc(
-       lu_type/name
-      ,Compacted/ADomain
-      ,Compacted/SuitabilityMaps
-      ,lu_type/partioning
-      ,lu_type/PartioningName
-      ,AtomicRegions
-      ,Compacted/AtomicRegionsMap
-      ,claims_min
-      ,claims_max
-      ,threshold
-      ,FeasibleSolution
-   )
- {
-    attribute<lu_type> alloc (GridDomain) := landuse[Compacted/BaseGrid];
- }
+container allocate_discrete := 
+   discrete_alloc(
+       lu_type/name
+      ,Compacted/ADomain
+      ,Compacted/SuitabilityMaps
+      ,lu_type/partioning
+      ,lu_type/PartioningName
+      ,AtomicRegions
+      ,Compacted/AtomicRegionsMap
+      ,claims_min
+      ,claims_max
+      ,threshold
+      ,FeasibleSolution
+   )
+ {
+    attribute<lu_type> alloc (GridDomain) := landuse[Compacted/BaseGrid];
+ }
 ````
 ## full script
 

@@ -24,10 +24,10 @@ The select_data is mostly used together with the [[select_with_attr_by_cond]] fu
 
 ## example
 ```
-unit<uint32> ZHCities := select_with_attr_by_cond(City, City/RegionCode == 200)
+unit<uint32> ZHCities := select_with_attr_by_cond(City, City/RegionCode == 200)
 {
-   attribute<string> name := 
-      select_data(., City/RegionCode == 200, CityLabels/Name);
+   attribute<string> name := 
+      select_data(., City/RegionCode == 200, CityLabels/Name);
 }
 ```
 

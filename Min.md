@@ -29,11 +29,11 @@ If there are no values to be aggregated for a group, the resulting value will be
 ## example
 
 ```
-parameter<uint32> minNrInh := min(City/NrInhabitants); result = 175
-parameter<string> minCity  := min(City/CityName);      result = ‘Amsterdam’
+parameter<uint32> minNrInh := min(City/NrInhabitants); result = 175
+parameter<string> minCity  := min(City/CityName);      result = ‘Amsterdam’
 
-attribute<uint32> minNrInhRegion    (Region) := min(City/NrInhabitants, City/Region_rel);
-attribute<string> minCityNameRegion (Region) := min(City/CityName, City/Region_rel);
+attribute<uint32> minNrInhRegion    (Region) := min(City/NrInhabitants, City/Region_rel);
+attribute<string> minCityNameRegion (Region) := min(City/CityName, City/Region_rel);
 ```
 
 | City/NrInhabitants | City/CityName | City/Region_rel |

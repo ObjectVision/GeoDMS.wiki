@@ -26,7 +26,7 @@ Data items with Numeric, string or bool [[value type]]
 ## example
 
 ```
-attribute<bool> geAB (CDomain) := ge_or_rhs_null(A, B);
+attribute<bool> geAB (CDomain) := ge_or_rhs_null(A, B);
 ```
 
 | A    | B    | **AgeB**  |

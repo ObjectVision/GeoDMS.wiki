@@ -40,8 +40,8 @@ where P is a GeoDms point type with signed integer coordinates, i.e. 16, 32, or 
 ## example
 
 ```
-parameter<ipoint> geometry (polygon) := bp_union_polygon(ipolygon(district/geometry));
-attribute<ipoint> geometry (polygon, region) := bp_union_polygon(ipolygon(district/geometry), district/region_rel);
+parameter<ipoint> geometry (polygon) := bp_union_polygon(ipolygon(district/geometry));
+attribute<ipoint> geometry (polygon, region) := bp_union_polygon(ipolygon(district/geometry), district/region_rel);
 ```
 
 ## see also

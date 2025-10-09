@@ -15,7 +15,7 @@ upolygon(*a*) converts the coordinates of a point [[item|tree item]] *a* with a 
 ## example
 
 ```
-attribute<upoint> upolygonA (SDomain, polygon) := upolygon(A);
+attribute<upoint> upolygonA (SDomain, polygon) := upolygon(A);
 ```
 
 | A(*fpolygon*)                                |**upolygonA**                                   |

@@ -30,7 +30,7 @@ This function may result in losing the adjacency of polygons and in overlapping 
 
 ## example
 ```
-attribute<fpoint> geometry_simplified (polygon, city) := bg_simplify_polygon(city/geometry, 10.0);
+attribute<fpoint> geometry_simplified (polygon, city) := bg_simplify_polygon(city/geometry, 10.0);
 ```
 
 ## see also:

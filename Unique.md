@@ -22,9 +22,9 @@ unit, see the example.
 ## example
 
 ```
-unit<uint32> Region := unique(City/RegionCode)
+unit<uint32> Region := unique(City/RegionCode)
 {
-   attribute<string> name := rjoin(Values, City/RegionCode, City/RegionName);
+   attribute<string> name := rjoin(Values, City/RegionCode, City/RegionName);
 }
 ```
 

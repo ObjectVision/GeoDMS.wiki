@@ -18,16 +18,16 @@ A [crosstab](https://en.wikipedia.org/wiki/Contingency_table) is a type of table
 Assume this data is read from a .[[csv]] storage, the GeoDMS configuration would look like this:
 
 ```
-unit<uint32> DistrictTimePeriod:
-   StorageName      =  "%SourceDataProjDir/districs.csv"
-,  StorageType      =  "gdal.vect"
-,  StorageReadOnly  = "True"
+unit<uint32> DistrictTimePeriod:
+   StorageName      =  "%SourceDataProjDir/districs.csv"
+,  StorageType      =  "gdal.vect"
+,  StorageReadOnly  = "True"
 {
-   attribute<string>          districtname;
-   attribute<nr_persons>      nr_inhabitants;
-   attribute<degrees_celsius> avg_temperature;
-   attribute<string>          statename;
-   attribute<string>          year;
+   attribute<string>          districtname;
+   attribute<nr_persons>      nr_inhabitants;
+   attribute<degrees_celsius> avg_temperature;
+   attribute<string>          statename;
+   attribute<string>          year;
 }
 ```
 
@@ -49,11 +49,11 @@ A potential crosstab, based on the source data, could look like this (each cell 
 DistrictTimePeriod unit configuration:
 
 ```
-unit<uint32> DistrictTimePeriod: ...
+unit<uint32> DistrictTimePeriod: ...
 {
-   ...
-   attribute<state>      state_rel      := rlookup(statename, state/label);
-   attribute<TimePeriod> TimePeriod_rel := rlookup(year,      TimePeriod/label);
+   ...
+   attribute<state>      state_rel      := rlookup(statename, state/label);
+   attribute<TimePeriod> TimePeriod_rel := rlookup(year,      TimePeriod/label);
 }
 ```
 
@@ -64,16 +64,16 @@ In the [[expression]] you aggregate the values towards the domain unit used for 
 Sum of inhabitants per State and TimePeriod (see result table) :
 
 ```
-container CrossTab_SumInhabitants :=
-   for_each_nedv(
-        TimePeriod/name
-      ,'sum(
-           DistrictTimePeriod/TimePeriod_rel == ' + string(id(TimePeriod)) +'[TimePeriod] 
-              ? DistrictTimePeriod/nr_inhabitants 
-              : 0[nr_persons]
-         , DistrictTimePeriod/state_rel)'
-      ,state
-      ,nr_persons
+container CrossTab_SumInhabitants :=
+   for_each_nedv(
+        TimePeriod/name
+      ,'sum(
+           DistrictTimePeriod/TimePeriod_rel == ' + string(id(TimePeriod)) +'[TimePeriod] 
+              ? DistrictTimePeriod/nr_inhabitants 
+              : 0[nr_persons]
+         , DistrictTimePeriod/state_rel)'
+      ,state
+      ,nr_persons
 );
 ```
 
@@ -83,15 +83,15 @@ not the value 0 is summed. This works well for quantities, but not for intensive
 Mean Temperature per State and TimePeriod
 
 ```
-container CrossTab_MeanTemperature :=
-   for_each_nedv(
-        TimePeriod/name
-      ,'mean(
-           DistrictTimePeriod/TimePeriod_rel == ' + string((id(TimePeriod)) +'[TimePeriod]
-             ? DistrictTimePeriod/AverageTemperature 
-             : (0 / 0)[degrees_celsius]
-         , DistrictTimePeriod/state_rel)'
-      ,state
-      ,degrees_celsius
+container CrossTab_MeanTemperature :=
+   for_each_nedv(
+        TimePeriod/name
+      ,'mean(
+           DistrictTimePeriod/TimePeriod_rel == ' + string((id(TimePeriod)) +'[TimePeriod]
+             ? DistrictTimePeriod/AverageTemperature 
+             : (0 / 0)[degrees_celsius]
+         , DistrictTimePeriod/state_rel)'
+      ,state
+      ,degrees_celsius
 );
 ```

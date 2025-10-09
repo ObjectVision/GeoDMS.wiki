@@ -35,7 +35,7 @@ The values type of *arcs* and *points* must match.
 
 ## example
 ```
-container location2road := connect_info(road/geometry, location/geometry);
+container location2road := connect_info(road/geometry, location/geometry);
 ```
 
 | road/geometry                                         |

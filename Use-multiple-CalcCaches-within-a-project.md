@@ -24,9 +24,9 @@ location with as project: MicroTst.dms and with as CalcCacheDir:
 commands is by creating a batch file with these commands and run the
 batch file.
 
-`SET GEODMS_DIRECTORIES_CALCCACHEDIR=C:\localdata\MyNewCalcCache`
+`SET GEODMS_DIRECTORIES_CALCCACHEDIR=C:\localdata\MyNewCalcCache`
 
-`"C:\Program Files (x86)\ObjectVision\GeoDms7031\GeoDmsGui.exe"  "C:\GeoDms\tst\Operator\cfg\MicroTst.dms"`
+`"C:\Program Files (x86)\ObjectVision\GeoDms7031\GeoDmsGui.exe"  "C:\GeoDms\tst\Operator\cfg\MicroTst.dms"`
 
 The result will be an activated [[GeoDMS GUI]].
 Intermediate (results) will be stored in a subfolder of the CalcCache

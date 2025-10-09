@@ -27,7 +27,7 @@ If you want to calculate the [[perimeter]], use a [[split_polygon]] function fir
 ## example
 
 ```
-attribute<meter> road_length (Road) := arc_length(road/geometry, meter);
+attribute<meter> road_length (Road) := arc_length(road/geometry, meter);
 ```
 
 |road/geometry                                       |road_length|

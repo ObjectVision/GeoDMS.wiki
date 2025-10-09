@@ -21,14 +21,14 @@ The following example shows how to read a .dbf file with [[gdal.vect]].
 
 #### example:
 ```
-unit<uint32> table: StorageName = "%projDir%/data/DBF.dbf"
-,  StorageType     = "gdal.vect"
+unit<uint32> table: StorageName = "%projDir%/data/DBF.dbf"
+,  StorageType     = "gdal.vect"
 ,  StorageReadOnly = "True"
 {
-  attribute<int32>   IntegerAtt;
-  attribute<float32> FloatAtt;
-  attribute<bool>    BoolAtt;
-  attribute<string>  StringAtt;
+  attribute<int32>   IntegerAtt;
+  attribute<float32> FloatAtt;
+  attribute<bool>    BoolAtt;
+  attribute<string>  StringAtt;
 }
 ```
 
@@ -37,13 +37,13 @@ The following example shows how to read a .dbf file with the dbf storagemanager.
 
 #### example:
 ```
-unit<uint32> table: StorageName = "%projDir%/data/DBF.dbf"
+unit<uint32> table: StorageName = "%projDir%/data/DBF.dbf"
 ,  StorageReadOnly = "True"
 {
-   attribute<int32>   IntegerAtt;
+   attribute<int32>   IntegerAtt;
    attribute<float32> FloatAtt;
-   attribute<bool>    BoolAtt;
-   attribute<string>  StringAtt;
+   attribute<bool>    BoolAtt;
+   attribute<string>  StringAtt;
 }
 ```
 
@@ -61,15 +61,15 @@ The following example shows how to write a .dbf file with the [[gdalwrite.vect]]
 
 #### example:
 ```
-unit <uint32> pc6_export := src/pc6
-,  StorageName     = "%localDataProjDir%/export_table.dbf"
-,  StorageType     = "gdalwrite.vect"
-,  StorageReadOnly = "false"
+unit <uint32> pc6_export := src/pc6
+,  StorageName     = "%localDataProjDir%/export_table.dbf"
+,  StorageType     = "gdalwrite.vect"
+,  StorageReadOnly = "false"
 {
-   attribute<uint32>  IntegerAtt := const(1, .);
-   attribute<float32> FloatAtt   := const(1f, .);
-   attribute<string>  StringAtt  := const('A', .);
-   attribute<bool>    BoolAtt    := const(true, .);
+   attribute<uint32>  IntegerAtt := const(1, .);
+   attribute<float32> FloatAtt   := const(1f, .);
+   attribute<string>  StringAtt  := const('A', .);
+   attribute<bool>    BoolAtt    := const(true, .);
 }
 ```
 
@@ -78,13 +78,13 @@ The following example shows how to write a .dbf file with the dbf storagemanager
 
 #### example:
 ```
-unit <uint32> pc6_export := src/pc6
-,  StorageName     = "%localDataProjDir%/export_table.dbf"
-,  StorageReadOnly = "false"
+unit <uint32> pc6_export := src/pc6
+,  StorageName     = "%localDataProjDir%/export_table.dbf"
+,  StorageReadOnly = "false"
 {
-   attribute<uint32>  IntegerAtt := const(1, .);
-   attribute<float32> FloatAtt   := const(1f, .);
-   attribute<string>  StringAtt  := const('A', .);
-   attribute<bool>    BoolAtt    := const(true, .);
+   attribute<uint32>  IntegerAtt := const(1, .);
+   attribute<float32> FloatAtt   := const(1f, .);
+   attribute<string>  StringAtt  := const('A', .);
+   attribute<bool>    BoolAtt    := const(true, .);
 }
 ```

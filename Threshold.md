@@ -19,5 +19,5 @@ parameter  *Treshold* with value type: int32
 ## example
 
 ````
-parameter<EurM2> treshold := 0[EurM2];
+parameter<EurM2> treshold := 0[EurM2];
 ````

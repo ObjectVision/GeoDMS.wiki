@@ -62,9 +62,9 @@ unit<uint32> Province := range(uint32, 1, 13)
 2. spoint domain unit
 
 ```
-unit<spoint> GridDomain := range(spoint, point(10s, 14s), point(15s, 19s))
-{ 
-   attribute<.> id := id(.);
+unit<spoint> GridDomain := range(spoint, point(10s, 14s), point(15s, 19s))
+{ 
+   attribute<.> id := id(.);
 }
 ```
 

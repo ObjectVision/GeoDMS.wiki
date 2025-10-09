@@ -29,5 +29,5 @@ The bg_outer_multi_polygon function can be used to get the outer boundary of a p
 
 ## example
 ```
-attribute<fpoint> outer_polygon (polygon, district) := bg_outer_multi_polygon(polyset/geometry);
+attribute<fpoint> outer_polygon (polygon, district) := bg_outer_multi_polygon(polyset/geometry);
 ```

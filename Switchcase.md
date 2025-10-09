@@ -29,13 +29,13 @@ Use the [[iif]] function if only one case (and the case other) is needed.
 ## example
 
 ```
-attribute<string> switchA (ADomain) :=
-   switch(
-        case(Source/floatA <  Source/floatB, 'A < B')
-      , case(Source/floatA >  Source/floatB, 'A > B')
-      , case(Source/floatA == Source/floatB, 'A = B')
-      , 'Missing'
-   );
+attribute<string> switchA (ADomain) :=
+   switch(
+        case(Source/floatA <  Source/floatB, 'A < B')
+      , case(Source/floatA >  Source/floatB, 'A > B')
+      , case(Source/floatA == Source/floatB, 'A = B')
+      , 'Missing'
+   );
 ```
 
 | A(float32) | B(float32) | **switchA**   |

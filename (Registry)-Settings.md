@@ -38,12 +38,12 @@ In earlier versions settings were also stored in Computer\\HKEY_CURRENT_USER\\So
 Multiple other entries might be stored in the registry. These are configuration settings from a specific configuration that can be used in other projects as well. Use the following syntax to configure such settings:
 
 ```
-container ConfigSettings 
+container ConfigSettings 
 {
-   container Overridable 
-   {
-      parameter<string> CBSDir: ['%sourceDataDir%/CBS'];
-   }
+   container Overridable 
+   {
+      parameter<string> CBSDir: ['%sourceDataDir%/CBS'];
+   }
 }
 ```
 

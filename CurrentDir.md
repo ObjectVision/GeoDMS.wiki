@@ -11,7 +11,7 @@
 ## example
 
 ```
-parameter<string> cdir := CurrentDir();
+parameter<string> cdir := CurrentDir();
 ```
 
 *result: cdir = 'c:/data/dev/prj/tst/Operator/cfg*'

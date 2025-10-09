@@ -19,7 +19,7 @@ data item or [[unit]] with Numeric [[value type]]
 ## example
 
 ```
-attribute<float32> sqrtA (ADomain) := sqrt(A);
+attribute<float32> sqrtA (ADomain) := sqrt(A);
 ```
 
 | A   |**sqrtA**  |

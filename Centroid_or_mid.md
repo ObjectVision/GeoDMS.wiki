@@ -27,7 +27,7 @@ data item *polygon_dataitem* with fpoint or dpoint [[value type]] and [[composit
 ## example
 
 ```
-attribute<point_rd> centroid_or_mid (district) := centroid_or_mid(district/geometry);
+attribute<point_rd> centroid_or_mid (district) := centroid_or_mid(district/geometry);
 ```
 
 | district/geometry      |**centroid_or_mid**   |

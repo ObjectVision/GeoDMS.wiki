@@ -24,15 +24,15 @@ The names of the regions ([[subitems|subitem]] of the third argument of the [[ov
 
 ## example
 ````
-unit<uint8> lu_type: nrofrows = 3
-{ 
-   attribute<string> PartioningName: ['Living','Working','Nature'];
+unit<uint8> lu_type: nrofrows = 3
+{ 
+   attribute<string> PartioningName: ['Living','Working','Nature'];
 }
 container regionSets
 {
-   attribute<regMaps/p1> Nature  (DomainGrid) := regMaps/p1Map;
-   attribute<regMaps/p1> Living  (DomainGrid) := regMaps/p1Map;
-   attribute<regMaps/p2> Working (DomainGrid) := regMaps/p2Map;
+   attribute<regMaps/p1> Nature  (DomainGrid) := regMaps/p1Map;
+   attribute<regMaps/p1> Living  (DomainGrid) := regMaps/p1Map;
+   attribute<regMaps/p2> Working (DomainGrid) := regMaps/p2Map;
 }
-unit<uint16> AtomicRegions := overlay(lu_type/PartioningName, DomainGrid, regionSets);
+unit<uint16> AtomicRegions := overlay(lu_type/PartioningName, DomainGrid, regionSets);
 ````

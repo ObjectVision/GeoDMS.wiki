@@ -191,19 +191,19 @@ In order to get $t_{ij}$ and $M_{ij}$, the calculated interaction potential and 
 - When no alternative link impedance is given, defined as an extra subitem of the resulting od-pair unit:
 
 ```
-attribute<float32> t_ij := impedance >= 1e+38f ? 0.0f : distDecay == 0.0f ? 1.0f : impedance^-distDecay;
+attribute<float32> t_ij := impedance >= 1e+38f ? 0.0f : distDecay == 0.0f ? 1.0f : impedance^-distDecay;
 ```
 
 Note that $t_{ij} >= max_dist$ only for od-pairs without available route, which only appears in results when no filtering option was used. If filtering was used and it is known that distDecay is non-zero, the above can be simplified to
 
 ```
-attribute<float32> t_ij := impedance^-distDecay;
+attribute<float32> t_ij := impedance^-distDecay;
 ```
 
 - When alternative(link_imp):alt_imp is used, use:
 
 ```
-attribute<float32> t_ij := !IsDefined(alt_imp) ? 0.0f : distDecay == 0.0f ? 1.0f : alt_imp^-distDecay;
+attribute<float32> t_ij := !IsDefined(alt_imp) ? 0.0f : distDecay == 0.0f ? 1.0f : alt_imp^-distDecay;
 ```
 
 - When **OrgZone_min** or **DstZone_min** were specified , replace the last impedance measure (**impedance** or **alt_imp**) by
@@ -214,13 +214,13 @@ attribute<float32> t_ij := !IsDefined(alt_imp) ? 0.0f : distDecay == 0.
 - The *M*<sub>*ij*</sub> can then be calculated with
 
 ```
-attribute<float32> M_ij := D_i[OrgZone_rel] <= 0.0f ? 0.0f : t_ij*D_i[OrgZone_rel]^(demand_alpha-1.0f);
+attribute<float32> M_ij := D_i[OrgZone_rel] <= 0.0f ? 0.0f : t_ij*D_i[OrgZone_rel]^(demand_alpha-1.0f);
 ```
 
 - if the demand for each zone i is assumed to be inelastic, i.e. demand_alpha == 0f, this can be simplified to
 
 ```
-attribute<float32> M_ij := D_i[OrgZone_rel] <= 0.0f ? 0.0f : t_ij*(1.0f / D_i)[OrgZone_rel];
+attribute<float32> M_ij := D_i[OrgZone_rel] <= 0.0f ? 0.0f : t_ij*(1.0f / D_i)[OrgZone_rel];
 ```
 
 An example of this can be found in the operator test configuration at **/Network/UnTiled/dijkstra_all_interaction**.

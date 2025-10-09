@@ -29,7 +29,7 @@ tree needs to be recalculated when a new session is started. To avoid
 this, use an indirect expression with in [[iif]]
 function, see the example:
 
-`parameter`<string>` version := = (GeoDmsVersion() < 7.120) ? 'oud' : 'nieuw';`
+`parameter`<string>` version := = (GeoDmsVersion() < 7.120) ? 'oud' : 'nieuw';`
 
 In this example, the GeoDMSVersion function is evaluated when updating
 the meta information. In the derived expression the session-specific
@@ -45,10 +45,10 @@ following example shows a way to still store these results in the
 [[CalcCache]]
 
 ```cpp
-attribute <float32> DistTo (TestGrid) := GridDist(resistance/grid,Test/PointSet/gridnr, const(0, Test/PointSet, impedance));
+attribute <float32> DistTo (TestGrid) := GridDist(resistance/grid,Test/PointSet/gridnr, const(0, Test/PointSet, impedance));
 
-attribute <float32> session_specific (TestGrid)d:= DistTo;
-attribute <float32>` persistent       (TestGrid)i:= DistTo + float32(0);`
+attribute <float32> session_specific (TestGrid)d:= DistTo;
+attribute <float32>` persistent       (TestGrid)i:= DistTo + float32(0);`
 ```
 
 In this example the

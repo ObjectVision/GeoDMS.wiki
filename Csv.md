@@ -17,10 +17,10 @@ The following example shows how to read a .csv file with the [[gdal.vect]] [[Sto
 
 #### example
 ```
-unit<uint32> pc6
-:  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
-,  StorageType     = "gdal.vect"
-,  StorageReadOnly = "True"
+unit<uint32> pc6
+:  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
+,  StorageType     = "gdal.vect"
+,  StorageReadOnly = "True"
 {
 }
 ```
@@ -43,26 +43,26 @@ See: <https://gdal.org/drivers/vector/csv.html#open-options> for a full list of 
 <details><summary>Examples on how to configure read options:</summary>
 
 ```
-container noheader
+container noheader
 {
-   unit<int32>       optionSet := range(uint32, 0, 1);
-   attribute<string> GDAL_Options (optionSet) : ['HEADERS=NO'];
+   unit<int32>       optionSet := range(uint32, 0, 1);
+   attribute<string> GDAL_Options (optionSet) : ['HEADERS=NO'];
 
-   unit<uint32> pc6_ignore_header
-   :  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
-   ,  StorageType     = "gdal.vect";
-   ,  StorageReadOnly = "True";
+   unit<uint32> pc6_ignore_header
+   :  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
+   ,  StorageType     = "gdal.vect";
+   ,  StorageReadOnly = "True";
 }
 
-container emptyvalues
+container emptyvalues
 {
-   unit<int32>       optionSet := range(uint32, 0, 1);
-   attribute<string> GDAL_Options (optionSet) : ['EMPTY_STRING_AS_NULL=YES'];
+   unit<int32>       optionSet := range(uint32, 0, 1);
+   attribute<string> GDAL_Options (optionSet) : ['EMPTY_STRING_AS_NULL=YES'];
 
-   unit<int32> pc6_empty_string_as_null
-   :  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
-   ,  StorageType     = "gdal.vect";
-   ,  StorageReadOnly = "True";
+   unit<int32> pc6_empty_string_as_null
+   :  StorageName     = "%SourceDataDir%/CBS/pc6_data.csv"
+   ,  StorageType     = "gdal.vect";
+   ,  StorageReadOnly = "True";
 }
 </PRE>
 
@@ -93,15 +93,15 @@ The following example shows how to write a .csv file with the [[gdalwrite.vect]]
 #### example
 
 ```
-unit <uint32> pc6_export := src/pc6
-,  StorageName     = "%localDataProjDir%/export_semicolon.csv"
-,  StorageType     = "gdalwrite.vect"
-,  StorageReadOnly = "false"
+unit <uint32> pc6_export := src/pc6
+,  StorageName     = "%localDataProjDir%/export_semicolon.csv"
+,  StorageType     = "gdalwrite.vect"
+,  StorageReadOnly = "false"
 {
-   attribute<uint32>  IntegerAtt := const(1, .);
-   attribute<float32> FloatAtt   := const(1f, .);
-   attribute<string>  StringAtt  := const('A', .);
-   attribute<bool>    BoolAtt    := const(true, .);
+   attribute<uint32>  IntegerAtt := const(1, .);
+   attribute<float32> FloatAtt   := const(1f, .);
+   attribute<string>  StringAtt  := const('A', .);
+   attribute<bool>    BoolAtt    := const(true, .);
 }
 ```
 
@@ -118,37 +118,37 @@ See: <https://gdal.org/drivers/vector/csv.html#layer-creation-options> for a ful
 <details><summary>Examples on how to configure write options:</summary>
 
 ```
-container comma
+container comma
 {
-   unit<uint32> optionSet := range(uint32, 0, 1);
-   attribute<string> GDAL_LayerCreationOptions (optionSet) : ["SEPARATOR=COMMA"];
+   unit<uint32> optionSet := range(uint32, 0, 1);
+   attribute<string> GDAL_LayerCreationOptions (optionSet) : ["SEPARATOR=COMMA"];
 
-   uni<<uint32> pc6_export := src/pc6
-   ,  StorageName     = "%localDataProjDir%/export_comma.csv"
-   ,  StorageType     = "gdalwrite.vect"
-   ,  StorageReadOnly = "false"
-   {
-      attribute<uint32>  IntegerAtt := const(1, .);
-      attribute<float32> FloatAtt   := const(1f, .);
-      attribute<string>  StringAtt  := const('A', .);
-      attribute<bool>    BoolAtt    := const(true, .);
-   }
+   uni<<uint32> pc6_export := src/pc6
+   ,  StorageName     = "%localDataProjDir%/export_comma.csv"
+   ,  StorageType     = "gdalwrite.vect"
+   ,  StorageReadOnly = "false"
+   {
+      attribute<uint32>  IntegerAtt := const(1, .);
+      attribute<float32> FloatAtt   := const(1f, .);
+      attribute<string>  StringAtt  := const('A', .);
+      attribute<bool>    BoolAtt    := const(true, .);
+   }
 }
 
-container geometry_as_wkt
+container geometry_as_wkt
 {
-   unit<uint32> optionSet := range(uint32, 0, 3);
-   attribute<string> GDAL_LayerCreationOptions (optionSet) : 
-      ["GEOMETRY=AS_WKT", "GEOMETRY_NAME=GEOMETRY", "CREATE_CSVT=YES"];
+   unit<uint32> optionSet := range(uint32, 0, 3);
+   attribute<string> GDAL_LayerCreationOptions (optionSet) : 
+      ["GEOMETRY=AS_WKT", "GEOMETRY_NAME=GEOMETRY", "CREATE_CSVT=YES"];
 
-   unit<uint32> poly := EsriShape/Polygon
-   ,  StorageName     = "%localDataProjDir%/poly.csv"
-   ,  StorageType     = "gdalwrite.vect"`
-   ,  StorageReadOnly = "false"`
-   {
-      attribute<fpoint> geometry (poly) := EsriShape/Polygon/Geometry;
-      attribute<string> label           := EsriShape/Polygon/Label;
-   }
+   unit<uint32> poly := EsriShape/Polygon
+   ,  StorageName     = "%localDataProjDir%/poly.csv"
+   ,  StorageType     = "gdalwrite.vect"`
+   ,  StorageReadOnly = "false"`
+   {
+      attribute<fpoint> geometry (poly) := EsriShape/Polygon/Geometry;
+      attribute<string> label           := EsriShape/Polygon/Label;
+   }
 }
 ```
 

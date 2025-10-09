@@ -44,7 +44,7 @@ where P is a GeoDms point type with signed integer coordinates, i.e. 16, 32, or 
 ## example
 
 ```
-unit<uint32> split_polygons := bp_split_polygon(geometry);
+unit<uint32> split_polygons := bp_split_polygon(geometry);
 ```
 
 The number of resulting entries is based on the number of null coordinates plus 1.

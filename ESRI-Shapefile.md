@@ -29,27 +29,27 @@ The GeoDMS supports two ways of reading ESRI Shapefiles:
 
 ```
 unit<uint32> location
-:  StorageName = "%projDir%/vectordata/points.shp"
-,  StorageType = "gdal.vect"
+:  StorageName = "%projDir%/vectordata/points.shp"
+,  StorageType = "gdal.vect"
 {
-   attribute<point_rd> geometry;
-   attribute<string>   name;
+   attribute<point_rd> geometry;
+   attribute<string>   name;
 }
 
 unit<uint32> region
-:  StorageName = "%projDir%/vectordata/region.shp"
-,  StorageType = "gdal.vect"
+:  StorageName = "%projDir%/vectordata/region.shp"
+,  StorageType = "gdal.vect"
 {
-   attribute<point_rd> geometry (polygon);
-   attribute<string>   name;
+   attribute<point_rd> geometry (polygon);
+   attribute<string>   name;
 }
 
 unit<uint32> road
-:  StorageName = "%projDir%/vectordata/road.shp"
-,  StorageType = "gdal.vect"
+:  StorageName = "%projDir%/vectordata/road.shp"
+,  StorageType = "gdal.vect"
 {
-   attribute<point_rd> geometry (arc);
-   attribute<string>   name;
+   attribute<point_rd> geometry (arc);
+   attribute<string>   name;
 }
 ```
 
@@ -76,22 +76,22 @@ Shapefiles can also still be read with the GeoDMS specific shapefile/dbf Storage
 <details><summary>how to configure reading point, polygon and arc data with shapefile/dbf StorageManager:</summary>
 
 ```
-unit<uint32> location: StorageName = "%projDir%/data/location.dbf"
+unit<uint32> location: StorageName = "%projDir%/data/location.dbf"
 {
-   attribute<point_rd> geometry: StorageName = "%projDir%/data/location.shp";
-   attribute<string>   name;
+   attribute<point_rd> geometry: StorageName = "%projDir%/data/location.shp";
+   attribute<string>   name;
 }
 
-unit<uint32> region: StorageName = "%projDir%/data/region.dbf"
+unit<uint32> region: StorageName = "%projDir%/data/region.dbf"
 {
-   attribute<point_rd> region (polygon): StorageName = "%projDir%/data/region.shp";
-   attribute<string>   name;
+   attribute<point_rd> region (polygon): StorageName = "%projDir%/data/region.shp";
+   attribute<string>   name;
 }
 
-unit<uint32> road:  StorageName = "%projDir%/data/road.dbf"
+unit<uint32> road:  StorageName = "%projDir%/data/road.dbf"
 {
-   attribute<point_rd> geometry (arc): StorageName = "%projDir%/data/road.shp";
-   attribute<string>   name;
+   attribute<point_rd> geometry (arc): StorageName = "%projDir%/data/road.shp";
+   attribute<string>   name;
 }
 ```
 
@@ -120,27 +120,27 @@ The GeoDMS supports two ways of writing ESRI Shapefiles:
 
 ```
 unit<uint32> location := SourceData/location
-,  StorageName = "%LocalalDataProjDir%/export/points.shp"
-,  StorageType = "gdalwrite.vect"
+,  StorageName = "%LocalalDataProjDir%/export/points.shp"
+,  StorageType = "gdalwrite.vect"
 {
-   attribute<point_rd> geometry := SourceData/location/geometry;
-   attribute<string>   name     := SourceData/location/name;
+   attribute<point_rd> geometry := SourceData/location/geometry;
+   attribute<string>   name     := SourceData/location/name;
 }
 
 unit<uint32> region := SourceData/region
-:  StorageName = "%projDir%/vectordata/region.shp"
-,  StorageType = "gdalwrite.vect"
+:  StorageName = "%projDir%/vectordata/region.shp"
+,  StorageType = "gdalwrite.vect"
 {
-   attribute<point_rd> geometry (polygon) := SourceData/region/geometry;
-   attribute<string>   name               := SourceData/region/name;
+   attribute<point_rd> geometry (polygon) := SourceData/region/geometry;
+   attribute<string>   name               := SourceData/region/name;
 }
 
 unit<uint32> road
-:  StorageName = "%projDir%/vectordata/road.shp"
-,  StorageType = "gdalwrite.vect"
+:  StorageName = "%projDir%/vectordata/road.shp"
+,  StorageType = "gdalwrite.vect"
 {
-   attribute<point_rd> geometry (arc) := SourceData/road/geometry;
-   attribute<string>   name           := SourceData/road/name;
+   attribute<point_rd> geometry (arc) := SourceData/road/geometry;
+   attribute<string>   name           := SourceData/road/name;
 }
 ```
 
@@ -162,17 +162,17 @@ See: <https://gdal.org/drivers/vector/shapefile.html#layer-creation-options> for
 <details><summary>example on how to configure a write option:</summary>
 
 ```
-container with_index
+container with_index
 {
-   unit<uint32> optionSet := range(uint32, 0, 1);
-   attribute<string> GDAL_LayerCreationOptions (optionSet) : ["SPATIAL_INDEX=YES"];
+   unit<uint32> optionSet := range(uint32, 0, 1);
+   attribute<string> GDAL_LayerCreationOptions (optionSet) : ["SPATIAL_INDEX=YES"];
 
    unit<uint32> location := SourceData/location
-   ,  StorageName = "%LocalalDataProjDir%/export/points.shp"
-   ,  StorageType = "gdalwrite.vect"
+   ,  StorageName = "%LocalalDataProjDir%/export/points.shp"
+   ,  StorageType = "gdalwrite.vect"
    {
-      attribute<point_rd> geometry := SourceData/location/geometry;
-      attribute<string>   name     := SourceData/location/name;
+      attribute<point_rd> geometry := SourceData/location/geometry;
+      attribute<string>   name     := SourceData/location/name;
    }
 }
 ``` 
@@ -195,22 +195,22 @@ container export
    unit<uint32&gt optionSet := range(uint32, 0, 2);
    attribute<string> GDAL_LayerCreationOptions (optionSet) : ["SPATIAL_INDEX=YES","RESIZE=YES"];
 
-   unit<uint32> location := SourceData/location, StorageName = "%projDir%/data/location.dbf"
+   unit<uint32> location := SourceData/location, StorageName = "%projDir%/data/location.dbf"
    {
-      attribute<point_rd> geometry := SourceData/Location/geometry, StorageName = "%projDir%/data/location.shp";
-      attribute<string>   name     := SourceData/Location/name;
+      attribute<point_rd> geometry := SourceData/Location/geometry, StorageName = "%projDir%/data/location.shp";
+      attribute<string>   name     := SourceData/Location/name;
    }
    
-   unit<uint32> region := SourceData/region, StorageName = "%projDir%/data/region.dbf"
+   unit<uint32> region := SourceData/region, StorageName = "%projDir%/data/region.dbf"
    {
-      attribute<point_rd> region (polygon) := SourceData/region/geometry,  StorageName = "%projDir%/data/region.shp";
-      attribute<string>   name             := SourceData/region/name;
+      attribute<point_rd> region (polygon) := SourceData/region/geometry,  StorageName = "%projDir%/data/region.shp";
+      attribute<string>   name             := SourceData/region/name;
    }
 
-   unit<uint32> road := SourceData/road,  StorageName = "%projDir%/data/road.dbf"
+   unit<uint32> road := SourceData/road,  StorageName = "%projDir%/data/road.dbf"
    {
-      attribute<point_rd> geometry (arc) := SourceData/road/geometry, StorageName = "%projDir%/data/road.shp";
-      attribute<string>   name           := SourceData/road/name;
+      attribute<point_rd> geometry (arc) := SourceData/road/geometry, StorageName = "%projDir%/data/road.shp";
+      attribute<string>   name           := SourceData/road/name;
    }
 }
 ```

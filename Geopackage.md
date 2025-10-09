@@ -12,12 +12,12 @@ Since GeoDMS version 7408, [[gdal.vect]] can be used to read geopackages.
 
 #### example:
 ```
-container snapshot_result
-:  StorageName     = "%LocalDataProjDir%/snapshot_gpkg_20220101.gpkg"
-,  StorageType     = "gdal.vect"
-,  StorageReadOnly = "True"
-,  SyncMode        = "allTables",
-,  DialogData      = "geography/point_rd";
+container snapshot_result
+:  StorageName     = "%LocalDataProjDir%/snapshot_gpkg_20220101.gpkg"
+,  StorageType     = "gdal.vect"
+,  StorageReadOnly = "True"
+,  SyncMode        = "allTables",
+,  DialogData      = "geography/point_rd";
 ```
 
 This configures a whole geopackage. The SyncMode [[property]] indicates all tables are read from the geopackage. All tables become [[domain units|domain unit]] and [[parent items|parent item]] for all [[attributes|attribute]]. These attributes can be configured explicitly or are read with a default [[value type]].
@@ -43,31 +43,31 @@ unit<uint32> location := SourceData/location
 
 2. multiple layers:
 
-container snapshot_result
-:  StorageName     = "%LocalDataProjDir%/snapshot_gpkg_20220101.gpkg"
-,  StorageType     = "gdalwrite.vect"
-,  StorageReadOnly = "False"
+container snapshot_result
+:  StorageName     = "%LocalDataProjDir%/snapshot_gpkg_20220101.gpkg"
+,  StorageType     = "gdalwrite.vect"
+,  StorageReadOnly = "False"
 {
-   unit<uint32> ligplaats := selectie/ligplaats
+   unit<uint32> ligplaats := selectie/ligplaats
    {
-      attribute<string>         identificatie       := selectie/ligplaats/identificatie;
-      attribute<geometries/rdc> geometry     (poly) := selectie/ligplaats/geometry_mm[geometries/rdc];
-      attribute<string>         nummeraanduiding_id := selectie/ligplaats/nummeraanduiding_id;
+      attribute<string>         identificatie       := selectie/ligplaats/identificatie;
+      attribute<geometries/rdc> geometry     (poly) := selectie/ligplaats/geometry_mm[geometries/rdc];
+      attribute<string>         nummeraanduiding_id := selectie/ligplaats/nummeraanduiding_id;
 
-      container meta
-      {
-          attribute<string>                status     (ligplaats) 
-             := selectie/ligplaats/meta/status, DisableStorage = "True";
-          attribute<ligplaats_status_code> statusCode (ligplaats) 
-             := rlookup(Status, ligplaats_status_code/values);
-      }
-   }
+      container meta
+      {
+          attribute<string>                status     (ligplaats) 
+             := selectie/ligplaats/meta/status, DisableStorage = "True";
+          attribute<ligplaats_status_code> statusCode (ligplaats) 
+             := rlookup(Status, ligplaats_status_code/values);
+      }
+   }
 
-   unit<uint32> ligplaats_status_code := unique(ligplaats/meta/status)
-   {
-      attribute<uint32> code  := id(.);
-      attribute<string> label := values;
-   }
+   unit<uint32> ligplaats_status_code := unique(ligplaats/meta/status)
+   {
+      attribute<uint32> code  := id(.);
+      attribute<string> label := values;
+   }
 ...
 }
 ```

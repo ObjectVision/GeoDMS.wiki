@@ -46,22 +46,22 @@ tileDataProducer<T>
 -   can be implemented as an array of elemArray<T>, reduced to a singe elemArray<T> when the number of tiles = 1.
 
 ```
-struct tileContainer<T>
+struct tileContainer<T>
 {
-   array<elemArray<T> m_Segs;
-   future<elemArray<T> operator(tile_id t) const { return m_Segs[t]; }
+   array<elemArray<T> m_Segs;
+   future<elemArray<T> operator(tile_id t) const { return m_Segs[t]; }
 }
 ```
 
 -   can be implemented as
 
 ```
-std:shared_ptr<tileDataProducer< U > > ...argProducers; 
-[argProducers](tile_id t)
+std:shared_ptr<tileDataProducer< U > > ...argProducers; 
+[argProducers](tile_id t)
 {
-   return future< elemArray<T> >(
-      [](elemArray< U > . . . args){ elemArray<T>  result; for(i: domain) result.emplace_back(f(args[i]...)); return result; }
-      , *argProducers(t)...);
+   return future< elemArray<T> >(
+      [](elemArray< U > . . . args){ elemArray<T>  result; for(i: domain) result.emplace_back(f(args[i]...)); return result; }
+      , *argProducers(t)...);
 }
 ```
 
@@ -79,19 +79,19 @@ elemArray\<sequence<T>\>
 
 Each named unit<T> can have a
 
-``` 
-future<unitdata<T> >
-``` 
+``` 
+future<unitdata<T> >
+``` 
 
 with
 
 ```
-unitdata<t> :=  {
-  Metric or Projection; 
-  range<T>; 
-   nrTiles: tileid;  
-   GetTileRange(0..nrTiles-1) -> range<T> 
- }
+unitdata<t> :=  {
+  Metric or Projection; 
+  range<T>; 
+   nrTiles: tileid;  
+   GetTileRange(0..nrTiles-1) -> range<T> 
+ }
 ```
 
 ### migration path

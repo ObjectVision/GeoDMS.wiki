@@ -31,7 +31,7 @@ Data items with a numeric or string value type
 
 ## example
 ```
-attribute<uint32> argmaxABC (DomDomain) := argmax(A, B, C);
+attribute<uint32> argmaxABC (DomDomain) := argmax(A, B, C);
 ```
 
 |A(int32),<BR>sequencenr: 0|B(int32),<BR>sequencenr: 1|C(int32),<BR>sequencenr: 2|argmaxABC|

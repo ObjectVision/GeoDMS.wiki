@@ -7,14 +7,14 @@ of having to configure the parent item Units/ for each item in the reference, th
 
 Example:
 ```
-container Units
+container Units
 {
-   unit<float32> meter;
-   unit<spoint>  EuroPoints;
+   unit<float32> meter;
+   unit<spoint>  EuroPoints;
 }
-container SourceData: Using = "Units"
+container SourceData: Using = "Units"
 {
-   attribute<meter> altitude (EuroPoints): StorageName = "%projDir%/data/grid/Elevation.asc";
+   attribute<meter> altitude (EuroPoints): StorageName = "%projDir%/data/grid/Elevation.asc";
 }
 ```
 

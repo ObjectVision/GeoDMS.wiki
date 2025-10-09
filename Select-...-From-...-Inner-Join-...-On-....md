@@ -3,13 +3,13 @@
 Joins relate tables/views to combine data from multiple tables/views in a new view, based on a [JOIN](https://en.wikipedia.org/wiki/Join_(SQL)) condition. A typical [inner join](https://en.wikipedia.org/wiki/Join_(SQL)#Inner_join) in our [[relation model|Relational model versus Semantic arrays]] would be to relate building information to the appartments that are related to these buildings, see the following SQL statement:
 
 ```
-Select Appartment.Id, Appartment.Street, Appartment.Number, Appartment.ZipCode
-     , Appartment.Town, Building.ConstructionYear, Building.Footprint
-From  Building
+Select Appartment.Id, Appartment.Street, Appartment.Number, Appartment.ZipCode
+     , Appartment.Town, Building.ConstructionYear, Building.Footprint
+From  Building
 Inner Join  
  (Appartment Inner Join AppartmentBuildingRelation 
    On Appartment.Id = AppartmentBuildingRelation.AppartmentId)
-On Appartment.Id = AppartmentBuildingRelation.AppartmentId <BR>
+On Appartment.Id = AppartmentBuildingRelation.AppartmentId <BR>
 ```
 
 resulting in the following data:
@@ -30,17 +30,17 @@ In this case the subset domain is already configured in the GeoDMS. As mentioned
 Example 1, resulting domain unit already configured (the AppartmentBuildingRelation domain unit is configured in a src container)
 
 ```
-unit<uint32> resultdomain := src/AppartmentBuildingRelation
+unit<uint32> resultdomain := src/AppartmentBuildingRelation
 {
-  attribute<string> AppartmentId := src/AppartmentBuildingRelation/AppartmentId;
-  attribute<string> BuildingId   := src/AppartmentBuildingRelation/BuildingId;
-  attribute<string> Street       := rjoin(AppartmentId, src/Appartment/id, src/Appartment/Street);
-  attribute<uint32> Number       := rjoin(AppartmentId, src/Appartment/id, src/Appartment/Number);
-  attribute<string> ZipCode      := rjoin(AppartmentId, src/Appartment/id, src/Appartment/ZipCode);
-  attribute<string> Town         := rjoin(AppartmentId, src/Appartment/id, src/Appartment/Town);
+  attribute<string> AppartmentId := src/AppartmentBuildingRelation/AppartmentId;
+  attribute<string> BuildingId   := src/AppartmentBuildingRelation/BuildingId;
+  attribute<string> Street       := rjoin(AppartmentId, src/Appartment/id, src/Appartment/Street);
+  attribute<uint32> Number       := rjoin(AppartmentId, src/Appartment/id, src/Appartment/Number);
+  attribute<string> ZipCode      := rjoin(AppartmentId, src/Appartment/id, src/Appartment/ZipCode);
+  attribute<string> Town         := rjoin(AppartmentId, src/Appartment/id, src/Appartment/Town);
 
-  attribute<units/Year> ConstructionYear := rjoin(BuildingId, src/Building/id, src/Building/ConstructionYear); 
-  attribute<units/m2>   Footprint        := rjoin(BuildingId, src/Building/id, src/Building/Footprint);
+  attribute<units/Year> ConstructionYear := rjoin(BuildingId, src/Building/id, src/Building/ConstructionYear); 
+  attribute<units/m2>   Footprint        := rjoin(BuildingId, src/Building/id, src/Building/Footprint);
 }
 ```
 
@@ -49,30 +49,30 @@ The [[rjoin]] function is used to relate attributes of two domains, Appartments 
 Example 2, resulting domain unit is configured with combine and select_with_org_rel functions
 
 ```
-unit<uint32> CartesianProduct := combine(src/Appartment,src/Building)
+unit<uint32> CartesianProduct := combine(src/Appartment,src/Building)
 {
-   attribute<string> AppartmentId  := src/Appartment/id[nr_1];
-   attribute<string> BuildingId    := src/Building/id[nr_2];
-   attribute<bool>   JoinCondition := 
-      isDefined(
-         rlookup(
-            AppartmentId + '_' + BuildingId
-            ,  src/AppartmentBuildingRelation/AppartmentId + '_' + 
-               src/AppartmentBuildingRelation/BuildingId
-        )
-    );
+   attribute<string> AppartmentId  := src/Appartment/id[nr_1];
+   attribute<string> BuildingId    := src/Building/id[nr_2];
+   attribute<bool>   JoinCondition := 
+      isDefined(
+         rlookup(
+            AppartmentId + '_' + BuildingId
+            ,  src/AppartmentBuildingRelation/AppartmentId + '_' + 
+               src/AppartmentBuildingRelation/BuildingId
+        )
+    );
 }
 
-unit<uint32> ResultDomain := select_with_org_rel(CartesianProduct/JoinCondition)
+unit<uint32> ResultDomain := select_with_org_rel(CartesianProduct/JoinCondition)
 {
-   attribute<string> AppartmentId := CartesianProduct/AppartmentId[org_rel];
-   attribute<string> BuildingId   := CartesianProduct/BuildingId[org_rel];
-   attribute<string> Street       := rjoin(AppartmentId, src/Appartment/id, src/Appartment/Street);
-   attribute<uint32> Number       := rjoin(AppartmentId, src/Appartment/id, src/Appartment/Number);
-   attribute<string> ZipCode      := rjoin(AppartmentId, src/Appartment/id, src/Appartment/ZipCode);
-   attribute<string> Town         := rjoin(AppartmentId, src/Appartment/id, src/Appartment/Town);
+   attribute<string> AppartmentId := CartesianProduct/AppartmentId[org_rel];
+   attribute<string> BuildingId   := CartesianProduct/BuildingId[org_rel];
+   attribute<string> Street       := rjoin(AppartmentId, src/Appartment/id, src/Appartment/Street);
+   attribute<uint32> Number       := rjoin(AppartmentId, src/Appartment/id, src/Appartment/Number);
+   attribute<string> ZipCode      := rjoin(AppartmentId, src/Appartment/id, src/Appartment/ZipCode);
+   attribute<string> Town         := rjoin(AppartmentId, src/Appartment/id, src/Appartment/Town);
 
-   attribute<units/Year> ConstructionYear := rjoin(BuildingId, src/Building/id, src/Building/ConstructionYear); 
-   attribute<units/m2>   Footprint        := rjoin(BuildingId, src/Building/id, src/Building/Footprint);
+   attribute<units/Year> ConstructionYear := rjoin(BuildingId, src/Building/id, src/Building/ConstructionYear); 
+   attribute<units/m2>   Footprint        := rjoin(BuildingId, src/Building/id, src/Building/Footprint);
 }
 ```

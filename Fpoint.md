@@ -21,7 +21,7 @@ fpoint(*a*) converts the coordinates of a point [[item|tree item]] *a* to the **
 
 ## example
 ```
-attribute<fpoint> fpointA (ADomain) := fpoint(A);
+attribute<fpoint> fpointA (ADomain) := fpoint(A);
 ```
 
 | A(*fpoint*)        |**fpointA**             |

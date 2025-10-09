@@ -15,7 +15,7 @@ pi() results in a float64 value: **pi (3.14159…)**.
 ## example
 
 ```
-parameter<float64> paramPi := pi();
+parameter<float64> paramPi := pi();
 ```
 
 result: paramPi = 3.14159...

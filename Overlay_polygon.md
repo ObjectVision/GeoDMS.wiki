@@ -55,5 +55,5 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 ## example
 
 ```
-unit<uint32> intersect := overlay_polygon(Building/geometry, District/geometry);
+unit<uint32> intersect := overlay_polygon(Building/geometry, District/geometry);
 ```

@@ -17,12 +17,12 @@ There is a list of all [[properties|property]].
 ## example
 
 ````
-attribute<meter> A (ADomain) := B + C,  descr = "A is the sum of B and C";
+attribute<meter> A (ADomain) := B + C,  descr = "A is the sum of B and C";
 {
-   parameter<string> name       := PropValue(A, 'name');       // result = 'A'
-   parameter<string> valuesunit := PropValue(A, 'ValuesUnit'); // result = 'meter'
-   parameter<string> expr       := PropValue(A, 'expr');       // result = 'B + C'
-   parameter<string> descr      := PropValue(A, 'descr);       // result = 'A is the sum of B and C'
+   parameter<string> name       := PropValue(A, 'name');       // result = 'A'
+   parameter<string> valuesunit := PropValue(A, 'ValuesUnit'); // result = 'meter'
+   parameter<string> expr       := PropValue(A, 'expr');       // result = 'B + C'
+   parameter<string> descr      := PropValue(A, 'descr);       // result = 'A is the sum of B and C'
 }
 ````
 

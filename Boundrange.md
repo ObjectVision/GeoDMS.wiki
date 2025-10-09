@@ -17,8 +17,8 @@ The [[values unit]] of the resulting parameter is the *[[unit]]* argument
 ## example
 
 ```
-unit<float32>      domainB: nrofrows = 6;
-parameter<domainB> boundrange_domainB := boundrange(domainB);
+unit<float32>      domainB: nrofrows = 6;
+parameter<domainB> boundrange_domainB := boundrange(domainB);
 ```
 
 *result boundrange_domainB = 6*

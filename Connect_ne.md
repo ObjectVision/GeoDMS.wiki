@@ -41,21 +41,21 @@ To arcs/polygons with null values for the *arc_polygon_match_dataitem*, no point
 ## example
 
 ```
-unit<uint32> location : nrofrows = 5
+unit<uint32> location : nrofrows = 5
 {
-   attribute<point_rd> point      := src/location/point;
-   attribute<string>   streetname : ['Astreet','CRoad','BStreet','DSquare','BStreet'];
-   attribute<street>   street_rel := rlookup(streetname, street/values);
+   attribute<point_rd> point      := src/location/point;
+   attribute<string>   streetname : ['Astreet','CRoad','BStreet','DSquare','BStreet'];
+   attribute<street>   street_rel := rlookup(streetname, street/values);
 }
-unit<uint32> road : nrofrows = 4
+unit<uint32> road : nrofrows = 4
 {
-   attribute<point_rd> line (arc) := src/road/line;
-   attribute<string>   streetname : ['Astreet','BStreet','CRoad','DSquare'];
-   attribute<street>   street_rel := rlookup(streetname, street/values);
+   attribute<point_rd> line (arc) := src/road/line;
+   attribute<string>   streetname : ['Astreet','BStreet','CRoad','DSquare'];
+   attribute<street>   street_rel := rlookup(streetname, street/values);
 }
-unit<uint32> street := unique(roadarcs/street);
+unit<uint32> street := unique(roadarcs/street);
 
-unit<uint32> connect_ne := connect_ne(road/line, road/street_rel, location/point, location/street_rel);
+unit<uint32> connect_ne := connect_ne(road/line, road/street_rel, location/point, location/street_rel);
 ```
 
 ## see also
