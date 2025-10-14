@@ -24,7 +24,7 @@ The example originates from a performance contest of the [Spatial Analysis depar
 container contest
 {   
    unit<fpoint>  WorldBaseUnit;
-   unit<float32> potential;
+   unit<float32> potentiaal;
 
    container Kernel
    {
