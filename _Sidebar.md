@@ -17,6 +17,7 @@
 - [[How To Model|How-To-Model]]
   * [[Configuration Basics]]
   * [[Naming Conventions]]
+  * [[Good scripting practices]]
   * [[Unit]]
   * [[Data Source]]
   * [[Expression]]
