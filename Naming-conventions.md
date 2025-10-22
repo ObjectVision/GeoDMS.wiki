@@ -4,6 +4,8 @@ Tree item names are case-insensitive with regard to the normal (i.e. A..Z) lette
 
 The conventions are often not binding, and the GeoDMS will not generate syntax errors if the conventions are not complied with. See [[tree item name]] for the allowed syntax for tree item names.
 
+If everyone uses the same formatting practices, it improves readability and consistency. [[For more information see this page.|Good scripting practices]]
+
 ## general
 
 - **Limit the length of tree item names:** Use the label, description or URL [[property]] for longer names and/or extra descriptions and prevent redundancy in [[naming|tree item name]] of tree items (see next dot).
