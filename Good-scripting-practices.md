@@ -1,21 +1,21 @@
 When formatting a DMS file, it is both convenient and good practice to follow a consistent style. To achieve this, we propose a few ground rules. These are listed below, followed by an example.
 
 1. Use consistent indentation.
-- After the first letter/word/text element, use spaces (not tabs) for alignment.
-- Align attributes and parameters vertically to improve readability.
-- Align `:=` operators so they form a clean vertical column.
-- After the domain (inside brackets), add only one space before the `:=`.
-- After defining a container or unit, place a newline, then the `{` on its own line, followed by the attributes on indented lines.
-- After the last attribute/parameter/container/unit, close with a `}` using the same indentation as the opening `{`.
-- using a for_each statement, place the `:=` after the container name. Then start a new line with `for_each_nedv(`, listing each argument on a separate line, starting each with a comma.
+ - After the first letter/word/text element, use spaces (not tabs) for alignment.
+ - Align attributes and parameters vertically to improve readability.
+ - Align `:=` operators so they form a clean vertical column.
+ - After the domain (inside brackets), add only one space before the `:=`.
+ - After defining a container or unit, place a newline, then the `{` on its own line, followed by the attributes on indented lines.
+ - After the last attribute/parameter/container/unit, close with a `}` using the same indentation as the opening `{`.
+ - using a for_each statement, place the `:=` after the container name. Then start a new line with `for_each_nedv(`, listing each argument on a separate line, starting each with a comma.
 
 2. If part of the path in an item reference (in a calculation rule or as domain - or values unit) is not needed, omit that part. Relative paths are easier to maintain when modelling components are relocated or reused.
 
 3. Define and properly name a helper container/unit and refer to that instead in order to clarify intend and readability when 
-- a long path is used multiple times,
-- a sub-expression is used multiple times in one or several calculation rules, 
-- using a relation multiple times, define it once and reference it rather than repeating it.
-- a calculation rule contains many sub-expressions, consider replacing parts by a separately defined and named item,
+ - a long path is used multiple times,
+ - a sub-expression is used multiple times in one or several calculation rules, 
+ - using a relation multiple times, define it once and reference it rather than repeating it.
+ - a calculation rule contains many sub-expressions, consider replacing parts by a separately defined and named item,
 
 
 Also, make sure to follow the [[naming conventions]].
