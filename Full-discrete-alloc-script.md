@@ -153,15 +153,15 @@ container Allocation
 			
 			container SuitabilityMaps
 			{
-				attribute<int32> Living  (ADomain) := int32(Allocation/source/SuitabilityMaps/Living)[ADomain/org_rel]  * int32(1000);
-				attribute<int32> Working (ADomain) := int32(Allocation/source/SuitabilityMaps/Working)[ADomain/org_rel] * int32(1000);
-				attribute<int32> Nature  (ADomain) := int32(Allocation/source/SuitabilityMaps/Nature)[ADomain/org_rel]  * int32(1000);
+				attribute<int32> Living  (ADomain) := int32(source/SuitabilityMaps/Living)[ADomain/org_rel]  * int32(1000);
+				attribute<int32> Working (ADomain) := int32(source/SuitabilityMaps/Working)[ADomain/org_rel] * int32(1000);
+				attribute<int32> Nature  (ADomain) := int32(source/SuitabilityMaps/Nature)[ADomain/org_rel]  * int32(1000);
 			}
 			container SuitabilityMapsDiv
 			{
-				attribute<int32> Living  (ADomain) := int32(Allocation/source/SuitabilityMaps/Living  * float32(1000) / float32(12.46220836))[ADomain/org_rel];
-				attribute<int32> Working (ADomain) := int32(Allocation/source/SuitabilityMaps/Working * float32(1000) / float32(12.46220836))[ADomain/org_rel];
-				attribute<int32> Nature  (ADomain) := int32(Allocation/source/SuitabilityMaps/Nature  * float32(1000) / float32(12.46220836))[ADomain/org_rel];
+				attribute<int32> Living  (ADomain) := int32(source/SuitabilityMaps/Living  * float32(1000) / float32(12.46220836))[ADomain/org_rel];
+				attribute<int32> Working (ADomain) := int32(source/SuitabilityMaps/Working * float32(1000) / float32(12.46220836))[ADomain/org_rel];
+				attribute<int32> Nature  (ADomain) := int32(source/SuitabilityMaps/Nature  * float32(1000) / float32(12.46220836))[ADomain/org_rel];
 			}
 			attribute<AtomicRegions> AtomicRegionMap(ADomain) := AtomicRegions/UnionData[ADomain/org_rel];
 		}
