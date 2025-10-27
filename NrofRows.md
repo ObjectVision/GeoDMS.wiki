@@ -10,7 +10,7 @@ The first part of this page describes the NrofRows() function, the last paragrap
 ## syntax
 
 - NrofRows(*domainunit*)
-- #*domainunit*
+- #*domainunit* [[#]]
 
 ## definition
 
