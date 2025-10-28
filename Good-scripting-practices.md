@@ -14,6 +14,7 @@ When formatting a DMS file, it is both convenient and good practice to follow a 
   - a sub-expression is used multiple times in one or several calculation rules, 
   - using a relation multiple times, define it once and reference it rather than repeating it,
   - a calculation rule contains many sub-expressions; consider replacing parts with a separately defined and named item.
+- When using string comparison, it can be wise to use the [[lowercase]] operator around both arguments. That way, if something changes in the cases of the string, the comparison won't be affected. 
 
 Also, make sure to follow the [[naming conventions]].
 
