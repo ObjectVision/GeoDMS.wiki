@@ -156,3 +156,17 @@ attribute<uint32> SymbolColor : [rgb(128,255,0),rgb(0,128,0),rgb(0,64,128),rgb(2
 ```
 
 This item configures the colours used for each class. Please review the visualisation style for the possible style items.
+
+## typical setup
+
+The following setup and naming are quite standard in all our models. 
+
+- Units: containing the value units.
+- Geography: containing a coordinate system and grid domain. 
+- Parameters: model settings.
+- Classifications: containing all classification units.
+- SourceData: reading the data.
+- Analyses: all analyses and manipulation of the source data.
+- Templates: storing the configured templates.
+- ConfigSettings: location of storage paths.
+- ExportSettings: information that is written alongside exported files from the model.
