@@ -127,24 +127,23 @@ These different unit types are configured in various containers, often referred 
 ## class units
 
 - Configure class units in a **Classifications** container.
-- Use the **NrOfRows** property to indicate the number of classes.
+- Use the [[NrOfRows]] property or [[cat_range]] to indicate the number of classes.
 - As sub-items of a class unit, the following attributes are often configured:
 
-* A **ClassBreaks** item, with the class boundaries translated into class numbers. The DialogType property for this attribute needs to be configured with the value *Classification*. Example:
+* A ClassBreaks item, with the class boundaries translated into class numbers. The DialogType property for this attribute needs to be configured with the value Classification. Example:
 
 ```
-attribute<km> ClassBreaks: DialogType = "Classification", [0,200,400,800]; 
+attribute<km> ClassBreaks : [0,200,400,800], DialogType = "Classification"; 
 ```
 
 The [[values unit]] of this class item (in the example km) should correspond with the values unit of the data to be classified. The first class receives a value of 0, the second class receives a value of 1, and so on.
 
 For classified data, no class item needs to be configured (e.g. region keys).
 
-* A **Label** item with the labels used for the classes (in the legend of the map view and in the table view). The DialogType property for this attribute should be configured with the value *LabelText*. Example:
+* A **Label** item with the labels used for the classes (in the legend of the map view and in the table view). The DialogType property for this attribute can be configured with the value *LabelText*. It is however not necessary anymore in recent versions if the attribute is named label. Example:
 
 ```
-attribute<string> Label: DialogType = "LabelText",
-    ['0 - 200','200 - 400','400 - 800','> 800']; 
+attribute<string> Label : ['0 - 200','200 - 400','400 - 800','> 800'], DialogType = "LabelText"; 
 ```
 
 The value unit of this Label item is a string value unit.
