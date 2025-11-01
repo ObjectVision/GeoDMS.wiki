@@ -56,6 +56,7 @@ _Several boost polygon functions can be combined in a single operator; for the f
 - bg_buffer_single_polygon - *creates a buffer polygon for each single polygon; see for documentation: [[bg_buffer_multi_polygon]]*
 - [[bg_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
 - bg_outer_single_polygon - *selects only the outer ring of a single polygon; see for documentation: [[bg_outer_multi_polygon]]*
+- [[bg_buffer_point]]
 - [[bg_outer_multi_polygon]] - *selects only the outer ring of a multi polygon*
 - [[bg_intersect]] - *intersect the polygon arguments, where both domains match, or one is void* 
 - [[bg_difference]] - *takes the difference of the polygon arguments, where both domains match or one is void*. min operator, automatically chosen if - is used, and using fpoint or dpoint coordinates.
