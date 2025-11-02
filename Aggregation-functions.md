@@ -42,3 +42,5 @@ Aggregation [[functions|operators and functions]] are used to aggregate [[data i
 
 - [[min_index]] - *index number of the minimum value of the non values*
 - [[max_index]] - *index number of the maximum value of the non values*
+
+- [[frequency_table]] (string-attr, partitioning-attr) 
