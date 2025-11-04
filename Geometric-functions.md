@@ -14,7 +14,6 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[bg_buffer_point]] - *creates a buffer polygon for each point in a pointset*
 - [[point|point function]] - *DEPRECIATED: make a point attribute based on an X and Y attribute*
 - [[join_near_values|join_near_values function]] - *creates a new unit with points nearby other points*
-
 - [[bp_buffer_point]]
 - [[bp_buffer_multi_point]]
 - [[bg_buffer_point]]
@@ -23,7 +22,6 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[cgal_buffer_multi_point]]
 - [[geos_buffer_point]]
 - [[geos_buffer_multi_point]]
-
 
 ## polygon
 
@@ -58,7 +56,6 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[polygon inflated]] - *increases each polygon*
 - [[polygon deflated]] - *decreases each polygon*
 
-
 _Several boost polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
 
 #### Operators based on the [[boost geometry]] library (usually faster and can process float64 (a.k.a. double) coordinates):
@@ -78,7 +75,6 @@ _Several boost polygon functions can be combined in a single operator; for the f
 - [[bg_union]] - *union the polygon arguments, where both domains match or one is void* plus operator, automatically chosen if + is used, and using fpoint or dpoint coordinates.
 - [[bg_union_polygon]] - DO NOT USE: current implementation does not produce reliable results
 - [[bg_xor]] - *xor the polygon arguments, where both domains match or one is void* 
-
 - [[bg_simplify_polygon]] - DEPRICIATED *simplify the geometry of a polygon*
 
 
@@ -118,8 +114,6 @@ MISSING:
 - [[cgal_union]]
 - [[cgal_union_polygon]]
 - [[cgal_xor]]
-
-
 
 ## points/arcs
 
