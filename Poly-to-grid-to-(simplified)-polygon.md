@@ -8,7 +8,7 @@ This script can be used for two use cases:
 
 ## download
 
-[poly_2_grid_2_simplified_poly_20251104.zip](https://github.com/user-attachments/files/23337371/poly_2_grid_2_simplified_poly_20251104.zip)
+[poly_2_grid_2_simplified_poly.zip](https://github.com/user-attachments/files/23337371/poly_2_grid_2_simplified_poly_20251104.zip)
 
 ## examples
 
