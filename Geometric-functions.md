@@ -18,7 +18,12 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[bp_buffer_point]]
 - [[bp_buffer_multi_point]]
 - [[bg_buffer_point]]
-- [[bg_buffer_multi_point]]
+- [[bg_buffer_multi_point]] - *creates a buffer polygon for each coordinate of the arc/polygon*
+- [[cgal_buffer_point]]
+- [[cgal_buffer_multi_point]]
+- [[geos_buffer_point]]
+- [[geos_buffer_multi_point]]
+
 
 ## polygon
 
@@ -74,29 +79,47 @@ _Several boost polygon functions can be combined in a single operator; for the f
 - [[bg_union_polygon]] - DO NOT USE: current implementation does not produce reliable results
 - [[bg_xor]] - *xor the polygon arguments, where both domains match or one is void* 
 
-
 - [[bg_simplify_polygon]] - DEPRICIATED *simplify the geometry of a polygon*
 
 
 _For examples, see [[here|Polygon processing example]]._
 
 #### Operators based on the [[geos]] library (usually faster, can process float64 (a.k.a. double) coordinates, and more reliable):
-- geos_simplify_single_polygon - *simplify the geometry of a single polygon, see for documentation: [[bg_simplify_multi_polygon]]*
-- [[geos_simplify_multi_polygon]] - *simplify the geometry of a multi polygon*
-- geos_buffer_single_polygon - *creates a buffer polygon for each single polygon; see for documentation: [[bg_buffer_multi_polygon]]*
 - [[geos_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
-- geos_outer_single_polygon - *selects only the outer ring of a single polygon; see for documentation: [[bg_outer_multi_polygon]]*
-- [[geos_outer_multi_polygon]] - *selects only the outer ring of a multi polygon*
-- [[geos_intersect]] - *intersect the polygon arguments, where both domains match, or one is void* 
 - [[geos_difference]] - *takes the difference of the polygon arguments, where both domains match or one is void*. min operator, automatically chosen if - is used, and using fpoint or dpoint coordinates.
-- [[geos_union]] - *union the polygon arguments, where both domains match or one is void* plus operator, automatically chosen if + is used, and using fpoint or dpoint coordinates.
-- [[geos_xor]] - *xor the polygon arguments, where both domains match or one is void* 
+- [[geos_intersect]] - *intersect the polygon arguments, where both domains match, or one is void* 
 - [[geos_overlay_polygon]] - *see overlay_polygon*
-- [[geos_split_polygon]]
-- [[geos_union_polygon]]
-- [[geos_split_union_polygon]]
 - [[geos_polygon]]
 - [[geos_polygon_connectivity]]
+- [[geos_simplify_multi_polygon]] - *simplify the geometry of a multi polygon*
+- [[geos_split_polygon]]
+- [[geos_split_union_polygon]]
+- [[geos_union]] - *union the polygon arguments, where both domains match or one is void* plus operator, automatically chosen if + is used, and using fpoint or dpoint coordinates.
+- [[geos_union_polygon]]
+- [[geos_xor]] - *xor the polygon arguments, where both domains match or one is void* 
+
+
+MISSING:
+- geos_simplify_single_polygon - *simplify the geometry of a single polygon, see for documentation: [[bg_simplify_multi_polygon]]*
+- geos_buffer_single_polygon - *creates a buffer polygon for each single polygon; see for documentation: [[bg_buffer_multi_polygon]]*
+- geos_outer_single_polygon - *selects only the outer ring of a single polygon; see for documentation: [[bg_outer_multi_polygon]]*
+- [[geos_outer_multi_polygon]] - *selects only the outer ring of a multi polygon*
+
+
+
+#### Operators based on the [[cgal]] library:
+- [[cgal_difference]]
+- [[cgal_intersect]]
+- [[cgal_overlay_polygon]]
+- [[cgal_polygon]]
+- [[cgal_polygon_connectivity]]
+- [[cgal_split_polygon]]
+- [[cgal_split_union_polygon]]
+- [[cgal_union]]
+- [[cgal_union_polygon]]
+- [[cgal_xor]]
+
+
 
 ## points/arcs
 
@@ -120,9 +143,9 @@ _For examples, see [[here|Polygon processing example]]._
 - arc2segm_uint64 *- a variant of the [[arc2segm]] function resulting in uint64 data items*
 - [[bg_simplify_linestring]] - *simplifies the geometry of an arc*
 - [[bg_buffer_linestring]] - *creates a buffer polygon for each arc*
-- [[bg_buffer_multi_point]]- *creates a buffer polygon for each coordinate of the arc/polygon*
 - [[bp_buffer_linestring]] - *creates a buffer polygon for each arc*
-
+- [[cgal_buffer_linestring]]
+- [[geos_buffer_linestring]]
 
 ## points/arcs/polygons
 
