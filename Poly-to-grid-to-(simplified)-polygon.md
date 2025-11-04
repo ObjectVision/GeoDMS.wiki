@@ -8,7 +8,7 @@ This script can be used for two use cases:
 
 ## download
 
-- [configuration/data](https://www.geodms.nl/downloads/GeoDMS_Academy/poly_2_grid_2_simplified_poly_20240325.zip)
+[poly_2_grid_2_simplified_poly_20251104.zip](https://github.com/user-attachments/files/23337371/poly_2_grid_2_simplified_poly_20251104.zip)
 
 ## examples
 
