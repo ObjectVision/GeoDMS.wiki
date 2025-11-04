@@ -15,7 +15,10 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[point|point function]] - *DEPRECIATED: make a point attribute based on an X and Y attribute*
 - [[join_near_values|join_near_values function]] - *creates a new unit with points nearby other points*
 
-
+- [[bp_buffer_point]]
+- [[bp_buffer_multi_point]]
+- [[bg_buffer_point]]
+- [[bg_buffer_multi_point]]
 
 ## polygon
 
@@ -36,40 +39,44 @@ Geometric [[functions|Operators and functions]] calculate with geometries (coord
 - [[box_connectivity]] - *domain unit with the connected polygons based on their bounding box (this should be less precise but faster than [[polygon_connectivity]])*
 
 #### Operators based on the [[boost polygon]] library (usually slower than the _bg__-variants, and can only process integer coordinates):
-- [[bp_split_polygon]] (or old syntax [[split_polygon]]) - *domain unit with all single polygons*
-- [[bp_split_union_polygon]] (or old syntax [[split_partitioned_union_polygon]]) - *combination of [[split_polygon]] and [[partitioned_union_polygon|partitioned_union_polygon (dissolve by attribute)]]*
-- [[polygon inflated]] - *increases each polygon*
-- [[polygon deflated]] - *decreases each polygon*
-- [[polygon_connectivity]] - *domain unit with the connected polygons*
-- [[bp_union_polygon]] (or old syntax [[union_polygon (dissolve)]] or [[partitioned_union_polygon (dissolve by attribute)]]) - *remove lines of adjacent polygons, optionally grouped by a relation**
+- [[bp_buffer_multi_polygon]]
+- [[bp_difference]] min operator, automatically chosen if - is used, and using spoint or ipoint coordinates.
+- [[bp_intersect]]
 - [[bp_overlay_polygon]] (or old syntax [[overlay_polygon]]
 - [[bp_polygon]]
+- [[bp_polygon_connectivity]] - *domain unit with the connected polygons* (old syntax [[polygon_connectivity]])
+- [[bp_split_polygon]] (or old syntax [[split_polygon]]) - *domain unit with all single polygons*
+- [[bp_split_union_polygon]] (or old syntax [[split_partitioned_union_polygon]]) - *combination of [[split_polygon]] and [[partitioned_union_polygon|partitioned_union_polygon (dissolve by attribute)]]*
 - [[bp_union]] plus operator, automatically chosen if + is used, and using spoint or ipoint coordinates.
-- [[bp_difference]] min operator, automatically chosen if - is used, and using spoint or ipoint coordinates.
+- [[bp_union_polygon]] (or old syntax [[union_polygon (dissolve)]] or [[partitioned_union_polygon (dissolve by attribute)]]) - *remove lines of adjacent polygons, optionally grouped by a relation**
 - [[bp_xor]]
+- [[polygon inflated]] - *increases each polygon*
+- [[polygon deflated]] - *decreases each polygon*
+
 
 _Several boost polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
 
 #### Operators based on the [[boost geometry]] library (usually faster and can process float64 (a.k.a. double) coordinates):
-- bg_simplify_single_polygon - *simplify the geometry of a single polygon, see for documentation: [[bg_simplify_multi_polygon]]*
-- [[bg_simplify_multi_polygon]] - *simplify the geometry of a multi polygon*
-- bg_buffer_single_polygon - *creates a buffer polygon for each single polygon; see for documentation: [[bg_buffer_multi_polygon]]*
 - [[bg_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
-- bg_outer_single_polygon - *selects only the outer ring of a single polygon; see for documentation: [[bg_outer_multi_polygon]]*
-- [[bg_buffer_point]]
-- [[bg_outer_multi_polygon]] - *selects only the outer ring of a multi polygon*
-- [[bg_intersect]] - *intersect the polygon arguments, where both domains match, or one is void* 
+- bg_buffer_single_polygon - *creates a buffer polygon for each single polygon; see for documentation: [[bg_buffer_multi_polygon]]*
 - [[bg_difference]] - *takes the difference of the polygon arguments, where both domains match or one is void*. min operator, automatically chosen if - is used, and using fpoint or dpoint coordinates.
-- [[bg_union]] - *union the polygon arguments, where both domains match or one is void* plus operator, automatically chosen if + is used, and using fpoint or dpoint coordinates.
-- [[bg_xor]] - *xor the polygon arguments, where both domains match or one is void* 
+- [[bg_intersect]] - *intersect the polygon arguments, where both domains match, or one is void* 
+- [[bg_outer_multi_polygon]] - *selects only the outer ring of a multi polygon*
+- bg_outer_single_polygon - *selects only the outer ring of a single polygon; see for documentation: [[bg_outer_multi_polygon]]*
 - [[bg_overlay_polygon]] - *see overlay_polygon*
-- [[bg_simplify_polygon]] - DEPRICIATED *simplify the geometry of a polygon*
-- [[bg_split_polygon]]
-- [[bg_union_polygon]] - DO NOT USE: current implementation does not produce reliable results
-- [[bg_split_union_polygon]]
 - [[bg_polygon]]
 - [[bg_polygon_connectivity]]
-- [[bg_simplify_linestring]]
+- [[bg_simplify_multi_polygon]] - *simplify the geometry of a multi polygon*
+- bg_simplify_polygon - *simplify the geometry of a single polygon, see for documentation: [[bg_simplify_multi_polygon]]*
+- [[bg_split_polygon]]
+- [[bg_split_union_polygon]]
+- [[bg_union]] - *union the polygon arguments, where both domains match or one is void* plus operator, automatically chosen if + is used, and using fpoint or dpoint coordinates.
+- [[bg_union_polygon]] - DO NOT USE: current implementation does not produce reliable results
+- [[bg_xor]] - *xor the polygon arguments, where both domains match or one is void* 
+
+
+- [[bg_simplify_polygon]] - DEPRICIATED *simplify the geometry of a polygon*
+
 
 _For examples, see [[here|Polygon processing example]]._
 
@@ -114,6 +121,8 @@ _For examples, see [[here|Polygon processing example]]._
 - [[bg_simplify_linestring]] - *simplifies the geometry of an arc*
 - [[bg_buffer_linestring]] - *creates a buffer polygon for each arc*
 - [[bg_buffer_multi_point]]- *creates a buffer polygon for each coordinate of the arc/polygon*
+- [[bp_buffer_linestring]] - *creates a buffer polygon for each arc*
+
 
 ## points/arcs/polygons
 
