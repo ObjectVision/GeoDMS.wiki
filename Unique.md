@@ -15,7 +15,9 @@
 
 ## definition
 
-unique(*a*) results in a new [[domain unit]] with the **unique occurrences** of the values of [[attribute]] *a*. The value type of the resulting unit of unique and unique_with_null is the cardinality type of the domain of *a*. The value type of all other variants of unique is equal to the used suffix.
+unique(*a*) results in a new [[domain unit]] with the **unique occurrences** of the values of [[attribute]] *a*. 
+
+The value type of the unit that results from **unique** and **unique_with_null** is the [[cardinal type]] of the domain of *a*. The value type of all other variants of **unique** is equal to the applied suffix.
 
 ## description
 
