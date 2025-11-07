@@ -27,11 +27,11 @@ The discrete_alloc function is used to let the GeoDms perform [discrete allocati
 The result of the discrete_alloc function is a container with:
 
 -   attribute<LandUseType> landuse(domain) an attribute that gives per land unit the resulting land use type
--   parameter<Sring> status: a text that
--   parameter<bool> statusFlag.
+-   parameter<Bool> statusFlag: a boolean value indicating if the allocation was feasible
+-   parameter<String> status: a text value that explains the value of statusFlag
 -   container shadow_prices: a container with for each LandUseType an attribute<Price> %Lut.Name%(%Lut.ClaimRegions%).
 -   total_allocated: a container with for each LandUseType an attribute<UInt32> %Lut.Name%(%Lut.ClaimRegions%).
--   bid_price
+-   attribute<Price> bid_price(domain): an attribute that indicates the augmented suitability of the highest bidder per each land unit.
 
 ### status
 
