@@ -26,12 +26,12 @@ The discrete_alloc function is used to let the GeoDms perform [discrete allocati
 
 The result of the discrete_alloc function is a container with:
 
--   attribute<LandUseType> landuse(domain) an attribute that gives per land unit the resulting land use type
+-   attribute<LandUseType> landuse (domain) an attribute that gives per land unit the resulting land use type
 -   parameter<Bool> statusFlag: a boolean value indicating if the allocation was feasible
--   parameter<String> status: a text value that explains the value of statusFlag
--   container shadow_prices: a container with for each LandUseType an attribute<Price> %Lut.Name%(%Lut.ClaimRegions%).
--   total_allocated: a container with for each LandUseType an attribute<UInt32> %Lut.Name%(%Lut.ClaimRegions%).
--   attribute<Price> bid_price(domain): an attribute that indicates the augmented suitability of the highest bidder per each land unit.
+-   parameter<String> status: a text value that explains the value of `statusFlag`
+-   container shadow_prices: a container with for each LandUseType an `attribute<Price> %Lut.Name%(%Lut.ClaimRegions%)`.
+-   total_allocated: a container with for each LandUseType an `attribute<UInt32> %Lut.Name%(%Lut.ClaimRegions%)`.
+-   attribute<Price> bid_price (domain): an attribute that indicates the augmented suitability of the highest bidder per each land unit.
 
 ### status
 
@@ -57,9 +57,7 @@ This is similar to what can be produced with [reg_count] (Landuse, typeNames, Re
 
 where
 
-RegionContainer is a container with names partitionNames and values equal to the corresponding AtomicRegions/AR\[atomicRegionMap\] and
-
-RegionRefs is defined as partitionNames\[partitioning\].
+RegionContainer is a container with names partitionNames and values equal to the corresponding AtomicRegions/AR\[atomicRegionMap\] and RegionRefs is defined as partitionNames\[partitioning\].
 
 In future versions of the GeoDMS, the total_allocated sub-container could be removed or made optional, thus the usage of this part of the results is depreciated since they can easily be obtained by using reg_count explicitly.
 
