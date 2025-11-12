@@ -3,7 +3,7 @@
 ## syntax
 
 - exec_ec(*command line*)
-- exec_ec(*command line*, *currentDir*)
+- exec_ec(*command line*, *current folder path*)
 - exec_ec(*module name*, *command line*, *current folder path*)
 
 ## definition
