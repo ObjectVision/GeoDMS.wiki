@@ -10,7 +10,7 @@
 
 **executes** the *command line* [[argument]] and returns it's [ExitCode](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-),
 
-It does so by calling CreateProcessA(module name, command line, NULL, NULL, TURE, 0, NULL, NULL, zeroes, zeroes) where module name is NULL when not specified. 
+It does so by calling CreateProcessA(module name, command line, NULL, NULL, TURE, 0, NULL, NULL, zeroes, zeroes) where module name is NULL when not specified. See also: Environment.cpp
 
 When no current folder path is specified, the current folder is inherited from the GeoDms process, which usually is set to the project folder of the last loaded configuration.
 
