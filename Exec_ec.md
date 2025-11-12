@@ -8,9 +8,13 @@
 
 ## definition
 
-exec_ec(*command line*) **executes** the *command* [[argument]] and returns it's [ExitCode](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-),
+**executes** the *command line* [[argument]] and returns it's [ExitCode](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-),
 
-This enables a modeller to use that result in for example the construction of a storage name of a source that can only be read after completion of that process.
+It does so by calling ExecuteChildProcess(module name, command line) where module name is a null pointer if not specified. 
+When no current folder path is specified, the current folder is inherited from the GeoDms process, which usually is set to the project folder of the last loaded configuration.
+
+
+You can use such result in the construction of a storage name of a data source which guarantees that it will only be known after completion of that process.
 
 ## applies to
 
