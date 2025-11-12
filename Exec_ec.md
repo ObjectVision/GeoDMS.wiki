@@ -21,10 +21,6 @@ You can use such result in the construction of a storage name of a data source w
 
 - *command* with string [[value type]]
 
-## since version
-
-7.314
-
 ## example
 
 This example shows how to use the *exec_ec* function to make a list of files in a folder and store the resulting list in a text file, that can be used later in the process to read all files from the folder.
