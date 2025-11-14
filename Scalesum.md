@@ -60,5 +60,3 @@ unit<uint32> city: nrofrows=7
 | 300                  |
 | 200                  |
 | 0                    |
-
-*domain Region, nr of rows = 5*
