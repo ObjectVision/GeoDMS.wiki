@@ -26,31 +26,30 @@ To avoid loosing parts of the quantity, check that for each partition the total 
 ## example
 
 ```
-1. attribute<float32> ssum_NrInh (CityDomain) := 
-      scalesum(
-         City/Area  // proxy variable for distribution 
-        ,550f       // amount to be distributed 
-      );
+unit<uint32> region : nrofrows = 5
+{
+    attribute<float32> NrInhabitants: [550, 1025, 300, 200, 0];
+}
 
-2. attribute<uint32> ssum_NrInh_per_region (CityDomain) := 
-      uint32(
-         scalesum(
-             City/Area
-            ,City/Region_rel // relation from city to region 
-            ,float32(Region/NrInhabitants)
-         )
-      );
+unit<uint32> city: nrofrows=7
+{
+    attribute<region> Region_rel : [0, 1, 2, 1, 3, null, 3];
+    attribute<float32> NrInhabitants : [550, 525, 300, 500 ,200, 175, null];
+    attribute<float32> area : [2, 0, 1, 0 ,1, 1, null];
+    attribute<float32> ssum_NrInh := scalesum(NrInhabitants, 550f);
+    attribute<uint32> ssum_NrInh_per_region := uint32(scalesum(NrInhabitants, Region_rel, Region/NrInhabitants));
+}
 ```
 
 | City/Area | City/NrInhabitants | City/Region_rel |**ssum_NrInh** | **ssum_NrInh_per_region** |
 |----------:|-------------------:|----------------:|--------------:|--------------------------:|
-| 2         | 550                | 0               | **120.55**    | **550**                   |
-| 0         | 525                | 1               | **100.69**    | **531**                   |
-| 1         | 300                | 2               | **49.31**     | **300**                   |
-| 0         | 500                | 1               | **89.04**     | **493**                   |
-| 1         | 200                | 3               | **27.40**     | **111**                   |
-| 1         | 175                | null            | **null**      | **null**                  |
-| null      | null               | 3               | **null**      | **88**                    |
+| 2         | 550                | 0               | **134.44**    | **550**                   |
+| 0         | 525                | 1               | **128.33**    | **525**                   |
+| 1         | 300                | 2               | ** 73.33**     | **300**                   |
+| 0         | 500                | 1               | **122.22**     | **500**                   |
+| 1         | 200                | 3               | ** 48.88**     | **200**                   |
+| 1         | 175                | null            | ** 42.77**      | **null**                  |
+| null      | null               | 3               | **null**      | **null**                    |
 
 *domain City, nr of rows = 7*
 
