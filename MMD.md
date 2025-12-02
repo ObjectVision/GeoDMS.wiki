@@ -1,12 +1,13 @@
-A new storage format developed by us, it is a successor of the [fss] storage. It is a mapped memory storage, which means it is faster than any other storage we use. Additionally, it contains information about the value type of the stored attributes and can also include the attributes automatically in your configuration when reading. Another benefit over fss is that it contains one or two files per attribute, instead of a file for each tile (which could lead to many thousands of files for larger datasets).
+The MMD format is a new storage type developed as the successor to the [[fss]] storage. It uses memory-mapped files, which makes it significantly faster than any other storage currently available. An MMD file includes metadata about the value type of each attribute and can optionally auto-declare these attributes in your configuration when reading the file.
 
-You write an MMD using a unit as you would a shapefile, for example. And similarly, you read it as well.
+Compared to fss, the MMD format consolidates data into one or two files per attribute, instead of producing a separate file for each tile. This avoids the creation of thousands of small files for large datasets and improves both file-system efficiency and loading performance.
 
+Writing an MMD file works the same way as writing a shapefile: you export a unit to disk. Reading an MMD file follows the same pattern and integrates seamlessly into existing workflows.
 
 
 ```
-unit<uint64> Export_mmd := Result
-,	StorageName = "=fileNamePrefix+'tt'+fileNameSuffix +'.mmd'"
+unit<uint64> store_mmd := Result
+,	StorageName = "somestoragename.mmd"
 {
 	attribute<string>                                   OrgName                     := Result/OrgName;
 	attribute<string>                                   DestName                    := Result/DestName;
@@ -27,8 +28,8 @@ unit<uint64> Export_mmd := Result
 ```
 
 ```
-unit<uint64> Read_mmd
-: StorageName = "=fileNamePrefix+'tt'+fileNameSuffix +'.mmd'"
+unit<uint64> read_mmd
+: StorageName = "somestoragename.mmd"
 , StorageReadOnly = "true"
 {
 
