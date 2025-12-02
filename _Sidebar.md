@@ -20,6 +20,7 @@
   * [[Good scripting practices]]
   * [[Unit]]
   * [[Data Source]]
+    * [[StorageManager]]
   * [[Expression]]
   * [[Template]]
   * [[Visualisation Style]]
