@@ -1,4 +1,8 @@
-Example
+A new storage format developed by us, it is a successor of the [fss] storage. It is a mapped memory storage, which means it is faster than any other storage we use. Additionally, it contains information about the value type of the stored attributes and can also include the attributes automatically in your configuration when reading. Another benefit over fss is that it contains one or two files per attribute, instead of a file for each tile (which could lead to many thousands of files for larger datasets).
+
+You write an MMD using a unit as you would a shapefile, for example. And similarly, you read it as well.
+
+
 
 ```
 unit<uint64> Export_mmd := Result
@@ -21,3 +25,15 @@ unit<uint64> Export_mmd := Result
 	attribute<s>                                        N_time                      := Result/N_time;
 }
 ```
+
+```
+unit<uint64> Read_mmd
+: StorageName = "=fileNamePrefix+'tt'+fileNameSuffix +'.mmd'"
+, StorageReadOnly = "true"
+{
+
+}
+```
+
+## since
+The format was available as early as 2024, but its initial problems have been resolved in version 18.1.2.
