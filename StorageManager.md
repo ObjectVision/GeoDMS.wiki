@@ -48,3 +48,5 @@ A StorageManager is configured by setting [[properties|Property]] to a data item
 -   [[dbf]]
 -   [[database]] ([[GeoPackage]])
 -   [[GeoDMS own formats]]
+  - [[MMD]]
+  - [[FSS]]
