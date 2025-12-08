@@ -40,7 +40,7 @@ However, an MMD storage can also store multiple tables and attributes with diffe
 Domains can be stored in the MMD, as shown in the example above, or be defined elsewhere and reused when reading the MMD data.
 When domains are stored in the MMD and then read back, they are unrelated to the original domain. When defined elsewhere, the user is responsible for not changing the domain between producing the MMD and using it.
 
-Furthermore, the used is responsible for first producing the MMD and then using it.
+Furthermore, the user is responsible for first producing MMD data before using it.
 
 ## since
 The format was available as early as 2024, but its initial problems have been resolved in version 18.1.2.
