@@ -1,10 +1,20 @@
 Smooth Pycnophylactic Interpolation is a [[disaggregation]] where $z_i$ have minimal quadratic slopes subject to the [Pycnophylactic Principle](https://en.wiktionary.org/wiki/pycnophylactic#:~:text=pycnophylactic%20(not%20comparable),preserves%20density%20within%20defined%20regions.).
 
-Mathematically: minimize $f(z) := (D_x z)^T \cdot (D_x z) +  (D_y z)^T \cdot (D_y z)$, subject to: $\forall r: \sum\limits_{i} z_i \cdot q_i^r = Z_r$, where $D_x$ and $D_y$ are the linear operations that result in the partial discrete difference in the $x$ and $y$ directions respectively, i.e.: 
-${\(D_x z\)}_{x,y}$
+Mathematically: 
 
- = $z_{x,y} - z_{x-1,y}$
-, and $q_i^r$ is the incidence matrix with the amount of raster cell $i$ in region $r$, i.e. $\forall i: \sum\limits_{r} q_i^r = 1$
+minimize 
+
+$$f(z) := (D_x z)^T \cdot (D_x z) +  (D_y z)^T \cdot (D_y z)$$
+
+subject to: 
+
+$$\forall r: \sum\limits_{i} z_i \cdot q_i^r = Z_r$$
+
+where $D_x$ and $D_y$ are the linear operations that result in the partial discrete difference in the $x$ and $y$ directions respectively, i.e.: 
+
+$${\(D_x z\)}_{x,y} = z_{x,y} - z_{x-1,y}$$
+
+and $q_i^r$ is the incidence matrix with the amount of raster cell $i$ in region $r$, i.e. $\forall i: \sum\limits_{r} q_i^r = 1$
 
 See also these comments of ChatGPT with a [linear algebra solution](https://chat.openai.com/share/d085aed8-7ba3-460a-aa6e-9826491e9767) and an [iterative solution](https://chat.openai.com/share/431e72da-d4be-4845-ac96-a60e37ddc8bd). Note that the derivation of $y_{ij}$ on the raster boundary seems incorrect there, but without affecting the final result, and the adaption of the lambdas may be implemented better.
 
