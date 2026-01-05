@@ -24,7 +24,7 @@ Mass: a non-negative numerical expression of OrgZone-related demand or DstZone-r
 
 ## see also
 
-- [[Impedance general (formerly known as Dijkstra)]]
+- [[Impedance general]]
 - [[Impedance functions]]
 - [[Impedance options]]
 - [[Impedance warning]]
