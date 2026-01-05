@@ -15,7 +15,7 @@
 
 ## see also
 
-- [[Impedance general (formerly known as Dijkstra)]]
+- [[Impedance general (formerly known as Dijkstra)|Impedance obsolete Dijkstra]]
 - [[Impedance key entities]]
 - [[Impedance functions]]
 - [[Impedance options]]
