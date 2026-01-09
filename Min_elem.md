@@ -36,9 +36,9 @@ attribute<uint32> min_elemABC (MDomain) := min_elem(A, B, C);
 |-2      |2       |2       |**-2**     |
 |4       |0       |7       |**0**      |
 |999     |111     |-5      |**-5**     |
-|2       |null    |1       |**0**      |
+|2       |null    |1       |**1**      |
 |0       |1       |null    |**0**      |
-|null    |1       |2       |**0**      |
+|null    |1       |2       |**1**      |
 |null    |null    |null    |**null**   |
 
 *MDomain, nr of rows = 9*
