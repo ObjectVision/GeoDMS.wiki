@@ -20,7 +20,7 @@ If not, the upperbound results in the default maximum value for the [[value type
 
 ```
 unit<float32> unit_defined            := range(float32, 2.0, 7.5);
-unit<float32> upperbound_unit_defined := upperbound(unit_defined);
+parameter<float32> upperbound_unit_defined := upperbound(unit_defined);
 ```
 
 *result upperbound_unit_defined = 7.5*
