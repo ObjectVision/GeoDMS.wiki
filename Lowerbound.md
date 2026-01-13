@@ -20,7 +20,7 @@ If not, the lowerbound results in the default minimum value for the [[value type
 
 ```
 unit<float32> unit_defined            := range(float32, 2.0, 7.5);
-unit<float32> lowerbound_unit_defined := lowerbound(unit_defined);
+parameter<float32> lowerbound_unit_defined := lowerbound(unit_defined);
 ```
 
 *result lowerbound_unit_defined = 2.0*
