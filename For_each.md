@@ -158,3 +158,19 @@ container test :=
 	,int32
    ), StorageName = "%LocalDataProjDir%/WLO/Y1980.csv", StorageType = "gdalwrite.vect";
 ```
+
+### Example 8
+In case the full for_each result needs to be written to different storages, define StorageName and StorageType in the for-each. N.B. you cannot write a boolean using `gdalwrite.grid`; in that case, use `tif` as StorageType.
+
+```
+container Test :=
+	for_each_nedvat(
+		Actor/Jobs6/name
+		, 'Per_TXLJobs7_AdminDomain/'+Actor/Jobs6/name
+		, AdminDomain
+		, Job
+		, '%LocalDataProjDir%/Test.tif'
+		, 'gdalwrite.grid'
+	);
+```
+
