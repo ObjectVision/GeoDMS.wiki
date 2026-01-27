@@ -169,7 +169,7 @@ container Test :=
 		, 'Per_TXLJobs7_AdminDomain/'+Actor/Jobs6/name
 		, AdminDomain
 		, Job
-		, '%LocalDataProjDir%/Test.tif'
+		, '%LocalDataProjDir%/Test/'+Actor/Jobs6/name+'.tif'
 		, 'gdalwrite.grid'
 	);
 ```
