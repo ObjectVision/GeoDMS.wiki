@@ -36,9 +36,9 @@ attribute<uint32> max_elemABC (MDomain) := max_elem(A, B, C);
 |-2      |2       |2       |**2**      |
 |4       |0       |7       |**7**      |
 |999     |111     |-5      |**999**    |
-|2       |null    |1       |**0**      |
-|0       |1       |null    |**0**      |
-|null    |1       |2       |**0**      |
+|2       |null    |1       |**2**      |
+|0       |1       |null    |**1**      |
+|null    |1       |2       |**2**      |
 |null    |null    |null    |**null**   |
 
 *MDomain, nr of rows = 9*
