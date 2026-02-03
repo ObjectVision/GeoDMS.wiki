@@ -9,6 +9,10 @@ Aggregation [[functions|operators and functions]] are used to aggregate [[data i
 - [[last]]
 - [[modus]]
 - [[modus_weighted]]
+- [[modus_count]]
+- [[unique_count]]
+- [[entropy]]
+- [[average_entropy]]
 
 <!-- -->
 
@@ -43,4 +47,6 @@ Aggregation [[functions|operators and functions]] are used to aggregate [[data i
 - [[min_index]] - *index number of the minimum value of the non values*
 - [[max_index]] - *index number of the maximum value of the non values*
 
+- [[as_unique_list]]
 - [[frequency_table]]  
+- [[frequency_table_with_null]]
