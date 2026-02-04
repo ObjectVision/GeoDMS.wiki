@@ -6,7 +6,7 @@
 
 ## definition
 
-ExistingFile(alternative, filename) results in a string value with the **full path name of the *filename*** [[argument]] if the file exists and in the *alternative* argument if the file does not exists.
+ExistingFile(alternative, filename) results in a string value with the **full path name of the *filename*** [[argument]] if the file exists, and it returns the *alternative* argument if the file does not exist.
 
 If no path information is configured, the default path for both arguments is the %ConfigDir% placeholder.
 
@@ -21,7 +21,7 @@ If no path information is configured, the default path for both arguments is the
 ## example
 
 ```
-parameter<string> ExistingFile := ExistingFile('c:/tmp/test.txt', 'd:/tmp/test.txt');
+parameter<string> ExistingFile := ExistingFile('File does not exist', 'd:/tmp/test.txt');
 ```
 
-*result: Updating this item results in the value 'd:/tmp/test.txt' if this file exists and if not in the value 'c:/tmp/test.txt'.*
+*result: Updating this item results in the value 'd:/tmp/test.txt' if this file exists, and if not, the value 'File does not exist'.*
