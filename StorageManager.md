@@ -29,7 +29,7 @@ unit<uint32> Table
 
 ## properties
 
-A StorageManager is configured by setting [[properties|Property]] to a data item or it's [[parent item]].
+A StorageManager is configured by setting [[properties|Property]] to a data item or its [[parent item]].
 
 -   [[StorageName]]
 -   [[StorageType]]
