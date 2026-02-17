@@ -227,7 +227,7 @@ An example of this can be found in the operator test configuration at **/Network
 
 ## see also
 
-- [[Impedance general (formerly known as Dijkstra)]]
+- [[Impedance general]]
 - [[Impedance key entities]]
 - [[Impedance functions]]
 - [[Impedance warning]]
