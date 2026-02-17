@@ -10,7 +10,7 @@ For full symmetric od matrices, keep the number of elements of the origin/destin
 
 ## see also
 
-- [[Impedance general (formerly known as Dijkstra)]]
+- [[Impedance general]]
 - [[Impedance key entities]]
 - [[Impedance functions]]
 - [[Impedance options]]
