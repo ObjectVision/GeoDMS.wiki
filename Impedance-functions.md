@@ -28,7 +28,7 @@ Note that Impedance functions can run different OrgZones in parallel, up to the 
 
 ## see also
 
-- [[Impedance general (formerly known as Dijkstra)]]
+- [[Impedance general]]
 - [[Impedance key entities]]
 - [[Impedance options]]
 - [[Impedance warning]]
