@@ -55,7 +55,7 @@ attribute<float32> M_ij := D_i[OrgZone_rel] <= 0f
 
 ## see also
 
-- [[Impedance general (formerly known as Dijkstra)]]
+- [[Impedance general]]
 - [[Impedance key entities]]
 - [[Impedance functions]]
 - [[Impedance options]]
