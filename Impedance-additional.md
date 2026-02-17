@@ -19,7 +19,7 @@ Cj-1;Vi -> vi; Wj -> wj;cij -> dij; γ1 -> γ**
 
 ## see also
 
-- [[Impedance general (formerly known as Dijkstra)]]
+- [[Impedance general]]
 - [[Impedance key entities]]
 - [[Impedance functions]]
 - [[Impedance options]]
