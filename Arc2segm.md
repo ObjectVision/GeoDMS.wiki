@@ -12,6 +12,7 @@ The function results in a new [[domain unit]] with two [[subitems|subitem]]:
 
 1. point: a [[point]] data item with the first point of each segment;
 2. nextpoint: a point data item with the last point of each segment.
+3. sequence_rel: relation to the *arc_polygon_dataitem*
 
 ## description
 
