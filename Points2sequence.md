@@ -5,40 +5,40 @@
 ## syntax
 
 - points2sequence(*point*)
-- points2sequence(*point*, *SequenceNr*)
-- points2sequence(*point*, *SequenceNr*, *ordinal*)
+- points2sequence(*point*, *Sequence_rel*)
+- points2sequence(*point*, *Sequence_rel*, *ordinal*)
 - points2sequence_p(*point*)
-- points2sequence_ps(*point*, *SequenceNr*)
-- points2sequence_pso(*point*, *SequenceNr*, *ordinal*)
+- points2sequence_ps(*point*, *Sequence_rel*)
+- points2sequence_pso(*point*, *Sequence_rel*, *ordinal*)
 - points2sequence_po(*point*, *ordinal*)
 
 <!-- -->
 
 - points2polygon(*point*)
-- points2polygon(*point*, *SequenceNr*)
-- points2polygon(*point*, *SequenceNr*, *ordinal*)
+- points2polygon(*point*, *Sequence_rel*)
+- points2polygon(*point*, *Sequence_rel*, *ordinal*)
 - points2polygon_p(*point*)
-- points2polygon_ps(*point*, *SequenceNr*)
-- points2polygon_pso(*point*, *SequenceNr*, *ordinal*)
-- points2polygon_po(*point*, *ordinal*)
+- points2polygon_ps(*point*, *Sequence_rel*)
+- points2polygon_pso(*point*, *Sequence_rel*, *ordinal*)
+- points2polygon_po(*point*, *Sequence_rel*)
 
 ## definition
 
-- points2sequence(*point*, *SequenceNr*, *ordinal*) and its variants result in a [[point]] [[attribute]] with [[composition type|composition]] arc or polygon.
-- points2polygon(*point*, *SequenceNr*, *ordinal*) and its variants result in a new point attribute with composition type polygon:
+- points2sequence(*point*, *Sequence_rel*, *ordinal*) and its variants result in a [[point]] [[attribute]] with [[composition type|composition]] arc or polygon.
+- points2polygon(*point*, *Sequence_rel*, *ordinal*) and its variants result in a new point attribute with composition type polygon:
 
 Both function groups are used **to make [[arcs|arc]] / [[polygons|polygon]]**, based on a [[data item]] with points, a [[relation]] from the point towards the [[domain unit]] of the resulting arcs/polygons and a data item indicating the order of the points in the resulting arcs/polygons.
 
 They both have the following [[arguments|argument]]:
 
 - *point* = a data item with the points for the resulting arcs/polygons.
-- *SequenceNr* = an optional relation towards the domain unit of the resulting arcs/polygons. If no *SequenceNr* is configured, the resulting data item with arc/polygons is a parameter.
+- *Sequence_rel* = an optional relation towards the domain unit of the resulting arcs/polygons. If no *Sequence_rel* is configured, the resulting data item with arc/polygons is a parameter.
 - *ordinal* = an optional data item with the order of each point in the resulting arcs/polygons. If no ordinal is specified, the configuration order is used.
 
 ## applies to
 
 - data item *point* with a point value type
-- data item *SequenceNr* with as [[values unit]] the domain unit of the resulting arcs/polygons.
+- data item *Sequence_rel* with as [[values unit]] the domain unit of the resulting arcs/polygons.
 - data item *ordinal* with uint32 value type
 
 ## conditions
@@ -52,10 +52,10 @@ The domain units of all arguments must match.
 ## example
 
 ```
-attribute<fpoint> geometry (road, arc) := points2sequence(point, SequenceNr, ordinal);
+attribute<fpoint> geometry (road, arc) := points2sequence(point, Sequence_rel, ordinal);
 ```
 
-| point            | SequenceNr | Ordinal |
+| point            | Sequence_rel | Ordinal |
 |------------------|-----------:|--------:|
 | {399246, 112631} | 0          | 0       |
 | {398599, 111866} | 0          | 1       |
