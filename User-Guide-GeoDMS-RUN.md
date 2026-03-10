@@ -1,7 +1,7 @@
 To run the [[GeoDMSRun]], activate the Command Prompt Window. The GeoDMSRun.exe can then be activated from the [command line](https://en.wikipedia.org/wiki/Command-line_interface). The following parameters can/need to be specified:
 
 -   (Optional) */Llogfilename* (since version 5.55)
--   (Optional) any combination of /C1 /S1 /C2 /S2 /C3 /S3 to Clear or Set Multiple Threading level 1, 2, or 3. If these parameters are not     configured, the default settings (see the GUI, Tools> Options> Advanced dialog) are used. S3 will be used for tile pipelining in the near future, at the moment this setting this parameter has no effect.
+-   (Optional) any combination of /C1 /S1 /C2 /S2 /C3 /S3 to Clear or Set Multiple Threading level 1, 2, or 3. If these parameters are not     configured, the default settings (see the GUI, Tools> Options> Advanced dialog) are used. 
 -   (Required) *ConfigFileName*
 -   zero or more [[tree items|tree item]] names (space separated) to be calculated. Multiple item names can be specified, calculated results will be saved in storage's were configured.
 
@@ -63,3 +63,77 @@ box
 ```
 "C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\svn\GeoDMS\dev\webgen\cfg\dms.dms" <BR> @statistics /results/att @file D:\log\stat_att.txt
 ```
+
+### Additional examples
+
+``` 
+set AlleenEindjaar=TRUE
+
+if "%1%" equ "" CHOICE /M "Wil je alleen eindjaar uitrekenen, dus 2030 en 2040 overslaan?"
+if ErrorLevel 2 set AlleenEindjaar=FALSE
+if "%1%" equ "N" set AlleenEindjaar=FALSE
+
+``` 
+
+``` 
+REM deletes the old BaseData folder
+rmdir %LocalDataProjDir%\Basedata /s /q 
+```
+
+``` 
+set RSL_VARIANT_NAME=BAU
+call ..\batch\RunVariantData.cmd
+```
+
+``` 
+call ..\batch\RunImpl.cmd %ProjDir%\cfg\main.dms /WriteBasedata/Generate_Run1
+echo "ErrorLevel is " %ErrorLevel% 
+if %ErrorLevel% NEQ 0 goto ErrorEnd
+```
+
+``` 
+:ErrorEnd
+echo "%ErrorLevel%"
+echo "Er gaat iets mis..."
+pause
+
+exit
+```
+
+```
+REM ========== PARAMETER INSTELLINGEN ================
+set geodmsversion=GeoDms19.0.0
+set exe_dir=C:\Program Files\ObjectVision\%geodmsversion%
+set ProgramPath=%exe_dir%\GeoDmsRun.exe
+set LocalDataProjDir=C:\LocalData\RSopen
+
+set MT_FLAGS=/S1 /S2 /S3
+
+set CurrentDir=%CD%
+CD ..
+set ProjDir=%CD%
+CD %CurrentDir%
+REM ========= EINDE PARAMETER INSTELLINGEN ===========
+```
+
+```
+:ErrorEnd
+echo "ErrorLevel is " %ErrorLevel%
+
+if %ErrorLevel% == 3 (
+ echo ERROR: Unexpected termination after loading %1 to update %2. 
+)
+if %ErrorLevel% == 2 (
+ echo ERROR: failed to load %1 or caught exception during updating %2. 
+)
+if %ErrorLevel% == 1 (
+ echo ERROR: updating of item %2 in %1 failed.
+)
+if %ErrorLevel% == -1073741819 (
+ echo ERROR: Access Violation. Contact Object Vision for support.
+)
+
+echo batch will be aborted after pause because of a detected failure
+```
+
+
