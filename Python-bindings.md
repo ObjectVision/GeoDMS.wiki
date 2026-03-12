@@ -1,5 +1,7 @@
 _Note that the geodms bindings are a work in progress and currently only available for python versions 3.9.xx._
 
+Update, d.d. 12/03/2026: we currently compilie `PyDms.pyd` with Python 3.13 installed and the environment variables `PYTHON3_INCLUDE_DIR` and `PYTHON3_LIBRARIES` referring to that installation.
+
 GeoDMS [version 15.0.1](https://github.com/ObjectVision/GeoDMS/releases/tag/v15.0.1) introduces the **geodms** module for python. This document describes through code examples how to use the currently exposed set of geodms functionalities.
 
 In order to import the geodms module in python make sure the installation folder is added to your path so that the module can be found:
