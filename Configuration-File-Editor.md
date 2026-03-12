@@ -4,6 +4,17 @@ We have experience and made language definition files available (highlighting th
 
 As the development of Crimson Editor is stopped, we advice to use Notepad ++.
 
+## Visual Studio Code
+For intensive users we recommend using Visial Studio Code (https://code.visualstudio.com/download). You can also download a language file (HERE), and past that in `C:\Users\%USER%\.vscode\extensions`. Then open Visual Studio Code, and pres ctr+shft+X, and you should see the GeoDMS language support
+
+<img width="355" height="600" alt="image" src="https://github.com/user-attachments/assets/19a0caeb-5413-40ec-ba5b-0d44ae83497d" />
+
+If you open an .dms file it should automatically highlight your script according to the language file. If not, choose on the bottom right where it might say plain text, select the GeoDMS language. 
+
+In the GeoDMS GUI, configure the Local Machine Option to enable jumping to the editor. By setting up, XXX. 
+
+To be added!
+
 ## Notepad ++
 
 We recommend using the [text editor:](https://github.com/ObjectVision/GeoDMS/wiki/Configuration-File-Editor) [Notepad++,](https://notepad-plus-plus.org/downloads). A language file for each software release is available in the same folder as the installed GeoDMS software (%programfiles%/ObjectVision/GeoDmsVersion).  
