@@ -21,8 +21,19 @@ In VS Code pres `ctrl + ,` and add between the main accolades:
     ,"[geodms]": {
     "editor.semanticHighlighting.enabled": false,
     "editor.bracketPairColorization.enabled": false,
-    "editor.guides.bracketPairs": false
-  }
+    "editor.guides.bracketPairs": false,
+    "editor.tabCompletion": "onlySnippets",
+    "editor.snippetSuggestions": "top",
+    "editor.inlineSuggest.enabled": false,
+    "editor.wordBasedSuggestions": "off",
+    "editor.suggestOnTriggerCharacters": true,
+    "editor.quickSuggestions": {
+      "other": true,
+      "comments": false,
+      "strings": false
+    },
+    "editor.suggestSelection": "first"
+  }    
 ```
 
 ## Notepad ++
