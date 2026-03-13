@@ -1,21 +1,22 @@
-GeoDMS [[configuration files|configuration file]] can be viewed or editted with an [ASCII editor](https://en.wikipedia.org/wiki/Text_editor). We advice to use an editor supporting parameters for opening a file and positioning a cursor. This makes editing easy, the menu option: edit configuration source in the [[GeoDMS GUI]] can immediately show the relevant part of the code (if the setting in the Tools > Options is correctly configured).
+GeoDMS [[configuration files|configuration file]] can be viewed or edited with an [ASCII editor](https://en.wikipedia.org/wiki/Text_editor). We advise using an editor supporting parameters for opening a file and positioning a cursor. This makes editing easy; the menu option: edit configuration source in the [[GeoDMS GUI]] can immediately show the relevant part of the code (if the setting in the Tools > Options is correctly configured).
 
-We have experience and made language definition files available (highlighting the GeoDMS grammar in different colors) for two editors.
+We have experience and made language definition files available (highlighting the GeoDMS grammar in different colours) for two editors.
 
-As the development of Crimson Editor is stopped, we advice to use Notepad ++.
+As the development of Crimson Editor has stopped, we advise using Notepad++.
 
 ## Visual Studio Code
-For intensive users we recommend using Visial Studio Code (https://code.visualstudio.com/download). You can also download a language file (HERE), and past that in `C:\Users\%USER%\.vscode\extensions`. Then open Visual Studio Code, and pres ctr+shft+X, and you should see the GeoDMS language support
+For intensive users, we recommend using Visual Studio Code (https://code.visualstudio.com/download). You can also download a language file ([local.geodms-language-0.0.1.zip](https://github.com/user-attachments/files/25968138/local.geodms-language-0.0.1.zip)), and paste it in `C:\Users\%USER%\.vscode\extensions`. Then open Visual Studio Code, and press Ctrl+Shift+X, and you should see the GeoDMS language support
+
 
 <img width="355" height="600" alt="image" src="https://github.com/user-attachments/assets/19a0caeb-5413-40ec-ba5b-0d44ae83497d" />
 
-If you open an .dms file it should automatically highlight your script according to the language file. If not, choose on the bottom right where it might say plain text, select the GeoDMS language. 
+If you open a .dms file, it should automatically highlight your script according to the language file. If not, choose on the bottom right where it might say plain text, select the GeoDMS language. 
 
 In the GeoDMS GUI, configure the Local Machine Option to enable jumping to the editor. By setting up, XXX. 
 
-To be added!
+**To be added!**
 
-In VS Code pres `ctrl + ,` and add between the main accolades:
+In VS Code pres `ctrl+,` and add between the main accolades:
 
 ```
     ,"[geodms]": {
@@ -42,14 +43,14 @@ We recommend using the [text editor:](https://github.com/ObjectVision/GeoDMS/wik
 
 For instructions on how to import the language file into Notepad++ see [Setup GeoDMS language file in Notepad++.](https://github.com/ObjectVision/GeoDMS/wiki/Setup-GeoDMS-language-file-in-Notepad)
 
-To make sure GeoDMS understands where Notepad++ is installed, select your application with the folder button next to application. 
+To make sure GeoDMS understands where Notepad++ is installed, select your application with the folder button next to the application. 
 The application control shows the path of the editor, e.g.: _"C:/Program Files/Notepad++/Notepad++.exe"_
 
 Parameters can be set to open the correct file and position in the file. With the button: Set default parameters for editor, the advised settings are set, e.g.: _"%F" -n%L_ for Notepad++. See the documentation for your editor if other parameters are desired.
 
-If you installed Notepad ++ in a different folder as Notepad suggested, adjust the reference to the folder.
+If you installed Notepad ++ in a different folder than Notepad suggested, adjust the reference to the folder.
 
-If your command line parameters do not work, see the issue [[Notepad++ command line parameters not working]].
+If your command-line parameters do not work, see the issue [[Notepad++ command line parameters not working]].
 
 ## Crimson Editor
 
@@ -65,4 +66,4 @@ In the [[GeoDMS GUI]] the setting for Settings > local machine options > applica
 with as command line parameters: 
 <code>/L:%L "%F"</code>
 
-If you installed Crimson Editor in a different folder as the folder Crimson Editor suggested, adjust the reference to the folder. If your folder contains spaces please use the quoted full path as in the NotePad++ example.
+If you installed Crimson Editor in a different folder as the folder Crimson Editor suggested, adjust the reference to the folder. If your folder contains spaces, please use the quoted full path as in the NotePad++ example.
