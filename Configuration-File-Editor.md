@@ -5,18 +5,13 @@ We have experience and made language definition files available (highlighting th
 As the development of Crimson Editor has stopped, we advise using Notepad++.
 
 ## Visual Studio Code
-For intensive users, we recommend using Visual Studio Code (https://code.visualstudio.com/download). You can also download a language file ([local.geodms-language-0.0.1.zip](https://github.com/user-attachments/files/25968138/local.geodms-language-0.0.1.zip)), and paste it in `C:\Users\%USER%\.vscode\extensions`. Then open Visual Studio Code, and press Ctrl+Shift+X, and you should see the GeoDMS language support
-
+For intensive users, we recommend using Visual Studio Code (https://code.visualstudio.com/download). You can also download a language file ([local.geodms-language-0.0.1.zip](https://github.com/user-attachments/files/25968138/local.geodms-language-0.0.1.zip)), and paste it in `C:\Users\%USER%\.vscode\extensions`. Then open Visual Studio Code, press Ctrl+Shift+X, and you should see the GeoDMS language support.
 
 <img width="355" height="600" alt="image" src="https://github.com/user-attachments/assets/19a0caeb-5413-40ec-ba5b-0d44ae83497d" />
 
-If you open a .dms file, it should automatically highlight your script according to the language file. If not, choose on the bottom right where it might say plain text, select the GeoDMS language. 
+If you open a .dms file, it should automatically highlight your script according to the language file. If not, choose on the bottom right where it might say plain text, select the GeoDMS language. If the colours of the text highlighting are not visible, pres ctrl+shift+P, select `Preferences: Color Theme` and select `GeoDMS Light`. 
 
-In the GeoDMS GUI, configure the Local Machine Option to enable jumping to the editor. By setting up, XXX. 
-
-**To be added!**
-
-In VS Code pres `ctrl+,` and add between the main accolades:
+Furthermore, press `Ctrl+,` and add between the main accolades:
 
 ```
     ,"[geodms]": {
@@ -36,6 +31,10 @@ In VS Code pres `ctrl+,` and add between the main accolades:
     "editor.suggestSelection": "first"
   }    
 ```
+
+In the GeoDMS GUI, configure the Local Machine Option to enable jumping to the editor. By setting up, XXX. 
+
+**To be added!**
 
 ## Notepad ++
 
