@@ -15,6 +15,16 @@ In the GeoDMS GUI, configure the Local Machine Option to enable jumping to the e
 
 To be added!
 
+In VS Code pres `ctrl + ,` and add between the main accolades:
+
+```
+    ,"[geodms]": {
+    "editor.semanticHighlighting.enabled": false,
+    "editor.bracketPairColorization.enabled": false,
+    "editor.guides.bracketPairs": false
+  }
+```
+
 ## Notepad ++
 
 We recommend using the [text editor:](https://github.com/ObjectVision/GeoDMS/wiki/Configuration-File-Editor) [Notepad++,](https://notepad-plus-plus.org/downloads). A language file for each software release is available in the same folder as the installed GeoDMS software (%programfiles%/ObjectVision/GeoDmsVersion).  
