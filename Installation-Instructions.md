@@ -60,26 +60,6 @@ Furthermore,
 
 ## Installation Issues
 
-### Microsoft Defender SmartScreen Protection
-
-Since GeoDMS version 7.315, valid setup execurtables are EV code-signed with Verified Publisher: Object Vision B.V.
-
-When executing setups for GeoDms versions prior to 7.315, Windows may prompt you with the following warning:
-
-[[images/WindowsProtect1.png]]
-
-First, check that the setup was downloaded directly from the https://github.com/ObjectVision/GeoDMS domain which provides a htpps protection that downloads originate from Object Vision's server.
-
-Then, click the "More info" link. For versions prior to 7.314, you should see:
-
-[[images/WindowsProtect2.png]]
-
-For 7.314, you should see: Verified Publisher: Open Source Developer, Martinus Hilferink
-
-Click the "Run anyway" button for installing the software.
-
-In case you are still unable to install GeoDMS, this might be related to anti-virus and/or firewall related software, either add an exception yourself, or contact your system administrator.
-
 ### missing dlls
 
 After installing and starting the GeoDMS, errors relating to missing dlls may occur, see: [[Known Issues]].
