@@ -49,7 +49,7 @@ The GeoDMS is extensively used in policy applications; some major users/applicat
     - [LUISA](https://data.jrc.ec.europa.eu/collection/luisa)
     - [LUISA-BEES](https://publications.jrc.ec.europa.eu/repository/handle/JRC123172)
   - _Population modelling_
-    - CRISP
+    - [Introducing the CRISP model to downscale future population projections](https://research.vu.nl/en/publications/introducing-the-crisp-model-to-downscale-future-population-projec/)
   - _Accessibility modelling_
     - African corridors
     - European network model
@@ -57,6 +57,7 @@ The GeoDMS is extensively used in policy applications; some major users/applicat
 - **Deltares**
 - **TNO**
 - **Provincie Noord-Holland**
+  - [Richtingen & Ambities Noord-Holland: Keuzen in Kaart, 2025](https://hdl.handle.net/1871.1/a3aa6205-c755-435e-ac2d-172ee3e86d7e)
 - **[WoonZorgWijzer applications](https://woonzorgwijzer.nl/)**
   - **Provincies**: [Zuid-Holland](https://zh.woonzorgwijzer.nl/app/map/1), [Noord-Holland](https://nh.woonzorgwijzer.nl/app/map/1), [Noord-Brabant](https://nb.woonzorgwijzer.nl/app/map/1), [Gelderland](https://ge.woonzorgwijzer.nl/app/map/1)
   - **Gemeenten**: [Hengelo](https://lokaal.woonzorgwijzer.nl/app/map/164), [Nieuwegein](https://lokaal.woonzorgwijzer.nl/app/map/356), [Hoorn](https://hoorn.wzwkaart.nl/app/map/1), [Lansingerland](https://ll.wzwkaart.nl/app/map/1), [Leiden](https://leiden.wzwkaart.nl/app/map/1), [Schiedam](https://schiedam.wzwkaart.nl/app/map/1)
