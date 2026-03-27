@@ -50,12 +50,15 @@ The GeoDMS is extensively used in policy applications; some major users/applicat
     - [LUISA-BEES](https://publications.jrc.ec.europa.eu/repository/handle/JRC123172)
   - _Population modelling_
     - [Introducing the CRISP model to downscale future population projections](https://research.vu.nl/en/publications/introducing-the-crisp-model-to-downscale-future-population-projec/)
+    - [IGOR](https://github.com/ObjectVision/IGOR)
   - _Accessibility modelling_
     - African corridors
-    - European network model
-    - World wide network model to develop functional urban/rural areas
+    - [European network model](https://github.com/ObjectVision/NetworkModel_EU)
+    - [World wide network model to develop functional urban/rural areas](https://github.com/ObjectVision/NetworkModel_World)
 - **Deltares**
 - **TNO**
+- **Bundesamt für Bauwesen und Raumordnung (Federal Office for Building and Regional Planning)**
+  - [Land Use Scanner Germany](https://github.com/ObjectVision/LandUseScanner_Germany)
 - **Provincie Noord-Holland**
   - [Richtingen & Ambities Noord-Holland: Keuzen in Kaart, 2025](https://hdl.handle.net/1871.1/a3aa6205-c755-435e-ac2d-172ee3e86d7e)
 - **[WoonZorgWijzer applications](https://woonzorgwijzer.nl/)**
