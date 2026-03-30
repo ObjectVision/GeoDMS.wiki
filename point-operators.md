@@ -1,3 +1,7 @@
+Back to [[Geometric functions]]
+
+----
+
 - [[point_xy]] - *make a point attribute based on an X and Y attribute*
 - [[point_yx]] - *make a point attribute based on an Y and X attribute*
 - [[point_isNearby]] - *compare if two points are (almost) the same location*
