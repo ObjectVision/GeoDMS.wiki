@@ -54,4 +54,3 @@ unit<uint32> overlay := geos_overlay_polygon(land_use/geometry, district/geometr
 * [bg_overlay_polygon](bg_overlay_polygon)
 * [bp_overlay_polygon](bp_overlay_polygon)
 
-*GeoDMS ©[Object Vision BV](https://objectvision.nl/). Source code distributed under [GNU GPL-3](https://github.com/ObjectVision/GeoDMS/blob/v14/license.txt). Documentation distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).*
