@@ -62,4 +62,4 @@ unit<uint32> province_parts := geos_split_union_polygon(district/geometry, distr
 * [geos_union_polygon](geos_union_polygon)
 * [bp_split_union_polygon](bp_split_union_polygon)
 
-*GeoDMS ©[Object Vision BV](https://objectvision.nl/). Source code distributed under [GNU GPL-3](https://github.com/ObjectVision/GeoDMS/blob/v14/license.txt). Documentation distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).*
+
