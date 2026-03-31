@@ -2,9 +2,10 @@ Back to [[Geometric functions]]
 
 ----
 
+Point-polygon operators relate [[point]] geometries to [[polygon]] geometries, and convert between points and vertex sequences. These are among the most commonly used operators in spatial analysis, enabling joins between point datasets and area datasets.
 
-- [[point_in_polygon]] - *index number of the polygon in which a point is located*
-- [[point_in_ranked_polygon]] - *index number of the polygon in which a point is located, using a ranking in case a polygon is located in multiple polygons*
-- [[point_in_all_polygons]] - *relation between index numbers of the polygons in which points are located*
-- [[sequence2points]] - *all vertices of each arc/polygon as separate points*
-- [[points2sequence]] - *constructs arc/polygon from vertices*
+* [[point_in_polygon]] - *for each point, return the index of the polygon that contains it (or null if none)*
+* [[point_in_ranked_polygon]] - *for each point, return the index of the polygon that contains it according to a ranking attribute; used when polygons may overlap*
+* [[point_in_all_polygons]] - *return all point-polygon containment pairs as a relation; used when a single point may lie in multiple polygons*
+* [[sequence2points]] - *decompose each arc or polygon into its individual vertex points, one row per vertex*
+* [[points2sequence]] - *construct arcs or polygons from an ordered sequence of vertices*
