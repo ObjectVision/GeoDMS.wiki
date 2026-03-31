@@ -46,4 +46,4 @@ attribute<fpoint> geometry_intersection (district) := district/geometry * munici
 * [bg_intersect](bg_intersect)
 * [Mul (polygon intersection)](Mul-(polygon-intersection))
 
-*GeoDMS ©[Object Vision BV](https://objectvision.nl/). Source code distributed under [GNU GPL-3](https://github.com/ObjectVision/GeoDMS/blob/v14/license.txt). Documentation distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).*
+
