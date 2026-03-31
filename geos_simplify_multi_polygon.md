@@ -38,4 +38,3 @@ attribute<dpoint> geometry_simplified (district) := geos_simplify_multi_polygon(
 * [bg_simplify_multi_polygon](bg_simplify_multi_polygon)
 * [bg_simplify_polygon](Bg_simplify_polygon)
 
-*GeoDMS ©[Object Vision BV](https://objectvision.nl/). Source code distributed under [GNU GPL-3](https://github.com/ObjectVision/GeoDMS/blob/v14/license.txt). Documentation distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).*
