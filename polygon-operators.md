@@ -18,6 +18,28 @@ Back to [[Geometric functions]]
 - [[add (union)]] - *the element-by-element union of two polygons, where both domains match or one is void*
 - [[box_connectivity]] - *domain unit with the connected polygons based on their bounding box (this should be less precise but faster than [[polygon_connectivity]])*
 
+#### Operators based on the [[geos]] library (usually faster, can process float64 (a.k.a. double) coordinates, and more reliable):
+- [[geos_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
+- [[geos_difference]] - *takes the difference of the polygon arguments, where both domains match or one is void*. min operator, automatically chosen if - is used, and using fpoint or dpoint coordinates.
+- [[geos_intersect]] - *intersect the polygon arguments, where both domains match, or one is void* 
+- [[geos_overlay_polygon]] - *see overlay_polygon*
+- [[geos_polygon]]
+- [[geos_polygon_connectivity]]
+- [[geos_simplify_multi_polygon]] - *simplify the geometry of a multi polygon*
+- [[geos_split_polygon]]
+- [[geos_split_union_polygon]]
+- [[geos_union]] - *union the polygon arguments, where both domains match or one is void* plus operator, automatically chosen if + is used, and using fpoint or dpoint coordinates.
+- [[geos_union_polygon]]
+- [[geos_xor]] - *xor the polygon arguments, where both domains match or one is void* 
+
+
+MISSING:
+- geos_simplify_single_polygon - *simplify the geometry of a single polygon, see for documentation: [[bg_simplify_multi_polygon]]*
+- geos_buffer_single_polygon - *creates a buffer polygon for each single polygon; see for documentation: [[bg_buffer_multi_polygon]]*
+- geos_outer_single_polygon - *selects only the outer ring of a single polygon; see for documentation: [[bg_outer_multi_polygon]]*
+- [[geos_outer_multi_polygon]] - *selects only the outer ring of a multi polygon*
+
+
 #### Operators based on the [[boost polygon]] library (usually slower than the _bg__-variants, and can only process integer coordinates):
 - [[bp_buffer_multi_polygon]]
 - [[bp_difference]] min operator, automatically chosen if - is used, and using spoint or ipoint coordinates.
@@ -57,26 +79,6 @@ _Several boost polygon functions can be combined in a single operator; for the f
 
 _For examples, see [[here|Polygon processing example]]._
 
-#### Operators based on the [[geos]] library (usually faster, can process float64 (a.k.a. double) coordinates, and more reliable):
-- [[geos_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
-- [[geos_difference]] - *takes the difference of the polygon arguments, where both domains match or one is void*. min operator, automatically chosen if - is used, and using fpoint or dpoint coordinates.
-- [[geos_intersect]] - *intersect the polygon arguments, where both domains match, or one is void* 
-- [[geos_overlay_polygon]] - *see overlay_polygon*
-- [[geos_polygon]]
-- [[geos_polygon_connectivity]]
-- [[geos_simplify_multi_polygon]] - *simplify the geometry of a multi polygon*
-- [[geos_split_polygon]]
-- [[geos_split_union_polygon]]
-- [[geos_union]] - *union the polygon arguments, where both domains match or one is void* plus operator, automatically chosen if + is used, and using fpoint or dpoint coordinates.
-- [[geos_union_polygon]]
-- [[geos_xor]] - *xor the polygon arguments, where both domains match or one is void* 
-
-
-MISSING:
-- geos_simplify_single_polygon - *simplify the geometry of a single polygon, see for documentation: [[bg_simplify_multi_polygon]]*
-- geos_buffer_single_polygon - *creates a buffer polygon for each single polygon; see for documentation: [[bg_buffer_multi_polygon]]*
-- geos_outer_single_polygon - *selects only the outer ring of a single polygon; see for documentation: [[bg_outer_multi_polygon]]*
-- [[geos_outer_multi_polygon]] - *selects only the outer ring of a multi polygon*
 
 #### Operators based on the [[cgal]] library:
 - [[cgal_difference]]
