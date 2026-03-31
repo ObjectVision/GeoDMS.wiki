@@ -21,7 +21,7 @@ Back to [[Geometric functions]]
 #### Operators based on the [[geos]] library (usually faster, can process float64 (a.k.a. double) coordinates, and more reliable):
 - [[geos_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
 - [[geos_difference]] - *takes the difference of the polygon arguments, where both domains match or one is void*. min operator, automatically chosen if - is used, and using fpoint or dpoint coordinates.
-- [[geos_intersect]] - *intersect the polygon arguments, where both domains match, or one is void* 
+- [[geos_intersect]] - *intersect the polygon arguments, where both domains match, or one is void* intersect operator, automatically chosen if * is used, and using fpoint or dpoint coordinates.
 - [[geos_overlay_polygon]] - *see overlay_polygon*
 - [[geos_polygon]]
 - [[geos_polygon_connectivity]]
@@ -30,7 +30,7 @@ Back to [[Geometric functions]]
 - [[geos_split_union_polygon]]
 - [[geos_union]] - *union the polygon arguments, where both domains match or one is void* plus operator, automatically chosen if + is used, and using fpoint or dpoint coordinates.
 - [[geos_union_polygon]]
-- [[geos_xor]] - *xor the polygon arguments, where both domains match or one is void* 
+- [[geos_xor]] - *xor the polygon arguments, where both domains match or one is void* xor operator, automatically chosen if ^ is used, and using fpoint or dpoint coordinates.
 
 
 To be developed operators:
@@ -60,7 +60,7 @@ _Several boost polygon functions can be combined in a single operator; for the f
 #### Operators based on the [[boost geometry]] library (usually faster and can process float64 (a.k.a. double) coordinates):
 - [[bg_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
 - bg_buffer_single_polygon - *creates a buffer polygon for each single polygon; see for documentation: [[bg_buffer_multi_polygon]]*
-- [[bg_difference]] - *takes the difference of the polygon arguments, where both domains match or one is void*. min operator, automatically chosen if - is used, and using fpoint or dpoint coordinates.
+- [[bg_difference]] - *takes the difference of the polygon arguments, where both domains match or one is void*. 
 - [[bg_intersect]] - *intersect the polygon arguments, where both domains match, or one is void* 
 - [[bg_outer_multi_polygon]] - *selects only the outer ring of a multi polygon*
 - bg_outer_single_polygon - *selects only the outer ring of a single polygon; see for documentation: [[bg_outer_multi_polygon]]*
@@ -71,7 +71,7 @@ _Several boost polygon functions can be combined in a single operator; for the f
 - bg_simplify_polygon - *simplify the geometry of a single polygon, see for documentation: [[bg_simplify_multi_polygon]]*
 - [[bg_split_polygon]]
 - [[bg_split_union_polygon]]
-- [[bg_union]] - *union the polygon arguments, where both domains match or one is void* plus operator, automatically chosen if + is used, and using fpoint or dpoint coordinates.
+- [[bg_union]] - *union the polygon arguments, where both domains match or one is void* 
 - [[bg_union_polygon]] - DO NOT USE: current implementation does not produce reliable results
 - [[bg_xor]] - *xor the polygon arguments, where both domains match or one is void* 
 - [[bg_simplify_polygon]] - DEPRICIATED *simplify the geometry of a polygon*
