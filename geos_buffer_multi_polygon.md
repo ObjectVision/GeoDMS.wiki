@@ -47,4 +47,3 @@ attribute<fpoint> contracted_geometry (district) := geos_buffer_multi_polygon(di
 * [geos_buffer_linestring](geos_buffer_linestring)
 * [bg_buffer_multi_polygon](Bg_buffer_multi_polygon)
 
-*GeoDMS ©[Object Vision BV](https://objectvision.nl/). Source code distributed under [GNU GPL-3](https://github.com/ObjectVision/GeoDMS/blob/v14/license.txt). Documentation distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).*
