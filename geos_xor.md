@@ -45,4 +45,4 @@ attribute<fpoint> geometry_xor (district) := geometry_A ^ geometry_B;
 * [geos_difference](geos_difference)
 * [bg_xor](bg_xor)
 
-*GeoDMS ©[Object Vision BV](https://objectvision.nl/). Source code distributed under [GNU GPL-3](https://github.com/ObjectVision/GeoDMS/blob/v14/license.txt). Documentation distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).*
+
