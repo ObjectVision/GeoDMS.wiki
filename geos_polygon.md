@@ -37,4 +37,4 @@ attribute<dpoint> geometry_clean (district) := geos_polygon(district/geometry);
 * [geos_split_polygon](geos_split_polygon)
 * [bg_polygon](bg_polygon)
 
-*GeoDMS ©[Object Vision BV](https://objectvision.nl/). Source code distributed under [GNU GPL-3](https://github.com/ObjectVision/GeoDMS/blob/v14/license.txt). Documentation distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).*
+
