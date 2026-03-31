@@ -28,7 +28,7 @@ The *geos_* prefix of the function name indicates that the implementation of the
 
 ## since version
 
-7.202
+18
 
 ## example
 
