@@ -42,14 +42,14 @@ To be developed operators:
 
 #### Operators based on the [[boost polygon]] library (usually slower than the _bg__-variants, and can only process integer coordinates):
 - [[bp_buffer_multi_polygon]]
-- [[bp_difference]] min operator, automatically chosen if - is used, and using spoint or ipoint coordinates.
+- [[bp_difference]] min operator.
 - [[bp_intersect]]
 - [[bp_overlay_polygon]] (or old syntax [[overlay_polygon]]
 - [[bp_polygon]]
 - [[bp_polygon_connectivity]] - *domain unit with the connected polygons* (old syntax [[polygon_connectivity]])
 - [[bp_split_polygon]] (or old syntax [[split_polygon]]) - *domain unit with all single polygons*
 - [[bp_split_union_polygon]] (or old syntax [[split_partitioned_union_polygon]]) - *combination of [[split_polygon]] and [[partitioned_union_polygon|partitioned_union_polygon (dissolve by attribute)]]*
-- [[bp_union]] plus operator, automatically chosen if + is used, and using spoint or ipoint coordinates.
+- [[bp_union]] 
 - [[bp_union_polygon]] (or old syntax [[union_polygon (dissolve)]] or [[partitioned_union_polygon (dissolve by attribute)]]) - *remove lines of adjacent polygons, optionally grouped by a relation**
 - [[bp_xor]]
 - [[polygon inflated]] - *increases each polygon*
@@ -57,7 +57,7 @@ To be developed operators:
 
 _Several boost polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
 
-#### Operators based on the [[boost geometry]] library (usually faster and can process float64 (a.k.a. double) coordinates):
+#### Operators based on the [[boost geometry]] library (usually faster than bp_ and can process float64 (a.k.a. double) coordinates):
 - [[bg_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
 - bg_buffer_single_polygon - *creates a buffer polygon for each single polygon; see for documentation: [[bg_buffer_multi_polygon]]*
 - [[bg_difference]] - *takes the difference of the polygon arguments, where both domains match or one is void*. 
