@@ -49,4 +49,4 @@ attribute<dpoint> province_geometry (province) := geos_union_polygon(district/ge
 * [bp_union_polygon](bp_union_polygon)
 * [Dissolve (merge geometries)](Dissolve-(merge-geometries))
 
-*GeoDMS ©[Object Vision BV](https://objectvision.nl/). Source code distributed under [GNU GPL-3](https://github.com/ObjectVision/GeoDMS/blob/v14/license.txt). Documentation distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).*
+
