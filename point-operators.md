@@ -2,23 +2,39 @@ Back to [[Geometric functions]]
 
 ----
 
-- [[point_xy]] - *make a point attribute based on an X and Y attribute*
-- [[point_yx]] - *make a point attribute based on an Y and X attribute*
-- [[point_isNearby]] - *compare if two points are (almost) the same location*
-- [[PointRow]] - *get the row numbers of a point attribute*
-- [[PointCol]] - *get the column numbers of a point attribute*
-- [[Get_X]] - *get the x coordinate of a point attribute*
-- [[Get_Y]] - *get the y coordinate of a point attribute*
-- [[dist(ance)|dist]] - *calculate the distance between two point sets*
-- [[sq(ua)r(e)dist(ance)|sqrdist]] - *calculate the square distance between two arrays of points*
-- [[bg_buffer_point]] - *creates a buffer polygon for each point in a pointset*
-- [[point|point function]] - *DEPRECIATED: make a point attribute based on an X and Y attribute*
-- [[join_near_values|join_near_values function]] - *creates a new unit with points nearby other points*
-- [[bp_buffer_point]]
-- [[bp_buffer_multi_point]]
-- [[bg_buffer_point]]
-- [[bg_buffer_multi_point]] - *creates a buffer polygon for each coordinate of the arc/polygon*
-- [[cgal_buffer_point]]
-- [[cgal_buffer_multi_point]]
-- [[geos_buffer_point]]
-- [[geos_buffer_multi_point]]
+Point operators create, decompose, and measure [[point]] geometries. For buffer operations, multiple geometry library variants are available; see [[polygon operators]] for notes on library choice.
+
+
+- [[point_xy]] - *create a point attribute from separate X and Y attributes (X-first order)*
+- [[point_yx]] - *create a point attribute from separate Y and X attributes (row/col order, e.g. for grid domains)*
+- [[point_isNearby]] - *test whether two point sets are within a given distance of each other (element-wise)*
+- [[PointRow]] - *get the row index (Y component) of each point (or grid coordinate) as an integer*
+- [[PointCol]] - *get the column index (X component) of each point (or grid coordinate) as an integer*
+- [[Get_X]] - *get the X coordinate of each point*
+- [[Get_Y]] - *get the Y coordinate of each point*
+- [[dist(ance)|dist]] - *calculate the Euclidean distance between two point sets (element-wise)*
+- [[sq(ua)r(e)dist(ance)|dist2]] - *calculate the squared Euclidean distance between two point sets (element-wise); faster than dist when only ranking is needed*
+- [[join_near_values|join_near_values function]] - *join attributes from the nearest points in another domain, within a given search radius*
+- [[point|point function]] - *DEPRECATED: create a point attribute from X and Y attributes; use [[point_xy]] instead*
+
+#### Buffer operators based on the geos library (recommended: fastest, supports float64/dpoint):
+
+* [[geos_buffer_point]] - *creates a circular buffer polygon around each single point*
+* [[geos_buffer_multi_point]] - *creates a buffer polygon enclosing all points per entity*
+
+#### Buffer operators based on the boost geometry library (float64/dpoint):
+
+* [[bg_buffer_point]] - *creates a circular buffer polygon around each single point*
+* [[bg_buffer_multi_point]] - *creates a buffer polygon enclosing all points per entity (e.g. all vertices of an arc or polygon)*
+
+#### Buffer operators based on the boost polygon library (integer coordinates only):
+
+* [[bp_buffer_point]] - *creates a circular buffer polygon around each single point (integer coordinates)*
+* [[bp_buffer_multi_point]] - *creates a buffer polygon enclosing all points per entity (integer coordinates)*
+
+#### Buffer operators based on the cgal library:
+
+* [[cgal_buffer_point]] - *creates a circular buffer polygon around each single point (CGAL)*
+* [[cgal_buffer_multi_point]] - *creates a buffer polygon enclosing all points per entity (CGAL)*
+
+
