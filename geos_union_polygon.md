@@ -1,0 +1,52 @@
+*[Geometric functions](Geometric-functions) > geos_union_polygon*
+
+## syntax
+
+* geos_union_polygon(*polygon_data_item*)
+* geos_union_polygon(*polygon_data_item*, *partition_attribute*)
+
+## description
+
+geos_union_polygon(*polygon_data_item*) dissolves all polygons in the *polygon_data_item* into a single polygon by computing the union of all elements. The result has a void domain (one geometry per configuration).
+
+geos_union_polygon(*polygon_data_item*, *partition_attribute*) dissolves polygons grouped by the *partition_attribute*. Polygons sharing the same partition value are merged together. The result has a domain derived from the values unit of the *partition_attribute*.
+
+This is equivalent to a "dissolve by attribute" operation in GIS terminology.
+
+The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](geos).
+
+Only [dpoint](Dpoint) (double precision) coordinates are fully supported for GEOS-based polygon operations. For [fpoint](Fpoint) coordinates a deprecation warning is issued; use [bp_union_polygon](bp_union_polygon) instead.
+
+## applies to
+
+* [attribute](Attribute) *polygon_data_item* with a polygon [value type](Value-type)
+* [attribute](Attribute) *partition_attribute* (optional) with a [categorical](Categorical) value type, domain matching *polygon_data_item*
+
+## conditions
+
+1. The [composition type](Composition) of the *polygon_data_item* needs to be polygon.
+2. The order of points in the *polygon_data_item* needs to be clockwise for exterior bounds and counterclockwise for holes (right-hand-rule).
+3. When a *partition_attribute* is provided, its domain must match the domain of *polygon_data_item*.
+
+## since version
+
+14.0
+
+## example
+
+```
+// Dissolve all districts into one polygon
+parameter<dpoint> country_geometry := geos_union_polygon(district/geometry);
+
+// Dissolve districts grouped by province
+attribute<dpoint> province_geometry (province) := geos_union_polygon(district/geometry, district/province_rel);
+```
+
+## see also
+
+* [geos_polygon](geos_polygon)
+* [geos_split_union_polygon](geos_split_union_polygon)
+* [bp_union_polygon](bp_union_polygon)
+* [Dissolve (merge geometries)](Dissolve-(merge-geometries))
+
+*GeoDMS ©[Object Vision BV](https://objectvision.nl/). Source code distributed under [GNU GPL-3](https://github.com/ObjectVision/GeoDMS/blob/v14/license.txt). Documentation distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).*
