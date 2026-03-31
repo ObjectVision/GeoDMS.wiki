@@ -47,4 +47,4 @@ attribute<fpoint> geometry_union (district) := district/geometry + municipality/
 * [bg_union](bg_union)
 * [Add (union)](Add-(union))
 
-*GeoDMS ©[Object Vision BV](https://objectvision.nl/). Source code distributed under [GNU GPL-3](https://github.com/ObjectVision/GeoDMS/blob/v14/license.txt). Documentation distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).*
+
