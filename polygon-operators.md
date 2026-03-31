@@ -33,11 +33,11 @@ Back to [[Geometric functions]]
 - [[geos_xor]] - *xor the polygon arguments, where both domains match or one is void* 
 
 
-MISSING:
+To be developed operators:
 - geos_simplify_single_polygon - *simplify the geometry of a single polygon, see for documentation: [[bg_simplify_multi_polygon]]*
 - geos_buffer_single_polygon - *creates a buffer polygon for each single polygon; see for documentation: [[bg_buffer_multi_polygon]]*
 - geos_outer_single_polygon - *selects only the outer ring of a single polygon; see for documentation: [[bg_outer_multi_polygon]]*
-- [[geos_outer_multi_polygon]] - *selects only the outer ring of a multi polygon*
+
 
 
 #### Operators based on the [[boost polygon]] library (usually slower than the _bg__-variants, and can only process integer coordinates):
