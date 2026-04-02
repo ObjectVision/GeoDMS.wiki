@@ -86,6 +86,20 @@ In order for vcpkg to properly build the Python bindings, make sure that you eit
 
 Depending on the chosen build configuration, all build products will be placed in the `bin` folder, for instance `geodms/bin/Release/x64`.
 
+When first compiling, you'll probably get an error about version numbers. If so:
+
+In Visual Studio, go to `View` > `Terminal` and type:
+
+```
+.\BuildSignAndCreateSetup.bat
+```
+
+Here you'll be prompted with a question to "write the latest version number and date to the header". Pres `Y` 
+
+Then break the process by pressing `Ctrl-C`, and confirming by entering `Y` with an enter.
+Then the error should be fixed when restarting the build process.
+
+
 ## Python bindings (work in progress)
 
 Python bindings are being developed in the main branch. The GeoDmsPython project produces the required Python 3 bindings using pybind11. First, make sure Python 3.10 or above is installed on your system, which can be downloaded [here](https://www.python.org/downloads/). Next, make sure pybind11 is installed using the commands:
