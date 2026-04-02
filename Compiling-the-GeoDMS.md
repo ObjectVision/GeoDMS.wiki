@@ -11,9 +11,11 @@ _Note: the exact layout of the Visual Studio Installer may differ from the scree
 ## Get the GeoDMS source code
 
 Clone GeoDMS from the [GitHub repository](https://github.com/ObjectVision/GeoDMS) using:
+
 ````git clone https://github.com/ObjectVision/GeoDMS.git```
 
 Then check out the main branch:
+
 ```git checkout main```
 
 ## Setting up external dependencies
