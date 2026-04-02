@@ -1,26 +1,35 @@
-This page describes how to compile GeoDmsRun.exe from source on Windows 10, Windows 11 and up. The process is bound to change through an ongoing effort to make the source code more accessible to the open-source community. This document is written as a chronological guide. Are you stuck or encounter incomplete information? Feel free to open an [issue](https://github.com/ObjectVision/GeoDMS/issues)! 
+This page describes how to compile GeoDms from source on Windows 11 and up. The process is bound to change through an ongoing effort to make the source code more accessible to the open-source community. This document is written as a chronological guide. Are you stuck or encounter incomplete information? Feel free to open an [issue](https://github.com/ObjectVision/GeoDMS/issues)! 
 
-## Install Microsoft Visual Studio (2022) Community edition
-Our recommended compilation platform is Microsoft Visual Studio (2022) community edition, which can be downloaded [here](https://visualstudio.microsoft.com/vs/community/). Make sure the "Desktop development with C++" is installed:
+## Install Microsoft Visual Studio Community edition
+Our recommended compilation platform is Microsoft Visual Studio 2026 Community edition, which can be downloaded [here](https://visualstudio.microsoft.com/vs/community/). Make sure the "Desktop development with C++" workload is installed:
 
 <img width="889" height="414" alt="image" src="https://github.com/user-attachments/assets/48303cdf-c38f-4be6-a452-7c090f4721b8" />
 
+_Note: the exact layout of the Visual Studio Installer may differ from the screenshot above depending on your version._
 
 
 ## Get the GeoDMS source code
 
-Clone GeoDMS from the [Github repository](https://github.com/ObjectVision/GeoDMS).
+Clone GeoDMS from the [GitHub repository](https://github.com/ObjectVision/GeoDMS) using:
+````git clone https://github.com/ObjectVision/GeoDMS.git```
+
+Then check out the main branch:
+```git checkout main```
 
 ## Setting up external dependencies
 
 #### **vcpkg: boost, cgal, gdal,  geos, OpenSSL and pybind11**
 
-Dependencies can be installed using the [open-source package manager vcpkg](https://vcpkg.io/en/index.html). However, for Visual Studio 2022 and newer, vcpkg can be installed using Visual Studio Installer, which installs vcpkg in `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg`. GeoDMS makes use of manifest mode, using `vcpkg.json` in the root directory of the repository. When compiling GeoDMS using the steps on this page, `vcpkg.exe` should be used as a package manager for missing dependencies. To ensure that Visual Studio 'knows' where to get these missing dependencies, vcpkg has to be properly integrated into the system. In order to do this:
-- Open a command-prompt in the install location of vcpkg, e.g. `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\vcpkg` and issue the command: `vcpkg.exe integrate install`. This should now make vcpkg available, and dependencies should begin to download when you start compiling.
+Dependencies can be installed using the [open-source package manager vcpkg](https://vcpkg.io/en/index.html). For Visual Studio 2026, vcpkg can be installed using the Visual Studio Installer, which installs vcpkg in `C:\Program Files\Microsoft Visual Studio\2026\Community\VC\vcpkg`. GeoDMS makes use of manifest mode, using `vcpkg.json` in the root directory of the repository. When compiling GeoDMS using the steps on this page, `vcpkg.exe` should be used as a package manager for missing dependencies. To ensure that Visual Studio knows where to get these missing dependencies, vcpkg has to be properly integrated into the system. In order to do this:
 
-  <img width="1283" height="175" alt="image" src="https://github.com/user-attachments/assets/1e70424e-db20-470e-bcdd-d14455b03c1d" />
+* Open a command prompt in the vcpkg install location, e.g. `C:\Program Files\Microsoft Visual Studio\2026\Community\VC\vcpkg`, and issue the command: `vcpkg.exe integrate install`. This should now make vcpkg available, and dependencies should begin to download when you start compiling.
 
-In order for vcpkg to properly build the python bindings make sure that you either have a working python3 version installed and available over the command line or make sure your Windows username does not contain spaces [[here is a tutorial on how to change it in case it does contain spaces|change windows username]].
+<img width="1283" height="175" alt="image" src="https://github.com/user-attachments/assets/1e70424e-db20-470e-bcdd-d14455b03c1d" />
+
+In order for vcpkg to properly build the Python bindings, make sure that you either have a working Python 3 version installed and available on the command line, or make sure your Windows username does not contain spaces ([here is a tutorial on how to change it if it does](https://github.com/ObjectVision/GeoDMS/wiki/Change-windows-username)).
+
+---
+
 
 #### Intel IPP
 
