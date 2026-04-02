@@ -12,11 +12,15 @@ _Note: the exact layout of the Visual Studio Installer may differ from the scree
 
 Clone GeoDMS from the [GitHub repository](https://github.com/ObjectVision/GeoDMS) using:
 
-````git clone https://github.com/ObjectVision/GeoDMS.git```
+```
+git clone https://github.com/ObjectVision/GeoDMS.git
+```
 
 Then check out the main branch:
 
-```git checkout main```
+```
+git checkout main
+```
 
 ## Setting up external dependencies
 
@@ -32,36 +36,32 @@ In order for vcpkg to properly build the Python bindings, make sure that you eit
 
 ---
 
-
-#### Intel IPP
-
-- Download the Intel® oneAPI Base Toolkit online installer [here](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html).
-- Run the installer and select "Custom Installation" and click Customize. Make sure Integrated Performance Primitives (IPP) is selected and unselect all other options components. 
-- [Optional] In case of installing the IPP library to a custom location, adjust the paths _C:\Program Files (x86)\Intel\oneAPI\ipp_ accordingly in the GeoDMS local clone in file `/geo/dll/GeoDLL.vcxproj` for _AdditionalIncludeDirectories_ and _AdditionalLibraryDirectories_ properties.
- 
 ## Install the QT Gui framework (Optional for GeoDMSGuiQt)
 
-- Make sure you have created a QT user account [here](https://login.qt.io/register), this is needed later on in the installation process. 
-
-- Download and install the latest stable release [stable release ](https://www.qt.io/download-qt-installer-oss) of Qt (<mark style="background-color: yellow">version 6.9.0 as of May 2025)</mark>, using the Qt installer. You can deselect all components, except `MSVC 2022 64-bit` in the Qt/Qt x.x.x folder. No additional Build Tools under the Build Tools tab are required.
+* Make sure you have created a Qt account [here](https://login.qt.io/register), as this is required during the installation process.
+* Download and install the latest stable release of Qt using the [Qt installer](https://www.qt.io/download-qt-installer-oss). You can deselect all components except `MSVC 2022 64-bit` in the Qt/Qt x.x.x folder. No additional Build Tools under the Build Tools tab are required.
 
 ![image](https://github.com/user-attachments/assets/e2562cdd-4ee2-4bdf-b77b-72d5b7591306)
 
-- In Visual Studio (2022), install the `Qt Visual Studio Tools` extension using menu: Extensions > Manage Extensions and search for Qt Visual Studio Tools. Click install and close Visual Studio in order to start the extension installation. 
+* In Visual Studio, install the `Qt Visual Studio Tools` extension via Extensions > Manage Extensions and search for Qt Visual Studio Tools. Click Install and close Visual Studio to start the extension installation.
 
-  ![image](https://github.com/user-attachments/assets/491e84e5-76e4-43b1-bb5f-7ffc60ea21e7)
+![image](https://github.com/user-attachments/assets/491e84e5-76e4-43b1-bb5f-7ffc60ea21e7)
 
-
-- Restart Visual Studio (2022). Then make sure to add the installed Qt version using Tools>Options>Qt>Qt Versions. Then click Add and click the ... to open the file browser. Here, navigate to `qmake.exe`: e.g. `C:\Qt\6.9.0\msvc2019_64\bin\qmake.exe`: 
+* Restart Visual Studio. Then add the installed Qt version via Tools > Options > Qt > Qt Versions. Click Add and navigate to `qmake.exe`, e.g. `C:\Qt\6.x.x\msvc2022_64\bin\qmake.exe`:
 
 <img width="712" height="481" alt="image" src="https://github.com/user-attachments/assets/340f7cdc-ec9b-43da-b090-3940f1bfb4e5" />
 
+* Open the GeoDMS solution file `all22.sln` in Visual Studio.
+* In the Solution Explorer, right-click GeoDmsGuiQt > Properties > Qt Project Settings, and set the Qt Installation field to the Qt version added in the previous step.
 
-- Open the GeoDMS solution file _all22.sln_ in Visual Studio (2022).
+![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/257e5aaf-9d30-4c28-8a3f-07fae0f25be4)
 
-- In the Solution Explorer right-click GeoDmsGuiQt > click Properties, go to Qt Project Settings and in the Qt Installation field make sure the correct Qt version is set. To do this, go to the Solution Explorer> right-click on 'GeoDmsGuiQt', select properties at the bottom, go to Qt Project Settings, and set the 'Qt Installation' value to the installed Qt version from the previous step.
 
-  ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/257e5aaf-9d30-4c28-8a3f-07fae0f25be4)
+## Intel IPP
+
+* Download the Intel® oneAPI Base Toolkit online installer [here](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html).
+* Run the installer and select "Custom Installation". Make sure Integrated Performance Primitives (IPP) is selected and deselect all other components.
+* [Optional] If the IPP library is installed to a custom location, adjust the paths `C:\Program Files (x86)\Intel\oneAPI\ipp` accordingly in the GeoDMS local clone in file `/geo/dll/GeoDLL.vcxproj` for the *AdditionalIncludeDirectories* and *AdditionalLibraryDirectories* properties.
 
 ## Building GeoDMS
 
