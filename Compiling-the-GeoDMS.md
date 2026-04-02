@@ -65,65 +65,61 @@ In order for vcpkg to properly build the Python bindings, make sure that you eit
 
 ## Building GeoDMS
 
-- Open the solution file `geodms/trunk/all22.sln` in Microsoft Visual Studio (2022). You see that GeoDMS consists of various projects from
-which we will create `.dll` files. 
+* Open the solution file `all22.sln` in Visual Studio. The Solution Explorer shows the various projects that make up GeoDMS, from which `.dll` files will be created.
+* We recommend using *Release* mode and *x64* for an initial build, which can be configured in the toolbar below the Build / Debug / Test menu:
 
-- We recommend for an initial build to use settings: _Release_ mode and _x64_, which can be configured in the top center of Visual Studio (2022) (below Build / Debug / Test menu items):
 <img width="458" height="85" alt="image" src="https://github.com/user-attachments/assets/2c128786-e2a7-4e4f-baed-0357b254e7d6" />
 
-- Right-click GeoDmsRun from the Solution Explorer window and click "Set as Startup Project". In order to build GeoDmsRun either go to option: Build > Build Solution or use the hotkey Ctrl-Shift-B
+* Right-click GeoDmsRun in the Solution Explorer and click "Set as Startup Project". To build GeoDmsRun, go to Build > Build Solution or use the hotkey Ctrl+Shift+B.
 
-- (optional) Or  alternatively, right-click each individual component of GeoDMS and select Build in the following order:
-
-TODO: add unload / reload information
+* Alternatively, you can build each component individually by right-clicking it in the Solution Explorer and selecting Build, in the following order:
 
 1. Rtc (Runtime Core Library)
-2. Sym (configuration syntax parser and producer of an internal representation of a model and its calculation rules.)
-3. Tic (Tree Item Classes, Data Items, Units and related services.)
-4. Stx (configuration syntax parser and producer of an internal representation of a model and its calculation rules.)
-5. Stg (Storage Managers, providing a generic interface to GDAL, Proj, and native Storage Implementations, including .shp and .dbf, the TIFF lib, and ODBC connections.)
+2. Sym (configuration syntax parser and producer of an internal representation of a model and its calculation rules)
+3. Tic (Tree Item Classes, Data Items, Units and related services)
+4. Stx (configuration syntax parser and producer of an internal representation of a model and its calculation rules)
+5. Stg (Storage Managers, providing a generic interface to GDAL, Proj, and native Storage Implementations, including .shp and .dbf, the TIFF lib, and ODBC connections)
 6. Clc (implementation of common operators)
 7. Geo (implementation of geometric and network operators, such as Dijkstra functions, raster convolution, polygon and arc operations)
-8. Shv (Viewer Components (TableViewer, MapViewer) and related Carets, and Graphic Components.)
-9. And finally: GeoDmsRun.exe, and GeoDmsGuiQt.exe
+8. Shv (Viewer Components including TableViewer, MapViewer, and related Carets and Graphic Components)
+9. GeoDmsRun.exe and GeoDmsGuiQt.exe
 
-Depending on the chosen build configuration, all build products will be placed in the bin folder; for instance, the `GeoDmsRun.exe` file may reside in the `geodms/bin/Release/x64` folder.
+Depending on the chosen build configuration, all build products will be placed in the `bin` folder, for instance `geodms/bin/Release/x64`.
 
 ## Python bindings (work in progress)
-Python bindings are being developed in the main development git branch (currently: v14). The GeoDmsPython project produces the required Python3 bindings using pybin11.
-First, make sure Python 3.10 or above is installed on your system, which can be downloaded [here](https://www.python.org/downloads/). Next, make sure pybind11 is installed using the command:
+
+Python bindings are being developed in the main branch. The GeoDmsPython project produces the required Python 3 bindings using pybind11. First, make sure Python 3.10 or above is installed on your system, which can be downloaded [here](https://www.python.org/downloads/). Next, make sure pybind11 is installed using the commands:
 
 ```
 vcpkg install python3 --triplet x64-windows
 vcpkg install pybind11 --triplet x64-windows
 ```
 
-Then, in the GeoDmsPython project properties, make sure that the included path refers correctly to your vcpkg python locations
-- C/C++ -> Additional Include Directories: 
+Then, in the GeoDmsPython project properties, make sure that the included path refers correctly to your vcpkg Python locations:
+
+* C/C++ -> Additional Include Directories:
+
 ![image](https://github.com/ObjectVision/GeoDMS/assets/2284361/43b39724-032c-47cd-af08-3dcd142d85f5)
 
-If all is set up, GeoDmsPython project can be built without errors; the output will be named geodms.pyd in the output folder (python dynamic module).
+If all is set up correctly, the GeoDmsPython project can be built without errors. The output will be named `geodms.pyd` in the output folder (a Python dynamic module).
 
-Now open a terminal in the build folder where geodms.pyd is located and type "python," which will start Python in command-line mode.
-To test the geodms module, import the version function:
+Open a terminal in the build folder where `geodms.pyd` is located and start Python in command-line mode by typing `python`. To test the geodms module, import and evaluate the version function:
 
-```python
-from geodms import version
 ```
-
-And evaluate:
-
-```python
+python
+from geodms import version
 version()
 ```
 
-Which should return a proper version string, which depends on the build time and type:
+This should return a version string depending on the build time and type:
+
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/549fd537-293a-42de-8152-c5f3d6f81067)
 
-Additionally, you can run LoadConfigFromPython.py, which is located in the LoadConfigFromPython project folder.
+Additionally, you can run `LoadConfigFromPython.py`, located in the LoadConfigFromPython project folder.
 
 # Distribution: steps to produce a wheel file
-Folder structure should look as follows:
+
+The folder structure should look as follows:
 ```
 ├── geodms/
 │   ├── gdaldata
@@ -136,12 +132,12 @@ Folder structure should look as follows:
 ├── setup.py
 ```
 
-With MANIFEST.in containing the following includes:
+With `MANIFEST.in` containing:
 ```
 recursive-include . *
 ```
 
-And setup.py containing the following code:
+And `setup.py` containing:
 ```python
 from setuptools import setup, Extension
 import os
@@ -153,7 +149,7 @@ class CustomInstall(install):
 
 setup(
     name="geodms",
-    version="17.0.3",
+    version="x.x.x",
     packages=["geodms"],
     include_package_data=True,
     install_requires=[],
@@ -161,51 +157,25 @@ setup(
 )
 ```
 
-Make sure the setuptools and wheel module are installed:
+Make sure the setuptools and wheel modules are installed:
 ```
 pip install wheel
 pip install setuptools
 ```
 
 Build the wheel:
-`python setup.py bdist_wheel`
+```
+python setup.py bdist_wheel
+```
 
 Test wheel installation:
-`pip install ./dist/geodms-17.0.3-py3-none-any.whl`
+```
+pip install ./dist/geodms-x.x.x-py3-none-any.whl
+```
 
 Test code:
 ```python
 from geodms import geodms
-
 print(geodms.version())
 ```
-
-
-## Native Linux compilation (work in progress)
-Native Linux compilation is being prepared in the linux_gcc branch. 
-If you don't want to follow this path for now, you can unload the rtc_linux project in the solution explorer.
-
-The steps that I did to get somewhere are:
-* Install WSL (Ubuntu) and set ssh on port 23
-```
-sudo apt update
-sudo apt upgrade
-sudo apt install net-tools
-cd /etc/ssh/sshd_config
-vi sshd_config ;
-sudo service ssh restart
-```
-
-* install gcc and vcpkg
-
-```
-sudo apt install g++ gdb make ninja-build rsync zip
-sudo apt install vcpkg
-cd /mnt/c/vcpkg/scripts/buildsystems
-./bootstrap-vcpkg.sh
-vcpkg install boost --triplet x64-linux
-vcpkg integrate install
-```
-
-
 
