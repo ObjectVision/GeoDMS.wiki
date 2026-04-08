@@ -8,7 +8,7 @@ See for the additional requirements the project documentation.
 
 1.  processor: Intel Pentium or Pentium compatible
 2.  external storage:
-    -   GeoDMS Program Files: 70 Mb
+    -   GeoDMS Program Files: 200 MB
     -   Project data: project specific
     -   Local (for calculation results): project specific
 3.  screen: High resolution with supporting video card (dual-screen recommended)
