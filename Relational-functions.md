@@ -21,6 +21,7 @@ Selection functions van be found on the separate page: [[Selection functions]].
 <!-- -->
 
 - [[invert]] - *inverts a relation*
+- [[invertAll]] - *inverts a relation with linked list for one-to-many navigation*
 
 <!-- -->
 - [[collect_attr_by_org_rel]] - *collects a set of attributes to a new domain unit, using an org_rel attribute (lookup)*

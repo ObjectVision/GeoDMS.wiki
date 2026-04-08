@@ -26,6 +26,11 @@ If there are no values to be aggregated for a group, the resulting value will be
 1. The values unit of the resulting data item should match with regard to value ype and [[metric]] with the values unit of attribute *a*.
 2. The domain of [[argument]] *a* and *relation* must match.
 
+## performance
+
+- **Without relation**: O(n) where n = number of elements in the domain of *a*. Single pass tracking minimum.
+- **With relation**: O(n) where n = number of elements in the domain of *a*. Tracks minimum per group during a single pass.
+
 ## example
 
 ```

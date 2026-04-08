@@ -14,6 +14,10 @@ Inverting means the resulting [[attribute]] has as [[domain unit]] the [[values 
 
 - attribute *relation* with [[value type]] of the group CanBeDomainUnit
 
+## performance
+
+O(n) where n = number of elements in the domain of *relation*. Single pass finding last occurrence of each value. For multiple occurrences per value, see [[invertAll]] which builds linked lists in O(n).
+
 ## example
 
 ```

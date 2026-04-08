@@ -20,6 +20,10 @@ The function generates three [[subitems|subitem]]:
 
 data item *arc_polygon_data_item* with fpoint or dpoint [[value type]] and composition type arc or polygon.
 
+## performance
+
+O(n) where n = total number of points across all arcs/polygons. Single pass extracting points and building relations.
+
 ## example
 
 ```

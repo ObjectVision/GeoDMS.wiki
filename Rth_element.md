@@ -31,6 +31,11 @@
 
 5.61
 
+## performance
+
+- **Without relation**: O(n log n) where n = number of elements in the domain of *a*. Requires sorting.
+- **With relation**: O(n log k) on average where n = total elements and k = average partition size. Uses partial sorting per partition.
+
 ## example
 
 ```

@@ -42,6 +42,10 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 
 7.042
 
+## performance
+
+O(n) where n = total number of vertices across all polygons. Single pass identifying ring separators (null coordinates) and creating separate polygon entries.
+
 ## example
 
 ```

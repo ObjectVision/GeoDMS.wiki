@@ -28,6 +28,10 @@ Use a [[combine_uint8_16_32_64]] function to configure a domain unit for another
 
 The combine-functions combine a maximum of six domain units. Use a combine in a combine if more domain units need to be combined.
 
+## performance
+
+O(n₁ × n₂ × ... × nₖ) where nᵢ = cardinality of domain i. Creates the full Cartesian product. **Warning**: Combining large domains quickly explodes memory usage. For example, combining two domains of 10,000 elements each produces 100 million result elements.
+
 ## example
 
 ```

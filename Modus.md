@@ -24,6 +24,12 @@ An attribute might contain multiple most occurring non null values. In these cas
 1. The values unit of the resulting [[data item]] should match with regard to value type and [[metric]] with the values unit of attribute *a*.
 2. The domain of [[argument]] *a* and *relation* must match.
 
+## performance
+
+- **Without relation**: O(n) where n = number of elements in the domain of *a*. Builds frequency count for each value.
+- **With relation**: O(n) where n = number of elements in the domain of *a*. Builds frequency count per group.
+- Memory usage depends on the cardinality of the values unit.
+
 ## example 1
 
 ```

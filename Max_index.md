@@ -27,6 +27,11 @@ The values unit of the resulting data item should be the domain unit of [[argume
 
 7.184
 
+## performance
+
+- **Without relation**: O(n) where n = number of elements in the domain of *a*. Single pass tracking maximum value and its index.
+- **With relation**: O(n) where n = number of elements in the domain of *a*. Tracks maximum value and index per group during a single pass.
+
 ## example
 
 ```

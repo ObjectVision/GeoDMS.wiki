@@ -18,6 +18,10 @@ Use the [[reverse]] function on a sorted string to sort in descending order (see
 
 - data item *string_dataitem* with string [[value type]]
 
+## performance
+
+O(n * k * log n) where n = number of strings and k = average string length. String comparisons involve character-by-character comparison.
+
 ## example
 
 ```

@@ -27,6 +27,10 @@ This function result in problems for (integer) coordinates larger than 2^25 (aft
 
 7.042
 
+## performance
+
+O(n * m * log m) where n = number of polygons and m = average number of vertices per polygon. The algorithm processes polygon edges and computes unions. Complex overlapping geometries increase processing time.
+
 ## example
 
 ```

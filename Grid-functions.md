@@ -2,6 +2,9 @@ Grid [[operators and functions]] functions are used to calculate with [[data ite
 
 -   [[dist2]] - *the distances in a grid towards a point data item*
 -   [[griddist]] - *impedance in a grid towards the nearest point in a pointset, summing the resistances of the shortest path to the nearest point*
+-   [[griddist_maximp]] - *griddist with maximum impedance cutoff*
+-   [[griddist_zonal]] - *griddist with extra impedance for zone boundary crossings*
+-   [[griddist_latitude_specific]] - *griddist with latitude-dependent cell sizes*
 
 <!-- -->
 

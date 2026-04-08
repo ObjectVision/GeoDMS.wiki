@@ -51,6 +51,10 @@ The griddist function is often used to calculate off-road or future accessibilit
 
 5.85
 
+## performance
+
+O(n log n) where n = number of grid cells. Uses Dijkstra-like algorithm with priority queue for efficient wavefront propagation. Memory usage is proportional to grid size. The _untiled variants process entire grid at once; tiled variants trade memory for computation overhead at tile boundaries.
+
 ## not yet implemented
 
 - an aspect ratio is required to make griddist useful on a non-square rectangular raster

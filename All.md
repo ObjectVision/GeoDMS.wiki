@@ -19,6 +19,11 @@
 
 The domain unit of [[arguments|argument]] *a* and *relation* must match.
 
+## performance
+
+- **Without relation**: O(n) where n = number of elements in the domain of *a*. May short-circuit when first False is found.
+- **With relation**: O(n) where n = number of elements in the domain of *a*. Evaluates all elements to determine result per group.
+
 ## example
 
 ```

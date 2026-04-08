@@ -27,6 +27,11 @@
 
 5.95
 
+## performance
+
+- **Without relation**: O(n log n) where n = number of elements. Requires sorting the rank attribute.
+- **With relation**: O(n log k) on average where n = total elements and k = average partition size. Sorts within each partition.
+
 ## example
 
 ```

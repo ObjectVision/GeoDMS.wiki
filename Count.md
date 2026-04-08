@@ -19,6 +19,11 @@
 
 The domain unit of [[arguments|argument]] *a* and *relation* must match.
 
+## performance
+
+- **Without relation**: O(n) where n = number of elements in the domain of *a*. Single pass counting non-null values.
+- **With relation**: O(n) where n = number of elements in the domain of *a*. Counts non-null values per group during a single pass.
+
 ## example
 
 ```

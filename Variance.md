@@ -26,6 +26,11 @@ This way of calculating the variance is different from e.g. the ms Excel VAR fun
 1.  The [[value type]] of [[argument]] a and the resulting [[data item]] must match.
 2.  The domain of arguments a and relation must match.
 
+## performance
+
+- **Without relation**: O(n) where n = number of elements in the domain of *a*. Single pass calculating sum of values and sum of squared values.
+- **With relation**: O(n) where n = number of elements in the domain of *a*. Accumulates sums per group during a single pass.
+
 ## example
 
 ```

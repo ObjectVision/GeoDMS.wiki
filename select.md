@@ -32,6 +32,10 @@ Use the [[collect_by_cond]] function to relate [[attributes|attribute]] to the n
 
 8.8.0
 
+## performance
+
+O(n) where n = number of elements in the domain of *condition*. Single pass counting true values. Memory-efficient as no org_rel relation is stored.
+
 ## example
 
 ```

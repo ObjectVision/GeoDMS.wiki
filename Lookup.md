@@ -25,6 +25,10 @@ The relation towards the domain unit of argument *values* can de derived from an
 
 The [[rjoin]] function can be used to relate on foreign key attributes, without the explicit use of index numbers.
 
+## performance
+
+O(n) where n = number of elements in the domain of *relation*. Direct array indexing for each element.
+
 ## example
 
 ```

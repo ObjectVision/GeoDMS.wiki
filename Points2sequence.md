@@ -49,6 +49,10 @@ The domain units of all arguments must match.
 
 5.15; variants available since 7.033
 
+## performance
+
+O(n log n) if ordinal sorting is needed, otherwise O(n) where n = number of points. Groups points by Sequence_rel and orders within groups.
+
 ## example
 
 ```

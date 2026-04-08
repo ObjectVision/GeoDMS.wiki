@@ -16,6 +16,10 @@ Use case: covert a compacted domain back to the uncompacted domain.
 
 recollect_by_cond results in an attribute D->V having values taken from the values argument where a condition is true and using fallbackValue or fallbackValues where a condition is false, or undefined when no fallbackValues are provided.
 
+## performance
+
+O(n) where n = number of elements in domain D. Single pass evaluating condition and distributing values or fallbacks.
+
 ## example
 
 

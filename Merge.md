@@ -32,6 +32,10 @@ The first argument (*option*) indicates from which *optionvalue* [[attribute]] t
 
 7.184
 
+## performance
+
+O(n) where n = number of elements in the domain. Single pass selecting values based on option index. Direct array indexing.
+
 ## example
 ```
 unit<float32> eur;

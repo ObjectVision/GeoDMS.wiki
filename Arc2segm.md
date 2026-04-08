@@ -22,6 +22,10 @@ The arc2segm function is used to split an arc geometry into intermediates that b
 
 data item *arc_polygon_dataitem* with fpoint or dpoint [[value type]] and [[composition type|composition]] arc or polygon.
 
+## performance
+
+O(n) where n = total number of points across all arcs/polygons. Single pass creating one segment for each pair of consecutive points.
+
 ## example
 
 ```

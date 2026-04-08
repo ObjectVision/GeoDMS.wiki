@@ -24,6 +24,10 @@ The explicit: *join_equal_values_uint64*, *join_equal_values_uint32*,*join_equal
 1. The [[values unit]] of the [[arguments|argument]]: *AtoX_rel* and *BtoX_rel* must match and represent a valid domain X.
 2. The domain unit of arguments: *AtoX_rel* and *BtoX_rel* must be zero based.
 
+## performance
+
+O(n + m + r) where n = size of A domain, m = size of B domain, and r = number of result pairs. Groups elements by X value, then produces all matching pairs. Result size can be large when many A and B elements share the same X value (cross product per X).
+
 ## see also
 
 - https://en.wikipedia.org/wiki/Pullback_(category_theory)

@@ -27,6 +27,10 @@ If multiple instances of the second argument occur, the resulting value will be 
 
 The values unit of the arguments *foreign_key* and *primary_key* must match.
 
+## performance
+
+O(n + m) where n = size of *foreign_key* domain and m = size of *primary_key* domain. Builds an index on *primary_key* values, then looks up each *foreign_key*. For sorted integer keys, uses direct indexing; for other types, uses hash-based lookup.
+
 ## example
 
 ```

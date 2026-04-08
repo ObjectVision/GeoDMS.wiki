@@ -41,6 +41,10 @@ See this [[overview |selection operator comparison]] for when to choose which se
 
 8.8.0
 
+## performance
+
+O(n) where n = number of elements in the domain of *condition*. Single pass evaluating condition and building org_rel relation.
+
 ## example
 ```
 unit<uint32> ZHCities := select_with_org_rel(City/RegionCode == 200)

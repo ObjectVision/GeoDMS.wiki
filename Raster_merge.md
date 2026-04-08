@@ -39,6 +39,10 @@ At locations with *indexmap* values >= n or outside the [[range]] of the domain 
 - raster_merge(target_domain, valuesunit, subgrid_1, ..., subgrid_n): 7.101
 - raster_merge(indexmap, valuesunit, subgrid_1, ..., subgrid_n): 7.013
 
+## performance
+
+O(n) where n = total number of cells in target grid. For each cell, determines source grid based on indexmap or projection, then copies value. With indexmap variant, direct index lookup; without, uses projection calculations.
+
 ## example
 
 ```

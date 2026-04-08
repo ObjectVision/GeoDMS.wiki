@@ -28,6 +28,10 @@ The combine_data function results in an attribute with an index to *combined_dom
 
 7.131
 
+## performance
+
+O(n) where n = number of elements in the domain of *a_rel* and *b_rel*. Single pass computing combined index from input relations.
+
 ## combining multiple indices
 
 combine_data can only be used to combine two indices

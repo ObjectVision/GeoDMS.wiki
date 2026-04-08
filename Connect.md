@@ -41,6 +41,11 @@ The [[connect_info]] function is used in the second variant to present informati
 
 The value type of all arguments must match.
 
+## performance
+
+- **Variant 1 (point-to-point)**: O(n log m) where n = number of origin points and m = number of destination points. Builds spatial index on destinations.
+- **Variant 2 (point-to-arc/polygon)**: O(n * k + m * log m) where n = number of points, m = number of arc/polygon segments, and k = average segments per geometry. Creates cut points and new connections.
+
 ## example
 
 variant 1:

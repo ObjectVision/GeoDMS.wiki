@@ -38,6 +38,10 @@ Compared to [[poly2grid]], this poly2grid_untiled function will:
 
 8.7.0
 
+## performance
+
+Same complexity as [[poly2grid]]: O(n * log(n) + x) per polygon where n = number of vertices and x = number of pixels. Single-threaded execution uses more wall-clock time but less total CPU time than tiled version. Memory usage is higher due to full shadow tile allocation.
+
 ## example
 
 ```

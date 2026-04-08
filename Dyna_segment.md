@@ -33,6 +33,10 @@ The dyna_segment_with_ends functions like the dyna_segment function, only the en
 
 The domain unit and [[values unit]] of the *startpoint* and *endpoint* [[arguments|argument]] must match.
 
+## performance
+
+O(n + r) where n = number of input segments and r = total number of generated sub-segments. Output size depends on segment lengths and distance parameter.
+
 ## see also
 
 - [[arc2segm]]

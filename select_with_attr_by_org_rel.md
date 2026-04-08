@@ -40,6 +40,10 @@ See this [[overview |selection operator comparison]] for when to choose which se
 
 8.8.0
 
+## performance
+
+O(n) where n = number of elements in the domain of *condition*. Single pass evaluating condition and building org_rel relation. Stores explicit relation for fast repeated lookups. Best for selections < 3% of original domain.
+
 ## example
 
 ```

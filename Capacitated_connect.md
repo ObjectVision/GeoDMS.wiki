@@ -29,6 +29,10 @@ The *point_dataitem_dest* argument should contain unique geometries. Use the [[u
 
 7.159
 
+## performance
+
+O(n * m) worst case where n = number of origins and m = number of destinations. Uses spatial indexing to prune candidates. Capacity constraints may require checking multiple nearby destinations per origin.
+
 ## example
 ```
 attribute<dest> dest_rel (org) := capacitated_connect(dest/geometry, dest/capacity, org/geometry, org/temp);

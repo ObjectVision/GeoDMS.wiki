@@ -9,6 +9,7 @@
   * [[Folders and Placeholders|Folders and Placeholders]]
   * [[Configuration File Editor|Configuration File Editor]]
   * [[Compiling the GeoDMS]]
+  * [[CalcCache]]
   * [[Known Issues]]
 - [[How To Model|How-To-Model]]
   * [[Configuration Basics]]
@@ -17,6 +18,7 @@
   * [[Unit]]
   * [[Data Source]]
     * [[StorageManager]]
+    * [[Open Data]]
   * [[Expression]]
   * [[Template]]
   * [[Visualisation Style]]
@@ -56,3 +58,7 @@
   * [[Gui scripting]]
   * [[Full test]]
   * [[Projects]]
+  * [[Tools and Downloads]]
+  * [[Debugging]]
+  * [[Python Bindings]]
+

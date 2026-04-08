@@ -36,6 +36,10 @@ The domain unit of all attributes to be overlayed need to match. [[Null]] values
 
 5.51
 
+## performance
+
+O(n * k) where n = number of elements in the domain and k = number of overlay attributes. Single pass identifying unique combinations. Memory usage depends on number of unique combinations found.
+
 ## example
 
 ```

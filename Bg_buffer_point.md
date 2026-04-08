@@ -27,6 +27,10 @@ library, more specifically, the [buffer](https://www.boost.org/doc/libs/1_80_0/l
 
 8.031
 
+## performance
+
+O(n * a) where n = number of points and a = nr_angles. Each point generates a circle with approximately *nr_angles* vertices.
+
 ## example
 
 ```

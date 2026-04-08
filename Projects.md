@@ -19,7 +19,7 @@
    - 2024: [2BURP (Towards Build Urban and Rural Projections)](https://github.com/ObjectVision/2BURP)
    - 2022-2023: Cocoa plantation in Africa
    - 2021: VaLUISA
-   - ?: LUISA
+   - ?: [[LUISA]]
    - ?: LUISA-BEES
  - **Milieu en Natuur Planbureau**
    - 2007: Nederland Later
@@ -41,9 +41,9 @@
 
 ### **Energy transition Modelling:**
  - **Planbureau voor de Leefomgeving (Netherlands Environmental Assessment Agency)**
-   - ?-2024: [VESTA](https://www.pbl.nl/modellen/vesta)
+   - ?-2024: [[Vesta|Vesta Model]] ([VESTA](https://www.pbl.nl/modellen/vesta))
    - ?-2024: [Hestia](https://www.pbl.nl/modellen/hestia)
-   - 2019-2021: [MONDAINE](https://energytransition.gitbook.io/esdl/projects/mondaine)
+   - 2019-2021: [[MONDAINE]] ([external](https://energytransition.gitbook.io/esdl/projects/mondaine))
 
 ### **Social Domain:**
  - **Together with [Stichting Infact](https://infact.eu) and [BaasGeo](https://baasgeom.com)**

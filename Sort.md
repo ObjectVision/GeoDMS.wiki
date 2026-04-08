@@ -18,6 +18,10 @@ The [[sort_str]] function sort string attributes in alphabetic order.
 
 attribute with Numeric, Point or bool [[value type]]
 
+## performance
+
+O(n log n) where n = number of elements in the attribute. Uses standard sorting algorithm. Null values are handled as minimum values for sorting purposes.
+
 ## example
 
 ```

@@ -52,6 +52,10 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 
 7.042
 
+## performance
+
+O(n * m * log(n + m)) where n = number of first polygons and m = number of second polygons. Uses spatial indexing to prune non-overlapping pairs. Complexity per intersecting pair depends on vertex count. Result size can be large for highly overlapping datasets.
+
 ## example
 
 ```

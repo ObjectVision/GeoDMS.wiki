@@ -17,6 +17,10 @@ classify(*a*, *ClassBreak*) results in a **classified data item** with the [[ind
 
 1. The [[values units|values unit]] of [[arguments|argument]] *a* and *ClassBreak* must match.
 
+## performance
+
+O(n log m) where n = number of elements in *a* and m = number of class breaks. Uses binary search to find the appropriate class for each value.
+
 ## example
 
 ```

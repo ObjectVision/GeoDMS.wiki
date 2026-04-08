@@ -19,6 +19,12 @@
 
 The domain units of the arguments *string_dataitem* and *relation* must match.
 
+## performance
+
+- **Without relation**: O(n) where n = number of elements. Single pass concatenating strings.
+- **With relation**: O(n) where n = number of elements. Groups strings by relation during a single pass.
+- String concatenation involves memory allocations proportional to total string length.
+
 ## example
 
 ```

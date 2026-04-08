@@ -27,6 +27,10 @@ union_data(*newdomain*, *att_old_domain*) can be used to convert attributes from
 
 - The values unit of data items *a*, *b*, ... *n* must match.
 
+## performance
+
+O(n₁ + n₂ + ... + nₖ) where nᵢ = number of elements in data item i. Single pass copying data from each source.
+
 ## example
 
 ```

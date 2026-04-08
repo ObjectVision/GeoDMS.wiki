@@ -41,9 +41,17 @@ String [[functions|Operators and functions]] operate on [[data items|data item]]
 
 -   [[expand]] - *expand a placeholder*
 -   [[from_utf]] - *convert a UTF-8 formatted string to ASCII characters*
+-   [[to_utf]] - *convert a string from system encoding to UTF-8*
 -   [[AsItemName]] - *converts a string to a valid GeoDMS [[tree item name]]*
 
 <!-- -->
--  [[split_piped_string]] - to be added
+
+-   [[UrlEncode]] - *encode strings for safe use in URLs*
+-   [[UrlDecode]] - *decode URL-encoded strings*
+-   [[HtmlEncode]] - *encode strings for safe use in HTML*
+-   [[HtmlDecode]] - *decode HTML-encoded strings*
+
+<!-- -->
+-  [[split_piped_string]] - *split strings by pipe character*
 -  [[split_multi_linestring]]
 

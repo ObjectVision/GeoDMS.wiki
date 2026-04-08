@@ -1,0 +1,13 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+/all_referenced.txt
+/all_pages.txt
+/all_referenced_fixed.txt
+/orphaned_pages.txt
+/orphaned_pages_fixed.txt
+/unreachable_pages.txt
+/unreferenced_pages.txt
+/referenced_pages.txt

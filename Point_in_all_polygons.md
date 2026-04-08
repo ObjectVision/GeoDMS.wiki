@@ -25,6 +25,10 @@ The *second_rel item* contains the relation to the *polygon_data_item*.
 
 8.035
 
+## performance
+
+O(n log p + r) where n = number of points, p = number of polygons, and r = number of result pairs. Builds spatial index on polygons. Result size can grow large when points fall in many overlapping polygons.
+
 ## example
 ```
 unit<uint32> district_relations := point_in_all_polygons(Pointdomain/point, district/geometry);

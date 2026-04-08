@@ -38,6 +38,10 @@ See this [[overview |selection operator comparison]] for when to choose which se
 
 - *condition* must be a boolean attribute or [[subexpression]] resulting in boolean values.
 
+## performance
+
+O(n) where n = number of elements in the domain of *condition*. Single pass counting true values, then allocating result domain and populating *Nr_OrgEntity*.
+
 ## selecting attributes of a table
 
 The subset function results in a new domain unit. Attributes for this new domain need to be configured explicitly, see the example.

@@ -36,6 +36,7 @@ Miscellaneous [[functions|Operators and functions]] are functions not categorize
 - [[FenceContainer]] - *structure used to calculate a set of items in a configured sequence*
 
 <!-- -->
+- [[Mandelbrot]] - *generate Mandelbrot set fractal*
 - [[entropy]] - to be added
 - [[average_entropy]] - to be added
 

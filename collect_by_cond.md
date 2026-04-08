@@ -20,6 +20,10 @@ ad 2: collect_by_cond(*selection unit*: S, *values-attribute*: D -> V) is define
 ## since version
 8.8.0
 
+## performance
+
+O(n) where n = number of elements in the domain of *condition*. Single pass evaluating condition and collecting matching values. Memory-efficient: uses condition evaluation rather than explicit index storage.
+
 ## example
 
 ```

@@ -21,6 +21,12 @@
 1. The values unit of the resulting [[data item]] should match with regard to value type and [[metric]] with the values unit of attribute *a*.
 2. The domain unit of [[arguments|argument]] *a*, *weight* and *relation* must match.
 
+## performance
+
+- **Without relation**: O(n) where n = number of elements. Accumulates weighted sums for each unique value of *a*.
+- **With relation**: O(n) where n = number of elements. Accumulates weighted sums per group.
+- Memory usage depends on the cardinality of the values unit of *a*.
+
 ## example
 
 ```

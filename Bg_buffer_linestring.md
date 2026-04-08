@@ -29,6 +29,10 @@ function.
 
 8.031
 
+## performance
+
+O(n * k * a) where n = number of arcs, k = average vertices per arc, and a = nr_angles. Line endpoints and vertices generate buffered corners with approximately *nr_angles* vertices each.
+
 ## example
 
 ```

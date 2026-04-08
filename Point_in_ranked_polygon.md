@@ -28,6 +28,10 @@ The *rank_data_item* argument is used to make an explicit choice for a polygon, 
 
 8.036
 
+## performance
+
+O(n log p + n * k) where n = number of points, p = number of polygons, and k = average polygon complexity. Similar to [[point_in_polygon]], but additionally considers ranking when multiple polygons contain a point.
+
 ## example
 
 ```

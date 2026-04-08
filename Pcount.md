@@ -23,6 +23,10 @@ Use the [[has_any]] (*a*) function if only the occurence of values is required.
 
 - [[attribute]] *a* with uint2, uint4, uint8, uint16, uint32, uint64, spoint, wpoint, ipoint, upoint or bool [[value type]]
 
+## performance
+
+O(n) where n = number of elements in the domain of *a*. Single pass counting occurrences of each value.
+
 ## example
 
 ```

@@ -33,6 +33,10 @@ The *arcs* should contain unique geometries. Use the [[unique]] function to make
 
 The values type of *arcs* and *points* must match.
 
+## performance
+
+O(n * log m + n * k) where n = number of points, m = number of arc segments, and k = average segments per geometry. Same complexity as [[connect]] variant 2, but returns detailed connection information instead of new geometry.
+
 ## example
 ```
 container location2road := connect_info(road/geometry, location/geometry);

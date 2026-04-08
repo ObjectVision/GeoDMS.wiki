@@ -26,6 +26,11 @@ If there are no values to be aggregated for a group, the resulting value will be
 1. The values unit of the resulting data item should match with regard to value type and [[metric]] with the values unit of attribute *a*.
 2. The domain of [[argument]] *a* and *relation* must match.
 
+## performance
+
+- **Without relation**: O(n) where n = number of elements in the domain of *a*. Single pass tracking maximum.
+- **With relation**: O(n) where n = number of elements in the domain of *a*. Tracks maximum per group during a single pass.
+
 ## example
 ```
 parameter<uint32> maxNrInh := max(City/NrInhabitants); result = 550

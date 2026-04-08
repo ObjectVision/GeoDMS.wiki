@@ -29,6 +29,10 @@ We advise that the *primary_key* argument can be used as [primary key](https://e
 1. The values unit of the arguments *foreign_key* and *primary_key* must match.
 2. The domain unit of the arguments *primary_key* and *values* must match.
 
+## performance
+
+O(n + m) where n = size of *foreign_key* domain and m = size of *primary_key* domain. Internally rewritten to [[rlookup]] + [[lookup]]: builds index on *primary_key*, then performs lookup. When repeated joins use the same keys, consider explicit rlookup to reuse the computed relation.
+
 ## example
 
 ```

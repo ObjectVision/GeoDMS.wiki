@@ -27,6 +27,10 @@ library, more specifically, the [simplify](https://www.boost.org/doc/libs/1_80_0
 
 8.031
 
+## performance
+
+O(n * k) where n = number of arcs and k = average vertices per arc. Uses Douglas-Peucker algorithm. Output size depends on *simplifyfactor* relative to geometry detail.
+
 ## example
 ```
 attribute<fpoint> geometry_simplified (polygon, district) := bg_simplify_linestring(road/geometry, 10.0);

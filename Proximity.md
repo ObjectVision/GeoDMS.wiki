@@ -27,6 +27,10 @@ See [[potential with kernel]] for more information on how to configure different
 
 The domain unit of *grid_data_item* must be a Point value type of the group CanBeDomainUnit.
 
+## performance
+
+O(n log n) where n = number of grid cells, due to FFT (Fast Fourier Transform). Performance is largely independent of kernel size, making it efficient even for large kernels. Memory usage is proportional to grid size.
+
 ## example
 ```
 attribute<float32> proxgrid (GridDomain) := proximity(float32(sourcegrid), pot3Range/RelWeight);

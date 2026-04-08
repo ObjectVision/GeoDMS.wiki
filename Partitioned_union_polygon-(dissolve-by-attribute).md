@@ -34,6 +34,10 @@ This function result in problems for (integer) coordinates larger than 2^25 (aft
 
 7.042
 
+## performance
+
+O(n * m * log m) where n = number of polygons and m = average vertices per polygon, similar to [[union_polygon (dissolve)]]. Operations are performed per partition, so smaller partitions improve performance.
+
 ## example
 
 ```

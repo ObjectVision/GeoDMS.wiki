@@ -23,6 +23,10 @@ Use a [[union_unit_uint8_16_32_64]] function to configure a domain of another [[
 
 Units *a*, *b*, .., *n* with value types from the group CanBeDomainUnit
 
+## performance
+
+O(1) for creating the unit. The resulting domain size is the sum of input domain sizes.
+
 ## example
 
 1: union two domain units

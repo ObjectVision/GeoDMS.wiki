@@ -41,6 +41,10 @@ If you want to also collect attributes from a container with the same domain uni
 
 8.8.0
 
+## performance
+
+O(n) where n = number of elements in the domain of *condition*. Single pass evaluating condition, then copying selected attribute values. Memory-efficient: uses condition-based lookup rather than storing explicit org_rel. Best for selections > 3% of original domain.
+
 ## example
 
 ```

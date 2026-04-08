@@ -14,7 +14,8 @@ Point operators create, decompose, and measure [[point]] geometries. For buffer 
 - [[Get_Y]] - *get the Y coordinate of each point*
 - [[dist(ance)|dist]] - *calculate the Euclidean distance between two point sets (element-wise)*
 - [[sq(ua)r(e)dist(ance)|dist2]] - *calculate the squared Euclidean distance between two point sets (element-wise); faster than dist when only ranking is needed*
-- [[join_near_values|join_near_values function]] - *join attributes from the nearest points in another domain, within a given search radius*
+- [[join_near_values]] - *find all pairs of points from two datasets within a specified distance*
+- [[triangualize]] - *create Delaunay triangulation from point set*
 - [[point|point function]] - *DEPRECATED: create a point attribute from X and Y attributes; use [[point_xy]] instead*
 
 #### Buffer operators based on the geos library (recommended: fastest, supports float64/dpoint):

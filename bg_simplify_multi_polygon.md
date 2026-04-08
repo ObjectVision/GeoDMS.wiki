@@ -30,6 +30,10 @@ This function may result in losing the adjacency of polygons and in overlapping 
 
 7.409
 
+## performance
+
+O(n * k) where n = number of polygons and k = average vertices per polygon. Uses Douglas-Peucker algorithm. Output size depends on *simplifyfactor* relative to geometry detail.
+
 ## example
 ```
 attribute<fpoint> geometry_simplified (polygon, city) := bg_simplify_multi_polygon(city/geometry, 10.0);

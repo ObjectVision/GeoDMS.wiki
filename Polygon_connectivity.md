@@ -32,6 +32,10 @@ attribute *polygon_data_item* with an ipoint or spoint [[value type]].
 
 7.135
 
+## performance
+
+O(n² * k) worst case where n = number of polygons and k = average polygon complexity. Uses spatial indexing to reduce comparisons in practice. Result size depends on connectivity of input polygons.
+
 ## example
 ```
 unit<uint32> connection := polygon_connectivity(district/geometry);

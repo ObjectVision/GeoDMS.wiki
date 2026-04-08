@@ -19,6 +19,10 @@ If a point is not located in any polygon, the function results in a [[null]] val
 The point_in_polygon function was used in earlier versions of the GeoDMS to rasterize polygon data. Since version 6.025, it is advised to use the 
  [[poly2grid]] function for this purpose.
 
+## performance
+
+O(n log p + n * k) where n = number of points, p = number of polygons, and k = average polygon complexity. Builds a spatial index on polygons for efficient lookup. For large-scale rasterization, prefer [[poly2grid]].
+
 ## applies to
 
 - a [[data item]] *point_data_item* with Point [[value type]]

@@ -23,6 +23,11 @@ To avoid loosing parts of the quantity, check that for each partition the total 
 1. The domain units of arguments *proxy* and *relation* must match.
 2. The value type of arguments *proxy* and *a* must match.
 
+## performance
+
+- **Without relation**: O(n) where n = number of elements. First pass computes total proxy sum, second pass scales each element.
+- **With relation**: O(n) where n = number of elements. Computes proxy sums per partition, then scales within each partition.
+
 ## example
 
 ```

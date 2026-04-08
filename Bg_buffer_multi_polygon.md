@@ -45,6 +45,10 @@ If that does not solve the issue, we advice to first use the [[split_polygon]] f
 
 8.031
 
+## performance
+
+O(n * k * a) where n = number of polygons, k = average vertices per polygon, and a = nr_angles. Each vertex generates approximately *nr_angles* new vertices for the buffer. Larger *nr_angles* values increase both precision and computation time.
+
 ## example
 ```
 attribute<fpoint> polygon_buffer (polygon, district) := bg_buffer_multi_polygon(polyset/geometry, 10.0, 16b);

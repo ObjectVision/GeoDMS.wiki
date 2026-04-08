@@ -36,6 +36,9 @@ unit, see the example.
 
 - attribute *a* with any value element
 
+## performance
+
+O(n log n) where n = number of elements in the domain of *a*. Sorts values to identify unique occurrences. Memory usage is proportional to the number of unique values.
 
 ## example
 
