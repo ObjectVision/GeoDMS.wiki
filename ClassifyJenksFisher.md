@@ -26,10 +26,6 @@ The ClassifyJenksFisher results in a set of ClassBreaks that can be used in the 
 - data item a with Numeric [[value type]]
 - domain unit with value type from group CanBeDomainUnit
 
-## since version
-
-7.019
-
 ## example
 
 The following example classifies the NrInh (number of inhabitants) attribute into 4 classes:

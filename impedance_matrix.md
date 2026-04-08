@@ -86,10 +86,6 @@ The function returns a `unit<uint32>` representing the set of OD pairs, with sub
 3. Consider using [[impedance_matrix_od64]] for more than 2³² OD pairs
 4. For grid-based problems, consider [[griddist]] instead
 
-## since version
-
-8.0 (replaces deprecated `dijkstra_m`)
-
 ## example
 
 ```

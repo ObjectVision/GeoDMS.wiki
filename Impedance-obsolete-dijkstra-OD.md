@@ -1,10 +1,10 @@
 *[[Network functions]] obsolete: Dijkstra OD*
 
-```
-Starting from GeoDMS version 7.115, a new set of dijkstra functions replace the ones described below.
-The documentation of the old versions is still available for backward compatibility,
-the old functions will become obsolete in future versions.
-```
+> **⚠️ OBSOLETE**: The functions `dijkstra_m` and `dijkstra_m64` are **deprecated** in GeoDMS 19.x and **obsolete** in GeoDMS 20.x. They will be **removed** in GeoDMS 21.x.
+>
+> **Use instead**: 
+> - [[impedance_matrix]] (replacement for `dijkstra_m`)
+> - [[impedance_matrix_od64]] (replacement for `dijkstra_m64`)
 
 ## syntax
 
@@ -57,10 +57,6 @@ The relations the to origin(originn_nr) and destination(destination_nr) domain u
 2. The domain unit of arguments *nr_originnode*, *impedance_origin*  and *indexnumber_origin* must match.
 3. The domain unit of arguments *nr_destnode*, *impedance_destination* and *indexnumber_destination* must match.
 4. The values unit of arguments *impedance_link*, *impedance_origin* and *impedance_destination* must match.
-
-## since version
-
-5.95
 
 ## example
 

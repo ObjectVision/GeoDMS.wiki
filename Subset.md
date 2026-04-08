@@ -1,13 +1,8 @@
 *[[Relational functions]] subset*
 
-```
-Starting form version 8.6.0, we advice to use the select_with_attr_by_org_rel or 
-select_with_attr_by_cond functions in stead of the subset function, for 2 reasons:
-- it is easier to configure new attributes for the resulting domain.
-- the select_with_attr_by_org_rel function results in a subitem org_rel, meeting our naming conventions.
-
-In the future the subset function becomes obsolete.
-```
+> **⚠️ OBSOLETE**: This function is **deprecated** in GeoDMS 19.x and **obsolete** in GeoDMS 20.x. It will be **removed** in a future version.
+>
+> **Use instead**: [[select_with_org_rel]] or [[select]], combined with [[collect_by_cond]] for collecting selected attribute values.
 
 ## syntax
 

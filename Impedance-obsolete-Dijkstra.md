@@ -1,10 +1,8 @@
 *[[Network functions]] obsolete: dijkstra *
 
-```
-Starting from GeoDMS version 7.115, a new set of dijkstra functions replace the ones described below. 
-The documentation of the old versions is still available for backward compatibility, 
-the old functions will become obsolete in future versions.
-```
+> **⚠️ OBSOLETE**: This function is **deprecated** in GeoDMS 19.x and **obsolete** in GeoDMS 20.x. It will be **removed** in GeoDMS 21.x.
+>
+> **Use instead**: [[impedance_table]] (replacement for `dijkstra_s`)
 
 ## syntax
 

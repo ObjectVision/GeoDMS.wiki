@@ -1,5 +1,12 @@
 *[[Configuration examples]] Dijkstra examples*
 
+> **Note**: The examples below use `dijkstra_m64` and `dijkstra_s` which are **deprecated** in GeoDMS 19.x and **obsolete** in GeoDMS 20.x.
+>
+> **Use instead**:
+> - `dijkstra_s` → [[impedance_table]]
+> - `dijkstra_m` → [[impedance_matrix]]  
+> - `dijkstra_m64` → `impedance_matrix_od64`
+
 ## example
 
 ```

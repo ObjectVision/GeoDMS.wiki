@@ -1,6 +1,8 @@
 *[[Selection functions]] select_data*
 
-**OBSOLETE: replaced by [[collect_by_cond]]**
+> **⚠️ OBSOLETE**: This function was available from version 7.305 until 15.0.0.
+>
+> **Use instead**: [[collect_by_cond]]
 
 ## syntax
 
@@ -17,10 +19,6 @@ The select_data is mostly used together with the [[select_with_attr_by_cond]] fu
 - unit domain unit with [[value type]] [[uint32]]
 - *condition* must be a boolean attribute or [[subexpression]] resulting in boolean values.
 - attribute: an attribute that must have a matching value type and [[metric]] with the resulting attribute.
-
-## since version
-
-7.305 until 15.0.0
 
 ## example
 ```
