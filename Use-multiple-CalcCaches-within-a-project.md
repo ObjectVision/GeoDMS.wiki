@@ -9,7 +9,7 @@ within a project.
 
 By default the CalcCache folder name is derived from the project's
 folder name. It can be overruled by the environment variable
-GEODMS_DIRECTORIES_CALCCACHEDIR (starting from GeoDMS version 7.029).
+GEODMS_DIRECTORIES_CALCCACHEDIR.
 This offers two ways of working with multiple CalcCaches:
 
 1.  Copying/renaming the project folder;
@@ -18,7 +18,7 @@ This offers two ways of working with multiple CalcCaches:
     [[CalcCache]] folder, see example.
 
 The following two commands can be used to run
-[[GeoDMS|GeoDMS GUI]] version 7.031, installed on it's default
+the [[GeoDMS|GeoDMS GUI]], installed on its default
 location with as project: MicroTst.dms and with as CalcCacheDir:
 *C:\\Localdata\\MyNewCalcCache*. The easiest way to execute these
 commands is by creating a batch file with these commands and run the

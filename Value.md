@@ -15,7 +15,7 @@ The value function is a synonym for the [[convert]] function.
 
 The value function is usually used to define [[values units|values unit]] for new [[data items|data item]], the convert function to convert data items to other values units.
 
-Since GeoDMS version 7.015 the value function can be used for [[coordinate conversions]] to convert the values of related [[geographic|Geography]] domains, for example to make a [[relational attribute|relation]] from a [[vector|vector data]] to a [[grid]] domain.
+The value function can be used for [[coordinate conversions]] to convert the values of related [[geographic|Geography]] domains, for example to make a [[relational attribute|relation]] from a [[vector|vector data]] to a [[grid]] domain.
 
 ## applies to
 
@@ -25,11 +25,6 @@ Since GeoDMS version 7.015 the value function can be used for [[coordinate conve
 
 1. The value function is not (yet) implemented to cast integer values units to strings (use the [[string]] function instead).
 2. The number of dimensions of the resulting value type should match with the source value type (e.g. a one-dimensional data item can not be converted with the value function to a two-dimensional data type).
-
-## since version
-
-- 5.15
-- syntax: *a*[*values unit*]: since 5.97
 
 ## example
 

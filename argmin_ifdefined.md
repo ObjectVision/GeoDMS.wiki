@@ -9,9 +9,6 @@
 argmin_ifdefined(*a*, *b*, .. , *n*) is a variant of the [[argmin]] function resulting in defined values if **any value** of the [[arguments|argument]] 
  for an entry in the [[domain unit]] is defined. If all arguments contain [[null]] values, the resulting value for that entry will be null.
 
-## since version
-8.6.5
-
 ## example
 ```
 attribute<uint32> argmin_ifdefinedABC (DomDomain) := argmin_ifdefined(A, B, C);

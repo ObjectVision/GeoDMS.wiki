@@ -1,12 +1,12 @@
 *[[Configuration examples]] Point 2 Grid*
 
-## since version 7.015
+## description
 
-Since GeoDMS 7.015 a [[relation]] to a [[grid domain]] can be configured easily with the value function (example), based on a point [[attribute]] of a vector [[domain|domain unit]].
+A [[relation]] to a [[grid domain]] can be configured with the value function (example), based on a point [[attribute]] of a vector [[domain|domain unit]].
 
 The resulting attribute will contain the [[index numbers]] of the related grid domain for the vector domain.
 
-### example
+## example
 ```
 // coordinate system 
 unit<fpoint> rdc_base : format = "EPSG:28992",
@@ -31,22 +31,6 @@ attribute<griddomain> grid_7015_and_later_rel (vectordomain) := vectordomain/poi
 A grid and vector domain_unit are configured, both with rdc as coordinate unit. In the bold line the actual relation is configured. The [[value]] functions works as the coordinates used are expressed in the same coordinates (in this case rdc).
 
 The value function can also be applied to calculate coordinate transformations, if the format strings of the coordinate systems are known. These strings need to be configured in the format [[property]] of these base units for the [[coordinate systems|How to configure a coordinate system]].
-
-## before version 7.015
-
-Before GeoDMS version 7.015 such a relation needed to be configured with the [[GetProjectionFactor]] and [[GetProjectionOffset]] functions to relate a point attribute in world coordinates to a grid domain.
-
-### example
-```
-// coordinate system, grid and vector domain are similar 
-parameter<rdc> projOffset := GetProjectionOffset (griddomain); // Result: [{625000, 10000)]
-parameter<rdc> projFactor := GetProjectionFactor (griddomain); // Result: [(-100.0, 100.0)]
-
-attribute<griddomain> grid_before_7015_rel (vectordomain) 
-   := value((vectordomain/point - projOffset) / projFactor, griddomain);
-```
-
-In the bold line the actual relation is configured. The projOffset and projFactor are used to relate the points in the rdc coordinates to the griddomain.
 
 ## backward incompability
 

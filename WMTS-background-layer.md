@@ -9,9 +9,4 @@ In the GeoDMS you can configure a background layer. This layer is always visible
 - [[Lambert Equal Area (EPSG:3035)|wms_lea]]
 - [[Webmercator (EPSG:3857)|wms_wm]]
 
-## since version
-Since version 7.163 the GeoDMS supports web mapping services (https://en.wikipedia.org/wiki/Web_Map_Tile_Service)[WMTS] as alternative [[background layer]].
-
-Since version 7.326 the GeoDMS supports only the WMTS and TMS https protocols, using openssl.
-
 

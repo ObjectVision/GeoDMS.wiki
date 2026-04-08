@@ -9,9 +9,6 @@
 argmax_alldefined(*a*, *b*, .. , *n*) is a variant of the [[argmax]] function resulting in defined values if **all values** of the [[arguments|argument]] 
  for an entry in the [[domain unit]] are defined. If any argument contains [[null]] values, the resulting value for that entry will be null.
 
-## since version
-8.6.5
-
 ## example
 ```
 attribute<uint32> argmax_alldefinedABC (DomDomain) := argmax_alldefined(A, B, C);

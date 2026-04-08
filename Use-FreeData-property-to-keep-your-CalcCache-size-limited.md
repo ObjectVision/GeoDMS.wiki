@@ -1,9 +1,8 @@
 ## FreeData property
 
-Since [GeoDMS](https://github.com/ObjectVision/GeoDMS) version 7.122 calculation results are
-by default not any longer stored persistently in the
+By default, calculation results are not stored persistently in the
 [[CalcCache]]. The default value for the FreeData
-[[property]] is changed to: true.
+[[property]] is true.
 
 By configuring the FreeData [[property]] to false,
 calculation results, if they meet [[all other conditions|Cached Results]], are stored persistently in the

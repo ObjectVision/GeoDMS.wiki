@@ -49,14 +49,12 @@ configure a case instantiation.
 
 This way a nested structure of templates calling other templates can be set up.
 
-## original syntax
+## alternative syntax
 
-Until GeoDMS version 7.120 the syntax:
+The syntax:
 
 ```
 container templateName: IsTemplate = "True"
 ```
 
-was used.
-
-This syntax is still supported, but the new syntax is advised as it is shorter.
+is also supported, but the *Template* keyword syntax is preferred as it is shorter.

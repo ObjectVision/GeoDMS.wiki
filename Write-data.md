@@ -57,5 +57,5 @@ unit<uint32> Municipality_Data := Municipalities
 The StorageName property configures both the folder and the file name for the export. If the item for which the StorageName is configured is updated, the
 resulting storage will be made. We suggest always configuring both folder and file names. If no folder is configured, the storage will be written to your %ConfigDir%. If no file is configured, an error is generated.
 
-Since GeoDMSVersion 7.140, you can also add the _%configname%_ placeholder to your folder name.
+You can also add the _%configname%_ placeholder to your folder name.
 This is useful if your project consists of multiple configurations (e.g. Vesta).

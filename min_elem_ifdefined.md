@@ -8,9 +8,6 @@
 
 min_elem_ifdefined(*a*, *b*, .. , *n*) is a variant of the [[min_elem]] function resulting in defined values if **any value** of the [[arguments|argument]] for an entry in the [[domain unit]] is defined. If all arguments contains [[null]] values, the resulting value for that entry will be become null.
 
-## since version
-8.6.5
-
 ## example
 
 ```
