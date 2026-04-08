@@ -57,6 +57,7 @@
 - Annex
   * [[Gui scripting]]
   * [[Full test]]
+  * [[Release Testing System]]
   * [[Projects]]
   * [[Tools and Downloads]]
   * [[Debugging]]
