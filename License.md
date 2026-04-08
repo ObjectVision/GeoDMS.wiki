@@ -1,6 +1,6 @@
 ## copyright notice and license conditions
 
-Object Vision BV provides you with a non-exclusive license to use, copy, and modify the GeoDMS software under [[GNU GPL version 2 license conditions]]. These conditions imply that you and third parties are allowed to use, copy, and modify the system provided that:
+Object Vision BV provides you with a non-exclusive license to use, copy, and modify the GeoDMS software under [GNU GPL version 3 license conditions](https://www.gnu.org/licenses/gpl-3.0.html). These conditions imply that you and third parties are allowed to use, copy, and modify the system provided that:
 
 1.  you leave copyright notices unchanged;
 2.  that derived work, when distributed to other parties, will also be made available under GNU-GPL conditions and will be distributed with source code of the derived work.
