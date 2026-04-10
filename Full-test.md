@@ -38,20 +38,14 @@ t200_grid_Poly2Grid|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
 t300_xml_ReadParse|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
 t301_BAG_ResidentialType|Martin|[link](https://github.com/ObjectVision/GeoDMS-Test)||
 t405_1_NetworkModel PBL_prepare_data|Jip|[link](https://github.com/ObjectVision/NetworkModel_PBL/tree/RegressieTest)||
-t405_2_1_NetworkModel_PBL_zonder_fence|Jip|[link](https://github.com/ObjectVision/NetworkModel_PBL/tree/RegressieTest)||
-t405_2_2_NetworkModel_PBL_indicator_zonder_fence|Jip|[link](https://github.com/ObjectVision/NetworkModel_PBL/tree/RegressieTest)||
-t405_3_1_NetworkModel_PBL_met_fence|Jip|[link](https://github.com/ObjectVision/NetworkModel_PBL/tree/RegressieTest)||
-t405_3_2_NetworkModel_PBL_indicator_met_fence|Jip|[link](https://github.com/ObjectVision/NetworkModel_PBL/tree/RegressieTest)||
+t405_2_NetworkModel_PBL_zonder_fence|Jip|[link](https://github.com/ObjectVision/NetworkModel_PBL/tree/RegressieTest)||
+t405_3_NetworkModel_PBL_met_fence|Jip|[link](https://github.com/ObjectVision/NetworkModel_PBL/tree/RegressieTest)||
 t410_NetworkModel_EU_indicator_results_test|Jip|[link](https://github.com/ObjectVision/NetworkModel_EU/tree/RegressieTest)||
 t611_lus_demo_2023_results_test|Jip|[link](http://svn.objectvision.nl/public/geodms/prj/lus_demo)||
-t641_1_1_RSopen_prepare_base_data_Generate_Run1|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
-t641_1_2_RSopen_prepare_base_data|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
-t641_2_RSopen_MakeVariantData_Generate_Run1|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
+t641_1_RSopen_Make_BaseData|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
 t641_2_RSopen_MakeVariantData|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
-t641_3_RSopen_indicator_results_test_Generate|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
-t641_3_RSopen_indicator_results_test_result_html|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
+t641_3_RSopen_Allocatie|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
 t710_2UP_indicator_results_zonder_CalCache|Erik|||
-t711_2UP_indicator_results_met_CalCache|Erik|||
 t720_2BURP|Jip|[link](https://github.com/ObjectVision/2BURP/tree/RegressionTest)||
 t810_ValLuisa_Czech_LU_POP|Erik|[link](https://github.com/ObjectVision/valuisa)||
 t910_cusa2_Africa_test|Jip|[link](https://github.com/ObjectVision/cusa2_Africa)||
