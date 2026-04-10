@@ -45,7 +45,7 @@ t611_lus_demo_2023_results_test|Jip|[link](http://svn.objectvision.nl/public/geo
 t641_1_RSopen_Make_BaseData|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
 t641_2_RSopen_MakeVariantData|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
 t641_3_RSopen_Allocatie|Jip|[link](https://github.com/ObjectVision/RSopen/tree/Regressietest_wLB)||
-t710_2UP_indicator_results_zonder_CalCache|Erik|||
+t710_2UP|Erik|||
 t720_2BURP|Jip|[link](https://github.com/ObjectVision/2BURP/tree/RegressionTest)||
 t810_ValLuisa_Czech_LU_POP|Erik|[link](https://github.com/ObjectVision/valuisa)||
 t910_cusa2_Africa_test|Jip|[link](https://github.com/ObjectVision/cusa2_Africa)||
