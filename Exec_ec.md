@@ -44,7 +44,7 @@ container folderinfo
 ```
 
 ```
-container RunPythonAndRead
+container wait_for_exec_ec
 {
     parameter<Int32> exitcode := exec_ec(
         "python",
