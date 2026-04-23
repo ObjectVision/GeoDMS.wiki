@@ -29,6 +29,7 @@ The [GeoDMS academy](https://github.com/ObjectVision/GeoDMS_Academy/wiki) is ava
 The GeoDMS is extensively used in policy applications; some major users/applications are:
 - **Planbureau voor de Leefomgeving (Netherlands Environmental Assessment Agency)**
   - _Land-use modelling_
+    - [Stresstest kwetsbare gebieden, 2026](https://www.pbl.nl/publicaties/stresstest-kwetsbare-gebieden)
     - [RuimteScanner 2.0: Systeembeschrijving, 2024](https://doi.org/10.13140/RG.2.2.30442.29129) 
     - [Planmonitor NOVI, 2023](https://www.pbl.nl/publicaties/planmonitor-novi-2023)
     - [Ruimtelijke Verkenningen, 2023](https://www.pbl.nl/publicaties/vier-scenarios-voor-de-inrichting-van-nederland-in-2050)
