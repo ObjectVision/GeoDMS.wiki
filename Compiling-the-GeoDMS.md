@@ -100,22 +100,105 @@ Then break the process by pressing `Ctrl-C`, and confirming by entering `Y` with
 Then the error should be fixed when restarting the build process.
 
 
-## Python bindings (work in progress)
+---
 
-Python bindings are being developed in the main branch. The GeoDmsPython project produces the required Python 3 bindings using pybind11. First, make sure Python 3.10 or above is installed on your system, which can be downloaded [here](https://www.python.org/downloads/). Next, make sure pybind11 is installed using the commands:
+## Building with CMake (Windows)
+
+As an alternative to the solution file, GeoDMS can be built with CMake using the presets defined in `CMakePresets.json`. This produces the same binaries and is required for the Linux build.
+
+**Prerequisites** (in addition to Visual Studio and Qt described above):
+- CMake 3.25 or later — use the one bundled with Visual Studio 2026 at `C:\Program Files\Microsoft Visual Studio\2026\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe`, or add it to your `PATH`
+
+**Configure and build:**
+
+```bat
+set VCPKG_ROOT=C:\Program Files\Microsoft Visual Studio\2026\Community\VC\vcpkg
+cmake --preset windows-x64-release ^
+      -DCMAKE_PREFIX_PATH="C:/Qt/6.9.0/msvc2022_64"
+cmake --build --preset windows-x64-release --parallel 4
+```
+
+Output is placed in `build\windows-x64-release\bin\`. The Python binding `geodms.pyd`, Qt plugins, and all vcpkg DLLs are deployed there automatically.
+
+For a debug build replace `windows-x64-release` with `windows-x64-debug` in both commands.
+
+**Creating the Windows installer** after a successful release build:
+
+```bat
+set GeoDmsVersion=19.5.0
+"C:\Program Files (x86)\NSIS\makensis.exe" nsi\DmsSetupScriptX64-cmake.nsi
+```
+
+The unsigned installer is written to `distr\GeoDms<ver>-Setup-x64-cmake.exe`. Sign it with `signtool.exe` as described in `BuildSignAndCreateSetup.bat`.
+
+---
+
+## Building on Linux
+
+GeoDMS can be compiled natively on Linux (tested on Ubuntu 24.04) or inside WSL2 on Windows. The CMake build is the only supported method on Linux.
+
+### Install build dependencies
+
+```bash
+sudo apt update
+sudo apt install -y \
+    build-essential ninja-build cmake git curl zip unzip tar pkg-config \
+    libgl1-mesa-dev libglu1-mesa-dev \
+    qt6-base-dev qt6-tools-dev libqt6svg6-dev \
+    libxcb-xinerama0-dev libxcb-icccm4-dev libxcb-image0-dev \
+    libxcb-keysyms1-dev libxcb-randr0-dev libxcb-render-util0-dev \
+    libxcb-xkb-dev libxkbcommon-x11-dev
+```
+
+### Install vcpkg
+
+vcpkg is used to build the remaining C++ dependencies (Boost, GDAL, GEOS, PROJ, etc.):
+
+```bash
+git clone https://github.com/microsoft/vcpkg.git ~/vcpkg
+~/vcpkg/bootstrap-vcpkg.sh -disableMetrics
+export VCPKG_ROOT=~/vcpkg          # add to ~/.bashrc to make permanent
+```
+
+### Configure and build
+
+> **Note:** build DmClc sequentially or with limited parallelism — it is memory-intensive and parallel builds may be killed by the OOM killer.
+
+```bash
+# Release build
+cmake --preset linux-x64-release
+cmake --build --preset linux-x64-release -j4
+
+# Debug build (optional, run after release — not in parallel)
+cmake --build --preset linux-x64-debug -j4
+```
+
+Both commands need to be run from the repository root. The first `cmake` invocation also downloads and builds all vcpkg dependencies, which takes some time on first run.
+
+Output is placed in `build/linux-x64-release/bin/` (or `linux-x64-debug`).
+
+### Creating the Linux package
+
+Once the release build is complete, use the packaging script to produce a tarball, SHA-256 checksum, CMS signature, and optional `.deb`:
+
+```bash
+export GeoDmsVersion=19.5.0
+bash nsi/CreateLinuxSetup.sh
+```
+
+Output goes to `distr/`. Signing requires the Object Vision SafeNet hardware token to be present on the build machine (the script prompts for the token PIN via a Windows dialog when run from WSL2; signing is skipped gracefully when the token is unavailable).
+
+---
+
+## Python bindings (Windows only)
+
+The Python binding (`geodms.pyd`) allows GeoDMS to be used as a Python module. It is built automatically as part of the CMake build or the Visual Studio solution — no separate configuration is required as long as Python 3.10 or later is installed and `python.exe` is on your `PATH`.
+
+When using the Visual Studio solution (`all22.sln`), ensure pybind11 is available via vcpkg:
 
 ```
-vcpkg install python3 --triplet x64-windows
 vcpkg install pybind11 --triplet x64-windows
 ```
-
-Then, in the GeoDmsPython project properties, make sure that the included path refers correctly to your vcpkg Python locations:
-
-* C/C++ -> Additional Include Directories:
-
-![image](https://github.com/ObjectVision/GeoDMS/assets/2284361/43b39724-032c-47cd-af08-3dcd142d85f5)
-
-If all is set up correctly, the GeoDmsPython project can be built without errors. The output will be named `geodms.pyd` in the output folder (a Python dynamic module).
 
 Open a terminal in the build folder where `geodms.pyd` is located and start Python in command-line mode by typing `python`. To test the geodms module, import and evaluate the version function:
 
