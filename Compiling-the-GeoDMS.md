@@ -182,7 +182,7 @@ export GeoDmsVersion=19.5.0
 bash nsi/CreateLinuxSetup.sh
 ```
 
-Output goes to `distr/`. Signing requires the Object Vision SafeNet hardware token to be present on the build machine (the script prompts for the token PIN via a Windows dialog when run from WSL2; signing is skipped gracefully when the token is unavailable).
+Output goes to `distr/`. Signing requires a hardware token to be present on the build machine (the script prompts for the token PIN via a Windows dialog when run from WSL2; signing is skipped gracefully when the token is unavailable).
 
 ---
 
