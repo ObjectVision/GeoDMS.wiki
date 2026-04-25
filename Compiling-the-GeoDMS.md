@@ -24,15 +24,17 @@ git checkout main
 
 ## Setting up external dependencies
 
-#### **vcpkg: boost, cgal, gdal,  geos, OpenSSL and pybind11**
+All C++ dependencies (Boost, CGAL, GDAL, GEOS, PROJ, fftw3, OpenSSL, pybind11, and others) are declared in `vcpkg.json` at the root of the repository and are downloaded and built automatically when you first compile — no manual package installation is required.
 
-Dependencies can be installed using the [open-source package manager vcpkg](https://vcpkg.io/en/index.html). For Visual Studio 2026, vcpkg can be installed using the Visual Studio Installer, which installs vcpkg in `C:\Program Files\Microsoft Visual Studio\2026\Community\VC\vcpkg`. GeoDMS makes use of manifest mode, using `vcpkg.json` in the root directory of the repository. When compiling GeoDMS using the steps on this page, `vcpkg.exe` should be used as a package manager for missing dependencies. To ensure that Visual Studio knows where to get these missing dependencies, vcpkg has to be properly integrated into the system. In order to do this:
+[vcpkg](https://vcpkg.io) is bundled with Visual Studio 2026 at `C:\Program Files\Microsoft Visual Studio\2026\Community\VC\vcpkg`. Run the following once to make it available system-wide:
 
-* Open a command prompt in the vcpkg install location, e.g. `C:\Program Files\Microsoft Visual Studio\2026\Community\VC\vcpkg`, and issue the command: `vcpkg.exe integrate install`. This should now make vcpkg available, and dependencies should begin to download when you start compiling.
+```
+"C:\Program Files\Microsoft Visual Studio\2026\Community\VC\vcpkg\vcpkg.exe" integrate install
+```
 
-<img width="1283" height="175" alt="image" src="https://github.com/user-attachments/assets/1e70424e-db20-470e-bcdd-d14455b03c1d" />
+After that, opening the solution or running a CMake configure will trigger vcpkg to install all missing dependencies automatically.
 
-In order for vcpkg to properly build the Python bindings, make sure that you either have a working Python 3 version installed and available on the command line, or make sure your Windows username does not contain spaces ([here is a tutorial on how to change it if it does](https://github.com/ObjectVision/GeoDMS/wiki/Change-windows-username)).
+> **Note:** if your Windows username contains spaces, vcpkg may fail to build the Python bindings. See [this guide](https://github.com/ObjectVision/GeoDMS/wiki/Change-windows-username) for how to change it.
 
 ---
 
@@ -56,12 +58,6 @@ In order for vcpkg to properly build the Python bindings, make sure that you eit
 
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/257e5aaf-9d30-4c28-8a3f-07fae0f25be4)
 
-
-## Intel IPP
-
-* Download the Intel® oneAPI Base Toolkit online installer [here](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html).
-* Run the installer and select "Custom Installation". Make sure Integrated Performance Primitives (IPP) is selected and deselect all other components.
-* [Optional] If the IPP library is installed to a custom location, adjust the paths `C:\Program Files (x86)\Intel\oneAPI\ipp` accordingly in the GeoDMS local clone in file `/geo/dll/GeoDLL.vcxproj` for the *AdditionalIncludeDirectories* and *AdditionalLibraryDirectories* properties.
 
 ## Building GeoDMS
 
