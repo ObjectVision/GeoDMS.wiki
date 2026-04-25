@@ -43,6 +43,23 @@ container folderinfo
 }
 ```
 
+```
+container wait_for_exec_ec
+{
+    parameter<Int32> exitcode := exec_ec(
+        "python",
+        "C:/path/to/script.py --output C:/path/to/output.csv"
+    );
+    unit<uint32> output
+        StorageName   = = "C:/path/to/output" + String(exitcode - exitcode) + ".csv"
+        StorageType   = "gdal.vect"
+        StorageReadOnly = "True"
+    {
+        attribute<String> indicator_A;
+    }
+}
+```
+
 ## see also
 
 - [[exec]]

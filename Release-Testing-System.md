@@ -38,12 +38,12 @@ python full.py -version 18.0.3
 
 To re-run the tests for a version that has already been tested (e.g., after fixing a bug or updating test data):
 
-1. Simply run the same command again with the same version number:
+1. remove the resultsfolder for the geodms test that you would like to rerun. For geodms 19.3.0 this means removing the folder 19_3_0_x64_SF_S1S2S3_OVSRV05 or remove the specific .bin coinciding with the tests that you specifically want to rerun.
+
+2. run the same command again with the same version number:
 ```powershell
 python full.py -version 18.0.3
 ```
-
-2. The test framework will overwrite previous results in the results folder.
 
 3. To preserve previous results, rename or move the existing results folder before re-running:
 ```powershell
