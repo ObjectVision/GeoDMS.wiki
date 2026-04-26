@@ -13,7 +13,11 @@ parameter<string> tab          := '\t';
 parameter<string> newline      := '\n';
 parameter<string> backslash    : ['\\'];
 parameter<string> forwardslash : ['//'];
+parameter<string> copyright    := '\xA9';      // U+00A9 © in Latin-1 / CP1252
+parameter<string> maxstring    := '\xFF\xFF\xFF\xFF'; // four raw bytes 0xFF
 ```
+
+The `\xHH` escape (two hexadecimal digits, case-insensitive) embeds a single raw byte with the given value. It is recognised in both single-quoted (`'...'`) and double-quoted (`"..."`) string literals, and also in the data-block array notation (`[...]`). This is the recommended way to embed non-UTF-8 or non-printable bytes in a configuration file without breaking UTF-8 editors.
 
 ## missing data
 
