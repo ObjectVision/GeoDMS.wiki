@@ -8,7 +8,18 @@ Most GeoDMS operators, even reading data using for instance gdal.grid, can make 
 To optimally make use of GeoDMS internal default tiling data model, it is best to provide SourceData in 256x256 tiled blocks or in blocks of 65536 rows. The former 2D blocksize is more common for raster/grid datasets, for instance the [GeoTiff](https://gdal.org/drivers/raster/gtiff.html) format supports tiling. The tiling can be specified in most major GIS packages, for instance QGIS, which uses GDAL under the hood. It can also be specified using [common gdal tools](https://gdal.org/en/stable/programs/gdalwarp.html), for instance **gdalwarp**:
 
 ```
-gdalwarp input.tif output.tif -co TILED="YES" -co BLOCKXSIZE=256 -co BLOCKYSIZE=256 -co COMPRESS=LZW
+gdal_translate -co TILED=YES -co BLOCKXSIZE=256 -co BLOCKYSIZE=256 -co COMPRESS=DEFLATE -co PREDICTOR=3 in.tif out.tif
+```
+
+> PREDICTOR=1 (default) = no predictor
+> PREDICTOR=2 = horizontal difference, used for integer data
+> PREDICTOR=3 = floating point predictor, specific for float data
+
+
+Alternatively, slightly faster but larger file size:
+
+```
+gdal_translate -co TILED=YES -co BLOCKXSIZE=256 -co BLOCKYSIZE=256 -co COMPRESS=LZW in.tif out.tif
 ```
 
 # Using suboptimal tiling
