@@ -53,13 +53,13 @@ unit<uint32> building := TiledUnit(25000[building])
 ```
 unit<spoint> gridunit_untiled := range(gridset(
          point/Source/point_rd
-        ,point(-1f    , 1f     , point/Source/point_rd)
-        ,point(405600f, 111300f, point/Source/point_rd)
+        ,point_yx(-1f    , 1f     , point/Source/point_rd)
+        ,point_yx(405600f, 111300f, point/Source/point_rd)
         ,spoint"
-     ),point( 0s, 0s), point(500s, 400s)
+     ),point_yx( 0s, 0s), point_yx(500s, 400s)
   );
 
-unit<spoint> gridunit := TiledUnit(point(100s, 200s, gridunit_untiled));
+unit<spoint> gridunit := TiledUnit(point_yx(100s, 200s, gridunit_untiled));
 ```
 
 *result: a tiled grid unit, called TiledUnit with 10 tiles of 100 * 200 cells each.*
