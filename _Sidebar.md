@@ -18,7 +18,7 @@
   * [[Unit]]
   * [[Data Source]]
     * [[StorageManager]]
-      * [[GeoDMS Default Tiling]]
+    * [[GeoDMS Default Tiling]]
     * [[Open Data]]
   * [[Expression]]
   * [[Template]]
