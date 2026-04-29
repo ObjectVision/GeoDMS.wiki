@@ -33,7 +33,7 @@ Miscellaneous [[functions|Operators and functions]] are functions not categorize
 - [[GeoDmsBuildConfig]] - *parameter indicating if the running GeoDMS executable is a Release or Debug version*
 - [[GeoDmsPlatform]] - *parameter indicating if the running GeoDMS executable is a Win32 or X64 version*
 
-- [[FenceContainer]] - *structure used to calculate a set of items in a configured sequence*
+- [[PhaseContainer]] - *structure used to calculate a set of items in a configured sequence*
 
 <!-- -->
 - [[Mandelbrot]] - *generate Mandelbrot set fractal*
