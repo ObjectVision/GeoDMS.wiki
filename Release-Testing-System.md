@@ -25,13 +25,26 @@ For example, for version 18.0.3:
 C:\Program Files\ObjectVision\GeoDms18.0.3
 ```
 
-### 2. run the test script
+### 2. configure your machine (one-time)
+
+Copy the gitignored settings template and adjust paths for your drives / user:
+
+```powershell
+cd C:\path\to\GeoDMS-Test\batch
+copy local_settings.json.template local_settings.json
+notepad local_settings.json
+```
+
+See [configuring local machine parameters](#configuring-local-machine-parameters) below for the schema.
+
+### 3. run the test script
 
 Navigate to the `batch` folder in the GeoDMS-Test repository and run the test script with the version parameter:
 
 ```powershell
 cd C:\path\to\GeoDMS-Test\batch
-python full.py -version 18.0.3
+python full.py -version 18.0.3        # test an installed release
+python full.py -version local          # test the just-built CMake Release tree
 ```
 
 ## re-running tests for an existing version
@@ -71,46 +84,77 @@ python full.py -version 18.0.3 -MT1 C1 -MT2 C2 -MT3 C3
 
 ## how the version lookup works
 
-The `get_geodms_paths` function in `full.py` constructs the paths to the GeoDMS executables based on the version string:
+The `get_geodms_paths` function in `full.py` constructs the paths to the GeoDMS executables based on the version string. There are two modes:
 
 ```python
 def get_geodms_paths(version:str) -> dict:
+    s = _load_local_settings()
     geodms_paths = {}
     geodms_paths["GeoDmsPlatform"] = "x64"
-    geodms_paths["GeoDmsPath"] = f"\"{os.path.expandvars(
-        f"%ProgramFiles%/ObjectVision/GeoDms{version}")}\""
-    geodms_paths["GeoDmsRunPath"] = f"{geodms_paths["GeoDmsPath"]}/GeoDmsRun.exe"
-    geodms_paths["GeoDmsGuiQtPath"] = f"{geodms_paths["GeoDmsPath"]}/GeoDmsGuiQt.exe"
+    if version == "local":
+        geodms_paths["GeoDmsPath"] = f"\"{s['LocalBuildDir']}\""
+    else:
+        geodms_paths["GeoDmsPath"] = f"\"{os.path.expandvars(
+            f"%ProgramFiles%/ObjectVision/GeoDms{version}")}\""
+    geodms_paths["GeoDmsProfilerPath"]   = f"{s['ProfilerDir']}/profiler.py"
+    geodms_paths["GeoDmsRegressionPath"] = f"{s['ProfilerDir']}/regression.py"
+    geodms_paths["GeoDmsRunPath"]    = f"{geodms_paths['GeoDmsPath']}/GeoDmsRun.exe"
+    geodms_paths["GeoDmsGuiQtPath"]  = f"{geodms_paths['GeoDmsPath']}/GeoDmsGuiQt.exe"
     return geodms_paths
 ```
 
-The function expects the version string to match the folder name created by the GeoDMS installer (e.g., "18.0.3" for `GeoDms18.0.3`).
+* `-version 18.0.3` (or any other "X.Y.Z" string) resolves to the installed `GeoDms{version}` folder under `%ProgramFiles%/ObjectVision/`.
+* `-version local` resolves to the `LocalBuildDir` configured in `local_settings.json` — handy for testing the working tree without going through the NSIS installer.
 
 ## prerequisites
 
 Before running the tests, ensure:
 
 1. **Python 3.x** is installed and available in your PATH
-2. **GeoDMS version** is installed via the official installer
-3. **Source data directories** are configured in `get_local_machine_parameters()`:
-   - `GEODMS_OVERRIDABLE_RegressionTestsSourceDataDir` - location of regression test data
-   - `GEODMS_DIRECTORIES_LOCALDATADIR` - local data directory for test outputs
-
-4. **Project snapshots** are available in the `prj_snapshots` subdirectory
+2. **GeoDMS version** is either installed via the official installer (for numeric versions) or built locally (for `-version local`)
+3. **Source data directories** are configured in `batch/local_settings.json`:
+   - `RegressionTestsSourceDataDir` — location of regression test data
+   - `LocalDataDir` — local data directory for test outputs
+4. **Project snapshots** are available in the `prj_snapshots` subdirectory of `RegressionTestsSourceDataDir`
 
 ## configuring local machine parameters
 
-Edit the `get_local_machine_parameters()` function in `full.py` to match your system:
+Machine-specific paths live in `batch/local_settings.json`, which is **gitignored** so each working copy has its own without conflicting with others. A committed `local_settings.json.template` shows the expected schema and sane defaults.
 
-```python
-def get_local_machine_parameters() -> dict:
-    local_machine_parameters = {}
-    local_machine_parameters["GEODMS_OVERRIDABLE_RegressionTestsSourceDataDir"] = "C:/SourceData/RegressionTests"
-    local_machine_parameters["RegressionTestsAltSourceDataDir"] = "D:/SourceData"
-    local_machine_parameters["GEODMS_DIRECTORIES_LOCALDATADIR"] = "C:/LocalData"
-    local_machine_parameters["LocalDataDirRegression"] = f"{local_machine_parameters['GEODMS_DIRECTORIES_LOCALDATADIR']}/regression"
-    local_machine_parameters["tmpFileDir"] = f"{local_machine_parameters['LocalDataDirRegression']}/log"
-    return local_machine_parameters
+### one-time setup per working copy
+
+```powershell
+cd C:\path\to\GeoDMS-Test\batch
+copy local_settings.json.template local_settings.json
+notepad local_settings.json   # adjust drive letters / user names
+```
+
+Example `local_settings.json`:
+
+```json
+{
+    "_comment": "OVSRV10 — Maarten's dev box",
+    "RegressionTestsSourceDataDir":    "F:/SourceData/RegressionTests",
+    "RegressionTestsAltSourceDataDir": "F:/SourceData",
+    "LocalDataDir":                    "C:/LocalData",
+    "ProfilerDir":                     "C:/dev/GeoDMS_2026/profiler",
+    "LocalBuildDir":                   "C:/dev/GeoDMS_2026/build/windows-x64-release/bin"
+}
+```
+
+### resolution order
+
+Each setting is resolved in this priority order (highest wins):
+
+1. **Environment variable** with the same name as the JSON key (e.g. `LocalDataDir`)
+2. **`local_settings.json`** in `batch/`
+3. **Built-in default** in `_BUILT_IN_DEFAULTS` (top of `full.py`)
+
+So for one-off overrides without editing the file:
+
+```powershell
+$env:LocalDataDir = "D:\TestRunData"
+python full.py -version local
 ```
 
 ## test results
