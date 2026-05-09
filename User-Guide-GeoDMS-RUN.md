@@ -43,27 +43,50 @@ The GeoDMS GUI settings about logging as saved in the registry is ignored for th
 
 Commands can also be combined in a [batch file](https://en.wikipedia.org/wiki/Batch_file).
 
-### statistics
+### Item-action commands (`@…`)
 
-With the GeoDMS run it is also possible to get similar statistics as the Statistics detail page of a [[data item]], presented in a command box or written to a file.
+GeoDMS Run accepts a small set of *action* commands prefixed with `@` that change what is done with each subsequent item on the command line. Item names are processed left-to-right; an `@…` command sets the *current action* and applies to **every item that follows it**, until the next `@…` command. The default action is `@commit`.
 
--   use the command **@statistics** after the name of the configuration and before the item name to get the statistics in the command box
--   use the command **@file** after the item name with a **filename** to store the statistics in a file
+| Command | Effect |
+|---|---|
+| `@commit` | (default) Update the item; if it has a writable storage configured, write the data there. |
+| `@statistics` | Update the item, then print the same numeric statistics shown in the GUI's *Statistics* detail page (count, min, max, sum, mean, variance, stddev, #nulls, plus a value/count breakdown for boolean/categorical items). |
+| `@histogram` | *(reserved — not yet implemented; currently prints a placeholder line)* |
+| `@list` | *(reserved — under construction; currently prints a placeholder line)* |
+| `@file <path>` | Redirect *subsequent* `@statistics` / `@histogram` / `@list` output to `<path>` instead of stdout. Takes the next argument as the file name. Only one output file at a time. |
 
-see the following two examples:
+Source: see `enum class itemCmd { commit, statistics, histogram, list, file }` and the parsing loop in [`run/exe/src/MainRun.cpp`](https://github.com/ObjectVision/GeoDMS/blob/main/run/exe/src/MainRun.cpp).
 
-1: Generate the statistics for the results/att item in the *C:\prj\test\cfg\stam.dms* configuration in a command
-box
+#### Examples
 
-```
-"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\prj\test\cfg\stam.dms"  @statistics /results/att
-```
+1. Print statistics for `results/att` to the console:
 
-2: Generate the statistics for the results/att item in the *C:\prj\test\cfg\stam.dms* configuration and write the results to the file: D:\log\stat_att.txt
+   ```
+   "C:\Program Files\ObjectVision\GeoDms20.0.0\GeoDmsRun.exe" "C:\prj\test\cfg\stam.dms" @statistics results/att
+   ```
 
-```
-"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\svn\GeoDMS\dev\webgen\cfg\dms.dms" <BR> @statistics /results/att @file D:\log\stat_att.txt
-```
+2. Redirect statistics to a file:
+
+   ```
+   "C:\Program Files\ObjectVision\GeoDms20.0.0\GeoDmsRun.exe" "C:\prj\test\cfg\stam.dms" @file D:\log\stat_att.txt @statistics results/att
+   ```
+
+3. Mix actions on a single command line — first `commit` (write storage) for `results/output_layer`, then `statistics` (to file) for two diagnostic attributes:
+
+   ```
+   "C:\Program Files\ObjectVision\GeoDms20.0.0\GeoDmsRun.exe" /S1 /S2 /S3 cfg.dms ^
+       results/output_layer ^
+       @file D:\log\diag.txt @statistics ^
+       results/dbg/coverage results/dbg/null_count
+   ```
+
+4. Inspect numeric range / NULL count of a single attribute without writing any storage — useful for debugging "is this attribute really NULL where I expect?" questions:
+
+   ```
+   GeoDmsRun.exe /S1 /S2 /S3 cfg.dms @statistics results/some_attribute
+   ```
+
+   The output reports `Minimum`, `Maximum`, `#Nulls` and (for boolean attributes) the count of `False` vs `True` — much faster than re-writing a whole gpkg/fss just to inspect a single column.
 
 ### Additional examples
 
