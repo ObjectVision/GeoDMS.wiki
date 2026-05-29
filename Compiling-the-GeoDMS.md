@@ -87,14 +87,8 @@ When first compiling, you'll probably get an error about version numbers. If so:
 In Visual Studio, go to `View` > `Terminal` and type:
 
 ```
-.\BuildSignAndCreateSetup.bat
+.\GeoDmsVersion.bat
 ```
-
-Here you'll be prompted with a question to "write the latest version number and date to the header". Pres `Y` 
-
-Then break the process by pressing `Ctrl-C`, and confirming by entering `Y` with an enter.
-Then the error should be fixed when restarting the build process.
-
 
 ---
 
