@@ -29,7 +29,7 @@ All C++ dependencies (Boost, CGAL, GDAL, GEOS, PROJ, fftw3, OpenSSL, pybind11, a
 [vcpkg](https://vcpkg.io) is bundled with Visual Studio 2026 at `C:\Program Files\Microsoft Visual Studio\2026\Community\VC\vcpkg`. Run the following once to make it available system-wide:
 
 ```
-"C:\Program Files\Microsoft Visual Studio\2026\Community\VC\vcpkg\vcpkg.exe" integrate install
+"C:\Program Files\Microsoft Visual Studio\18\Community\VC\vcpkg\vcpkg.exe" integrate install
 ```
 
 After that, opening the solution or running a CMake configure will trigger vcpkg to install all missing dependencies automatically.
