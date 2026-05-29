@@ -87,7 +87,7 @@ When first compiling, you'll probably get an error about version numbers. If so:
 In Visual Studio, go to `View` > `Terminal` and type:
 
 ```
-.\GeoDmsVersion.bat
+.\GeoDmsVersion.cmd
 ```
 
 ---
