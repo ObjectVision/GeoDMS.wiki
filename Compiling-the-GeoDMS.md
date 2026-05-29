@@ -66,7 +66,7 @@ After that, opening the solution or running a CMake configure will trigger vcpkg
 
 <img width="458" height="85" alt="image" src="https://github.com/user-attachments/assets/2c128786-e2a7-4e4f-baed-0357b254e7d6" />
 
-* Right-click GeoDmsRun in the Solution Explorer and click "Set as Startup Project". To build GeoDmsRun, go to Build > Build Solution or use the hotkey Ctrl+Shift+B.
+* Right-click GeoDmsGuiQt in the Solution Explorer and click "Set as Startup Project". To build GeoDmsGuiQt, go to Build > Build Solution or use the hotkey Ctrl+Shift+B.
 
 * Alternatively, you can build each component individually by right-clicking it in the Solution Explorer and selecting Build, in the following order:
 
