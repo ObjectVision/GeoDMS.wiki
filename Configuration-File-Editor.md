@@ -5,36 +5,18 @@ We have experience and made language definition files available (highlighting th
 As the development of Crimson Editor has stopped, we advise using Notepad++.
 
 ## Visual Studio Code
-For intensive users, we recommend using Visual Studio Code (https://code.visualstudio.com/download). You can also download a language file ([local.geodms-language-0.0.2.zip](https://github.com/user-attachments/files/25968408/local.geodms-language-0.0.2.zip)), and paste it in `C:\Users\%USER%\.vscode\extensions`. Then open Visual Studio Code, press Ctrl+Shift+X, and you should see the GeoDMS language support.
+For intensive users, we recommend using Visual Studio Code (https://code.visualstudio.com/download). You can also download a language server file ([geodms-language-0.3.4.vsix.zip](https://github.com/user-attachments/files/28504631/geodms-language-0.3.4.vsix.zip)), and install it via the extension window (ctrl+shift+x). 
 
-<img width="355" height="600" alt="image" src="https://github.com/user-attachments/assets/19a0caeb-5413-40ec-ba5b-0d44ae83497d" />
-
-If you open a .dms file, it should automatically highlight your script according to the language file. If not, choose on the bottom right where it might say plain text, select the GeoDMS language. If the colours of the text highlighting are not visible, pres ctrl+shift+P, select `Preferences: Color Theme` and select `GeoDMS Light`. 
-
-Furthermore, press `Ctrl+,` and add between the main accolades:
+In the GeoDMS GUI, configure the Local Machine Option to enable jumping to the editor. By setting up the application field to:
 
 ```
-    ,"[geodms]": {
-    "editor.semanticHighlighting.enabled": false,
-    "editor.bracketPairColorization.enabled": false,
-    "editor.guides.bracketPairs": false,
-    "editor.tabCompletion": "onlySnippets",
-    "editor.snippetSuggestions": "top",
-    "editor.inlineSuggest.enabled": false,
-    "editor.wordBasedSuggestions": "off",
-    "editor.suggestOnTriggerCharacters": true,
-    "editor.quickSuggestions": {
-      "other": true,
-      "comments": false,
-      "strings": false
-    },
-    "editor.suggestSelection": "first"
-  }    
+"C:\Users\Cicada\AppData\Local\Programs\Microsoft VS Code\Code.exe"
 ```
 
-In the GeoDMS GUI, configure the Local Machine Option to enable jumping to the editor. By setting up, XXX. 
-
-**To be added!**
+And the parameters field:
+```
+--goto "%F":%L
+```
 
 ## Notepad ++
 
