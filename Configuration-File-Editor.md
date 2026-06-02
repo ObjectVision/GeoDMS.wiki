@@ -10,7 +10,7 @@ For intensive users, we recommend using Visual Studio Code (https://code.visuals
 In the GeoDMS GUI, configure the Local Machine Option to enable jumping to the editor. By setting up the application field to:
 
 ```
-"C:\Users\Cicada\AppData\Local\Programs\Microsoft VS Code\Code.exe"
+"C:\Users\[username]\AppData\Local\Programs\Microsoft VS Code\Code.exe"
 ```
 
 And the parameters field:
