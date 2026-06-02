@@ -34,7 +34,7 @@ The application control shows the path of the editor, e.g.:
 Parameters can be set to open the correct file and position in the file. With the button: Set default parameters for editor, the advised settings are set: 
 
 ```
-_"%F" -n%L_ 
+"%F" -n%L
 ```
 
 If you installed Notepad ++ in a different folder than Notepad suggested, adjust the reference to the folder.
