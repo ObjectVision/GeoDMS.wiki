@@ -33,7 +33,7 @@ The *geos_* prefix of the function name indicates that the implementation of the
 ## example
 
 ```
-attribute<fpoint> buffer_geometry (road) := geos_buffer_linestring(road/geometry, 25.0, 8b);
+attribute<dpoint> buffer_geometry (road) := geos_buffer_linestring(road/geometry, 25d, 8b);
 ```
 
 ## see also
