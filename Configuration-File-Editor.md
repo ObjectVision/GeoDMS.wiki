@@ -5,7 +5,7 @@ We have experience and made language definition files available (highlighting th
 As the development of Crimson Editor has stopped, we advise using Notepad++.
 
 ## Visual Studio Code or Visual Studio 22/26
-For intensive users, we recommend using Visual Studio Code (https://code.visualstudio.com/download). You can also download a language server file from [https://github.com/ObjectVision/GeoDMS_Languages/releases/latest], and install it via the extension window (ctrl+shift+x). 
+For intensive users, we recommend using Visual Studio Code (https://code.visualstudio.com/download). You can also download a language server file from [GeoDMS_Languages/releases/latest](https://github.com/ObjectVision/GeoDMS_Languages/releases/latest), and install it via the extension window (ctrl+shift+x). 
 
 In the GeoDMS GUI, configure the Local Machine Option to enable jumping to the editor. By setting up the application field to:
 
