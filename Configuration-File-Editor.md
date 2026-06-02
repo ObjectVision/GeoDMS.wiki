@@ -50,9 +50,13 @@ Copy the contents of the zip file in the indicated folders in the Crimson Editor
 
 In the [[GeoDMS GUI]] the setting for Settings > local machine options > application should be:
 
-<code>"%ProgramFiles32%\Crimson Editor\cedt.exe"</code>
+```
+"%ProgramFiles32%\Crimson Editor\cedt.exe"
+```
 
 with as command line parameters: 
-<code>/L:%L "%F"</code>
+```
+/L:%L "%F"
+```
 
 If you installed Crimson Editor in a different folder as the folder Crimson Editor suggested, adjust the reference to the folder. If your folder contains spaces, please use the quoted full path as in the NotePad++ example.
