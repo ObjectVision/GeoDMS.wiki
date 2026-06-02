@@ -25,9 +25,17 @@ We recommend using the [text editor:](https://github.com/ObjectVision/GeoDMS/wik
 For instructions on how to import the language file into Notepad++ see [Setup GeoDMS language file in Notepad++.](https://github.com/ObjectVision/GeoDMS/wiki/Setup-GeoDMS-language-file-in-Notepad)
 
 To make sure GeoDMS understands where Notepad++ is installed, select your application with the folder button next to the application. 
-The application control shows the path of the editor, e.g.: _"C:/Program Files/Notepad++/Notepad++.exe"_
+The application control shows the path of the editor, e.g.: 
 
-Parameters can be set to open the correct file and position in the file. With the button: Set default parameters for editor, the advised settings are set, e.g.: _"%F" -n%L_ for Notepad++. See the documentation for your editor if other parameters are desired.
+```
+"C:/Program Files/Notepad++/Notepad++.exe"
+```
+
+Parameters can be set to open the correct file and position in the file. With the button: Set default parameters for editor, the advised settings are set: 
+
+```
+_"%F" -n%L_ 
+```
 
 If you installed Notepad ++ in a different folder than Notepad suggested, adjust the reference to the folder.
 
