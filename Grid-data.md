@@ -12,6 +12,8 @@ Grid data in GeoDMS projects can be read from and or written to the following fo
 - BMP (undocumented)
 - [[ASCII Grid]]
 - [[Arc Info Binary Grid]]
+- [[NetCDF]]
+
 
 ## calculations
 Most functions in the GeoDMS apply to attributes of both one-dimensional as well as grid domains. 
