@@ -233,8 +233,10 @@ Run the test script with administrator privileges if you encounter permission is
 
 Use a FTP client, such as WinSCP:
 
-<img width="350" height="261" alt="image" src="https://github.com/user-attachments/assets/49419309-d236-4af7-86a3-2e71f77081fb" />
-<img width="618" height="302" alt="image" src="https://github.com/user-attachments/assets/8d51e709-17e0-40d0-a9d3-4e43ff2ac908" />
+<img width="350" height="261" alt="605744935-49419309-d236-4af7-86a3-2e71f77081fb" src="https://github.com/user-attachments/assets/8e4b0326-e840-444a-bd54-2ee198a48d2c" />
+<img width="618" height="302" alt="605744986-8d51e709-17e0-40d0-a9d3-4e43ff2ac908" src="https://github.com/user-attachments/assets/adffcca6-6ccb-4d3a-a9f2-2b08fb921772" />
+
+
 
 Add test results to /public_html/tests/ 
 
