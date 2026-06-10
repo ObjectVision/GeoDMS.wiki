@@ -229,6 +229,24 @@ Ensure the regression test source data is available at the configured paths. Con
 ### permission errors
 Run the test script with administrator privileges if you encounter permission issues writing to the output directories.
 
+## adding test results to ftp
+
+Use a FTP client, such as WinSCP:
+
+<img width="350" height="261" alt="image" src="https://github.com/user-attachments/assets/49419309-d236-4af7-86a3-2e71f77081fb" />
+<img width="618" height="302" alt="image" src="https://github.com/user-attachments/assets/8d51e709-17e0-40d0-a9d3-4e43ff2ac908" />
+
+Add test results to /public_html/tests/ 
+
+Add the main html to reports:
+
+<img width="900" height="693" alt="image" src="https://github.com/user-attachments/assets/3ba8b5de-aec0-4025-a8f4-440cc9781f43" />
+
+And the files for individual version tests (graphs, logfiles), except the bin-files, in the appropriate folders in /tests:
+
+<img width="967" height="850" alt="image" src="https://github.com/user-attachments/assets/49faa912-0aa7-4946-8369-fbf37179d6ea" />
+
+
 ## see also
 
 - [[Debugging]] - debugging the GeoDMS
