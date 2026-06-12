@@ -18,7 +18,7 @@ The *geos_* prefix of the function name indicates that the implementation of the
 
 * [attribute](Attribute) *polygon_data_item* with a polygon [value type](Value-type)
 * [parameter](Parameter) *buffer_distance* with a [Float64](Float64) value type
-* [parameter](Parameter) *nrPointsInCircle* with a [UInt8](UInt8) value type
+* [parameter](Parameter) *nrPointsInQuadrantofCircle* with a [UInt8](UInt8) value type
 
 ## conditions
 
