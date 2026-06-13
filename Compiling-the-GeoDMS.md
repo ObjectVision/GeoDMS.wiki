@@ -68,17 +68,20 @@ After that, opening the solution or running a CMake configure will trigger vcpkg
 
 * Right-click GeoDmsGuiQt in the Solution Explorer and click "Set as Startup Project". To build GeoDmsGuiQt, go to Build > Build Solution or use the hotkey Ctrl+Shift+B.
 
-* Alternatively, you can build each component individually by right-clicking it in the Solution Explorer and selecting Build, in the following order:
+* Alternatively, you can build each component individually by right-clicking it in the Solution Explorer and selecting Build, in the order below (each layer builds only on the layers above it):
 
-1. Rtc (Runtime Core Library)
-2. Sym (configuration syntax parser and producer of an internal representation of a model and its calculation rules)
-3. Tic (Tree Item Classes, Data Items, Units and related services)
-4. Stx (configuration syntax parser and producer of an internal representation of a model and its calculation rules)
-5. Stg (Storage Managers, providing a generic interface to GDAL, Proj, and native Storage Implementations, including .shp and .dbf, the TIFF lib, and ODBC connections)
-6. Clc (implementation of common operators)
-7. Geo (implementation of geometric and network operators, such as Dijkstra functions, raster convolution, polygon and arc operations)
-8. Shv (Viewer Components including TableViewer, MapViewer, and related Carets and Graphic Components)
-9. GeoDmsRun.exe and GeoDmsGuiQt.exe
+| DLL | Name | Responsibility |
+|-----|------|----------------|
+| Rtc | **R**un-**t**ime **C**ore | Foundation library: value types, pointers, memory management, serialization and geometry primitives. Depends on nothing else. |
+| Sym | **Sym**bolic | LISP-style expression trees (`LispRef`), the expression parser and the rewrite rules that form the internal representation of a model's calculation rules. |
+| Tic | **T**ree **I**tem **C**lasses | The core data model: `TreeItem`, `AbstrUnit`, `AbstrDataItem` and related services (units, data items, tree). |
+| Stx | **S**yn**t**a**x** | Configuration syntax parser; reads `.dms` files and produces the internal representation of a model and its calculation rules. |
+| Stg | **St**ora**g**e | Storage Managers: a generic interface to GDAL, Proj and native implementations (`.shp`, `.dbf`, TIFF, ODBC connections). |
+| Clc | **C**a**lc**ulation | Implementation of the common operators and the calculation engine. |
+| Geo | **Geo**metry | Geometric and network operators: Dijkstra functions, raster convolution, polygon and arc operations. |
+| Shv | **Sh**eet **V**isual | Viewer components: TableViewer, MapViewer, and the related Carets and Graphic Components. |
+
+Finally, build the executables: `GeoDmsRun.exe` (command line) and `GeoDmsGuiQt.exe` (Qt GUI).
 
 Depending on the chosen build configuration, all build products will be placed in the `bin` folder, for instance `geodms/bin/Release/x64`.
 
