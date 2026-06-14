@@ -24,6 +24,19 @@ The *geos_* prefix of the function name indicates that the implementation of the
 
 Since version 20.2.0 the first argument is expected to have **multipoint** [composition](Composition). Passing an **arc** or **polygon** attribute is deprecated: it still works but produces a deprecation warning, and is slated to become an error in a future major version. Construct genuine multipoint geometry with [points2multi_point](Points2sequence). Before 20.2.0 this operator accepted arc or polygon geometry (their coordinates were treated as a set of points).
 
+## buffering the vertices of arc or polygon geometry
+
+If you want to buffer the **vertices** of an existing **arc** or **polygon** attribute as a set of points, first convert that geometry to **multipoint** composition. Decompose it into its vertices with [sequence2points](Sequence2points) and rebuild a multipoint with [points2multi_point](Points2sequence), grouping by the relation back to the original geometry:
+
+```
+// geom is an (arc) or (polygon) attribute on domain district
+unit<uint32> vertices := sequence2points(district/geom);   // point, sequence_rel (-> district), ordinal
+attribute<fpoint> mpoints (district, multipoint) := points2multi_point(vertices/point, vertices/sequence_rel, vertices/ordinal);
+attribute<fpoint> buffer_geometry (district)     := geos_buffer_multi_point(mpoints, 50.0, 8b);
+```
+
+The buffered result is the same as it was when arc or polygon geometry was passed directly before 20.2.0; the conversion only makes the multipoint composition explicit, so no deprecation warning is issued.
+
 ## conditions
 
 1. *buffer_distance* must be a positive value.
