@@ -66,3 +66,4 @@ attribute<ipoint> building_inflated_4HV75 (polygon, source/bld) := polygon_i4HV(
 
 - [[bg_buffer_multi_polygon]]
 - [[polygon deflated]]
+- [[polygon filtered]]

@@ -14,22 +14,46 @@
 
 <!-- -->
 
+- points2arc(*point*)
+- points2arc(*point*, *Sequence_rel*)
+- points2arc(*point*, *Sequence_rel*, *ordinal*)
+- points2arc_p(*point*)
+- points2arc_ps(*point*, *Sequence_rel*)
+- points2arc_pso(*point*, *Sequence_rel*, *ordinal*)
+- points2arc_po(*point*, *ordinal*)
+
+<!-- -->
+
 - points2polygon(*point*)
 - points2polygon(*point*, *Sequence_rel*)
 - points2polygon(*point*, *Sequence_rel*, *ordinal*)
 - points2polygon_p(*point*)
 - points2polygon_ps(*point*, *Sequence_rel*)
 - points2polygon_pso(*point*, *Sequence_rel*, *ordinal*)
-- points2polygon_po(*point*, *Sequence_rel*)
+- points2polygon_po(*point*, *ordinal*)
+
+<!-- -->
+
+- points2multi_point(*point*)
+- points2multi_point(*point*, *Sequence_rel*)
+- points2multi_point(*point*, *Sequence_rel*, *ordinal*)
+- points2multi_point_p(*point*)
+- points2multi_point_ps(*point*, *Sequence_rel*)
+- points2multi_point_pso(*point*, *Sequence_rel*, *ordinal*)
+- points2multi_point_po(*point*, *ordinal*)
 
 ## definition
 
-- points2sequence(*point*, *Sequence_rel*, *ordinal*) and its variants result in a [[point]] [[attribute]] with [[composition type|composition]] arc or polygon.
-- points2polygon(*point*, *Sequence_rel*, *ordinal*) and its variants result in a new point attribute with composition type polygon:
+- points2sequence(*point*, *Sequence_rel*, *ordinal*) and its variants result in a [[point]] [[attribute]] with [[composition type|composition]] **arc**.
+- points2arc(*point*, *Sequence_rel*, *ordinal*) and its variants are a feature-type-named alias of points2sequence; they also result in a point attribute with composition type **arc**.
+- points2polygon(*point*, *Sequence_rel*, *ordinal*) and its variants result in a point attribute with composition type **polygon**.
+- points2multi_point(*point*, *Sequence_rel*, *ordinal*) and its variants result in a point attribute with composition type **multipoint**.
 
-Both function groups are used **to make [[arcs|arc]] / [[polygons|polygon]]**, based on a [[data item]] with points, a [[relation]] from the point towards the [[domain unit]] of the resulting arcs/polygons and a data item indicating the order of the points in the resulting arcs/polygons.
+All four function groups are used **to make [[arcs|arc]], [[polygons|polygon]] or multipoints**, based on a [[data item]] with points, a [[relation]] from the point towards the [[domain unit]] of the resulting geometries and a data item indicating the order of the points in the resulting geometries. They differ only in the [[composition type|composition]] of the result.
 
-They both have the following [[arguments|argument]]:
+The `_ps` and `_po` suffixes disambiguate a two-argument call: `_ps` reads the second argument as *Sequence_rel*, `_po` reads it as *ordinal*. The base (unsuffixed) group accepts one, two or three arguments, and reads a second argument as *Sequence_rel*.
+
+They all have the following [[arguments|argument]]:
 
 - *point* = a data item with the points for the resulting arcs/polygons.
 - *Sequence_rel* = an optional relation towards the domain unit of the resulting arcs/polygons. If no *Sequence_rel* is configured, the resulting data item with arc/polygons is a parameter.
@@ -49,6 +73,8 @@ The domain units of all arguments must match.
 
 5.15; variants available since 7.033
 
+points2arc and points2multi_point (and their `_p` / `_ps` / `_po` / `_pso` variants) are available since 20.2.0.
+
 ## performance
 
 O(n log n) if ordinal sorting is needed, otherwise O(n) where n = number of points. Groups points by Sequence_rel and orders within groups.
@@ -57,6 +83,14 @@ O(n log n) if ordinal sorting is needed, otherwise O(n) where n = number of poin
 
 ```
 attribute<fpoint> geometry (road, arc) := points2sequence(point, Sequence_rel, ordinal);
+```
+
+The same point table can be turned into a polygon or multipoint result by choosing the matching
+function and [[composition type|composition]]:
+
+```
+attribute<fpoint> area_geometry  (road, polygon)    := points2polygon(point, Sequence_rel, ordinal);
+attribute<fpoint> point_geometry (road, multipoint) := points2multi_point(point, Sequence_rel, ordinal);
 ```
 
 | point            | Sequence_rel | Ordinal |
@@ -82,3 +116,4 @@ attribute<fpoint> geometry (road, arc) := points2sequence(point, Sequence_rel, o
 ## see also
 
 - [[sequence2points]]
+- [[bg_buffer_multi_point]] - buffers each coordinate of a multipoint geometry

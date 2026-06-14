@@ -23,6 +23,17 @@ The distance between the points is configured with the *distance* [[parameter]] 
 
 The dyna_point_with_ends functions like the dyna_point function, only the end coordinates are always added to the resulting [[attributes|attribute]].
 
+## variants
+
+Four related operators interpolate along the same segments; they differ in *what* they generate and whether the segment end nodes are always included:
+
+- **dyna_point**(*startpoint*, *endpoint*, *distance*) - generate evenly spaced **points** along each segment.
+- **dyna_point_with_ends**(*startpoint*, *endpoint*, *distance*) - as dyna_point, but the start and end node of each segment are always added.
+- **dyna_segment**(*startpoint*, *endpoint*, *distance*) - generate evenly spaced **sub-segments** (a `Point` and a `NextPoint` per entry) along each segment; the result has one row less than dyna_point. See [[dyna_segment]].
+- **dyna_segment_with_ends**(*startpoint*, *endpoint*, *distance*) - as dyna_segment, but the start and end node of each segment are always added. See [[dyna_segment]].
+
+All four share the same arguments and conditions described below. The `_with_ends` variants only differ in that the original end coordinates are always present in the result.
+
 ## applies to
 
 - *startpoint* and *endpoint* data items with fpoint or dpoint [[value type]]
