@@ -42,6 +42,7 @@ attribute<fpoint> contracted_geometry (district) := geos_buffer_multi_polygon(di
 
 ## see also
 
+* [geos_buffer](geos_buffer) - picks the buffer variant by composition
 * [geos_buffer_point](geos_buffer_point)
 * [geos_buffer_multi_point](geos_buffer_multi_point)
 * [geos_buffer_linestring](geos_buffer_linestring)

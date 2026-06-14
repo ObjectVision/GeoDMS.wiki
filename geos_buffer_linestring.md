@@ -38,6 +38,7 @@ attribute<dpoint> buffer_geometry (road) := geos_buffer_linestring(road/geometry
 
 ## see also
 
+* [geos_buffer](geos_buffer) - picks the buffer variant by composition
 * [geos_buffer_point](geos_buffer_point)
 * [geos_buffer_multi_point](geos_buffer_multi_point)
 * [geos_buffer_multi_polygon](geos_buffer_multi_polygon)
