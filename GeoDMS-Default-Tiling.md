@@ -22,6 +22,76 @@ unit<ipoint> ahn
 }
 ```
 
+# Automatic alignment to the source file's native tiling (GeoDMS 20.2+)
+Since GeoDMS 20.2 ([issue #1098](https://github.com/ObjectVision/GeoDMS/issues/1098)) you can read and aggregate large GeoTiff files **fast, regardless of the file's block size**, *without* retiling the source first.
+
+The mechanism is: when a grid [[domain unit]] is **left unbound** (no `:=` expression) and is read from a `gdal.grid` or `tif` storage, GeoDMS no longer forces its own 256x256 default tiling onto that domain. Instead it adopts the *native* block/strip layout of the file (subdividing only where a file block exceeds the internal tile-size limits). As a result GeoDMS reads each on-disk block or strip **exactly once**:
+
+- a 256x256 tiled GeoTiff is read as 256x256 internal tiles;
+- a striped GeoTiff (e.g. AHN's `10000x1` strips, or world data with 42000 or 65000 columns per strip) is read strip-by-strip.
+
+Either way the I/O amplification that occurs when 256x256 reads have to be assembled from many full strips disappears. The [tilesize mismatch warning](#recognizing-tilesize-mismatch) is not raised for such storage-determined domains.
+
+## StorageTileSizeX / StorageTileSizeY
+Two read-only [[properties|property]] expose the native block size that GeoDMS detected for a storage holder, so you can verify the layout of a file from within the GeoDMS:
+
+- `StorageTileSizeX` — native block width (columns), e.g. `10000` for an AHN strip, `256` for a tiled GeoTiff;
+- `StorageTileSizeY` — native block height (rows), e.g. `1` for an AHN strip, `256` for a tiled GeoTiff.
+
+They work for `StorageType = "gdal.grid"` and `StorageType = "tif"`.
+
+## Example: read + resample an AHN tile, no retiling
+This reads a 0.5 m AHN elevation tile and aggregates it to a 50 m grid by averaging (100x100 cells per output cell). The fine grid-domain `blad_05m` is **determined by the TIFF** (it inherits range, projection *and* the file's strip tiling); the coarse grid-domain `blad_50m` uses the default tiling.
+
+```
+container ahn_data
+:  StorageName    = "='%AHN_Dir%/'+ AHN_versie +'/DTM/' + naam + '.tif'"
+,  StorageType    = "gdal.grid"
+,  DialogData     = "rdc_meter"
+,  LazyCalculated = "True"
+{
+    // Fine 0.5 m grid-domain, DETERMINED BY THE TIFF:
+    // range, projection and native (strip/block) tiling are all read from the file.
+    unit<ipoint> blad_05m;
+
+    // World origin (from the projection) and pixel dimensions of the tile:
+    parameter<int32> x     := int32(Get_X(lowerbound(blad_05m))); // origin x in meters
+    parameter<int32> y     := int32(Get_Y(lowerbound(blad_05m))); // origin y in meters
+    parameter<int32> nrrow := pointrow(upperbound(blad_05m));     // number of pixel rows
+    parameter<int32> nrcol := pointcol(upperbound(blad_05m));     // number of pixel columns
+
+    // Coarse 50 m grid-domain, DEFAULT (256x256) tiling, aligned to blad_05m:
+    unit<ipoint> blad_50m :=
+        range(
+             gridset(
+                 rdc_meter
+                ,point_yx(-50.0[Meter], 50.0[Meter], rdc_meter)
+                ,point_yx(y[Meter], x[Meter], rdc_meter)
+                ,ipoint
+            )
+            ,point_yx(0i, 0i)
+            ,point_yx(nrrow / 100i, nrcol / 100i)
+        ),  DialogData = "rdc_meter";
+
+    // Relation fine -> coarse: 100x100 fine cells per coarse cell.
+    attribute<blad_50m> blad_50m_rel (blad_05m) := mapping(blad_05m, blad_50m);
+
+    attribute<meter> GridData       (blad_05m); // read strip-by-strip, each strip once
+    attribute<meter> GridData_0_max (blad_05m) := GridData < -3.4028235e+37[meter] || GridData > 10000[meter] ? null_f : GridData; // strip nodata / outliers
+    attribute<meter> Calc_resample_m       (blad_50m) := mean(GridData_0_max, blad_50m_rel);
+    attribute<int16> Calc_resample_int16cm (blad_50m) := value(Calc_resample_m[cm], int16);
+}
+```
+
+In a measurement on tile `n69CN2` (10000 x 12500 pixels, stored as `Block=10000x1` strips, ~500 MB), computing `Calc_resample_int16cm` reads the strip file once and produces the aligned 100 x 125 cell 50 m result in **about half a second**, with no retiling step and no tilesize-mismatch warning.
+
+Key points that make this work:
+- `blad_05m` is declared but **not** assigned (`unit<ipoint> blad_05m;`); the storage fills in its range, projection and tiling.
+- `lowerbound(blad_05m)` returns the **world** origin (from the projection); `upperbound(blad_05m)` returns the **pixel** count. Together they parameterise the aligned coarse [[gridset]].
+- [[mapping]] relates each fine cell to its coarse cell; [[mean]] does the averaging.
+
+When you only need to *read and aggregate* such files, this is the simplest and most efficient route. Retiling the source (next section) remains useful when you also want optimally tiled storage for repeated use, smaller files, or fast neighbour access across many files as in [[raster_merge]].
+
 # Optimal tiling of raster/grid SourceData
 To optimally make use of the GeoDMS internal default tiling data model, it is best to provide SourceData in 256x256 tiled blocks. The [GeoTiff](https://gdal.org/drivers/raster/gtiff.html) format supports tiling. Tiling can be specified in most major GIS packages such as QGIS (which uses GDAL under the hood), and also via [common GDAL tools](https://gdal.org/en/stable/programs/gdal_translate.html), for instance **gdal_translate**:
 
@@ -86,7 +156,7 @@ E:/SourceData/AHN/AHN2/DTM/n69GN2.tif of item /Kaartblad/n69GN2/ahn/GridData:
 10000,1 and GeoDMS tiling: 256,256
 ```
 
-The first dimensions (`10000,1`) describe the source file tiling, the second (`256,256`) the GeoDMS internal tiling. When the values differ substantially, consider retiling the source data as described above.
+The first dimensions (`10000,1`) describe the source file tiling, the second (`256,256`) the GeoDMS internal tiling. When the values differ substantially, either let the grid-domain be [determined by the file](#automatic-alignment-to-the-source-files-native-tiling-geodms-202) (GeoDMS 20.2+, no retiling), or retile the source data as described above.
 
 ## Performance example: AHN raster_merge
 A concrete measurement from [issue #1098](https://github.com/ObjectVision/GeoDMS/issues/1098), processing AHN elevation tiles (originally stored as 10000x1 stripes):
