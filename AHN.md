@@ -19,6 +19,14 @@ tiffs wel een factor 5 kleiner. Hiermee kunnen veel toepassingen
 substantieel sneller uitgevoerd worden. Neem gerust contact met ons op
 voor het gebruik van deze data.
 
+## inlezen en aggregeren (performance)
+
+De AHN-bladen worden geleverd als *gestripete* GeoTiffs (`Block=10000x1`). Sinds
+GeoDMS 20.1.0 kun je deze snel inlezen en aggregeren zónder eerst te hertegelen,
+door het grid-domain door de TIFF te laten bepalen. Zie
+[[GeoDMS Default Tiling]] voor de werkwijze en een uitgewerkt
+resample-voorbeeld (0.5 m → 50 m), en [issue #1098](https://github.com/ObjectVision/GeoDMS/issues/1098).
+
 ## toepassingen
 
 De AHN data wordt gebruiken we om:
