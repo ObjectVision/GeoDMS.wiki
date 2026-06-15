@@ -22,7 +22,7 @@ unit<ipoint> ahn
 }
 ```
 
-# Automatic alignment to the source file's native tiling (GeoDMS 20.1+)
+# Automatic alignment to the source file's native tiling (GeoDMS 20.1.0)
 Since GeoDMS 20.1.0 ([issue #1098](https://github.com/ObjectVision/GeoDMS/issues/1098)) you can read and aggregate large GeoTiff files **fast, regardless of the file's block size**, *without* retiling the source first.
 
 The mechanism is: when a grid [[domain unit]] is **left unbound** (no `:=` expression) and is read from a `gdal.grid` or `tif` storage, GeoDMS no longer forces its own 256x256 default tiling onto that domain. Instead it adopts the *native* block/strip layout of the file (subdividing only where a file block exceeds the internal tile-size limits). As a result GeoDMS reads each on-disk block or strip **exactly once**:
