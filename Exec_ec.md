@@ -60,6 +60,47 @@ container wait_for_exec_ec
 }
 ```
 
+The term `String(exitcode - exitcode)` always evaluates to the string `"0"`, so it does not change the resulting file name. Its only purpose is to make the [[StorageName]] **depend on** *exitcode*: because the storage name can only be determined after *exitcode* is known, the GeoDMS first runs the *exec_ec* process (the Python script) and only then opens *output* and reads it. This guarantees the script has finished before its output is read.
+
+### running a Python script and reading its output
+
+This same mechanism is used to let the GeoDMS write an input file, run a Python script on it, and read the script's output back — all triggered automatically the moment the output is requested. The chain is:
+
+1. **write** the input data, e.g. as a [[parquet]] file (typed and fast for exchange with Python, see [[parquet]]);
+2. **run** the script with *exec_ec*, capturing its ExitCode;
+3. **read** the output, with the ExitCode woven into the output [[StorageName]] so the read waits for step 2.
+
+```
+container run_python
+{
+   // 1. write the input the script reads (StorageReadOnly = "False")
+   unit<uint32> input := src/objecten
+       StorageName     = "%LocalDataProjDir%/Python/temp/input.parquet"
+       StorageType     = "gdalwrite.vect"
+       StorageReadOnly = "False"
+   {
+       attribute<uint32>  id          := src/objecten/id;
+       attribute<float32> oppervlakte := src/objecten/oppervlakte;
+   }
+
+   // 2. run the script; PropValue forces the input above to be written first
+   parameter<string> inputWritten := PropValue(input, 'StorageName');
+   parameter<int32>  exitcode     :=
+       exec_ec("python", '"%LocalDataProjDir%/Python/script.py" "' + inputWritten + '"');
+
+   // 3. read the output; the ExitCode in the StorageName makes the read wait for step 2
+   unit<uint32> output
+       StorageName     = = '"%LocalDataProjDir%/Python/temp/output' + String(exitcode - exitcode) + '.parquet"'
+       StorageType     = "gdal.vect"
+       StorageReadOnly = "True"
+   {
+       attribute<string> result;
+   }
+}
+```
+
+See [[parquet]] for how to relate the read *output* domain to an already configured domain.
+
 ## see also
 
 - [[exec]]

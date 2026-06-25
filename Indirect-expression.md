@@ -26,10 +26,50 @@ Indirect expressions are a powerful feature for the configuration of generic mod
 
 ## use in conditions
 
-Indirect expressions can be used to configure a condition (iif function) with the following advantages:
+Indirect expressions can be used to configure a condition ([[iif]] or [[switchcase|switch]]) with the following advantages:
 
-1. In the evaluation of an [[iif]] function, both the then and else [[subexpressions|subexpression]] are calculated. If an indirect expression is used, the resulting expression will only contain the then or else subexpression, the other  statement does not have to be calculated.
+1. In the evaluation of an [[iif]] function, both the then and else [[subexpressions|subexpression]] are calculated. If an indirect expression is used, the resulting expression will only contain the then or else subexpression, the other statement does not have to be calculated. The same holds for the cases of a [[switchcase|switch]] function: only the selected case ends up in the evaluated expression.
 2. Some functions like [[GeoDMSVersion]] are session-specific. This means all results of expressions directly or indirectly using the results of an expression in which these functions is used, will not be stored persistently and need to be recalculated each time the application is rerun. 
+
+Be aware that the condition used to select a branch must be **uniform for the whole item**, i.e. a [[void]] [[parameter]]. An indirect expression is only allowed to evaluate to a *single* calculation rule (one direct expression). A condition with a non-void [[domain unit]] would imply a different branch, and thus a different calculation rule, per domain element, which an indirect expression cannot represent. For conditions that vary per domain element, use a regular [[iif]] / [[switchcase|switch]] (in which all branches are calculated).
+
+### example
+
+The following example only calculates the (time consuming) item that the selected case refers to. The condition is configured as a set of [[void]] [[parameters|parameter]] (the file checks), so it is uniform for the whole item:
+
+```
+parameter<string> phase_input_expr :=
+    switch(
+        case(python_output_filename_exists, 'dummy_error_code'),
+        case(BAG_output_filename_exists,    'Python_script_error_code_bestaandedata'),
+        'Python_script_error_code'
+    );
+
+parameter<uint32> phase_input := =phase_input_expr;
+```
+
+The `=` in the calculation rule of *phase_input* turns the contents of the string [[parameter]] *phase_input_expr* into the (indirect) expression to evaluate.
+
+## readability and debugging
+
+Indirect expressions tend to make configurations harder to read and debug (see also [[Error-tracking-in-indirect-expressions|Error-tracking-in-indirect-expressions]]). Two practices help:
+
+1. Lift the indirect expression into a separate string [[parameter]] (e.g. *phase_input_expr* above) and evaluate it in a second item with the `=` prefix. The intermediate string parameter is not strictly necessary, but it makes the generated expression directly inspectable in the [[GeoDMS GUI]], Detail Page > General.
+2. Give each part of the condition its own named [[parameter]], so the evaluated rule and each individual test can be read and checked on their own:
+
+```
+parameter<bool> python_output_filename_exists := ExistingFile('', python_output_filename) == Expand(., python_output_filename);
+parameter<bool> BAG_output_filename_exists    := ExistingFile('', BAG_output_filename)    == Expand(., BAG_output_filename);
+
+parameter<string> phase_input_expr :=
+    switch(
+        case(python_output_filename_exists, 'dummy_error_code'),
+        case(BAG_output_filename_exists,    'Python_script_error_code_bestaandedata'),
+        'Python_script_error_code'
+    );
+
+parameter<uint32> phase_input := =phase_input_expr;
+```
 
 ## be aware
 

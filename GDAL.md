@@ -12,6 +12,7 @@ The second and third column indicates which StorageType to use for the format.
 | format                                | read          | write              |
 |---------------------------------------|---------------|--------------------|
 | [[csv]]                               | [[gdal.vect]] | [[gdalwrite.vect]] |
+| [[parquet]]                           | [[gdal.vect]] | [[gdalwrite.vect]] |
 | [[dbf]]                               | [[gdal.vect]] | [[gdalwrite.vect]] |
 | [[ESRI shapefile]] (point, arc, poly) | [[gdal.vect]] | [[gdalwrite.vect]] |
 | [[geopackage]]                        | [[gdal.vect]] | [[gdalwrite.vect]] |

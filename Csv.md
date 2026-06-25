@@ -2,6 +2,8 @@ A comma-separated values (csv) file stores tabular data (numbers and text) in pl
 
 It is a common data exchange format that is widely supported.
 
+> For exchanging tabular data with Python (or for large tabular data in general), consider [[parquet]] instead. Unlike csv, Parquet stores the [[value type]] of each column in the file (so no `.csvt` is needed) and is faster to read and write.
+
 ## Read
 
 The GeoDMS supports two ways of reading csv files:
