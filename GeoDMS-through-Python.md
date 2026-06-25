@@ -52,37 +52,38 @@ Relevant pages:
 
 The GeoDMS ships a `geodms` Python module (`PyDms.pyd`) that embeds the GeoDMS engine **inside** the Python process. Python can then load a configuration, navigate the item tree, change expressions, update items and read values back without starting a separate process. See [[Python Bindings|Python-bindings]] for installation and version notes.
 
-> The bindings are a work in progress; the exposed set of functionality is still limited and aimed at orchestrating and inspecting a configuration rather than streaming bulk data.
+> The bindings are a work in progress. Since **GeoDMS 20.5.0** the exposed set has grown
+> beyond orchestrating and inspecting a configuration: a configuration can also be **built
+> in memory** (containers, units, attributes, parameters — no model script), **parameter
+> and attribute values can be set**, and **results can be read back** through the Primary
+> Data Access functions. See [[Python Bindings|Python-bindings]] for the full, version-annotated
+> API reference and worked examples.
 
 ### exposed module, classes and functions
 
-The currently exposed API (from `python/dll/src/Bindings.cpp`):
+The exposed API (from `python/dll/src/Bindings.cpp`), in brief:
 
-**module `geodms`**
-- `version()` — the GeoDMS version string
+**module `geodms`** — `version()`, and the `ValueComposition` and `ValueTypeId` enums _(20.5.0+)_.
 
-**class `Engine`** — the single engine instance for the process
-- `Engine()` — construct (only once per process)
-- `load_config(config_file_name)` → `Config` — load a `.dms` configuration
+**class `Engine`** — `Engine()`, `load_config(file)` → `Config`, and _(20.5.0+)_
+`create_config_root(name)` → `Config`, `default_unit(value_type)`, `void_unit()`.
 
-**class `Config`** — a loaded configuration
-- `root()` → `MutableTreeItem` — the root item
+**class `Config`** — `root()` → `MutableTreeItem`, `const_root()` → `ConstTreeItem` _(20.5.0+)_.
 
-**class `ConstTreeItem`** / **class `MutableTreeItem`** — an item in the tree
-- `is_null()` → `bool`
-- `find(item_path)` → tree item — look up an item by path
-- `name()` → `str`
-- `expr()` → `str` — the (calculation rule) expression
-- `update()` — calculate/update the item (and its storage, if configured)
-- `isDataItem()` / `asDataItem()` — test / cast to a `DataItem`
-- `isUnitItem()` / `asUnitItem()` — test / cast to a unit item
+**class `ConstTreeItem` / `MutableTreeItem`** — `is_null()`, `find(path)`, `name()`, `expr()`,
+`update()`, `isDataItem()`/`asDataItem()`, `isUnitItem()`/`asUnitItem()`; and _(20.5.0+)_
+`full_name()`, `descr()`, `sub_items()`, `parent()`, `fail_reason()`.
+`MutableTreeItem` adds `set_expr(str)`, `asConst()` and the configuration-building methods
+`add_container`, `create_unit`, `add_data_item`, `add_attribute`, `add_param`,
+`set_storage_manager`, `disable_storage` _(all 20.5.0+)_.
 
-`ConstTreeItem` additionally exposes `first_subitem()` and `next()` for tree traversal.
-`MutableTreeItem` additionally exposes `set_expr(str)` to change an item's expression and `asConst()` to get a read-only view.
+**class `UnitItem` / `MutableUnitItem`** _(20.5.0+)_ — `value_type_id()` (a `ValueTypeId` enum),
+`count()`, `get_range()`, and `set_count(n)` / `set_range(b, e)` on the mutable variant.
 
-**class `DataItem`**
-- `is_null()` → `bool`
-- `LockAndGetStringValue(i)` → `str` — read the value at index `i` as a string
+**class `DataItem` / `MutableDataItem`** — read values with `LockAndGetStringValue(i)` and _(20.5.0+)_
+`get_value_as_float/int/str(i)`, `get_values_as_float_list()`, `size()`, `domain_unit()`,
+`values_unit()`; write values with `set_value_as_float/int`, `set_values_from_float_list`,
+and the parameter helpers `set_param_float/int/str`, `get_param_float`.
 
 ### example usage
 
