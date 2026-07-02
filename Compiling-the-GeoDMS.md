@@ -1,5 +1,8 @@
 This page describes how to compile GeoDms from source on Windows 11 and up. The process is bound to change through an ongoing effort to make the source code more accessible to the open-source community. This document is written as a chronological guide. Are you stuck or encounter incomplete information? Feel free to open an [issue](https://github.com/ObjectVision/GeoDMS/issues)! 
 
+> **Last updated: 2026-07-02 — describes the build settings as they are for GeoDMS 20.6.0.**
+> The pinned compiler toolset, vcpkg baseline and Qt version below are specific to this release; earlier or later versions may differ.
+
 ## Install Microsoft Visual Studio Community edition
 Our recommended compilation platform is Microsoft Visual Studio 2026 Community edition, which can be downloaded [here](https://visualstudio.microsoft.com/vs/community/). Make sure the "Desktop development with C++" workload is installed:
 
@@ -7,14 +10,30 @@ Our recommended compilation platform is Microsoft Visual Studio 2026 Community e
 
 _Note: the exact layout of the Visual Studio Installer may differ from the screenshot above depending on your version._
 
+### Compiler toolset (pinned — read this)
+
+GeoDMS pins the C++ toolset in `Directory.Build.props` (and in the CMake presets) so that every developer and CI machine builds with an identical compiler:
+
+| Setting | Value | Where |
+|---------|-------|-------|
+| Platform toolset | `v145` (Visual Studio 2026 / MSVC 18) | `Directory.Build.props` → `PlatformToolset` |
+| MSVC compiler version | `14.50.35717` | `Directory.Build.props` → `VCToolsVersion` |
+| vcpkg triplet | `x64-windows-v145` | `CMakePresets.json` / `vcpkg-triplets\` |
+
+The pin to **14.50** is deliberate: MSVC **14.51.x** miscompiles GEOS (it elides a null-check in `KdTree::queryNodePoint`, causing access violations and silently wrong results in polygon buffer / snap-rounding). Until Microsoft fixes this, the build must not pick up 14.51.
+
+Because the version is pinned, you must have the matching **MSVC v145 (14.50.35717)** toolset installed. In the Visual Studio Installer, under *Individual components*, make sure the **MSVC v145 - VS 2026 C++ x64/x86 build tools (14.50)** component is selected (alongside whatever latest version VS installs by default). Both the VS solution and the CMake presets request this exact version automatically, so there are no per-machine project changes to make — but the toolset has to be present.
+
 
 ## Get the GeoDMS source code
 
 Clone GeoDMS from the [GitHub repository](https://github.com/ObjectVision/GeoDMS) using:
 
 ```
-git clone https://github.com/ObjectVision/GeoDMS.git
+git clone --recurse-submodules https://github.com/ObjectVision/GeoDMS.git
 ```
+
+GeoDMS includes vcpkg as a git submodule (see below); `--recurse-submodules` fetches it during the clone. If you already cloned without it, the build scripts will initialise the submodule for you on first build, or you can run `git submodule update --init vcpkg` yourself.
 
 Then check out the main branch:
 
@@ -22,17 +41,22 @@ Then check out the main branch:
 git checkout main
 ```
 
-## Setting up external dependencies
+## Setting up external dependencies (vcpkg)
 
-All C++ dependencies (Boost, CGAL, GDAL, GEOS, PROJ, fftw3, OpenSSL, pybind11, and others) are declared in `vcpkg.json` at the root of the repository and are downloaded and built automatically when you first compile — no manual package installation is required.
+All C++ dependencies (Boost, CGAL, GDAL, GEOS, PROJ, fftw3, OpenSSL, pybind11, and others) are declared in `vcpkg.json` at the root of the repository and are built automatically the first time you compile — no manual package installation is required.
 
-[vcpkg](https://vcpkg.io) is bundled with Visual Studio 2026 at `C:\Program Files\Microsoft Visual Studio\2026\Community\VC\vcpkg`. Run the following once to make it available system-wide:
+GeoDMS uses **its own in-repo copy of [vcpkg](https://vcpkg.io)**, included as a git submodule at `./vcpkg` and pinned to the exact baseline commit the ports were tested against (see `vcpkg-configuration.json`). This is intentional: the vcpkg bundled with Visual Studio is read-only and lags the baseline, which breaks some ports (e.g. libffi/mpfr autotools builds). The in-repo vcpkg is **provisioned for you automatically** — there is nothing to install or integrate by hand:
 
-```
-"C:\Program Files\Microsoft Visual Studio\18\Community\VC\vcpkg\vcpkg.exe" integrate install
-```
+* For **MSBuild / the Visual Studio solution**, `tools/ensure-vcpkg.ps1` (run from the build) checks out and bootstraps the submodule, and `Directory.Build.props` / `Directory.Build.targets` import vcpkg's MSBuild integration directly from `./vcpkg` (via `$(VcpkgRoot)`).
+* For **CMake**, `tools/vcpkg-toolchain.cmake` (referenced by every preset in `CMakePresets.json`) performs the same checkout/bootstrap before chaining to vcpkg's real toolchain.
 
-After that, opening the solution or running a CMake configure will trigger vcpkg to install all missing dependencies automatically.
+So the only thing a developer needs to do is **open `all22.sln` or run a CMake configure** — vcpkg then builds all dependencies into the shared `vcpkg_installed/` folder at the repo root on first run (this takes a while the first time).
+
+**Do NOT:**
+
+* run `vcpkg integrate install`. The integration is project-local on purpose. A machine-wide integration records one absolute vcpkg path in `%LOCALAPPDATA%\vcpkg\vcpkg.path.txt`, and uninstalling the Visual Studio it pointed at silently breaks every build (`Cannot open boost/format.hpp`, unresolved `boost_locale`, …). If you hit such errors, check the two imports in `Directory.Build.props`/`.targets` and that `./vcpkg/vcpkg.exe` is bootstrapped — do **not** "fix" it with `integrate install`.
+* clone or bootstrap a separate vcpkg, or point `VCPKG_ROOT` at one. That bypasses the pinned submodule and its baseline. The in-repo `./vcpkg` is the only supported copy.
+* run `vcpkg install <pkg>` by hand. Every package is declared in `vcpkg.json` and resolved from there.
 
 > **Note:** if your Windows username contains spaces, vcpkg may fail to build the Python bindings. See [this guide](https://github.com/ObjectVision/GeoDMS/wiki/Change-windows-username) for how to change it.
 
@@ -41,7 +65,7 @@ After that, opening the solution or running a CMake configure will trigger vcpkg
 ## Install the QT Gui framework (Optional for GeoDMSGuiQt)
 
 * Make sure you have created a Qt account [here](https://login.qt.io/register), as this is required during the installation process.
-* Download and install the latest stable release of Qt using the [Qt installer](https://www.qt.io/download-qt-installer-oss). You can deselect all components except `MSVC 2022 64-bit` in the Qt/Qt x.x.x folder. No additional Build Tools under the Build Tools tab are required.
+* Download and install Qt **6.11.1** (the version the GeoDMS solution is currently pinned to) using the [Qt installer](https://www.qt.io/download-qt-installer-oss). You can deselect all components except `MSVC 2022 64-bit` in the Qt/Qt 6.11.1 folder. No additional Build Tools under the Build Tools tab are required.
 
 ![image](https://github.com/user-attachments/assets/e2562cdd-4ee2-4bdf-b77b-72d5b7591306)
 
@@ -49,7 +73,7 @@ After that, opening the solution or running a CMake configure will trigger vcpkg
 
 ![image](https://github.com/user-attachments/assets/491e84e5-76e4-43b1-bb5f-7ffc60ea21e7)
 
-* Restart Visual Studio. Then add the installed Qt version via Tools > Options > Qt > Qt Versions. Click Add and navigate to `qmake.exe`, e.g. `C:\Qt\6.x.x\msvc2022_64\bin\qmake.exe`:
+* Restart Visual Studio. Then add the installed Qt version via Tools > Options > Qt > Qt Versions. Click Add and navigate to `qmake.exe`, e.g. `C:\Qt\6.11.1\msvc2022_64\bin\qmake.exe`:
 
 <img width="712" height="481" alt="image" src="https://github.com/user-attachments/assets/340f7cdc-ec9b-43da-b090-3940f1bfb4e5" />
 
@@ -105,11 +129,12 @@ As an alternative to the solution file, GeoDMS can be built with CMake using the
 **Configure and build:**
 
 ```bat
-set VCPKG_ROOT=C:\Program Files\Microsoft Visual Studio\2026\Community\VC\vcpkg
 cmake --preset windows-x64-release ^
-      -DCMAKE_PREFIX_PATH="C:/Qt/6.9.0/msvc2022_64"
+      -DCMAKE_PREFIX_PATH="C:/Qt/6.11.1/msvc2022_64"
 cmake --build --preset windows-x64-release --parallel 4
 ```
+
+You do **not** need to set `VCPKG_ROOT`: the preset's toolchain file (`tools/vcpkg-toolchain.cmake`) provisions and points at the in-repo `./vcpkg` submodule automatically. The preset also pins the generator (`Visual Studio 18 2026`), the toolset (`version=14.50.35717,host=x64`) and the triplet (`x64-windows-v145`).
 
 Output is placed in `build\windows-x64-release\bin\`. The Python binding `geodms.pyd`, Qt plugins, and all vcpkg DLLs are deployed there automatically.
 
@@ -118,7 +143,7 @@ For a debug build replace `windows-x64-release` with `windows-x64-debug` in both
 **Creating the Windows installer** after a successful release build:
 
 ```bat
-set GeoDmsVersion=19.5.0
+set GeoDmsVersion=20.6.0
 "C:\Program Files (x86)\NSIS\makensis.exe" nsi\DmsSetupScriptX64-cmake.nsi
 ```
 
@@ -175,7 +200,7 @@ Output is placed in `build/linux-x64-release/bin/` (or `linux-x64-debug`).
 Once the release build is complete, use the packaging script to produce a tarball, SHA-256 checksum, CMS signature, and optional `.deb`:
 
 ```bash
-export GeoDmsVersion=19.5.0
+export GeoDmsVersion=20.6.0
 bash nsi/CreateLinuxSetup.sh
 ```
 
@@ -187,11 +212,7 @@ Output goes to `distr/`. Signing requires a hardware token to be present on the 
 
 The Python binding (`geodms.pyd`) allows GeoDMS to be used as a Python module. It is built automatically as part of the CMake build or the Visual Studio solution — no separate configuration is required as long as Python 3.10 or later is installed and `python.exe` is on your `PATH`.
 
-When using the Visual Studio solution (`all22.sln`), ensure pybind11 is available via vcpkg:
-
-```
-vcpkg install pybind11 --triplet x64-windows
-```
+`pybind11` is declared in `vcpkg.json` and built automatically with the other dependencies — do **not** `vcpkg install` it by hand (see the vcpkg section above).
 
 Open a terminal in the build folder where `geodms.pyd` is located and start Python in command-line mode by typing `python`. To test the geodms module, import and evaluate the version function:
 
