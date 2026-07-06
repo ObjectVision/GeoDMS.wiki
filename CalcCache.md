@@ -2,9 +2,10 @@
 
 !!! Since the [GeoDMS](https://github.com/ObjectVision/GeoDMS) 8 series, the CalcCache is no
 longer in use. The current computers with more RAM memory and the
-improvements in the 8 series make the CalcCache less needed. Still we
-are studying alternatives for the CalcCache at the moment, to make
-interim model results more persistent and improve the performance.
+improvements in the 8 series make the CalcCache less needed. Its role
+is taken over by [[strategic decoupling|Strategic decoupling]]:
+explicitly writing stable intermediate results to configured storages
+and reading them back in subsequent runs.
 
 The documentation on this CalcCache is still available, for GeoDMS 7
 series users.

@@ -1,5 +1,6 @@
 [[GeoDMS|Home]]
 
+- [[Why GeoDMS?|Why GeoDMS]]
 - [[Software|Software]]
   * [Releases](https://github.com/ObjectVision/GeoDMS/releases)
      * [[Older versions]]
@@ -9,7 +10,6 @@
   * [[Folders and Placeholders|Folders and Placeholders]]
   * [[Configuration File Editor|Configuration File Editor]]
   * [[Compiling the GeoDMS]]
-  * [[CalcCache]]
   * [[Known Issues]]
 - [[How To Model|How-To-Model]]
   * [[Configuration Basics]]
@@ -18,6 +18,7 @@
   * [[Unit]]
   * [[Data Source]]
     * [[StorageManager]]
+    * [[Strategic decoupling]]
     * [[GeoDMS Default Tiling]]
     * [[Open Data]]
   * [[Expression]]
@@ -53,7 +54,6 @@
   * [[Miscellaneous|Miscellaneous functions]]
 - [[User Guide|User-Guide]]
    * [[GUI|User Guide GeoDMS GUI]]
-   * [[GUI - older versions|User Guide GeoDMS GUI older variants (Delphi)]]
    * [[RUN|User Guide GeoDMS RUN]] 
 - Annex
   * [[Gui scripting]]
