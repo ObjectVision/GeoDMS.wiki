@@ -22,7 +22,7 @@ And the parameters field:
 
 We recommend using the text editor [Notepad++](https://notepad-plus-plus.org/downloads). A language file for each software release is available in the same folder as the installed GeoDMS software (%programfiles%/ObjectVision/GeoDmsVersion).  
 
-For instructions on how to import the language file into Notepad++ see [Setup GeoDMS language file in Notepad++.](https://github.com/ObjectVision/GeoDMS/wiki/Setup-GeoDMS-language-file-in-Notepad)
+For instructions on how to import the language file into Notepad++ see [[Setup GeoDMS language file in Notepad|Setup-GeoDMS-language-file-in-Notepad]].
 
 To make sure GeoDMS understands where Notepad++ is installed, select your application with the folder button next to the application. 
 The application control shows the path of the editor, e.g.: 
@@ -38,8 +38,6 @@ Parameters can be set to open the correct file and position in the file. With th
 ```
 
 If you installed Notepad ++ in a different folder than Notepad suggested, adjust the reference to the folder.
-
-If your command-line parameters do not work, see the issue [[Notepad++ command line parameters not working|Notepad---command-line-parameters-not-working]].
 
 ## Crimson Editor
 

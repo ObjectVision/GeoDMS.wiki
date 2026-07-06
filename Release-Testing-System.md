@@ -253,6 +253,6 @@ And the files for individual version tests (graphs, logfiles), except the bin-fi
 
 - [[Debugging]] - debugging the GeoDMS
 - [[Compiling the GeoDMS]] - building from source
-- [[Unit testing]] - Boost test framework for unit tests
+- [[Performance Tests|Performance-Tests]] - how GeoDMS versions are tested on large datasets and calculation processes
 - [GeoDMS-Test repository](https://github.com/ObjectVision/GeoDMS-Test) - test repository on GitHub
 

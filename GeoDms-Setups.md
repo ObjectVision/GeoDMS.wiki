@@ -526,7 +526,7 @@ GeoDms x64 installation, click
     (overlapping) polygons.
 -   the [[Unique]] and [[Rlookup]]
     operations now also work with numeric and point sequences as values.
--   now the [[StatusFlags]] can also be set as
+-   now the StatusFlags can also be set as
     command line flag when starting the [[GeoDMS GUI]]
 
 Breaking changes:
@@ -855,4 +855,4 @@ Fixes minor issues 1319, 1329.
 ## Archive 2016..2019
 
 Some documented versions of earlier years can be found on the page with
-[[Older GeoDMS versions|Older-GeoDMS-versions]]
+[[Older versions|Older-versions]]

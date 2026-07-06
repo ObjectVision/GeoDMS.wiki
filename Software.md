@@ -24,6 +24,4 @@ The GeoDMS software consists of three components:
 
 ## developments
 
--   **[[Recent|Recent Developments]]**: recent developments in the software
--   **[[Planned|Planned Developments]]**: planned developments in the software
--   **[[Under Study|Under Study]]**: topics under study, results might be implemented in future versions
+-   Recent and planned developments are tracked on [GitHub issues](https://github.com/ObjectVision/GeoDMS/issues)

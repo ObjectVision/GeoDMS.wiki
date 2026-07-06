@@ -23,7 +23,7 @@ Placeholder | Description | Default Value | Expanded Value (example)
 %programFiles32% | The folder that contains the (32-bit) programs, known as the value of %env:Program Files (x86)% or if that is empty (such as on 32-bit platforms): the value of %env:Program Files% (see %env:xxx% below). | non-overridable | c:/Program Files
 %projDir% | The full name of the project-specific folder containing the (original) configuration, data and documentation folders. non-overridable | %currentDir%\.. | C:/prj/nl_later
 %projBase% | Parent of the projDir. non-overridable | %projDir%\.. | C:/prj
-%configDir% | The directory in which the [config.ini](config.ini) and a set of configuration files are located. By default this is a subfolder of the projDir with as name the project name. | %currentDir%\%projName% | C:/prj/nl_later/cfg/nl_later
+%configDir% | The directory in which the config.ini and a set of configuration files are located. By default this is a subfolder of the projDir with as name the project name. | %currentDir%\%projName% | C:/prj/nl_later/cfg/nl_later
 %dataDir% | The base folder containing the project-specific primary data files, often also organised in subfolders. | %sourceDataProjDir%\data | C:/prj/nl_later/data
 %[localdatadir](localdatadir)% | The default base folder used for the project-specific localDataProjDirs. The local data folder is written to the Windows Registry (HKEY_CURRENT_USER/Software/ObjectVision/DMS). | C:/LocalData | C:/LocalData
 %LocalDataProjDir% | The folder used for the project-specific (intermediate) results and exports. Views are exported to this folder unless otherwise configured in an ExportSettings container of a view definition. | %localDataDir%/%projName% | C:/LocalData/nl_later

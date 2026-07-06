@@ -26,12 +26,12 @@ Indirect expressions are a powerful feature for the configuration of generic mod
 
 ## use in conditions
 
-Indirect expressions can be used to configure a condition ([[iif]] or [[switchcase|switch]]) with the following advantages:
+Indirect expressions can be used to configure a condition ([[iif]] or [[switch|Switchcase]]) with the following advantages:
 
-1. In the evaluation of an [[iif]] function, both the then and else [[subexpressions|subexpression]] are calculated. If an indirect expression is used, the resulting expression will only contain the then or else subexpression, the other statement does not have to be calculated. The same holds for the cases of a [[switchcase|switch]] function: only the selected case ends up in the evaluated expression.
+1. In the evaluation of an [[iif]] function, both the then and else [[subexpressions|subexpression]] are calculated. If an indirect expression is used, the resulting expression will only contain the then or else subexpression, the other statement does not have to be calculated. The same holds for the cases of a [[switch|Switchcase]] function: only the selected case ends up in the evaluated expression.
 2. Some functions like [[GeoDMSVersion]] give session-specific results. If such a function is only used in the indirect expression, the resulting direct expression no longer depends on it, so the results of the direct expression can be reused as long as the generated expression stays the same.
 
-Be aware that the condition used to select a branch must be **uniform for the whole item**, i.e. a [[void]] [[parameter]]. An indirect expression is only allowed to evaluate to a *single* calculation rule (one direct expression). A condition with a non-void [[domain unit]] would imply a different branch, and thus a different calculation rule, per domain element, which an indirect expression cannot represent. For conditions that vary per domain element, use a regular [[iif]] / [[switchcase|switch]] (in which all branches are calculated).
+Be aware that the condition used to select a branch must be **uniform for the whole item**, i.e. a [[void]] [[parameter]]. An indirect expression is only allowed to evaluate to a *single* calculation rule (one direct expression). A condition with a non-void [[domain unit]] would imply a different branch, and thus a different calculation rule, per domain element, which an indirect expression cannot represent. For conditions that vary per domain element, use a regular [[iif]] / [[switch|Switchcase]] (in which all branches are calculated).
 
 ### example
 

@@ -1,4 +1,4 @@
-*[[Recent Developments]]: Certificate*
+*Certificate*
 
 Virus Scanners become more and more strict on downloading/installing software over the net.
 

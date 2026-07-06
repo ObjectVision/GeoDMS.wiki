@@ -55,3 +55,9 @@ When the TableChopper is used as a template to read multiple files, these first 
 - The *bodylines* attribute will read the other (non-header) lines from the filedata parameter.
 
 The resulting data container will result in a subitem for each field. The bodylines attribute is split up in the separate values per field. The resulting [[items|tree item]] are all string attributes. Use conversion functions to convert the string values to desired [[values units|values unit]] / [[value types|value type]].
+
+## see also
+
+- [[TableChopper Results|TableChopper-Results]]: the resulting attributes of the TableChopper example
+- [[TableChopper Decimal Seperator|TableChopper-Decimal-Seperator]]: how to deal with a decimal comma in the data read
+- [[TableChopper Versus ODBC|TableChopper-Versus-ODBC]]: reading ASCII files with the TableChopper compared to ODBC

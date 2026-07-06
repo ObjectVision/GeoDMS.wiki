@@ -27,7 +27,7 @@ To run the [[GeoDMSRun]], activate the Command Prompt Window. The GeoDMSRun.exe 
 ```
 
 
-4: Update the *result* item in the *C:\prj\test\cfg\stam.dms* configuration with Multi Tasking [[StatusFlags]] 1 and 2 set (even if
+4: Update the *result* item in the *C:\prj\test\cfg\stam.dms* configuration with Multi Tasking StatusFlags 1 and 2 set (even if
 these are not the default settings).
 
 ```

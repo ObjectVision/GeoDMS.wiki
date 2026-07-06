@@ -1,4 +1,4 @@
-*[[Recent Developments]]: Performance Tests*
+*Performance Tests*
 
 
 Each GeoDMS version published on our website passes our regression test, testing the operators (both in tiled/untiled variants) and the storage managers on small datasets.

@@ -22,6 +22,7 @@ as proxy.
 
 # more Links
 
+- [[Estimate a cross table from a series of row and columntotals|Estimate-a-cross-table-from-a-series-of-row--and-columntotals]]: a GeoDMS configuration example of an IPF
 - https://en.wikipedia.org/wiki/Iterative_proportional_fitting
 - [IPF RIVM/PBL paper](https://www.rivm.nl/publicaties/iteratief-proportioneel-fitten-methodiek-en-toepassing-voor-woonruimteverdeling-in) (in Dutch)
 and [here](https://www.rivm.nl/bibliotheek/rapporten/711931004.pdf)

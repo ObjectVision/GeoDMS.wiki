@@ -112,7 +112,7 @@ kijken/beter benutten* van
 
 De toepassingen in het sociaal domein maken we momenteel vooral
 beschikbaar via [open websites](https://en.wikipedia.org/wiki/Web_mapping) met vooral
-kaartbeelden. Zie bijvoorbeeld:
+kaartbeelden, zie [[Webmapping]]. Zie bijvoorbeeld:
 
 [**Wonen en Zorg op de kaart**](https://wonenenzorgopdekaart.nl)
 

@@ -1,4 +1,4 @@
-The GeoDMS stores settings, in use for multiple projects, in the Windows Registry. In earlier versions of the GeoDMS these settings were also partly stored in a [[config.ini]] file.
+The GeoDMS stores settings, in use for multiple projects, in the Windows Registry. In earlier versions of the GeoDMS these settings were also partly stored in a config.ini file.
 
 The settings are in use for all projects and installed GeoDMS versions on your local machine.
 

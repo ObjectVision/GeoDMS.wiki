@@ -9,9 +9,9 @@ Installing a GeoDMS application is performed in two steps:
 
 To install the GeoDMS (GUI and dll's) see the [releases page](https://github.com/ObjectVision/GeoDMS/releases).
 
-The recent versions of the GeoDMS are 64 bits applications, built for Windows 10 and later and are no longer available for the 32 bits process model.
+The recent versions of the GeoDMS are 64 bits applications, built for Windows 10 and later and are no longer available for the 32 bits process model. For running the GeoDMS on Linux, see [[GeoDMS on Linux|GeoDMS-on-Linux]].
 
-After downloading, activate the setup program and follow the instructions. The software will be installed by default in a %ProgramFiles%/ObjectVision/GeoDMS\<*versionnr*\> directory.
+After downloading, activate the setup program and follow the instructions. The software will be installed by default in a %ProgramFiles%/ObjectVision/GeoDMS\<*versionnr*\> directory. The setups are code-signed to keep virus scanners from blocking the download/installation, see [[Certificate]].
 
 ## Obtain and organise the project specific (original) configuration, data and documentation
 

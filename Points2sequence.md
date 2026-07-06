@@ -116,4 +116,5 @@ attribute<fpoint> point_geometry (road, multipoint) := points2multi_point(point,
 ## see also
 
 - [[sequence2points]]
+- [[points2arc]] - the feature-type-named alias of points2sequence
 - [[bg_buffer_multi_point]] - buffers each coordinate of a multipoint geometry

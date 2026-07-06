@@ -7,7 +7,7 @@ An [[operator]] is a symbolic presentation of a function to be applied on [opera
 
 ## functions
 
-Functions express dependences between items. A function associates a single output to each input element. Functions in the GeoDMS are categorized in the following function groups:
+Functions express dependences between items. A function associates a single output to each input element. Some functions generate one or more subitems, see [[Composite function|Composite-function]]. Functions in the GeoDMS are categorized in the following function groups:
 
 -   **[[Arithmetic|Arithmetic functions]]**: basic [mathematical functions](https://en.wikipedia.org/wiki/Mathematics), like [[add]], [[divide|div]] or
 [[sqrt]]

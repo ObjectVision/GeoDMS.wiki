@@ -18,7 +18,7 @@ The third [[argument]] is the resulting point [[values unit]].
 
 ## description
 
-The default order of column, row can be overruled in the [[config.ini]] with the rule:
+The default order of column, row can be overruled in the config.ini with the rule:
 
 *ConfigPointColRow=1*
 

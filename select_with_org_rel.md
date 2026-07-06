@@ -69,3 +69,4 @@ unit<uint32> ZHCities := select_with_org_rel(City/RegionCode == 200)
 ## see also
 - [[select]]
 - [[select_data]]
+- [[select_orgrel]] - the deprecated former name of this function

@@ -23,4 +23,4 @@ How that works is described on the following pages:
 
 -   [[Downloading and installing MONDAINE Vesta|Vesta download Mondaine]]
 -   [[Using MONDAINE Vesta]]
--   [[Converting MONDAINE Vesta output into ESDL and uploading it to the MONDAINE hub|Converting MONDAINE Vesta output into ESDL]]
+-   [[Converting MONDAINE Vesta output into ESDL]]

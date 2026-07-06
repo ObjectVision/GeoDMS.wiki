@@ -4,7 +4,7 @@ By default, the order and interpretation of the two-point coordinates in the Geo
 
 ## setting
 
-Later on, when the GeoDMS was used more and more for projects using also (and mainly) [[vector data]], a setting was introduced in the [[config.ini]] to set the coordinate order to (X, Y) to overrule the default (Y, X) order.
+Later on, when the GeoDMS was used more and more for projects using also (and mainly) [[vector data]], a setting was introduced in the config.ini to set the coordinate order to (X, Y) to overrule the default (Y, X) order.
 
 **YX**: For projects with mainly [[grid data]], we did advise to keep the default orientation Y, X. No settings have to be added to the config.ini, or the following setting can be added:
 

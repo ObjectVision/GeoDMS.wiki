@@ -1,4 +1,4 @@
-*[[Recent Developments]]: WMS Support*
+*WMS Support*
 
 The GeoDMS supports [web mapping services (WMS)](https://nl.wikipedia.org/wiki/Web_Map_Service) as an alternative [[background layer]].
 

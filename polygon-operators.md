@@ -58,7 +58,7 @@ To be developed operators:
 
 #### Operators based on the [[boost geometry]] library (float64/dpoint coordinates; largely superseded by `geos_` variants):
 - [[bg_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
-- bg_buffer_single_polygon - *creates a buffer polygon for each single polygon; see [[bg_buffer_multi_polygon]]*
+- [[bg_buffer_single_polygon]] - *creates a buffer polygon for each single polygon; see [[bg_buffer_multi_polygon]]*
 - [[bg_difference]] - *element-wise difference of two polygon arrays*
 - [[bg_intersect]] - *element-wise intersection of two polygon arrays*
 - [[bg_outer_multi_polygon]] - *selects only the outer ring of each multi polygon (removes holes)*
