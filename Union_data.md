@@ -36,7 +36,7 @@ O(n₁ + n₂ + ... + nₖ) where nᵢ = number of elements in data item i. Sing
 ```
 unit<uint32> HollandCity := union_unit(NHCity, ZHCity)
 {
-   attribute<string> name := union_data(., NHCity/name, ZH/City/name);
+   attribute<string> name := union_data(., NHCity/name, ZHCity/name);
 }
 ```
 

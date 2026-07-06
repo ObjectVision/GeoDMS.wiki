@@ -18,7 +18,7 @@ container ExampleProject
        // BAG is the registration of buildings and addresses in the Netherlands
        container BAG
        {
-           unit<uint32> vbo: StorageName = "%SourceDataDir/BagSnapshot/20190101/vbo.fss"
+           unit<uint32> vbo: StorageName = "%SourceDataDir%/BagSnapshot/20190101/vbo.fss"
            {
                attribute<string>   identificatie;
                attribute<units/m2> oppervlakte;
@@ -52,6 +52,6 @@ Each item is configured with one of the first four keywords, a name and optional
 
 ## comments
 
-Two forward slashes(//) in a row indicates that the following text is interpreted as comments (like the line : _BAG is the registration of buildings and addresses in the Netherlands in the example_).
+Two forward slashes (//) in a row indicate that the following text is interpreted as comments (like the line : _BAG is the registration of buildings and addresses in the Netherlands in the example_).
 
 To comment blocks with multiple lines, use /\* to start and \*/ to finish a comment block.

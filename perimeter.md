@@ -1,4 +1,4 @@
-perimeter_weighed(rasterData: DomainPoint -> DomainInt)
+perimeter(rasterData: DomainPoint -> DomainInt)
 
 results in 
 

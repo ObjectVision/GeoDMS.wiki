@@ -11,11 +11,11 @@ pow(*base*, *exp*) or *base*^*exp* results in the element-by-element [**exponent
 
 ## description
 
-The power operator can not (yet) be used associative, [[expressions|expression]] as: a^b^c are not allowed, use (a^b)^c instead.
+The power operator can not (yet) be used associatively, [[expressions|expression]] such as a^b^c are not allowed, use (a^b)^c instead.
 
 ## applies to
 
-Data items with float32 or float 64 [[value type]]
+Data items with float32 or float64 [[value type]]
 
 ## conditions
 

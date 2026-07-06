@@ -6,14 +6,14 @@
 
 ## definition
 
-RD2LatLongEd50(*geometry*, *value type*) converts the [[geometry]] [[argument]], expressed in the [Dutch RD coordinate system](http://nl.wikipedia.org/wiki/RijksdriehoekscoB6rdinaten) towards the [Ed50 projection](https://en.wikipedia.org/wiki/ED50) of the
+RD2LatLongEd50(*geometry*, *value type*) converts the [[geometry]] [[argument]], expressed in the [Dutch RD coordinate system](https://nl.wikipedia.org/wiki/Rijksdriehoeksco%C3%B6rdinaten) towards the [Ed50 projection](https://en.wikipedia.org/wiki/ED50) of the
 [LatLong coordinate system](https://en.wikipedia.org/wiki/Geographic_coordinate_system).
 
 The second optional argument is the *[[value type]]* of the resulting [[data item]].
 
 ## applies to
 
-data item *geometry* and with Point value type
+data item *geometry* with Point value type
 
 ## since version
 

@@ -6,11 +6,11 @@ This script presents examples on how to determine the polygons of a polygon [[da
 
 <BR>An example is to determine the municipalities at the border of the Netherlands:
 
-[[images/config_example_border_polygons.png]]
+![](images/config_example_border_polygons.png)
 
 ## three approaches
 
-To achieve this goal, the configuration example below presents three approaches. All approaches use a municpality base layer (of 2022) of the Netherlands. From this base map a layer of the Netherlands is made with the [[Union_polygon (dissolve)]] function.
+To achieve this goal, the configuration example below presents three approaches. All approaches use a municipality base layer (of 2022) of the Netherlands. From this base map a layer of the Netherlands is made with the [[Union_polygon (dissolve)]] function.
 
 
 1. The _inflate_approach_ starts with the layer for the Netherlands and a large square around this layer to make a layer of the area around the Netherlands (_outside_nl_). 
@@ -20,7 +20,7 @@ With the [[overlay_polygon]] function the intersections are calculated between t
 3. The _outer_points_approach_ uses the [[sequence2points]] function to generate the point set of the municipalities and of the Netherlands. If at least one of the points of a municipality also occurs in the point set of the Netherlands, the municipality is presented as municipality at the border (_gemeente_border_).
 
 
-Advise: use integer points for these approaches, as most geometric functions require integer coordinates. 
+Advice: use integer points for these approaches, as most geometric functions require integer coordinates. 
  
 The first approach is time/memory consuming, the third approach is the fastest. 
 

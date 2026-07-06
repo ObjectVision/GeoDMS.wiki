@@ -6,10 +6,10 @@ In the GeoDMS this means that each attribute belongs to such a table, the so-cal
 ## syntax
 
 - Start with the keyword: **attribute**
-- Configure between the less than (\<) and greater than (>) characters it's [[values unit]].
-- Next configure the [[name|tree item name]] of the parameter.
-- Configure between normal brackets it's domain unit.
-- For attributes often configured [[expressions|expression]] are configured but also other [[properties|property]] can be configured.
+- Configure between the less than (\<) and greater than (>) characters its [[values unit]].
+- Next configure the [[name|tree item name]] of the attribute.
+- Configure between normal brackets its domain unit.
+- For attributes often [[expressions|expression]] are configured, but also other [[properties|property]] can be configured.
 - To finalize the definition of an item, configure a [semicolon (;)](https://en.wikipedia.org/wiki/Semicolon) character.
 
 ## example
@@ -22,4 +22,4 @@ The example configures an attribute called building. The values are expressed in
 
 The domain unit for this attribute is grid_500m, defining a grid with cells of 500 * 500 meter.
 
-The attribute results are calculated with an expression, buildings is defined as the sum of residential and utility.
+The attribute results are calculated with an expression, building is defined as the sum of residential and utility.

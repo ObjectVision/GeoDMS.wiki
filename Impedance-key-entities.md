@@ -2,7 +2,7 @@ Key entities of the [[arguments|argument]] and results of the Impedance function
 
 Node: a set of abstract locations, connected by links. In [graph theory](https://en.wikipedia.org/wiki/Graph_theory) a node is often called a [vertex](https://en.wikipedia.org/wiki/Vertex_(graph_theory)).
 
-Link: a set of connections between nodes identified by two mappings, *f*<sub>1</sub> : Link → Node, and *f*<sub>2</sub> : Link → Node indicating the start and end node for each link.In [graph theory](https://en.wikipedia.org/wiki/Graph_theory) a link is often called an [edge](https://en.wikipedia.org/wiki/Glossary_of_graph_theory_terms#edge)
+Link: a set of connections between nodes identified by two mappings, *f*<sub>1</sub> : Link → Node, and *f*<sub>2</sub> : Link → Node indicating the start and end node for each link. In [graph theory](https://en.wikipedia.org/wiki/Graph_theory) a link is often called an [edge](https://en.wikipedia.org/wiki/Glossary_of_graph_theory_terms#edge).
 
 OrgZone: a set of origins
 

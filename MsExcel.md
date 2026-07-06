@@ -19,4 +19,4 @@ Data can be read from a named range of a Sheet in an Ms Excel file. See the MsEx
 
 The configuration of the DRIVER in the StorageName property and [[StorageType]] = "ODBC" is needed for the GeoDMS to recognise the file as an MsExcel ODBC source.
 
-The configured [[attribute]] read the columns from the named range.
+The configured [[attributes|attribute]] read the columns from the named range.

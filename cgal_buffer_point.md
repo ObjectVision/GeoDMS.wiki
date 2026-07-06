@@ -10,7 +10,7 @@ cgal_buffer_point(*point_data_item*, *size*, *nr_angles*) results in a [polygon]
 
 The *size* argument indicates the buffer circle size (radius) in the units of the [coordinate system](Coordinate-system).
 
-The *nr_angles* argument indicates how many angles are used to make the buffer circles. More angles results in smoother circles but also in more data.
+The *nr_angles* argument indicates how many angles are used to make the buffer circles. More angles result in smoother circles but also in more data.
 
 The *cgal_* prefix of the function name indicates that the implementation of the operator uses [CGAL](cgal), which provides exact predicates and exact constructions for maximum numerical precision.
 

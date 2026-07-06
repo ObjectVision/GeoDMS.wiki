@@ -6,11 +6,11 @@
 
 ## definition
 
-gt_or_rhs_null(*a*, *b*) results in a boolean [[data item]] indicating if the values of data item *a* are **greater than** the corresponding values of data item *b* or if the **values of data item *a* are [[null]]**.
+gt_or_rhs_null(*a*, *b*) results in a boolean [[data item]] indicating if the values of data item *a* are **greater than** the corresponding values of data item *b* or if the **values of data item *b* are [[null]]**.
 
 ## description
 
-The comparison with missing values in data item a results in the value True (except for null values in data item b).
+The comparison with missing values in data item *b* results in the value True (except for null values in data item *a*).
 
 ## applies to
 
@@ -43,7 +43,7 @@ attribute<bool> AgtB(CDomain) := gt_or_rhs_null(A, B);
 | null | 100  | **False** |
 | 100  | null | **True**  |
 
-<em>CDomain, nr of rows = 10</em>
+*CDomain, nr of rows = 10*
 
 ## see also
 

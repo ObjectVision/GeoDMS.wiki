@@ -8,9 +8,9 @@
 
 boundcenter(*unit*) results in **the mean value** for the *unit* [[argument]].
 
-If a range is configured for a *[[unit]]*, the boundcenter function results in the minimum value of this range.
+If a range is configured for a *[[unit]]*, the boundcenter function results in the center value of this range.
 
-If not, the boundcenter results in the default minimum value for the [[value type]] of the *unit*.
+If not, the boundcenter results in the center of the default range for the [[value type]] of the *unit*.
 
 ## applies to
 
@@ -23,7 +23,7 @@ unit<float32> unit_defined             := range(float32, 2.0, 7.5);
 unit<float32> boundcenter_unit_defined := boundcenter(unit_defined);
 ```
 
-*result boundcenter_unit_defined = 2.0*
+*result boundcenter_unit_defined = 4.75*
 
 ## see also
 

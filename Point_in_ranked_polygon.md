@@ -1,5 +1,6 @@
 *[[Geometric functions]] point_in_ranked_polygon*
-[[images/point_in_all_ranked_polygon_function.png]]
+
+![](images/point_in_all_ranked_polygon_function.png)
 
 ## syntax
 
@@ -56,7 +57,7 @@ attribute<city> city_rel (ADomain) := point_in_ranked_polygon(Adomain/point, cit
 | {23:{402174, 113703},{4| 4         |
 | {30:{401531, 114646},{4| 6         |
 | {13:{402757, 114546},{4| 5         |
-| {54:(405282, 113562},{4| 3         |
+| {54:{405282, 113562},{4| 3         |
 
 *domain City, nr of rows = 7*
 

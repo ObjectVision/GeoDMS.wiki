@@ -10,7 +10,7 @@ first_node(*arc_polygon_dataitem*) results in a [[point]] [[data item]] with the
 
 ## description
 
-Use the [[arc2segm]] function to split an [[arc]] in [[segments|segment]].
+Use the [[arc2segm]] function to split an [[arc]] into [[segments|segment]].
 
 ## applies to
 

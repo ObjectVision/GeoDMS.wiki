@@ -4,8 +4,6 @@ Composite functions are functions generating one or more subitems (e.g. [[select
 
 ## caching
 
-The direct results (generated [[subitems|subitem]]) are [[session-specific]].
+The direct results (generated [[subitems|subitem]]) are calculated when needed and kept for reuse within a session.
 
-Indirect results, calculated with expressions that are not only direct references to such subitems can be stored persistently.
-
-In this way they differ from the session-specific functions.
+To keep stable intermediate results available across sessions, write them explicitly to a configured storage, see [[Strategic decoupling]].

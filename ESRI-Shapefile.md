@@ -5,7 +5,7 @@ The ESRI Shapefile format always consists of (at least) three accompanying files
 - .shx: containing a spatial index.
 - .dbf: containing tabular information describing the shapes. If a logical entity (like countries) consists of multiple shapes, the relation between the shapes and the logical entity is usually stored in this .dbf file.
 
-Optionally a .prj file is als available, containing the [projection](https://en.wikipedia.org/wiki/Map_projection) information.
+Optionally a .prj file is also available, containing the [projection](https://en.wikipedia.org/wiki/Map_projection) information.
 This file is at the moment not (yet) used by the GeoDMS (projection information is configured explicitly in the GeoDMS).
 
 The GeoDMS supports at the moment (multi)[[point]], [[arc]] and [[polygon]] types ([Shape types](https://en.wikipedia.org/wiki/Shapefile): 1,3, 5 and 8).
@@ -14,7 +14,7 @@ The GeoDMS supports at the moment (multi)[[point]], [[arc]] and [[polygon]] type
 
 The GeoDMS supports two ways of reading ESRI Shapefiles:
 
-- gdal.vect: for most shape files, we advice to use [[gdal.vect]] (see next subparagraph) to read csv files as it:
+- gdal.vect: for most shape files, we advise to use [[gdal.vect]] (see next subparagraph) to read these files as it:
     - is faster
     - is more generic 
     - is shorter to configure
@@ -106,7 +106,7 @@ The difference between the configuration of points, arcs and polygons is the con
 
 The GeoDMS supports two ways of writing ESRI Shapefiles:
 
-- gdalwrite.vect: for most shape files, we advice to use [[gdalwrite.vect]] (see next subparagraph) to write csv files as it:
+- gdalwrite.vect: for most shape files, we advise to use [[gdalwrite.vect]] (see next subparagraph) to write these files as it:
     - is faster
     - is more generic 
     - is shorter to configure
@@ -116,11 +116,11 @@ The GeoDMS supports two ways of writing ESRI Shapefiles:
 ### gdalwrite.vect
 
 #### examples
-<details><summary>how to configure writing point, polygon and arc data with gdal.vect:</summary>
+<details><summary>how to configure writing point, polygon and arc data with gdalwrite.vect:</summary>
 
 ```
 unit<uint32> location := SourceData/location
-,  StorageName = "%LocalalDataProjDir%/export/points.shp"
+,  StorageName = "%LocalDataProjDir%/export/points.shp"
 ,  StorageType = "gdalwrite.vect"
 {
    attribute<point_rd> geometry := SourceData/location/geometry;
@@ -128,7 +128,7 @@ unit<uint32> location := SourceData/location
 }
 
 unit<uint32> region := SourceData/region
-:  StorageName = "%projDir%/vectordata/region.shp"
+,  StorageName = "%projDir%/vectordata/region.shp"
 ,  StorageType = "gdalwrite.vect"
 {
    attribute<point_rd> geometry (polygon) := SourceData/region/geometry;
@@ -146,9 +146,9 @@ unit<uint32> road
 
 The [[feature attribute]] is written to the .shp file (in the examples _geometry_).
 
-All other attributes (with supported .[[dbf]] [[value types|value type]]) are written to a filename with the same name and a .dbf extension. This applies to both the direct as the indirect [[subitems|Subitem]]. If multiple subitems with a PoinGroup [[value type]] occur, an error is generated. Set the [[DisableStorage]] [[property]] to True for the attributes you do not want to be written to the.dbf file.
+All other attributes (with supported .[[dbf]] [[value types|value type]]) are written to a filename with the same name and a .dbf extension. This applies to both the direct and the indirect [[subitems|Subitem]]. If multiple subitems with a PointGroup [[value type]] occur, an error is generated. Set the [[DisableStorage]] [[property]] to True for the attributes you do not want to be written to the.dbf file.
 
-A index file is also written together with the .shp file, with the same name but with the .shx extension.
+An index file is also written together with the .shp file, with the same name but with the .shx extension.
 
 The difference between the configuration of points, arcs and polygons is the configured [[composition type|composition]].
 </details>
@@ -168,7 +168,7 @@ container with_index
    attribute<string> GDAL_LayerCreationOptions (optionSet) : ["SPATIAL_INDEX=YES"];
 
    unit<uint32> location := SourceData/location
-   ,  StorageName = "%LocalalDataProjDir%/export/points.shp"
+   ,  StorageName = "%LocalDataProjDir%/export/points.shp"
    ,  StorageType = "gdalwrite.vect"
    {
       attribute<point_rd> geometry := SourceData/location/geometry;
@@ -177,7 +177,7 @@ container with_index
 }
 ``` 
 
-This example shows how to export an ESRI Shapefile with a spatial index file (.qix) extensie.
+This example shows how to export an ESRI Shapefile with a spatial index file (.qix extension).
 </details> 
 
 ### shapefile/dbf StorageManager
@@ -187,12 +187,12 @@ Shapefiles can also still be written with the GeoDMS specific shapefile/dbf Stor
 #### examples 
 <details><summary>how to configure writing point, polygon and arc data with shapefile/dbf StorageManager:</summary>
 
-The example shows how to export an ESRI Shapefile with a spatial index file (.qix) extensie. Furthermore the resulting .dbf file is resized to an optimal size, this we advice especially for all ESRI Shapefiles to keep the size of the .dbf file limited. 
+The example shows how to export an ESRI Shapefile with a spatial index file (.qix extension). Furthermore the resulting .dbf file is resized to an optimal size, this we advise especially for all ESRI Shapefiles to keep the size of the .dbf file limited. 
 
 ```
 container export
 {
-   unit<uint32&gt optionSet := range(uint32, 0, 2);
+   unit<uint32> optionSet := range(uint32, 0, 2);
    attribute<string> GDAL_LayerCreationOptions (optionSet) : ["SPATIAL_INDEX=YES","RESIZE=YES"];
 
    unit<uint32> location := SourceData/location, StorageName = "%projDir%/data/location.dbf"

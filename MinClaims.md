@@ -2,7 +2,7 @@
 
 ## definition
 
-MinClaims is the eigth [[argument]] of the discrete_alloc function.
+MinClaims is the eighth [[argument]] of the discrete_alloc function.
 
 This argument needs to refer to a [[container]] with as [[subitems|subitem]] [[attributes|attribute]] for each land use type.
 
@@ -12,7 +12,7 @@ The [[values unit]] for these attributes is the number of land units. The [[doma
 
 ## applies to
 
-The values unit of the each MinClaim attribute with [[value type]]: uint32
+The values unit of each MinClaims attribute with [[value type]]: uint32
 
 ## conditions
 
@@ -30,7 +30,7 @@ container claim_source
 {
    unit<float32>      Meter      := BaseUnit('m', float32);
    unit<float32>      Ha         := 10000.0 * Meter * Meter;
-   parameter<float32> nrHaPerCel := 1[claim_sources/Ha];
+   parameter<float32> nrHaPerCel := 1[claim_source/Ha];
    
    container p1
    {
@@ -39,7 +39,7 @@ container claim_source
    }
    container p2
    {
-       attribute<Ha> Working_min (regionMaps/p2): [6,2];
+       attribute<Ha> Working_min (region/p2): [6,2];
    }
  }
  container claims_min: Using = "claim_source"

@@ -1,8 +1,7 @@
 # intro
 
 Model description of proposed
-[<https://forestwiki.jrc.ec.europa.eu/efdm/index.php/Main_Page>
-EFDM](https://forestwiki.jrc.ec.europa.eu/efdm/index.php/Main_Page_EFDM "wikilink")
+[EFDM](https://forestwiki.jrc.ec.europa.eu/efdm/index.php/Main_Page)
 extensions.
 
 Included are:
@@ -13,7 +12,7 @@ Included are:
 
 Not included are:
 
--   Allowing for non-even forests. We remain the assumption that forests
+-   Allowing for non-even forests. We retain the assumption that forests
     belong to a specific age-group and don't have a mixed state.
     However, it might be possible within the proposed framework to model
     non-even age groups as specific age categories that participate in
@@ -45,15 +44,11 @@ The following indices can be country specific:
 
 A symbol $$\sideset{_t^f}{_a^b}X$$ indicates a set of tables or
 matrices
-[<http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each>
-for
-each](http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each_for_each)
+[for each](http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each)
 *f* with *a* indicating the set of rows and *b* indicating the set of
 columns or values indicating a (probabilistic) mapping from the set of
 *a*'s to the set of *b*'s, defined in a script that is instantiated
-[<http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each>
-for
-each](http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each_for_each)
+[for each](http://www.objectvision.nl/geodms/operators-a-functions/metascript/for_each)
 *t*. Although Region *r* is mostly used as upper-left index, in the
 implementation it might become part of the lower-right indices, thus
 part of the rowset definitions.
@@ -73,9 +68,8 @@ Input:
 -   National Demand for Commodities covectors: $$\sideset{_t}{^c}D$$ in
     \[q\]
 
-For each *a* and *t* use [Iterative proportional
-fitting](Iterative_proportional_fitting "wikilink") or [Continuous
-Allocation](Continuous_Allocation) to find balancing factors
+For each *a* and *t* use [[Iterative proportional fitting]] or Continuous
+Allocation to find balancing factors
   $$\sideset{_t^{s}}{^{a}}\lambda$$ such that:
 
 $$ \forall c: \sum \limits_{rasvg} \sideset{^{rs}}{_{vg}^{ca}}H \cdot \sideset{_t^{rs}}{_vg^a} B  \cdot \sideset{_t^{rs}}{_vg}X =  \sideset{_t}{^c}D $$
@@ -125,8 +119,8 @@ the matrix notation is used here.
 It is a precondition that
 $$\forall r, s, v, g: \sum\limits_{i} R_i^r \cdot \sideset{_0}{_i^{svg}}Y = \sideset{_0^{rs}}{_vg}X$$
 
-For each t, r, s, v, and g use [Discrete
-Allocation](Discrete_Allocation "wikilink") to disaggregate the
+For each t, r, s, v, and g use Discrete
+Allocation to disaggregate the
 regional amount of activities resulting in an Activity incidence map
 
 $$\sideset{_t}{_i^{a}}M$$ 
@@ -139,7 +133,7 @@ subject to
 $$\forall a: \sum\limits_{i} R_i^r \cdot \sideset{_t}{_i^{svg}}Y \cdot \sideset{_t}{_i^{a}}M = \sideset{_t^{rs}}{_vg^a}B \cdot \sideset{_t^{rs}}{_vg}X$$
 
 Then apply the state transitions and allocated activities to calculate a
-probability distrbution for the state of each cell in the next time step
+probability distribution for the state of each cell in the next time step
 and draw a sample from that:
 
 $$E\left\[ \sideset{_{t+1}}{_i^{swh}}Y \right\] $$
@@ -211,9 +205,9 @@ activity choice based on the probabilities
 $$P_i(a) := {\exp(\sideset{^a}{_i}S + \lambda_a) \over { \sum\limits_b \exp {\sideset{^b}{_i}S + \lambda_b} }}$$
 by adding to the augmented suitability a random term with exponential
 distribution where the *β* parameter indicates the scale of suitability
-increments, usally 1. The odds ratio of the probability of one option to
+increments, usually 1. The odds ratio of the probability of one option to
 another then becomes equal to the exponent of the augmented suitability
-difference where augmentation here includes the regional schadow prices
+difference where augmentation here includes the regional shadow prices
 as well as raster price,
 $$p_i := \ln \sum\limits_b \exp \left\[\sideset{^b}{_i}S + \lambda_a\right\]$$.
 A random term with exponential distribution can be drawn for each

@@ -46,5 +46,5 @@ attribute<dpoint> province_geometry (province) := cgal_union_polygon(district/ge
 * [cgal_split_union_polygon](cgal_split_union_polygon)
 * [geos_union_polygon](geos_union_polygon)
 * [bp_union_polygon](bp_union_polygon)
-* [Dissolve (merge geometries)](Dissolve-(merge-geometries))
+* [[Dissolve (merge geometries)]]
 

@@ -1,4 +1,4 @@
-The GeoDMS calculates and visualises data. Therefore [[tree items|tree item]] can to be configured, referring to source data or calculation results. These items are called **data items**.
+The GeoDMS calculates and visualises data. Therefore [[tree items|tree item]] can be configured, referring to source data or calculation results. These items are called **data items**.
 
 From a technical perspective a data item is a reference to a [memory array](https://en.wikipedia.org/wiki/Array_data_structure).
 

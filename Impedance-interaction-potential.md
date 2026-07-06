@@ -14,7 +14,7 @@ attribute<float32> t_ij := impedance >= 1e+38f
   : impedance^-distDecay;
 ```
 
-Note that tij \>=max_dist only for od-pairs without available route, which only appears in results when no filtering option was used. If
+Note that tij >= max_dist only for od-pairs without available route, which only appears in results when no filtering option was used. If
 filtering was used and it is known that distDecay is non-zero, the above can be simplified to 
 
 ```

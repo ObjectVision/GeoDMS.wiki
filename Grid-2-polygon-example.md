@@ -2,7 +2,7 @@
 
 Calculating with [[grid data]] is usually much faster than with [[vector data]].
 
-If you need to transform zonal data for a small or medium raster to [[polygon|polygon]] vector data anyway, see the following example.
+If you need to transform zonal data for a small or medium raster to [[polygon]] vector data anyway, see the following example.
 
 For larger rasters, and if you need to simplify a covering layer of polygon, while maintaining topologic relations and connectedness, which might be lost if you would call [[bg_simplify_multi_polygon]] directly, see also: https://geodms.nl/docs/poly-to-grid-to-(simplified)-polygon.html
 
@@ -38,9 +38,9 @@ unit<uint32> polydomain := select_with_org_rel(IsDefined(griddomain/GridData))
 }
 ```
 
-```
-With yx-coord the point-defintion is:
+With yx-coord the point-definition is:
 
+```
 attribute<rdc>    point    := union_data(.
    , point_rdc
    , point_rdc + point(0[meter] , gridsize, rdc)
@@ -51,8 +51,8 @@ attribute<rdc>    point    := union_data(.
 ```
 ## explanation
 
-This example results in a set of square polygons for each grid cell with non missing data in the GridData [[attribute]]. The selection with the isDefined
-functions results in a uint32 [[domain unit]] with entries for each defined cell. In this subset also other criteria can be used to make selections of the relevant set of grid cells.
+This example results in a set of square polygons for each grid cell with non-missing data in the GridData [[attribute]]. The selection with the IsDefined
+function results in a uint32 [[domain unit]] with entries for each defined cell. In this subset also other criteria can be used to make selections of the relevant set of grid cells.
 
 The configured pointset domain unit has 5 times the number of entries of the subset domain unit. This pointset domain is used to define for each polygon the topleft, bottomleft, bottomright, topright and again topleft coordinate. With the [[points2sequence]] function these points are converted to polygons.
 

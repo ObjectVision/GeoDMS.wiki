@@ -4,7 +4,7 @@ To enable Vesta to be used in the Mondaine Suite. Part of the larger
 MONDAINE project, wherein we use ESDL as the language to make different
 energy models talk to each other.
 
-The required interfaces/ coupling, required for the MONDAINE use cases
+The interfaces/coupling required for the MONDAINE use cases
 are:
 
 -   Read [[Vesta]] input from ESDL, more specifically:
@@ -14,7 +14,7 @@ are:
 
 ## working with Vesta in the MONDAINE Suite
 
-Within the MONDAINE project we have edited the Vesta model to used
+Within the MONDAINE project we have edited the Vesta model to be used
 within the MONDAINE suite. This means that it can be used for several
 use cases and has output that can be converted into the ESDL-language
 and then be used in other energy transition models.
@@ -22,5 +22,5 @@ and then be used in other energy transition models.
 How that works is described on the following pages:
 
 -   [[Downloading and installing MONDAINE Vesta|Vesta download Mondaine]]
--   [[Using MONDAINE Vesta|Using MONDAINE Vesta]]
+-   [[Using MONDAINE Vesta]]
 -   [[Converting MONDAINE Vesta output into ESDL and uploading it to the MONDAINE hub|Converting MONDAINE Vesta output into ESDL]]

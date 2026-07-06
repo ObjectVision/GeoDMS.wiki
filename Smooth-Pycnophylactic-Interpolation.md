@@ -12,7 +12,7 @@ $$\forall r: \sum\limits_{i} z_i \cdot q_i^r = Z_r$$
 
 where $D_x$ and $D_y$ are the linear operations that result in the partial discrete difference in the $x$ and $y$ directions respectively, i.e.: 
 
-$${\(D_x z\)}_{x,y} = z_{x,y} - z_{x-1,y}$$
+$${(D_x z)}_{x,y} = z_{x,y} - z_{x-1,y}$$
 
 and $q_i^r$ is the incidence matrix with the amount of raster cell $i$ in region $r$, i.e.
 
@@ -28,7 +28,7 @@ $$(\textbf{D}z) := z_{i} − z_{i−1}$$
 
 one can derive that 
 
-$$\( ((D z)^T D z) = (z^T D^T D z) = \sum\limits_{i1}^n(z_i - z_{i-1})^2\sum\limits_{i1}^n(z_i^2 + z_{i-1}^2 - 2 z_i z_{i-1}) z_0^2 + \sum\limits_{i1}^n(2 z_i^2 - 2 z_i z_{i-1}) - z_n^2 \)$$
+$$((D z)^T D z) = (z^T D^T D z) = \sum\limits_{i=1}^n(z_i - z_{i-1})^2 = \sum\limits_{i=1}^n(z_i^2 + z_{i-1}^2 - 2 z_i z_{i-1}) = z_0^2 + \sum\limits_{i=1}^n(2 z_i^2 - 2 z_i z_{i-1}) - z_n^2$$
 
 and
 
@@ -36,13 +36,13 @@ $$\frac{\partial f(z)}{\partial z_i} = (z^T D^T D)^T_i + (D^T D z)_i = (D^T D^{T
 
 this convex optimization problem can be reformulated as setting to zero of: 
 
-$$\frac{\partial\[ f(z) + \sum\limits_{r} \lambda_{r} (\sum\limits_{i} z_i \*q_i^r - Z_r)\]}\{\partial z_i}$$
+$$\frac{\partial\left[ f(z) + \sum\limits_{r} \lambda_{r} (\sum\limits_{i} z_i \cdot q_i^r - Z_r)\right]}{\partial z_i}$$
 
-$$= \sum\limits_{i \in \{ x, y \} } 4 z_i - 2 z_{i-1} - 2 z_{i+1} + \sum\limits_{r} \lambda_{r} q_i^r ) \)$$
+$$= \sum\limits_{i \in \{ x, y \} } 4 z_i - 2 z_{i-1} - 2 z_{i+1} + \sum\limits_{r} \lambda_{r} q_i^r$$
 
 subject to
 
-$$\forall r: \sum\limits_{i} z_i \* q_i^r = Z_r$$
+$$\forall r: \sum\limits_{i} z_i \cdot q_i^r = Z_r$$
 
 from which follows that 
 
@@ -50,4 +50,4 @@ $$z_{x,y} = {1 \over 4} (z_{x-1,y} + z_{x+1,y} + z_{x,y-1} + z_{x,y+1} ) - {1 \o
 
 # Links
 
-[Tobblers work, 1979](http://www.geog.ucsb.edu/~kclarke/Geography232/Pycno.pdf)
+[Tobler's work, 1979](http://www.geog.ucsb.edu/~kclarke/Geography232/Pycno.pdf)

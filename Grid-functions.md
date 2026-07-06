@@ -1,4 +1,4 @@
-Grid [[operators and functions]] functions are used to calculate with [[data items|data item]] of [[grid (two-dimensional) domains|Grid Domain]], explicitly using the two-dimensional structure of data in [[grid|grid]], like [[potential]] or [[district]].
+Grid [[functions|operators and functions]] are used to calculate with [[data items|data item]] of [[grid (two-dimensional) domains|Grid Domain]], explicitly using the two-dimensional structure of data in a [[grid]], like [[potential]] or [[district]].
 
 -   [[dist2]] - *the distances in a grid towards a point data item*
 -   [[griddist]] - *impedance in a grid towards the nearest point in a pointset, summing the resistances of the shortest path to the nearest point*

@@ -34,7 +34,7 @@ parameter<bool>   lastIsCap    := last(City/IsCapital);      result = False
 
 attribute<uint32> lastNrInhRegion    (Region):= last(City/NrInhabitants, City/Region_rel);
 attribute<string> lastCityNameRegion (Region):= last(City/CityName,      City/Region_rel);
-attribute<bool>   lastIsCapital      (Region):= last(City/IsCapital,     City/Region_rel);
+attribute<bool>   lastIsCapitalRegion (Region):= last(City/IsCapital,    City/Region_rel);
 ```
 
 | City/NrInhabitants | City/CityName | IsCapital | City/Region_rel |

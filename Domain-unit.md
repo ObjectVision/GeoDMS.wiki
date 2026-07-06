@@ -15,8 +15,8 @@ The GeoDMS supports both [[one-dimensional (table)|one dimensional domain]] and 
 
 ## tiled/segmented Data
 
-A domain unit also defined a tiling or segmentation of the related attribute data. Default segmentation for integral domains is 2^16 rows per segment; default tiling of raster domain sis 256 x 256 rows and columns per tile. Domain units can be defined with different tile of segment sizes and even with irregular tilings that don't fully cover a rectangular bounding box, which can be convenient for highly non rectangular study areas.
-Only domains with unit types of more that 2 bytes (all point types, uint32, int32, uint64 or int64) can define a tiling or segmentation.
+A domain unit also defines a tiling or segmentation of the related attribute data. Default segmentation for integral domains is 2^16 rows per segment; default tiling of raster domains is 256 x 256 rows and columns per tile. Domain units can be defined with different tile or segment sizes and even with irregular tilings that don't fully cover a rectangular bounding box, which can be convenient for highly non rectangular study areas.
+Only domains with unit types of more than 2 bytes (all point types, uint32, int32, uint64 or int64) can define a tiling or segmentation.
 
 ## configuration
 

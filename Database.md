@@ -2,18 +2,18 @@ Spatial [[vector data]] and non spatial data can be read from different database
 
 The [[SqlString]] property can be used to select the relevant data in a relevant sequence from one or multiple tables/views/queries.
 
-in GeoDMS projects data is read from the following databases:
+In GeoDMS projects data is read from the following databases:
 
 -   [[Geopackage]]
 -   [[MsAccess]] / [[MsExcel]] ([[ODBC]])
--   [[PostGis]] 
+-   PostGis
 -   [[FileGeoDatabase]]
 
 ## issues with databases in GeoDMS applications
 
-1. If databases are not file-oriented, the timestamp mechanism of cannot determine if primary data is changed since the last results are calculated. 
+1. If databases are not file-oriented, the timestamp mechanism cannot determine if primary data has changed since the last results were calculated. 
 
-2. Exchanging data with non file-oriented database (e.g. PostgreSQL) between partners in projects is often less easy as with files.
+2. Exchanging data with a non file-oriented database (e.g. PostgreSQL) between partners in projects is often less easy than with files.
 
 3. The GeoDMS offers functions that are usually also available in databases (selections, aggregations, joins).
 

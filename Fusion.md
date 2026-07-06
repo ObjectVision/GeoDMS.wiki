@@ -1,13 +1,6 @@
----
-title: FUSION
-permalink: /FUSION/
----
-
 FUSION is a set of spatially explicit model components to integrate
-[<https://en.wikipedia.org/wiki/CBM-CFS3>
-CBM](https://en.wikipedia.org/wiki/CBM-CFS3_CBM "wikilink"),
-[<https://ec.europa.eu/jrc/en/publication/global-forest-trade-model-gftm>
-GFTM](https://ec.europa.eu/jrc/en/publication/global-forest-trade-model-gftm_GFTM "wikilink"),
+[CBM](https://en.wikipedia.org/wiki/CBM-CFS3),
+[GFTM](https://ec.europa.eu/jrc/en/publication/global-forest-trade-model-gftm),
 (projected) Land Use, and a harvest cost calculations for the purpose of
 integrated modelling to assess forestry biomass feedstock availability.
 This page describes the components of Fusion as mappings of input
@@ -17,8 +10,8 @@ Fusion is implemented in the [[GeoDMS|GeoDMS GUI]].
 
 # indices
 
--   _1A: StatusA ? {'Ar', 'For', 'Un'}
--   _1B: StatusB ? {CC: Clear Cutting allowed aka FAWS (IUCN_CAT =
+-   _1A: StatusA ∈ {'Ar', 'For', 'Un'}
+-   _1B: StatusB ∈ {CC: Clear Cutting allowed aka FAWS (IUCN_CAT =
     Other), Th: Only Thinning allowed aka FAWSp(IUCN_CAT = 2 or 4), Un:
     Unavailable aka FnAWS(IUCN_CAT =0 or 1)}
 -   _2: Forest Type, aka FT
@@ -33,7 +26,7 @@ Fusion is implemented in the [[GeoDMS|GeoDMS GUI]].
 <!-- -->
 
 -   DT: Disturbance Type
--   HWP: Harvested Wood Products ? { IRW: Industrial Round-Wood, FW:
+-   HWP: Harvested Wood Products ∈ { IRW: Industrial Round-Wood, FW:
     Fuel Wood }
 
 <!-- -->
@@ -156,7 +149,7 @@ Steps:
 Alternatively, one could allocate an area fraction
 *x*<sub>*r**o**w**B*</sub> to each INVENTORY row, based on a descending
 function of Harvest costs, for example, proportional to
-exp (-*ß*·*R*<sub>*r**o**w**B*</sub>), such that the
+exp (-*β*·*R*<sub>*r**o**w**B*</sub>), such that the
 $\\sum\\limits_{rowB \\in \\_7} x_{rowB} \\cdot Y_{rowB} = D(t)_{\\_7}$
 
 These steps are taken for IRW.
@@ -175,7 +168,7 @@ rowB -> (Area, _7) produced by CBM(t) using INV(t-1), disturbances(t)
 
 -   divide IRW demand over the different disturbance types, proportional
     to maximum potential yield.
--   for SI: MS prob maps should only be used of MT=1 => combine MS and
+-   for SI: MS prob maps should only be used if MT=1 => combine MS and
     MT in selecting a probability map.
 -   allocate disturbances per year and report only active disturbances
 -   allow fractional disturbances (area intensity), keep a record of

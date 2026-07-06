@@ -11,8 +11,6 @@ leerlingenadministratie van een gemeente bekend is naar welke scholen
 deze leerlingen feitelijk gaan, kunnen ook de (loop)routes naar de
 feitelijk gekozen scholen in beeld gebracht worden.
 
-[<File:Routes.png>](File:Routes.png "wikilink")
-
 *figuur 1, looproutes van woningen naar scholen*
 
 In het voorbeeld zijn de wegsegmenten ingekleurd en met een bepaalde
@@ -23,7 +21,7 @@ wordt.
 Analyses van looproutes zijn van belang voor bijvoorbeeld:
 
 -   het prioriteren van verkeersveiligheidsmaatregelen. Voor scholieren
-    kan zo een goed beeld gegeven van de belangrijkste wegsegmenten.
+    kan zo een goed beeld gegeven worden van de belangrijkste wegsegmenten.
     Deze informatie, zeker ook in relatie met meldingen van de politie
     over ongevallen, kan een belangrijke bron zijn voor het prioriteren
     van maatregelen om de verkeersveiligheid te bevorderen.

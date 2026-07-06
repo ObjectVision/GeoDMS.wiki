@@ -6,7 +6,7 @@
 
 ## definition
 
-ClassifyEqualInterval(*a*, *domain unit*) results in a [[data item]] with **class breaks, based on a equal interval distribution of classes**. The resulting [[values unit]] is the values unit of data item *a*, the resulting domain unit is the*domain unit* [[argument]].
+ClassifyEqualInterval(*a*, *domain unit*) results in a [[data item]] with **class breaks, based on an equal interval distribution of classes**. The resulting [[values unit]] is the values unit of data item *a*, the resulting domain unit is the *domain unit* [[argument]].
 
 - *a*: numeric data item to be classified
 - *domain unit*: determining the number of class breaks.
@@ -15,7 +15,7 @@ ClassifyEqualInterval(*a*, *domain unit*) results in a [[data item]] with **clas
 
 An equal distribution of classes means the data item to be classified is split up in classes with, as far as possible, an equal interval size of each class.
 
-The same function can also be applied from the [[GUI|GeoDMS GUI]], by requesting the Palette Editor of a map layer and activate the Classify > Equal Interval classification.
+The same function can also be applied from the [[GUI|GeoDMS GUI]], by requesting the Palette Editor of a map layer and activating the Classify > Equal Interval classification.
 
 The ClassifyEqualInterval results in a set of ClassBreaks that can be used in the [[classify]] function to classify a data item.
 

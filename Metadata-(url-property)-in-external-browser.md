@@ -1,6 +1,6 @@
 *[[Planned Developments]]: Metadata (url property) in external browser*
 
-In current versions of the GeoDMS the documents/url's configured with the url [[property]] are presented in the MetaData Detail Page.
+In current versions of the GeoDMS the documents/URLs configured with the url [[property]] are presented in the MetaData Detail Page.
 
 The Detail Page component used is based on an Internet Explorer component, which for multiple reasons is not future proof.
 

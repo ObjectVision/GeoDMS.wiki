@@ -9,7 +9,7 @@ This model implicitly assumes that values of attributes are quantities or measur
 
 However, aside from such cardinal numbers, numeric values can also be ordinal numbers and nominal numbers, which are usually without specified metric. See also <https://www.mathsisfun.com/numbers/cardinal-ordinal-nominal.html>
 
-Sets of ordinal number and sets of nominal numbers are also considered as units in the GeoDMS, whereas ordinal numbers can be the domain of other data items and a data item of nominal numbers can be used to define a new ordinal set with the [[Unique]] operator.
+Sets of ordinal numbers and sets of nominal numbers are also considered as units in the GeoDMS, whereas ordinal numbers can be the domain of other data items and a data item of nominal numbers can be used to define a new ordinal set with the [[Unique]] operator.
 
 ## Issue
 
@@ -31,17 +31,17 @@ The second data item has an expression resulting in an attribute with as domain 
 
 ## Domain unit metric?
 
-The reason why no error is generated in the second attribute is that for both domain units *EnergyRegion* and *Province*, no [[metric]] is configured. A check on metric  consistency does not result in an error.
+The reason why no error is generated in the second attribute is that for both domain units *EnergyRegion* and *Province*, no [[metric]] is configured. A check on metric consistency does not result in an error.
 
-It is technically possible to configure also metric for domain units, with the [[baseUnit]]. If the unit  *EnergyRegion* and *City* were configured as base units, the second attribute  would result in an error. 
+It is technically possible to configure also metric for domain units, with the [[baseUnit]]. If the units *EnergyRegion* and *City* were configured as base units, the second attribute would result in an error. 
 Although this would solve this issue, configuring a metric for domain units has multiple other issues and is not advised. It comes down to that quantities of specified units should not be confused with nominal or ordinal numbers.
 
-## How to proceceed
+## How to proceed
 
 In the GeoDMS, metric is used for consistency checks on quantities, [cardinal numbers](https://www.mathsisfun.com/numbers/cardinal-ordinal-nominal.html) of units of a metric system. Furthermore, coordinate projections are used to assess the consistency combining locational values.
 
 A relation is a data item with an ordinal values unit, which is or can be the domain of other data items, for which other types of checks are useful. And then there are nominals, which can be used in unique, rlookup and operations that can deal with all (2nd argument of lookup).
 
-To improve checks on ordinals and nominals, we first need to label units as such and work out consequences for operator argument consistency checks and calculation ruel consistency checks.
+To improve checks on ordinals and nominals, we first need to label units as such and work out consequences for operator argument consistency checks and calculation rule consistency checks.
 
 Related issue is the confusion between Population and population density in rasters with cells of equal area.

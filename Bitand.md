@@ -8,7 +8,7 @@
 
 bitand(*a*,*b*) results in the **logical and** of two boolean or integer [[data items|data item]] *a* and *b*. In this bitwise comparison, a true or 1 value is returned if both [[arguments|argument]] have a true or 1 value at the bit position compared and a false or 0 value if not.
 
-The [[values unit]] of the resulting data item is the values  unit of data item *a*.
+The [[values unit]] of the resulting data item is the values unit of data item *a*.
 
 ## description
 

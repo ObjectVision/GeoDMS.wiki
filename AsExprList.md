@@ -7,8 +7,8 @@
 
 ## definition
 
-- AsExprList(*string_dataitem*, *separator*) results in a string [[parameter]] with **all values** of *string_dataitem*, **semicolon delimited** and **single quoted**.
-- AsExprList(*string_dataitem*, *separator*, *relation*) results in a string [[attribute]] with all values of *string_dataitem*, semicolon delimited and single quoted, grouped by the *[[relation]]* [[argument]]. The [[domain unit]] of the resulting attribute is the [[values unit]] of the *relation*.
+- AsExprList(*string_dataitem*) results in a string [[parameter]] with **all values** of *string_dataitem*, **semicolon delimited** and **single quoted**.
+- AsExprList(*string_dataitem*, *relation*) results in a string [[attribute]] with all values of *string_dataitem*, semicolon delimited and single quoted, grouped by the *[[relation]]* [[argument]]. The [[domain unit]] of the resulting attribute is the [[values unit]] of the *relation*.
 
 ## applies to
 
@@ -41,11 +41,11 @@ result = 'Groningen';'Delfzijl';'Winschoten';'Leeuwarden';'Dokkum';'Bolsward';'E
 
 *domain City, nr of rows = 9*
 
-| **CityList**                                    |
-|-------------------------------------------------|
-| **'Groningen**';**'Delfzijl**';**'Winschoten**' |
-| **'Leeuwarden**';**'Dokkum**';**'Bolsward**'    |
-| **'Emmen**';**'Assen**';**'Hoogeveen**'         |
+| **CityList**                                |
+|---------------------------------------------|
+| **'Groningen';'Delfzijl';'Winschoten'**     |
+| **'Leeuwarden';'Dokkum';'Bolsward'**        |
+| **'Emmen';'Assen';'Hoogeveen'**             |
 
 *domain Region nr of rows = 3*
 

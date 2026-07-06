@@ -7,7 +7,7 @@
 
 ## definition
 
-ad 1: collect_by_cond(*selection unit*: S, *condition*: D -> Bool, *values-attribute*: D -> V) results in an attribute S-> V with those values in values-attribute than correspond with the true-values of *condition*. Note that the cardinality of *S* must correspond with the number of true values in *condition*. This is always the case when S is defined as select(condition), or select_with_org_rel(condition).
+ad 1: collect_by_cond(*selection unit*: S, *condition*: D -> Bool, *values-attribute*: D -> V) results in an attribute S -> V with those values in *values-attribute* that correspond with the true values of *condition*. Note that the cardinality of *S* must correspond with the number of true values in *condition*. This is always the case when S is defined as select(condition), or select_with_org_rel(condition).
 
 ad 2: collect_by_cond(*selection unit*: S, *values-attribute*: D -> V) is defined as 1 when S has a calculation rule that resolves to select(condition), or select_with_org_rel(condition). If S has been defined otherwise, an error message will indicate that no operator could be found.
  

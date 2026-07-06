@@ -1,6 +1,6 @@
-[[images/GUI/qt.png]]
+![](images/GUI/qt.png)
 
-The GeoDMS GUI is used to visualise source data, calculation results and model logic. It presents both the model results as well as the steps needed to generate the results.
+The GeoDMS GUI is used to visualise source data, calculation results and model logic. It presents both the model results and the steps needed to generate the results.
 
 The GUI contains a set of viewers for [maps](https://en.wikipedia.org/wiki/Cartography), [tables](https://en.wikipedia.org/wiki/Table_(information)) and
 [graphs](https://en.wikipedia.org/wiki/Line_chart). Classifications and visualisation styles can partly be edited in the
@@ -12,7 +12,7 @@ It also contains viewers for descriptive/meta information and process schemes to
 
 The current GUI (started in 2023) is developed, like the [[GeoDMS Engine]] in C++, using the [Qt](https://doc.qt.io) library.
 
-Earlier versions of the GUI were developed in Delphi. Somes issues related to Delphi (like the flickering views) were difficult to solve, the Qt library offers many interesting functions for improving the current GUI.  
+Earlier versions of the GUI were developed in Delphi. Some issues related to Delphi (like the flickering views) were difficult to solve; the Qt library offers many interesting functions for improving the current GUI.  
 
 The GUI component is an executable called: GeoDmsGuiQt.exe. The component is part of the GeoDMS software to be installed from the [releases](https://github.com/ObjectVision/GeoDMS/releases) section.
 

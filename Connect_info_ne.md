@@ -7,7 +7,7 @@
 ## definition
 
 The connect_info_ne works in a similar way and results in the same [[attributes|attribute]] as the [[connect_info]] function, only based on 
-connections with the [[connect_ne]] in stead of the [[connect]] function.
+connections with the [[connect_ne]] instead of the [[connect]] function.
 
 The connect_info_ne has the same arguments as the [[connect_ne]] function.
 

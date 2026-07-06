@@ -17,7 +17,7 @@ Requested:
 
 We assume that:
 
--   For each zone *r*, the *F* and *G* count all objects, thus:
+-   For each zone *r*, the *G* and *H* count all objects, thus:
     $\\forall r: \\sum\\limits_g G^r_g =  \\sum\\limits_h H^r_h$
 -   *P*<sub>*h*</sub><sup>*i*</sup> is equal for all *i* in the same *r*
     and with the same *g*, thus depends only on *P*(*h*\|*r**g*).

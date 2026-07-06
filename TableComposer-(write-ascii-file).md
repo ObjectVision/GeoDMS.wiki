@@ -1,6 +1,6 @@
 *[[Configuration examples]] TableComposer*
 
-The TableComposer is a scriptblock using the [[Str StorageManager]] and a set of GeoDMS functions to **write** data from a delimited 
+The TableComposer is a scriptblock using the [[Str StorageManager]] and a set of GeoDMS functions to **write** data to a delimited 
 [[ASCII file|ASCII Files]].
 
 The TableComposer is used to write data, use the [[TableChopper|TableChopper (read ascii file)]] to read data from delimited ASCII Files.
@@ -25,7 +25,7 @@ container TableComposer
   parameter<string> newline := '\n';
   parameter<string> header  := FieldList;
   attribute<string> body (context) := = AsList(
-        +'string(context/' + field/name + ')',' + '+quote(fieldseparator)+' +'
+        'string(context/' + field/name + ')', ' + '+quote(fieldseparator)+' + '
      );
  
   parameter<string> result := header + newline + AsList(body, newline)
@@ -61,10 +61,10 @@ container TableComposer
            }
         }
         parameter<string> header 
-           := AsList(Quote(impl/Field/name +(impl/field/metric==*?* : ' [' + impl/Field/metric +']')), ';');
+           := AsList(Quote(impl/Field/name +(impl/field/metric == '' ? '' : ' [' + impl/Field/metric +']')), ';');
 
         parameter<string> body_expr    
-           := AsList('AsExprList(table/' + impl/field/NameInTable + ', id(table))',' + *;* + ');
+           := AsList('AsExprList(table/' + impl/field/NameInTable + ', id(table))',' + '';'' + ');
         attribute<string> body (table) := = body_expr;
         parameter<string> result := header + '\n' + AsList(body+'\n', '')
         , StorageName  = "=filename"
@@ -85,7 +85,7 @@ When the TableComposer is used as a template to write multiple files, these firs
 The field unit has one subitem: the *name* of the field (in this example: *id* and *Dist*). These names are read with the [[ReadArray]] function from the fieldlist string value.
 -   A parameter newline is configured with as [[expression]] : \n. This code indicates a new line character and is used to split the contents of the resulting file over multiple lines.
 -   The *header* parameter refers to the fieldlist parameter.
--   The *body* parameter will contain the actual primary data from the attributes to be exported. The contents of the attributes are concatenated, with the fieldseperator as delimiter (in the example a semicolon is used). 
+-   The *body* parameter will contain the actual primary data from the attributes to be exported. The contents of the attributes are concatenated, with the fieldseparator as delimiter (in the example a semicolon is used). 
 With the [[AsList]] function, the concatenated values are combined to one string per element.
 -   The *result* parameter combines the header, a new line and the body as a string parameter, separated by new lines. The StorageName and the StorageType properties are configured for the *result* parameter.
 

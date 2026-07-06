@@ -1,4 +1,4 @@
-## Unit_metric consistency in calculations
+## Unit metric consistency in calculations
 
 The GeoDMS controls the model logic by checking the [[metric]], [[domain units|domain unit]] and [[values units|values unit]] of each calculation step.
 
@@ -15,7 +15,7 @@ container UnitConsistencies
       unit<float32> NrInhabitantsPerHa := NrInhabitants / NrHa;
    }
    container RegionalInformation
-   :  Using       = "Units",
+   :  Using       = "Units"
    ,  StorageName = "%projDir%/data/regionalinfo.mdb"
    {
       unit<uint32> Country: SqlString = "SELECT * FROM Country ORDER BY CountryID"
@@ -29,7 +29,7 @@ container UnitConsistencies
          attribute<NrInhabitants> Inhabitants;
          attribute<NrHa>          Area;
       }
-      container Calculations: Using = "RegionalInformation"`
+      container Calculations: Using = "RegionalInformation"
       {
          attribute<uint32>             SumInhabitantsAndCows  (Country) := Country/Inhabitants + Country/Cows;
          attribute<NrInhabitants>      SumInhabitants         (Country) := Country/Inhabitants + EU15/Inhabitants;
@@ -51,32 +51,32 @@ The functionality to check the metric in calculations is an important quality co
 
 In the example above, the first [[attribute]] in the Calculations container, *SumInhabitantsAndCows* raises the following error if the data item is requested. 
 
-[[images/Unit_err1.jpg]]
+![](images/Unit_err1.jpg)
 
 The error generated is: "*Operator add Error: Arguments must have compatible units, but arg1 has Metric NrInhabitants and arg2 has Metric NrCows*".
 
-This error is generated because the metric of both [[units|unit]] does not match (which is requested for the [+|add]] operator). It is not logical to add data items with a different metric. For each operator & function is defined if the data items need to match with regard to their metric, see the description of each operator & function. In case an [[expression]] is configured, conflicting with these rules, an error is generated. If it is still desired to add the number of cows with the number of people, they both should be configured in a values unit with the same metric (e.g. NrLivingCreatures).
+This error is generated because the metric of both [[units|unit]] does not match (which is requested for the [[+|add]] operator). It is not logical to add data items with a different metric. For each operator & function is defined if the data items need to match with regard to their metric, see the description of each operator & function. In case an [[expression]] is configured, conflicting with these rules, an error is generated. If it is still desired to add the number of cows with the number of people, they both should be configured in a values unit with the same metric (e.g. NrLivingCreatures).
 
 ## domain unit consistency
 
-Tthe GeoDMS checks the consistency of the domain unit in calculations. Most operators and functions can only combine data items of the same domain
-unit , except e.g. the relational functions
+The GeoDMS checks the consistency of the domain unit in calculations. Most operators and functions can only combine data items of the same domain
+unit, except e.g. the relational functions.
 
 ### error
 
 The second attribute in the Calculations container, SumInhabitants, tries to add the attribute inhabitants per country with the attribute inhabitants for EU15. This is not a logical operation as only data items of the same domain unit can be logically summed. The following error is generated:
 
-[[images/Unit_err2.jpg]]
+![](images/Unit_err2.jpg)
 
 The error generated is: "*Domain unification of /RegionalInformation/Country (: UInt32) with /RegionalInformation/EU15 (: UInt32) is not possible because of Domain incompatibiliy due to missing or different calculation rule*"
 
-This error indicates an inconsistency as the two domain units (Country and EU15 in this example) differ, which is not allowed for the + operator. For each operator & function is defined if the data items need to match with regard to their domain units, see the description of each see the description of each operator & function. In case an expression is configured, conflicting with these rules, an error is generated.
+This error indicates an inconsistency as the two domain units (Country and EU15 in this example) differ, which is not allowed for the + operator. For each operator & function is defined if the data items need to match with regard to their domain units, see the description of each operator & function. In case an expression is configured, conflicting with these rules, an error is generated.
 
 Domain inconsistencies do not occur for data items combined with [[parameters|parameter]].
 
 ## value type consistency
 
-Within the GeoDMS multiple value types are used. We advice to use a value type with the smallest size that fits to your data. This make calculations faster and less memory consuming.
+Within the GeoDMS multiple value types are used. We advise to use a value type with the smallest size that fits to your data. This makes calculations faster and less memory consuming.
 
 Combining data items with multiple value types is not trivial. Therefore in many cases data items need to be casted to other value types, before they can be combined in expressions.
 
@@ -84,21 +84,21 @@ Combining data items with multiple value types is not trivial. Therefore in many
 
 The third derived attribute in the Calculations container, NrInhabitantsPerHa, seems to have a logical expression. Still an error is generated:
 
-[[images/Unit_err3.jpg]]
+![](images/Unit_err3.jpg)
 
 The error generated is: "*div Error: Cannot find operator for these arguments. Possible cause: argument type mismatch. Check the types of the used arguments*."
 
 This error indicates the GeoDMS can not divide directly two data items with different value types (in this case uint32 and float32).
 
 For each operator & function is defined which value types can be combined. The applies section of the documentation of each operator/function refers to
-the valid signatures, describing the allowed combinations. In case an expression is configured, conflicting with these rules, an error is generated. As the resulting data item in the example is configured with a float32 value type, the divide operator also requests float32 data_item.
+the valid signatures, describing the allowed combinations. In case an expression is configured, conflicting with these rules, an error is generated. As the resulting data item in the example is configured with a float32 value type, the divide operator also requests float32 data items.
 
-The number of inhabitants supplier in the expression need to be converted to a float32 value type. See the [[conversion functions]]  for an overview of all conversion functions.
+The number of inhabitants supplier in the expression needs to be converted to a float32 value type. See the [[conversion functions]] for an overview of all conversion functions.
 
 The following expression will solve the problem:
 
 ```
-:= float32(Country/Inhabitants) / CountryInfo/Area;
+:= float32(Country/Inhabitants) / Country/Area;
 ```
 
 With this expression the attribute NrInhabitantsPerHa can be calculated.

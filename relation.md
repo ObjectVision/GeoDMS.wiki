@@ -1,10 +1,10 @@
 A relation or relational attribute is an [[attribute]] containing as values the [ordinal number](https://en.wikipedia.org/wiki/Ordinal_number) of the elements of another domain. It thereby defines a mapping from each element of the domain for which it is an attribute to that other [[domain unit]]. The following picture illustrates this:
 
-[[images/Relation_small.gif]]
+![](images/Relation_small.gif)
 
-A relation has the source domain as domain unit and the related/target domain as [[values unit]]. It's a mapping from the source towards the elated/target domain.
+A relation has the source domain as domain unit and the related/target domain as [[values unit]]. It's a mapping from the source towards the related/target domain.
 
-Synonyms in use for relation: [[partitioning]], [[index attribute]], relational attribute;
+Synonyms in use for relation: [[partitioning]], [[index attribute]], relational attribute.
 
 ## naming convention
 

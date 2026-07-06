@@ -2,8 +2,6 @@ De afgelopen jaren zijn steeds meer ruimtelijke bestanden beschikbaar gekomen, z
 
 Dit biedt veel mogelijkheden voor nieuwe toepassingen tegen lage kosten.
 
-[left](File:Nl_open_data.png "wikilink")
-
 Wij hebben ervaring met de volgende open data bronnen:
 - [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG): Basis Registratie Adressen en Gebouwen
 - [OSM](https://www.openstreetmap.org/#map=8/52.154/5.295): Open Street Map

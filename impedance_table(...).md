@@ -1,4 +1,4 @@
-If you need a table with the impedance to the nearest destination from each origin.
+Use impedance_table if you need a table with the impedance to the nearest destination from each origin.
 
 Example:
 

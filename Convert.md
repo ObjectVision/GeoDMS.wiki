@@ -14,5 +14,5 @@ The concept of 'related' is in development. At the moment the convert function c
 
 For future use also affine translations like conversions from degrees Celsius to Fahrenheit can be added to the convert function.
 
-The convert function should not be used to convert data items with values units of unrelated [[metric]], for instance to convert meters to second.
+The convert function should not be used to convert data items with values units of unrelated [[metric]], for instance to convert meters to seconds.
 Use an [[expression]] with an explicit multiplication factor (for instance 1 second per meter) for this purpose.

@@ -2,11 +2,11 @@
 
 ## syntax
 
-- ReadArray(*source*, *domainunit*, *valuetype*, *startposition*, *decimal-seperatorflag*)
+- ReadArray(*source*, *domainunit*, *valuetype*, *startposition*, *decimal-separatorflag*)
 
 ## definition
 
-ReadArray(*source*, *domainunit*, *valuetype*, *startposition*, *decimal-seperatorflag*) results in an [[attribute]], with **row(s) of values**, read from the *source* [[argument]].
+ReadArray(*source*, *domainunit*, *valuetype*, *startposition*, *decimal-separatorflag*) results in an [[attribute]], with **row(s) of values**, read from the *source* [[argument]].
 
 The second *domainunit* configures the [[domain unit]] of the resulting attribute.
 
@@ -31,8 +31,8 @@ Use the [[ReadValue]] function to read specific values from a text file.
 - *valuetype* can be any value type
 - parameter *startposition* with uint32 value type
 - *decimal-separator*, an optional additional uint32 parameter or [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming)) with two possible values:
-    - *0* (default value): indicates a point is interpreted as decimal seperator
-    - *1*: indicates a comma is interpreted as decimal seperator.
+    - *0* (default value): indicates a point is interpreted as decimal separator
+    - *1*: indicates a comma is interpreted as decimal separator.
 
 ## example
 

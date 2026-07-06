@@ -55,6 +55,6 @@ This way of calculating the standard deviation is different from e.g. the ms Exc
 
 *domain Region, nr of rows = 5*
 
-## **see also**
+## see also
 
 - [[(var)iance|variance]]

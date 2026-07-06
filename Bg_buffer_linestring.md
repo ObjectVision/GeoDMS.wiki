@@ -1,6 +1,6 @@
 *[[Geometric functions]] bg_buffer_linestring*
 
-[[images/Bg_buffer_linestring.png]]
+![](images/Bg_buffer_linestring.png)
 
 ## syntax
 
@@ -8,14 +8,14 @@
 
 ## definition
 
-bg_buffer_linestring(*point_data_item*, *size*, *nr_angles*) results in a [[polygon]] [[data item]] with buffer polygons around each arc in the *arc_data_item*. The resulting data item has the same [[domain unit]] as the *arc_data_item*, with [[composition type|composition]] type poly.
+bg_buffer_linestring(*arc_data_item*, *size*, *nr_angles*) results in a [[polygon]] [[data item]] with buffer polygons around each arc in the *arc_data_item*. The resulting data item has the same [[domain unit]] as the *arc_data_item*, with [[composition type|composition]] type poly.
 
 The *size* argument indicates the buffer size.
 
 The *nr_angles* argument indicates how many angles are used to make the buffer angles. More angles results in smoother circles but also in more
 data.
 
-The *bg_* prefix of the function name indicates that the implementation of operator uses [boost geometry](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/index.html)
+The *bg_* prefix of the function name indicates that the implementation of the operator uses [boost geometry](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/index.html)
 library, more specifically, the [buffer](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/geometry/reference/algorithms/buffer/buffer_4.html)
 function.
 

@@ -8,7 +8,7 @@
 
 The capacitated_connect function works in a similar way as the first variant of the **[[connect]]** function, only with the extra condition that the nearest point is found in which the value of the *value_org* argument of the origin [[domain unit]] is **less than or equal to the *capacity_dest*** [[argument]] of the destination domain unit.
 
-The result is a [[data item]] for the domain unit of the *point_dataitem_org* with as [[values unit]] the domain unit of the *point_dataitem_org* data item.
+The result is a [[data item]] for the domain unit of the *point_dataitem_org* with as [[values unit]] the domain unit of the *point_dataitem_dest* data item.
 
 ## description
 

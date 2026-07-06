@@ -6,13 +6,13 @@
 
 ## definition
 
-diversity(*grid_data_item*, *radius*, *square_or_circle*) results in a new [[attribute]] with the **number of different occurences** in the neighbourhood of each cell of the *grid_data_item*.
+diversity(*grid_data_item*, *radius*, *square_or_circle*) results in a new [[attribute]] with the **number of different occurrences** in the neighbourhood of each cell of the *grid_data_item*.
 
 The [[argument]] *radius* defines the neighbourhood size, in number of cells.
 
 The argument *square_or_circle* indicates if a square (value 0) or a circle (value 1) is used to define the shape of the neighbourhood.
 
-The resulting item has the same [[domain unit]] as the *grid_data_item* and a uint8 or unit32 [[value type]] (based on the value type of the *grid_data_item*).
+The resulting item has the same [[domain unit]] as the *grid_data_item* and a uint8 or uint32 [[value type]] (based on the value type of the *grid_data_item*).
 
 ## applies to
 

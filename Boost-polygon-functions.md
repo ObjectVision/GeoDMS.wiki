@@ -4,12 +4,13 @@ There are many polygon operators available in the GeoDMS. You might have seen so
 - [[union_polygon|union_polygon (dissolve)]]
 - [[partitioned_union_polygon|Partitioned_union_polygon (dissolve by attribute)]]
 - [[split_polygon]]
+- split_union_polygon
 - [[split_partitioned_union_polygon]]
 
-These can then be combined with the following suffices, twice!
+These can then be combined with the following suffixes, twice!
 - 'no suffix'
 - _filtered = filter results on area. filter parameter, e.g., 3[meter] keeps all polygons with an area larger than 3[meter].
-- _inflated = inflate with parameter value, e.g., 3[meter] which place an edge 3[meter] perpendicular to the original. This could result in very thin, pointy corners. To counteract this, use the iXy or dXy variants.
+- _inflated = inflate with parameter value, e.g., 3[meter] which places an edge 3[meter] perpendicular to the original. This could result in very thin, pointy corners. To counteract this, use the iXy or dXy variants.
 - _deflated
 - _i4HV = inflate with a 4-point square-shape
 - _i4D = inflate with a 4-point diamond-shape
@@ -33,7 +34,7 @@ There are different ways of inflating polygons related to how angles are treated
 
 # implement in script
 
-if there is only a 'union' in the operator, the result is parameter. If it contains split, it will create a new unit. If it contains a 'partitioned' it is an attribute within an existing domain.
+If there is only a 'union' in the operator, the result is a parameter. If it contains split, it will create a new unit. If it contains a 'partitioned' it is an attribute within an existing domain.
 
 ```
 parameter<rdc_mm> union (poly) := union_polygon(Wegdeel/geometry[rdc_mm]);

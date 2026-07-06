@@ -1,6 +1,6 @@
 *Relational model versus Semantic arrays [[DML]]*
 
-The *Select ... From ... Order By* statement is used to select one or more [[attributes|attribute]] from a table with an [Order By Clause](https://en.wikipedia.org/wiki/Order_by%7COrder) (sort criterium).
+The *Select ... From ... Order By* statement is used to select one or more [[attributes|attribute]] from a table with an [Order By Clause](https://en.wikipedia.org/wiki/Order_by) (sort criterium).
 
 ## single attribute ordering
 
@@ -10,11 +10,11 @@ Assume the following SQL Statement:
 
 This statement can be applied on our [[relation model|Relational model versus Semantic arrays]], resulting in the following data:
 
-[[images/Relation_select_from_order_by1.png]]
+![](images/Relation_select_from_order_by1.png)
 
 The GeoDMS works with semantic arrays, in which the sequence of elements matter. Therefore, for a SQL Statement with an Order By clause, in the GeoDMS a new [[domain unit]] needs to be configured. The new domain unit has the same cardinality as the source domain and is often configured with the [[range]] function (see the example).
 
-For the source domain an index [[attribute]] need to be configured with the [[index]] function, with the attribute to be sorted as [[argument]]. In the example the index attribute is called ZipOrderAtt and results in the [[index numbers]] of the source domain unit in the sorted order of the ZipCodes.
+For the source domain an index [[attribute]] needs to be configured with the [[index]] function, with the attribute to be sorted as [[argument]]. In the example the index attribute is called ZipOrderAtt and results in the [[index numbers]] of the source domain unit in the sorted order of the ZipCodes.
 
 The index attribute is used in the lookup functions for each requested attribute to get the elements in the new order. The [[lookup]] results have the same domain as the source domain, with the [[union_data]] function the data is converted to the new domain (ZipOrder).
 

@@ -2,11 +2,11 @@ _[[User Guide GeoDMS GUI]]_ - classification and palette editor
 
 ## edit classes and or colors
 
-[[images/GUI/paletteeditor.png]]<br>
+![](images/GUI/paletteeditor.png)<br>
 
 The (number of) classes, the type of classification and the colors used for each class can be edited with the classification and palette editor. 
 
-Edits made with this editor are only is use for the current session. If you want to save the edits, you need to add or edit the relevant [[configuration file]], see the section [[classification]].  
+Edits made with this editor are only in use for the current session. If you want to save the edits, you need to add or edit the relevant [[configuration file]], see the section [[classification]].  
 
 The editor is activated from the [[Map View Legend]], with the pop-up menu option: Edit Palette on a layer with a classification.
 
@@ -14,7 +14,7 @@ The editor is activated from the [[Map View Legend]], with the pop-up menu optio
 
 - **BrushColor**: a column showing the colors used as [[BrushColor|Polygon visualisation]]. Individual colors can be edited by double-clicking on a specific color cell. A Windows color dialogue appears. The pop-up menu option for this column contains (additional to the generic applicable [[table|Table View]] column menu options) the following options:
    - **Remove BrushColor**: remove the column from the view.
-   - **ramp Colors**: ramp the colors between the start and and color or between the start and an intermediate color and between an intermediate color and the end color. To set an intermediate color, select a cell in the column, choose a color and keep the cell highlighted.
+   - **ramp Colors**: ramp the colors between the start and end color or between the start and an intermediate color and between an intermediate color and the end color. To set an intermediate color, select a cell in the column, choose a color and keep the cell highlighted.
    - **Change Brush/Pen Color**: select a color from a palette editor or set the color to fully transparent for the brush or the pen.
    - **Classify _data item_**: classify the original data item, see the class’s column.
    - **Classes** : split and merge to split the current class or merge two or more existing classes.
@@ -39,7 +39,7 @@ the next class break, the last class break is removed and the number of classes 
       - **Logarithmic** intervals (available for all items with a minimum value of zero): the range of the data in a data item or the specified range of  values unit is split up in intervals of the same size using a logarithmic distribution. If no range is specified the default range for the value type of the unit is used.
    - **Classes** : split and merge to split the current class or merge two or more existing classes.
 
-- **Count**: a dervied column, showing the number of elements in each class. The values can not be edited. The pop-up menu option for this column contains (additional to the generic applicable [[table|Table View]] column menu options) the following options:
+- **Count**: a derived column, showing the number of elements in each class. The values can not be edited. The pop-up menu option for this column contains (additional to the generic applicable [[table|Table View]] column menu options) the following options:
    - **Remove count**: remove the column from the view.
    - **Ramp values**: option is disabled.
    - **Classify _data item_**: classify the original data item, see the class’s column.

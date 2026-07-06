@@ -12,7 +12,7 @@ The [[values unit]] for these attributes is the number of land units. The [[doma
 
 ## applies
 
-The values unit of the each MaxClaim attribute with [[value type]]: uint32
+The values unit of each MaxClaims attribute with [[value type]]: uint32
 
 ## conditions
 
@@ -30,7 +30,7 @@ container claim_source
 {
    unit<float32>      Meter      := BaseUnit('m', float32);
    unit<float32>      Ha         := 10000.0 * Meter * Meter;
-   parameter<float32> nrHaPerCel := 1[claim_sources/Ha];
+   parameter<float32> nrHaPerCel := 1[claim_source/Ha];
    
    container p1
    {
@@ -39,7 +39,7 @@ container claim_source
    }
    container p2
    {
-       attribute<Ha> Working_min (regionMaps/p2): [6,2];
+       attribute<Ha> Working_min (region/p2): [6,2];
    }
  }
 container claims_max: Using = "claim_source"

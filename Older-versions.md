@@ -56,7 +56,7 @@ GeoDms x64 installation, click
 
 Fixes:
 
--   issue 297: Diagnostic message now have a better source location
+-   issue 297: Diagnostic messages now have a better source location
     indication
 -   issue 304
 -   point_in_ranked_polygon now works
@@ -98,20 +98,19 @@ New functions:
 
 -   ClassifyNonzeroJenksFisher as alternative for
     [[ClassifyJenksFisher]] classification
--   bg_buffer_point, see [[bg_buffer]]
+-   bg_buffer_point, see [[bg_buffer|geos_buffer]]
 -   dyna_point_with_ends, dyna_segment, dyna_segment_with_ends, see
     [[dyna_point]]
 -   [[point_in_all_polygons]]:
     (D1-\>point, D2-\>polygon) -\> unit<uint32> { first_rel: . -\> D1;
     second_rel: . -\> D2 }
 -   [[point_in_ranked_polygon]], with
-    known issue [https://geodms.nl/mantis/view.php?id=302
-    302](https://geodms.nl/mantis/view.php?id=302_302 "wikilink"), which
+    known issue [302](https://geodms.nl/mantis/view.php?id=302), which
     is fixed in 8.036
 
 Fixes:
 
--   TIFF read error, ntroduced in 7.412 and hotfixed in 7.414.
+-   TIFF read error, introduced in 7.412 and hotfixed in 7.414.
 -   combine(..., bool), required for vesta50
 -   issue 294
 -   number of threads in the recursive Unique function is now limited to
@@ -154,7 +153,7 @@ Known issue, solved in 8.033:
 ## 2022: 7.400 Series
 
 We concluded 2021 with the 7.400, which is compiled with Visual Studio
-2022 to comply to the most recently implemented C++20 language rules.
+2022 to comply with the most recently implemented C++20 language rules.
 
 We started building and using GDAL 3.04 by vcpkg, which includes recent
 drivers for GeoPackage, netCDF, but also the openssl that we started
@@ -207,7 +206,7 @@ Fixed:
 
 -   (partially) issues with
     [[polygon_connectivity]],
-    [[bg_buffer]]; see also: [mantis issue 265 sub
+    [[bg_buffer|geos_buffer]]; see also: [mantis issue 265 sub
     1](https://geodms.nl/mantis/view.php?id=265).
 -   Default ColorPalette is now redesigned and determined per MapView to
     produce a more consistent coloring of binary rasters and
@@ -273,11 +272,11 @@ GeoDms x64 installation, click
 
 New in 7.408:
 
--   operator bg_simplify(line or polygon attribute, maxTolerange:
+-   operator bg_simplify(line or polygon attribute, maxTolerance:
     Float64); See Trello #50
 -   statistics opvragen via GeoDmsRun en nu met Frequency count voor
-    value types tot en bet 16 bits, Trello #19
--   [AsHex](AsHex "wikilink") werkt nu ook voor UInt4, UInt8, UInt16,
+    value types tot en met 16 bits, Trello #19
+-   [[AsHex]] werkt nu ook voor UInt4, UInt8, UInt16,
     UInt64
 
 GDAL:
@@ -320,7 +319,7 @@ GDAL:
 
 ### 2022-01-21: GeoDms Version 7.406
 
-GeoDms x64 installation: revoked because of the gdal source data at risc
+GeoDms x64 installation: revoked because of the gdal source data at risk
 issue, update to 7.407 or later.
 
 Implements
@@ -334,7 +333,7 @@ Fixes
 
 -   issue 248: "Check Failed Error: item-\>DataInMem()"
 -   issue 251:
--   sporaric recursive cs-lock on operationcontext clean-up which caused
+-   sporadic recursive cs-lock on operationcontext clean-up which caused
     program termination
 -   InterestCount leak in exceptional AbstrCalculator construction
 
@@ -362,7 +361,7 @@ gdal.vect
 
 ### 2022-01-10: GeoDms Version 7.404
 
-GeoDms x64 installation: revoked because of the gdal source data at risc
+GeoDms x64 installation: revoked because of the gdal source data at risk
 issue, update to 7.407 or later.
 
 Furthermore, now also arc and polygon feature data can be written with
@@ -376,7 +375,7 @@ new GDAL 3 functions, see also [[GDAL update issues]]:
     <https://geodms.nl/mantis/view.php?id=152>
 -   reading OpenStreetMap's [pbf
     data](https://wiki.openstreetmap.org/wiki/PBF_Format), fixed issue
-    [<https://geodms.nl/mantis/view.php?id=244>](https://geodms.nl/mantis/view.php?id=152)
+    [244](https://geodms.nl/mantis/view.php?id=244)
 
 <!-- -->
 
@@ -387,7 +386,7 @@ new GDAL 3 functions, see also [[GDAL update issues]]:
 
 In 2021, we started with the 7.300 series to indicate that the GeoDMS
 code is now being compiled with Visual Studio 2019 (the 7.2xx series
-were built with VS2017) to comply to the most recently implemented C++20
+were built with VS2017) to comply with the most recently implemented C++20
 language rules.
 
 ### 2021-07-12: GeoDms Version 7.326
@@ -418,7 +417,7 @@ Same as 7.324 except for:
     openTLS is expected for GeoDMS 7.326. see issue
     [240](https://geodms.nl/mantis/view.php?id=240)
 
-### 2021-24-11: GeoDms Version 7.324
+### 2021-11-24: GeoDms Version 7.324
 
 GeoDms x64 is withdrawn because of issues with the potential function,
 see [241](https://geodms.nl/mantis/view.php?id=241) and
@@ -430,7 +429,7 @@ Fixes:
     [[Potential with kernel]] function.
     See issues [232](https://geodms.nl/mantis/view.php?id=232) and
     [239](https://geodms.nl/mantis/view.php?id=239)
--   sporadious deadlocks during a long chain of batch operations,
+-   sporadic deadlocks during a long chain of batch operations,
     specifically seen in LuisaBees sensitivity scripts, see issue
     [132](https://geodms.nl/mantis/view.php?id=132)
 -   management ownership of future calculation results (aka interest
@@ -445,7 +444,6 @@ Fixes:
         by separating resource disconnection (still inside a critical
         section) from resource deallocation (moved outside such section)
         by better usage of move or swap operations.
--   
 
 ### 2021-11-11: GeoDms Version 7.321
 
@@ -511,7 +509,7 @@ GeoDms x64 installation, click
     (overlapping) polygons.
 -   the [[Unique]] and [[Rlookup]]
     operations now also work with numeric and point sequences as values.
--   now the [StatusFlags](StatusFlags "wikilink") can also be set as
+-   now the [[StatusFlags]] can also be set as
     command line flag when starting the [[GeoDMS GUI]]
 
 Breaking changes:
@@ -534,7 +532,7 @@ GeoDms x64 installation, click
 
 New calculation rule syntax:
 
--   [UTF-8](wikipedia:UTF-8#:~:text=UTF%2D8%20is%20a%20variable,Transformation%20Format%20%E2%80%93%208%2Dbit.&text=Code%20points%20with%20lower%20numerical,are%20encoded%20using%20fewer%20bytes. "wikilink")
+-   [UTF-8](https://en.wikipedia.org/wiki/UTF-8)
     character support in [[tree item names|Tree item name]]
 
 <!-- -->
@@ -557,7 +555,7 @@ New functions:
 
 Fixed:
 
--   issue with maxDist in [[Connect]], [[Connect info]] and dist_info.
+-   issue with maxDist in [[Connect]], [[Connect info|Connect_info]] and dist_info.
 
 <!-- -->
 
@@ -589,9 +587,8 @@ to control the execution of external processes such as with Exec('dir
 now use EXEC_EC, which returns 0 on success or an errorcode in order to
 guarantee its derivation before usage.
 
-This affects for example the [BAG Toolkit
-2.2](BAG_Toolkit_2.2 "wikilink"); Use version 7.326 or later for the
-[BAG Toolkit 2.2](BAG_Toolkit_2.2 "wikilink").
+This affects for example the BAG Toolkit 2.2; Use version 7.326 or
+later for the BAG Toolkit 2.2.
 
 ### 2021-07-20: GeoDms Version 7.313
 
@@ -622,7 +619,7 @@ unique(float32(round(some attribute with values with a metric))).
 
 ### 2021-05-13: [GeoDms Version 7.311 for x64](https://www.geodms.nl/downloads/Setup/GeoDms7311-Setup-x64.exe)
 
-Implemented join_equal_values functions , see
+Implemented join_equal_values functions, see
 <https://geodms.nl/mantis/view.php?id=107>
 
 Fixed Help url issue <https://geodms.nl/mantis/view.php?id=199>
@@ -648,7 +645,7 @@ Architecture
 
 New operators:
 
--   argmin_uint8, agmax_uint8, argmin_uint16, argmax_uint16
+-   argmin_uint8, argmax_uint8, argmin_uint16, argmax_uint16
 
 Fixed issues:
 
@@ -705,7 +702,7 @@ Fixed issues:
 
 Upgrades:
 
--   build environment: MSVC 2019 (was: MSVC 2019)
+-   build environment: MSVC 2019 (was: MSVC 2017)
 -   compiler: C++ 14.2 (was 14.1)
 -   platformtoolset: v142
 -   LanguageStandard: stdcpplast
@@ -730,7 +727,7 @@ Fixed issues:
     cardinality from the same .fss
 -   [issue 181](https://www.geodms.nl/mantis/view.php?id=181): not
     operator (issue introduced in 7.300 as a result of new aggregation
-    operations
+    operations)
 
 ## Versions of 2020
 
@@ -790,12 +787,12 @@ Contains various fixes of GeoDMS 7.212.
 New features:
 
 -   Gui: F2 helps to trace the source of errors
--   dijkstra_m for Network travel time matricices: a logit based decay
+-   dijkstra_m for Network travel time matrices: a logit based decay
     function can now be specified for intermediate aggregation
 
 Regression tests
 
--   includes Vesta and different Multi Threading setttings.
+-   includes Vesta and different Multi Threading settings.
 
 Dataset size:
 
@@ -816,8 +813,8 @@ Fixes many MT2 and dijkstra issues ...
     [1348](http://www.mantis.objectvision.nl/view.php?id=1348),
 -   Fixed Delphi error in GeoDmsGui crashes, see: [issues
     1347](http://www.mantis.objectvision.nl/view.php?id=1347)
-    [348](http://www.mantis.objectvision.nl/view.php?id=1348)
--   Fixed "Failed to generate' en 'access violation' error, see: [issue
+    [1348](http://www.mantis.objectvision.nl/view.php?id=1348)
+-   Fixed 'Failed to generate' and 'access violation' error, see: [issue
     1373](http://www.mantis.objectvision.nl/view.php?id=1373)
 -   Dijkstra issues: various changes and fixes have been made in the
     GeoDMS to accommodate OD pair sets with more than 2^32 rows,
@@ -829,7 +826,7 @@ see: [issue 1362](http://www.mantis.objectvision.nl/view.php?id=1362)
     [issues 1369](http://www.mantis.objectvision.nl/view.php?id=1369)
 
 The boost::polygon library is now included in our subversion repository
-and some initiary investigations and updates were made as preparation of
+and some initial investigations and updates were made as preparation of
 work as discussed at [issue
 1208](http://www.mantis.objectvision.nl/view.php?id=1208).
 
@@ -842,7 +839,7 @@ Fixes minor issues 1319, 1329.
 ## Archive 2016..2019
 
 Some documented versions of earlier years can be found on the page with
-[Older GeoDMS versions](Older_GeoDMS_versions "wikilink")
+[[Older GeoDMS versions]]
 
 ## Versions of 2019
 
@@ -855,7 +852,7 @@ Select GeoDmsGui-\>Tools-\>Options-\>Current Configuration-\>Minimum
 size for DataItem specific swapfiles in CalcCache and change the value
 from 1000000 to 1000000000 to improve calculation speed for the price of
 increased probability of memory overflow related issues. This is
-recommended for Windows 10 where memory overflow issues seem to be delt
+recommended for Windows 10 where memory overflow issues seem to be dealt
 with well, and not recommended for Windows 2008 server.
 
 Fixes:
@@ -876,7 +873,7 @@ Fixes:
     Minimum size for DataItem specific swapfiles is now stored in the
     registry per user, per machine.
 -   [issue 1318](http://www.mantis.objectvision.nl/view.php?id=1318):
-    Dijkstra now warns when givens Mass and MaxImpedance attributes
+    Dijkstra now warns when given Mass and MaxImpedance attributes
     contain NULL values.
 
 ### 2019-11-01: [GeoDms Version 7.203 for x64](https://www.geodms.nl/downloads/Setup/GeoDms7203-Setup-x64.exe)
@@ -895,7 +892,7 @@ Fixes:
 -   [issue 1290](http://www.mantis.objectvision.nl/view.php?id=1290)
     Various other issues related to the display of diagnostic messages.
 -   [issue 1205](http://www.mantis.objectvision.nl/view.php?id=1205)
-    [1256](http://www.mantis.objectvision.nl/view.php?id=1256)[1294](http://www.mantis.objectvision.nl/view.php?id=1294)
+    [1256](http://www.mantis.objectvision.nl/view.php?id=1256) [1294](http://www.mantis.objectvision.nl/view.php?id=1294)
     Display of the Thousand separator is now settable per user and per
     machine in Tools-\>Options. Default is off.
 
@@ -941,7 +938,7 @@ replaced, the toolbar now contains 32x32 pixel icons similar to the
 qGis-look, GUI operations to change a model configuration have been
 removed (such as the Insert operations) as the use case of building a
 model configuration interactively never flew since the syntax of the
-configuration files in much more clear to work with.
+configuration files is much more clear to work with.
 
 Implements issues:
 
@@ -998,29 +995,22 @@ OS memory recollection.
 
 Fixed issues related to these changes:
 
--   issue [http://www.mantis.objectvision.nl/view.php?id=1192
-    1192](http://www.mantis.objectvision.nl/view.php?id=1192_1192 "wikilink"):
+-   issue [1192](http://www.mantis.objectvision.nl/view.php?id=1192):
     lock already taken
--   issue [http://www.mantis.objectvision.nl/view.php?id=1192
-    1191](http://www.mantis.objectvision.nl/view.php?id=1192_1191 "wikilink"):
+-   issue [1191](http://www.mantis.objectvision.nl/view.php?id=1191):
     combine(range(u, xb, xe), range(v, yb, ye)) now works
--   issue [http://www.mantis.objectvision.nl/view.php?id=1024
-    1024](http://www.mantis.objectvision.nl/view.php?id=1024_1024 "wikilink"):
+-   issue [1024](http://www.mantis.objectvision.nl/view.php?id=1024):
     Startup issue on Windows 7.
--   issue [http://www.mantis.objectvision.nl/view.php?id=1183
-    1183](http://www.mantis.objectvision.nl/view.php?id=1183_1183 "wikilink"):
+-   issue [1183](http://www.mantis.objectvision.nl/view.php?id=1183):
     memory allocation errors
--   issue [http://www.mantis.objectvision.nl/view.php?id=1184
-    1184](http://www.mantis.objectvision.nl/view.php?id=1184_1184 "wikilink"):
+-   issue [1184](http://www.mantis.objectvision.nl/view.php?id=1184):
     domain unification error when using ParseXML
--   issue [http://www.mantis.objectvision.nl/view.php?id=1185
-    1185](http://www.mantis.objectvision.nl/view.php?id=1185_1185 "wikilink"):
+-   issue [1185](http://www.mantis.objectvision.nl/view.php?id=1185):
     Layer Control names and unit specs are represented again.
 
 Other Fixed issue:
 
--   issue [http://www.mantis.objectvision.nl/view.php?id=11177
-    1177](http://www.mantis.objectvision.nl/view.php?id=11177_1177 "wikilink"):
+-   issue [1177](http://www.mantis.objectvision.nl/view.php?id=1177):
     numerical instability in the weight aggregation of
     nth_element_weighted could give undefined results. This could affect
     Fusion, 2UP, RSL and other projects using nth_element_weighted.
@@ -1034,42 +1024,35 @@ many potential dead-locks.
 
 New functionality:
 
--   issue [http://www.mantis.objectvision.nl/view.php?id=1092
-    1092](http://www.mantis.objectvision.nl/view.php?id=1092_1092 "wikilink"):
+-   issue [1092](http://www.mantis.objectvision.nl/view.php?id=1092):
     code analysis for clean-up support: now a source can be set, more
     used items are included (such as when used indirectly in
     properties), and representation colors have been improved.
 
 Possible breaking change:
 
--   issue [http://www.mantis.objectvision.nl/view.php?id=1141
-    1141](http://www.mantis.objectvision.nl/view.php?id=1141_1141 "wikilink"):
+-   issue [1141](http://www.mantis.objectvision.nl/view.php?id=1141):
     Now two domains are considered different if they refer to different
     items, even if their calculation rule is the same. For example:
-    unit<uint32> landuse_class: nrofrow=5; unit<uint32> building_type:
+    unit<uint32> landuse_class: nrofrows=5; unit<uint32> building_type:
     nrofrows=5; are now domain-incompatible. Thus, the entity
     compatibility check is now more strict. Tested projects (and adapted
     when necessary): Fusion, Vesta, RSL.
 
 Fixes:
 
--   issue [http://www.mantis.objectvision.nl/view.php?id=1094
-    1094](http://www.mantis.objectvision.nl/view.php?id=1094_1094 "wikilink"):
+-   issue [1094](http://www.mantis.objectvision.nl/view.php?id=1094):
     color palettes are now hidden for Layers with more than 32 classes
     and for Wms Layers.
--   issue [http://www.mantis.objectvision.nl/view.php?id=1152
-    1152](http://www.mantis.objectvision.nl/view.php?id=1152_1152 "wikilink"):
+-   issue [1152](http://www.mantis.objectvision.nl/view.php?id=1152):
     Viewing info in a feature layer with an indirect geometry now works.
--   issue [http://www.mantis.objectvision.nl/view.php?id=1157
-    1157](http://www.mantis.objectvision.nl/view.php?id=1157_1157 "wikilink"):
+-   issue [1157](http://www.mantis.objectvision.nl/view.php?id=1157):
     After right-clicking a color in a layer-control, the GUI doesn't
     crash anymore.
--   issue [http://www.mantis.objectvision.nl/view.php?id=1159
-    1159](http://www.mantis.objectvision.nl/view.php?id=1159_1159 "wikilink"):
+-   issue [1159](http://www.mantis.objectvision.nl/view.php?id=1159):
     Diagnostics: Detail pages now also provide info when an script-error
     was found when processing its contents.
--   issue [http://www.mantis.objectvision.nl/view.php?id=1166
-    1166](http://www.mantis.objectvision.nl/view.php?id=1166_1166 "wikilink"):
+-   issue [1166](http://www.mantis.objectvision.nl/view.php?id=1166):
     CalcCache: no more illegal abstract error when opening an persistent
     sequence array from a previous session.
 
@@ -1082,35 +1065,28 @@ implemented.
 
 Implemented:
 
--   issue [http://www.mantis.objectvision.nl/view.php?id=823
-    823](http://www.mantis.objectvision.nl/view.php?id=823_823 "wikilink"):
+-   issue [823](http://www.mantis.objectvision.nl/view.php?id=823):
     now all GDAL 1.91 data is installed inside the GeoDMS program
     folder.
--   issue [http://www.mantis.objectvision.nl/view.php?id=1092
-    1092](http://www.mantis.objectvision.nl/view.php?id=1092_1092 "wikilink"):
+-   issue [1092](http://www.mantis.objectvision.nl/view.php?id=1092):
     background of required items are colored in the TreeView when a
     target is set from the Popup menu-\>Code analysis...
 
 Fixed:
 
--   issue [http://www.mantis.objectvision.nl/view.php?id=1085
-    1085](http://www.mantis.objectvision.nl/view.php?id=1085_1085 "wikilink"):
+-   issue [1085](http://www.mantis.objectvision.nl/view.php?id=1085):
     Group by \> sort on attribute now works
--   issue [http://www.mantis.objectvision.nl/view.php?id=1086
-    1086](http://www.mantis.objectvision.nl/view.php?id=1086_1086 "wikilink"):
+-   issue [1086](http://www.mantis.objectvision.nl/view.php?id=1086):
     nth_element_weighted now can process zero weights
 
 <!-- -->
 
--   issue [http://www.mantis.objectvision.nl/view.php?id=1088
-    1088](http://www.mantis.objectvision.nl/view.php?id=1088_1088 "wikilink"):
+-   issue [1088](http://www.mantis.objectvision.nl/view.php?id=1088):
     Crash or not, depending on Order of calculation.
--   issue [http://www.mantis.objectvision.nl/view.php?id=1090
-    1090](http://www.mantis.objectvision.nl/view.php?id=1090_1090 "wikilink"):
+-   issue [1090](http://www.mantis.objectvision.nl/view.php?id=1090):
     Enter when the Current Item Bar has focus, only activates that item;
     F5 has now been disabled.
--   issue [http://www.mantis.objectvision.nl/view.php?id=1111
-    1111](http://www.mantis.objectvision.nl/view.php?id=1111_1111 "wikilink"):
+-   issue [1111](http://www.mantis.objectvision.nl/view.php?id=1111):
     split_polygon(geometry parameter) now works.
 
 ### 2018-08-29: GeoDms Version 7.180 for [x64](https://www.geodms.nl/downloads/Setup/GeoDms7180-Setup-x64.exe) and [Win32](https://www.geodms.nl/downloads/Setup/GeoDms7180-Setup-Win32.exe)
@@ -1205,7 +1181,7 @@ functionality, more specifically:
     export now has the same set of attributes as a .csv export.
 -   issue [985](http://mantis.objectvision.nl/view.php?id=985): zoom
     level of the overview panel in the MapView.
--   issue [1001](http://mantis.objectvision.nl/view.php?id=10001) and
+-   issue [1001](http://mantis.objectvision.nl/view.php?id=1001) and
     related [644](http://mantis.objectvision.nl/view.php?id=644):
     different feature layers without thematic attribute now get
     different colors.
@@ -1258,7 +1234,7 @@ Implements:
     editable item path can be used to jump to other items (use F5 or
     mouse-click to search).
 -   issue [809](http://mantis.objectvision.nl/view.php?id=809) now
-    config files with UTF8 Byte Order Mark can be procesed.
+    config files with UTF8 Byte Order Mark can be processed.
 
 Fixes:
 
@@ -1270,7 +1246,7 @@ Fixes:
 -   issue [1030](http://mantis.objectvision.nl/view.php?id=1030) LUS
     Demo: issue with PP2 enabled
 -   issue [1035](http://mantis.objectvision.nl/view.php?id=1035)
-    ViewDetails unknonw exception.
+    ViewDetails unknown exception.
 
 ### 2018-04-30: GeoDms Version 7.170 for [x64](https://www.geodms.nl/downloads/Setup/GeoDms7170-Setup-x64.exe)
 
@@ -1284,9 +1260,9 @@ Fixes:
 Performance improvement:
 
 -   [1021](http://mantis.objectvision.nl/view.php?id=1021):
-    [Dijkstra_functions](Dijkstra_functions "wikilink") now run
+    [[Impedance functions]] now run
     different origin zones in parallel when multiple CPU's are present.
-    With 8 CPU's this maked the production of an OD table approximately
+    With 8 CPU's this made the production of an OD table approximately
     6 times faster.
 
 ### 2018-04-19: GeoDms Version 7.168 for [x64](https://www.geodms.nl/downloads/Setup/GeoDms7168-Setup-x64.exe)
@@ -1341,7 +1317,7 @@ Fixes issues:
 -   [994](http://www.mantis.objectvision.nl/view.php?id=994): PolyData
     sneller in TableView
 -   [995](http://www.mantis.objectvision.nl/view.php?id=995):
-    TableCoposer operatoren AsString en AsList werken nu ook voor
+    TableComposer operatoren AsString en AsList werken nu ook voor
     tabellen van meer dan 4 GB.
 -   [999](http://www.mantis.objectvision.nl/view.php?id=999): some extra
     debug info with ViewDetails might help to diagnose this issue.
@@ -1360,7 +1336,7 @@ Fixed issues:
 Implemented issues:
 
 -   236, 312: background layers are only read when the current
-    zoom-factor don't rule them out.
+    zoom-factor doesn't rule them out.
 -   918: wms as background layer.
 
 Fixed issues:
@@ -1417,7 +1393,7 @@ Fixes:
 Poly2grid has been made even faster by using for each row a vector based
 linked list of edges that start in that row, which prevents sorting the
 edges. Now poly2grid is O(n+p+r\*log(k)) where n = the number of edges,
-p = the number of pixels to be painted, r - the number of rows, and k =
+p = the number of pixels to be painted, r = the number of rows, and k =
 the maximum number of edges crossing one row.
 
 Fixes:
@@ -1446,12 +1422,12 @@ edges from low to high rows.
 
 Fixes:
 
--   poly2grid drawing on too many pixes in case of a horizontal border
+-   poly2grid drawing on too many pixels in case of a horizontal border
     (issues 908 and 916).
 
 New:
 
--   Properties DomainUnit_FullName en ValuesUnit_FullName (issue 829).
+-   Properties DomainUnit_FullName and ValuesUnit_FullName (issue 829).
 -   Button for TableView export (issue 561)
 
 ### 2017-08-28: GeoDms Version 7.145 for [x64](https://www.geodms.nl/downloads/Setup/GeoDms7145-Setup-x64.exe)
@@ -1475,9 +1451,8 @@ worked in previous versions.
 
 Functional and/or Breaking changes:
 
--   Default code editor is now the default installation path for Notepad
-    ++, see [configuration of your preferred code
-    editor](Configuration_File_Editor "wikilink")
+-   Default code editor is now the default installation path for
+    Notepad++, see [[configuration of your preferred code editor|Configuration File Editor]]
 
 Now Implemented:
 

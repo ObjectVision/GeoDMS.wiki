@@ -13,7 +13,7 @@ It has the same signature and result as [[bg_outer_multi_polygon]], but each ent
 
 The bg_outer_single_polygon function can be used to get the outer boundary of a polygon. It removes all interior lakes, islands in these lakes etc.
 
-The *bg_* prefix of the function name indicates that the implementation of the operator uses [boost geometry](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/index.html) library.
+The *bg_* prefix of the function name indicates that the implementation of the operator uses the [boost geometry](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/index.html) library.
 
 ## applies to
 

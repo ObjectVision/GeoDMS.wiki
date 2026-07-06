@@ -47,7 +47,7 @@ unit<uint32> SamplePoints: nrofrows = 100;
 attribute<DPoint> location (SamplePoints);  // random or measured points
 
 // Create Delaunay triangulation
-attribute<DPoint> triangles (poly, SamplePoints) := triangualize(location);
+attribute<DPoint> triangles (SamplePoints, poly) := triangualize(location);
 
 // The triangulation can be used for:
 // - Terrain modeling (TIN)

@@ -40,7 +40,7 @@ Ordering [[functions|operators and functions]] are used to compare or order [[da
 
 <!-- -->
 
-- [[min_elem]] - *the lowest values of the arguments*
+- [[min_elem]] - *the lowest value of the arguments*
 - [[min_elem_alldefined]] - *variant of the [[min_elem]] with defined values for all defined arguments*
 - [[min_elem_ifdefined]] - *variant of the [[min_elem]] with defined values for any defined arguments*
 

@@ -10,7 +10,7 @@
 
 ## definition
 
-Like the [[subset]] function, the select(*condition*) function results in a new [[uint32]] [[domain unit]] for which the values of the *condition* [[argument|argument]] are true.
+Like the [[subset]] function, the select(*condition*) function results in a new [[uint32]] [[domain unit]] for which the values of the *condition* [[argument]] are true.
 
 The difference with the subset/[[select_with_org_rel]] function is that the select does not result in a generated subitem (*nr_OrgEntity* for subset, *org_rel* for select_with_org_rel).
 

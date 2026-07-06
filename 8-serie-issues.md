@@ -5,7 +5,7 @@
 **configuration**: %RegressionTestsSourceDataDir%\\prj_snapshots\\RSLight2021_ontwikkel_2\\Runs\\PrepareData.dms
 
 a.k.a.
-D:\\SourceData\\RegressionTests\\prj_snapshots\\RSLight2021_ontwikkel_2\\Runs\\PrepareData.dms openklappen **item**: MaakOntkoppeldeBronData resulted in crash daarna: /MaakOntkoppeldeBronData/Generate_Run0 openenen
+D:\\SourceData\\RegressionTests\\prj_snapshots\\RSLight2021_ontwikkel_2\\Runs\\PrepareData.dms openklappen **item**: MaakOntkoppeldeBronData resulted in crash daarna: /MaakOntkoppeldeBronData/Generate_Run0 openen
 
 openklappen **item**: MaakOntkoppeldeBronData results in crash
 
@@ -17,7 +17,7 @@ MT settings 0 & 2 enabled, 1 & 3 disabled
 
 Part of the unit test
 
-# PARTALLY FIXED in 8.008: writing indirect data targets
+# PARTIALLY FIXED in 8.008: writing indirect data targets
 
 *GeoDMS version: 8.006*
 
@@ -167,13 +167,13 @@ table, application crashes
 **configuration**: %TstDir%\\Operator\\cfg\\microtst.dms a.k.a.
 C:\\dev\\tst\\operator\\cfg\\microtst.dms
 
-**select item** : BackGroundLayer/district/hoek in Map View, edit the color for the first class. Map View and Legend are not updated. Panning does not update the colors in the map, zooming does. For the Layer control the palette need to be hided and shown to update the color
+**select item** : BackGroundLayer/district/hoek in Map View, edit the color for the first class. Map View and Legend are not updated. Panning does not update the colors in the map, zooming does. For the Layer control the palette needs to be hidden and shown to update the color
 
 # FIXED in 8.026, Error in 8.024, Changing the Classification in Map View
 
 **configuration**: %TstDir%\\Operator\\cfg\\microtst.dms a.k.a. C:\\dev\\tst\\operator\\cfg\\microtst.dms
 
-**select item** : BackGroundLayer/district/hoek in Map View, activate the edit palette option, change the #Classes to 3 and choose equal counts, error: ValidateCount (3) failed becasue this unit has count 7. After clicking OK, the Map view is updated, but the count column is empty.
+**select item** : BackGroundLayer/district/hoek in Map View, activate the edit palette option, change the #Classes to 3 and choose equal counts, error: ValidateCount (3) failed because this unit has count 7. After clicking OK, the Map view is updated, but the count column is empty.
 
 # FIXED in 8.027, Error in 8.024, Table View not updated after selecting items
 
@@ -181,7 +181,7 @@ C:\\dev\\tst\\operator\\cfg\\microtst.dms
 
 **select item** : BackGroundLayer/district/hoek in TableView, select an entry with the select objects tool, table is not updated (blue color is not shown). After activating another cell, table is updated
 
-# FIXED in 8.027, Error in 8.024, Table View ony one selection action possible
+# FIXED in 8.027, Error in 8.024, Table View only one selection action possible
 
 **configuration**: %TstDir%\\Operator\\cfg\\microtst.dms a.k.a.
 C:\\dev\\tst\\operator\\cfg\\microtst.dms

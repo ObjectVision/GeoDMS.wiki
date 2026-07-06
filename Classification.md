@@ -1,6 +1,6 @@
 Numeric data items (see [[value types|value type]] Numerical) can be [[Numerical]] or [[Categorical]].
 
-1.  Numerical data need to be classified before it can presented in a map view. Classify means grouping the values of the original distribution in a limited set of classes. A class unit and a class break [[attribute]] are used for this purpose, see example 1.
+1.  Numerical data need to be classified before it can be presented in a map view. Classify means grouping the values of the original distribution in a limited set of classes. A class unit and a class break [[attribute]] are used for this purpose, see example 1.
 2.  Categorical data does not have to be classified before it can be presented in a map view, as it is already available in a limited set of classes. Still it can be useful to classify also this type of data, e.g. to reclassify groups to Low, Middle and High, see example 2.
 
 For each class of a class unit, [[visualisation styles|visualisation style]] (like colors) and labels can be configured. Labels describe the classes in the map view legend or in the table. The combination of class breaks (if necessary), the set of [[visualisation styles|visualisation style]] and labels is called a Classification Scheme. Classification schemes in the GeoDMS are usually configured in a Classifications Container.
@@ -35,7 +35,7 @@ unit<uint8> Ratio_12K: nrofrows = 12
    attribute<int32> g := max_elem(int32(0),min_elem(int32(255),( (int32(250) - b - r) *int32(2))));
 	
    attribute<uint32>  BrushColor := rgb(r,g,b) ,DialogType = "BrushColor";
-)
+}
 ```
 
 *example 2: Categorical data*
@@ -55,12 +55,12 @@ Classes), of a Classification Scheme. By configuring this cdf property, the GeoD
 
 By configuring the cdf property to a data item, the default Classification Scheme configured for the values unit is overruled.
 
-The class values unit is a uint8 [[unit]] called *m_4K*. Class units are usually configured in a Classification container. For the class unit, the [[nrofrows]] property need to be configured. In the example the class unit has 4 entries.
+The class values unit is a uint8 [[unit]] called *m_4K*. Class units are usually configured in a Classification container. For the class unit, the [[nrofrows]] property needs to be configured. In the example the class unit has 4 entries.
 
 In the 1.2 example, a color ramp is configured with calculation rules. Some notes to this configuration:
-<li>the red and blue are off (value =0) for a reasonable part of the palette. Therefore, they ramp from -120 till the point where they fade in</li>
-<li>values red and blue are clipped before green is calculated</li>
-<li>the green part in the middle is brighter for easier recognition. Hence that green is not only the difference in brightness from one color, but *int32(2)</li><BR>
+- the red and blue are off (value = 0) for a reasonable part of the palette. Therefore, they ramp from -120 till the point where they fade in
+- values red and blue are clipped before green is calculated
+- the green part in the middle is brighter for easier recognition. Hence that green is not only the difference in brightness from one color, but *int32(2)
 
 In example 2 the class unit is LS_pres (LandScapePressure). This class unit is also the values unit for items describing the landscape pressure in two classes.
 

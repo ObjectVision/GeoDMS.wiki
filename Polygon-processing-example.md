@@ -33,7 +33,6 @@ Test:
 - [[bg_buffer_multi_point]]
 - [[bg_buffer_multi_polygon]]
 - [[bg_buffer_point]]
-- [[bg_buffer__multi_polygon]]
 - [[bg_intersect]]
 - [[bg_simplify_linestring]]
 - [[bg_simplify_multi_polygon]]
@@ -43,38 +42,38 @@ Test:
 - [[overlay_polygon]]
 - [[overlay32]]
 - [[overlay64]]
-- [[partitioned_union_polygon]]
-- [[partitioned_union_polygon_d16D]]
-- [[partitioned_union_polygon_d16D_deflated]]
-- [[partitioned_union_polygon_d16D_filtered]]
-- [[partitioned_union_polygon_d16D_inflated]]
-- [[partitioned_union_polygon_deflated]]
-- [[partitioned_union_polygon_deflated_deflated]]
-- [[partitioned_union_polygon_deflated_filtered]]
-- [[partitioned_union_polygon_deflated_inflated]]
-- [[partitioned_union_polygon_filtered]]
-- [[partitioned_union_polygon_inflated]]
+- [[partitioned_union_polygon|Partitioned_union_polygon (dissolve by attribute)]]
+- partitioned_union_polygon_d16D
+- partitioned_union_polygon_d16D_deflated
+- partitioned_union_polygon_d16D_filtered
+- partitioned_union_polygon_d16D_inflated
+- partitioned_union_polygon_deflated
+- partitioned_union_polygon_deflated_deflated
+- partitioned_union_polygon_deflated_filtered
+- partitioned_union_polygon_deflated_inflated
+- partitioned_union_polygon_filtered
+- partitioned_union_polygon_inflated
 - [[points2polygon]]
-- [[polygon_filtered]]
+- [[polygon_filtered|Polygon filtered]]
 - [[split_partitioned_union_polygon]]
 - split_partitioned_union_polygon_deflated
 - split_partitioned_union_polygon_filtered
 - [[split_polygon]]
-- [[split_polygon_deflated]]
+- split_polygon_deflated
 - [[split_partitioned_union_polygon]]
-- [[union_polygon]]
-- [[union_polygon_filtered]]
+- [[union_polygon|Union_polygon (dissolve)]]
+- [[union_polygon_filtered|Polygon filtered]]
 
 
 What are these?
 - [[greedy_alloc]]
-- [[greedy_alloc_16]]
+- greedy_alloc_16
 - [[potential]]
-- [[potentialIpps64]]
-- [[potentialPacked]]
-- [[potentialRaw64]]
-- [[potentialRawPacked]]
-- [[potentialSlow]]
+- potentialIpps64
+- potentialPacked
+- potentialRaw64
+- potentialRawPacked
+- potentialSlow
 
 
 Base operators:
@@ -105,7 +104,7 @@ suffixes: 2x
 
 Suffix meaning: _[a][X][y]
 - a = i (inflate) or d (deflate)
-- X = 4, 8 16, X (degree of rounding)
+- X = 4, 8, 16, X (degree of rounding)
 - y = kernel shape = D (diagonal, diamond-shaped) or HV (horizontal and vertical, square-shaped)
 
 There are different ways of inflating polygons related to how angles are treated, i.e., differences in how the angles are rounded off. X represents a user-defined degree of roundness, which can be 4, 8, 16 or X. The suffix 'd' or 'hv' is used for the diagonal (diamond-shaped) or horizontal-vertical (square-shaped) kernel. For these inflations, the [Minkowski sum method](https://www.boost.org/doc/libs/1_51_0/libs/polygon/doc/gtl_minkowski_tutorial.htm) is used.

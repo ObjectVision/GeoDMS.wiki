@@ -1,4 +1,4 @@
-*[[Ordering functions]] greater than or equals to (>=)*
+*[[Ordering functions]] greater than or equal to (>=)*
 
 ## syntax
 
@@ -7,7 +7,7 @@
 
 ## definition
 
-ge(*a*, *b*) or *a* \> *b* results in a boolean [[data item]] indicating if the values of data item *a* are **greater than or equal to** the corresponding values of data item *b*.
+ge(*a*, *b*) or *a* >= *b* results in a boolean [[data item]] indicating if the values of data item *a* are **greater than or equal to** the corresponding values of data item *b*.
 
 ## description
 
@@ -48,4 +48,4 @@ Data items with Numeric, string or bool [[value type]]
 
 ## see also
 
-- [[greater than or equals to or right side has null values|ge_or_rhs_null]]
+- [[greater than or equal to or right side has null values|ge_or_rhs_null]]

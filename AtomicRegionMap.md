@@ -10,7 +10,7 @@ The [[values unit]] of this attribute must be the AtomicRegions [[unit]], the [[
 
 ## description
 
-If the [[overlay]] function is used to derive a AtomicRegions unit, the resulting UnionData [[subitem]] of this function can be used as a base for an AtomicRegionMap, see the example.
+If the [[overlay]] function is used to derive an AtomicRegions unit, the resulting UnionData [[subitem]] of this function can be used as a base for an AtomicRegionMap, see the example.
 
 The [[lookup]] operator is needed to relate the UnionData subitem to the LandUnitDomain for which the actual allocation is performed.
 

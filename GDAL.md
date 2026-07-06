@@ -4,7 +4,7 @@ Since version 7.400, GeoDMS uses GDAL 3 (regular updates, with [Microsoft's vcpk
 
 ## formats
 
-GDAL support the following [raster](https://gdal.org/drivers/raster/) and [vector](https://gdal.org/drivers/vector/) drivers.
+GDAL supports the following [raster](https://gdal.org/drivers/raster/) and [vector](https://gdal.org/drivers/vector/) drivers.
 
 The following table shows which formats are tested/documented. Other formats may also work, but are not (yet) supported.
 The second and third column indicates which StorageType to use for the format.
@@ -27,7 +27,7 @@ The second and third column indicates which StorageType to use for the format.
 
 As it is possible to read multiple data formats with GDAL, a specific driver needs to be chosen to open a dataset.
 
-The default behavior is that GDAL tries to open the dataset based on the the file/database extension. The first driver that successfully manages to open the given dataset is used for further reading. It is possible to overrule this driver, e.g. if you want to open a dataset specifically with the netCDF driver use:
+The default behavior is that GDAL tries to open the dataset based on the file/database extension. The first driver that successfully manages to open the given dataset is used for further reading. It is possible to overrule this driver, e.g. if you want to open a dataset specifically with the netCDF driver use:
 
 ```
 parameter<string> GDAL_Driver : ['netCDF'];

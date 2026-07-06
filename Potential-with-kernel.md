@@ -69,9 +69,9 @@ In the example two [[grid domains|grid domain]] are in use
 1.  A [[geographic|geography]] grid with values from which the attribute *isWetland* is derived, read from an [[Arc Info Binary Grid]]. The files for this grid are stored in a *%SourceDataDir%/SpaceToGo* folder.
 2.  A non geographic grid domain (the values are not related to a location on the earth surface), a so-called [[kernel]], in the example named: *pot50km*.
 
-The actual [[potential]] calculations is perfomed in the bold line. Both [[arguments|argument]] are converted to float32 [[value types|value type]], as this is required for the potential function.
+The actual [[potential]] calculation is performed in the line configuring the *Potential50km* attribute. Both [[arguments|argument]] are converted to float32 [[value types|value type]], as this is required for the potential function.
 
-The calculated results are stored in a [[GeoTiff]] file called: *potential50km_tiff*.
+The calculated results are stored in a [[GeoTiff]] file called: *Potential50km_float32.tif*.
 
 ## performance
 

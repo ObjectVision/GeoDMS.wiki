@@ -19,7 +19,7 @@ Assume this data is read from a .[[csv]] storage, the GeoDMS configuration would
 
 ```
 unit<uint32> DistrictTimePeriod:
-   StorageName      =  "%SourceDataProjDir/districs.csv"
+   StorageName      =  "%SourceDataProjDir%/districts.csv"
 ,  StorageType      =  "gdal.vect"
 ,  StorageReadOnly  = "True"
 {
@@ -33,7 +33,7 @@ unit<uint32> DistrictTimePeriod:
 
 ## result
 
-A potential crosstab, based on the source data, could look like this (each cell value is the sum of the number inhabitants for the state in the indicated year) :
+A potential crosstab, based on the source data, could look like this (each cell value is the sum of the number of inhabitants for the state in the indicated year):
 
 | **statename / year** | **2000** | **..** | **2010** |
 |----------------------|----------|--------|----------|
@@ -78,7 +78,7 @@ container CrossTab_SumInhabitants :=
 ```
 
 In which TimePeriod/name is a string attribute with valid [[tree item]] names for the TimePeriod domain unit. In the sum the number of inhabitants is applied if the condition on the TimePeriod is true, if
-not the value 0 is summed. This works well for quantities, but not for intensive variables like temperature. For these variables, use a missing value indication (for instance 0 / 0) in stead of zero, see next example:
+not the value 0 is summed. This works well for quantities, but not for intensive variables like temperature. For these variables, use a missing value indication (for instance 0 / 0) instead of zero, see next example:
 
 Mean Temperature per State and TimePeriod
 
@@ -87,7 +87,7 @@ container CrossTab_MeanTemperature :=
    for_each_nedv(
         TimePeriod/name
       ,'mean(
-           DistrictTimePeriod/TimePeriod_rel == ' + string((id(TimePeriod)) +'[TimePeriod]
+           DistrictTimePeriod/TimePeriod_rel == ' + string(id(TimePeriod)) +'[TimePeriod]
              ? DistrictTimePeriod/AverageTemperature 
              : (0 / 0)[degrees_celsius]
          , DistrictTimePeriod/state_rel)'

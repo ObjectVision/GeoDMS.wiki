@@ -1,6 +1,6 @@
 If a dll from the Microsoft Runtime libraries is missing on your system, an error such as these may occur:
 
-[[images/VCRUNTIME.jpg]]
+![](images/VCRUNTIME.jpg)
 
 ## solution
 

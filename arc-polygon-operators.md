@@ -8,7 +8,7 @@ Arc-polygon operators measure, transform, and buffer [[arc]] (linestring) geomet
 * [[mls_length]] - *calculate the total length of each multi-linestring (sum of all component arcs)*
 * [[split_multi_linestring]] - *split multi-linestrings into individual single-linestring parts, each as a separate domain entry*
 * [[arc2segm]] - *decompose each arc or polygon into individual line segments (pairs of consecutive vertices)*
-* arc2segm_uint64  - *variant of [[arc2segm]] that returns uint64 index values; for use with large datasets*
+* arc2segm_uint64 - *variant of [[arc2segm]] that returns uint64 index values; for use with large datasets*
 
 #### Simplification operators:
 

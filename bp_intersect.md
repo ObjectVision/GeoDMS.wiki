@@ -48,5 +48,5 @@ attribute<ipoint> geometry_intersection (district) := district/geometry * munici
 * [bp_xor](bp_xor)
 * [geos_intersect](geos_intersect)
 * [cgal_intersect](cgal_intersect)
-* [Mul (polygon intersection)](Mul-(polygon-intersection))
+* [[Mul (polygon intersection)]]
 

@@ -7,7 +7,7 @@
 
 ## definition
 
-gt(*a*, *b*) or *a* \> *b* results in a boolean [[data item]] indicating if the values of data item *a* are **greater than ** the corresponding values of data item *b*.
+gt(*a*, *b*) or *a* \> *b* results in a boolean [[data item]] indicating if the values of data item *a* are **greater than** the corresponding values of data item *b*.
 
 ## description
 

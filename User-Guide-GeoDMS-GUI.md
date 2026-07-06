@@ -1,9 +1,9 @@
-[[images/GUI/qt.png]]
+![](images/GUI/qt.png)
 
 ## introduction
-This guide focuses mainly on the user, who views the primary data, calculates model results, initiates new cases and makes limited extensions and editions to the configuration. A detailed description of the structure of the client application, the different viewers and the composers are, therefore, described. This user guide does not contain sufficient information for modelers to set up a new configuration or a new calculation scheme. For this purpose, we refer to the section [[How To Model]], describing the basics on how to configure a model with the GeoDMS.
+This guide focuses mainly on the user, who views the primary data, calculates model results, initiates new cases and makes limited extensions and edits to the configuration. A detailed description of the structure of the client application, the different viewers and the composers is, therefore, given. This user guide does not contain sufficient information for modelers to set up a new configuration or a new calculation scheme. For this purpose, we refer to the section [[How To Model]], describing the basics on how to configure a model with the GeoDMS.
 
-The GeoDMS GUI is a Windows-based application. This user guide does not describe the generic Windows functionality like how to close, maximize or minimize a window. For more information on these topics refer to your Windows user guide. An Internet connection and installed browser are preferred, as the most actual help can be found at the above-mentioned website. 
+The GeoDMS GUI is a Windows-based application. This user guide does not describe the generic Windows functionality like how to close, maximize or minimize a window. For more information on these topics refer to your Windows user guide. An Internet connection and installed browser are preferred, as the most current help can be found on this wiki. 
 
 ## topics
 - [[Desktop components]]

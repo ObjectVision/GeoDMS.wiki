@@ -1,5 +1,5 @@
-A third (except from [[gdal.vect]] and the [[TableChopper|TableChopper (read ascii file)]]) alternative for reading ASCII files is the
-[ODBC](https://en.wikipedia.org/wiki/Open_Database_Connectivity) text driver, but this is not is advised for the following reasons:
+A third (apart from [[gdal.vect]] and the [[TableChopper|TableChopper (read ascii file)]]) alternative for reading ASCII files is the
+[ODBC](https://en.wikipedia.org/wiki/Open_Database_Connectivity) text driver, but this is not advised for the following reasons:
 
 - With ODBC the decimal separator is based on the regional settings of the system, which causes problems if the application is used on multiple systems with different regional settings.
 - The ODBC text driver requires meta information stored in a schema.ini file in the same directory as the source data files. This is easily forgotten, resulting in unexpected errors.

@@ -2,9 +2,9 @@ To run the [[GeoDMSRun]], activate the Command Prompt Window. The GeoDMSRun.exe 
 
 -   (Optional) */Llogfilename* (since version 5.55)
 -   (Optional) any combination of /C1 /S1 /C2 /S2 /C3 /S3 to Clear or Set Multiple Threading level 1, 2, or 3. If these parameters are not     configured, the default settings (see the GUI, Tools> Options> Advanced dialog) are used. 
--   (Optional) /CW or /SW, which sets or clears producing warnings on depreciated case mix-ups in tokens, which are item names and function names.
+-   (Optional) /CW or /SW, which sets or clears producing warnings on deprecated case mix-ups in tokens, which are item names and function names.
 -   (Required) *ConfigFileName*
--   zero or more [[tree items|tree item]] names (space separated) to be calculated. Multiple item names can be specified, calculated results will be saved in storage's were configured.
+-   zero or more [[tree items|tree item]] names (space separated) to be calculated. Multiple item names can be specified, calculated results will be saved in storages where configured.
 
 ### examples
 
@@ -39,7 +39,7 @@ quotes are not needed, as spaces are not allowed in these names. Note that: The 
 from the registry key Software\ObjectVision\DMS\LocalDataDir (default: C:\LocalData) which can be changed in the Tools -> Options
 dialog from the [[GeoDMS GUI]]. 
 
-The GeoDMS GUI settings about logging as saved in the registry is ignored for the GeoDMSRun, use the /L option to enable logging.
+The GeoDMS GUI settings about logging as saved in the registry are ignored for the GeoDMSRun, use the /L option to enable logging.
 
 Commands can also be combined in a [batch file](https://en.wikipedia.org/wiki/Batch_file).
 

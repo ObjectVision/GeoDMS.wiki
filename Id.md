@@ -16,7 +16,7 @@ An id(*domain unit*, [[relation]]) function is not implemented. Use the [[cumula
 
 ## applies to
 
-- [[unit]] with [[value type]] of the group CanBedomain unit
+- [[unit]] with [[value type]] of the group CanBeDomainUnit
 
 ## example
 

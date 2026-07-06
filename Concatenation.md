@@ -19,7 +19,7 @@ The [[+ operator|add]] is also in use for numeric additions. String concatenatio
 
 ## conditions
 
-The [[domain units|domain unit]] of all arguments must match or be [[void]] (string [literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) and [[parameters|parameter]] can be concatenated with any string data item.
+The [[domain units|domain unit]] of all arguments must match or be [[void]] (string [literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) and [[parameters|parameter]] can be concatenated with any string data item).
 
 ## example
 ```
@@ -28,10 +28,10 @@ attribute<string> AandB (ADomain) := A + B;
 
 | A                  | B                   |**AandB**                            |
 |--------------------|---------------------|-------------------------------------|
-| 'Test'             | 'Test2'             | **'TestTest2**'                     |
+| 'Test'             | 'Test2'             | **'TestTest2'**                     |
 | '88hallo99'        | null                | **null**                            |
-| '+)'               | '-'                 | **'+)-**'                           |
-| 'twee woorden'     | 'drie woorden test' | **'twee woordendrie woorden test**' |
+| '+)'               | '-'                 | **'+)-'**                           |
+| 'twee woorden'     | 'drie woorden test' | **'twee woordendrie woorden test'** |
 | ' test met spatie' | ' _woord'           | **' test met spatie _woord'**       |
 
 *ADomain, nr of rows = 5*

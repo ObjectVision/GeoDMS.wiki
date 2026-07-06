@@ -8,7 +8,7 @@
 ## definition
 
 - AsItemList(*string_dataitem*) results in a string [[parameter]] with **all values** of *string_dataitem*, **comma delimited**.
-- AsItemList(*string_dataitem*, *relation*) results in a string [[attribute]] with all values of *string_dataitem*, , comma delimited, grouped by the     [[relation]] [[data item]]. The [[domain unit]] of the resulting attribute is the [[values unit]] of the *[[relation]]* [[argument]].
+- AsItemList(*string_dataitem*, *relation*) results in a string [[attribute]] with all values of *string_dataitem*, comma delimited, grouped by the [[relation]] [[data item]]. The [[domain unit]] of the resulting attribute is the [[values unit]] of the *[[relation]]* [[argument]].
 
 ## applies to
 
@@ -50,9 +50,9 @@ result = 'Groningen,Delfzijl,Winschoten,Leeuwarden,Dokkum,Bolsward,Emmen,Assen,H
 
 | **CityList**                        |
 |-------------------------------------|
-| **'Groningen,Delfzijl,Winschoten**' |
-| **'Leeuwarden,Dokkum,Bolsward**'    |
-| **'Emmen,Assen,Hoogeveen**'         |
+| **'Groningen,Delfzijl,Winschoten'** |
+| **'Leeuwarden,Dokkum,Bolsward'**    |
+| **'Emmen,Assen,Hoogeveen'**         |
 
 *domain Region, nr of rows = 3*
 

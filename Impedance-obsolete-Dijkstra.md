@@ -1,12 +1,12 @@
-*[[Network functions]] obsolete: dijkstra *
+*[[Network functions]] obsolete: dijkstra*
 
 > **⚠️ OBSOLETE**: This function is **deprecated** in GeoDMS 19.x and **obsolete** in GeoDMS 20.x. It will be **removed** in GeoDMS 21.x.
 >
-> **Use instead**: [[impedance_table]] (replacement for `dijkstra_s`)
+> **Use instead**: [[impedance_table|impedance_table(...)]] (replacement for `dijkstra_s`)
 
 ## syntax
 
-- dijkstra(*impedance*: LinkSet-\>Measure, *F1*: LinkSet-\>NodeSet, *F2*: LinkSet-\>NodeSet, *startNodes*: startNode-\>NodeSet)
+- dijkstra(*impedance*: LinkSet->Measure, *F1*: LinkSet->NodeSet, *F2*: LinkSet->NodeSet, *startNodes*: startNode->NodeSet)
 
 ## definition
 
@@ -27,16 +27,16 @@ The function results in an impedance for the nodes in the nodeset.
 
 Use the [[lookup]] function to relate these impedances to a set of destinations (see example).
 
-The dijkstra function result also contains a [[subitem]]] named traceback which indicates for each node which link brings it back one step further back towards the nearest start-node. This traceback item can be used to calculate a flow. Use the [[trace_back]] function for this purpose.
+The dijkstra function result also contains a [[subitem]] named traceback which indicates for each node which link brings it one step further back towards the nearest start-node. This traceback item can be used to calculate a flow. Use the [[trace_back]] function for this purpose.
 
-The dijkstra function is used to apply the [dijkstra algorithm](https://en.wikipedia.org/wiki/Dijkstra's_algorithm) in a [undirected
+The dijkstra function is used to apply the [dijkstra algorithm](https://en.wikipedia.org/wiki/Dijkstra's_algorithm) in an [undirected
 graph](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph).
 All links can be traversed in both directions. Use the dijkstra_directed function for directed [graphs](https://en.wikipedia.org/wiki/Directed_graph).
 
 ## applies to
 
 - data item *impedance* with float32 or float64 [[value type]]
-- data items *F1*, *F2* and *nr_destnode* with unit32 value type
+- data items *F1*, *F2* and *nr_destnode* with uint32 value type
 
 ## conditions
 

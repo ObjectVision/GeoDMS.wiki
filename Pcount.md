@@ -6,7 +6,7 @@
 - pcount_uint8(*a*), pcount_uint16(*a*), pcount_uint32(*a*), pcount_uint64(*a*)
 
 ## description
-pcount is short for partition count, and is used to obtain a count for each possible value of a relational attribute, i.e. an attribute with values than is or can be the domain of other attributes.
+pcount is short for partition count, and is used to obtain a count for each possible value of a relational attribute, i.e. an attribute with a values unit that is or can be the domain of other attributes.
 
 The domain of the results of these functions is set to the values unit of the argument *a*.
 
@@ -17,7 +17,7 @@ The domain of the results of these functions is set to the values unit of the ar
   - Int64, UInt64, IPoint, UPoint -> UInt64.
 - pcount_uint(8|16|32|64)(a) are pcount variants resulting in uint8, uint16, uint32, or uint64 [[data items|data item]] respectively, which saves memory when one knows that the number of occurrences of each value of *a* does not exceed the maximum number of the specified values type.
 
-Use the [[has_any]] (*a*) function if only the occurence of values is required.
+Use the [[has_any]] (*a*) function if only the occurrence of values is required.
 
 ## applies to
 

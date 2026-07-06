@@ -8,7 +8,7 @@ Usually uint8 or uint32 [[value types|value type]] are used for one-dimensional 
 
 The uint8 value type is used for domains with a limited set of elements, e.g. for class units. The maximum number of elements of a uint8 domain is 254.
 
-For domain units with more elements, up to 4.294.967.294 elements, use a uint32 value type. Other less frequently used value types as domain unit.
+For domain units with more elements, up to 4.294.967.294 elements, use a uint32 value type. Other less frequently used value types as domain unit are:
 
 -   bool/uint2/uint4 types for domains with a very limited set of elements
 -   uint64 in a 64 bits environment for domain with more than 4.294.967.294 elements.
@@ -56,4 +56,4 @@ elements of the domain unit [[cardinality]] is derived from the number of record
 
 In the second example (ehs_class) the NrOfRows property is configured to define the cardinality.
 
-In both example [[subitem]] are configured (geometry, buildingyear and color). As these data item have their domain units as parent item, the domain unit is derived from the [[parent item]] and has to be configured explicitly.
+In both examples [[subitem]] are configured (geometry, buildingyear and color). As these data items have their domain units as parent item, the domain unit is derived from the [[parent item]] and does not have to be configured explicitly.

@@ -1,6 +1,6 @@
 *[[Geometric functions]] bg_buffer_multi_point*
 
-[[images/Bg_buffer_multi_point.png]]
+![](images/Bg_buffer_multi_point.png)
 
 ## syntax
 
@@ -10,9 +10,9 @@
 
 bg_buffer_multi_point(*multipoint_data_item*, *size*, *nr_angles*) results in a multi [[polygon]] [[data item]] with buffer circles around each coordinate in the *multipoint_data_item*. The resulting data item has the same [[domain unit]] as the *multipoint_data_item*.
 
-The *size* arguments indicate the buffer circle size.
+The *size* argument indicates the buffer circle size.
 
-The *nr_angles* arguments indicate how many angles are used to make the buffer circles. More angles result in smoother circles but also in more data.
+The *nr_angles* argument indicates how many angles are used to make the buffer circles. More angles result in smoother circles but also in more data.
 
 The *bg_* prefix of the function name indicates that the implementation of the operator uses [boost geometry](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/index.html)
 library, more specifically, the [buffer](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/geometry/reference/algorithms/buffer/buffer_4.html)

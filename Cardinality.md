@@ -1,7 +1,7 @@
 the cardinality of a [[domain unit]] is defined as:
 
 - the number of rows (elements) for [[one-dimensional domains|one dimensional domain]] (table)
-- the number or rows and columns (elements) for [[two-dimensional domains|two dimensional domain]] ([[grid domain]])
+- the number of rows and columns (elements) for [[two-dimensional domains|two dimensional domain]] ([[grid domain]])
 
 The cardinality can be:
 

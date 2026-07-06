@@ -18,7 +18,7 @@ The GeoDMS uses a configuration language to configure source data, calculation s
 
 ## declarative language
 
-The GeoDMS configuration language is a [declarative](https://en.wikipedia.org/wiki/Declarative_programming) language. This means you configure what needs to be calculated and how the results needs to be presented. How calculations are performed in an efficient way is encapsulated in the implementation of each [[operator and function|Operators and functions]] that can be configured in an [[expression]].
+The GeoDMS configuration language is a [declarative](https://en.wikipedia.org/wiki/Declarative_programming) language. This means you configure what needs to be calculated and how the results need to be presented. How calculations are performed in an efficient way is encapsulated in the implementation of each [[operator and function|Operators and functions]] that can be configured in an [[expression]].
 
 ## topics
 -   [[Configuration Basics]]

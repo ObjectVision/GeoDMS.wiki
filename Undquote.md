@@ -18,13 +18,13 @@ data item *string_dataitem* with string [[value type]]
 attribute<string> undquoteA (ADomain) := undquote(A);
 ```
 
-| A                    | **unquoteA**           |
+| A                    | **undquoteA**          |
 |----------------------|------------------------|
-| '"Test"'             | **'Test**'             |
-| '"88hallo99"'        | **'88hallo99**'        |
-| '"+)"'               | **'+)**'               |
-| '"twee woorden"'     | **'twee woorden**'     |
-| '" test met spatie"' | **' test met spatie**' |
+| '"Test"'             | **'Test'**             |
+| '"88hallo99"'        | **'88hallo99'**        |
+| '"+)"'               | **'+)'**               |
+| '"twee woorden"'     | **'twee woorden'**     |
+| '" test met spatie"' | **' test met spatie'** |
 
 *ADomain, nr of rows = 5*
 

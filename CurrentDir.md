@@ -14,4 +14,4 @@
 parameter<string> cdir := CurrentDir();
 ```
 
-*result: cdir = 'c:/data/dev/prj/tst/Operator/cfg*'
+*result: cdir = 'c:/data/dev/prj/tst/Operator/cfg'*

@@ -13,6 +13,6 @@ unit<uint32> house
 }
 ```
 
-The ZoomInLimit parameter(The name of the subitem parameters have no functional meaning, but for transparency reasons it is advised to use clear names) with the [[property]] [[DialogType]] configured to "MinPixSize", configures the lower limit of the zoom range for all data items with house as domain unit.The ZoomOutLimit with the property DialogType configured to "MaxPixSize" configures the upper limit.
+The ZoomInLimit parameter (the names of the subitem parameters have no functional meaning, but for transparency reasons it is advised to use clear names) with the [[property]] [[DialogType]] configured to "MinPixSize", configures the lower limit of the zoom range for all data items with house as domain unit. The ZoomOutLimit with the property DialogType configured to "MaxPixSize" configures the upper limit.
 
 The values for these limits are configured as [[expressions|expression]] in the [[metric]] of the coordinate system used, in the example meters. The configured parameters in the example define that this layer will be visualised if the zoom level is more than 0.00025 meter and less than 200.0 meter for one pixel.

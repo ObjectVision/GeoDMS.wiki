@@ -7,7 +7,7 @@ If no font is configured, the GeoDMS own font is used. This font is part of the 
 
 _The font contains the following characters:_
 
-[[images/dms_ttf.png]]  
+![](images/dms_ttf.png)  
 
 Use the SymbolIndex [[parameter]] to configure a character from this set, see the example:
 
@@ -19,7 +19,7 @@ parameter<int16> SymbolIndex := 35s, DialogType = "SymbolIndex"; // results in c
 
 ## other fonts
 
-Other fonts can be used as well. They need to be configured with the SymbolFont parameter, see exanple:
+Other fonts can be used as well. They need to be configured with the SymbolFont parameter, see example:
 
 ```
 parameter<string> SymbolFont := 'Tahoma'   , DialogType = "SymbolFont";

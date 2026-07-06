@@ -17,7 +17,7 @@ ESDL-files using a python script.
     2.  Choose the study area *'RegioNamen*'
     3.  Choose the scenario *'ScenarioNaam*'
         1.  Each time there is the ScenarioNaam on one line, and the
-            under it holds the strategies. Comment/uncomment in duo's.
+            line under it holds the strategies. Comment/uncomment in duo's.
         2.  If you have selected a scenario, run the file by pressing
             F5. If it is done, choose the next scenario and run again.
     4.  The output is automatically saved to the MONDAINE hub and to

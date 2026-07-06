@@ -1,8 +1,8 @@
 Coordinates in the GeoDMS can be converted between and within [[coordinate systems|coordinate system]]. This can be useful if:
-- your source data uses different coordinates as your project
+- your source data uses different coordinates than your project
 - you want to convert vector data to grids or vice versa 
 - your coordinates need to be converted to integer coordinates for polygon operations
-- your want to [simplify your geometry](https://strk.kbt.io/blog/2012/04/13/simplifying-a-map-layer-using-postgis-topology/)
+- you want to [simplify your geometry](https://strk.kbt.io/blog/2012/04/13/simplifying-a-map-layer-using-postgis-topology/)
 
 ## between different coordinate systems
 
@@ -33,13 +33,13 @@ conversions within a coordinate system, for instance to integer coordinates or f
 1) configure the new [[values unit]] with an [[expression]] relating to the original values unit.
 2) relate the coordinates with the [[value]] function
 
-See the following example (default order of Y, X in point functions, see [[XY order]]:
+See the following example (default order of Y, X in point functions, see [[XY order]]):
 ```
 unit<float32> m               := baseunit('m', float32), label = "meter";
 unit<fpoint>  point_rd_base   : SpatialReference = "EPSG:28992";
 unit<fpoint>  point_rd        := range(point_rd_base, point(300000[m],0[m]), point(625000[m],280000[m]));
 unit<ipoint>  point_rd_ipoint := ipoint(point_rd);
-unit<ipoint>  point_rd_hectom := //values unit for rijkdsriehoek coordinates in hectometers
+unit<ipoint>  point_rd_hectom := //values unit for rijksdriehoek coordinates in hectometers
   gridset(point_rd, point(100f, 100f, point_rd), point(0f, 0f, point_rd), ipoint);
 
 attribute<point_rd>        geometry        (DomainUnit, polygon);
@@ -47,7 +47,7 @@ attribute<point_rd_ipoint> geometry_ipoint (DomainUnit, polygon) := geometry[poi
 attribute<point_rd_hectom> geometry_hectom (DomainUnit, polygon) := geometry[point_rd_hectom];
 ```
 
-The point_rd_ipoint && point_rd_hectom values units are configured based on the base unit of this coordinate system: point_rd (in meters).
+The point_rd_ipoint and point_rd_hectom values units are configured based on the base unit of this coordinate system: point_rd (in meters).
 
 The geometry_ipoint [[attribute]] results in an integer variant of the geometry coordinates. The geometry_hectom attribute results in coordinates in hectometer.
 
@@ -55,7 +55,7 @@ The geometry_ipoint [[attribute]] results in an integer variant of the geometry 
 
 For [[polygon data|polygon]], converting coordinates might result in unexpected lines in the visualisation, see the next example:
 
-[[images/ConvertCoordinatesIssue.png]]
+![](images/ConvertCoordinatesIssue.png)
 
 This is related to the polygon data model, using artificial lines between rings. This issue can be solved by [[cleaning the polygon geometry|clean polygon geometry]].
 

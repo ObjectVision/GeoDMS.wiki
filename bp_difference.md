@@ -48,5 +48,5 @@ attribute<ipoint> geometry_difference (district) := district/geometry - water/ge
 * [bp_xor](bp_xor)
 * [geos_difference](geos_difference)
 * [cgal_difference](cgal_difference)
-* [Sub (difference)](Sub-(difference))
+* [[Sub (difference)]]
 

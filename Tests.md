@@ -2,11 +2,11 @@ The GeoDMS software is tested on multiple aspects (improving our test process is
 
 ## performance/expected results
 
-Until October 2021 we tested our software on OVDB01, an Intel(R) Core(TM) i7-2600 CPU @ 3.40GH machine with 4 cores and 16 GB RAM memory.
+Until October 2021 we tested our software on OVDB01, an Intel(R) Core(TM) i7-2600 CPU @ 3.40GHz machine with 4 cores and 16 GB RAM memory.
 
 For our new projects we prefer to test on a machine with more cores and RAM memory.
 
-Therefore since October 2021 we migrated our tests to OVSRV05, an AMD Ryzen 9 5900X CPU @ 3.70GH machine with 24 cores and 64 GB RAM memory.
+Therefore since October 2021 we migrated our tests to OVSRV05, an AMD Ryzen 9 5900X CPU @ 3.70GHz machine with 24 cores and 64 GB RAM memory.
 
 **OVSRV05:**
 

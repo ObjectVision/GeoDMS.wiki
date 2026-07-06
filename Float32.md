@@ -2,7 +2,7 @@
 
 ## concept
 
-1.  float32 a 32 bits (4 bytes) floating point [[value type]].
+1.  float32 is a 32 bits (4 bytes) floating point [[value type]].
 2.  float32() is a function converting [[data items|data item]] or [[units|unit]] of other value types to the float32 value type.
 
 This page describes the float32() function.
@@ -36,7 +36,7 @@ data item or unit with Numeric, uint2, uint4, bool or string value type
 1. parameter<float32> float32Numeric1 := float32(1);
 2. parameter<float32> float32Numeric1 := 1f;
 
-3. attribute<float32> float32A (ADomain) := float32(A);    `
+3. attribute<float32> float32A (ADomain) := float32(A);
 4. attribute<float32> float32B (ADomain) := float32(B);
 ```
 

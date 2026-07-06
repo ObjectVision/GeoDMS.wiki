@@ -12,7 +12,7 @@ The number of elements of the new domain unit is the multiplication of the numbe
 
 ## description
 
-The combine function generates [[subitems|subitem]], relations to the individual original domains. In the example *first_rel* for NHDomain and *second_rel* for YearDomain. N.B. when combining large domains, using these relations can explode memory usage. It is advised to prevent using those is those situations. It can therefore be useful to use the combine variant that doesn't create the subitems: [[combine_unit_uint8_16_32_64]].
+The combine function generates [[subitems|subitem]], relations to the individual original domains. In the example *first_rel* for NHDomain and *second_rel* for YearDomain. N.B. when combining large domains, using these relations can explode memory usage. It is advised to prevent using those in those situations. It can therefore be useful to use the combine variant that doesn't create the subitems: [[combine_unit_uint8_16_32_64]].
 
 These [[data items|data item]] contain [[relations|relation]] to the original [[domain unit]] and can be used in a [[lookup]] function to relate [[attributes|attribute]] to the new [[domain unit]], see the example.
 
@@ -40,7 +40,7 @@ unit<uint32> NHCityYear := combine(NHCity, YearDomain)
    attribute<string> NHCity_name := NHCity/name[first_rel];
    attribute<string> Year        := YearDomain/Year[second_rel];
 }
-````
+```
 
 ## see also
 

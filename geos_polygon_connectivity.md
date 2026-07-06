@@ -10,7 +10,7 @@ geos_polygon_connectivity(*polygon_data_item*) finds all pairs of adjacent (touc
 
 The result is a new domain unit (uint32) where each entry represents one adjacency relationship between two polygons. Two sub-attributes relate each entry back to the first and second polygon in the pair.
 
-The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](geos).
+The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
 ## applies to
 

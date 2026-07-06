@@ -8,7 +8,7 @@ Miscellaneous [[functions|Operators and functions]] are functions not categorise
 - [[SubTree_PropValues]]   - *string attribute with the value of the property of all subitems*
 - [[Inherited_PropValues]] - *string attribute with the value of the property of all subitems and referred items*
 - [[rnd_uniform]] - *data item with pseudo random values*
-- [[rnd_permutation]] - *random permutation of the index numbers of the domainunit argument*
+- [[rnd_permutation]] - *random permutation of the index numbers of the domain unit argument*
 - [[subitem]] - *reference to the subitem of a parent item*
 - [[GeoDMSVersion]] - *parameter with the GeoDMS version number, function has become obsolete*
 - [[GeoDmsMajorVersionNumber]] - *parameter with the GeoDMS major version number*

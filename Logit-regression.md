@@ -14,7 +14,7 @@ Note that:
 
 # observed data
 
-Observed choices $Y_{ij}$ are assumed to be drawn from a [repreated Bernoulli experiment](http://en.wikipedia.org/wiki/Bernoulli_trial) with
+Observed choices $Y_{ij}$ are assumed to be drawn from a [repeated Bernoulli experiment](http://en.wikipedia.org/wiki/Bernoulli_trial) with
 probabilites $P(i→j)$.
 
 Thus $P(Y) = \\prod\\limits_{ij} {N_i ! \\times P(i \\to j)^{Y_{ij}} \\over Y_{ij}! }$ with $N_i := \\sum\\limits_{j} Y_{ij}$.
@@ -44,7 +44,7 @@ The latter specification can be reduced to the more generic form by:
 -   assigning a unique $p$ to each $jq$ combination, represented by $A_{jq}^p$.
 -   defining $X_{ij}^p := A_{jq}^p \\times X_i^q$ for $j = 2..k$, thus creating redundant and zero data values.
 
-However, a generical model cannot be reduced to a specification with different $β$'s for each alternative choice unless the latter parameter space can be restricted to contain no more dimensions than a generic form. With large $n$ and $k$, the data values $X_{ijk}$ can be huge. To mitigate the data size, the following tricks can be applied:
+However, a generic model cannot be reduced to a specification with different $β$'s for each alternative choice unless the latter parameter space can be restricted to contain no more dimensions than a generic form. With large $n$ and $k$, the data values $X_{ijk}$ can be huge. To mitigate the data size, the following tricks can be applied:
 
 -   limit the set of combinations of $i$ and $j$ to the most probable or near $j$'s for each $i$ and/or cluster the other $j$'s.
 -   use only a sample from the set of possible $i$'s.
@@ -70,11 +70,11 @@ Thus, for each $p$:
 $\\sum\\limits_{ij} Y_{ij} \\times X_{ijp} = \\sum\\limits_{ij} N_i \\times P_{ij} \\times X_{ijp}$ as ${ \\partial v_{ij} \\over \\partial \\beta_p } = X^p_{ij}$ and 
 
 $({\\partial log \\sum\\limits_{j}w_{ij} \\over \\partial \\beta_p } 
-\\times {\\sum\\limits_{j} {\\partial w_{ij} / \\partial \\beta_p } \\over \\sum\\limits_{j}w_{ij} } 
-\\times {\\sum\\limits_{j} {w_{ij} \\times \\partial v_{ij} / \\partial \\beta_p } \\over \\sum\\limits_{j}w_{ij} }
-\\times {\\sum\\limits_{j} {w_{ij} \\times X_{ijp} } \\over \\sum\\limits_{j}w_{ij} }
-\\times \\sum\\limits_{j} P_{ij} \\times X_{ijp} )$
+= {\\sum\\limits_{j} {\\partial w_{ij} / \\partial \\beta_p } \\over \\sum\\limits_{j}w_{ij} } 
+= {\\sum\\limits_{j} {w_{ij} \\times \\partial v_{ij} / \\partial \\beta_p } \\over \\sum\\limits_{j}w_{ij} }
+= {\\sum\\limits_{j} {w_{ij} \\times X_{ijp} } \\over \\sum\\limits_{j}w_{ij} }
+= \\sum\\limits_{j} P_{ij} \\times X_{ijp} )$
 
 # example
 
-logit regression of rehousing logit_regression_of_rehousing "wikilink".
+logit regression of rehousing.

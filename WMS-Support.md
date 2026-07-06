@@ -2,9 +2,9 @@
 
 The GeoDMS supports [web mapping services (WMS)](https://nl.wikipedia.org/wiki/Web_Map_Service) as an alternative [[background layer]].
 
-With a WMS scale dependent and fast background layers can be presented in the map view, without having to add/update data for a project. See [[background layer]] for examples on how to configure.
+With a WMS, scale dependent and fast background layers can be presented in the map view, without having to add/update data for a project. See [[background layer]] for examples on how to configure.
 
-[[images/WMS_w700.png]]
+![](images/WMS_w700.png)
 
 WMS services work with fixed scale levels, in the GeoDMS the user is free to choose the area of interest (and derived scale). With the pop-up menu option Zoom 1 Grid to 1 Pixel it's easy to select a scale level with an optimal rendering quality.
 

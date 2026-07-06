@@ -16,9 +16,9 @@ The result contains the following attributes:
 -   dist: the distance between the point from the *points* and the CutPoint on the arc/polygon outline from the *arcs*;
 -   ArcID: the [[relation]] for each entry of the domain unit of the *points* to the connected arc of the *arcs* domain unit;
 -   CutPoint: The coordinate of the connection point on the arcs;
--   InArc: true if the CutPoint is not the first or last point
--   InSegm, true if the CutPoint is not an (intermediate or final) point of the sequence of points.
--   SegmID, the id of the segment in the arc to which the point is connected.
+-   InArc: true if the CutPoint is not the first or last point;
+-   InSegm: true if the CutPoint is not an (intermediate or final) point of the sequence of points;
+-   SegmID: the id of the segment in the arc to which the point is connected.
 
 ## description
 
@@ -27,11 +27,11 @@ The *arcs* should contain unique geometries. Use the [[unique]] function to make
 ## applies to
 
 - [[data items|data item]] *arcs* and *points* with fpoint or dpoint [[value type]]
-- data item *arcs* with [[composition type|composition]] arc or polygon. Be ware, if you connect points to polygons, use a [[split_polygon]] to avoid connecting to segments that separate different rings (lakes or islands) in a polygon.
+- data item *arcs* with [[composition type|composition]] arc or polygon. Be aware, if you connect points to polygons, use a [[split_polygon]] to avoid connecting to segments that separate different rings (lakes or islands) in a polygon.
 
 ## conditions
 
-The values type of *arcs* and *points* must match.
+The value type of *arcs* and *points* must match.
 
 ## performance
 

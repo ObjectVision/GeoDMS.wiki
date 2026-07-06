@@ -18,7 +18,7 @@ The [[value type]] of the resulting [[attribute]] is the same as the value type 
 
 1. The value type of *point_att* and of the result attribute need to match.
 2. The [[domain unit]] of the *point_att* attribute must be a Point value type of the group CanBeDomainUnit.
-3. The *result_domain* [[argument]] must be a [[unit]] of with a Point value type of the group CanBeDomainUnit and match with the result of the matrix covariance calculation in terms of number or rows/columns.
+3. The *result_domain* [[argument]] must be a [[unit]] with a Point value type of the group CanBeDomainUnit and match with the result of the matrix covariance calculation in terms of number of rows/columns.
 
 ## since version
 

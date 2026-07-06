@@ -1,5 +1,3 @@
- [<File:Vestafull.jpg>](File:Vestafull.jpg "wikilink")
-
 ## introduction
 
 Vesta is a spatially explicit model that matches future projected demand
@@ -20,7 +18,7 @@ Not included are: industrial usage and roofless agriculture.
 
 ## data
 
-Vesta uses only open data.The [BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1) (Basisregister
+Vesta uses only open data. The [BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1) (Basisregister
 Adressen en Gebouwen) is used to calculate the energy usage for each
 residential and business building.
 

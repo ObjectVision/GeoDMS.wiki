@@ -25,7 +25,7 @@ not(*condition*) or !*condition* results in **true values if *condition* is fals
 | False | **True**  |
 | True  | **False** |
 
-*DDomain, nr of rows = 2*
+*LDomain, nr of rows = 2*
 
 ## see also
 

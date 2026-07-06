@@ -27,7 +27,7 @@ The subset function generates a [[subitem]], named *Nr_OrgEntity*. This [[data i
 
 The *Nr_OrgEntity* [[data item]] can be used in a [[lookup]] function to relate [[attributes|attribute]] to the new domain unit, see the example.
 
-See this [[overview |selection operator comparison]] for when to choose which selection operator is feasable.
+See this [[overview|selection operator comparison]] for when to choose which selection operator is feasible.
 
 ## applies to
 
@@ -73,7 +73,7 @@ unit<uint32> ZHCities := subset(City/RegionCode == 200)
 
 ## example, selecting all attributes
 
-For this purpose we advice the new [[select_with_attr_by_org_rel]] or [[select_with_attr_by_cond]] functions.
+For this purpose we advise the new [[select_with_attr_by_org_rel]] or [[select_with_attr_by_cond]] functions.
 
 ## see also
 

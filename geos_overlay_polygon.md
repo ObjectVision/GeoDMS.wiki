@@ -13,7 +13,7 @@ With one argument, geos_overlay_polygon(*polygon_data_item*) computes a self-ove
 
 With two arguments, geos_overlay_polygon(*polygon_data_item1*, *polygon_data_item2*) computes an overlay between two polygon datasets. All pairs of polygons from the two datasets that spatially overlap are found and their intersection geometries are computed.
 
-The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](geos).
+The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
 ## applies to
 

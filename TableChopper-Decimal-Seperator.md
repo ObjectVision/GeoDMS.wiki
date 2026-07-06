@@ -37,7 +37,7 @@ container data :=
   );
 ```
 
-Be aware of the last [[argument]] of the [[ReadElems]] function (in bold and italic). This last argument is optional, with two possible
+Be aware of the last [[argument]] of the [[ReadElems]] function (the `1` added in the second example). This last argument is optional, with two possible
 values:
 - 0 (default value): indicating a point is considered as decimal separator.
 - 1: indicating a comma is considered as decimal separator.

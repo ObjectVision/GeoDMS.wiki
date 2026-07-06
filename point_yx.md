@@ -1,6 +1,6 @@
 *[[Geometric functions]] point_yx function*
 
-[[images/point_function.png]]
+![](images/point_function.png)
 
 ## syntax
 
@@ -8,7 +8,7 @@
 
 ## definition
 
-point(*Y coordinate*, *X coordinate*, *optional coordinate unit*) results in a two-dimensional **[[point]] [[data item]]**.
+point_yx(*Y coordinate*, *X coordinate*, *optional coordinate unit*) results in a two-dimensional **[[point]] [[data item]]**.
 
 ## conditions
 
@@ -28,7 +28,7 @@ point(*Y coordinate*, *X coordinate*, *optional coordinate unit*) results in a t
 ## example
 
 ```
-attribute<point> pointYX (ADomain) := point_yx(Ycoord, Xcoord, fpoint);
+attribute<fpoint> pointYX (ADomain) := point_yx(Ycoord, Xcoord, fpoint);
 ```
 
 | Ycoord | Xcoord | **pointYX** 1)       |

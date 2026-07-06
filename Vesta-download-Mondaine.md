@@ -52,16 +52,16 @@ behoeve van MONDAINE voor de Havenstad use case.
 1.  Wil je de resultaten van alle strategieën in één keer naar csv
     wegschrijven? Open dan "batch_leidraad_ESDL.bat" in de map
     "C:/GeoDMS/ProjDir/VestaDV-MONDAINE/Runs" met een tekst editor.
-2.  Hierin staan een parameters die je kunt instellen: studiegebied,
+2.  Hierin staan een aantal parameters die je kunt instellen: studiegebied,
     flipstatus, en scenario. Tenzij je bepaalde buurten een strategie
     wilt opleggen en daar een invoertabel voor hebt opgegeven, zet dit
-    op FALSE. Wil je een speciek vooraf bepaald scenario uitrekenen?
-    Kies dan die, of selectieer 'LosseStrategieen'.
+    op FALSE. Wil je een specifiek vooraf bepaald scenario uitrekenen?
+    Kies dan die, of selecteer 'LosseStrategieen'.
 3.  Vervolgens zet je in de lijst met beschikbare strategieën, de
     strategieën aan die je wilt meenemen. Je zet een strategie aan,
     wanneer er geen 'REM' voorstaat.
 4.  Gebeurt er niks? Wellicht heb je GeoDMS ergens anders geïnstalleerd
-    of kloppen andere padverwijzingen niet. Pad dan het bestand
+    of kloppen andere padverwijzingen niet. Pas dan het bestand
     "set.bat" aan in "C:/GeoDMS/ProjDir/VestaDV-MONDAINE/Runs/path". Als
     je de GeoDMS GUI al open hebt, werkt het ook niet. Sluit dan de GUI
     af en run de batch opnieuw.

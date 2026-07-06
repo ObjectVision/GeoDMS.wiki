@@ -41,5 +41,5 @@ attribute<dpoint> geometry_intersection (district) := cgal_intersect(district/ge
 * [cgal_xor](cgal_xor)
 * [geos_intersect](geos_intersect)
 * [bg_intersect](bg_intersect)
-* [Mul (polygon intersection)](Mul-(polygon-intersection))
+* [[Mul (polygon intersection)]]
 

@@ -20,11 +20,11 @@ attribute<string> dquoteA (ADomain) := dquote(A);
 
 | A                  |  **dquoteA**             |
 |--------------------|--------------------------|
-| 'Test'             | **'"Test"**'             |
-| '88hallo99'        | **'"88hallo99"**'        |
-| '+)'               | **'"+)"**'               |
-| 'twee woorden'     | **'"twee woorden"**'     |
-| ' test met spatie' | **'" test met spatie"**' |
+| 'Test'             | **'"Test"'**             |
+| '88hallo99'        | **'"88hallo99"'**        |
+| '+)'               | **'"+)"'**               |
+| 'twee woorden'     | **'"twee woorden"'**     |
+| ' test met spatie' | **'" test met spatie"'** |
 
 *ADomain, nr of rows = 5*
 

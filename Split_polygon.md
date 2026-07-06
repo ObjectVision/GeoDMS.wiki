@@ -1,7 +1,5 @@
 *[[Geometric functions]] split_polygon*
 
-[[images/Split_w320.png]]
-
 ## syntax
 
 - split_polygon(*polygon_data_item*)
@@ -19,13 +17,13 @@ Each color represents an entry in the *polygon_data_item*, the red and green are
 
 The resulting domain unit of the split_polygon function for this *polygon_data_item* will contain seven entries, with a single polygon for each entry (right image).
 
-The split_polygon functions generates two (and since GeoDMS 8) 3 subitems:
+The split_polygon function generates two (and since GeoDMS 8, three) subitems:
 
 - geometry: the [[geometry]] of the single polygons. This [[attribute]] has the same [[values unit]] as the *polygon_data_item* argument.
 - nr_OrgEntity: a [[relation]] for the new domain towards the domain of the *polygon_data_item* argument.
-- polygon_rel: a [[relation]] for the new domain towards the domain of the *polygon_data_item* argument. This data item is a copy of the nr_OrgEntity, but whith a name that meets our [[naming conventions]]. The nr_OrgEntity argument is still generated for backward compatibility. 
+- polygon_rel: a [[relation]] for the new domain towards the domain of the *polygon_data_item* argument. This data item is a copy of the nr_OrgEntity, but with a name that meets our [[naming conventions]]. The nr_OrgEntity subitem is still generated for backward compatibility. 
 
-We advice to use the polygon_rel argument, the nr_OrgEntity argument will be phased out.
+We advise to use the polygon_rel subitem, the nr_OrgEntity subitem will be phased out.
 
 ## applies to
 
@@ -52,7 +50,7 @@ O(n) where n = total number of vertices across all polygons. Single pass identif
 unit<uint32> split_polygons := split_polygon(geometry);
 ```
 
-The number or resulting entries is based on the number of null coordinates plus 1.
+The number of resulting entries is based on the number of null coordinates plus 1.
 
 ## see also
 - [[split_multi_linestring]]

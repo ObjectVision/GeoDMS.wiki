@@ -27,7 +27,7 @@ The following functions are **deprecated** in GeoDMS 19.x and **obsolete** in Ge
 
 | Obsolete function | Use instead |
 |-------------------|-------------|
-| `dijkstra_s(...)` | [[impedance_table]] |
+| `dijkstra_s(...)` | [[impedance_table|impedance_table(...)]] |
 | `dijkstra_m(...)` | [[impedance_matrix]] |
 | `dijkstra_m64(...)` | `impedance_matrix_od64(...)` |
 

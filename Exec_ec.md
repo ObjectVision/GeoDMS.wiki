@@ -8,14 +8,14 @@
 
 ## definition
 
-**executes** the *command line* [[argument]] and returns it's [ExitCode](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-),
+**executes** the *command line* [[argument]] and returns its [ExitCode](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-).
 
-It does so by calling CreateProcessA(application name, command line, NULL, NULL, TURE, 0, NULL, NULL, zeroes, zeroes) where application name is NULL when not specified, in which case the application to start is derived from the command line. Once started, command line is what the child process will see when calling GetCommandLine(). See also: Environment.cpp.
+It does so by calling CreateProcessA(application name, command line, NULL, NULL, TRUE, 0, NULL, NULL, zeroes, zeroes) where application name is NULL when not specified, in which case the application to start is derived from the command line. Once started, command line is what the child process will see when calling GetCommandLine(). See also: Environment.cpp.
 
 When no current folder path is specified, the current folder is inherited from the GeoDms process, which usually is set to the project folder of the last loaded configuration.
 
 
-You can use such result in the construction of a storage name of a data source which guarantees that it will only be known after completion of that process.
+You can use such a result in the construction of a storage name of a data source which guarantees that it will only be known after completion of that process.
 
 ## applies to
 

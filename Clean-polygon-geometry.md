@@ -1,6 +1,6 @@
 Cleaning a [[polygon]] [[geometry]] has two purposes:
 
-1) get rid of unexpected lines in the visualsiation of polygon items in map views, often due to [[coordinate conversions]].
+1) get rid of unexpected lines in the visualisation of polygon items in map views, often due to [[coordinate conversions]].
 
 2) remove double coordinates to finish simplifying your [[geometry]].
 

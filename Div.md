@@ -21,7 +21,7 @@ Data items with Numeric or Point [[value type]]
 
 ## conditions
 
-1.  [[Domain units|domain unit]] of the arguments|argument must match or be [[void]] ([literals](http://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be divided by data items of any domain).
+1.  [[Domain units|domain unit]] of the [[arguments|argument]] must match or be [[void]] ([literals](http://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be divided by data items of any domain).
 2.  Arguments must have matching:
     -   [[value type]]
 

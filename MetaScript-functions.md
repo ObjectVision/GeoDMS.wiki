@@ -2,7 +2,7 @@ Metascript [[functions|Operators and functions]] are used to generate script (li
 
 -   [[for_each_ind]] - *generate a set of items for each element of a domain, new variant*
 -   [[for_each]] - *generate a set of items for each element of a domain*
--   [[loop]] - *instantiate a templates untill a stop condition is met*
+-   [[loop]] - *instantiate a template until a stop condition is met*
 
 <!-- -->
 

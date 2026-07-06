@@ -1,7 +1,5 @@
 *[[Geometric functions]] mul (polygon intersection)*
 
-[[images/Polygon_multiply_w440.png]]
-
 ## syntax
 - mul(*polygon_data_itemA*, *polygon_data_itemB*)
 - *polygon_data_itemA* \* *polygon_data_itemB*
@@ -10,9 +8,7 @@
 
 mul(*polygon_data_itemA*, *polygon_data_itemB*) or *polygon_data_itemA* * *polygon_data_itemB* results in a new [[polygon]] [[data item]] with the value-by-value **intersection** of the *polygon_data_itemA* and *polygon_data_itemB*.
 
-The left part of the figure illustrates the [[arguments|argument]]: *polygon_data_itemA* and *polygon_data_itemA*.
-
-The resulting polygon (right side of the image) is the intersection (also known as overlap) of the original square (*polygon_data_itemA*) and the districts *polygon_data_itemB*.
+The resulting polygon is the intersection (also known as overlap) of the [[arguments|argument]], for instance of a square (*polygon_data_itemA*) and a set of districts (*polygon_data_itemB*).
 
 ## description
 
@@ -37,7 +33,7 @@ data items *polygon_data_itemA* and *polygon_data_itemB* with an ipoint or spoin
 ## example
 
 ```
-parameter<ipoint> geometry (poly) := square/geometry[0] * union_polygon/geometry;
+attribute<ipoint> geometry (poly) := square/geometry[0] * union_polygon/geometry;
 ```
 
 ## see also

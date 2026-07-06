@@ -6,17 +6,17 @@ A cross join can be defined as an Inner join without join condition. The followi
 
 
 **Select** Apartment.Id, Apartment.Street, Apartment.Number, Apartment.ZipCode
-         , Apartment.Town, Building.ConstructionYear, Building.Footprint<BR> 
+         , Apartment.Town, Building.ConstructionYear, Building.Footprint
 **From** Apartment, Building 
 
 resulting in the following data:
 
-[[images/Relation_join_cross.png]]
+![](images/Relation_join_cross.png)
 
 The first 5 [[attributes|attribute]] result from the Apartment table, the last 2 attributes from the Building table.
 
 ## GeoDMS 
-The resulting domain unit in the GeoDMS of an cross join SQL statement can be configured with the [[combine]] function, see the example:
+The resulting domain unit in the GeoDMS of a cross join SQL statement can be configured with the [[combine]] function, see the example:
 
 ## Example 
 

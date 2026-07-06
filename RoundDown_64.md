@@ -6,7 +6,7 @@ roundDown_64(*a*)
 
 ## definition
 
-roundDown_64(*a*) results in a **integer data item rounded off downwards** from [[data item]] *a*. Float32/64 data items are rounded off to the int64 [[value type]].
+roundDown_64(*a*) results in an **integer data item rounded off downwards** from [[data item]] *a*. Float32/64 data items are rounded off to the int64 [[value type]].
 
 ## applies to
 
@@ -19,7 +19,7 @@ roundDown_64(*a*) results in a **integer data item rounded off downwards** from 
 ## example
 
 ```
-attribute<int32> roundDown_64A (ADomain) := roundDown_64(A);
+attribute<int64> roundDown_64A (ADomain) := roundDown_64(A);
 ```
 
 | A     |**roundDown_64A**|

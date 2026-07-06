@@ -6,9 +6,9 @@ Finding breaks for 15 classes for a data array of 7 million unique values now ta
 
 # definitions
 
-Given a sequence of strictly increasing values ***v<sub>i</sub>*** and positive weights ***w<sub>i</sub>*** for ***i ? {1..n}***, and a given number of classes ***k*** with ***k = n***,
+Given a sequence of strictly increasing values ***v<sub>i</sub>*** and positive weights ***w<sub>i</sub>*** for ***i ∈ {1..n}***, and a given number of classes ***k*** with ***k ≤ n***,
 
-choose classification function ***I(x)*** : {1..***n***} ? {1..***k***}, such that ***SSD<sub>n, k***</sub>, the sum of the squares of the deviations from the class means, is minimal, where:
+choose classification function ***I(x)*** : {1..***n***} → {1..***k***}, such that ***SSD<sub>n, k***</sub>, the sum of the squares of the deviations from the class means, is minimal, where:
 
 $$ \begin{align} SSD_{n,k} &:= \min\limits_{I: \{1..n\} \to \{1..k\}} \sum\limits^k_{j=1} ssd(S_j) & & \text{minimal sum of sum of squared deviations } \\\\ S_j &:= \{i\in \{1..n\}\|I(i) = j\} & & \text{set of indices that map to class}\,j \\\\ ssd(S) &:= { \sum\limits_{i \in S} {w_i (v_i - m(S))^2} } & & \text{the sum of squared deviations of the values of any index set}\,S \\\\ m(S) &:= { s(S) \over w(S) } & & \text{the weighted mean of the values of any index set}\,S \\\\ s(S) &:= { \sum\limits_{i \in S} {w_i v_i} } & & \text{the weighted sum of the values of any index set}\,S \\\\ w(S) &:= \sum\limits_{i \in S} {w_i} & & \text{the sum of the value-weights of any index set}\,S \end{align} $$
 
@@ -38,25 +38,25 @@ $$ WSM = \sum\limits_{j} { {[\sum\limits_{i \in S_j} {w_i v_i}]^2} \over {\sum\l
 
 <!-- -->
 
-- given indices ***i***<sub>1</sub> = ***i***<sub>2</sub> and ***i***<sub>3</sub> = ***i***<sub>4</sub>: ***i***<sub>1</sub> = ***i***<sub>3</sub> ? ***i***<sub>2</sub> = ***i***<sub>4</sub> ? ***m(i<sub>1</sub>..i***<sub>***2***</sub>) = ***m(i<sub>3</sub>..i***<sub>***4***</sub>)
+- given indices ***i***<sub>1</sub> ≤ ***i***<sub>2</sub> and ***i***<sub>3</sub> ≤ ***i***<sub>4</sub>: ***i***<sub>1</sub> ≤ ***i***<sub>3</sub> ∧ ***i***<sub>2</sub> ≤ ***i***<sub>4</sub> ⇒ ***m(i<sub>1</sub>..i***<sub>***2***</sub>) ≤ ***m(i<sub>3</sub>..i***<sub>***4***</sub>)
 
 # dynamic programming approach
 
-Take ***SSM<sub>i,j***</sub> as the maximum sum of squared deviations for the first i values classified to j classes and ***CB<sub>i,j***</sub> as the value index of the last class-break for such classification. Since a maximal sum is a sum, it is easy to see that ***SSM<sub>i,j***</sub> is equal to the maximum value for ***p*** ? {***j***..***i***} of ***SSM<sub>p*** - 1, ***j*** - 1</sub> + ***ssm***({***p***..***i***}) . Thus, the ***SSM***<sub>***p*** - 1, ***j*** - 1</sub> provide [Overlapping Sub Problems](http://en.wikipedia.org/wiki/Overlapping_subproblem) with an [Optimal Sub Structure](http://en.wikipedia.org/wiki/Optimal_substructure) and the following dynamic program can be used to find a solution.
+Take ***SSM<sub>i,j***</sub> as the maximum sum of squared deviations for the first i values classified to j classes and ***CB<sub>i,j***</sub> as the value index of the last class-break for such classification. Since a maximal sum is a sum, it is easy to see that ***SSM<sub>i,j***</sub> is equal to the maximum value for ***p*** ∈ {***j***..***i***} of ***SSM<sub>p*** - 1, ***j*** - 1</sub> + ***ssm***({***p***..***i***}) . Thus, the ***SSM***<sub>***p*** - 1, ***j*** - 1</sub> provide [Overlapping Sub Problems](http://en.wikipedia.org/wiki/Overlapping_subproblem) with an [Optimal Sub Structure](http://en.wikipedia.org/wiki/Optimal_substructure) and the following dynamic program can be used to find a solution.
 
-Dynamic rule for ***i*** = ***j*** > 1:
+Dynamic rule for ***i*** ≥ ***j*** > 1:
 
 $$ \begin{align} SSM_{i,j} &:= \max\limits_{p \in \{j..i\}} SSM_{p-1, j-1}+ssm(\{p..i\}) \\\\ CB_{i,j} &:= arg\max\limits_{p \in \{j..i\}} SSM_{p-1, j-1}+ssm(\{p..i\}) \end{align} $$
 
 Start conditions: 
 
-$$ \begin{align} SSM_{i,1} &:=  ssm(1..i) CB_{i,1} &:= 1 \end{align}$$
+$$ \begin{align} SSM_{i,1} &:=  ssm(1..i) \\\\ CB_{i,1} &:= 1 \end{align}$$
 
 Thus 
 
 $$ \begin{align} SSM_{i,i} &:= sqr(\{1..i\}) \\\\ CB_{i,i} &:= i \\\\ \end{align} $$ 
 
-Note that ***CB***<sub>***i,j***</sub> and ***SSM***<sub>***i,j***</sub> are only defined for ***j*** = ***i*** thus ***i*** - ***j*** = 0. Furthermore, for finding values with indices (***n***,***k***), only elements with ***i*** - ***j*** = ***n*** - ***k*** are relevant.
+Note that ***CB***<sub>***i,j***</sub> and ***SSM***<sub>***i,j***</sub> are only defined for ***j*** ≤ ***i*** thus ***i*** - ***j*** ≥ 0. Furthermore, for finding values with indices (***n***,***k***), only elements with ***i*** - ***j*** ≤ ***n*** - ***k*** are relevant.
 
 - If ***i*** = ***CB***<sub>***n***, ***k***</sub> then the corresponding previous class-break index has been stored as ***CB***<sub>***i*** - 1, ***k*** - 1</sub>.
 
@@ -70,7 +70,7 @@ Note that ***CB***<sub>***i,j***</sub> and ***SSM***<sub>***i,j***</sub> are onl
 
 <!-- -->
 
-- no crossing paths property: ***CB***<sub>***i***, ***j***</sub>is monotonous increasing with i, thus ***i1*** = ***i2*** ? ***CB***<sub>***i***1, ***j***</sub> = ***CB***<sub>***i2, j***</sub> (see proof below).
+- no crossing paths property: ***CB***<sub>***i***, ***j***</sub>is monotonous increasing with i, thus ***i1*** ≤ ***i2*** ⇒ ***CB***<sub>***i***1, ***j***</sub> ≤ ***CB***<sub>***i2, j***</sub> (see proof below).
 
 <!-- -->
 
@@ -82,13 +82,13 @@ Note that ***CB***<sub>***i,j***</sub> and ***SSM***<sub>***i,j***</sub> are onl
 
 <!-- -->
 
-- During the calculation of the ***n - k + 1*** relevant values of SSM and CB for a row ***j ? {2..k - 1}*** using the ***n - k + 1*** values that were calculated for row ***j - 1***, one can divide and conquer recursively by calculating ***CB<sub>i***, ***j***</sub> for i in the middle of a range for which a left and right boundary are given and using the "no crossing paths" property to cut the remaining number of options in half by sectioning the lower indices to the left or equal options and the higher indices to the greater or equal options. The required processing time budget ***C(n,m)*** for processing ***n*** class-breaks using *m* values for previous class breaks is ***c*** × ***m*** + max ***i*** : [***C(n/2,i)+C(n/2,m+1-i)***]. A budget of ***C(n,m)*** := ***c × (m + n ) × (log<sub>2</sub>(n)+1)*** is sufficient, thus the calculation of ***CB<sub>i, j***</sub> given all ***CB<sub>i, j - 1***</sub> requires processing time of ***C(n,n)***, which is ***O(n * logn)***.
+- During the calculation of the ***n - k + 1*** relevant values of SSM and CB for a row ***j ∈ {2..k - 1}*** using the ***n - k + 1*** values that were calculated for row ***j - 1***, one can divide and conquer recursively by calculating ***CB<sub>i***, ***j***</sub> for i in the middle of a range for which a left and right boundary are given and using the "no crossing paths" property to cut the remaining number of options in half by sectioning the lower indices to the left or equal options and the higher indices to the greater or equal options. The required processing time budget ***C(n,m)*** for processing ***n*** class-breaks using *m* values for previous class breaks is ***c*** × ***m*** + max ***i*** : [***C(n/2,i)+C(n/2,m+1-i)***]. A budget of ***C(n,m)*** := ***c × (m + n ) × (log<sub>2</sub>(n)+1)*** is sufficient, thus the calculation of ***CB<sub>i, j***</sub> given all ***CB<sub>i, j - 1***</sub> requires processing time of ***C(n,n)***, which is ***O(n * logn)***.
 
 # proof of the no crossing paths property
 
 Addition: the no crossing paths property might be equivalent to what elsewhere is called the convex Monge condition, which allows for the found speed-up of solving a dynamic programming problem.
 
-- Given indices ***p1***, ***p2***, ***i1***, ***i2*** such that ***p1*** < ***p***2 = ***i***1 < ***i***2,
+- Given indices ***p1***, ***p2***, ***i1***, ***i2*** such that ***p1*** < ***p***2 ≤ ***i***1 < ***i***2,
 
 $$\begin{align}
 m_p     &:= m(\{p1 .. p2-1\}) &w_p     &:= w(\{p1 .. p2-1\}) \\\\
@@ -114,7 +114,7 @@ w_{pjn} &= w_p + w_j + w_n = w_{pj}+w_{jn} - w_j \\\\
 $$\begin{align}
 w_{pj}  \times m_{pj}  &= w_p \times m_p + w_j \times m_j \\\\
 w_{jn}  \times m_{jn}  &= w_j \times m_j + w_n \times m_n \\\\
-w_{pjn} \times m_{pjn} &= w_j \times m_j + w_n \times m_n + w_n \times m_n \\\\
+w_{pjn} \times m_{pjn} &= w_p \times m_p + w_j \times m_j + w_n \times m_n \\\\
 w_{pj}  \times m_{pj}+w_{jn} \times m_{jn} &= w_j \times m_j + w_{pjn} \times m_{pjn}
 \end{align}$$
 
@@ -122,7 +122,7 @@ $$\begin{align}
 ssm(\{p1 .. i1\}) &= w_{pj}  \times m_{pj}^2 \\\\
 ssm(\{p2 .. i1\}) &= w_{j}   \times m_{j}^2 \\\\
 ssm(\{p1 .. i2\}) &= w_{pjn} \times m_{pjn}^2 \\\\
-ssm(\{i1 .. i2\}) &= w_{jn}  \times m_{jn}^2
+ssm(\{p2 .. i2\}) &= w_{jn}  \times m_{jn}^2
 \end{align}$$
 
 - and it follows that the following quantities are positive:
@@ -142,7 +142,7 @@ w_{pj3}+w_{jn3} &= w_{pjn} \\\\
 w_{pj1}+w_{pj3} &= w_{pj} \\\\
 w_{jn1}+w_{jn3} &= w_{jn} \\\\
 w_{pj1} \times m_{pj} + w_{jn1} \times m_{jn} &= w_j \times m_j \\\\
-w_{pj3} \times m_{pj} + w_{jn3} \times m_{jn} &= w_{pj} \times m_{pj}+w_{jn} \times m_{jn}-w_j \times aj = w_{pjn} \times m_{pjn}
+w_{pj3} \times m_{pj} + w_{jn3} \times m_{jn} &= w_{pj} \times m_{pj}+w_{jn} \times m_{jn}-w_j \times m_j = w_{pjn} \times m_{pjn}
 \end{align}$$
 
 - and therefore
@@ -154,7 +154,7 @@ w_{pj3} \times (m_{pj} - m_{pjn})^2 &+ w_{jn3} \times (m_{jn} - m_{pjn})^2 &= w_
 
 - summation of these two inequalities gives:
 
-$$w_{pj} × m_{pj}^2 + w_{jn} × m_{jn}^2 - w_j × m_j^2 - w_{pjn} × m_{pj}^2 > 0$$
+$$w_{pj} × m_{pj}^2 + w_{jn} × m_{jn}^2 - w_j × m_j^2 - w_{pjn} × m_{pjn}^2 > 0$$
 
 - thus
 
@@ -166,32 +166,32 @@ $$ssm({p2..i2}) - ssm({p2..i1}) > ssm({p1..i2}) - ssm({p1..i1})$$
 
 - given that : 
 
-$$SSM_{i_{1}, j} = SSM_{p_{2}-1, j-1} + ssm(p2..i1) = SSM_{p_{1}-1, j-1} + ssm(p_{1}..i_{1}) \text{ for all } p_{1} < p_{2} \text{ when } p_{2} \text{ is taken as } CB_{i_{1}, j}$$ 
+$$SSM_{i_{1}, j} = SSM_{p_{2}-1, j-1} + ssm(p2..i1) \ge SSM_{p_{1}-1, j-1} + ssm(p_{1}..i_{1}) \text{ for all } p_{1} < p_{2} \text{ when } p_{2} \text{ is taken as } CB_{i_{1}, j}$$ 
 ,
 
 - adding the last two inequalities results in:
 
-$$SSM_{p2-1,j-1} + ssm(p2..i2) > SSM_{p1-1,j-1} + ssm(p1..i2) \text{ for all } n = i$$
+$$SSM_{p2-1,j-1} + ssm(p2..i2) > SSM_{p1-1,j-1} + ssm(p1..i2) \text{ for all } p1 < p2$$
 
-- given the definition for ***CB***, this implies that ***CB****<sub>***i2, j***</sub> cannot be p1 and therefore ***CB<sub>i2, j***</sub> = ***p2** = ***CB<sub>i1, j***</sub>, QED.
+- given the definition for ***CB***, this implies that ***CB***<sub>***i2, j***</sub> cannot be p1 and therefore ***CB<sub>i2, j***</sub> ≥ ***p2*** = ***CB<sub>i1, j***</sub>, QED.
 
 # further improvements
 
 Note that
 
 - for each ***i***, and ***j*** < ***i***: ***SSM***<sub>***i,j***</sub> < ***SSM***<sub>***i,j*** + 1</sub> since splitting up any class would make the total ***SSM*** larger.
-- it is not always true that ***SSM***<sub>***i,j***</sub> < = ***SSM***<sub>***i + 1,j***</sub>, for example, take ***v***<sub>1</sub> =  - 10 and ***v***<sub>2</sub> = 0, then ***SSM***<sub>1, 1</sub> = 1 × (-10)<sup>2</sup> = 100 and ***SSM***<sub>2, 1</sub> = 2 × (-5)<sup>2</sup> = 50
+- it is not always true that ***SSM***<sub>***i,j***</sub> ≤ ***SSM***<sub>***i + 1,j***</sub>, for example, take ***v***<sub>1</sub> =  - 10 and ***v***<sub>2</sub> = 0, then ***SSM***<sub>1, 1</sub> = 1 × (-10)<sup>2</sup> = 100 and ***SSM***<sub>2, 1</sub> = 2 × (-5)<sup>2</sup> = 50
 - From the previous paragraph, it follows that:
 
 ***ssm***({***p2..i2***}) - ***ssm***({***p1..i2***}) > ***ssm***({***p2..i1***}) - ***ssm***({***p1..i1***})
 
 - for each ***i1***, ***i2*** > ***i1*** and ***j*** < ***i1***:
   
-***SSM***<sub>***i2***, ***j + 1***</sub> - ***SSM***<sub>***i2***, ***j***</sub> = ***SSM***<sub>***i1***, ***j*** + 1</sub> - ***SSM***<sub>***i1***, ***j***</sub>,
+***SSM***<sub>***i2***, ***j + 1***</sub> - ***SSM***<sub>***i2***, ***j***</sub> ≥ ***SSM***<sub>***i1***, ***j*** + 1</sub> - ***SSM***<sub>***i1***, ***j***</sub>,
     which can be proven by induction.
 
 following the lines of the latter induction proof it can be shown (elaborate!) that for each ***i*** and ***j*** < ***i***:
-***CB***<sub>***i,j***</sub> = ***CB***<sub>***i,j*** + 1</sub>, thus ***CB***<sub>***i,j***</sub> can be used as a lower bound when calculating ***CB***<sub>***i***, ***j + 1***</sub>.
+***CB***<sub>***i,j***</sub> ≤ ***CB***<sub>***i,j*** + 1</sub>, thus ***CB***<sub>***i,j***</sub> can be used as a lower bound when calculating ***CB***<sub>***i***, ***j + 1***</sub>.
 
 # previously known algorithms
 
@@ -208,7 +208,7 @@ GitHub Repository, look for the function [ClassifyJenksFisher()](https://github.
 
 # acknowledgements
 
-This algorithm and proof of its validity and complexity is found by Maarten Hilferink, also being the author of this page. © Object Vision BV. The work for developing this method has partly been made possible by a software development request from the [<http://www.pbl.nl> PBL Netherlands Environmental Assessment Agency](http://www.pbl.nl_PBL_Netherlands_Environmental_Assessment_Agency).
+This algorithm and proof of its validity and complexity is found by Maarten Hilferink, also being the author of this page. © Object Vision BV. The work for developing this method has partly been made possible by a software development request from the [PBL Netherlands Environmental Assessment Agency](http://www.pbl.nl).
 
 # references
 

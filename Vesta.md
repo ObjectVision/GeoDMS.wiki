@@ -16,7 +16,7 @@ structuur van Vesta, het conceptuele model
 -   Vraag categorie
     *c* := {Ruimteverwarming, Tapwater, Elektrische Apparatuur}.
 -   Zichtjaar *t* := {2010, 2020, 2030, 2040, 2050}
--   Planregio *r*: inidiceert de verschillende planregio's. Dit kunnen
+-   Planregio *r*: indiceert de verschillende planregio's. Dit kunnen
     PC4 gebieden zijn, of een raster van 500m, 1km, of 2km.
 
 # bebouwingscomponenten
@@ -47,7 +47,7 @@ verwerkt te worden, zie onder.
 Naast opgaven van KengetalTypeDomein, BouwjaarDomein, SubtypeDomein
 moeten ook values eenheden worden gedefinieerd:
 
--   JoinedUnit, de quantity waarmee de grootte van eenbebouwingsobject
+-   JoinedUnit, de quantity waarmee de grootte van een bebouwingsobject
     wordt gedefinieerd. Dit is bijvoorbeeld voor Lisa Utiliteiten het
     aantal medewerkers.
 -   ModelUnit
@@ -60,7 +60,7 @@ JoinedUnit samenvallen (per m2 of per woning).
 # modelobjecten
 
 Per modelobject wordt een energielabel aangenomen en daarbij passende
-functionele vraagkenmerken gegeven. Tevens wordt per modeloject
+functionele vraagkenmerken gegeven. Tevens wordt per modelobject
 aangegeven wat de mogelijke gebouwverbeteringen (labelsprongen) kosten
 en opleveren (gebouwefficiency coefficient tov het aangenomen label).
 
@@ -81,15 +81,15 @@ per bebouwingsobject
 
 # gebiedsopties
 
--   Restwarmte: kentens van planregio's
+-   Restwarmte: ketens van planregio's
 -   Geothermie: 1 planregio
 -   WijkWKK / BMC: 1 planregio
--   WKO: clusteres van individuele bebouwingsobjecten,
+-   WKO: clusters van individuele bebouwingsobjecten,
 
 # BuildingComponent
 
-A Building Component is a `unit`<uint32> that has the following
-sub-items (attrbutes without specified domain have the BuildingComponent
+A Building Component is a `unit<uint32>` that has the following
+sub-items (attributes without specified domain have the BuildingComponent
 as domain):
 
     unit<uint8>  KengetalTypeDomein:= Classifications/WoningtypeGeoHoogte;
@@ -151,8 +151,8 @@ as domain):
 -   Planbureau voor de leefomgeving
     -   [Vesta ruimtelijk energiemodel voor de gebouwde omgeving, PBL
         2012](http://www.pbl.nl/publicaties/2012/vesta-ruimtelijk-energiemodel-voor-de-gebouwde-omgeving)
-    -   [Naar een duurzamere warmtevoorziening van de gebouwe omgeving
-        in 2015, PBL
+    -   [Naar een duurzamere warmtevoorziening van de gebouwde omgeving
+        in 2050, PBL
         2012](http://www.pbl.nl/publicaties/2012/naar-een-duurzamere-warmtevoorziening-van-de-gebouwde-omgeving-in-2050)
         -   [Rapport](http://www.pbl.nl/sites/default/files/cms/publicaties/PBL-2012-Duurzamere%20warmtevoorziening-500264002.pdf)
         -   [Interactieve
@@ -162,6 +162,4 @@ as domain):
 -   [Object Vision product
     page](http://www.objectvision.nl/gallery/products/vesta)
 
-<!-- -->
-
--   [Vesta_download_Mondaine](Vesta_download_Mondaine "wikilink")
+-   [[Vesta download Mondaine|Vesta-download-Mondaine]]

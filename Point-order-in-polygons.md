@@ -13,4 +13,4 @@ If the sequence of points is configured manually and used in the [[sequence2poin
 ## validation
 
 A way to test if the correct sequence is configured is by requesting the area of the [[polygon]] with the [[area]] function.
-A positive value indicates a correct sequence, a negative value indicates the points are configured in the incorrect sequence
+A positive value indicates a correct sequence, a negative value indicates the points are configured in the incorrect sequence.

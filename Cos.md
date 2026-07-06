@@ -27,7 +27,7 @@ attribute<float64> Angle_rad    (ADomain) := Angle * pi() / 180.0;
 attribute<float64> cosAngle_rad (ADomain) := cos(Angle_rad);
 ```
 
-| Angle(°) | Angle_rad(rad) | **cosAngle_radA** |
+| Angle(°) | Angle_rad(rad) | **cosAngle_rad** |
 |---------:|---------------:|------------------:|
 | 0        | 0              | **1**             |
 | 30       | 0.52           | **0.87**          |

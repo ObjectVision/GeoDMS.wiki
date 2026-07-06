@@ -6,11 +6,11 @@
 
 ## definition
 
-ge_or_rhs_null(*a*, *b*) results in a boolean [[data item]] indicating if the values of data item *a* are **greater than or equals to** the corresponding values of data item *b* or if the **values of data item *a* are [[null]]**.
+ge_or_rhs_null(*a*, *b*) results in a boolean [[data item]] indicating if the values of data item *a* are **greater than or equal to** the corresponding values of data item *b* or if the **values of data item *b* are [[null]]**.
 
 ## description
 
-The comparison with missing values in data item *a* results in the value True (except for null values in data item *b*).
+The comparison with missing values in data item *b* results in the value True (except for null values in data item *a*).
 
 ## applies to
 
@@ -29,7 +29,7 @@ Data items with Numeric, string or bool [[value type]]
 attribute<bool> geAB (CDomain) := ge_or_rhs_null(A, B);
 ```
 
-| A    | B    | **AgeB**  |
+| A    | B    | **geAB**  |
 |-----:|-----:|-----------|
 | 0    | 0    | **True**  |
 | 1    | 2    | **False** |
@@ -46,4 +46,4 @@ attribute<bool> geAB (CDomain) := ge_or_rhs_null(A, B);
 
 ## see also
 
-- [[greater than or equals to|ge]]
+- [[greater than or equal to|ge]]

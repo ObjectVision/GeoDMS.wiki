@@ -4,19 +4,19 @@ The GeoDMS is controlled by a declarative scripting language, which is used to d
 
 There are still many changes that could affect the validity of calculated values, such as external data changes, changes of calculation rules and the introduction of new items or removal of existing items.
 
-We will take time to think and write about a more rigorous approach to identify CalcCache entries, also how this relates to working more interactively with the [[GUI|GeoDMS GUI]].
+We will take time to think and write about a more rigorous approach to identify cached intermediate results, also how this relates to working more interactively with the [[GUI|GeoDMS GUI]].
 
 ### definitions
 
 #### named and cached items
 
-A named item is a item that is configured, instantiated from a template,
+A named item is an item that is configured, instantiated from a template,
 or representing a template instantiation argument
 
 -   A named item has a parent (the name of the root container is nowhere used and is now irrelevant).
 -   Parent is a namespace and associates a unique name with a named item.
 -   A parent is also a named item or the config root
--   instantiated items are copies of template or function definition items or created by a for_each operator (or the depreciated loop operator)
+-   instantiated items are copies of template or function definition items or created by a for_each operator (or the deprecated loop operator)
 -   moniking items refer to operator result sub items.
 
 #### values and futures
@@ -43,7 +43,7 @@ Each named attribute<T> can:
 tileDataProducer<T>
 
 -   is a functor (0..nrTiles-1) -> future\< elemArray<T> >
--   can be implemented as an array of elemArray<T>, reduced to a singe elemArray<T> when the number of tiles = 1.
+-   can be implemented as an array of elemArray<T>, reduced to a single elemArray<T> when the number of tiles = 1.
 
 ```
 struct tileContainer<T>
@@ -75,7 +75,7 @@ elemArray\<sequence<T>\>
 
 -   is an array of sequences of T for each tile-elem-index
 -   once produced, can be shared over multiple threads
--   can be a heap_sequnce_array<T> or a file_mapped_sequence_array<T>
+-   can be a heap_sequence_array<T> or a file_mapped_sequence_array<T>
 
 Each named unit<T> can have a
 
@@ -113,18 +113,18 @@ ReadableTileLock -> ado->GetLockedDataRead() -> future\<elemArray<T>\>.get() Wri
 
 -   item::PrepareDataUsage should return a future<ItemReadLock>
 -   OperationContext -> future<ItemReadLock>
-    -   OperationContext CTOR takes m_FuncDC and Func and additinal otherSuppliers, nothing later
+    -   OperationContext CTOR takes m_FuncDC and Func and additional otherSuppliers, nothing later
     -   FuncDC::m_OperContext's CreateResult stuff moves back to FuncDC 
     -   argsReady()->bool becomes the negative of hasConnectedSuppliers(); check that connectArgs
 -   ItemReadLock and ItemWriteLock operate on TreeItem::m_SharableLock of type similar to ItemLocks.cpp::impl::treeitem_production_task
 
 #### Extent of data_locks
 
-shared_data_locks (fka ItemReadLocks) now lock container (fna parent) first, unique_data_locks (fna ItemWriteLocks) don't. This effectively implies that a unique_lock of a container doesn't allow for a shared_lock for any of it's components (fna sub-items).
+shared_data_locks (fka ItemReadLocks) now lock container (fka parent) first, unique_data_locks (fka ItemWriteLocks) don't. This effectively implies that a unique_lock of a container doesn't allow for a shared_lock for any of its components (fka sub-items).
 
 -   consider reversing this
 -   (now) the extent of a unique_data_lock on a cache root includes all data of its components
--   the (final) release of a shared_read_lock should consider freeing the data resources of the related item and its components. KeepData, other shared_read_locks on components, and herisitics of data size, calculation time indication, and usage patterns should be considered.
+-   the (final) release of a shared_read_lock should consider freeing the data resources of the related item and its components. KeepData, other shared_read_locks on components, and heuristics of data size, calculation time indication, and usage patterns should be considered.
 -   DC::GetResult() returns a geodms_future: i.e. a shared_ptr<OperationContext>, shared_read_lock or a ErrMsg, and should/does cover all components of the cache item.
     -   a shared_read_lock or ErrMsg can be returned when the related OperationContext is completed or when the data of the cacheItem and its components are in cache or memory. Evaluation of this should be synchronized with other shared_read_lock operations
     -   DC(subitem(x, name))::GetResult() returns, a shared_read_lock to the sub_item only, releasing ownership of x, which can release shared ownership of data of other components of x.
@@ -149,11 +149,11 @@ IcMsg(parent(ConfigItem), IcCheck(ConfigItem))
 
 IcCheck(ConfigItem) := IC(Item)==empty ? empty : eval(item, IC(Item))
 
-### *source data changes, model changes and reevaluation*'
+### *source data changes, model changes and reevaluation*
 
 P.M.
 
-### *commits and other external effects*'
+### *commits and other external effects*
 
 P.M.
 
@@ -176,7 +176,7 @@ Taskflow: A Parallel and Heterogeneous Task Programming System Using Modern C++ 
 
 Rust programming language concepts: <https://en.wikipedia.org/wiki/Rust_(programming_language)>
 
-Functional programming: <https://en.wikipedia.org/wiki/Monad_(functional_programming)> \[^\]
+Functional programming: <https://en.wikipedia.org/wiki/Monad_(functional_programming)>
 
 I See a Monad in Your Future: <https://www.youtube.com/watch?v=BFnhhPehpKw>
 

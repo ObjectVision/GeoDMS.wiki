@@ -1,7 +1,7 @@
 GeoDMSRun.exe is an executable used to update tree items from a [command line](https://en.wikipedia.org/wiki/Command-line_interface) or [batch
 file](https://en.wikipedia.org/wiki/Batch_file).
 
-[[images/GeoDMSRun.png]]
+![](images/GeoDMSRun.png)
 
 ## software
 

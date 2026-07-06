@@ -6,7 +6,7 @@
 
 ## definition
 
-ramp_open(*startvalue*, *uptovalue*, *domainunit*) **ramp values**, starting with the *startvalue* [[argument]] up to the *uptovalue* argument.
+ramp_open(*startvalue*, *uptovalue*, *domainunit*) **ramps values**, starting with the *startvalue* [[argument]] up to the *uptovalue* argument.
 
 The *uptovalue* argument itself is not part of the resulting [[attribute]].
 

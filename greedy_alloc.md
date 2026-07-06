@@ -1,6 +1,6 @@
 *[[Allocation functions]] greedy_alloc*
 
-The greedy_alloc family of functions perform land-use allocation using a greedy algorithm (simpler and faster than [[discrete_alloc|Function discrete alloc]]). Unlike discrete_alloc, greedy_alloc does not use shadow price optimization and instead allocates land units directly in order of their suitability scores.
+The greedy_alloc family of functions performs land-use allocation using a greedy algorithm (simpler and faster than [[discrete_alloc|Function discrete alloc]]). Unlike discrete_alloc, greedy_alloc does not use shadow price optimization and instead allocates land units directly in order of their suitability scores.
 
 ## syntax
 

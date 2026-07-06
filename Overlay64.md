@@ -6,4 +6,4 @@
 
 ## definition
 
-overlay64 works like the [[overlay]] function, only it results in unit with [[value type]] uint64.
+overlay64 works like the [[overlay]] function, only it results in a unit with [[value type]] uint64.

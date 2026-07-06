@@ -49,5 +49,5 @@ attribute<ipoint> geometry_union (district) := district/geometry + municipality/
 * [bp_union_polygon](bp_union_polygon)
 * [geos_union](geos_union)
 * [cgal_union](cgal_union)
-* [Add (union)](Add-(union))
+* [[Add (union)]]
 

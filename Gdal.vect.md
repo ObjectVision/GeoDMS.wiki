@@ -1,4 +1,4 @@
-gdal.vect is the part of [[GDAL]], used to read [[vector data]] and non spatial data. 
+gdal.vect is the part of [[GDAL]], used to read [[vector data]] and non-spatial data. 
 
 We test and support (options for) the following formats:
 - [[csv]]

@@ -5,7 +5,7 @@
 1. int32 is a 32 bits (4 bytes) signed integer [[value type]].
 2. int32() is a function converting [[data items|data item]] or [[units|unit]] of other value types to the int32 value type.
 
-This page describe the int32() function.
+This page describes the int32() function.
 
 ## syntax
 
@@ -14,7 +14,7 @@ This page describe the int32() function.
 
 ## definition
 
-int32(*a*) results in a **32 bits(2 bytes) signed integer** [[item|tree item]] converted from item *a*. The function results for:
+int32(*a*) results in a **32 bits(4 bytes) signed integer** [[item|tree item]] converted from item *a*. The function results for:
 
 - *integer* data items: the integer value is interpreted as int32 value, if the value exceeds the allowed value range for the int32 [[value type]], the resulting value will be [[null]];
 - *float32/64* data items: the value before the decimal point (so 1.9 will be rounded off to 1 and 2.0 to 2). If the value exceeds the allowed value range for the int32 value type, the resulting value will be null;

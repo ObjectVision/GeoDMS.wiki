@@ -8,7 +8,7 @@
 ## definition
 
 - count(*a*) results in an uint32 parameter with **the number of** non [[null]] values of [[attribute]] *a*.
-- count(*a*, *relation*) results in a an uint32 attribute with **the number** of non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
+- count(*a*, *relation*) results in an uint32 attribute with **the number** of non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
 
 ## applies to
 

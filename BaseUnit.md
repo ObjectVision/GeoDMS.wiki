@@ -5,7 +5,7 @@
 1. BaseUnit is a type of [[values unit]], for which the [[metric]] and [[value type]] are explicitly configured.
 2. BaseUnit() is a function to configure a values unit as base unit.
 
-This page describe the BaseUnit() function.
+This page describes the BaseUnit() function.
 
 ## syntax
 

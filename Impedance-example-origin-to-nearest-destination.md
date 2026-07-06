@@ -6,7 +6,7 @@
 
 ## definition
 
-This example describes how a [[impedance function|impedance functions]] can be used to calculate the [[impedance]] per origin to the nearest destination.
+This example describes how an [[impedance function|impedance functions]] can be used to calculate the [[impedance]] per origin to the nearest destination.
 
 The function results in an [[attribute]] with the [[values unit]] of the *impedance* [[argument]] and the [[domain unit]] of the nodeset used.
 
@@ -26,13 +26,13 @@ The function results in an impedance for the nodes in the nodeset. Use the [[loo
 Different options are available for this impedance variant. They are configured with extra options in the first argument, for instance:
 
 1. **flow calculations**: Use as first argument: *'bidirectional;startPoint(Node_rel);node:TraceBack'*. The function now also results in an attribute named: traceback, indicating for each node which link brings it back one step further back towards the nearest start node, used to calculate flows.
-2. **directed graph**: The option bidirectional in the first argument is used to apply the [dijkstra algorithm](https://en.wikipedia.org/wiki/Dijkstra's_algorithm) in an [undirected graph](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph). All links can be traversed in both directions. Use as first argument: *'directed;startPoint(Node_rel)*; for [directed graphs](https://en.wikipedia.org/wiki/Directed_graph).
+2. **directed graph**: The option bidirectional in the first argument is used to apply the [dijkstra algorithm](https://en.wikipedia.org/wiki/Dijkstra's_algorithm) in an [undirected graph](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph). All links can be traversed in both directions. Use as first argument: *'directed;startPoint(Node_rel)'* for [directed graphs](https://en.wikipedia.org/wiki/Directed_graph).
 3. **maximum impedance**: A maximum impedance can be configured if distances above a threshold are not relevant for instance to increase the calculation speed. To configure a maximum impedance, configure as first argument: *'bidirectional;startPoint(Node_rel);cut(OrgZone_max_imp)'* and as fifth argument a parameter with the values unit of the impedance argument and the cut value. All resulting values for the nodeset above the maximum impedance will get the maximum value for the value type of the impedance argument.
 
 ## applies to
 
 - data item *impedance* with float32 or float64 [[value type]]
-- data items *F1*, *F2* and *nr_destnode* with unit32 value type
+- data items *F1*, *F2* and *nr_destnode* with uint32 value type
 
 ## conditions
 

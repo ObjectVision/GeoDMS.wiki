@@ -4,7 +4,7 @@
 
 Recollects attribute values of a selection back to an original set using the condition used for the selection.
 
-Use case: covert a compacted domain back to the uncompacted domain.
+Use case: convert a compacted domain back to the uncompacted domain.
 
 ## syntax
 

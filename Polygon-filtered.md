@@ -65,6 +65,6 @@ attribute<ipoint> eroded (polygon, district) := bp_polygon_deflated_filtered(dis
 
 - [[polygon inflated]]
 - [[polygon deflated]]
-- [[Union_polygon-(dissolve)|union_polygon]]
+- [[union_polygon|Union_polygon-(dissolve)]]
 - [[split_polygon]]
 - [[bg_buffer_multi_polygon]]

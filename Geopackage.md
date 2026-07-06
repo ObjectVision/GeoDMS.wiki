@@ -1,8 +1,8 @@
-A [geopackage (GPKG)](https://en.wikipedia.org/wiki/GeoPackage) is an open, non-proprietary, platform-independent and standards-based data format for geographic information system implemented as a [SQLite database](wikipedia:SQLite "wikilink") container.
+A [geopackage (GPKG)](https://en.wikipedia.org/wiki/GeoPackage) is an open, non-proprietary, platform-independent and standards-based data format for geographic information systems implemented as a [SQLite database](https://en.wikipedia.org/wiki/SQLite) container.
 
 The format has become popular lately and is for instance used for basisregistraties such as the [BRT](https://www.pdok.nl/downloads/-/article/basisregistratie-topografie-brt-topnl).
 
-Geopackages can be read and written to with the GeoDMS, an example is the snapshot from the [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG) that we make available as geopakacge for the <https://geoparaat.nl> project.
+Geopackages can be read and written to with the GeoDMS, an example is the snapshot from the [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG) that we make available as geopackage for the <https://geoparaat.nl> project.
 
 See https://gdal.org/drivers/vector/gpkg.html#vector-gpkg for a full list of all open and creation [[GDAL options]].
 
@@ -16,13 +16,13 @@ container snapshot_result
 :  StorageName     = "%LocalDataProjDir%/snapshot_gpkg_20220101.gpkg"
 ,  StorageType     = "gdal.vect"
 ,  StorageReadOnly = "True"
-,  SyncMode        = "allTables",
+,  SyncMode        = "allTables"
 ,  DialogData      = "geography/point_rd";
 ```
 
 This configures a whole geopackage. The SyncMode [[property]] indicates all tables are read from the geopackage. All tables become [[domain units|domain unit]] and [[parent items|parent item]] for all [[attributes|attribute]]. These attributes can be configured explicitly or are read with a default [[value type]].
 
-The configuration of the [[DialogData]] [[property]] informs the GeoDMS the [[values unit]] for all [[geometry]] items will be: *geography/point_rd*. 
+The configuration of the [[DialogData]] [[property]] informs the GeoDMS that the [[values unit]] for all [[geometry]] items will be: *geography/point_rd*. 
 
 ## Write
 

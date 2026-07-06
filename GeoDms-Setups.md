@@ -4,13 +4,13 @@
 
 The first half 2022 we've worked on a significant renovation of the GeoDMS, resulting in the 8.0 series. Management of intermediate results
 has become more functional, regular tiling is used by default to facilitate memory management by re-using fixed sized blocks as tile
-storages. Element-by-element operations are now pipelined (when S3 is set). The CalcCache is no longer used for intermediate storage. The
+storages. Element-by-element operations are now pipelined (when S3 is set). The CalcCache (the automatic disk cache of the GeoDMS 7 series and earlier) is no longer used for intermediate storage; stable intermediate results can instead be explicitly written to configured storages, see [[Strategic decoupling]]. The
 GeoDms 8 should process almost all GeoDms 7 model configurations with the following issues:
 
 -   formal domain and values units are checked for items that are replaced by their calculation rules in other calculation rules,
     resulting in new but relevant diagnostics.
 -   Differences in the regular tiling of domains may result in:
-    -   different results for poly2grid and point_in_polygon, although now the results have become independent of the actual tiling, they did depend of the active tiling in the GeoDMS 7 series.
+    -   different results for poly2grid and point_in_polygon, although now the results have become independent of the actual tiling, they did depend on the active tiling in the GeoDMS 7 series.
     -   .ffs storages produced with GeoDMS 7 that store tiled attributes without their domain may result in corrupted data when read with GeoDMS 8.
 
 ## Older versions
@@ -71,7 +71,7 @@ GeoDms x64 installation, click
 
 Fixes:
 
--   issue 297: Diagnostic message now have a better source location
+-   issue 297: Diagnostic messages now have a better source location
     indication
 -   issue 304
 -   point_in_ranked_polygon now works
@@ -121,13 +121,12 @@ New functions:
     (D1->point, D2->polygon) -> unit<uint32> { first_rel: . -> D1;
     second_rel: . -> D2 }
 -   [[point_in_ranked_polygon]], with
-    known issue [<https://geodms.nl/mantis/view.php?id=302>
-    302](https://geodms.nl/mantis/view.php?id=302_302 "wikilink"),
+    known issue [302](https://geodms.nl/mantis/view.php?id=302),
     which is fixed in 8.036
 
 Fixes:
 
--   TIFF read error, ntroduced in 7.412 and hotfixed in 7.414.
+-   TIFF read error, introduced in 7.412 and hotfixed in 7.414.
 -   combine(..., bool), required for vesta50
 -   issue 294
 -   number of threads in the recursive Unique function is now limited to
@@ -142,7 +141,7 @@ GUI
 
 -   raster and feature attributes with negative values are now displayed
     with a more adapted classification and colour scheme, handling
-    negative, zero, and positive as
+    negative, zero, and positive values
 -   Ctrl-Alt-D as hot-key for "Default View".
 
 Known issues:
@@ -175,8 +174,8 @@ We concluded 2021 with the 7.400, which is compiled with Visual Studio
 We started building and using GDAL 3.04 by vcpkg, which includes recent
 drivers for GeoPackage, netCDF, but also the openssl that we started
 using in 7.326. vcpkg allows us to have a completely working debug and
-release build of GDAL 3, which makes debugging easier. See also: [GDAL
-update](GDAL_update "wikilink")
+release build of GDAL 3, which makes debugging easier. See also:
+[[GDAL update|GDAL-update-issues]]
 
 ### 2022-09-01: GeoDms Version 7.414
 
@@ -293,8 +292,8 @@ New in 7.408:
 -   operator bg_simplify(line or polygon attribute, maxTolerange:
     Float64); See Trello #50
 -   statistics opvragen via GeoDmsRun en nu met Frequency count voor
-    value types tot en bet 16 bits, Trello #19
--   [AsHex](AsHex "wikilink") werkt nu ook voor UInt4, UInt8, UInt16,
+    value types tot en met 16 bits, Trello #19
+-   [[AsHex]] werkt nu ook voor UInt4, UInt8, UInt16,
     UInt64
 
 GDAL:
@@ -337,7 +336,7 @@ GDAL:
 
 ### 2022-01-21: GeoDms Version 7.406
 
-GeoDms x64 installation: revoked because of the gdal source data at risc
+GeoDms x64 installation: revoked because of the gdal source data at risk
 issue, update to 7.407 or later.
 
 Implements
@@ -351,7 +350,7 @@ Fixes
 
 -   issue 248: "Check Failed Error: item->DataInMem()"
 -   issue 251:
--   sporaric recursive cs-lock on operationcontext clean-up which caused
+-   sporadic recursive cs-lock on operationcontext clean-up which caused
     program termination
 -   InterestCount leak in exceptional AbstrCalculator construction
 
@@ -379,7 +378,7 @@ gdal.vect
 
 ### 2022-01-10: GeoDms Version 7.404
 
-GeoDms x64 installation: revoked because of the gdal source data at risc
+GeoDms x64 installation: revoked because of the gdal source data at risk
 issue, update to 7.407 or later.
 
 Furthermore, now also arc and polygon feature data can be written with
@@ -431,11 +430,11 @@ Same as 7.324 except for:
     [241](https://geodms.nl/mantis/view.php?id=241) and
     [239](https://geodms.nl/mantis/view.php?id=239)
 -   a fix of an access violation in case of failure to read data for a
-    wms background layer by http. A mechanism for utilizing htts with
+    wms background layer by http. A mechanism for utilizing https with
     openTLS is expected for GeoDMS 7.326. see issue
     [240](https://geodms.nl/mantis/view.php?id=240)
 
-### 2021-24-11: GeoDms Version 7.324
+### 2021-11-24: GeoDms Version 7.324
 
 GeoDms x64 is withdrawn because of issues with the potential function,
 see [241](https://geodms.nl/mantis/view.php?id=241) and
@@ -447,7 +446,7 @@ Fixes:
     [[Potential with kernel]] function.
     See issues [232](https://geodms.nl/mantis/view.php?id=232) and
     [239](https://geodms.nl/mantis/view.php?id=239)
--   sporadious deadlocks during a long chain of batch operations,
+-   sporadic deadlocks during a long chain of batch operations,
     specifically seen in LuisaBees sensitivity scripts, see issue
     [132](https://geodms.nl/mantis/view.php?id=132)
 -   management ownership of future calculation results (aka interest
@@ -462,7 +461,6 @@ Fixes:
         by separating resource disconnection (still inside a critical
         section) from resource deallocation (moved outside such section)
         by better usage of move or swap operations.
--
 
 ### 2021-11-11: GeoDms Version 7.321
 
@@ -483,10 +481,10 @@ GeoDms x64 installation, click
 GeoDms x64 installation, click
 [here](https://www.geodms.nl/downloads/Setup/GeoDms7320-Setup-x64.exe)
 
--   transfer of future result ownership from a operation to its awaiters
-    is now protected by transfering ArgRefs as optional reference count
+-   transfer of future result ownership from an operation to its awaiters
+    is now protected by transferring ArgRefs as optional reference count
     holders with RAII.
--   with /S1, the[Potential](Potential "wikilink") operator now
+-   with /S1, the [[Potential]] operator now
     calculates tiles Multi Threaded again (this was stalled since 7.315)
     but now with a deterministic result
 -   furthermore identical to 7.319.
@@ -522,7 +520,7 @@ GeoDms x64 installation, click
     more equal for different sized entities
 -   With MT1 on, transformations on separable segments larger than 4096
     elements are processed parallel in sub-segments of 4096 items each.
--   [Point in polygon](Point_in_polygon "wikilink") is now independent
+-   [[Point in polygon|Point_in_polygon]] is now independent
     of the order and tiling of the array of points. Results were
     dependent on that order for points that were in multiple
     (overlapping) polygons.
@@ -551,7 +549,7 @@ GeoDms x64 installation, click
 
 New calculation rule syntax:
 
--   [UTF-8](wikipedia:UTF-8#:~:text=UTF%2D8%20is%20a%20variable,Transformation%20Format%20%E2%80%93%208%2Dbit.&text=Code%20points%20with%20lower%20numerical,are%20encoded%20using%20fewer%20bytes. "wikilink")
+-   [UTF-8](https://en.wikipedia.org/wiki/UTF-8)
     character support in [[tree item names|tree item name]]
 
 <!-- -->
@@ -615,16 +613,16 @@ Hilferink"](https://www.geodms.nl/downloads/Setup/GeoDms7313-Setup-x64.exe)
 
 Implemented:
 
-\- issue 59: writing available projection info to a .PRJ file when
+- issue 59: writing available projection info to a .PRJ file when
 writing a .SHP file
 
-\- issues 198 and 217: take the current Clipboard contents and scroll in
+- issues 198 and 217: take the current Clipboard contents and scroll in
 TableView to the specified row-number (Ctrl-G) or search-key (Ctrl-F)
 and in MapView to the specified coordinate.
 
 Fixed:
 
-\- issue 219: use GridLayer with basegrid for raster subset domains.
+- issue 219: use GridLayer with basegrid for raster subset domains.
 
 ### 2021-06-10: [GeoDms Version 7.312 for x64](https://www.geodms.nl/downloads/Setup/GeoDms7312-Setup-x64.exe)
 
@@ -637,7 +635,7 @@ unique(float32(round(some attribute with values with a metric))).
 
 ### 2021-05-13: [GeoDms Version 7.311 for x64](https://www.geodms.nl/downloads/Setup/GeoDms7311-Setup-x64.exe)
 
-Implemented join_equal_values functions , see
+Implemented join_equal_values functions, see
 <https://geodms.nl/mantis/view.php?id=107>
 
 Fixed Help url issue <https://geodms.nl/mantis/view.php?id=199>
@@ -720,7 +718,7 @@ Fixed issues:
 
 Upgrades:
 
--   build environment: MSVC 2019 (was: MSVC 2019)
+-   build environment: MSVC 2019 (was: MSVC 2017)
 -   compiler: C++ 14.2 (was 14.1)
 -   platformtoolset: v142
 -   LanguageStandard: stdcpplast
@@ -745,7 +743,7 @@ Fixed issues:
     cardinality from the same .fss
 -   [issue 181](https://www.geodms.nl/mantis/view.php?id=181): not
     operator (issue introduced in 7.300 as a result of new aggregation
-    operations
+    operations)
 
 ## Versions of 2020
 
@@ -805,12 +803,12 @@ Contains various fixes of GeoDMS 7.212.
 New features:
 
 -   Gui: F2 helps to trace the source of errors
--   dijkstra_m for Network travel time matricices: a logit based decay
+-   dijkstra_m for Network travel time matrices: a logit based decay
     function can now be specified for intermediate aggregation
 
 Regression tests
 
--   includes Vesta and different Multi Threading setttings.
+-   includes Vesta and different Multi Threading settings.
 
 Dataset size:
 
@@ -832,7 +830,7 @@ Fixes many MT2 and dijkstra issues ...
 -   Fixed Delphi error in GeoDmsGui crashes, see: [issues
     1347](http://www.mantis.objectvision.nl/view.php?id=1347)
     [348](http://www.mantis.objectvision.nl/view.php?id=1348)
--   Fixed "Failed to generate' en 'access violation' error, see: [issue
+-   Fixed 'Failed to generate' en 'access violation' error, see: [issue
     1373](http://www.mantis.objectvision.nl/view.php?id=1373)
 -   Dijkstra issues: various changes and fixes have been made in the
     GeoDMS to accommodate OD pair sets with more than 2^32 rows,
@@ -844,7 +842,7 @@ see: [issue 1362](http://www.mantis.objectvision.nl/view.php?id=1362)
     [issues 1369](http://www.mantis.objectvision.nl/view.php?id=1369)
 
 The boost::polygon library is now included in our subversion repository
-and some initiary investigations and updates were made as preparation of
+and some initial investigations and updates were made as preparation of
 work as discussed at [issue
 1208](http://www.mantis.objectvision.nl/view.php?id=1208).
 
@@ -857,4 +855,4 @@ Fixes minor issues 1319, 1329.
 ## Archive 2016..2019
 
 Some documented versions of earlier years can be found on the page with
-[Older GeoDMS versions](Older_GeoDMS_versions "wikilink")
+[[Older GeoDMS versions|Older-GeoDMS-versions]]

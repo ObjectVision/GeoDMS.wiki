@@ -5,7 +5,7 @@
 
 ## definition
 
-box_connectivity(*lower_bound(polygon_data_item)*, *upper_bound(polygon_data_item)*) results in a new uint32 [[domain unit]] with **one entry for each 'connection**' in the *polygon_data_item* [[argument]].
+box_connectivity(*lower_bound(polygon_data_item)*, *upper_bound(polygon_data_item)*) results in a new uint32 [[domain unit]] with **one entry for each 'connection'** in the *polygon_data_item* [[argument]].
 
 A 'connection' is defined as two polygons having at least one common interior point.
 
@@ -13,7 +13,7 @@ A 'connection' is defined as two polygons having at least one common interior po
 
 The function results in an F1 and F2 [[attribute]] with [[relations|relation]] to the [[domain unit]] of the *polygon_data_item* attribute.
 
-The relations indicate which connections exists, each connection only occurs once (a connection between polygon 0 and 1 only occurs as F1: 0 and F2: 1 and not vice versa).
+The relations indicate which connections exist, each connection only occurs once (a connection between polygon 0 and 1 only occurs as F1: 0 and F2: 1 and not vice versa).
 
 This could be very useful to speed up partitioned unions, where the result of this operator can serve as the approximate partition.
 
@@ -33,7 +33,7 @@ unit<uint32> SplitUnionedSet := bp_split_union_polygon(SomePolygonSet/geometry[r
 
 ## conditions
 
-1.  The [[composition type|composition]] type of the *polygon_data_item* [[argument]] needs to be polygon with an ipoint, spoint, fpoint and dpoint [[value type]].
+1.  The [[composition type|composition]] type of the *polygon_data_item* [[argument]] needs to be polygon with an ipoint, spoint, fpoint, or dpoint [[value type]].
 2.  The order of the points in *polygon_data_item* needs to be clockwise for exterior bounds and counter clockwise for holes in polygons (right-hand-rule).
 
 ## since version

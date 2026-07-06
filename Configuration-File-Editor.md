@@ -20,7 +20,7 @@ And the parameters field:
 
 ## Notepad ++
 
-We recommend using the [text editor:](https://github.com/ObjectVision/GeoDMS/wiki/Configuration-File-Editor) [Notepad++,](https://notepad-plus-plus.org/downloads). A language file for each software release is available in the same folder as the installed GeoDMS software (%programfiles%/ObjectVision/GeoDmsVersion).  
+We recommend using the text editor [Notepad++](https://notepad-plus-plus.org/downloads). A language file for each software release is available in the same folder as the installed GeoDMS software (%programfiles%/ObjectVision/GeoDmsVersion).  
 
 For instructions on how to import the language file into Notepad++ see [Setup GeoDMS language file in Notepad++.](https://github.com/ObjectVision/GeoDMS/wiki/Setup-GeoDMS-language-file-in-Notepad)
 
@@ -39,11 +39,11 @@ Parameters can be set to open the correct file and position in the file. With th
 
 If you installed Notepad ++ in a different folder than Notepad suggested, adjust the reference to the folder.
 
-If your command-line parameters do not work, see the issue [[Notepad++ command line parameters not working]].
+If your command-line parameters do not work, see the issue [[Notepad++ command line parameters not working|Notepad---command-line-parameters-not-working]].
 
 ## Crimson Editor
 
-For Crimson Editor (if you still want to use it, use [version 3.70.](http://www.crimsoneditor.com)), language definition files can de
+For Crimson Editor (if you still want to use it, use [version 3.70](http://www.crimsoneditor.com)), language definition files can be
 downloaded here: [CE_syntax_files](https://geodms.nl/downloads/CE/CE_syntax_files.zip)
 
 Copy the contents of the zip file in the indicated folders in the Crimson Editor program files folder.
@@ -59,4 +59,4 @@ with as command line parameters:
 /L:%L "%F"
 ```
 
-If you installed Crimson Editor in a different folder as the folder Crimson Editor suggested, adjust the reference to the folder. If your folder contains spaces, please use the quoted full path as in the NotePad++ example.
+If you installed Crimson Editor in a different folder than the folder Crimson Editor suggested, adjust the reference to the folder. If your folder contains spaces, please use the quoted full path as in the NotePad++ example.

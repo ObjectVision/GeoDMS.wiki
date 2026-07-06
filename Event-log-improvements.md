@@ -13,7 +13,7 @@ Errors and warning now result in many logged messages.
 
 It would be nice to present overview information on the whole process. After data is requested in a view, the eventlog can start with messages such as:
 - Start processing
-- Update meta information for xxx (throttle
+- Update meta information for xxx (throttled)
 - Update primary data
 - ... *messages* ...
 - Finished processing (*system back to idle*)
@@ -37,14 +37,14 @@ Event categories:
 - HTTPS requests
 - Resource usage (requires a separate design, see link below).
 
-Not: FailReasons, as they are accessible at the failed items or displayed in an Failure Dialog when they blocked a requested operation.
+Not: FailReasons, as they are accessible at the failed items or displayed in a Failure Dialog when they blocked a requested operation.
 
 ## Improvements
 
-1.  Errors > minimalize redundant labels (e.g. logging ThrowingItemErrror > error)
+1.  Errors > minimize redundant labels (e.g. logging ThrowingItemError > error)
 2.  A new tab in Tools > Options > EventLog, in which you can enable or
     disable message categories, with as extra options:
-    1.  show data/time for all messages
+    1.  show date/time for all messages
     2.  show thread number,
     3.  error number Furthermore it would be nice to have a summary of
         the process between Start processing and Finished processing
@@ -60,4 +60,4 @@ Not: FailReasons, as they are accessible at the failed items or displayed in an 
 11. Markup functions: bold, links to items: requires new GUI framework or intensification of TWebBrowser.
 12. NOT: Resource usage: design which targets to trace, how to trace them and how to present a snapshot of linked resources in a separate lemma.
 13. Do not [[display errors|Error dialog improvements]] that came from evaluating the calculation rule of items.
-14. Do not [[display errors|Error dialog improvements]] that disable the calculation of an item due to item not found, value type or domain ncompatibility error etc.
+14. Do not [[display errors|Error dialog improvements]] that disable the calculation of an item due to item not found, value type or domain incompatibility error etc.

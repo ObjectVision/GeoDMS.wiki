@@ -10,18 +10,12 @@ behoeve van MONDAINE voor de Havenstad use case.
 ### *installeer GeoDMS*
 
 -   Download de meest recente versie van GeoDMS
-    [hier](GeoDms_Setups "wikilink")
+    [[hier|GeoDms-Setups]]
 -   Installeer de software
--   In Tools > Options vink alles aan zoals hier:
-
-[<File:Website> InstallatieManual
-Settings.png](File:Website_InstallatieManual_Settings.png "wikilink")
-
+-   In Tools > Options vink alles aan
 -   Wil je niet dat GeoDMS de source data op C:/SourceData of local data
     op C:/LocalData zet/zoekt, open dan GeoDMS en ga naar Tools >
-    Options en verander de paden onderaan:
-
-[<File:Website_InstallatieManual_Paths.png>](File:Website_InstallatieManual_Paths.png "wikilink")
+    Options en verander de paden onderaan.
 
 ### *Vesta configuratie*
 
@@ -43,8 +37,5 @@ Settings.png](File:Website_InstallatieManual_Settings.png "wikilink")
 2.  File > Open configuration file >
     C:\\GeoDMS\\ProjDir\\VestaDV-GeneralisatieConversie\\Runs\\Havenstad.dms
 3.  In (dit nog nader te bepalen pad) staan resultaten
-
-<!-- -->
-
-1.  dit item exporteert de resultaten die in python ingelezen kunnen
+4.  dit item exporteert de resultaten die in python ingelezen kunnen
     worden om ESDL van te maken.

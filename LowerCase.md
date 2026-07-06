@@ -24,11 +24,11 @@ attribute<string> LowerCaseA (ADomain) := LowerCase(A);
 
 | A                  | **LowerCaseA**         |
 |--------------------|------------------------|
-| 'Test'             | **'test**'             |
-| '88hallo99'        | **'88hallo99**'        |
-| '+)'               | **'+)**'               |
-| 'twee woorden'     | **'twee woorden**'     |
-| ' test met spatie' | **' test met spatie**' |
+| 'Test'             | **'test'**             |
+| '88hallo99'        | **'88hallo99'**        |
+| '+)'               | **'+)'**               |
+| 'twee woorden'     | **'twee woorden'**     |
+| ' test met spatie' | **' test met spatie'** |
 
 *ADomain, nr of rows = 5*
 

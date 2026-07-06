@@ -1,6 +1,6 @@
 *[[Geometric functions]] centroid*
 
-[[images/centroid_function.png]]
+![](images/centroid_function.png)
 
 ## syntax
 
@@ -12,7 +12,7 @@ centroid(*polygon_data_item*) results in a [[point]] [[data item]] with the **ce
 
 ## description
 
-The [centroid](https://en.wikipedia.org/wiki/Centroid) of a [[polygon]] does not have to be located within the polygon. Use the [[centroid_or_mid]] function to find a point always located within or at the border of that polygon such that [[point_in_polygon]] would return true;
+The [centroid](https://en.wikipedia.org/wiki/Centroid) of a [[polygon]] does not have to be located within the polygon. Use the [[centroid_or_mid]] function to find a point always located within or at the border of that polygon such that [[point_in_polygon]] would return true.
 
 ## applies to
 

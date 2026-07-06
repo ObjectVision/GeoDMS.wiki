@@ -14,7 +14,7 @@ rnd_permutation(*seed*, *domainunit*) results in a **random [permutation](https:
 ## applies to
 
 - [[data item]] *seed* with uint32 [[value type]]
-- [[unit]] *domainunit* with valuetype from the group CanBeDomainUnit
+- [[unit]] *domainunit* with value type from the group CanBeDomainUnit
 
 ## since version
 

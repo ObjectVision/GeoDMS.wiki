@@ -38,8 +38,8 @@ uint32(*a*) results in a **32 bits(4 bytes) unsigned integer** [[item|tree item]
 ## example
 
 ```
-1. parameter<uint32>; uint32Numeric1 := uint32(1);
-2. parameter<uint32>; uint32Numeric1 := 1u;
+1. parameter<uint32> uint32Numeric1 := uint32(1);
+2. parameter<uint32> uint32Numeric1 := 1u;
 
 3. attribute<uint32> uint32A (ADomain) := uint32(A);
 4. attribute<uint32> uint32B (ADomain) := uint32(B);

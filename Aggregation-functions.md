@@ -1,4 +1,4 @@
-Aggregation [[functions|operators and functions]] are used to aggregate [[data items|data item]] between different [[domain units|domain unit]]
+Aggregation [[functions|operators and functions]] are used to aggregate [[data items|data item]] between different [[domain units|domain unit]].
 
 - [[count]]
 - [[sum]]
@@ -9,7 +9,7 @@ Aggregation [[functions|operators and functions]] are used to aggregate [[data i
 - [[last]]
 - [[modus]]
 - [[modus_weighted]]
-- [[modus_count]]
+- modus_count
 - [[unique_count]]
 - [[entropy]]
 - [[average_entropy]]
@@ -46,9 +46,9 @@ Aggregation [[functions|operators and functions]] are used to aggregate [[data i
 
 <!-- -->
 
-- [[min_index]] - *index number of the minimum value of the non values*
-- [[max_index]] - *index number of the maximum value of the non values*
+- [[min_index]] - *index number of the minimum value of the non null values*
+- [[max_index]] - *index number of the maximum value of the non null values*
 
-- [[as_unique_list]]
+- [[as_unique_list|asUniqueList]]
 - [[frequency_table]]  
 - [[frequency_table_with_null]]

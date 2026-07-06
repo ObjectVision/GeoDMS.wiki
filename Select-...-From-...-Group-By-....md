@@ -8,7 +8,7 @@ Assume the following SQL Statement:
 
 This statement can be applied on our [[relation model|Relational model versus Semantic arrays]], resulting in the following data:
 
-[[images/Relation_select_from_group_by.png]]
+![](images/Relation_select_from_group_by.png)
 
 In the GeoDMS the aggregated domain unit first needs to be configured. It can consist of a set of known defined values (e.g. all months of the year or all cities in the region, 1) or be derived from the data (2).
 
@@ -53,7 +53,7 @@ Assume the following SQL Statement:
 
 **Select** ZipCode, Town, **Sum**(Surface) **AS** TownSurface **FROM** Appartment **GROUP BY** ZipCode, Town
 
-In the GeoDMS, the [[rlookup]] and [[unique]] functions do not support multiple attributes. Therefore, to configure a SQL Group BY Statement with multiple Group BY fields, first concatenate these into one new attribute(see the [[Distinct]]) example) and use this new attribute in the rlookup / [[unique]] functions.
+In the GeoDMS, the [[rlookup]] and [[unique]] functions do not support multiple attributes. Therefore, to configure a SQL Group BY Statement with multiple Group BY fields, first concatenate these into one new attribute (see the [[Distinct]] example) and use this new attribute in the rlookup / [[unique]] functions.
 
 **Select** ... **From** ... **Where** ... **Group By** ... **Having** ... **Order By** ...
 

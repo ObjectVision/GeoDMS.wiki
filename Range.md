@@ -12,7 +12,7 @@ range(*unit*, *startvalue*, *endvalue*) **sets the range for a unit** with [[arg
 - *startvalue*, the lowest value of the allowed range
 - *endvalue*, the highest value of the allowed range
 
- the [[value type]] for the configured [[unit]] is derived from the start- and endvalue.
+The [[value type]] for the configured [[unit]] is derived from the start- and endvalue.
 
 The range function configures a half open range. This means the value of argument: *startvalue* is the first value that is part of the range. Argument endvalue is the first value that falls outside the given range.
 
@@ -24,7 +24,7 @@ The number of entries/elements of a [[domain unit]] can be configured with this 
 - all arguments can be configured explicitly, but can also be the results of calculations.
 - the *startvalue* argument can be different than the default value of 0.
 
-In earlier GeoDMS versions also a range property was in use. This property was used to specify the range a unit with two arguments, a *startvalue* and *endvalue*. This property is nog longer supported.
+In earlier GeoDMS versions also a range property was in use. This property was used to specify the range of a unit with two arguments, a *startvalue* and *endvalue*. This property is no longer supported.
 
 ## applies to
 
@@ -78,7 +78,7 @@ GridDomain/id
 | (13,14) | (13,15) | (13,16)  | (13,17) | (13,18) |
 | (14,14) | (14,15) | (14,16)  | (14,17) | (14,18) |
 
-*GridDomain, nr of rows = 6, nr of cols = 5*
+*GridDomain, nr of rows = 5, nr of cols = 5*
 
 ## see also
 * [[cat_range]] 

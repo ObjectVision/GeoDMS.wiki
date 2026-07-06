@@ -10,7 +10,7 @@ argmax(*a*, *b*, .. , *n*) results in a uint32 [[data item]] with the order numb
 
 The [[domain unit]] of the resulting item is the same as the domain units of all arguments of the function.
 
-The [[values unit]] of the resulting item is [[value type]] of the domain unit of all arguments of the function. But it is by default a uint32. For other value types use for example *argmax_uint8(a, b, .. , n).*
+The [[values unit]] of the resulting item is the [[value type]] of the domain unit of all arguments of the function. By default it is a uint32. For other value types use for example *argmax_uint8(a, b, .. , n).*
 
 If the highest value occurs more than once, the function returns the first order number.
 
@@ -57,5 +57,5 @@ attribute<uint32> argmaxABC (DomDomain) := argmax(A, B, C);
 - argmax_uint8, a version of the argmax function resulting in a uint8 data item
 - [[argmax_alldefined]]
 - [[argmax_ifdefined]]
-- [[argmin|argmin]] 
+- [[argmin]]
 - [[maximum element|max_elem]]

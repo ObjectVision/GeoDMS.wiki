@@ -7,7 +7,7 @@
 ## definition
 
 The connect_info_eq works in a similar way and results in the same [[attributes|attribute]] as the [[connect_info]] function, only based on
-connections with the [[connect_eq]] in stead of the [[connect]] function.
+connections with the [[connect_eq]] instead of the [[connect]] function.
 
 The connect_info_eq has the same arguments as the [[connect_eq]] function.
 

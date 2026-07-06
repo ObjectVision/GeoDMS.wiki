@@ -11,17 +11,13 @@ It is not possible to write data directly to an ODBC source. An indirect way is 
 
 ## hierarchical structure
 
-The hierarchical structure for the configuration of an ODBC source is presented in the next picture:
-
-[[images/Mr_odbc.gif]]
-
 Three levels can be distinguished in the configuration of an ODBC source:
 
 -   Database level: the database is configured to a [[container]], e.g. with the name SourceData.
 -   Table, View/Query level: the Tables, View/Queries from which the data is read are configured as [[subitems|subitem]] of the database level.
 -   Attribute level: the relevant [[attributes|attribute]] from the tables/queries are configured as subitems of the configured tables/queries.
 
-The [[SqlString]] [[property]] is used to configure which attributes are selected from which Table, View/Query. Always configure the ORDER BY clause in the SqlString property as the sequence of elements matters in the GeoDMS and and ODBC source only guarantees the same sequence of elements if the ORDER BY clause is configured.
+The [[SqlString]] [[property]] is used to configure which attributes are selected from which Table, View/Query. Always configure the ORDER BY clause in the SqlString property as the sequence of elements matters in the GeoDMS and an ODBC source only guarantees the same sequence of elements if the ORDER BY clause is configured.
 
 The ODBC StorageManager is used in GeoDMS projects to read data from [[MsAccess]] databases and [[MsExcel]] files. Other ODBC sources can also be configured.
 

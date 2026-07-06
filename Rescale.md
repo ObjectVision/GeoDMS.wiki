@@ -14,9 +14,9 @@ The resulting attribute has a new [[values unit]] and the same [[domain unit]] a
 
 ## description
 
-To avoid rounding off errors in the rescale calculation, use a float32 of float64 [[value type]] for the *a*, *min* and *max* [[arguments|argument]].
+To avoid rounding off errors in the rescale calculation, use a float32 or float64 [[value type]] for the *a*, *min* and *max* [[arguments|argument]].
 
-Be cautious in using rescales. The values unit / [[metric]] of the original attribute get's lost, less checks can be applied and the results become more difficult to interpret.
+Be cautious in using rescales. The values unit / [[metric]] of the original attribute gets lost, fewer checks can be applied and the results become more difficult to interpret.
 
 ## conditions
 

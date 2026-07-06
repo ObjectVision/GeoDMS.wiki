@@ -1,6 +1,6 @@
 *[[Geometric functions]] bg_simplify_linestring*
 
-[[images/Bg_simplify_linestring.png]]
+![](images/Bg_simplify_linestring.png)
 
 ## syntax
 
@@ -8,14 +8,14 @@
 
 ## description
 
-bg_simplify_linestring(*arc_data_item, simplifyfactor*) results in a data item with the geometry of the *arc_data_item*, in which the geometric structure is simplified. Near points are combined to a single point. What is near is configured with the *simplifyfactor*, a [[parameter]] indicating for which distance points are combined. No metric needs to be configured for the *simplifyfactor,* it is using the [[metric]] of the [[coordinate system]].
+bg_simplify_linestring(*arc_data_item, simplifyfactor*) results in a data item with the geometry of the *arc_data_item*, in which the geometric structure is simplified. Near points are combined to a single point. What is near is configured with the *simplifyfactor*, a [[parameter]] indicating for which distance points are combined. No metric needs to be configured for the *simplifyfactor*, it uses the [[metric]] of the [[coordinate system]].
 
-The *bg_* prefix of the function name indicates that the implementation of operator uses [boost geometry](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/index.html)
+The *bg_* prefix of the function name indicates that the implementation of the operator uses [boost geometry](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/index.html)
 library, more specifically, the [simplify](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/geometry/reference/algorithms/simplify/simplify_3.html) function.
 
 ## applies to
 
-- [[attribute]] *arc_data_item* with an point [[value type]]
+- [[attribute]] *arc_data_item* with a point [[value type]]
 - [[parameter]] *simplifyfactor* with a [[float64]] value type
 
 ## conditions
@@ -36,6 +36,7 @@ O(n * k) where n = number of arcs and k = average vertices per arc. Uses Douglas
 attribute<fpoint> geometry_simplified (polygon, district) := bg_simplify_linestring(road/geometry, 10.0);
 ```
 
-## see also:
+## see also
+
 - [[bg_simplify_polygon]]
 - [[bg_simplify_multi_polygon]]

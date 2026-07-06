@@ -1,5 +1,4 @@
-*[[Conversion functions]]
-roundToZero_64*
+*[[Conversion functions]] roundToZero_64*
 
 ## syntax
 
@@ -7,7 +6,7 @@ roundToZero_64(*a*)
 
 ## definition
 
-roundToZero_64(*a*) results in a **integer data item rounded towards zero** from [[data item]] *a*. Float32/64 data items are rounded off to the int64 [[value type]].
+roundToZero_64(*a*) results in an **integer data item rounded towards zero** from [[data item]] *a*. Float32/64 data items are rounded off to the int64 [[value type]].
 
 ## applies to
 
@@ -20,7 +19,7 @@ roundToZero_64(*a*) results in a **integer data item rounded towards zero** from
 ## example
 
 ```
-attribute<int32> roundToZero_64A (ADomain) := roundToZero_64(A);
+attribute<int64> roundToZero_64A (ADomain) := roundToZero_64(A);
 ```
 
 | A     |**roundToZero_64A**|

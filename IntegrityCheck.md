@@ -1,12 +1,12 @@
 In modelling, especially when complexity rises, errors are easily made.
 
-The GeoDMS contains ways of assisting modeller's on tracking down and solving errors, think for instance on [[unit metric consistency]].
+The GeoDMS contains ways of assisting modellers in tracking down and solving errors, think for instance of [[unit metric consistency]].
 
 Another useful feature is the configuration of integrity checks for [[data items|data item]].
 
 An IntegrityCheck is used to check if an (intermediate) result meets certain requirements, for instance that all values need to be within a certain range or that no missing data may occur.
 
-if an IntegrityCheck fails, the data of the resulting items can usually still be requested in a table view, in order to find out what is wrong. The data can not be exported.
+If an IntegrityCheck fails, the data of the resulting items can usually still be requested in a table view, in order to find out what is wrong. The data can not be exported.
 
 If you write an expression in the IntegrityCheck, you can use 'this' to refer to itself. This is preferred. 
 
@@ -43,5 +43,6 @@ container root: IntegrityCheck = "GeoDmsVersion() >= 7.123"
 
 This IntegrityCheck at the root container of the configuration checks if the configuration is opened in a GeoDMS version 7.123 or later.
 
-### see also
+## see also
+
 - an integrity check can also be used in a [[for_each]] loop.

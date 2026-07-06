@@ -2,7 +2,7 @@
 
 The griddist is a collection of functions, used to calculate the distances in a grid. 
 
-The basic variant is the griddist(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster. Multiple variants are available, see the syntax topic.  
+The basic variant is griddist(*impedanceGrid*: raster->Float, *pointset_raster_rel*: pointset->raster). Multiple variants are available, see the syntax topic.  
 
 ## syntax
 
@@ -43,7 +43,7 @@ The griddist function is often used to calculate off-road or future accessibilit
 - The domain unit of the arguments *pointset_raster_rel* and *startvalues* must match.
 - the values of the first and third argument cannot be negative.
 
-## See also
+## see also
 
 [[impedance-functions]]
 
@@ -53,7 +53,7 @@ The griddist function is often used to calculate off-road or future accessibilit
 
 ## performance
 
-O(n log n) where n = number of grid cells. Uses Dijkstra-like algorithm with priority queue for efficient wavefront propagation. Memory usage is proportional to grid size. The _untiled variants process entire grid at once; tiled variants trade memory for computation overhead at tile boundaries.
+O(n log n) where n = number of grid cells. Uses Dijkstra-like algorithm with priority queue for efficient wavefront propagation. Memory usage is proportional to grid size. The _untiled variants process the entire grid at once; tiled variants trade memory for computation overhead at tile boundaries.
 
 ## not yet implemented
 

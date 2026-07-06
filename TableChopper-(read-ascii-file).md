@@ -3,7 +3,7 @@
 The TableChopper is a scriptblock using the [[Str StorageManager]] and a set of GeoDMS functions to  **read** data from a delimited 
 [[ASCII File|ASCII Files]].
 
-Delimited ASCII_Files are often [[csv]] files. The [[gdal.vect]] [[StorageManager]] is advised to read these files, use the TableChopper for very large files or for files with other separators as comma or semicolon.
+Delimited ASCII files are often [[csv]] files. The [[gdal.vect]] [[StorageManager]] is advised to read these files, use the TableChopper for very large files or for files with other separators than comma or semicolon.
 
 To write data to delimited ASCII Files, use the [[TableComposer|TableComposer (write ascii file)]].
 
@@ -52,6 +52,6 @@ When the TableChopper is used as a template to read multiple files, these first 
 - The *filedata* string parameter refers to all the data from the ASCII file. It is read with the Str StorageManager.
 - The parameter *headerline* will read the first line from the filedata parameter.
 - The domain unit *field* is configured with as [[subitem]] *name*. This name attribute contains the names of the fields read from the header of the ASCII file.
-- The *bodylines* attribute will read the other (none header) lines from the filedata parameter.
+- The *bodylines* attribute will read the other (non-header) lines from the filedata parameter.
 
 The resulting data container will result in a subitem for each field. The bodylines attribute is split up in the separate values per field. The resulting [[items|tree item]] are all string attributes. Use conversion functions to convert the string values to desired [[values units|values unit]] / [[value types|value type]].

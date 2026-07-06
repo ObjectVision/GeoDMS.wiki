@@ -28,7 +28,7 @@ parameter<uint32> null_u32    := 4294967295;
 parameter<uint32> null_u32    := 0 / 0;
 // The null value for uint32 is used as the transparent colour in items with colour visualisation style.
    parameter<uint8>  null_u8     := 255b;
-or parameter<uint32> null_u8     := 0b / 0b;
+or parameter<uint8>  null_u8     := 0b / 0b;
    parameter<string> null_string := string(0 / 0);
 
 parameter<string> emptystring := '';

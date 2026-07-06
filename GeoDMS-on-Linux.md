@@ -4,7 +4,7 @@ In order to run GeoDMS on Linux we recommend using wine which can be downloaded 
 
 
 ## configure wine for GeoDMS
-Open a terminal and run `winecfg` to open the wine configuration manager. Navigate to the libraries tab and make sure that the following libraries prioritize native- over the build-in implementation:
+Open a terminal and run `winecfg` to open the wine configuration manager. Navigate to the libraries tab and make sure that the following libraries prioritize native- over the built-in implementation:
 
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/ffd122a5-c47c-4988-b844-d14a329782df)
 
@@ -25,7 +25,7 @@ GeoDmsRun.exe has been experimentally tested. In a terminal navigate to the GeoD
 `wine ./GeoDmsRun.exe /home/cicada/Documents/dev/wine_geodms/test_config/GeoDMS-Test/Storage_gdal/cfg/regression.dms export_all`
 
 ## known issues
-GeoDmsGuiQt.exe does not work at the moment using wine see:
+GeoDmsGuiQt.exe does not work at the moment using Wine, see:
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/a7f71abf-f1f7-4437-b4ab-1122a9f98830)
 
 
@@ -50,7 +50,7 @@ Notes:
 -   `{ConfigFileName}` and `{ItemNames}` should be provided as normal
     when using GeoDmsRun.exe
 -   The `>` part is a Linux shell-directive to redirect the output of
-    the process to the file specified after `>`. You could ofcourse
+    the process to the file specified after `>`. You could of course
     leave this (and everything following it on the command-line) out, so
     that the output will be to the terminal instead, but that will cause
     a lot of output scrolling by quickly.

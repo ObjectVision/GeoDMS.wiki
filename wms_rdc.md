@@ -2,9 +2,9 @@ _[[Background layer]]_
 
 ## description
 
-The configuration below describes examples for WMTS layers from the [PDOK](http://pdok.nl). Often the container wmts_layer and it's [[subitems|subitem]] are configured in a separate dms file and included in a Geography container.
+The configuration below describes examples for WMTS layers from the [PDOK](http://pdok.nl). Often the container wmts_layer and its [[subitems|subitem]] are configured in a separate dms file and included in a Geography container.
 
-The example presents how a [[coordinate system is configured|How to configure a coordinate system]], with as base unit: point_rd_base. The [[DialogData]] for this [[unit]] need to refer to the container in which a WMS layer is configured. This container need to contain a target
+The example presents how a [[coordinate system is configured|How to configure a coordinate system]], with as base unit: point_rd_base. The [[DialogData]] for this [[unit]] needs to refer to the container in which a WMS layer is configured. This container needs to contain a target
 [[parameter]], used to make the relevant requests to the WMTS server.
 
 ## script
@@ -24,7 +24,7 @@ container wmts_layer
   unit<uint32> TileMatrixEl := range(uint32, 0, nr_att * nr_row)
    {
       attribute<string> values:      
-        //name         , ScaleDen    , Top        , Left      ,Width ,Height , MatrixWidth, MatrixHeight</span>
+        //name         , ScaleDen    , Top        , Left      ,Width ,Height , MatrixWidth, MatrixHeight
       [
         'EPSG:28992:0' ,'12288000'   ,'-285401.92', '903402.0', '256' ,'256' ,    '1'  ,    '1'
        ,'EPSG:28992:1' , '6144000'   ,'-285401.92', '903402.0', '256' ,'256' ,    '2'  ,    '2'
@@ -56,14 +56,14 @@ container wmts_layer
       attribute<uint32>  MatrixHeight     :=  uint32(TileMatrixEl/values[value(id * nr_att + 7, TileMatrixEl)]);
    }
 
-    // Different examples of tested layers </span>
+    // Different examples of tested layers
     parameter<string> layer  := 'grijs';
-    // parameter<string> layer  := 'pastel'; </span>
-    // parameter<string> layer  := 'standaard'; </span>
-    // parameter<string> layer  := 'water'; </span>
+    // parameter<string> layer  := 'pastel';
+    // parameter<string> layer  := 'standaard';
+    // parameter<string> layer  := 'water';
   
-    // parameter<string> layer  := 'Actueel_ortho25'; </span> 
-    // parameter<string> image_format := 'jpeg'; </span>
+    // parameter<string> layer  := 'Actueel_ortho25';
+    // parameter<string> image_format := 'jpeg';
 
     parameter<string> image_format := 'png8';
     parameter<string> host := 'service.pdok.nl';
@@ -86,4 +86,4 @@ container wmts_layer
 
 In this example the brtachtergrondkaart layer: grijs is used as background layer, but other layers can be selected by (un)commenting other layer lines.
 
-If the layer serves .png files, no image_format needs to be configured. If the layer serves .jpeg files (often used for photo's), such as Actueel_ortho25, uncomment also the image_format = 'jpeg' configuration rule.
+If the layer serves .png files, no image_format needs to be configured. If the layer serves .jpeg files (often used for photos), such as Actueel_ortho25, also uncomment the image_format = 'jpeg' configuration rule.

@@ -1,6 +1,6 @@
 *[[Geometric functions]] bg_overlay_polygon*
 
-[[images/Intersect_w320.png]]
+![](images/Intersect_w320.png)
 
 ## syntax
 
@@ -35,9 +35,9 @@ unit<uint32> result := select(CartesianProduct/IsIntersecting)
 
 ## conditions
 
-1.  The [[composition type|composition]]  of the *first_polygon_data_item* and *second_polygon_data* [[arguments|argument]] needs to be a polygon with an ipoint, spoint, fpoint, or dpoint [[value type]].
-2.  The [[values unit]] of the *first_polygon_data_item* and *second_polygon_data* arguments items must match.
-3.  The order of the points in the *first_polygon_data_item* and *second_polygon_data* needs to be clockwise for exterior bounds and
+1.  The [[composition type|composition]]  of the *first_polygon_data_item* and *second_polygon_data_item* [[arguments|argument]] needs to be a polygon with an ipoint, spoint, fpoint, or dpoint [[value type]].
+2.  The [[values unit]] of the *first_polygon_data_item* and *second_polygon_data_item* arguments must match.
+3.  The order of the points in the *first_polygon_data_item* and *second_polygon_data_item* needs to be clockwise for exterior bounds and
     counterclockwise for holes in polygons (right-hand-rule).
 
 ## since version

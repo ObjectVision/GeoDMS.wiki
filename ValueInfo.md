@@ -2,7 +2,7 @@ _[[User Guide GeoDMS GUI]]_ - value info
 
 ## tracing the calculation path
 
-[[images/GUI/valueinfo.png]]<br>
+![](images/GUI/valueinfo.png)<br>
 
 The value info dialog presents the trace on how individual cells in a [[Table View]] or elements in a [[Map View]] are calculated.
  

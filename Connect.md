@@ -1,6 +1,6 @@
 *[[Network functions]] connect*
 
-[[images/Connect_w240.png]]
+![](images/Connect_w240.png)
 
 ## syntax
 
@@ -12,8 +12,8 @@
 The connect function **connects nearby geometries**. It has two variants:
 
 1. Both [[arguments|argument]] are single [[point]] [[data items|data item]] (syntax 1). This variant is used to find the nearest     *point_dataitem_dest* for each *point_dataitem_org*. The function results in a [[relation]] for the [[domain unit]] of *point_dataitem_org* towards the
- domain unit of *point_geom_dest*.
-2. The first argument is an [[arc]] or [[polygon]], the second argument is a point data item (syntax 2). The points of *point_dataitem* are connected to the nearest arc/polygon outline of the *arc_polygon_dataitem*. Cut points are added as (intermediate) points to the *arc_polygon_dataitem* The functions results in a new domain unit with:
+ domain unit of *point_dataitem_dest*.
+2. The first argument is an [[arc]] or [[polygon]], the second argument is a point data item (syntax 2). The points of *point_dataitem* are connected to the nearest arc/polygon outline of the *arc_polygon_dataitem*. Cut points are added as (intermediate) points to the *arc_polygon_dataitem*. The function results in a new domain unit with:
     - a geometry [[subitem]] (previously named UnionData) containing a new [[geometry]], combining the original geometry of the *arc_polygon_dataitem* and the new connections to the *point_dataitem*.
     - an arc_rel [[subitem]] (previously named Nr_OrgEntity) with a [[relation]] to the domain of the *arc_polygon_dataitem* ([[null]] for the new connections).
 

@@ -5,7 +5,7 @@ In polygon layers, polygons might overlap. This can cause issues for instance wi
 It can be useful, before working with a polygon layer, to first find out if in the layer polygons do overlap. For that purpose the following script shows two options.
 
 1. grid approach. This gives a fast indication for substantial overlap. By reducing the grid size, the approach becomes more precise. The grid approach uses the [[poly2grid]] function for all polygon geometries in the order of the src file and the reverse order. If these approaches result in different outcomes, there must be overlap. The resulting boolean parameter: anyOverlap indicates if overlap does occur.
-2. vector approach. This apporach is more time consuming, but give an exact area of overlap for the overlapping polygons. The [[polygon_connectivity]] function is used to find out which polygons are connected. For this set the multiplication function result in the overlap between these polygons. With the [[area]] function, the surface of the overlap is calculated.
+2. vector approach. This approach is more time consuming, but gives an exact area of overlap for the overlapping polygons. The [[polygon_connectivity]] function is used to find out which polygons are connected. For this set the multiplication function results in the overlap between these polygons. With the [[area]] function, the surface of the overlap is calculated.
 
 ## script
 ```
@@ -14,7 +14,7 @@ container SpatialOverlap
    unit<fpoint>  point_rd_wms : format = "EPSG:28992";
    unit<fpoint>  point_rd     := range(point_rd_wms, point(300000f,0f), point(625000f,280000f)); 
 
- // the polygon set that might contain overlap is configured here <;
+ // the polygon set that might contain overlap is configured here
    unit<uint32> src_poly:
       StorageName     = "%SourceDataDir%/CBS/2019/cbs_gem_2019_si.shp"
    ,  StorageType     = "gdal.vect"
@@ -38,21 +38,21 @@ container SpatialOverlap
       ,   DialogType = "point_rd";
 
        // a reverse domain is configured with the same number of rows as the source polygon domain, 
-             only with the geometries in reverse order 
+       // only with the geometries in reverse order 
        unit<uint32> reverse_poly := range(uint32, 0, #src_poly)
       {
          attribute<point_rd> geometry   (poly)  := src_poly/geometry[#reverse_poly - (id(reverse_poly) + 1)];
          attribute<src_poly> src_poly_rel       := #. - (id(.) + 1);
       }
 
-      // for both the source polygon domain and the reverse domain the poly2grid function is applied
-         , the results are made comparable
+      // for both the source polygon domain and the reverse domain the poly2grid function is applied,
+      // the results are made comparable
       attribute<src_poly>     src_poly_rel               (domain) := poly2grid(src_poly/geometry    , domain);
       attribute<reverse_poly> reverse_poly_rel           (domain) := poly2grid(reverse_poly/geometry, domain);
       attribute<src_poly>     reverse_poly_src_poly_rel  (domain) := reverse_poly/src_poly_rel[reverse_poly_rel];
       attribute<bool>         hasOverlap                 (domain) := src_poly_rel <> reverse_poly_src_poly_rel;
 
-      parameter<bool> anyOverlapa := any(hasOverlap);
+      parameter<bool> anyOverlap := any(hasOverlap);
    }
 
    container vector

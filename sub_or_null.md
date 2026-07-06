@@ -6,11 +6,11 @@
 
 ## definition
 
-sub_or_null(*a, b*) results in the element-by-element [**subtraction**](http://en.wikipedia.org/wiki/Subtraction) of corresponding values of the [[data items|data item]]: *a* and *b*. If the result of the addition exceeds the MinValue or MaxValue of the [[value type]], the sub_or_null function results in the value [[null]].
+sub_or_null(*a, b*) results in the element-by-element [**subtraction**](http://en.wikipedia.org/wiki/Subtraction) of corresponding values of the [[data items|data item]]: *a* and *b*. If the result of the subtraction exceeds the MinValue or MaxValue of the [[value type]], the sub_or_null function results in the value [[null]].
 
 ## applies to
 
-Data items with Numeric, Point, or String [[value type]].
+Data items with Numeric or Point [[value type]].
 
 ## conditions
 

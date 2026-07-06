@@ -6,4 +6,4 @@
 
 ## definition
 
-overlay32 works like the [[overlay]] function, only it results in unit with [[value type]] uint32.
+overlay32 works like the [[overlay]] function, only it results in a unit with [[value type]] uint32.

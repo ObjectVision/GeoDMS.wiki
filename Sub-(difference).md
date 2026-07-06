@@ -1,19 +1,14 @@
 *[[Geometric functions]] sub (difference)*
 
-[[images/Polygon_difference_w440.png]]
-
 ## syntax
 - sub(*polygon_data_itemA*, *polygon_data_itemB*)
 - *polygon_data_itemA* - *polygon_data_itemB*
 
 ## definition
 
-sub(*polygon_data_itemA*, *polygon_data_itemB*) or *polygon_data_itemA*
-- *polygon_data_itemB* results in a new [[polygon]] [[data item]] with the **difference** of the two [[arguments|argument]]: *polygon_data_itemA* and *polygon_data_itemB*
+sub(*polygon_data_itemA*, *polygon_data_itemB*) or *polygon_data_itemA* - *polygon_data_itemB* results in a new [[polygon]] [[data item]] with the **difference** of the two [[arguments|argument]]: *polygon_data_itemA* and *polygon_data_itemB*.
 
-The left part of the figure illustrates the arguments: *polygon_data_itemA* and *polygon_data_itemB*.
-
-The resulting polygon (right side of the image) is the original square (*polygon_data_itemA*) minus the district *polygon_data_itemB*.
+The resulting polygon is the original polygon (*polygon_data_itemA*) minus its intersection with *polygon_data_itemB*.
 
 ## description
 
@@ -30,8 +25,8 @@ data items *polygon_data_itemA* and *polygon_data_itemB* with an ipoint or spoin
 
 ## since version
 
-7.112
-15.6.0 (in case of floating point coordinates)
+- 7.112
+- 15.6.0 (in case of floating point coordinates)
 
 ## example
 ```

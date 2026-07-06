@@ -13,7 +13,7 @@ geos_union_polygon(*polygon_data_item*, *partition_attribute*) dissolves polygon
 
 This is equivalent to a "dissolve by attribute" operation in GIS terminology.
 
-The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](geos).
+The *geos_* prefix of the function name indicates that the implementation of the operator uses GEOS.
 
 Only [dpoint](Dpoint) (double precision) coordinates are fully supported for GEOS-based polygon operations. For [fpoint](Fpoint) coordinates a deprecation warning is issued; use [bp_union_polygon](bp_union_polygon) instead.
 
@@ -47,6 +47,6 @@ attribute<dpoint> province_geometry (province) := geos_union_polygon(district/ge
 * [geos_polygon](geos_polygon)
 * [geos_split_union_polygon](geos_split_union_polygon)
 * [bp_union_polygon](bp_union_polygon)
-* [Dissolve (merge geometries)](Dissolve-(merge-geometries))
+* [[Dissolve (merge geometries)|Dissolve-(merge-geometries)]]
 
 

@@ -14,7 +14,7 @@ attribute TypeNames with [[value type]]: string
 
 ## conditions
 
-The names of the land use types need to match with the name of the [[subitems|subitem]] of the following arguments of the discrete_alloc function:
+The names of the land use types need to match with the names of the [[subitems|subitem]] of the following arguments of the discrete_alloc function:
 
 -   *[[SuitabilityMaps]]*
 -   *[[MinClaims]]*
@@ -25,6 +25,6 @@ The names of the land use types need to match with the name of the [[subitems|su
 ````
 unit<uint8> lu_type: nrofrows = 3
 {
-   attribute<string> Name: ['Living','Working','Nature'];`
+   attribute<string> Name: ['Living','Working','Nature'];
 }
 ````

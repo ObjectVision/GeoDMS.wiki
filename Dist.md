@@ -44,7 +44,7 @@ attribute<meter> distOD (ADomain) := value(dist(destination, origin), meter);
 
 ## extra: distance between points of different domains
 
-If you want to calculate the distance to the nearest point between to different domain, the following example script can be used.
+If you want to calculate the distance to the nearest point between two different domains, the following example script can be used.
 
 ```
 unit<uint32> from_domain  := plan 

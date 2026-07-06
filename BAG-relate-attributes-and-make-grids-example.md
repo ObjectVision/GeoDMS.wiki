@@ -7,7 +7,7 @@ This script uses a [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG) sna
 
 In the download you will find a configuration and an example BAG snapshot data set for the municipality of Nieuwegein. *Disclaimer: This dataset is only to be used for example purposes.*
 
-Change the *SnapshotBaseDir* [[parameter]] (in the root file of the configuration) to refer to another (national) shapshot.
+Change the *SnapshotBaseDir* [[parameter]] (in the root file of the configuration) to refer to another (national) snapshot.
 
 ## contents
 
@@ -17,9 +17,9 @@ The example has two sections:
 configuration contains:
 
 -   simple examples, like how to relate the building years from panden to the vbo's related to these panden
--   more complex examples like how to relate adres ranges to panden.
+-   more complex examples like how to relate address ranges to panden.
 
-2) In the [[container]]: *AttributenNaarGrid*, you will find examples on how to visualise [[continous|Numerical]] (vbo surfaces) or categorical data (building year classes) in grids of 250, 100 and 25 meter. It also includes focal statistics ([[potential]]) calculations) with kernels of 3*3, 5*5 and 25*25 cells.
+2) In the [[container]]: *AttributenNaarGrid*, you will find examples on how to visualise [[continuous|Numerical]] (vbo surfaces) or categorical data (building year classes) in grids of 250, 100 and 25 meter. It also includes focal statistics ([[potential]] calculations) with kernels of 3\*3, 5\*5 and 25\*25 cells.
 
 ## download
 

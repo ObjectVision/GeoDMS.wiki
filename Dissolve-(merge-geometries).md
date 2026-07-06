@@ -33,7 +33,7 @@ container dissolve
 
 ## explanation
 
-The example presents two domains: municipality and region. A [[relation]] is configured (region_rel) relating the municipality domain unit to the region  domain.
+The example presents two domains: municipality and region. A [[relation]] is configured (region_rel) relating the municipality domain unit to the region domain.
 
-The actual dissolving is done in the bold line. The [[geos_union_polygon|Partitioned_union_polygon (dissolve by attribute)]]
-is used to dissolve the geometries of a municipality for a region. 
+The actual dissolving is done in the line configuring the region geometry. The [[geos_union_polygon|Partitioned_union_polygon (dissolve by attribute)]] function
+is used to dissolve the geometries of the municipalities for each region. 

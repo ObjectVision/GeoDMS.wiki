@@ -21,7 +21,7 @@ We advise that the *primary_key* argument can be used as [primary key](https://e
 ## applies to
 
 - *foreign_key*: an attribute which can serve as primary key for the domain unit of the *primary_key* argument, e.g. a region code.
-- *primary_key*: an attribute which can serve as primary key for it's own domain unit and with the same values unit as the *foreign_key* attribute.
+- *primary_key*: an attribute which can serve as primary key for its own domain unit and with the same values unit as the *foreign_key* attribute.
 - *values*: attribute with the requested values to be looked up.
 
 ## conditions

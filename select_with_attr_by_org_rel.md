@@ -30,7 +30,7 @@ The select_with_attr_by_org_rel function is efficient for small selections, thin
 
 The *org_rel* [[data item]] can be used in a [[lookup]] function to relate [[attributes|attribute]] to the new domain unit.
 
-See this [[overview |selection operator comparison]] for when to choose which selection operator is feasable.
+See this [[overview|selection operator comparison]] for when to choose which selection operator is feasible.
 
 ## applies to
 
@@ -47,9 +47,9 @@ O(n) where n = number of elements in the domain of *condition*. Single pass eval
 ## example
 
 ```
-unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
+unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StorageReadOnly = "True"
 {
-   attribute<string> name
+   attribute<string> name;
    attribute<uint32> RegionCode;
 }
 

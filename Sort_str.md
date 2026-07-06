@@ -25,17 +25,17 @@ O(n * k * log n) where n = number of strings and k = average string length. Stri
 ## example
 
 ```
-1. attribute<string> sortA_asc  (ADomain) := sort_str(A);
-2. attribute<string> sortA_desc (ADomain) := reverse(sortA_asc);
+attribute<string> sortA_asc  (ADomain) := sort_str(A);
+attribute<string> sortA_desc (ADomain) := reverse(sortA_asc);
 ```
 
-| A                  | **sortA_asc**          | **srtA_desc**          |
+| A                  | **sortA_asc**          | **sortA_desc**         |
 |--------------------|------------------------|------------------------|
-| 'Test'             | **' test met spatie**' | **'twee woorden'**     |
-| '88hallo99'        | **'+)**'               | **'Test'**             |
-| '+)'               | **'88hallo99**'        | **'88hallo99'**        |
-| 'twee woorden'     | **'Test**'             | **'+)'**               |
-| ' test met spatie' | **'twee woorden**'     | **' test met spatie'** |
+| 'Test'             | **' test met spatie'** | **'twee woorden'**     |
+| '88hallo99'        | **'+)'**               | **'Test'**             |
+| '+)'               | **'88hallo99'**        | **'88hallo99'**        |
+| 'twee woorden'     | **'Test'**             | **'+)'**               |
+| ' test met spatie' | **'twee woorden'**     | **' test met spatie'** |
 
 *ADomain, nr of rows = 5*
 

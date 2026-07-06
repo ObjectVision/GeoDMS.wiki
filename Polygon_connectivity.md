@@ -1,13 +1,13 @@
 *[[Geometric functions]] polygon_connectivity*
 
-[[images/Polygon_connectivity_w200.png]]
+![](images/Polygon_connectivity_w200.png)
 
 ## syntax
 - polygon_connectivity(*polygon_data_item*)
 
 ## definition
 
-polygon_connectivity(*polygon_data_item*) results in a new uint32 [[domain unit]] with **one entry for each 'connection**' in the *polygon_data_item* [[argument]].
+polygon_connectivity(*polygon_data_item*) results in a new uint32 [[domain unit]] with **one entry for each 'connection'** in the *polygon_data_item* [[argument]].
 
 A 'connection' is defined as two polygons having at least one common interior point.
 
@@ -15,7 +15,7 @@ A 'connection' is defined as two polygons having at least one common interior po
 
 The function results in an F1 and F2 [[attribute]] with [[relations|relation]] to the [[domain unit]] of the *polygon_data_item* attribute.
 
-The relations indicate which connections exists, each connection only occurs once (a connection between polygon 0 and 1 only occurs as F1: 0 and F2: 1 and not vice versa).
+The relations indicate which connections exist, each connection only occurs once (a connection between polygon 0 and 1 only occurs as F1: 0 and F2: 1 and not vice versa).
 
 Use the [[multiply|Mul (polygon intersection)]] operator for [[polygons|polygon]] to calculate the overlap between connected polygons.
 

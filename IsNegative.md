@@ -6,7 +6,7 @@
 
 ## definition
 
-IsNegative(*a*) results in a boolean [[data item]] with values **True for negative and False for postive and zero values** of data item *a*.
+IsNegative(*a*) results in a boolean [[data item]] with values **True for negative and False for positive and zero values** of data item *a*.
 
 ## applies to
 
@@ -15,7 +15,7 @@ IsNegative(*a*) results in a boolean [[data item]] with values **True for negati
 ## example
 
 ```
-attribute<bool> IsNegative (ADomain) := IsNegative(A);
+attribute<bool> IsNegativeA (ADomain) := IsNegative(A);
 ```
 
 | A(float32) |**IsNegativeA** |

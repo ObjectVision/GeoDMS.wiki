@@ -18,8 +18,8 @@ The gridset function has the following arguments:
 ## applies to
 
 - [[unit]] *baseunit* with a Point value type
-- [[parameter]] or literal *size* is with a Point value type
-- parameter or literal *offset* is with a Point value type
+- [[parameter]] or literal *size* with a Point value type
+- parameter or literal *offset* with a Point value type
 - *valuetype* with a Point value type of the group CanBeDomainUnit
 
 ## conditions
@@ -28,7 +28,7 @@ The [[values unit]] of the *baseunit*, *size* and *offset* [[arguments|argument]
 
 ## be aware
 
-The evaluation of a gridset, like the [[BaseUnit]] is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes times consuming. Expanding tree items in the treeview becomes slow. Therefor we advice to use the contents of large primary data file (or complex calculations) as little as possible in configuring gridsets.
+The evaluation of a gridset, like the [[BaseUnit]], is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes time consuming. Expanding tree items in the treeview becomes slow. Therefore we advise to use the contents of large primary data files (or complex calculations) as little as possible in configuring gridsets.
 
 If multiple [[geographic grid domains|geographic grid domain]] are needed, use the [[range]] function with arguments that might result from primary data and a gridset with arguments not dependent on primary data (see example 2). The variable arguments of the range are not part of the meta/scheme information and do not influence the speed in expanding tree items in the GUI. 
 

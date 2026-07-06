@@ -9,4 +9,4 @@
 
 ## definition
 
-These functions work in the same way as the [[combine]] function, only they result in [[domain units|domain unit]] of respectively uint8, uint16, uint32 or uint64 [[value types|value type]]
+These functions work in the same way as the [[combine]] function, only they result in [[domain units|domain unit]] of respectively uint8, uint16, uint32 or uint64 [[value types|value type]].

@@ -51,7 +51,7 @@ python full.py -version local          # test the just-built CMake Release tree
 
 To re-run the tests for a version that has already been tested (e.g., after fixing a bug or updating test data):
 
-1. remove the resultsfolder for the geodms test that you would like to rerun. For geodms 19.3.0 this means removing the folder 19_3_0_x64_SF_S1S2S3_OVSRV05 or remove the specific .bin coinciding with the tests that you specifically want to rerun.
+1. remove the results folder for the GeoDMS test that you would like to rerun. For GeoDMS 19.3.0 this means removing the folder 19_3_0_x64_SF_S1S2S3_OVSRV05 or remove the specific .bin coinciding with the tests that you specifically want to rerun.
 
 2. run the same command again with the same version number:
 ```powershell

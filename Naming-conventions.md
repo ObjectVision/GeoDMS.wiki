@@ -1,6 +1,6 @@
 To make configurations clear (also for non-developers), maintainable, and transferable, it is strongly recommended that you follow the conventions when naming your [[tree items|tree item]]. Clear, meaningful, and unambiguous naming of items in your model is essential for understanding the logic and maintainability of your model. Therefore, we advise you to consider your tree item names; avoid using abstract variable names like 'a', 'b', 'c', or 'var1', 'var2', or 'var3'.
 
-Tree item names are case-insensitive with regard to the normal (i.e. A..Z) letters; however, names are case-sensitive for other characters, like the Greek alphabet (allowed since version 7.315). Use lowercases for keywords like [[container]], [[attribute]] and [[unit]].
+Tree item names are case-insensitive with regard to the normal (i.e. A..Z) letters; however, names are case-sensitive for other characters, like the Greek alphabet (allowed since version 7.315). Use lower case for keywords like [[container]], [[attribute]] and [[unit]].
 
 The conventions are often not binding, and the GeoDMS will not generate syntax errors if the conventions are not complied with. See [[tree item name]] for the allowed syntax for tree item names.
 
@@ -91,11 +91,11 @@ These different unit types are configured in various containers, often referred 
 |------------------|----------|----------|
 | Length           | meter    | m        |
 | Mass             | kilogram | kg       |
-| Time             | seconde  | s        |
-| Elektric current | ampere   | A        |
+| Time             | second   | s        |
+| Electric current | ampere   | A        |
 | Temperature      | kelvin   | K        |
-| Qauntity matery  | mol      | mol      |
-| light intensity  | candela  | cd       |
+| Amount of substance | mol   | mol      |
+| Luminous intensity  | candela | cd     |
 
 | *Factor*         | *name* | *Symbol* |
 |------------------|--------|----------|
@@ -105,7 +105,7 @@ These different unit types are configured in various containers, often referred 
 | 10<sup>-15</sup> | femto  | f        |
 | 10<sup>-12</sup> | pico   | p        |
 | 10<sup>-9</sup>  | nano   | n        |
-| 10<sup>-6</sup>  | micro  | Âµ (mi)  |
+| 10<sup>-6</sup>  | micro  | µ (mi)   |
 | 10<sup>-3</sup>  | milli  | m        |
 | 10<sup>-2</sup>  | centi  | c        |
 | 10<sup>-1</sup>  | deci   | d        |

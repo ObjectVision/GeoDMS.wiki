@@ -1,6 +1,6 @@
 *[[argument]] of [[regex_match]], [[regex_search]] and [[regex_replace]] [[Operators and functions]]*
 
-In the regex_match, regex_search and regex_replace functions an optional flag parameter can be configured to control how a source string is matched against the configured expression syntax. More information on this flag argument can be found here.
+In the regex_match, regex_search and regex_replace functions an optional flag parameter can be configured to control how a source string is matched against the configured expression syntax. More information on this flag argument can be found [here](https://www.boost.org/doc/libs/1_51_0/libs/regex/doc/html/boost_regex/ref/match_flag_type.html).
 
 In the GeoDMS this argument is passed as uint32 parameter, see the next enumeration for how these parameter values relate to the described flags.
 
@@ -18,8 +18,8 @@ match_prev_avail       = match_not_dot_null << 1, /* 0x00000100: *--first is a v
 match_init             = match_prev_avail << 1, /* 0x00000200: internal use */
 match_any              = match_init << 1, /* 0x00000400: don't care what we match */
 match_not_null         = match_any << 1, /* 0x00000800: string can't be null */
-match_continuous       = match_not_null << 1, /* 0x00001000: each grep match must continue from */
-                                                    /* uninterupted from the previous one */`
+match_continuous       = match_not_null << 1, /* 0x00001000: each grep match must continue */
+                                                    /* uninterrupted from the previous one */
 match_partial          = match_continuous << 1, /* 0x00002000: find partial matches */
 
 match_stop             = match_partial << 1, /* 0x00004000: stop after first match (grep) V3 only */
@@ -34,12 +34,12 @@ match_single_line      = match_extra << 1, /* 0x00200000
 match_unused1          = match_single_line << 1, /* unused */
 match_unused2          = match_unused1 << 1, /* unused */
 match_unused3          = match_unused2 << 1, /* unused */
-match_max              = match_unused3, /* 0x01000000
+match_max              = match_unused3, /* 0x01000000 */
 format_perl            = 0, /* perl style replacement */
 format_default         = 0, /* ditto. */
 format_sed             = match_max << 1, /* 0x02000000 sed style replacement. */
 format_all             = format_sed << 1, /* 0x04000000 enable all extentions to sytax. */
 format_no_copy         = format_all << 1, /* 0x08000000 don't copy non-matching segments. */
 format_first_only      = format_no_copy << 1, /* 0x10000000 Only replace first occurance. */
-format_is_if           = format_first_only << 1, /* 0200000000 internal use only. */
+format_is_if           = format_first_only << 1, /* 0x20000000 internal use only. */
 format_literal         = format_is_if << 1 /* 0x40000000 treat string as a literal */

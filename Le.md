@@ -7,7 +7,7 @@
 
 ## definition
 
-le(*a*, *b*) or *a* \< *b* results in a boolean [[data item]] indicating if the values of data item *a* are **less than or equal to** the corresponding values of data item *b*.
+le(*a*, *b*) or *a* \<= *b* results in a boolean [[data item]] indicating if the values of data item *a* are **less than or equal to** the corresponding values of data item *b*.
 
 ## description
 
@@ -31,7 +31,7 @@ Data items with Numeric, string or bool [[value type]]
 2. attribute<bool> AleB (CDomain) := A <= B;
 ```
 
-| A    | B    | **AltB**  |
+| A    | B    | **AleB**  |
 |-----:|-----:|-----------|
 | 0    | 0    | **True**  |
 | 1    | 2    | **True**  |

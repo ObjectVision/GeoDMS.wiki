@@ -10,11 +10,11 @@ float_isNearby(*a*, *b*, *margin*) results in a boolean [[data item]] indicating
 
 ## description
 
-With floating point data values, due to round offs, it can be useful to compare results and accept a margin in which the comparison still results in a True value. Use the float_isNearby function in stead of the [[==|Eq]] function in these cases.
+With floating point data values, due to round offs, it can be useful to compare results and accept a margin in which the comparison still results in a True value. Use the float_isNearby function instead of the [[==|Eq]] function in these cases.
 
 The comparison between two missing values results in the value True.
 
-The [[point_isNearBy]] function can be used in the similar manner as the float_isNearby function if the data items *a* and *b* are of a point [[value type]].
+The [[point_isNearBy]] function can be used in a similar manner as the float_isNearby function if the data items *a* and *b* are of a point [[value type]].
 
 ## applies to
 
@@ -22,7 +22,7 @@ Data items *a*, *b*, *margin* with float32/64 value type
 
 ## conditions
 
-1. [[Domain|domain unit]] of the [[arguments|argument]] must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)%7Cliterals) or [[parameters|parameter]] can be compared to data items of any domain).
+1. [[Domain|domain unit]] of the [[arguments|argument]] must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) or [[parameters|parameter]] can be compared to data items of any domain).
 2. [[Arguments|argument]] must have matching:
    - [[value type]]
    - [[metric]] (only A and B)
@@ -33,7 +33,7 @@ Data items *a*, *b*, *margin* with float32/64 value type
 attribute<bool> ANearByB (CDomain) := float_isNearby(A, B, 0.99f);
 ```
 
-| A    | B     | **AisB**  |
+| A    | B     | **ANearByB** |
 |-----:|------:|-----------|
 | 0    | 0     | **True**  |
 | 1    | 2     | **False** |

@@ -7,9 +7,9 @@
 
 ## definition
 
-The connect_neighbour(*point_dataitem*) results in [[relation]] for and towards the [[domain unit]] of the *point_dataitem*, referring to the **nearest point** in the *point_dataitem* **not being the point itself.**
+The connect_neighbour(*point_dataitem*) results in a [[relation]] for and towards the [[domain unit]] of the *point_dataitem*, referring to the **nearest point** in the *point_dataitem* **not being the point itself.**
 
-The connect_neighbour function(point_geom, partioning) results in relation for and towards the domain unit of the *point_dataitem*, referring to the
+The connect_neighbour(*point_dataitem*, *relation*) function results in a relation for and towards the domain unit of the *point_dataitem*, referring to the
 nearest point in the *point_dataitem* not being the point itself and being a point within the *relation*.
 
 ## description

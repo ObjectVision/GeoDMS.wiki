@@ -5,7 +5,7 @@
 - collect_attr_by_org_rel(*tree_item*, *selection domain unit*, *org_rel*)
 
 ## definition
-collect_attr_by_cond(*tree_item*, *selection domain unit*, *org_rel*) results in a **new [[container]] with all [[subitems|subitem]] from the *src_tree_item* argument** with the same domain unit as the [[values unit]] of the *org_rel* argument.
+collect_attr_by_org_rel(*tree_item*, *selection domain unit*, *org_rel*) results in a **new [[container]] with all [[subitems|subitem]] from the *tree_item* argument** with the same domain unit as the [[values unit]] of the *org_rel* argument.
 The **org_rel attribute is used in [[lookup]] expressions to select a set of elements of the original domain, this set is defined by the second argument: *selection domain unit***. This *selection domain unit* becomes the domain unit of the collected attributes.   
 
 The resulting [[attributes|attribute]] have the same values units and [[composition types|composition]] as the source attributes, [[expressions|expression]] are made with the [[lookup]] function for each new attribute. This works similar to the [[select_afew]] function, with as difference that the collect_attr_by_org_rel does not create a new domain unit. 
@@ -14,9 +14,9 @@ Between versions 8.5.2 and 8.7.2 the name [[relate_attr]] was used for the colle
 
 ## applies to
 
-- *tree_item* can by any [[tree item]], but usually a [[unit]] or [[container]]
+- *tree_item* can be any [[tree item]], but usually a [[unit]] or [[container]]
 - *domain unit* a [[unit]] with [[value type]] of the group CanbeDomainUnit
-- *org_rel* a [[relation]] from the *domain unit* argument toward the domain unit of the attributes to be collect_attr_by_org_rel.  
+- *org_rel* a [[relation]] from the *domain unit* argument toward the domain unit of the attributes to be collected.
 
 ## since version
 
@@ -25,9 +25,9 @@ Between versions 8.5.2 and 8.7.2 the name [[relate_attr]] was used for the colle
 ## example
 
 ```
-unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
+unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StorageReadOnly = "True"
 {
-   attribute<string> name
+   attribute<string> name;
    attribute<uint32> RegionCode;
 }
 

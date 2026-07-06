@@ -6,15 +6,15 @@
 
 ## definition
 
-max_elem_alldefined(*a*, *b*, .. , *n*) is a variant of the [[max_elem]] function resulting in defined values if **all values** of the [[arguments|argument]] for an entry in the [[domain unit]] are defined. If any argument contains [[null]] values, the resulting value for that entry will be become null.
+max_elem_alldefined(*a*, *b*, .. , *n*) is a variant of the [[max_elem]] function resulting in defined values if **all values** of the [[arguments|argument]] for an entry in the [[domain unit]] are defined. If any argument contains [[null]] values, the resulting value for that entry will become null.
 
 ## example
 
 ```
-attribute<uint32> max_elem_alldefinedABC (MDomain) := max_elem_alldefined(A, B, C);
+attribute<int32> max_elem_alldefinedABC (MDomain) := max_elem_alldefined(A, B, C);
 ```
 
-|A(int32|B(int32)|C(int32)|max_elem_alldefinedABC|
+|A(int32)|B(int32)|C(int32)|max_elem_alldefinedABC|
 |------:|-------:|-------:|---------------------:|
 |0      |1       |2       |**2**                 |
 |1      |-1      |4       |**4**                 |

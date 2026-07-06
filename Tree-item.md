@@ -13,7 +13,7 @@ Each tree item is configured with a keyword (unit, attribute, parameter, contain
 
 ## full name
 
-Based on the hierarchical structure, a full name can be derived for each tree item. This full name includes the name of the item and the name of all it's parents.
+Based on the hierarchical structure, a full name can be derived for each tree item. This full name includes the name of the item and the name of all its parents.
 
 This full name is comparable to a full file path in a directory structure.
 
@@ -30,7 +30,7 @@ Properties can be configured as relevant characteristics for an item. To configu
 attribute<meter> length (road) := arc_length(geometry), descr = "length of the road";
 ```
 
-In the example an [[attribute]] tree item is configured with as:
+In the example an [[attribute]] tree item is configured with:
 
 1.  [[values unit]]: meter
 2.  [[name|tree item name]]: length

@@ -46,7 +46,7 @@ attribute<uint32> countLifeStyleCode (RegionDomain) := unique_count(City/LifeSty
 
 *domain City, nr of rows = 7*
 
-| **modusLifeStyleCode** |
+| **countLifeStyleCode** |
 |-----------------------:|
 | **1**                  |
 | **1**                  |

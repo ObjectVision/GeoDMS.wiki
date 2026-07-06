@@ -1,7 +1,5 @@
 *[[Geometric functions]] sequence2points*
 
-[[images/Sequence2Points_function.png]]
-
 ## syntax
 
 - sequence2points(*arc_polygon_data_item*)
@@ -14,7 +12,7 @@ The function generates three [[subitems|subitem]]:
 
 1.  Point: a [[data item]] with the points of all arcs/polygons of the *arc_polygon_data_item*
 2.  SequenceNr: a [[relation]] towards the domain unit of the *arc_polygon_data_item*
-3.  Ordinal: a uint32 data item  with the order of each point in the *arc_polygon_data_item*
+3.  Ordinal: a uint32 data item with the order of each point in the *arc_polygon_data_item*
 
 ## applies to
 

@@ -1,11 +1,11 @@
-This page contains C++ code of a *O*(*k*×*n*×*l**o**g*(*n*)) method for the classification of an array of numeric values such that the variance
+This page contains C++ code of a *O*(*k*×*n*×log(*n*)) method for the classification of an array of numeric values such that the variance
 per class is minimal, known as a [[Fisher's Natural Breaks Classification|Fisher's Natural Breaks Classification complexity proof]]. This algorithm is an improvement of [Jenks' Natural Breaks Optimization method](http://en.wikipedia.org/wiki/Jenks_natural_breaks_optimization), which is an *O*(*k*×*n*<sup>2</sup>) algorithm. 
 
 This code is derived from clc/dll/src1/CalcClassBreaks.cpp in our [GeoDMS](https://github.com/ObjectVision/GeoDMS) Repository, which implements the [[ClassifyJenksFisher]] operation in the
-GeoDms. It is independently compilable and runnable and finds the JenksFisher class-breaks for an array of random numbers and made that available
+GeoDms. It is independently compilable and runnable and finds the JenksFisher class-breaks for an array of random numbers; it is made available
 [here](https://github.com/ObjectVision/GeoDMS/blob/main/tic/tst/src/JenksTest.cpp).
 
-This code is written by Maarten Hilferink, © Object Vision BV, and is provided under [GNU GPL v3.0 license](http://www.gnu.org/licenses/gpl.html)
+This code is written by Maarten Hilferink, © Object Vision BV, and is provided under the [GNU GPL v3.0 license](http://www.gnu.org/licenses/gpl.html).
 
 # code
 

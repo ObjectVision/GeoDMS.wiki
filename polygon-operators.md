@@ -43,7 +43,7 @@ To be developed operators:
 - [[bp_buffer_multi_polygon]] - *creates a buffer polygon around each multi polygon (integer coordinates)*
 - [[bp_difference]] - *element-wise difference of two polygon arrays (integer coordinates)*
 - [[bp_intersect]] - *element-wise intersection of two polygon arrays (integer coordinates)*
-- [[bp_overlay_polygon]] (or old syntax [[overlay_polygon]] - *spatial overlay between two polygon datasets, producing all intersecting pairs (integer coordinates)*
+- [[bp_overlay_polygon]] (or old syntax [[overlay_polygon]]) - *spatial overlay between two polygon datasets, producing all intersecting pairs (integer coordinates)*
 - [[bp_polygon]] - *clean and validate polygon geometry using Boost Polygon (integer coordinates)*
 - [[bp_polygon_connectivity]] (or old syntax [[polygon_connectivity]]) - *find all pairs of adjacent or overlapping polygons (integer coordinates)*
 - [[bp_split_polygon]] (or old syntax [[split_polygon]]) - *split multi-polygons into individual single-polygon parts (integer coordinates)*
@@ -54,16 +54,16 @@ To be developed operators:
 - [[polygon inflated]] - *increases each polygon by expanding its boundary outward*
 - [[polygon deflated]] - *decreases each polygon by contracting its boundary inward*
 
-*Several boost polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]]_
+*Several boost polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]].*
 
 #### Operators based on the [[boost geometry]] library (float64/dpoint coordinates; largely superseded by `geos_` variants):
 - [[bg_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
 - bg_buffer_single_polygon - *creates a buffer polygon for each single polygon; see [[bg_buffer_multi_polygon]]*
-- [[bg_difference]] - - *element-wise difference of two polygon arrays*
+- [[bg_difference]] - *element-wise difference of two polygon arrays*
 - [[bg_intersect]] - *element-wise intersection of two polygon arrays*
 - [[bg_outer_multi_polygon]] - *selects only the outer ring of each multi polygon (removes holes)*
 - [[bg_outer_single_polygon]] - *selects only the outer ring of each single polygon; see for documentation: [[bg_outer_multi_polygon]]*
-- [[bg_overlay_polygon]] -  *spatial overlay between two polygon datasets, producing all intersecting pairs*
+- [[bg_overlay_polygon]] - *spatial overlay between two polygon datasets, producing all intersecting pairs*
 - [[bg_polygon]] - *clean and validate polygon geometry using Boost Geometry*
 - [[bg_polygon_connectivity]] - *find all pairs of adjacent or overlapping polygons*
 - [[bg_simplify_multi_polygon]] - *simplify the geometry of a multi polygon*

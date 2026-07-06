@@ -10,7 +10,7 @@ geos_union(*polygon_data_item1*, *polygon_data_item2*) results in a data item wi
 
 The operator is applied element-by-element. Both domains need to match, or one of the arguments needs to be a [parameter](Parameter) (void domain).
 
-The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](geos).
+The *geos_* prefix of the function name indicates that the implementation of the operator uses GEOS.
 
 This operator is also automatically invoked by the `+` and `|` operators when used with [fpoint](Fpoint) or [dpoint](Dpoint) polygon data items.
 
@@ -45,6 +45,6 @@ attribute<fpoint> geometry_union (district) := district/geometry + municipality/
 * [geos_xor](geos_xor)
 * [geos_union_polygon](geos_union_polygon)
 * [bg_union](bg_union)
-* [Add (union)](Add-(union))
+* [[Add (union)|Add-(union)]]
 
 

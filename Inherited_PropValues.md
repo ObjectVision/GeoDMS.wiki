@@ -13,8 +13,8 @@
 ## applies to
 
 - [[argument]] *[[item|tree item]]* can be any tree item.
-- [[argument]] *property* needs to be a valid property name, the list of all properties can be found here.
-- [[argument]] *attribute* needs to a string [[data item]].
+- [[argument]] *property* needs to be a valid property name, the list of all properties can be found [[here|property]].
+- [[argument]] *attribute* needs to be a string [[data item]].
 
 ## since version
 
@@ -24,7 +24,7 @@
 
 ```
 1.
-unit<uint32> Region: nrofrows = 5;
+unit<uint32> Region: nrofrows = 5
 {
    attribute<uint32> RegionNr         : [0,1,2,3,4];
    attribute<string> MetaScriptName   : ['NH','ZH','UT','NB','GE'];

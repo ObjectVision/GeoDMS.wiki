@@ -29,20 +29,20 @@ Configuration files can also contain (small parts) of primary data.
 For small data items like case [[parameters|parameter]] or class boundaries/labels in classifications it is common to store these values in configuration files, see example:
 
 ```
-<uint32> ClassUnit : nrofrows = 4 
+unit<uint32> ClassUnit : nrofrows = 4 
 {
    attribute<meter>  ClassBreaks : DialogType = "Classification", [0,200,400,800];
    attribute<string> Label       : DialogType = "LabelText",      ['0 - 200','200 - 400','400 - 800','> 800'];
 }
 ```
 
-_Since version 7.199, is it also possible to configure data in such a way for domains with 0 entries, see [[empty domain]]_
+_Since version 7.199, it is also possible to configure data in such a way for domains with 0 entries, see [[empty domain]]_
 
 Primary data for [[data items|data item]] is configured between square brackets [], comma separated. String values need to be single quoted. Configure a value for each entry of the domain unit.
 
 ### two dimensional data items
 
-To configure two dimensional data items (coodinates), use the following syntax
+To configure two dimensional data items (coordinates), use the following syntax
 
 ```
 unit<uint32> PointSet : nrofrows = 4 
@@ -62,12 +62,12 @@ Configuring attribute values as in the earlier example is not so user-friendly f
 unit<uint32> supermarket: NrOfRows = 3
 {
     parameter<uint32> nrAttr := 5;
-    unit<uint32> elem := range(uint32, 0, nrAttr *#supermarkt) // domain of all cells in a table`
+    unit<uint32> elem := range(uint32, 0, nrAttr * #supermarket) // domain of all cells in a table
     {
         attribute<string> values: [
         // 'name'      ,'street'           ,'housenr' ,'zipcode'  ,'place'
-           'Plusmarkt' ,'Amerikaplein'     , '2'      ,'6269DA'   ,'Margraten',
-          ,'Lidl'      ,'Wilhelminastraat' ,'63'      ,'6245AV'   ,'Eijsden',
+           'Plusmarkt' ,'Amerikaplein'     , '2'      ,'6269DA'   ,'Margraten'
+          ,'Lidl'      ,'Wilhelminastraat' ,'63'      ,'6245AV'   ,'Eijsden'
           ,'Spar'      ,'Dalestraat'       ,'23'      ,'6262NP'   ,'Banholt'
         ];
     }
@@ -78,7 +78,6 @@ unit<uint32> supermarket: NrOfRows = 3
     attribute<uint32> housenr := uint32(elem/values[value(id * nrAttr + 2, elem)]);
     attribute<string> zipcode := elem/values[value(id * nrAttr + 3, elem)];
     attribute<string> place   := elem/values[value(id * nrAttr + 4, elem)];
-   }
 }
 ```
 

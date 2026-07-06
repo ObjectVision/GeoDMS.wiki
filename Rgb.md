@@ -6,7 +6,7 @@
 
 ## definition
 
-rgb(*red*, *green*, *blue*) function results in a **uint32 rgb color value** with the [[data items|data item]]: *red*, *green* and *blue* representing the red, green and blue aspects of the rgb value.
+the rgb(*red*, *green*, *blue*) function results in a **uint32 rgb color value** with the [[data items|data item]]: *red*, *green* and *blue* representing the red, green and blue aspects of the rgb value.
 
 ## applies to
 

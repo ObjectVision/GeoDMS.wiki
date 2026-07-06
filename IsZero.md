@@ -15,7 +15,7 @@ IsZero(*a*) results in a boolean [[data item]] with values **True for zero and F
 ## example
 
 ```
-attribute<bool> IsZero (ADomain) := IsZero(A);
+attribute<bool> IsZeroA (ADomain) := IsZero(A);
 ```
 
 | A(float32) | **IsZeroA** |

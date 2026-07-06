@@ -14,7 +14,7 @@ The resulting attribute has a new [[values unit]] and the same [[domain unit]] a
 
 The literals or parameters *mean* and *sd* have default values of zero and one.
 
-To avoid rounding off errors in the normalize calculations, use a float32 of float64 [[value type]] for the *a*, *mean* and *sd* [[arguments|argument]].
+To avoid rounding off errors in the normalize calculations, use a float32 or float64 [[value type]] for the *a*, *mean* and *sd* [[arguments|argument]].
 
 ## conditions
 
@@ -26,7 +26,7 @@ The value type of attribute *a* and literals or parameters *mean* and *sd* must 
 attribute<float32> normalize_NrInh (City) := normalize(City/NrInhabitants, 0f, 1f);
 ```
 
-| City/NrInhabitants | **normalize_nrInh** |
+| City/NrInhabitants | **normalize_NrInh** |
 |-------------------:|--------------------:|
 | 550                |           **1.13**  |
 | 525                |           **0.96**  |

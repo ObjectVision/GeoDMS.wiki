@@ -12,4 +12,4 @@ zijn. Daarnaast kent de Top10NL ook een aantal lijnen en punten lagen.
 
 ## meer informatie
 
--   [<https://www.kadaster.nl/zakelijk/registraties/basisregistraties/brt>](https://www.kadaster.nl/zakelijk/registraties/basisregistraties/brt)
+-   <https://www.kadaster.nl/zakelijk/registraties/basisregistraties/brt>

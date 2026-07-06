@@ -8,7 +8,7 @@
 
 ## definition
 
-range(*valuetype*, *startvalue*, *endvalue*) **sets the range for a [[categorical unit]]** with [[arguments|argument]]:
+cat_range(*valuetype*, *startvalue*, *endvalue*) **sets the range for a [[categorical unit]]** with [[arguments|argument]]:
 
 - *valuetype*, the optional [[value type]] for the configured [[unit]]
 - *startvalue*, the lowest value of the allowed range
@@ -82,7 +82,7 @@ GridDomain/id
 | (13,14) | (13,15) | (13,16)  | (13,17) | (13,18) |
 | (14,14) | (14,15) | (14,16)  | (14,17) | (14,18) |
 
-*GridDomain, nr of rows = 6, nr of cols = 5*
+*GridDomain, nr of rows = 5, nr of cols = 5*
 
 ## see also
 * [[range]] 

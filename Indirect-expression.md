@@ -22,14 +22,14 @@ An indirect expression is processed in two steps:
 1. First the indirect expression is evaluated to a direct expression. In the example this evaluation results in the expression: _"or(woon_bc, woon_cd,..., agr_kweekerij)"_. Evaluated expressions are visible in the [[GeoDMS GUI]], Detail Page > General > CalculationRule.
 2. The direct expression is calculated.
 
-Indirect expressions are a powerful feature for the configuration of generic modelling logic. But be cautious with the indirect expressions, as they tend to make configurations more difficult to understand and to debug (see also [[Error-tracking-in-indirect-expressions|Error-tracking-in-indirect-expressions]])
+Indirect expressions are a powerful feature for the configuration of generic modelling logic. But be cautious with the indirect expressions, as they tend to make configurations more difficult to understand and to debug (see also [[Error-tracking-in-indirect-expressions]])
 
 ## use in conditions
 
 Indirect expressions can be used to configure a condition ([[iif]] or [[switchcase|switch]]) with the following advantages:
 
 1. In the evaluation of an [[iif]] function, both the then and else [[subexpressions|subexpression]] are calculated. If an indirect expression is used, the resulting expression will only contain the then or else subexpression, the other statement does not have to be calculated. The same holds for the cases of a [[switchcase|switch]] function: only the selected case ends up in the evaluated expression.
-2. Some functions like [[GeoDMSVersion]] are session-specific. This means all results of expressions directly or indirectly using the results of an expression in which these functions is used, will not be stored persistently and need to be recalculated each time the application is rerun. 
+2. Some functions like [[GeoDMSVersion]] give session-specific results. If such a function is only used in the indirect expression, the resulting direct expression no longer depends on it, so the results of the direct expression can be reused as long as the generated expression stays the same.
 
 Be aware that the condition used to select a branch must be **uniform for the whole item**, i.e. a [[void]] [[parameter]]. An indirect expression is only allowed to evaluate to a *single* calculation rule (one direct expression). A condition with a non-void [[domain unit]] would imply a different branch, and thus a different calculation rule, per domain element, which an indirect expression cannot represent. For conditions that vary per domain element, use a regular [[iif]] / [[switchcase|switch]] (in which all branches are calculated).
 
@@ -52,7 +52,7 @@ The `=` in the calculation rule of *phase_input* turns the contents of the strin
 
 ## readability and debugging
 
-Indirect expressions tend to make configurations harder to read and debug (see also [[Error-tracking-in-indirect-expressions|Error-tracking-in-indirect-expressions]]). Two practices help:
+Indirect expressions tend to make configurations harder to read and debug (see also [[Error-tracking-in-indirect-expressions]]). Two practices help:
 
 1. Lift the indirect expression into a separate string [[parameter]] (e.g. *phase_input_expr* above) and evaluate it in a second item with the `=` prefix. The intermediate string parameter is not strictly necessary, but it makes the generated expression directly inspectable in the [[GeoDMS GUI]], Detail Page > General.
 2. Give each part of the condition its own named [[parameter]], so the evaluated rule and each individual test can be read and checked on their own:
@@ -73,4 +73,4 @@ parameter<uint32> phase_input := =phase_input_expr;
 
 ## be aware
 
-The evaluation of indirect expressions is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes times consuming. Expanding tree items in the treeview becomes slow. Therefor we advice to use the contents of large primary data file (or complex calculations) as little as possible in indirect expressions.       
+The evaluation of indirect expressions is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes time consuming. Expanding tree items in the treeview becomes slow. Therefore we advise to use the contents of large primary data files (or complex calculations) as little as possible in indirect expressions.

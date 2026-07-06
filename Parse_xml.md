@@ -15,13 +15,13 @@ parse_xml(*string_dataitem*, *xml_scheme*) **parses** the contents of the [[argu
 
 ## condition
 
-The template used as second argument of the xml_parse function may not contain any [[expression]]. If calculations are needed, configure them outside the scope of the template.
+The template used as second argument of the parse_xml function may not contain any [[expression]]. If calculations are needed, configure them outside the scope of the template.
 
 ## example
 
 ```
 attribute<string> FileName(File): ['9999OPR08012016-000001.xml','9999OPR08012016-000003.xml'];
-attribute<string> XmlData(File
+attribute<string> XmlData(File)
 :   StorageType = "strfiles"
 ,   StorageName = "%SourceDataDir%/BAG";
 

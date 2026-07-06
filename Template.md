@@ -14,7 +14,7 @@ With the GeoDMS results of cases can easily be compared, as results of multiple 
 
 The following example shows a template used to:
 
--   Calculate the farest distance of two distance attributes and
+-   Calculate the farthest distance of two distance attributes and
 -   [[Instantiate another template|Case instantiation]] that aggregates the results to different spatial levels
 
 ```
@@ -25,7 +25,7 @@ Template CombineDistWithANDcond
   attribute<meter> dist2 (bag/vbo);
   // end case parameters
 
-  attribute<meter> farest_dist (bag/vbo) := max_elem(dist1, dist1);
+  attribute<meter> farest_dist (bag/vbo) := max_elem(dist1, dist2);
 
   container aggregations := Aggtemplate(farest_dist);
 }

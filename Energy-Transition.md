@@ -11,7 +11,7 @@ Together with [PBL](https://www.pbl.nl) we develop the [[Vesta Model]], a spatia
 future projected demand for energy in the built environment to options
 for local and zonal energy supply.
 
-This model is, amongst other, used for the
+This model is, amongst others, used for the
 [Startanalyse](https://expertisecentrumwarmte.nl/themas/de+leidraad/default.aspx)
 to support all municipalities in the Netherlands with their transition
 strategy.

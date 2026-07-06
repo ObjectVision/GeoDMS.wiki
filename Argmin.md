@@ -10,15 +10,15 @@ argmin(*a*, *b*, .. , *n*) results in a uint32 [[data item]] with the order numb
 
 The [[domain unit]] of the resulting item is the same as the domain units of all arguments of the function.
 
-The [[values unit]] of the resulting item is [[value type]] of the domain unit of of all arguments of the function.
+The [[values unit]] of the resulting item is the [[value type]] of the domain unit of all arguments of the function.
 
-If the lowest value occurs more than once, the function results the first order number.
+If the lowest value occurs more than once, the function returns the first order number.
 
 [[null]] is considered higher than any other value.
 
 ## applies to
 
-Data items with Numeric or string value type
+Data items with a numeric or string value type
 
 ## conditions
 

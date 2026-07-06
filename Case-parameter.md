@@ -3,7 +3,7 @@ Each [[template]] has at least one case parameter.
 Case parameters are the [[arguments|argument]] of a template. Case parameters are configured as the first set of [[subitems|subitem]] of the 
 template.
 
-Case parameters in the GeoDMS can be any [[tree item]] (not only [[parameters|parameter]]). They are not explicitly marked in the GeoDMS syntax. Therefore it is a good habit to mark the begin and the end of the case parameters with comments, as in  this example.
+Case parameters in the GeoDMS can be any [[tree item]] (not only [[parameters|parameter]]). They are not explicitly marked in the GeoDMS syntax. Therefore it is a good habit to mark the begin and the end of the case parameters with comments, as in this example.
 
 ```
 Template CombineDistWithANDcond
@@ -13,16 +13,16 @@ Template CombineDistWithANDcond
   attribute<meter> dist2 (bag/vbo);
   // end case parameters
 
-  attribute>meter> farest_dist (bag/vbo) := max_elem(dist1, dist1);
+  attribute<meter> farest_dist (bag/vbo) := max_elem(dist1, dist2);
   container aggregations := Aggtemplate(farest_dist);
 }
 ```
 
-In this example dist1 and dist2 are the case parameters:
+In this example dist1 and dist2 are the case parameters.
 
 To actually use this template to calculate the CombineDistWithANDcond, values need to be set for the dist1 and dist2 attributes.
 
-With a [[case instantiation]], values are set for each case variable and the template is used in a [[expression]].
+With a [[case instantiation]], values are set for each case parameter and the template is used in an [[expression]].
 
 ## default values
 

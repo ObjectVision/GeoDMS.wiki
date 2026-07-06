@@ -1,11 +1,11 @@
 *[[Geometric functions]] bp_union_polygon*
 
-[[images/Union_polygon_part_w320.png]]
+![](images/Union_polygon_part_w320.png)
 
 ## syntax
 
-- bp_union_polygon(*polygon_data_item*) (formerly known as [[union_polygon (dissolve)]]
-- bp_union_polygon(*polygon_data_item*, *relation*) (formerly known as [[Partitioned_union_polygon (dissolve by attribute)]]
+- bp_union_polygon(*polygon_data_item*) (formerly known as [[union_polygon (dissolve)]])
+- bp_union_polygon(*polygon_data_item*, *relation*) (formerly known as [[Partitioned_union_polygon (dissolve by attribute)]])
 
 ## description
 

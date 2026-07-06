@@ -36,4 +36,4 @@ unit<uint32> splitted_multi_linestring := split_multi_linestring (arc_poly_datai
 |{1; {200, 200}}|0|
 |{1; {300, 300}}|0|
 
-*Domain: splitted_multi_linestring, nr or rows = 3* 
+*Domain: splitted_multi_linestring, nr of rows = 3* 

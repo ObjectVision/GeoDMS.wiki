@@ -6,7 +6,7 @@ The options parameter indicates how to calculate routes, which additional [[argu
 
 ## link direction
 
-The first section is obligatory and indicates the allowed traversal direction of each link ([directed](https://en.wikipedia.org/wiki/Directed_graph) versus [indirected graphs](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph)). 
+The first section is obligatory and indicates the allowed traversal direction of each link ([directed](https://en.wikipedia.org/wiki/Directed_graph) versus [undirected graphs](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)#Undirected_graph)). 
 
 It can be:
 - **directed**: only routes from a start point to an endpoint that traverses each link forward from node f1 to node f2 are considered and not vice versa.
@@ -25,7 +25,7 @@ The optional **startPoint(Node_rel,impedance,OrgZone_rel,OrgZone_loc):max_imp** 
 
 - the **OrgZone_rel**, optional for **impedance_matrix** and not allowed for **impedance_table**, indicates the presence of an additional argument: startPoint → OrgZone, an origin zone attribute of startPoint, in order to define multiple startPoints per origin zone. The default for the **impedance_matrix** function when omitted: all startPoints are considered as separate origin zones. This option is not allowed with the **impedance_table**, where all startPoints are assumed to belong to the same origin zone.
 
-- the **OrgZone_loc** is only allowed and required in combination with the **euclid(maxSqrDist)** option and indicates the presence of an additional argument: OrgZone → SPoint, indicating the location of each OrgZone for which the euclidian distance to DstZones is calculated in order to filter out od-pairs that have a squared Euclidian distance of more than maxSqrDist.
+- the **OrgZone_loc** is only allowed and required in combination with the **euclid(maxSqrDist)** option and indicates the presence of an additional argument: OrgZone → SPoint, indicating the location of each OrgZone for which the Euclidean distance to DstZones is calculated in order to filter out od-pairs that have a squared Euclidian distance of more than maxSqrDist.
 
 - the optional **max_imp**, indicates the production of a [[subitem]] OrgZone → Imp, an Imp attribute of OrgZone, named **MaxImp** that contains the maximum impedance for each OrgZone for all connected DstZones. This is especially useful in combination with the **limit(OrgZone_max_mass,DstZone_mass)** option with which one can produce the distance to the n-th unit of a DstZone specific quantity. When all Nodes are considered as separate OrgZones, one can specify **startPoints:max_imp**. This option is available in GeoDMS 7.168 and later versions.
 
@@ -47,7 +47,7 @@ The optional **endPoint(Node_rel,impedance,DstZone_rel, DstZone_loc)** specifies
 
 - the optional **DstZone_rel** indicates the presence of an additional argument **endPoint → DstZone**, a destination zone per endPoint, in order to define multiple endPoints per DstZone. Default: each endPoint is considered as a separate destination.
 
-- the **DstZone_loc** is only allowed and required in combination with the **euclid(maxSqrDist)** option and indicates the presence of an additional argument: DstZone → SPoint, indicating the location of each DstZone for which the euclidian distance from each OrgZone is calculated in order to filter out od-pairs that have a squared Euclidian distance of more than maxSqrDist.
+- the **DstZone_loc** is only allowed and required in combination with the **euclid(maxSqrDist)** option and indicates the presence of an additional argument: DstZone → SPoint, indicating the location of each DstZone for which the Euclidean distance from each OrgZone is calculated in order to filter out od-pairs that have a squared Euclidian distance of more than maxSqrDist.
 
 - when no additional arguments are indicated, this section should be omitted; **endPoint()** is a non-allowed syntax.
 
@@ -71,11 +71,11 @@ Optional **filters** can be applied to limit the resulting set.
 </details>
 
 ## euclidean distance filter
-The optional **euclid(maxSqrDist)** specifies the maximum Euclean search distance for destinations. The specified parameter is the maximum squared distance for an od-pair to be admittable. This option requires **startPoint(OrgZone_loc)** and **endPoint(DstZone_loc)**. 
+The optional **euclid(maxSqrDist)** specifies the maximum Euclidean search distance for destinations. The specified parameter is the maximum squared distance for an od-pair to be admittable. This option requires **startPoint(OrgZone_loc)** and **endPoint(DstZone_loc)**. 
 
 ## alternative impedance
 
-The optional **alternative(link_imp, link_attr):alt_imp,link_ttr** specifies that an alternative link impedance is to be used to calculate an impedance per od-pair for further use in the interaction potential calculation and/or an alternative link_attr to be used as $e_l$ in interaction aggregation per origin.
+The optional **alternative(link_imp, link_attr):alt_imp,link_attr** specifies that an alternative link impedance is to be used to calculate an impedance per od-pair for further use in the interaction potential calculation and/or an alternative link_attr to be used as $e_l$ in interaction aggregation per origin.
 
 <details><summary>options:</summary>
 
@@ -96,7 +96,7 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
 
 This describes the theory of a free or origin-constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus $β_j = 1.0$; no constraint on the destination side).
 
-- $M_{ij} = v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$
+- $M_{ij} = v_i \cdot w_j \cdot t_{ij} \cdot D_i^{α-1}$
 
 in which:
 
@@ -111,21 +111,21 @@ in which:
 
 Summations:
 
-- $D_i := \\sum\\limits_{j} w_j \\cdot t_{ij}$ 
-- $M_{ix} := \\sum\\limits_{j} M_{ij} = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1} = v_i \\cdot \\sum\\limits_{j} w_j \\cdot t_{ij} \\cdot D_i^{α-1} = v_i \\cdot D_i \\cdot D_i^{α-1} = v_i \\cdot\\ D_i^α$ = summation of decayed impedances from origin $i$.
-- $SumImp_i := \\sum\\limits_{j} d_{ij} \\cdot M_{ij}$ 
-- $SumLinkAttr_i := \\sum\\limits_{j} e_{ij} \\cdot M_{ij}$ with $e_{ij}$ an aggregation of $e_l$ over each route $i \\rightarrow j$. $e_l$ must be provided as alternative(link_attr).
-- $C_j := \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{α-1}$
-- $M_{xj} := \\sum\\limits_{i} M_{ij} = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1} = w_j \\cdot C_j$ = summation of decayed impedances to destination $j$.
-- $LF_l := \\sum\\limits_{i,j: l \in (i \\rightarrow j)} M_{ij} = \\sum\\limits_{i,j: l \in (i \\rightarrow j)} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{α-1}$ = link flow over link $l$.
+- $D_i := \sum\limits_{j} w_j \cdot t_{ij}$ 
+- $M_{ix} := \sum\limits_{j} M_{ij} = \sum\limits_{j} v_i \cdot w_j \cdot t_{ij} \cdot D_i^{α-1} = v_i \cdot \sum\limits_{j} w_j \cdot t_{ij} \cdot D_i^{α-1} = v_i \cdot D_i \cdot D_i^{α-1} = v_i \cdot D_i^α$ = summation of decayed impedances from origin $i$.
+- $SumImp_i := \sum\limits_{j} d_{ij} \cdot M_{ij}$ 
+- $SumLinkAttr_i := \sum\limits_{j} e_{ij} \cdot M_{ij}$ with $e_{ij}$ an aggregation of $e_l$ over each route $i \rightarrow j$. $e_l$ must be provided as alternative(link_attr).
+- $C_j := \sum\limits_{i} v_i \cdot t_{ij} \cdot D_i^{α-1}$
+- $M_{xj} := \sum\limits_{i} M_{ij} = \sum\limits_{i} v_i \cdot w_j \cdot t_{ij} \cdot D_i^{α-1} = w_j \cdot C_j$ = summation of decayed impedances to destination $j$.
+- $LF_l := \sum\limits_{i,j: l \in (i \rightarrow j)} M_{ij} = \sum\limits_{i,j: l \in (i \rightarrow j)} v_i \cdot w_j \cdot t_{ij} \cdot D_i^{α-1}$ = link flow over link $l$.
 
 </details>
 
 <details><summary>options:</summary>
 
-- Note that if alt_imp is defined. The impedance within the interaction is the **alt_imp**. The first impedance is used for route decisions, while the alt impedance will be used to aggregate the interaction calculations. 
+- Note that if alt_imp is defined, the impedance within the interaction is the **alt_imp**. The first impedance is used for route decisions, while the alt impedance will be used to aggregate the interaction calculations. 
 - the optional **OrgZone_min** indicates an additional argument: $OrgZone → Impedance2$, which can also be a single value ([[void]]), indicating a minimum (alternative) impedance to be used for each destination to avoid infinite auto interaction potential for each origin. The default value is 0.
-- the optional **DstZone_min** indicates an additional argument: $DstZone → Impedance2$, which can also be a single value, indicating a minimum (alternative) impedance to be used for each origin to a void infinite auto interaction potential for each destination. The default value is 0.
+- the optional **DstZone_min** indicates an additional argument: $DstZone → Impedance2$, which can also be a single value, indicating a minimum (alternative) impedance to be used for each origin to avoid infinite auto interaction potential for each destination. The default value is 0.
 - From this we define the distance measure to be $d_{ij} := max(impedance_{ij}, OrgZone min_i, DstZone min_j)$.
 - the obligatory **v_i** indicates an additional argument: $OrgZone → Mass$, which can also be a single value, indicating a trip generation weight per origin, aka $v_i$. The value type should match the value type of the impedance.
 - the obligatory **w_j** indicates an additional argument: $DstZone → Mass$, which can also be a single value, indicating a trip distribution weight per destination, aka $w_j$. The value type should match the value type of the impedance.
@@ -148,14 +148,14 @@ Summations:
 Calculated products (at least one should be specified):
 
 - the optional **NrDstZones**, indicates the production of a subitem **OrgZone  → UInt32**, an attribute representing the number of reachable destination zones for each origin zone.
-- the optional **D_i**, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named D_i, defined as $D_i:= \\sum\\limits_{j} w_j \\cdot t_{ij}$.
-- the optional **M_ix**, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named M_ix, defined as $M_{ix} := v_i \\cdot\\ D_i^α = \\sum\\limits_{j} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(α-1)}$
+- the optional **D_i**, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named D_i, defined as $D_i:= \sum\limits_{j} w_j \cdot t_{ij}$.
+- the optional **M_ix**, indicates the production of a subitem **OrgZone → Mass**, a Mass attribute of OrgZone, named M_ix, defined as $M_{ix} := v_i \cdot D_i^α = \sum\limits_{j} v_i \cdot w_j \cdot t_{ij} \cdot D_i^{(α-1)}$
   - Note that when $D_i = 0$, $D_i^α$ and $M_{ix}$ are assumed to be zero, even if $α = 0$, in order to respect the fact that if there is no demand potential at all, it cannot be raised to a set demand whatever the elasticity.
 - the optional **SumImp**, indicates the production of a subitem, called **OrgZone_SumImp**, representing $SumImp_i$
 - the optional **SumLinkAttr**, indicates the production of a subitem, called **OrgZone_SumLinkAttr**, representing $SumLinkAttr_i$
-- the optional **C_j**, indicates the production of a subitem **DstZone → Mass**, a Mass attribute of DstZone, named C_j, defined as $C_j := \\sum\\limits_{i} v_i \\cdot t_{ij} \\cdot D_i^{(α-1)}$.
-- the optional **M_xj**, indicates the production of a subitem **DstZone → Mass**, a Mass attribute of DstZone, named M_xj, defined as $M_{xj}:= w_j \\cdot C_j = \\sum\\limits_{i} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(α-1)}$.
-- the optional **Link_flow**, indicates the production of a traffic flow network assignment, a subitem **Link → Mass**, a Mass attribute of Link, named **Link_flow**, defined as **$LF_l := \\sum\\limits_{i,j: l \in (i \\rightarrow j)} v_i \\cdot w_j \\cdot t_{ij} \\cdot D_i^{(α-1)}$**.
+- the optional **C_j**, indicates the production of a subitem **DstZone → Mass**, a Mass attribute of DstZone, named C_j, defined as $C_j := \sum\limits_{i} v_i \cdot t_{ij} \cdot D_i^{(α-1)}$.
+- the optional **M_xj**, indicates the production of a subitem **DstZone → Mass**, a Mass attribute of DstZone, named M_xj, defined as $M_{xj}:= w_j \cdot C_j = \sum\limits_{i} v_i \cdot w_j \cdot t_{ij} \cdot D_i^{(α-1)}$.
+- the optional **Link_flow**, indicates the production of a traffic flow network assignment, a subitem **Link → Mass**, a Mass attribute of Link, named **Link_flow**, defined as **$LF_l := \sum\limits_{i,j: l \in (i \rightarrow j)} v_i \cdot w_j \cdot t_{ij} \cdot D_i^{(α-1)}$**.
 
 </details>
 
@@ -170,11 +170,11 @@ For the **impedance_matrix_od** function, producing this info is complicated by 
 
 ## od-pair specification and attribute production
 
-the optional **od(precalculated_NrDstZones):impedance,OrgZone_rel,DstZone_rel,LinkSet**, indicates the production of a specific kind of od-paid entity and related attributes.
+the optional **od(precalculated_NrDstZones):impedance,OrgZone_rel,DstZone_rel,LinkSet**, indicates the production of a specific kind of od-pair entity and related attributes.
 
 <details><summary>options:</summary>
 
-- the optional **precalculateted_NrDstZones** indicates the usage of an earlier calculated number of destination zones per origin zone to avoid (repeated) counting of the number of OD-pairs. This precalculation will determine the resulting domain range. If, for each origin zone, the number of destination zones is less than or equal to the precalculated number, the remaining rows will remain undefined. If, for some origin zones, the number of destination zones is greater than the precalculated number for that origin zone, an error message will be provided, and no calculation result will be available.
+- the optional **precalculated_NrDstZones** indicates the usage of an earlier calculated number of destination zones per origin zone to avoid (repeated) counting of the number of OD-pairs. This precalculation will determine the resulting domain range. If, for each origin zone, the number of destination zones is less than or equal to the precalculated number, the remaining rows will remain undefined. If, for some origin zones, the number of destination zones is greater than the precalculated number for that origin zone, an error message will be provided, and no calculation result will be available.
 - the optional **impedance** indicates the production of a subitem **impedance : OD → Impedance**, an attribute with the lowest route impedance per found od-pair. This impedance includes startPoint(impedance) and endPoint(impedance) but not OrgZone_min nor DstZone_min.
 - the optional **OrgZone_rel** indicates the production of a subitem **OrgZone_rel : OD → OrgZone**, an attribute with the OrgZone of each od-pair.
 - the optional **DstZone_rel** indicates the production of a subitem **DstZone_rel : OD → DstZone**, an attribute with the DstZone of each od-pair.
@@ -188,7 +188,7 @@ When no od-pair-related products are requested (including no **alt_imp**), the m
 
 In order to get $t_{ij}$ and $M_{ij}$, the calculated interaction potential and trip flow per od-pair, one can recalculate them from the results available from **od:impedance,OrgZone_rel,DstZone_rel**
 
-- When no alternative link impedance is given, defined as an extra subitem of the resulting od-pair unit:
+- When no alternative link impedance is given, define it as an extra subitem of the resulting od-pair unit:
 
 ```
 attribute<float32> t_ij := impedance >= 1e+38f ? 0.0f : distDecay == 0.0f ? 1.0f : impedance^-distDecay;

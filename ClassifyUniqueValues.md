@@ -13,11 +13,11 @@ ClassifyUniqueValues(*a*, *domain unit*) results in a [[data item]] with class b
 
 ## description
 
-The ClassifyUniqueValues function results in a number of class breaks, based on the number of rows of the *domain unit* argument. If the data item to be classified contains more unique values than this number, the resulting set of cut off by this number. If the data item to be classified contains less unique values, the resulting [[data item]] is completed up with repeating the highest unique value.
+The ClassifyUniqueValues function results in a number of class breaks, based on the number of rows of the *domain unit* argument. If the data item to be classified contains more unique values than this number, the resulting set is cut off at this number. If the data item to be classified contains fewer unique values, the resulting [[data item]] is completed by repeating the highest unique value.
 
 To create a new domain unit with all unique values occurring in the original data set once, use the [[unique]] function.
 
-This unique function works similar to the unique values function in the [[GUI|GeoDMS GUI]] which can be applied by requesting the Palette Editor of a map layer and activate the Classify > Unique values classification.
+This unique function works similarly to the unique values function in the [[GUI|GeoDMS GUI]], which can be applied by requesting the Palette Editor of a map layer and activating the Classify > Unique values classification.
 
 ## applies to
 

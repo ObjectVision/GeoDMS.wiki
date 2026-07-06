@@ -1,4 +1,4 @@
-If there is an error in evaluating an [[indirect expression|indirect expression]], it is difficult to find what the error is, especially in complex long expressions.
+If there is an error in evaluating an [[indirect expression]], it is difficult to find what the error is, especially in complex long expressions.
 
 For example the following error from evaluating the indirect expression displayed below.
 
@@ -30,14 +30,14 @@ attribute<Woning> Restclaim0 (AllocRegio) := =
 
 ```
 
-Here the error is that _"const(0\[woning\],AllocRegio)" _is not between single quotes, but it can't be seen from the error dialog.
+Here the error is that `const(0[woning],AllocRegio)` is not between single quotes, but it can't be seen from the error dialog.
 
 ## a more readable and debuggable form
 
-Two practices make such an expression easier to read and to debug (see also [[Indirect-expression|Indirect-expression]] > readability and debugging):
+Two practices make such an expression easier to read and to debug (see also [[Indirect expression]] > readability and debugging):
 
 1. Lift the indirect expression into its own string [[parameter]], so the generated direct expression can be inspected in the [[GeoDMS GUI]], Detail Page > General, *before* it is evaluated.
-2. Replace the deeply nested `?:` by a [[switchcase|switch]] with one `case` per line, so each branch can be read and checked on its own.
+2. Replace the deeply nested `?:` by a [[switch|switchcase]] with one `case` per line, so each branch can be read and checked on its own.
 
 Applied to the example above (with the bug already fixed):
 

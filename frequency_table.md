@@ -69,6 +69,6 @@ City 6 (LifeStyleCode = null) is excluded. City 5 (Region_rel = null) is exclude
 ## see also
 
 - [[frequency_table_with_null]] - variant that includes null values of *a* in the frequency table
-- [[as_unique_list]] - like frequency_table but only lists the distinct values, without the counts
+- [[AsUniqueList]] - like frequency_table but only lists the distinct values, without the counts
 - [[modus]] - returns only the most frequently occurring value
 - [[unique_count]] - returns the number of distinct non-null values

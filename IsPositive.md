@@ -15,7 +15,7 @@ IsPositive(*a*) results in a boolean [[data item]] with values **True for positi
 ## example
 
 ```
-attribute<bool> IsPositive (ADomain) := IsPositive(A);
+attribute<bool> IsPositiveA (ADomain) := IsPositive(A);
 ```
 
 | A(float32) |**IsPositiveA** |

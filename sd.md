@@ -83,7 +83,7 @@ attribute<float64> salary_sd_per_region (Region) := sd(Person/salary, Person/reg
 ## see also
 
 * [[var]] - variance (square of standard deviation)
-* [standard deviance(sd)|standard deviance(sd)] - alternative documentation page
+* [[standard deviance(sd)]] - alternative documentation page
 * [mean](mean) - arithmetic mean
 * [covariance](covariance) - covariance between two attributes
 

@@ -1,6 +1,6 @@
 *[[Geometric functions]] Get_X*
 
-[[images/PointCol_function.png]]
+![](images/PointCol_function.png)
 
 ## syntax
 
@@ -32,4 +32,4 @@ attribute<float32> Point_X (ADomain) := Get_X(pointXY);
 
 ## see also
 
-- [[Get_X]]
+- [[Get_Y]]

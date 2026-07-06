@@ -11,7 +11,7 @@ Since 6.045 (read) and 7.408 (write) we use the [[GDAL]] library to read data fr
 
 ## example
 
-The following example show the configuration of the [[dbf]] StorageManager for reading data form a _region.dbf_ file.  
+The following example shows the configuration of the [[dbf]] StorageManager for reading data from a _region.dbf_ file.  
 
 ```
 unit<uint32> Table
@@ -23,7 +23,7 @@ unit<uint32> Table
 ,   SqlString       = "SELECT * FROM TestTable ORDER BY ID"
 {
      attribute<int32> att;
-     attribute<int32> att2 := att * att, DisableStorage = "True";          `
+     attribute<int32> att2 := att * att, DisableStorage = "True";
 }
 ```
 

@@ -2,7 +2,7 @@
 
 This example shows how polygon data can be read and processed from a [GML](https://en.wikipedia.org/wiki/Geography_Markup_Language) data source. The example reads and processes pand geometries from the [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG).
 
-We advice to put the templates in a separate configuration file.
+We advise to put the templates in a separate configuration file.
 
 ```
 container pand

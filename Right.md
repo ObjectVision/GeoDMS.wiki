@@ -10,7 +10,7 @@ right(*string_dataitem*, *length*) results in a **substring** of *string_dataite
 
 ## description
 
-right(A, 3) is synonym for [[substr]](A, [[strlen(|strlen]]A) - 3, 3).
+right(A, 3) is a synonym for [[substr]](A, [[strlen]](A) - 3, 3).
 
 ## applies to
 
@@ -29,11 +29,11 @@ attribute<string> rightA (ADomain) := right(A, 3);
 
 | A                  |**rightA**       |
 |--------------------|-----------------|
-| 'Test'             | **'est**'       |
-| '88hallo99'        | **'099**'       |
-| '+)'               | ''''''**'+)''** |
-| 'twee woorden'     | **'den**'       |
-| ' test met spatie' | **'tie**'       |
+| 'Test'             | **'est'**       |
+| '88hallo99'        | **'o99'**       |
+| '+)'               | **'+)'**        |
+| 'twee woorden'     | **'den'**       |
+| ' test met spatie' | **'tie'**       |
 
 *ADomain, nr of rows = 5*
 

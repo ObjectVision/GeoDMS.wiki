@@ -2,7 +2,7 @@
 
 ## concept
 
-1. [[Values Unit]] is a [[unit]] with as role to define the [[value type]] and [[metric]] of the values of a [[data item]].
+1. [[Values Unit]] is a [[unit]] whose role is to define the [[value type]] and [[metric]] of the values of a [[data item]].
 2.  ValuesUnit() is a function to get the Values Unit of an [[attribute]].
 
 This page describes the ValuesUnit() function.

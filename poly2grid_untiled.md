@@ -1,6 +1,6 @@
 *[[Geometric functions]] poly2grid_untiled*
 
-[[images/Poly2grid_w400.png]]
+![](images/Poly2grid_w400.png)
 
 ## syntax
 
@@ -8,7 +8,7 @@
 
 ## definition
 
-The poly2grid_untiled function results in **[[grid]] [[data item]] with a [[relation]] to the [[domain unit]]** of the *polygon_data_item*
+The poly2grid_untiled function results in a **[[grid]] [[data item]] with a [[relation]] to the [[domain unit]]** of the *polygon_data_item*.
 
 The resulting data item has:
 
@@ -17,17 +17,17 @@ The resulting data item has:
 
 ## description
 
-This function is the same as [[poly2grid]] but writes singly threaded on a single mutable shadow tile that is then split into separate tiles after rendering all polygons.
+This function is the same as [[poly2grid]] but writes single-threaded on a single mutable shadow tile that is then split into separate tiles after rendering all polygons.
 Compared to [[poly2grid]], this poly2grid_untiled function will:
 - take longer to calculate (as it doesn't process tiles in parallel),
 - use more memory (to store the intermediate mutable shadow tile), 
-- but uses less CPU time (as polygons preparation is not repeated for each tile with which their bounding box intersects),
-- the results are independent of the actual tiling (which could not be always true for [[poly2grid]] as the conversion to a tile-local coordinate system might cause tiling-dependent flip-cases).
+- but use less CPU time (as polygon preparation is not repeated for each tile with which their bounding box intersects),
+- the results are independent of the actual tiling (which is not always true for [[poly2grid]] as the conversion to a tile-local coordinate system might cause tiling-dependent flip-cases).
 
 ## applies to
 
 - data item *polygon_data_item* with a wpoint, spoint, upoint, ipoint, fpoint or dpoint [[value type]]
-- [[unit]] *gridunit* with a wpoint, spoint upoint, ipoint, fpoint, dpoint value type
+- [[unit]] *gridunit* with a wpoint, spoint, upoint, ipoint, fpoint, dpoint value type
 
 ## conditions
 

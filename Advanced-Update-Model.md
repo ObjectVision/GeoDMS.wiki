@@ -16,7 +16,7 @@ Here is a list of applications where an improved update model can be used:
 
 A lot of existing models exist to update data. Why can't these be used and is this update model needed? The other models have other goals and/or have drawbacks, that make them unsuitable for the application types above:
 
-- Use of events: the biggest drawback of events is that when an event is fired everything has to be updated before the next event can be handled. If multiple changes are made to the primary sources, all outputs have to be recalculated multiple times. This it too inefficient when large data sets are used.
+- Use of events: the biggest drawback of events is that when an event is fired everything has to be updated before the next event can be handled. If multiple changes are made to the primary sources, all outputs have to be recalculated multiple times. This is too inefficient when large data sets are used.
 - Data packet streams: some systems process (in most cases intermittent) streams of new data packets. They cannot handle forwarding changes from primary data to outputs.
 - Streaming/real-time: these systems are used for continuous streams of values (instead of complex data packets). In most cases the values must be transformed in real-time.
 
@@ -42,7 +42,7 @@ Here is an incomplete list of other model implementations:
 
 ## proposals
 
-- [[1 + n timestamps with internal damage region list]]
+- [[1 + n timestamps with internal damage region list|1---n-timestamps-with-internal-damage-region-list]]
 
 ## notes
 

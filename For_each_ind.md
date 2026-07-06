@@ -19,11 +19,11 @@ The namecharacters specified need to match with the relevant postfixes.
 They represent:
 
 - **n**: **[[name|tree item name]]** for each new item;
-- **e:** **[[expression]]** for each new item;
+- **e**: **[[expression]]** for each new item;
 - **i**: **[[IntegrityCheck]]** for each new item;
 - **t**: **[[template]]** instantiated for each new item;
-- **d**\[n\]: **domain unit** for each item, with optional a n for the name of the [[container]] where the domain units can be found, in case a set of different domain units are requested;
-- **v**\[n\]: **[[values unit]]** for each item, with optional a n for the name of the container where the values units can be found, in case a set of different values units are requested;
+- **d**\[n\]: **domain unit** for each item, with optionally an n for the name of the [[container]] where the domain units can be found, in case a set of different domain units are requested;
+- **v**\[n\]: **[[values unit]]** for each item, with optionally an n for the name of the container where the values units can be found, in case a set of different values units are requested;
 - **vcs**: **[[value composition|composition]]** is sequence (aka linestring or arc) for attributes created with d[n]v[n].
 - **vcp**: **[[value composition|composition]]** is polygon for attributes created with d[n]v[n].
 - **x**\[n\]: **[[unit]]** spec for creating units.
@@ -44,11 +44,11 @@ A [[template]] is used if the new items also request [[subitems|subitem]]. Often
 
 If as domain unit a [[parameter]] is configured, a values unit is also obligatory and vice versa.
 
-If a template is ONLY used to configure the domain and values unit for the resulting tree items, it is advised to use the domain and values unit [[arguments|argument]] in stead of a template (as in the example).
+If a template is ONLY used to configure the domain and values unit for the resulting tree items, it is advised to use the domain and values unit [[arguments|argument]] instead of a template (as in the example).
 
 The attribute used for naming the new items should contain values that are allowed as item names. If not, an error is generated. Use the [[AsItemName]] function if your item names do not meet this condition. 
 
-Starting from 7.163 the [[for_each]] function is in a process of being substituted by this for_each_ind function, more variants of the for_each function group will become obsolete with the new GeoDMS versions
+Starting from 7.163 the [[for_each]] function is in a process of being substituted by this for_each_ind function, more variants of the for_each function group will become obsolete with the new GeoDMS versions.
 
 ## since version
 
@@ -56,7 +56,7 @@ Starting from 7.163 the [[for_each]] function is in a process of being substitut
 
 ## be aware
 
-The evaluation of a for_each_ind is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes times consuming. Expanding tree items in the treeview becomes slow. Therefor we advice to use the contents of large primary data file (or complex calculations) as little as possible in the arguments of a for_each_ind function.   
+The evaluation of a for_each_ind is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes time consuming. Expanding tree items in the treeview becomes slow. Therefore we advise to use the contents of large primary data files (or complex calculations) as little as possible in the arguments of a for_each_ind function.
 
 ## examples
 

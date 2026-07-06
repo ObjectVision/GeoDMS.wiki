@@ -10,7 +10,7 @@ geos_split_polygon(*polygon_data_item*) splits each multi-polygon element in the
 
 This operator is useful when polygon data contains multi-part features (multi-polygons) and individual parts are needed as separate entities.
 
-The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](geos).
+The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
 Only [dpoint](Dpoint) (double precision) coordinates are fully supported for GEOS-based polygon operations. For [fpoint](Fpoint) coordinates a deprecation warning is issued; use [bp_split_polygon](bp_split_polygon) instead.
 

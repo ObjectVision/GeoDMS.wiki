@@ -61,10 +61,9 @@ unit<uint32> Edge: nrofrows = 8
 }
 
 unit<uint32> SCC := strongly_connected_components(Edge/from_node, Edge/to_node);
-// Results in 3 SCCs:
+// Results in 2 SCCs:
 // - SCC 0: nodes {0, 1, 2} (cycle)
-// - SCC 1: nodes {3, 4, 5} (cycle) 
-// - SCC 2: isolated if any
+// - SCC 1: nodes {3, 4, 5} (cycle)
 ```
 
 ## see also

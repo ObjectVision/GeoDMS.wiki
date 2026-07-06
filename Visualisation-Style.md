@@ -1,10 +1,10 @@
 The [[GeoDMS GUI]] contains an interactive map view component for visualising both [[grid data]] and [[vector data]] ([[point]], [[arc]] and [[polygon]] features). To visualise [[data items|data item]] in a map view, they must have a [[Geographic|Geography]] [[domain unit]].
 
-Various configurable aspects can be used to configure how data tems are visualised:
+Various configurable aspects can be used to configure how data items are visualised:
 
 -   **size/width**: size of symbols or width of arcs / polygon outlines
 -   **color**: color of [[grid]] cells, point symbols, arc, polygon outlines and the fill color of polygons.
--   **hedging**: for the interior of polygons
+-   **hatching**: for the interior of polygons
 -   **[[font type|SymbolFont]]**: the font used for the point symbols and labels
 -   **font character**: the font character used for the point symbols and labels.
 
@@ -14,7 +14,7 @@ Each aspect has a default style, which can be overruled by configuring these sty
 
 Visualisation styles are configured for data items with the [[DialogType]] property. This [[property]] indicates which aspect is configured.
 
-For [[parameters|parameter]] it is advised to configure visualisation styles values as [[expression]] (than they can be edited with the expression dialog in the GeoDMS GUI).
+For [[parameters|parameter]] it is advised to configure visualisation styles values as [[expression]] (then they can be edited with the expression dialog in the GeoDMS GUI).
 
 Visualisation styles items are configured in two ways:
 
@@ -24,7 +24,7 @@ By configuring visualisation styles items as subitem of the values_unit of the i
 
 *Example:*
 ```
-unit<string> vrz_lbl: DialogType = "LabelText"`
+unit<string> vrz_lbl: DialogType = "LabelText"
 {
   parameter<float32> LabelSize := 8[fontsize], DialogType = "LabelSize";
 }
@@ -39,11 +39,11 @@ the DialogType, see also [[naming conventions]].
 
 The visualisation style item is often a part of a [[Classification]]. This item can be an attribute with the number of entries of the class unit, or a parameter with one value for all classes.
 
-### As subitem of the data item or it's domain unit to be visualised
+### As subitem of the data item or its domain unit to be visualised
 
-For each data_item or it's domain unit visualisation styles can be configured, overruling an optional visualisation style item configured to it's values unit.
+For each data_item or its domain unit visualisation styles can be configured, overruling an optional visualisation style item configured to its values unit.
 
-If a visualisation style is configured as subitem of a Geographic domain unit, the style will be applied for the all data items of the same domain unit. Example:
+If a visualisation style is configured as subitem of a Geographic domain unit, the style will be applied for all data items of the same domain unit. Example:
 
 ```
 attribute<point_rd> locatie := point(PresYCoord, PresXCoord, point_rd)

@@ -1,6 +1,6 @@
 *[[Network functions]] connect_ne*
 
-[[images/Connect_ne.png]]
+![](images/Connect_ne.png)
 
 ## syntax
 
@@ -8,7 +8,7 @@
 
 ## definition
 
-The connect_ne functions works in a similar way as the second variant of the **[[connect]]** function, with the extra condition that the values of the *arc_polygon_match_dataitem* **may not match** with the values of the *point_match_dataitem*.
+The connect_ne function works in a similar way as the second variant of the **[[connect]]** function, with the extra condition that the values of the *arc_polygon_match_dataitem* **may not match** with the values of the *point_match_dataitem*.
 
 The figure shows an example of how this connect_ne function can be used.
 
@@ -53,7 +53,7 @@ unit<uint32> road : nrofrows = 4
    attribute<string>   streetname : ['Astreet','BStreet','CRoad','DSquare'];
    attribute<street>   street_rel := rlookup(streetname, street/values);
 }
-unit<uint32> street := unique(roadarcs/street);
+unit<uint32> street := unique(road/streetname);
 
 unit<uint32> connect_ne := connect_ne(road/line, road/street_rel, location/point, location/street_rel);
 ```

@@ -12,7 +12,7 @@ A fourth optional argument **optionalflag** can be configured to control how the
 
 ## description
 
-regex_match uses the [boost 1.51 regex_match](https://www.boost.org/doc/libs/1_51_0/libs/regex/doc/html/boost_regex/ref/regex_match.html)
+regex_replace uses the [boost 1.51 regex_replace](https://www.boost.org/doc/libs/1_51_0/libs/regex/doc/html/boost_regex/ref/regex_replace.html)
 function. Click [here](https://www.boost.org/doc/libs/1_51_0/libs/regex/doc/html/boost_regex/syntax/perl_syntax.html) for valid regex syntax rules and semantics.
 
 The fourth, *optionalflag* argument is optional. More information on this argument can be found [here](https://www.boost.org/doc/libs/1_51_0/libs/regex/doc/html/boost_regex/ref/match_flag_type.html).
@@ -30,15 +30,15 @@ In the GeoDMS this argument is passed as a uint32 [[parameter]], see the [enumer
 
 ## example
 ````
-parameter<string> Text := dquote('Corop') + ';' + dquote('CoropLabel')";
+parameter<string> Text := dquote('Corop') + ';' + dquote('CoropLabel');
 
 // the following regex_replace function replaces double quoted headers
 // by the newvalue: 'NewLabel'
 
-parameter<bool> NewLabels := regex_replace(Text, '\"[^\"]*+\"',quote('NewLabel'));
+parameter<string> NewLabels := regex_replace(Text, '\"[^\"]*+\"',quote('NewLabel'));
 ````
 
-*result = 'NewLabel';'NewLabel*'
+*result = 'NewLabel';'NewLabel'*
 
 ## see also
 

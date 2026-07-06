@@ -6,7 +6,7 @@
 
 ## definition
 
-strlen(*string_dataitem*) results in an uint32 [[data item]] with the **length of each string value** of [[argument]] *string_dataitem*.
+strlen(*string_dataitem*) results in a uint32 [[data item]] with the **length of each string value** of [[argument]] *string_dataitem*.
 
 ## applies to
 

@@ -1,4 +1,4 @@
-String [[functions|Operators and functions]] operate on [[data items|data item]] with a string [[value type]] like [[left]] or [[strcount]]
+String [[functions|Operators and functions]] operate on [[data items|data item]] with a string [[value type]] like [[left]] or [[strcount]].
 
 -   [[+(concatenation)|concatenation]] - *combine two or more string values*
 -   [[strlen (string length)|strlen]] - *get the amount of characters in a string value*
@@ -8,7 +8,7 @@ String [[functions|Operators and functions]] operate on [[data items|data item]]
 -   [[right]] - *extract a part of a string value starting from the right*
 -   [[strpos (string position)|strpos]] - *get the first character position of a specific character*
 -   [[strrpos (string right position)|strrpos]] - *get the first character position of a specific character, starting from the right*
--   [[strcount (string count)|strcount]] - *count the number a of occurrences of a substring in a string value*
+-   [[strcount (string count)|strcount]] - *count the number of occurrences of a substring in a string value*
 -   [[sort_str (sort string)|sort_str]] - *sort string values in ascending order*
 
 <!-- -->

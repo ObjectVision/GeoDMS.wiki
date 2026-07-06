@@ -29,7 +29,7 @@ resample-voorbeeld (0.5 m → 50 m), en [issue #1098](https://github.com/ObjectV
 
 ## toepassingen
 
-De AHN data wordt gebruiken we om:
+De AHN data gebruiken we om:
 
 -   pandhoogtes te bepalen van BAG panden en daarmee
     het aantal verdiepingen te schatten.

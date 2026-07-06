@@ -1,6 +1,6 @@
 *[[Configuration examples]] Buffer processing*
 
-The available script show examples on how to buffer:
+The available script shows examples on how to buffer:
 
 1. vector data: points, multi points, arcs and polygons
 2. grid data

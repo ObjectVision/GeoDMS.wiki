@@ -8,7 +8,7 @@
 
 fullPathName(*item*, *folder_or_filename*) results in the **full path name** of the *folder_or_filename* [[argument]] in the context of the *[[item|tree item]]* argument.
 
-In the GeoDMS use forward slashes(/) in path names in stead of backward slashes.
+In the GeoDMS use forward slashes (/) in path names instead of backward slashes.
 
 ## applies to
 

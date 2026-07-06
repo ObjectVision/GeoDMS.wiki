@@ -38,7 +38,7 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 attribute<ipoint> point_buffer_circles (poly, pointset) := bp_buffer_point(pointset/geometry, 10i, 16b);
 ```
 
-more examples of buffer functions can be found here: [[Buffer processing example]]
+More examples of buffer functions can be found here: [[Buffer processing example]]
 
 ## see also
 

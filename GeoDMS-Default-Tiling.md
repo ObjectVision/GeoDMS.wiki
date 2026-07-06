@@ -145,10 +145,10 @@ Adjust `-ThrottleLimit` to match your storage:
 - SSD: start with `8` to `12`, monitor disk usage in Task Manager and increase if disk is below 70 percent utilized
 
 # Using suboptimal tiling
-Significant performance loss can occur when using GeoDMS default tiling on a dataset whose tiling diverts significantly from the default. For instance, reading a GeoTiff with a striped tiling of 1xN (1 row, N columns), filling each internal 256x256 GeoDMS tile requires reading 256 stripes. This causes the entire dataset to be read (and possibly decompressed) multiple times, especially when neighboring data from multiple source files is combined as in `raster_merge`.
+Significant performance loss can occur when using GeoDMS default tiling on a dataset whose tiling diverges significantly from the default. For instance, reading a GeoTiff with a striped tiling of 1xN (1 row, N columns), filling each internal 256x256 GeoDMS tile requires reading 256 stripes. This causes the entire dataset to be read (and possibly decompressed) multiple times, especially when neighboring data from multiple source files is combined as in `raster_merge`.
 
 ## Recognizing tilesize mismatch
-GeoDMS reports a tilesize mismatch in the event log when source data tiling diverts from the GeoDMS internal default. The warning looks like this:
+GeoDMS reports a tilesize mismatch in the event log when source data tiling diverges from the GeoDMS internal default. The warning looks like this:
 
 ```
 gdal Warning(3): GridStorageManager : Tilesize mismatch between data source 

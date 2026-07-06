@@ -1,8 +1,8 @@
 ## WMTS
 
-Since version 7.163 the GeoDMS supports web mapping services ([WMTS](https://en.wikipedia.org/wiki/Web_Map_Tile_Service)) as a background layer. See [[WMTS background layer]] for examples on how to configure such a WMS webservice.
+Since version 7.163 the GeoDMS supports web mapping services ([WMTS](https://en.wikipedia.org/wiki/Web_Map_Tile_Service)) as a background layer. See [[WMTS background layer]] for examples on how to configure such a WMTS webservice.
 
-Using a WMTS background layer is advised for most projects, as it is a scale dependent and limits the amount of data that need to be shipped for a project.  
+Using a WMTS background layer is advised for most projects, as it is scale dependent and limits the amount of data that needs to be shipped for a project.  
 
 ## data items
 If a coordinate system is used without WMTS services, it is also possible to configure [[data items|data item]] as background layer. 
@@ -18,6 +18,6 @@ unit<fpoint> point_rd := baseunit('m', fpoint)
 ,  DialogData = "SourceData/reference/level_III/Amsterdam/map_bw;SourceData/reference/level_III/Utrecht/map_bw";
 ```
 
-In the example two [[data items|data item]] are configured as Background Layer, of which ten are scale dependent. A semicolon(;)
+In the example two [[data items|data item]] are configured as Background Layer. A semicolon(;)
 character is used as delimiter between the item names.
 

@@ -9,5 +9,5 @@
 
 ## definition
 
-These functions work in the same way as the [[join_equal_values]] function, only they result in [[domain unit|domain unit]] of respectively uint8, uint16,
+These functions work in the same way as the [[join_equal_values]] function, only they result in a [[domain unit|domain unit]] of respectively uint8, uint16,
 uint32 or uint64 [[value types|value type]].

@@ -65,8 +65,8 @@ attribute<float32> potgrid (GridDomain) := potential(float32(sourcegrid), pot3Ra
 *GridDomain, nr of rows = 5, nr of cols = 5*
 
 ## see also
-- [[potentialIpps64]]: 32 bits internally converted to 64 bits, to give a more precise result, both for float32 and float64.
-- [[potentialRaw64]]: same as potentialIpps64, but without smoothing. Both for float32 and float64.
-- [[potentialSlow]]: implemented with 4 nested loops, without FFT. Only for float32.
-- [[potentialPacked]]: an implementation that skips the padding prior to calling IPPS (for experimental purposes only). Only for float32.
-- [[potentialRawPacked]]: same as potentialPacked, but without smoothing. Only for float32.
+- potentialIpps64: 32 bits internally converted to 64 bits, to give a more precise result, both for float32 and float64.
+- potentialRaw64: same as potentialIpps64, but without smoothing. Both for float32 and float64.
+- potentialSlow: implemented with 4 nested loops, without FFT. Only for float32.
+- potentialPacked: an implementation that skips the padding prior to calling IPPS (for experimental purposes only). Only for float32.
+- potentialRawPacked: same as potentialPacked, but without smoothing. Only for float32.

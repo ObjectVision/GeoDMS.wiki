@@ -7,7 +7,7 @@ The [dijkstra algorithm](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm) d
 [links](https://en.wikipedia.org/wiki/Glossary_of_graph_theory_terms#edge) with given link-impedance for each combination of given origins and
 destinations.
 
-[[images/Dijkstra_Animation.gif]]
+![](images/Dijkstra_Animation.gif)
 
 ## Impedance functions in the GeoDMS
 

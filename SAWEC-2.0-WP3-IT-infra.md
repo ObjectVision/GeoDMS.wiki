@@ -1,6 +1,6 @@
 Note: This is a Final draft document and for discussion purposes. Stated
 proposals and guidelines are not binding to the SAWEC team nor PBL/TNO.
-Context: Technische aanbevelingen m.b.t.ontwikkeling SAWEC 2.0 d.d. 06-04-2021.
+Context: Technische aanbevelingen m.b.t. ontwikkeling SAWEC 2.0 d.d. 06-04-2021.
 
 # ICT context
 
@@ -37,7 +37,7 @@ SAWEC 2.0 moet:
     -   aan te roepen vanuit een batch file
     -   invoer en uitvoer bestanden als .csv die mbv KEV tools
         interacteren met de MS Access database op Y
--   performance van interactief werken, mb.v. GeoDmsGUI kan worden
+-   performance van interactief werken, m.b.v. GeoDmsGUI kan worden
     verbeterd door:
     -   gemakkelijk in te kunnen stellen welke tussenresultaten wel en
         niet te bewaren ten behoeve van calculation tracing
@@ -204,7 +204,7 @@ de simulatie pseudo random trekkingen te doen. Dit speelt een rol bij:
     nested-choice
 -   het kiezen uit de toegestane woninginvesteringen op basis van de
     S-curve score per investeringsoptie
--   in voorbewerkingen (pre-pocessing):
+-   in voorbewerkingen (pre-processing):
     -   het vaststellen van woningmutaties op grond van regionale
         verwachtingen (uit bijvoorbeeld Ruimtescanner output) met
         betrekking tot sloop en nieuwbouw
@@ -260,7 +260,7 @@ Aanvullend zal SAWEC gebruikt worden tbv
         grafiek worden samengesteld.
     -   De gebruiker kan vooraf aan een run aangeven van welke
         indicatoren een tijdreeks tabel gevormd moet worden tbv
-        gemakkelijkere verwerking tot tijdreeks grafieken,.
+        gemakkelijkere verwerking tot tijdreeks grafieken.
 
 ## Invoer en parameterisatie
 
@@ -285,7 +285,7 @@ omvatten:
 GeoDMS script bestanden, waarvan een gedeelte gemarkeerd is als zijnde
 eenvoudig wijzigbaar door gebruikers tbv het definiëren van een run .
 
-Ontkoppelde voorbewerkte data, te lezen it een snel binair dataformaat
+Ontkoppelde voorbewerkte data, te lezen uit een snel binair dataformaat
 zoals .fss, TIF, en/of NetCDF, waaronder
 
 -   resultaten van kalibratie
@@ -370,7 +370,7 @@ nieuwe instructies verwerkt moeten worden, mede dankzij SIMD
 vectorisatie mogelijkheden en vergelijkbare optimalisatie technieken.
 
 Iedere instantiatie van een geparametriseerd reken script dient benoemd
-te worden, net als iedere instantiate van een for_each repetitie of
+te worden, net als iedere instantiatie van een for_each repetitie of
 loop, waarmee iedere berekende entiteit en attribuut een unieke naam
 heeft en iedere naam een eenduidige data-value. Het ontbreken van object
 states geeft de voordelen van functioneel programmeren: [Referentiele
@@ -413,7 +413,7 @@ verschillende data-segmenten over verschillende threads verdeeld worden.
 Zie ook:
 
 -   [https://www.geodms.nl/GeoDMS_Academy](https://www.geodms.nl/GeoDMS_Academy)
--   [[Value based calculating|Value based calculating]]
+-   [[Value based calculating]]
 -   <https://nl.wikipedia.org/wiki/Functioneel_programmeren>
 -   Taskflow: A Parallel and Heterogeneous Task Programming System Using
     Modern C++ - Tsung-Wei Huang
@@ -429,8 +429,10 @@ De huidige GeoDMS strategie van eenmalig berekenen en tot laatste
 gebruik bewaren van data-values is niet optimaal voor eenvoudig te
 (re)genereren data-values, zoals in
 
-`attribute`<kW>` Aansluitwaarde(woning) := const(3[kW], woning);`
-`attribute`<kW>` NetCapaciteit (woning)):= Aansluitwaarde * GelijktijdigheidsFactor[woning_Categorie];`
+```
+attribute<kW> Aansluitwaarde (woning) := const(3[kW], woning);
+attribute<kW> NetCapaciteit  (woning) := Aansluitwaarde * GelijktijdigheidsFactor[woning_Categorie];
+```
 
 Ook is het wenselijk pipelining van data-flow per segment uit te gaan
 voeren teneinde niet alle data-value segmenten van tussenresultaten
@@ -566,7 +568,7 @@ unrolling en lang vasthouden van grote tussenresultaten tbv gebruik in
 daarvan in meerdere eindresultaten. Een manier om beter aan te geven
 welke (aggregatie) stappen per iteratie uitgevoerd moeten worden voor
 met volgende rekenstappen verder te gaan, zou kunnen zijn het in de
-dafa-flow analyse expliciet rekening te houden met een hiërarchie van
+data-flow analyse expliciet rekening te houden met een hiërarchie van
 taken, waarbij de end-nodes van een sub-diagram eerst uitgerekend moeten
 zijn voor er verder gegaan wordt met een volgende.
 
@@ -591,7 +593,7 @@ kanttekeningen:
 -   beperkte winst wanneer data tussen RAM en disk de bottleneck is
 -   winst neemt toe wanneer door geheugengebruik besparingen er minder
     via deze bottleneck moet
--   AMP is depreciated vanaf VC 2022, vermoedelijk wegens andere
+-   AMP is deprecated vanaf VC 2022, vermoedelijk wegens andere
     ontwikkelingen, met name: <https://en.wikipedia.org/wiki/SYCL>
 
 Zie ook:
@@ -604,8 +606,7 @@ Zie ook:
 
 ## Horizontaal en verticaal schalen.
 
-[thumb\|horizontal vertical
-architecture\|alt=\|600x600px\|none](File:Screenshot_2021-02-17_14.26.25.png "wikilink")
+*horizontal vertical architecture*
 
 ### Verticaal schalen: rekenproces verdelen over meer cores en RAM op 1 computer.
 
@@ -646,7 +647,7 @@ eenvoudiger en effectiever.
 De uiteindelijke rekentijd hangt van veel factoren af en het is lastig
 daar vooraf harde garanties voor te kunnen geven. Wel kan op basis van
 nu bekende informatie en kennis over effecten van veranderingen een
-inschatting te maken,
+inschatting gemaakt worden.
 
 Uitgangspunten:
 
@@ -677,13 +678,13 @@ Uitgangspunten:
 
 Gestelde rekendoelen zijn haalbaar.
 
-Prioriteitenlijst performance vebetering SAWEC
+Prioriteitenlijst performance verbetering SAWEC
 
 -   functioneel: zorgen dat het rekenwerk niet meer (tussen) resultaten
     behoeft dan nodig, de activatie zodanig werkt dat niet
     woninginvesteringen voor een beperkte subset overwogen hoeven te
     worden en het rekenwerk kan worden gedistribueerd
--   software: memory issues recentere GeoDms versies oplossen en tot tot
+-   software: memory issues recentere GeoDms versies oplossen en tot
     die tijd rekenen met Vesta versie GeoDms, dmv beter systematisch
     toepassen van moderne C++ programmeer concepten, zoals RAII,
     std:future's monads in exception handling, etc.

@@ -1,8 +1,8 @@
 *[[Configuration examples]] Relational attribute*
 
-[[Relational attributes|relation]] are used to relate [[domains|domain unit]]. They are use in many calculations, especially in [[aggregation|aggregation functions]] and  [[relational functions]].
+[[Relational attributes|relation]] are used to relate [[domains|domain unit]]. They are used in many calculations, especially in [[aggregation|aggregation functions]] and  [[relational functions]].
 
-Relational attributes can be made in different ways, two examples that occur often are presented here
+Relational attributes can be made in different ways, two examples that occur often are presented here.
 
 ## example 1, relation based on (external) code attributes
 
@@ -25,7 +25,7 @@ The example presents how an external code can be used to configure a relation. I
 this [[attribute]] the municipality domain unit is configured with the [[unique]] function. This results in a domain unit with the generated [[subitem]] values, containing all unique
 municipality_codes in alphabetic order.
 
-The resulting relation: **municipality_rel** attribute, configured with the [[rlookup]] values, results in the [[index numbers]] of the municipality domain for the neighborhood domain.
+The resulting relation: **municipality_rel** attribute, configured with the [[rlookup]] function, results in the [[index numbers]] of the municipality domain for the neighborhood domain.
 
 ## example 2, relation based on geometry (point in polygon)
 
@@ -40,7 +40,7 @@ container bag
      attribute<municipality> municipality_rel := point_in_polygon(geometry, municipality/geometry);
   }
   unit<uint32> municipality
-   :  StorageName = "%SourceDataDir%/CSB/2017/municipality.shp"
+   :  StorageName = "%SourceDataDir%/CBS/2017/municipality.shp"
    ,  StorageType = "gdal.vect"
   {
      attribute<point_rd> geometry (poly);

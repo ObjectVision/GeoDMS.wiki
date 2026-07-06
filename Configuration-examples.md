@@ -16,9 +16,10 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 | **Geographic** | | |
 |:-|:-|:-|
 | [[Coordinate system\|How to configure a coordinate system]]|[[Dissolve (merge geometries)]] |[[Spatial Overlap]] |
-| [[Simplify geometry]] | [[Cut out polygon from other polygon]] |[[Border polygons]]| [[Polygon to grid]] |
-| [[Arc to grid]] | [[CBS gemeente/wijk/buurt kaart\|CBS gemeente wijk buurt kaart]] |[[WMTS background layer]] |
-| [[Spatial join]] | [[Distances in LatLong coordinate system]] | [[Convex Hull|convex hull example script]] |
+| [[Simplify geometry]] | [[Cut out polygon from other polygon]] |[[Border polygons]]|
+| [[Polygon to grid]] | [[Arc to grid]] | [[CBS gemeente/wijk/buurt kaart\|CBS gemeente wijk buurt kaart]] |
+| [[WMTS background layer]] | [[Spatial join]] | [[Distances in LatLong coordinate system]] |
+| [[Convex Hull|convex hull example script]] | | |
 
 
 | **Grids** | | |
@@ -45,7 +46,7 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 
 This section contains small downloadable projects, often combining multiple [[operators and functions]].
 
-The projects contains both configuration and data, they are ready to run with the GeoDMS. [[Coordinate systems|How to configure a coordinate system]],
+The projects contain both configuration and data, they are ready to run with the GeoDMS. [[Coordinate systems|How to configure a coordinate system]],
 corresponding [[grids|grid]], predefined [[metric]] [[units|unit]] etc. are already configured.
 
 The projects can be edited, so they can also be a starting point for your own project.

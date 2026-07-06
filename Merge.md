@@ -2,7 +2,7 @@
 
 ## syntax
 
-- merge(*option*,*valuesunit*, *option1values*, .. , *optionnvalues*)
+- merge(*option*, *valuesunit*, *option1values*, .. , *optionnvalues*)
 
 ## definition
 
@@ -11,14 +11,14 @@ merge(*option*, *valuesunit*, *option1values*, .. , *optionnvalues*) results in 
 - *option*, *option1values*, .. , *optionnvalues* and as
 - *[[valuesunit]]* the second [[argument]]: *valuesunit*.
 
-The resulting values are the one of the values of the set:
+The resulting values are one of the values of the set:
 *option1values*, .. , *optionnvalues*.
 
 The first argument (*option*) indicates from which *optionvalue* [[attribute]] the values are selected. So an option of 0 means the values are selected from the option1values attribute and an option of 2 means they are selected from the option3values attribute.
 
 ## applies to
 
-- [[data items|data item]] with Numeric or value types
+- [[data items|data item]] with Numeric or string value types
 
 ## conditions
 
@@ -42,7 +42,7 @@ unit<float32> eur;
 attribute<eur> TransportCosts (ADomain) := merge(TransportOption, eur, car, public, bike);
 ```
 
-Transport<BR>Option|car(eur),<BR>sequencenr: 0|public(eur),<BR>sequencenr: 1|bike(eur),<BR>sequencenr: 2|**Transport Costs**|
+|Transport<BR>Option|car(eur),<BR>sequencenr: 0|public(eur),<BR>sequencenr: 1|bike(eur),<BR>sequencenr: 2|**Transport Costs**|
 |-----------------:|-------------------------:|----------------------------:|--------------------------:|------------------:|
 |0                 |18                        |15                           |12                         |**18**             |
 |2                 |28                        |25                           |22                         |**22**             |

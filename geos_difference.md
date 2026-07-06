@@ -10,7 +10,7 @@ geos_difference(*polygon_data_item1*, *polygon_data_item2*) results in a data it
 
 The operator is applied element-by-element. Both domains need to match, or one of the arguments needs to be a [parameter](Parameter) (void domain).
 
-The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](geos).
+The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
 This operator is also automatically invoked by the `-` operator when used with [fpoint](Fpoint) or [dpoint](Dpoint) polygon data items.
 
@@ -44,6 +44,6 @@ attribute<fpoint> geometry_difference (district) := district/geometry - water/ge
 * [geos_union](geos_union)
 * [geos_xor](geos_xor)
 * [bg_difference](bg_difference)
-* [Sub (difference)](Sub-(difference))
+* [[Sub (difference)|Sub-(difference)]]
 
 

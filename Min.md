@@ -19,11 +19,11 @@ If there are no values to be aggregated for a group, the resulting value will be
 ## applies to
 
 - attribute *a* with Numeric, Point or string value type
-- *relation* with value ype of the group CanBeDomainUnit
+- *relation* with value type of the group CanBeDomainUnit
 
 ## conditions
 
-1. The values unit of the resulting data item should match with regard to value ype and [[metric]] with the values unit of attribute *a*.
+1. The values unit of the resulting data item should match with regard to value type and [[metric]] with the values unit of attribute *a*.
 2. The domain of [[argument]] *a* and *relation* must match.
 
 ## performance
@@ -35,7 +35,7 @@ If there are no values to be aggregated for a group, the resulting value will be
 
 ```
 parameter<uint32> minNrInh := min(City/NrInhabitants); result = 175
-parameter<string> minCity  := min(City/CityName);      result = ‘Amsterdam’
+parameter<string> minCity  := min(City/CityName);      result = 'Amsterdam'
 
 attribute<uint32> minNrInhRegion    (Region) := min(City/NrInhabitants, City/Region_rel);
 attribute<string> minCityNameRegion (Region) := min(City/CityName, City/Region_rel);

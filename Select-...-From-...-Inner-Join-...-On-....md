@@ -9,12 +9,12 @@ From  Building
 Inner Join  
  (Appartment Inner Join AppartmentBuildingRelation 
    On Appartment.Id = AppartmentBuildingRelation.AppartmentId)
-On Appartment.Id = AppartmentBuildingRelation.AppartmentId <BR>
+On Appartment.Id = AppartmentBuildingRelation.AppartmentId
 ```
 
 resulting in the following data:
 
-[[images/Relation_join_1.png]]
+![](images/Relation_join_1.png)
 
 The first 5 [[attributes|attribute]] result from the Appartment table, the last 2 attributes from the Building table. The AppartmentBuildingRelation table is used to relate the tables in the Join condition.
 
@@ -22,10 +22,10 @@ The resulting view has the same number of rows as the AppartmentBuildingRelation
 
 ## GeoDMS
 
-A relation in the relational model is defined as a subset of the Cartesian product of n domains. The result of the inner join is a relation and therefore also such a subset. The resulting [[domain unit]] the GeoDMS of an [inner join](https://en.wikipedia.org/wiki/Join_(SQL)#Inner_join) SQL
+A relation in the relational model is defined as a subset of the Cartesian product of n domains. The result of the inner join is a relation and therefore also such a subset. The resulting [[domain unit]] in the GeoDMS of an [inner join](https://en.wikipedia.org/wiki/Join_(SQL)#Inner_join) SQL
 statement can be configured with the [[combine]] function (to create the Cartesian product) and the [[subset]] (to make the relevant subset), see example 2.
 
-In this case the subset domain is already configured in the GeoDMS. As mentioned, the resulting view from the inner join has the same number of rows and sequence as the AppartmentBuildingRelation table. Therefor the AppartmentBuildingRelation domain unit is the domain of the result, see example 1.
+In this case the subset domain is already configured in the GeoDMS. As mentioned, the resulting view from the inner join has the same number of rows and sequence as the AppartmentBuildingRelation table. Therefore the AppartmentBuildingRelation domain unit is the domain of the result, see example 1.
 
 Example 1, resulting domain unit already configured (the AppartmentBuildingRelation domain unit is configured in a src container)
 

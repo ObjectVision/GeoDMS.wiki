@@ -10,7 +10,7 @@ geos_intersect(*polygon_data_item1*, *polygon_data_item2*) results in a data ite
 
 The operator is applied element-by-element. Both domains need to match, or one of the arguments needs to be a [parameter](Parameter) (void domain).
 
-The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](geos).
+The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
 This operator is also automatically invoked by the `*` and `&` operators when used with [fpoint](Fpoint) or [dpoint](Dpoint) polygon data items.
 
@@ -44,6 +44,6 @@ attribute<fpoint> geometry_intersection (district) := district/geometry * munici
 * [geos_difference](geos_difference)
 * [geos_xor](geos_xor)
 * [bg_intersect](bg_intersect)
-* [Mul (polygon intersection)](Mul-(polygon-intersection))
+* [[Mul (polygon intersection)|Mul-(polygon-intersection)]]
 
 

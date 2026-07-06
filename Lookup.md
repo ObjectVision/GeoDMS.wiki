@@ -21,7 +21,7 @@ The resulting data item has the same [[values unit]] as the *values* argument an
 
 ## description
 
-The relation towards the domain unit of argument *values* can de derived from any foreign key attribute with the [[rlookup]] function.
+The relation towards the domain unit of argument *values* can be derived from any foreign key attribute with the [[rlookup]] function.
 
 The [[rjoin]] function can be used to relate on foreign key attributes, without the explicit use of index numbers.
 

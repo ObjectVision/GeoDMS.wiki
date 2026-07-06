@@ -35,7 +35,7 @@ The values unit of the resulting data item should be the domain unit of [[argume
 ## example
 
 ```
-parameter<Cit>  max_index_NrInh                := max_index(City/NrInhabitants); result = 0
+parameter<City> max_index_NrInh                := max_index(City/NrInhabitants); result = 0
 attribute<City> max_index_NrInhRegion (Region) := max_index(City/NrInhabitants, City/Region_rel);
 ```
 

@@ -1,6 +1,3 @@
-[left](File:Socialsmall.png "wikilink")
-
-
 *The pages for this domain are in Dutch as all our applications in this
 domain are in the Netherlands and related to the Dutch situation
 (although they can also be relevant in other contexts)*
@@ -21,12 +18,12 @@ Location EValuation ANalysis Tool). Met deze tool werden geschikte
 woningen voor ouderen in kaart gebracht, rekening houdend met
 loopafstanden naar relevante voorzieningen. De functies van deze tool
 zijn inmiddels geïntegreerd in de [GeoDMS](https://github.com/ObjectVision/GeoDMS) omgeving
-en uitgebreid met functionaliteiten om Vraag en Aanbod in het bede
+en uitgebreid met functionaliteiten om Vraag en Aanbod in het brede
 domein van Wonen, Zorg en Welzijn in kaart te brengen en te analyseren.
 
 ## vraagzijde
 
-De vraag naar een geschikte woningen en/of een passend aanbod aan zorg
+De vraag naar geschikte woningen en/of een passend aanbod aan zorg
 en welzijn, hangt sterk samen met de aandoeningen/beperkingen die iemand
 ondervindt.
 
@@ -39,8 +36,6 @@ Voor het bepalen van de vraag maken we gebruik van:
 
 ### demografische gegevens
 
-[left](File:Demografie_klein.png "wikilink")
-
 Op basis van demografische data kan inzicht worden verkregen in de
 ruimtelijke verdeling van leeftijdsgroepen. Wij gebruiken hiervoor een
 methode om [[patronen van groepen]] te
@@ -50,8 +45,6 @@ Omdat er niet alleen behoefte bestaat aan de huidige situatie, maar ook
 aan prognoses maken we deze ook als patronen beschikbaar.
 
 ### de WoonZorgWijzer
-
-[left\|link=<https://www.woonzorgwijzer.info>](File:Wzwlogo_klein_wit.png "wikilink")
 
 De [WoonZorgwijzer](https://www.woonzorgwijzer.info) is een instrument
 dat op een laag geografisch schaalniveau inzichtelijk maakt waar mensen
@@ -77,42 +70,41 @@ het aanbod van geschikte woningen en een passend zorg en welzijnsaanbod.
 Denk daarbij aan vragen als:
 
 -   **fysieke kenmerken**: In hoeverre zijn de woningen geschikt voor
-    wonen met mobiliteisbeperkingen, rollator en/of rolstoel?
--   **bereikbaarheid
-    voorzieningen: Zijn
+    wonen met mobiliteitsbeperkingen, rollator en/of rolstoel?
+-   **bereikbaarheid voorzieningen**: Zijn
     dagelijkse voorzieningen als supermarkt en openbaar vervoer, maar
     ook zorg en welzijnsvoorzieningen op loopafstand bereikbaar?
 -   **[[looproutes]]**: In hoeverre is de openbare
-    ruimte voldoende toegankelijke om de voorzieningen ook te kunnen
+    ruimte voldoende toegankelijk om de voorzieningen ook te kunnen
     bereiken?
 
 ## confrontatie vraag en aanbod
 
-De essentie of aanbod passend zit in de ruimtelijke confrontatie met de
+De essentie of het aanbod passend is, zit in de ruimtelijke confrontatie met de
 vraag. In een gebied waar veel personen mobiel zijn (of over een auto
 beschikken) zal de nabijheid van voorzieningen een andere rol spelen dan
 voor gebieden met personen met mobiliteitsproblemen.
 
 Kaartbeelden kunnen helpen om deze confrontatie helder te analyseren en
-te visualiseren. Vandaar dat in veel van de toepassingen die we maken in
+te visualiseren. Vandaar dat we in veel van de toepassingen die we maken in
 dit domein gebruik maken van kaartbeelden.
 
 ## samenwerking
 
 In het sociaal domein zijn veel partijen betrokken, denk aan gemeentes,
 woningbouwcorporaties, zorg & welzijnsaanbieders en cliënten
-organisaties. Alleen bij een goede samenwerking tussen deze verschillen
+organisaties. Alleen bij een goede samenwerking tussen deze verschillende
 partijen kan een geschikt aanbod voor de cliënten gerealiseerd worden.
 Deze samenwerking vraagt ons inziens om een vertrouwen tussen partners
-en het delen van informatie kan daarbij een belangrijke spelen. Daarom
-streven wij ernaar om de informatie producten die we beschikbaar stellen
+en het delen van informatie kan daarbij een belangrijke rol spelen. Daarom
+streven wij ernaar om de informatieproducten die we beschikbaar stellen
 zo open mogelijk beschikbaar te stellen ([open
-websites](https://en.wikipedia.org/wiki/Web_mapping)). De vraag gerichte informatie, die
-gebaseerd is op persoonsgegevens, zijn daarbij altijd zo bewerkt dat ze
+websites](https://en.wikipedia.org/wiki/Web_mapping)). De vraaggerichte informatie, die
+gebaseerd is op persoonsgegevens, is daarbij altijd zo bewerkt dat ze
 niet meer naar personen herleidbaar zijn en dat de persoonsgegevens
 vertaald zijn naar gebiedsgegevens.
 
-Wij werken samen met meerdere partners samen in het initiatief: *anders
+Wij werken met meerdere partners samen in het initiatief: *anders
 kijken/beter benutten* van
 [geonovum](https://www.geonovum.nl/themas/maatschappelijke-vraagstukken).
 
@@ -121,8 +113,6 @@ kijken/beter benutten* van
 De toepassingen in het sociaal domein maken we momenteel vooral
 beschikbaar via [open websites](https://en.wikipedia.org/wiki/Web_mapping) met vooral
 kaartbeelden. Zie bijvoorbeeld:
-
-[left\|link=<https://wonenenzorgopdekaart.nl>](File:WonenEnZorgOpDeKaart.png "wikilink")
 
 [**Wonen en Zorg op de kaart**](https://wonenenzorgopdekaart.nl)
 
@@ -134,8 +124,6 @@ aangevuld met demografische data en prognoses, gegevens over de
 woningvoorraad, de (bereikbaarheid) van voorzieningen en het gebruik van
 de WMO.
 
-[left\|link=<https://Leiden.wzwkaart.info>](File:LeidenLogo.png "wikilink")
-
 **[Sterke Sociale Basis](https://Leiden.wzwkaart.info)**
 
 is een toepassing in de gemeente Leiden met de focus op thema's als
@@ -143,8 +131,6 @@ Rondkomen, Opgroeien, Gezondheid, Samen Doen en Leefbaarheid. Daarnaast
 is een breed scala aan voorzieningen opgenomen en wordt de
 [WoonZorgwijzer](https://www.woonzorgwijzer.info) als basis voor de
 vraagzijde gebruikt.
-
-[left\|link=<https://hw.wzwkaart.info>](File:HWlogo.png "wikilink")
 
 [**Atlas Plus Hoeksche Waard**](https://hw.wzwkaart.info)
 

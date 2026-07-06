@@ -5,12 +5,11 @@ Metric in the GeoDMS relates to the units of [measurement known from Physics](ht
 
 The metric is useful to inform how values of data items need to be interpreted, but also to check inconsistencies in calculations.
 
-For example, a data item expressed in meters can not meaningfully be summed with a data item expressed in seconds. This also apply to another data_item  expressed in kilometers, although this item could be summed with the data item expressed in meters, if it was first divided by 1.000 meter per kilometer. For data items defining quantities it is strongly advised (although not obligatory) to configure expressions for [[units|unit]], resulting in a metric. Although considered a little new in the beginning, it is key function of the GeoDMS to manage and check the metric of (in between) results. Consistency in dealing with the metric of units in calculations is a key issue in good modeling.
+For example, a data item expressed in meters can not meaningfully be summed with a data item expressed in seconds. This also applies to another data item expressed in kilometers, although this item could be summed with the data item expressed in meters, if it was first divided by 1,000 meter per kilometer. For data items defining quantities it is strongly advised (although not obligatory) to configure expressions for [[units|unit]], resulting in a metric. Although considered a little new in the beginning, it is a key function of the GeoDMS to manage and check the metric of (in between) results. Consistency in dealing with the metric of units in calculations is a key issue in good modeling.
 
 ## without metric
 
-Except from data items describing quantities, the GeoDMS also supports data items with [[index numbers]], numeric codes, string values or booleans. These 
- data items also need values units, but usually no metric. For these units there are two options:
+Apart from data items describing quantities, the GeoDMS also supports data items with [[index numbers]], numeric codes, string values or booleans. These data items also need values units, but usually no metric. For these units there are two options:
 
 Example 1: Explicitly configured values unit
 

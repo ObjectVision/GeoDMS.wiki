@@ -6,7 +6,7 @@
 
 ## definition
 
-reg_count(*a*, *b*, *c*, *d*) results in a set of [[attributes|attribute]] with the **count** of the non [[null]] values of attribute *a*, for each value class in a named by attribute *b* per region towards the regional level defined in the string attribute *d*.
+reg_count(*a*, *b*, *c*, *d*) results in a set of [[attributes|attribute]] with the **count** of the non [[null]] values of attribute *a*, for each value class in *a*, named by attribute *b*, per region towards the regional level defined in the string attribute *d*.
 
 The labels in this string attribute *d* need to refer to the names of the [[relations|relation]] in [[container]] *c*.
 

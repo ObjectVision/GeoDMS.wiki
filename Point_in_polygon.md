@@ -1,6 +1,6 @@
 *[[Geometric functions]] point_in_polygon*
 
-[[images/point_in_polygon_function.png]]
+![](images/point_in_polygon_function.png)
 
 ## syntax
 
@@ -52,7 +52,7 @@ attribute<district> district_rel (ADomain) := point_in_polygon(Adomain/point, di
 | {23:{402174, 113703},{4|
 | {30:{401531, 114646},{4|
 | {13:{402757, 114546},{4|
-| {54:(405282, 113562},{4|
+| {54:{405282, 113562},{4|
 
 *domain District, nr of rows = 7*
 

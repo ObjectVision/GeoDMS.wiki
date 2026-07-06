@@ -45,13 +45,13 @@ result = 'Groningen;Delfzijl;Winschoten;Leeuwarden;Dokkum;Bolsward;Emmen;Assen;H
 
 | **CityList**                        |
 |-------------------------------------|
-| **'Groningen;Delfzijl;Winschoten**' |
-| **'Leeuwarden;Dokkum;Bolsward**'    |
-| **'Emmen;Assen;Hoogeveen**'         |
+| **'Groningen;Delfzijl;Winschoten'** |
+| **'Leeuwarden;Dokkum;Bolsward'**    |
+| **'Emmen;Assen;Hoogeveen'**         |
 
 *domain Region, nr of rows = 3*
 
-## **see also**
+## see also
 
 - [[AsExprList]]
 - [[AsItemList]]

@@ -6,11 +6,11 @@
 
 ## definition
 
-The connected_parts function is used to find out **how many connected (sub)networks exist** in a set of [links](https://en.wikipedia.org/wiki/Network_topology)
+The connected_parts function is used to find out **how many connected (sub)networks exist** in a set of [links](https://en.wikipedia.org/wiki/Network_topology).
 
-connected_parts(*F1*, *F2*) results in a new [[domain unit]] with a as [[subitem]] the [[attribute]]: Partnr.
+connected_parts(*F1*, *F2*) results in a new [[domain unit]] with as [[subitem]] the [[attribute]]: PartNr.
 
-The arguments *F1* and *F2* are the [[relations|relation]] towards the the first and last node of a link set.
+The arguments *F1* and *F2* are the [[relations|relation]] towards the first and last node of a link set.
 
 The Partnr item contains the relation towards the connected network(s).
 
@@ -53,7 +53,7 @@ unit<uint32> connected_parts := connected_parts(F1, F2);
 | 20  | 21  |
 | 17  | 20  |
 
-*domain linkset, nr of rows = 19*
+*domain linkset, nr of rows = 20*
 
 | **PartNr** |
 |-----------:|
@@ -80,4 +80,4 @@ unit<uint32> connected_parts := connected_parts(F1, F2);
 | **1**      |
 | **1**      |
 
-*domain nodeSet, nr of rows = 21*
+*domain nodeSet, nr of rows = 22*

@@ -1,6 +1,6 @@
-When opening a file with the [GDAL](https://en.wikipedia.org/wiki/GDAL) [[storageManager]] or requesting version information of [GDAL](https://en.wikipedia.org/wiki/GDAL) (Help- \> About), an:
+When opening a file with the [GDAL](https://en.wikipedia.org/wiki/GDAL) [[storageManager]] or requesting version information of [GDAL](https://en.wikipedia.org/wiki/GDAL) (Help \> About), an
 
-*Error in delayed loading a dll may occur (errorcode: 0xC06D007E).* might occur.
+*Error in delayed loading a dll (errorcode: 0xC06D007E)* might occur.
 
 This can also result in an *OS Structured Exception.*
 

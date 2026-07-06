@@ -6,9 +6,9 @@
 
 ## definition
 
-GeoDmsMajorVersionNumber() results in a uint32[[parameter]] with the **GeoDMS major version number**.
+GeoDmsMajorVersionNumber() results in a uint32 [[parameter]] with the **GeoDMS major version number**.
 
-Up until version 8.045 its value was defined as MajorVersion + 0.001 * MinorVersion.
+Up until version 8.045 the value of GeoDmsVersion() was defined as MajorVersion + 0.001 * MinorVersion.
 
 Since November 2022 we use [semantic versioning](https://semver.org/), following the format MajorVersion.MinorVersion.PatchNumber. The GeoDmsVersion() is now defined as MajorVersion + 0.01 * MinorVersion + 0.0001 * PatchNumber;
 
@@ -27,7 +27,7 @@ parameter<string> GeoDMSVersion := string(GeoDmsMajorVersionNumber())
                                      +'.'+ 
                                    string(GeoDmsMinorVersionNumber()) 
                                      +'.'+ 
-                                   string(GeoDmsPatchNumber());`
+                                   string(GeoDmsPatchNumber());
 ```
 
 

@@ -12,7 +12,7 @@ Network [[functions|Operators and functions]] are used to build and calculate wi
 - [[connect_info]] - *information for each point on the connection to an arc/polygon data item, as made by the connect function*
 - [[connect_info_eq]] - *information for each point on the connection to an arc/polygon data item, as made by the connect_eq function*
 - [[connect_info_ne]] - *information for each point on the connection to an arc/polygon data item, as made by the connect_ne function*
-- [[dist_info]] - *variant of [[connect_info]] to only show the distance between arc/polylgon data item and points*
+- [[dist_info]] - *variant of [[connect_info]] to only show the distance between arc/polygon data item and points*
 - [[connected_parts]] - *the connected (sub)networks that exist in a set of links*
 - [[strongly_connected_components]] - *identifies strongly connected components in a directed graph*
 - [[capacitated_connect]] - *finds the nearest point in a point data item from another point data item with a capacity constraint*
@@ -25,7 +25,7 @@ Network [[functions|Operators and functions]] are used to build and calculate wi
 - [[Impedance options]] - *optional parameters of the impedance function*
 - [[Impedance warning]] - *warning if the impedance is applied with very large datasets*
 - [[Impedance interaction potential]] - *additional information on the concept of interaction potential*
-- [[Impedance additional]] -*some additional information on impedance functions*
+- [[Impedance additional]] - *some additional information on impedance functions*
 - [[Impedance future]] - *our ideas on potential future impedance functionality*
 - [[Impedance links]] - *interesting links*
 - [[Impedance example origin to nearest destination]] - *an example of how to apply the impedance function to calculate the distances of a point set to the nearest point in another point set*

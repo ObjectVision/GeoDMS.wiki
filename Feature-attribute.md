@@ -1,4 +1,4 @@
-A feature [[attribute]] is a an attribute referring to a [[geographic|geography]] location. It refers to one or a sequence of coordinates.
+A feature [[attribute]] is an attribute referring to a [[geographic|geography]] location. It refers to one or a sequence of coordinates.
 The feature type for a country is usually the coordinates of the boundary, for a road the start/end location and one or more intermediates and for an address in the [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG) the coordinate of the location. 
 
 The [[value type]] of a feature attribute is a value type from the PointGroup.
@@ -7,7 +7,7 @@ Feature attributes are in use for [[vector data]], referring to [[point]], [[arc
 
 Although the concept feature attribute contains the word attribute, it can also be used for [[parameters|parameter]]. 
 
-For feature attributes it is advised to use the name: [[geometry]]. If another name is used, the feature attribute need to be configured for the vector [[domain unit]] with the following syntax:
+For feature attributes it is advised to use the name: [[geometry]]. If another name is used, the feature attribute needs to be configured for the vector [[domain unit]] with the following syntax:
 
 ```
 unit<uint32> house
@@ -27,4 +27,4 @@ If the feature attribute is called (G)(g)eometry, the properties: DialogType and
 The distinction between point, arc or polygon data is made by configuring the [[composition type|composition]]. The composition type options are:
 - not configured for point coordinates
 - _arc_ for arc coordinates
-- _poly(gon)_ for coordinates
+- _poly(gon)_ for polygon coordinates

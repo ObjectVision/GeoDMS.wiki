@@ -1,6 +1,6 @@
 *[[Geometric functions]] area*
 
-[[images/area_function.png]]
+![](images/area_function.png)
 
 ## syntax
 
@@ -8,13 +8,13 @@
 
 ## definition
 
-area(*polygon_data_item*, *valuesunit*) calculates the **surface** of the polygon_data_item [[argument]], in the image the green hedged area.
+area(*polygon_data_item*, *valuesunit*) calculates the **surface** of the polygon_data_item [[argument]], in the image the green hatched area.
 
 The resulting [[values unit]] is configured as second argument.
 
 ## description
 
-The resulting area values need to be positive, if the values are negative it means the order of points in the [[polygon]] [[geometry]] is not according to the following rules:
+The resulting area values need to be positive; if the values are negative it means the order of points in the [[polygon]] [[geometry]] is not according to the following rules:
 
 The order of points in a sequence needs to be clockwise for exterior bounds and counter clockwise for holes in polygons (right-hand-rule)
 

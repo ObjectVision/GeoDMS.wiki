@@ -1,6 +1,6 @@
 *[[Geometric functions]] bp_split_polygon*
 
-[[images/Split_w320.png]]
+![](images/Split_w320.png)
 
 ## syntax
 
@@ -19,10 +19,10 @@ Each colour represents an entry in the *polygon_data_item*; the red and green ar
 
 The resulting domain unit of the split_polygon function for this *polygon_data_item* will contain seven entries, with a single polygon for each entry (right image).
 
-The split_polygon functions generate two (and since GeoDMS 8) three subitems:
+The split_polygon functions generate two (and since GeoDMS 8, three) subitems:
 
 - geometry: the [[geometry]] of the single polygons. This [[attribute]] has the same [[values unit]] as the *polygon_data_item* argument.
-- polygon_rel: a [[relation]] for the new domain towards the domain of the *polygon_data_item* argument. This data item is a copy of the nr_OrgEntity but with a name that meets our [[naming conventions]]. The nr_OrgEntity argument is still generated for backward compatibility. 
+- polygon_rel: a [[relation]] for the new domain towards the domain of the *polygon_data_item* argument. This data item is a copy of the nr_OrgEntity but with a name that meets our [[naming conventions]]. The nr_OrgEntity subitem is still generated for backward compatibility. 
 
 ## conditions
 

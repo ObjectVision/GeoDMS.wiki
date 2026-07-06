@@ -53,13 +53,13 @@
 *domain City, nr of rows = 7*
 
 
-| **modus_wLifeStyleCode** |
-|-------------------------:|
-| **2**                    |
-| **0**                    |
-| **1**                    |
-| **1**                    |
-| **null**                 |
+| **modus_wLifeStyleCodeRegion** |
+|-------------------------------:|
+| **2**                          |
+| **0**                          |
+| **1**                          |
+| **1**                          |
+| **null**                       |
 
 *domain Region, nr of rows = 5*
 

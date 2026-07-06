@@ -69,6 +69,6 @@ City 6 (LifeStyleCode = null, Region_rel = 3) is included in Region 3's count as
 ## see also
 
 - [[frequency_table]] - variant that excludes null values of *a* from the frequency table
-- [[as_unique_list]] - like frequency_table but only lists the distinct values, without the counts
+- [[AsUniqueList]] - like frequency_table but only lists the distinct values, without the counts
 - [[modus]] - returns only the most frequently occurring value
 - [[unique_count]] - returns the number of distinct non-null values

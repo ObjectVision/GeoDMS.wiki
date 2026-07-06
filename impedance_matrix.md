@@ -20,7 +20,7 @@ impedance_matrix(
 
 The `impedance_matrix` function calculates shortest path impedances between multiple origin zones and multiple destination zones using Dijkstra's algorithm. It produces an origin-destination (OD) matrix as output.
 
-Unlike [[impedance_table]] which treats all start points as a single origin, `impedance_matrix` supports multiple distinct origin zones, enabling full OD matrix calculations.
+Unlike [[impedance_table|impedance_table(...)]] which treats all start points as a single origin, `impedance_matrix` supports multiple distinct origin zones, enabling full OD matrix calculations.
 
 The function uses a highly optimized parallel implementation that processes each origin zone independently across multiple CPU cores.
 
@@ -83,7 +83,7 @@ The function returns a `unit<uint32>` representing the set of OD pairs, with sub
 
 1. Use `max_imp` to limit search radius and reduce computation
 2. Use sparse result mode for large networks with few connections per origin
-3. Consider using [[impedance_matrix_od64]] for more than 2³² OD pairs
+3. Consider using impedance_matrix_od64 for more than 2³² OD pairs
 4. For grid-based problems, consider [[griddist]] instead
 
 ## example
@@ -136,8 +136,8 @@ unit<uint32> OD := impedance_matrix(
 
 ## see also
 
-* [impedance_table](impedance_table(...)) - for single-origin calculations
-* [impedance_matrix_od64](impedance_matrix_od64) - for very large OD matrices (>2³² pairs)
+* [[impedance_table|impedance_table(...)]] - for single-origin calculations
+* impedance_matrix_od64 - for very large OD matrices (>2³² pairs)
 * [Impedance options](Impedance-options) - detailed options documentation
 * [Impedance general](Impedance-general) - algorithm description
 * [griddist](griddist) - for grid-based shortest paths

@@ -17,7 +17,7 @@ bg_split_union_polygon(polygon_data_item, relation) results in a new uint32 [[do
 ## function type
 
 - bg_split_union_polygon(D->*P)-> S { geometry: S->*P }
-- bg_split_union_polygon(D->*P, part_rel:D->R)-> S { geometry: S->*P, part_rel->S->R }
+- bg_split_union_polygon(D->*P, part_rel:D->R)-> S { geometry: S->*P, part_rel: S->R }
 
 where P is a GeoDms point type with signed integer coordinates, i.e. 16, 32, or 64-bit signed integers. S is the resulting uint32 set of split polygons, D is the domain of the argument, and R is the values unit of the partitioning part_rel.
 
@@ -28,7 +28,7 @@ where P is a GeoDms point type with signed integer coordinates, i.e. 16, 32, or 
 
 ```
 unit<uint32> split_dissolve := bg_split_union_polygon(multipolygon/geometry);
-unit<uint32> split_dissolve := bg_split_union_polygon(multipolygon/geometry, multipolygon/regio_rel));
+unit<uint32> split_dissolve := bg_split_union_polygon(multipolygon/geometry, multipolygon/regio_rel);
 ```
 
 ## see also

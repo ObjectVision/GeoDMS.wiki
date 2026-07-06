@@ -6,9 +6,9 @@
 
 ## description
 
-geos_polygon(*polygon_data_item*) results in a data item with the same domain as the *polygon_data_item*, with the geometry cleaned and validated using the [geos](geos) library. It can be used to repair or normalize polygon geometries.
+geos_polygon(*polygon_data_item*) results in a data item with the same domain as the *polygon_data_item*, with the geometry cleaned and validated using the [geos](https://libgeos.org/) library. It can be used to repair or normalize polygon geometries.
 
-The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](geos).
+The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
 Only [dpoint](Dpoint) (double precision) coordinates are fully supported for GEOS-based polygon operations. For [fpoint](Fpoint) coordinates a deprecation warning is issued; use [bg_polygon](bg_polygon) or convert to dpoint.
 

@@ -6,9 +6,9 @@
 
 ## definition
 
-boundrange(*unit*) results in [[parameter]] with the **size of the range** of the *unit* [[argument]].
+boundrange(*unit*) results in a [[parameter]] with the **size of the range** of the *unit* [[argument]].
 
-The [[values unit]] of the resulting parameter is the *[[unit]]* argument
+The [[values unit]] of the resulting parameter is the *[[unit]]* argument.
 
 ## applies to
 

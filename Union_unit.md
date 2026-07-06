@@ -31,7 +31,7 @@ O(1) for creating the unit. The resulting domain size is the sum of input domain
 
 1: union two domain units
 ```
-unit<uint32> HollandCity := union_unit(NHCity, ZHCity);  Result = domain unit with 8 rows
+unit<uint32> HollandCity := union_unit(NHCity, ZHCity);  // Result = domain unit with 8 rows
 
 unit<uint32> NHCity: nrofrows = 3;
 unit<uint32> ZHCity: nrofrows = 5;

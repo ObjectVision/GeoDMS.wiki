@@ -1,7 +1,7 @@
 *[[Relational model versus Semantic arrays]] DDL*
 
-In the relation model a [DDL (Data Definition Language)](https://en.wikipedia.org/wiki/Data_definition_language) is used to define, modify and delete database objects. [SQL](https://en.wikipedia.org/wiki/SQL) is one of the most used DDL(Data Definition Language) (as well as [DML (Data Manipulation
-Language)](https://en.wikipedia.org/wiki/Data_manipulation_language) language.
+In the relation model a [DDL (Data Definition Language)](https://en.wikipedia.org/wiki/Data_definition_language) is used to define, modify and delete database objects. [SQL](https://en.wikipedia.org/wiki/SQL) is one of the most used DDL (Data Definition Language) (as well as [DML (Data Manipulation
+Language)](https://en.wikipedia.org/wiki/Data_manipulation_language)) languages.
 
 The GeoDMS modelling language is a functional programming language. In projects the data structure is defined in a configuration and build up in memory each time a configuration is loaded. Programming is done with [[expressions|expression]] instead of statements, avoiding changing-state and mutable data. The GeoDMS is not meant to manage objects in external databases. Therefore there are no GeoDMS functions for SQL Alter, Rename and Drop Statements.
 
@@ -9,14 +9,14 @@ The GeoDMS modelling language is a functional programming language. In projects 
 
 In SQL Create Table statements are used to define new tables. The Create Table statement for the Building entity in our example (see next figure):
 
-[[images/Relation_example_building.png]]
+![](images/Relation_example_building.png)
 
 looks like this:
 
 ```
 Create Table Building(
    Id               Text Primary Key,
-   ConstructionTear Integer,
+   ConstructionYear Integer,
    Footprint        Double
 );
 ```
@@ -27,7 +27,7 @@ This statement only creates the table with the three fields. It does not add dat
 
 The SQL Create Table statement is, in GeoDMS terms, similar to defining a new [[domain unit]].
 Defining such a unit in the GeoDMS is usually combined with reading/configuring the data. The data can be read from
-multiple storage formats (see [[StorageManagers|StorageManager]], but for small amounts of data also from the configuration. The following example presents the configuration of the Building entity in the GeoDMS with it's [[attributes|attribute]] and data:
+multiple storage formats (see [[StorageManagers|StorageManager]]), but for small amounts of data also from the configuration. The following example presents the configuration of the Building entity in the GeoDMS with its [[attributes|attribute]] and data:
 
 ```
 unit<uint32> Building: NrOfRows = 4
@@ -38,7 +38,7 @@ unit<uint32> Building: NrOfRows = 4
 }
 ```
 
-The Building entity is configured as a unit32 domain unit. As the data is read from the configuration, the number of rows need to be configured.
+The Building entity is configured as a uint32 domain unit. As the data is read from the configuration, the number of rows needs to be configured.
 
 Each field is configured as an attribute. These attributes are mappings from the Building domain towards other domains (like the set of ConstructionYears).
 

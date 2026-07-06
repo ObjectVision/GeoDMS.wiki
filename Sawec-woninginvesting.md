@@ -5,7 +5,7 @@ Begrippen:
 -   bouwdeelverbeterdoel := { X, M, H }
 -   bouwdeelverbetering := { LM, MH, LH }
 -   bouwdeelverbeterpakket := relevant bouwdeel (ten minste 1)-> bouwdeelverbeterdoel
--   bouwdeelverbeteroptie := combinatie van bouwdeelverbeterpakketten waarin geen bouwdelen dubbel voor komen
+-   bouwdeelverbeteroptie := combinatie van bouwdeelverbeterpakketten waarin geen bouwdelen dubbel voorkomen
 -   activeringscriterium := (woning x zichtjaar) -> ( bouwdeel -> {actief, inactief } ) ; er mogen alleen verbeteringen plaats vinden
     aan actieve bouwdelen.
     -   criteria voorbeelden:
@@ -20,7 +20,7 @@ Begrippen:
     1996..., 2000..., 2006..., 2011..., 2015 }
 -   ModelObject := WoningType x Bouwjaarklasse
 -   verbeterkostentabel := ModelObject -> bouwdeel -> bouwdeelverbetering -> (min, max: €/m^2)
--   bouwdeelverbeterpakket-toepasbaarheids-tabel := bouwdeelverbetepakket -> (woning x zichtjaar) -> Boolean
+-   bouwdeelverbeterpakket-toepasbaarheids-tabel := bouwdeelverbeterpakket -> (woning x zichtjaar) -> Boolean
 
 Bovenstaande bepaalt per (woning x zichtjaar) een set van toegestane bouwdeelverbeteropties.
 

@@ -12,11 +12,11 @@
 
 ## description
 
-To avoid rounding off errors within the scalesum calculation, use a float32 of float64 [[value type]] for arguments *proxy* and *a*.
+To avoid rounding off errors within the scalesum calculation, use a float32 or float64 [[value type]] for arguments *proxy* and *a*.
 
 The sum of the result will equal the given quantity *a*, provided that the quantity can be related to any element of the disaggregated domain with a positive proxy value.
 
-To avoid loosing parts of the quantity, check that for each partition the total proxy value is positive (unless the quantity is zero).
+To avoid losing parts of the quantity, check that for each partition the total proxy value is positive (unless the quantity is zero).
 
 ## conditions
 

@@ -6,12 +6,12 @@
 
 ## definition
 
-min_elem_ifdefined(*a*, *b*, .. , *n*) is a variant of the [[min_elem]] function resulting in defined values if **any value** of the [[arguments|argument]] for an entry in the [[domain unit]] is defined. If all arguments contains [[null]] values, the resulting value for that entry will be become null.
+min_elem_ifdefined(*a*, *b*, .. , *n*) is a variant of the [[min_elem]] function resulting in defined values if **any value** of the [[arguments|argument]] for an entry in the [[domain unit]] is defined. If all arguments contain [[null]] values, the resulting value for that entry will become null.
 
 ## example
 
 ```
-attribute<uint32> min_elem_ifdefinedABC (MDomain) := min_elem_ifdefined(A, B, C);
+attribute<int32> min_elem_ifdefinedABC (MDomain) := min_elem_ifdefined(A, B, C);
 ```
 
 |A(int32)|B(int32)|C(int32)|min_elem_ifdefinedABC|

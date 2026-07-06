@@ -3,7 +3,7 @@
 ## concept
 
 1. dpoint is a Point(Group) [[value type]] with two coordinates of the 64 bits (8 bytes) floating point value type: [[float64]].
-2. dpoint() is a function converting other point [[data items|data item]] or [[unit|unit]] to the dpoint value type.
+2. dpoint() is a function converting other point [[data items|data item]] or [[unit]] to the dpoint value type.
 
 This page describes the dpoint() function.
 
@@ -30,7 +30,7 @@ attribute<dpoint> dpointA (ADomain) := dpoint(A);
 | {0,0}              | **{0,0}**              |
 | {1,1}              | **{1,1}**              |
 | {1000000,10000000} | **{1000000,10000000}** |
-| {-2.5, 2.5}        | **{-2, 2}**            |
-| {99.9, 99.9}       | **{99,99}**            |
+| {-2.5, 2.5}        | **{-2.5, 2.5}**        |
+| {99.9, 99.9}       | **{99.9, 99.9}**       |
 
 *ADomain, nr of rows = 5*

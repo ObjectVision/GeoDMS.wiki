@@ -10,9 +10,9 @@
 
 The LandUnitDomain is often configured as a subset of a land use map grid domain (see the example).
 
-The selection criteria specifies if a land unit will be allocated (free land cells) or not as it is e.g. not located in the study area or exogeneous land use like water.
+The selection criteria specifies if a land unit will be allocated (free land cells) or not, as it is e.g. not located in the study area or exogenous land use like water.
 
-If the number of free land cells is substantial less than the number of cells of the original land use [[grid]] domain, it is advised to configure the LandUnitDomain as a subset. This increases the performance of the discrete_alloc function.
+If the number of free land cells is substantially less than the number of cells of the original land use [[grid]] domain, it is advised to configure the LandUnitDomain as a subset. This increases the performance of the discrete_alloc function.
 
 ## applies to
 
@@ -24,7 +24,7 @@ The LandUnitDomain needs to match with the resulting [[attribute]] of the discre
 
 All SuitabilityMaps need to have the LandUnitDomain as domain unit.
 
-The AtomicRegionMap need to have the LandUnitDomain as domain unit.
+The AtomicRegionMap needs to have the LandUnitDomain as domain unit.
 
 ## example
 

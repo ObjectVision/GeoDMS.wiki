@@ -22,7 +22,7 @@ unit<uint32> Table: StorageName = "%SourceDataDir%/ASCII/XDB.xdb"
 }
 ```
 
-Only a reference need to be configured to the .xdb file. The accompanying .txt file needs to be located in the same folder.
+Only a reference needs to be configured to the .xdb file. The accompanying .txt file needs to be located in the same folder.
 
 Writing data to non-delimited fixed length ASCII files with the XDB storage manager is not supported.
 

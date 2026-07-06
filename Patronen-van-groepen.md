@@ -15,7 +15,7 @@ Deze pagina beschrijft het hoe en waarom van deze methode.
 Kaarten worden traditioneel veel gebruikt in het fysieke domein om
 objecten weer te geven, zie bijvoorbeeld:
 
-[300px](File:FysiekDomeinBagBRK.png "wikilink") *[BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1)
+*[BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1)
 panden en percelen uit de [[BRK]]*
 
 Objecten hebben meestal een vaste locatie (denk aan gebouwen, percelen
@@ -53,7 +53,7 @@ Informatie over personen wordt geaggregeerd naar postcodegebieden,
 buurten, wijken, gemeentes etc. Op het gebiedsniveau worden kaarten
 gemaakt zoals in het volgende voorbeeld:
 
-[\|300px](File:Administratief.png "wikilink") aantal inwoners per CBS
+*aantal inwoners per CBS
 buurt in de gemeente Leiden*
 
 Het werken met administratieve indelingen heeft een aantal voordelen:
@@ -87,7 +87,7 @@ Helaas kennen deze visualisaties ook een aantal nadelen:
     binnenstad (waar veel mensen dichtbij elkaar wonen) vaak in
     oppervlakte veel kleiner zijn dan gebieden in het buitengebied. Op
     een kaart overheersen daardoor vaak de buitengebieden, terwijl veel
-    sociale problematiek zich juist in de kwa oppervlakte kleine
+    sociale problematiek zich juist in de qua oppervlakte kleine
     gebieden in de binnenstad afspeelt.
 -   **geen relatie met 'buurtconcept' van de bewoner:** voor een
     individuele bewoner is het idee over zijn buurt meestal de eigen
@@ -100,12 +100,12 @@ Helaas kennen deze visualisaties ook een aantal nadelen:
 Om deze problemen te ondervangen en patronen te laten zien van
 doelgroepen, onafhankelijk van administratieve indelingen (die voor
 andere doelen bepaald zijn), hebben we een alternatieve visualisatie
-techniek ontwikkeld
+techniek ontwikkeld.
 
 ## patronen
 
 Voor het maken van patroonkaarten gebruiken we brondata op adres of pc6
-niveau zijn. Deze data zal in het proces verwerkt worden van een
+niveau. Deze data zal in het proces verwerkt worden van een
 persoonsgegeven tot een gebiedsgegeven (niet meer herleidbaar naar een
 individueel persoon).
 
@@ -115,9 +115,7 @@ privacy protocol.
 
 De volgende stappen worden doorlopen om tot patroonkaarten te komen:
 
-#### 1) Het maken van een [Herkomst/bestemmingsmatrix](Origin_Destination_matrix_(trip_table) "wikilink") en het aggregeren naar nabije locaties
-
-[<File:Pc4topc4.png>](File:Pc4topc4.png "wikilink")
+#### 1) Het maken van een [[Herkomst/bestemmingsmatrix|Impedance example origin to nearest destination]] en het aggregeren naar nabije locaties
 
 Op het schaalniveau waarop data wordt aangeleverd, maken we een
 [[herkomst/bestemmingsmatrix|Impedance example origin to nearest destination]],
@@ -137,17 +135,15 @@ van bijvoorbeeld 100 of 300 meter vanaf de herkomst locatie. Geografisch
 overlappen deze buurten, je kunt de totalen niet zomaar bij elkaar
 optellen.
 
-[300px](File:Woonomgeving.png "wikilink")
-
 Met dit buurt concept, implementeren we het idee van de woonomgeving.
 Personen bewegen zich in een omgeving, waarbij de kans dat je je in of
-nabij je je huis begeeft, groter is dan verder weg van je huis.
+nabij je huis begeeft, groter is dan verder weg van je huis.
 
 Belangrijk hierbij is ook hoe je het begrip verder weg
 operationaliseert. Stel dat je aan de rand van een kanaal woont, dan kan
 de afstand hemelsbreed naar de overkant van het kanaal beperkt zijn,
 maar als je het kanaal niet kan oversteken zal dit een minder belangrijk
-onderdeel uitmaken van je woonomgeving. Daarom operationaliseren het
+onderdeel uitmaken van je woonomgeving. Daarom operationaliseren we het
 begrip ver weg door te kijken naar feitelijke loopafstanden en berekenen
 we afstanden in de
 [[herkomst/bestemmingsmatrix|Impedance example origin to nearest destination]]
@@ -179,18 +175,18 @@ behulp van de [BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1)
     [BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1). Via de nummeraanduiding wordt een relatie
     gelegd met een [BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1) verblijfsobject en vervolgens
     geaggregeerd naar het [BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1) pand waar de
-    verblijfsobject in gelegen zijn.
+    verblijfsobjecten in gelegen zijn.
 -   Als de brondata op pc6 niveau beschikbaar is, koppelen we deze aan
     de nummeraanduidingen in de [BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1) met deze
     postcode. Net als bij het adresniveau aggregeren we deze waarden via
     het verblijfsobject naar het [BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1) pand niveau.
 
-Hiermee wordt het resultaat van stap 1 gekoppeld is aan panden uit de
-[BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1), zie bijvoorbeeld de verdeling van hen het aantal
+Hiermee wordt het resultaat van stap 1 gekoppeld aan panden uit de
+[BAG](https://bagviewer.kadaster.nl/lvbag/bag-viewer/?zoomlevel=1), zie bijvoorbeeld de verdeling van het aantal
 verwachte personen met een somatische aandoening (bron:
 [WoonZorgwijzer](https://www.woonzorgwijzer.info)):
 
-[400px\|border](File:Patroon_bag_pc6.png "wikilink") *verdeling van het
+*verdeling van het
 aantal verwachte personen met een somatische aandoening geprojecteerd
 m.b.v. de BAG pand geometrie, gerelateerd via postcode.*
 
@@ -205,12 +201,12 @@ De pand geometrieën vertalen we naar kleine gridcellen (voor de
 van 5 \* 5 meter, in lokale toepassingen inmiddels ook 2 \* 2 meter),
 zie de volgende figuur:
 
-[400px\|border](File:patroon_gridcell.png "wikilink") *pand geometrie
+*pand geometrie
 vertaald naar 5 \* 5 meter cellen met de verdeling zoals bij 2.1*
 
 ##### 2.3 uitsmeren van BAG panden tot een gebiedspatroon
 
-Vanuit deze kleine gridcellen bereken we nu een gebiedspatroon, gebruik
+Vanuit deze kleine gridcellen berekenen we nu een gebiedspatroon, gebruik
 makend van een vorm van ruimtelijke
 [interpolatie](https://nl.wikipedia.org/wiki/Interpolatie).
 
@@ -221,7 +217,7 @@ heatmap wordt genoemd.
 
 Zie de figuur voor een voorbeeld van het resultaat:
 
-[400px\|border](File:patroon_pot.png "wikilink") *patroon voor een
+*patroon voor een
 groter gebied gebaseerd op kleine cellen op basis van pand geometrieën*
 
 De resulterende patronen aggregeren we ook naar grids met grotere cellen
@@ -240,12 +236,12 @@ In de laatste stap filteren we
     is om iets te zeggen over de verdeling van doelgroepen in
     bijvoorbeeld een meer of op een snelweg. Bijkomend voordeel is dat
     door deze filtering de referentie van kaarten beter wordt.
-    Infrastructuur elementen zijn in het snel zien voor de ruimtelijke
+    Infrastructuur elementen zijn belangrijk voor de ruimtelijke
     interpretatie. Door deze uit de gridkaarten te halen, worden ze via
     de gebruikte achtergrondlagen in de visualisatie beter zichtbaar
     (vaak zelfs met labels), zie het volgende figuur:
 
-[400px\|border](File:patroon_result.png "wikilink") *resulterende
+*resulterende
 schaalafhankelijke patronen, waarin outliers en infrastructuur elementen
 zijn uitgefilterd*
 
@@ -258,7 +254,7 @@ indeling, kan zo'n indeling ook niet het beeld bepalen. Het ruimtelijk
 patroon wordt volledig bepaald door het patroon in de data.
 
 2\) Als een doelgroep relatief weinig voorkomt, kan in stap 1 eenvoudig
-de afstandsmaat vergoot worden, om toch voldoende locaties te hebben om
+de afstandsmaat vergroot worden, om toch voldoende locaties te hebben om
 het niet herleidbaar zijn naar personen te genereren.
 
 Deze methodiek is geschikt voor een heldere visualisatie van de

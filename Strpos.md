@@ -6,7 +6,7 @@
 
 ## description
 
-The strpos(*source*, *key*) function results in the **character offset (position) of the first occurrence of** the *key* [[argument]] value in the *source* argument, starting from the begin of the string value.
+The strpos(*source*, *key*) function results in the **character offset (position) of the first occurrence of** the *key* [[argument]] value in the *source* argument, starting from the beginning of the string value.
 
 If no *key* value occurs as a substring in the *source* argument, the resulting value is [[null]].
 

@@ -6,13 +6,13 @@
 
 ## definition
 
-replace_value(*source_string_dataitem*, *old_string*, *new_string*) **replace_values *old_string*** in the *source_string_dataitem* **with *new_string***.
+replace_value(*source_string_dataitem*, *old_string*, *new_string*) **replaces *old_string*** in the *source_string_dataitem* **with *new_string***.
 
 ## description
 
-The replace_value function replaces only string values that fully matches. The [[replace]] function replaces full and substrings in *source_string_dataitem*.
+The replace_value function replaces only string values that fully match. The [[replace]] function replaces full and substrings in *source_string_dataitem*.
 
-The replace_value function is [case insensitive](https://en.wikipedia.org/wiki/Case_sensitivity)
+The replace_value function is [case insensitive](https://en.wikipedia.org/wiki/Case_sensitivity).
 
 ## applies to
 
@@ -30,11 +30,11 @@ attribute<string> replace_valueA (ADomain) := replace_value(A, 'Tes', 'Taart');
 
 | A               | **replace_valueA**  |
 |-----------------|---------------------|
-| 'Tes'           | **'Taart**'         |
-| 'tes'           | **'Taart**'         |
-| '88hallo99'     | **'88hallo99**'     |
-| 'Test met Text' | **'Test met Text**' |
-| 'Tes met Test'  | **'Tes met Test**'  |
+| 'Tes'           | **'Taart'**         |
+| 'tes'           | **'Taart'**         |
+| '88hallo99'     | **'88hallo99'**     |
+| 'Test met Text' | **'Test met Text'** |
+| 'Tes met Test'  | **'Tes met Test'**  |
 
 *ADomain, nr of rows = 5*
 

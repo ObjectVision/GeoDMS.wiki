@@ -27,9 +27,9 @@ attribute<float64> Angle_rad    (ADomain) := Angle * pi() / 180.0;
 attribute<float64> tanAngle_rad (ADomain) := tan(Angle_rad);
 ```
 
-| Angle(Â) | Angle_rad(rad) | **tanAngle_radA** |
+| Angle(°) | Angle_rad(rad) | **tanAngle_rad** |
 |---------:|---------------:|------------------:|
-| 0        | 0              | **1**             |
+| 0        | 0              | **0**             |
 | 30       | 0.52           | **0.58**          |
 | 45       | 0.79           | **1**             |
 | 420      | 7.33           | **1.73**          |

@@ -2,8 +2,6 @@ Classify [[functions|operators and functions]] are used to classify the [[values
 
 - [[classify]]
 
-<!-- -->
-
 - [[ClassifyEqualCount]]
 - [[ClassifyEqualInterval]]
 - [[ClassifyUniqueValues]]

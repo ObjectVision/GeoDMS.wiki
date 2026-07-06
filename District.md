@@ -12,7 +12,7 @@ district(*grid_data_item*) results in a new uint32 [[domain unit]], with a gener
 
 If two adjacent cells have the same value in the *grid_data_item* [[argument]], they will get the same district value.
 
-The Districts [[attribute]] has the the same domain unit as the *grid_data_item* and contains a [[relation]] to each district (zero based).
+The Districts [[attribute]] has the same domain unit as the *grid_data_item* and contains a [[relation]] to each district (zero based).
 
 ## description
 
@@ -20,7 +20,7 @@ In earlier versions of the GeoDMS adjacency was also defined in diagonal directi
 
 ## applies to
 
-- attribute *grid_data_item* with uin8 or unit32 [[value type]]
+- attribute *grid_data_item* with uint8 or uint32 [[value type]]
 
 ## conditions
 

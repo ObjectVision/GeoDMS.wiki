@@ -15,8 +15,8 @@ unit<float64> meter  := BaseUnit('meter',float64);
 unit<float64> second := BaseUnit('seconde',float64);
 ```
 
-In the examples two [[values units|values unit]] are configured as base units. The [[value type|value type]] of the first unit is float32, of the second float64.
+In the examples two [[values units|values unit]] are configured as base units. The [[value type]] of both units is float64.
 
 ## be aware
 
-The evaluation of a base unit is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes times consuming. Expanding tree items in the treeview becomes slow. Therefor we advice to use the contents of large primary data file (or complex calculations) as little as possible in configuring base units.   
+The evaluation of a base unit is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes time consuming. Expanding tree items in the treeview becomes slow. Therefore we advise to use the contents of large primary data files (or complex calculations) as little as possible in configuring base units.   

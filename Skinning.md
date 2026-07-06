@@ -4,10 +4,10 @@ visual appearance for specific projects.
 Customizable GuiElements are:
 
 -   the SplashScreen, displayed during loading a project configuration,
-    usually an image with an widht of 350 pixels and a hight of 200
+    usually an image with a width of 350 pixels and a height of 200
 -   the AboutBox, accessible from the main menu Help->About, usually
     presenting the developers of the project, and version info.
--   the TitleCaption, the text shown in the tile bar of the main
+-   the TitleCaption, the text shown in the title bar of the main
     window.
 -   the ProgramIcon, which is shown in the start-bar and on the desktop,
     usually a small image of Earth.
@@ -21,4 +21,4 @@ The GeoDmsGui.exe opens the DLL before reading a configuration file in
 order to display the SplashScreen.
 The usual name and location of the DLL can be overridden by the
 DmsProjectDll key in the general section of the
-[[Config.ini]]
+[[Config.ini]].

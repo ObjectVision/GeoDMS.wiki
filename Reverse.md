@@ -6,7 +6,7 @@ reverse(*a*)
 
 ## definition
 
-reverse(a) reverses the sequence of the values of [[attribute]] *a*. The function results in a new attribute with the same [[values unit]] and [[domain unit]] as attribute *a* and with the values of attribut *a* in reversed order.
+reverse(a) reverses the sequence of the values of [[attribute]] *a*. The function results in a new attribute with the same [[values unit]] and [[domain unit]] as attribute *a* and with the values of attribute *a* in reversed order.
 
 ## applies to
 

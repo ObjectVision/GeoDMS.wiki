@@ -6,4 +6,4 @@
 
 ## definition
 
-CreateFile(*source_filename*, *target_filename*) is synonym for [[InitFile]](*source_filename*, *target_filename*),
+CreateFile(*source_filename*, *target_filename*) is a synonym for [[InitFile]](*source_filename*, *target_filename*).

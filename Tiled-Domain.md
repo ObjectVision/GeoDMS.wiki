@@ -4,7 +4,7 @@ For one-dimensional domain units the word segmented is the synonym for a tiled d
 
 A tiled domain can be configured with the [[TiledUnit]] function.
 
-Domain units with [[value types|value type]] of more that **2** bytes can be tiled, so:
+Domain units with [[value types|value type]] of more than **2** bytes can be tiled, so:
 
 - all Points Type value types: [[spoint]], [[ipoint]], [[wpoint]], [[upoint]]
 - [[uint32]]
@@ -18,4 +18,4 @@ thus not (u)int16, (u)int8, nor [[uint4]], [[uint2]] or [[bool]] can be tiled.
 
 Each domain unit has a range of valid values, determined by the inclusive Lower Bound and exclusive Upper Bound.
 
-For Point value types this result in a rectangular box of valid values.
+For Point value types this results in a rectangular box of valid values.

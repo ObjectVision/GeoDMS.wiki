@@ -1,4 +1,4 @@
-*[[Ordering functions]] not equals (==)*
+*[[Ordering functions]] not equals (<>)*
 
 ## syntax
 
@@ -15,7 +15,7 @@ The comparison between two missing values ([[null]] == null) results in the valu
 
 ## applies to
 
-Data items with Numeric, Point. string or bool [[value type]]
+Data items with Numeric, Point, string or bool [[value type]]
 
 ## conditions
 

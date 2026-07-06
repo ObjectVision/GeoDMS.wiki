@@ -24,11 +24,11 @@ attribute<string> UpperCaseA (ADomain) := UpperCase(A);
 
 | A                  |  **UpperCaseA**        |
 |--------------------|------------------------|
-| 'Test'             | **'TEST**'             |
-| '88hallo99'        | **'88HALLO99**'        |
-| '+)'               | **'+)**'               |
-| 'twee woorden'     | **'TWEE WOORDEN**'     |
-| ' test met spatie' | **' TEST MET SPATIE**' |
+| 'Test'             | **'TEST'**             |
+| '88hallo99'        | **'88HALLO99'**        |
+| '+)'               | **'+)'**               |
+| 'twee woorden'     | **'TWEE WOORDEN'**     |
+| ' test met spatie' | **' TEST MET SPATIE'** |
 
 *ADomain, nr of rows = 5*
 

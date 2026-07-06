@@ -2,7 +2,7 @@
 
 ## concept
 
-1. float64 a 64 bits (8 bytes) floating point [[value type]].
+1. float64 is a 64 bits (8 bytes) floating point [[value type]].
 2. float64() is a function converting [[data item|data item]] or [[units|unit]] of other value types to the float64 value type.
 
 This page describes the float64() function.
@@ -24,7 +24,7 @@ float64(*a*) results in a **64 bits(8 bytes) floating point** [[item|tree item]]
 
 ## description
 
-The float64() function may be used to denote a [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming)) to a float64 value type but this is not necessary, as [literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)).0 (e.g. 1.0) are by default considered as float64.
+The float64() function may be used to denote a [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming)) to a float64 value type but this is not necessary, as [literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)) with a decimal point (e.g. 1.0) are by default considered as float64.
 
 ## applies to
 

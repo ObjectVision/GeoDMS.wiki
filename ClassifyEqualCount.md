@@ -14,7 +14,7 @@ ClassifyEqualCount(*a*, *domain unit*) results in a [[data item]] with **class b
 
 An equal distribution of classes means the data item to be classified is split up in classes with, as far as possible, an equal count of occurrences in each class.
 
-The same function can also be applied from the [[GUI|GeoDMS GUI]], by requesting the Palette Editor of a map layer and activate the Classify > Equal Count classification.
+The same function can also be applied from the [[GUI|GeoDMS GUI]], by requesting the Palette Editor of a map layer and activating the Classify > Equal Count classification.
 
 The ClassifyEqualCount results in a set of ClassBreaks that can be used in the [[classify]] function to classify a data item.
 

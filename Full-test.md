@@ -8,7 +8,7 @@ The entrypoint of testing a new geodms release candidate is full.py which can be
 ```shell
 full.py -version 17.4.6 -MT1 S1 -MT2 S2 -MT3 S3
 ``` 
-Invoking the above command runs all defined tests for version 17.4.6 under multithreading settings S1 S2 S3. At the end of the testingprocess a final report is produced. The profiler gathers the results of the version currently tested plus results of all geodms versions with semantic version number smaller or equal to the currently tested version. A final report looks as follows:
+Invoking the above command runs all defined tests for version 17.4.6 under multithreading settings S1 S2 S3. At the end of the testing process a final report is produced. The profiler gathers the results of the version currently tested plus results of all geodms versions with semantic version number smaller or equal to the currently tested version. A final report looks as follows:
 ![image](https://github.com/user-attachments/assets/4a51d355-c162-4269-bfd6-9abaad565755)
 
 Each test ends with one of three states: "OK":green, "TIMEOUT":grey or "Failed":red. Success of a test is determined depending on the test by the return code of the invoked runtime, binary file comparison, geodms test calculation rule or TIMEOUT. The TIMEOUT is default being hit when a test runs more than one hour.
@@ -18,7 +18,7 @@ Rows denote a given test, columns denote a given combination of geodms version a
 
 
 # Process
-A setup can already be made available on the [Releases](https://github.com/ObjectVision/GeoDMS/releases) page before the test results are ready, but then as pre-lease.   
+A setup can already be made available on the [Releases](https://github.com/ObjectVision/GeoDMS/releases) page before the test results are ready, but then as pre-release.   
 After the tests results are checked and published, the version may become the (latest) release. 
 
 # Test naming convention

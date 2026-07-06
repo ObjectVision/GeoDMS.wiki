@@ -6,13 +6,13 @@
 
 ## definition
 
-The sort(*a*) function sorts a numeric, point or boolean [[attribute]] in an numeric ascending order.
+The sort(*a*) function sorts a numeric, point or boolean [[attribute]] in a numeric ascending order.
 
 - [[null]] values become the first elements in the resulting order
 - in boolean items False values are sorted before True values
 - in [[two-dimensional|two-dimensional domain]] [[data items|data item]], the sort order is based on the first coordinate.
 
-The [[sort_str]] function sort string attributes in alphabetic order.
+The [[sort_str]] function sorts string attributes in alphabetic order.
 
 ## applies to
 

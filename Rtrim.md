@@ -20,11 +20,11 @@ attribute<string> rtrimA (ADomain) := rtrim(A);
 
 | A                  | **rtrimA**             |
 |--------------------|------------------------|
-| 'Test '            | **'Test**'             |
-| '88hallo99'        | **'88hallo99**'        |
-| '+)'               | **'+)**'               |
-| 'twee woorden'     | **'twee woorden**'     |
-| ' test met spatie' | ' **test met spatie**' |
+| 'Test '            | **'Test'**             |
+| '88hallo99'        | **'88hallo99'**        |
+| '+)'               | **'+)'**               |
+| 'twee woorden'     | **'twee woorden'**     |
+| ' test met spatie' | **' test met spatie'** |
 
 *ADomain, nr of rows = 5*
 

@@ -48,11 +48,11 @@ NrofRows is a property configured for a domain unit, to inform the GeoDMS about 
 
 For domain units with data read from external [[storages|StorageManager]] or with an [[expression]], the number of elements is read/calculated. So for these domain units this NrOfRows property does not have to be configured.
 
-The [[range]] function can be used as alternative for the NrOfRows property and offers more functionality, for example to non zero based domain units).
+The [[range]] function can be used as an alternative for the NrOfRows property and offers more functionality, for example for non zero based domain units.
 
 ## configuration
 
-The NrofRows [[property]], due to historical reasons, has a little different syntax (no double quotes) as a normal property, see the example
+The NrofRows [[property]], due to historical reasons, has a slightly different syntax (no double quotes) than a normal property, see the example
 
 ```
 unit<uint8> WeekDays: NrofRows = 7

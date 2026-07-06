@@ -12,7 +12,7 @@ If the *target_filename* already exists, **it will be overwritten** (the [[InitF
 
 ## description
 
-In the GeoDMS use forward slashes(/) in path names in stead of backward slashes.
+In the GeoDMS use forward slashes(/) in path names instead of backward slashes.
 
 ## applies to
 
@@ -22,14 +22,14 @@ In the GeoDMS use forward slashes(/) in path names in stead of backward slashes.
 
 The *source_filename* must exist, if not an error is generated.
 
-The folder of the *target_filename* to which the file is copied will be created, if it did not already exists.
+The folder of the *target_filename* to which the file is copied will be created, if it did not already exist.
 
 ## example
 ```
 parameter<string> CopyFile := CopyFile('c:/tmp/test.txt', 'd:/tmp/test.txt');
 ```
 
-*result: updating this item copies the source file c:/tmp/test.txt to the target file d:/tmp/test.txt, even if the targetfile does not exists.*
+*result: updating this item copies the source file c:/tmp/test.txt to the target file d:/tmp/test.txt, even if the target file does not exist.*
 
 ## see also
 

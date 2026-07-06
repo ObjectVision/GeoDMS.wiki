@@ -1,5 +1,4 @@
-For geometric operations on vector data, the GeoDMS is using functions from the [Boost Polygon](https://www.boost.org/doc/libs/1_67_0/libs/polygon/doc/index.htm) and the [[boost geometry]] library.
-The functions from the [[boost geometry]] library work in the GeoDMS on coordinates that needed to be casted to integer coordinates. 
+For geometric operations on vector data, the GeoDMS uses functions from the [Boost Polygon](https://www.boost.org/doc/libs/1_67_0/libs/polygon/doc/index.htm) library (functions with the *bp_* prefix) and the [[boost geometry]] library.
+The functions from the Boost Polygon library work in the GeoDMS on coordinates that need to be cast to integer coordinates.
 
-More and more also function from the [[boost polygon]] library are used, working also on floating point coordinate data.
- 
+More and more, functions from the [[boost geometry]] library are used as well, which also work on floating point coordinate data.

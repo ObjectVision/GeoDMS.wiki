@@ -6,7 +6,7 @@
 
 ## definition
 
-collect_attr_by_cond(*tree_item*, *selection domain unit*, *condition*) results in a **new [[container]] with all [[subitems|subitem]] from the *src_tree_item* argument** with the same domain unit as the *condition* argument.
+collect_attr_by_cond(*tree_item*, *selection domain unit*, *condition*) results in a **new [[container]] with all [[subitems|subitem]] from the *tree_item* argument** with the same domain unit as the *condition* argument.
 The **condition is applied to select a set of elements of the original domain, this set is defined by the second argument: *selection domain unit***. This *selection domain unit* becomes the domain unit of the collected attributes.
 
 The resulting [[attributes|attribute]] have the same values units and [[composition types|composition]] as the source attributes, [[expressions|expression]] are made with the [[lookup]] function for each new attribute. This works similar to the [[collect_attr_by_org_rel]] function, with as difference that the collect_attr_by_cond does not use an org_rel item.
@@ -16,7 +16,7 @@ This is very useful when a [[select_with_attr_by_cond]] is used, and a sub-conta
 
 ## applies to
 
-- *tree_item* can by any [[tree item]], but usually a [[unit]] or [[container]]
+- *tree_item* can be any [[tree item]], but usually a [[unit]] or [[container]]
 - *domain unit* a [[unit]] with [[value type]] of the group CanbeDomainUnit
 - *condition* must be a boolean attribute or subexpression resulting in boolean values.
 
@@ -27,9 +27,9 @@ This is very useful when a [[select_with_attr_by_cond]] is used, and a sub-conta
 ## example
 
 ```
-unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
+unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StorageReadOnly = "True"
 {
-   attribute<string> name
+   attribute<string> name;
    attribute<uint32> RegionCode;
 }
 

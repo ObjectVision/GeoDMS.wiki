@@ -18,7 +18,7 @@ parameter<meter>  marathon                   := 42195[meter];
 
 ### original syntax
 
-The original syntax (and only syntax until GeoDMS Version 7.104) is to configure an expression with the "expr" [[property]]. With this syntax expression are always configured between double quotes ("").
+The original syntax (and only syntax until GeoDMS Version 7.104) is to configure an expression with the "expr" [[property]]. With this syntax expressions are always configured between double quotes ("").
 
 See the following examples:
 ```
@@ -31,7 +31,7 @@ parameter<meter>  marathon                   : expr = "42195[meter]";
 This syntax is still valid, but the new syntax is advised since GeoDMS version 7.105 as:
 
 1.  It is shorter.
-2.  It is better understood by grammar configuration files for example in Notepad ++ and or Crimson Editor.
+2.  It is better understood by grammar configuration files, for example in Notepad++ or Crimson Editor.
 3.  Double quotes in strings can be used without indirections.
 
 ## components

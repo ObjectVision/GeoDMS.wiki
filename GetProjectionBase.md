@@ -24,10 +24,12 @@ unit<spoint> rdc_100 :=
    range(
       gridset(
           rdc_meter
-         ,point(  -100f,   100f), rdc_meter)
-         ,point(625000f, 10000f), rdc_meter)
-         ,'spoint'
-      ), point(0s,0s), point(3250s, 2700s)
+         ,point(  -100f,   100f, rdc_meter)
+         ,point(625000f, 10000f, rdc_meter)
+         ,spoint
+      )
+      ,point(   0s,    0s)
+      ,point(3250s, 2700s)
    );
 
 unit<fpoint> projBase := GetProjectionBase(rdc_100);

@@ -3,7 +3,7 @@
 > **Note**: The examples below use `dijkstra_m64` and `dijkstra_s` which are **deprecated** in GeoDMS 19.x and **obsolete** in GeoDMS 20.x.
 >
 > **Use instead**:
-> - `dijkstra_s` → [[impedance_table]]
+> - `dijkstra_s` → [[impedance_table|impedance_table(...)]]
 > - `dijkstra_m` → [[impedance_matrix]]  
 > - `dijkstra_m64` → `impedance_matrix_od64`
 
@@ -22,7 +22,7 @@ unit<uint64> Dijkstra_cut :=
        , NetworkSpec/OrgToDest/nr_orgNode
        , NetworkSpec/OrgToDest/nr_destNode
        , MaxTravelTime
-   ), FreeData = "false"
+   )
 {
    attribute<int32> Inhabitants           := dest/Inhabitants_2019[DstZone_rel];
    attribute<int32> Inhabitants_org (org) := sum(Inhabitants, OrgZone_rel);
@@ -41,7 +41,7 @@ unit<uint64> Dijkstra_fullOD := //calculation a full origin-destination matrix
          // motor way en motor way link, snelwegen zijn niet bidirectional
        , NetworkSpec/OrgToDest/nr_orgNode
        , NetworkSpec/OrgToDest/nr_destNode
-   ), FreeData = "false"
+   )
 {
    attribute<string> impedance_min := string(round(impedance / 60f)); 
    //Convert the impedance from seconds to minutes, round it off, and store it as a string value.

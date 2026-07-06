@@ -2,8 +2,8 @@
 
 ## syntax
 
-- raster_merge(*target_grid_domain*, *valuesunit*,*sub_grid_data_item_1*, ..., *sub_grid_data_item_n*)
-- raster_merge(*indexmap*, *valuesunit*, *valuesunit*,*sub_grid_data_item_1*, ..., *sub_grid_data_item_n*)
+- raster_merge(*target_grid_domain*, *valuesunit*, *sub_grid_data_item_1*, ..., *sub_grid_data_item_n*)
+- raster_merge(*indexmap*, *valuesunit*, *sub_grid_data_item_1*, ..., *sub_grid_data_item_n*)
 
 ## definition
 
@@ -14,9 +14,9 @@ raster_merge(*target_grid_domain*, *valuesunit*, *sub_grid_data_item_1*,..., *su
 
 This variant can be used if the projection information can be derived from the domain units of the sub_grid domains and the cell size of the *target_grid_domain* equals the cell size of the sub_grid domains. This raster_merge variant can be used both to merge data from smaller sub_grid domains to a larger target grid domains or vice versa.
 
-raster_merge(*indexmap*, *valuesunit*, *valuesunit*, *sub_grid_data_item_1*, ..., *sub_grid_data_item_n*) results in raster-data merged from the given sub_grid_data_items.
+raster_merge(*indexmap*, *valuesunit*, *sub_grid_data_item_1*, ..., *sub_grid_data_item_n*) results in raster-data merged from the given sub_grid_data_items.
 
-- The domain unit of the resulting item is equal to the domain unit of the first argument *indexmap*. This *indexmap* argument contains sequence numbers of the configured sub_grid_data_items, 0 refers to *sub_grid_data_item_1*, 1 to *sub_grid_data_item_1*, ..., n-1 to*sub_grid_data_item_n*..
+- The domain unit of the resulting item is equal to the domain unit of the first argument *indexmap*. This *indexmap* argument contains sequence numbers of the configured sub_grid_data_items, 0 refers to *sub_grid_data_item_1*, 1 to *sub_grid_data_item_2*, ..., n-1 to *sub_grid_data_item_n*.
 - The values unit of the resulting data item is configured as second argument.
 
 At locations with *indexmap* values >= n or outside the [[range]] of the domain unit of the indicated sub_grid, the result will be [[null]].
@@ -32,7 +32,7 @@ At locations with *indexmap* values >= n or outside the [[range]] of the domain 
 
 1. The *indexmap* argument must have a domain unit with a Point value type of the group CanBeDomainUnit.
 2. all sub_grid_data_items must have a domain unit with a Point value type of the group CanBeDomainUnit.
-3. all sub_grids must have a compatible projections as the *target_grid_domain* and the domain unit of the *indexmap* argument.
+3. all sub_grids must have a projection compatible with the *target_grid_domain* and the domain unit of the *indexmap* argument.
 
 ## since
 

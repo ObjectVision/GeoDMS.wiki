@@ -12,14 +12,14 @@ The resulting [[values unit]] is the values unit of data item *a*, the resulting
 - *a*: numeric data item to be classified
 - *domain unit*: determining the number of class breaks.
 
-This Nonzero version of this function classifies the positive and negative values separately. The value 0 is a treated as a special value, it is a compulsory class break. The number of classes for the positive and the negative values, within the total number of classes, are chosen in a manner that minimalizes the sum of the square deviations from the class means.
+This Nonzero version of this function classifies the positive and negative values separately. The value 0 is treated as a special value, it is a compulsory class break. The numbers of classes for the positive and the negative values, within the total number of classes, are chosen in a manner that minimizes the sum of the square deviations from the class means.
 
 ## description
 
-The Jenks Fisher classification method, is a fast algorithm that results in breaks that minimize the sum of the square deviations from the class means, also known as natural breaks. The self contained code with an example usage is:
+The Jenks Fisher classification method is a fast algorithm that results in breaks that minimize the sum of the square deviations from the class means, also known as natural breaks. The self-contained code with an example usage is:
 [[CalcNaturalBreaks]]
 
-The same function can also be applied from the [[GUI|GeoDMS GUI]] by requesting the Palette Editor of a map layer and activate the Classify > JenksFisher classification.
+The same function can also be applied from the [[GUI|GeoDMS GUI]] by requesting the Palette Editor of a map layer and activating the Classify > JenksFisher classification.
 
 The ClassifyNonzeroJenksFisher results in a set of ClassBreaks that can be used in the [[classify]] function to classify a data item.
 
@@ -38,7 +38,7 @@ The ClassifyNonzeroJenksFisher results in a set of ClassBreaks that can be used 
 attribute<nrPersons> classifyNZJfNrInh  (inh_4K) := ClassifyNonzeroJenksFisher(NrInh, inh_4K);
 ```
 
-| **classifyJfNrInh** |
+| **classifyNZJfNrInh** |
 |--------------------:|
 | **0**               |
 | **2**               |
@@ -68,5 +68,6 @@ attribute<nrPersons> classifyNZJfNrInh  (inh_4K) := ClassifyNonzeroJenksFisher(N
 
 *Table District, nr of rows = 15*
 
-see also
+## see also
+
 - [[ClassifyJenksFisher]]

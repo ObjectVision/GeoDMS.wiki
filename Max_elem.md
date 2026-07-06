@@ -10,7 +10,7 @@ max_elem(*a*, *b*, .. , *n*) results in a [[data item]] with the **highest value
 
 The [[domain unit]] of the resulting item is the same as the domain units of all arguments of the function.
 
-The [[values unit]] of the resulting item is the values unit of the of all arguments of the function.
+The [[values unit]] of the resulting item is the values unit of all arguments of the function.
 
 ## applies to
 

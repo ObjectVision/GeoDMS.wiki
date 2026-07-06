@@ -41,5 +41,5 @@ attribute<dpoint> geometry_difference (district) := cgal_difference(district/geo
 * [cgal_xor](cgal_xor)
 * [geos_difference](geos_difference)
 * [bg_difference](bg_difference)
-* [Sub (difference)](Sub-(difference))
+* [[Sub (difference)]]
 

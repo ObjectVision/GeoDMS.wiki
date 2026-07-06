@@ -17,7 +17,8 @@ This page describes the uint2() function.
 uint2(*a*) results in a **2 bits unsigned integer** [[item|tree item]] converted from  item *a*. The function results for:
 
 - *integer* data items: the integer value is interpreted as uint2 value, if the value exceeds the allowed value range for the uint2 value type, the resulting value will be 0;
-- *float32/64* data items: the value before the decimal point (so 1.9 will be rounded off to 1 and 2.0 to 2). If the value exceeds the allowed value range for the uint2 value type, the resulting value will be 0; *boolean* data items: 1 for True values and 0 for False values;
+- *float32/64* data items: the value before the decimal point (so 1.9 will be rounded off to 1 and 2.0 to 2). If the value exceeds the allowed value range for the uint2 value type, the resulting value will be 0;
+- *boolean* data items: 1 for True values and 0 for False values;
 - *string* [[data items|data item]], if the value starts with an allowed numeric value for the [[value type]], this value is converted to a uint2 value type. Other characters after the numeric values are ignored. If the string does not start with an allowed numeric value for the value type, the resulting value will be 0; 
 - *units*, a 2 bits unsigned integer unit of the converted unit.
 

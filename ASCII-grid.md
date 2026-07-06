@@ -1,12 +1,12 @@
-## NOT LONGER SUPPORTED
+## NO LONGER SUPPORTED
 
 From GeoDMS 15.0.0 the ASCII grid file format is no longer supported.
 
-We advise to convert your ASCII files to [[GeoTiff]] files 
+We advise to convert your ASCII files to [[GeoTiff]] files.
 
 ## for versions before 15.0.0
 
-With the ASCII grid storage manager the GeoDMS can read data from and write data to the [ASCII grid](https://en.wikipedia.org/wiki/Esri_grid#ASCII) format. Especially for larger grids it is not an advised format as reading and writing ASCII data is slow (we advice to use the [[GeoTiff]] format).
+With the ASCII grid storage manager the GeoDMS can read data from and write data to the [ASCII grid](https://en.wikipedia.org/wiki/Esri_grid#ASCII) format. Especially for larger grids it is not an advised format as reading and writing ASCII data is slow (we advise to use the [[GeoTiff]] format).
 
 ## configuration
 
@@ -23,6 +23,6 @@ unit<uint32> GridDomain: StorageName = "%projdir%/data/testgrid.asc"
 
 The subitem GridData is the attribute with the data from the ASCII grid file.
 
-The [[grid domain]] can also be explicitly configured. Configuration with an explicitly configured GridDomain, the configuration of the ASCII grid file would be:
+The [[grid domain]] can also be explicitly configured. With an explicitly configured GridDomain, the configuration of the ASCII grid file would be:
 
 ```attribute<uint32> GridData (GridDomain): StorageName = "%projdir%/data/testgrid.asc";```

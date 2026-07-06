@@ -1,4 +1,4 @@
-The following lemma's require initial discussion.
+The following lemmas require initial discussion.
 
 -   [[Tiled Domain]]
 -   [[logit regression]]
@@ -8,7 +8,7 @@ The following lemma's require initial discussion.
 
 -   Land Use Scanner
 -   [[Vesta]]
--   [[2UP]]
+-   2UP
 -   [[EFDM]]
 -   [[FUSION]]
 
@@ -18,7 +18,7 @@ Here follows some test code for installation of MathJax.
 
 I added a code-link by using document.write on <http://wiki.objectvision.nl/index.php/MediaWiki:Common.js> and that works (on my version of Chrome).
 
-I started with the following expression, redered by PhpMathPublisher: <m>Accessibility_{i} = sum{j}{}{ Attraction_{j} \* f(C_{ij}) }</m>
+I started with the following expression, rendered by PhpMathPublisher: `<m>Accessibility_{i} = sum{j}{}{ Attraction_{j} * f(C_{ij}) }</m>`
 
 Which is in LaTeX:
 $$Accessibility_{i} = \\sum\\limits_{j} { Attraction_{j} \\times f(C_{ij}) }$$

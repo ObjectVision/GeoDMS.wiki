@@ -42,5 +42,5 @@ attribute<dpoint> geometry_union (district) := cgal_union(district/geometry, mun
 * [cgal_union_polygon](cgal_union_polygon)
 * [geos_union](geos_union)
 * [bg_union](bg_union)
-* [Add (union)](Add-(union))
+* [[Add (union)]]
 

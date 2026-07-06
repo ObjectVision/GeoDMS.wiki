@@ -10,17 +10,17 @@ ReadElems(*sourceLines*, *valuesunit*, *startpositions*, *flagsValue*) results i
 
 The resulting [[data item]] contains the values of the *sourceLines* argument, starting at the *startpositions* that need to be configured for each element of the domain unit.
 
-Spaces, tabs, comma's(if comma is not configured as decimal separator) and semicolons are used as field delimiters.
+Spaces, tabs, commas (if comma is not configured as decimal separator) and semicolons are used as field delimiters.
 
 This function also generates an uint32 attribute for the same domain unit, called readPos, containing the read positions after parsing a value from each line.
 
-The position is after reading the delimiter that ended the scanning of the read element, so this can be directly used to read the next field form a set of lines.
+The position is after reading the delimiter that ended the scanning of the read element, so this can be directly used to read the next field from a set of lines.
 
 ## applies to
 
 - attribute *sourceLines* with string [[value type]]
-- *valuesunit* is the [[unit]] that is attributed to the resulting values and their value type. This type determines how characters are scanned, ie. integer are read until a non integer character is scanned, floating points can contain a decimal separator (default is the period) and can be in scientific notation (i.e. 1.23e+4). Strings can be quoted and quotes (single or double) will be removed during reading.
-- *startpositions* is a an attribute with uint32 value type
+- *valuesunit* is the [[unit]] that is attributed to the resulting values and their value type. This type determines how characters are scanned, i.e. integers are read until a non integer character is scanned, floating points can contain a decimal separator (default is the period) and can be in scientific notation (i.e. 1.23e+4). Strings can be quoted and quotes (single or double) will be removed during reading.
+- *startpositions* is an attribute with uint32 value type
 - *flagsValue* is an optional uint32 parameter that indicates reading flags, which can be an additive combination of any of the following values:
     - 1: commaAsDecimalSeparator: indicates a comma is interpreted as decimal separator, without this flag, the point is assumed to be the decimal-separator.
     - 2: noNegatives: indicates that a hyphen will be interpreted as a separate single character punctuation token and not as the start of a numeric value (starting from 7.411)
@@ -39,11 +39,11 @@ container ReadElems
 {
    parameter<string> file: StorageName = "%projDir%/data/text.txt",  StorageType = "str";
 
-   unit<uint32>       BDomain: nrofrows = 6;
-   parameter<float32> Body:= ReadLines(File, BDomain, 0);
+   unit<uint32>      BDomain: nrofrows = 6;
+   attribute<string> Body (BDomain) := ReadLines(File, BDomain, 0);
 
-   attribute<uint32> FirstColumn (ReadLine/BDomain) := ReadElems(Body, uint32, const(0, BDomain));
-   attribute<uint32> LastColumn  (ReadLine/BDomain) := ReadElems(Body, uint32, FirstColumn/readPos);
+   attribute<uint32> FirstColumn (BDomain) := ReadElems(Body, uint32, const(0, BDomain));
+   attribute<uint32> LastColumn  (BDomain) := ReadElems(Body, uint32, FirstColumn/readPos);
 };
 ```
 

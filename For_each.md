@@ -26,8 +26,8 @@ They represent:
 - **e**: **[[expression]]** for each new item;
 - **i**: **[[IntegrityCheck]]** for each new item;
 - **t**: **[[template]]** instantiated for each new item;
-- **d**\[n\]: **domain unit** for each item, with optional a n for the name of the [[container]] where the domain units can be found, in case a set of different domain units are requested;
-- **v**\[n\]: **[[values unit]]** for each item, with optional a n for the name of the container where the values units can be found, in case a set of different values units are requested;
+- **d**\[n\]: **domain unit** for each item, with optionally an n for the name of the [[container]] where the domain units can be found, in case a set of different domain units are requested;
+- **v**\[n\]: **[[values unit]]** for each item, with optionally an n for the name of the container where the values units can be found, in case a set of different values units are requested;
 - **vcs**: **[[value composition|composition]]** is sequence (aka linestring or arc) for attributes created with d[n]v[n].
 - **vcp**: **[[value composition|composition]]** is polygon for attributes created with d[n]v[n].
 - **x**\[n\]: **[[value type]]** for the creating [[units|unit]].
@@ -35,12 +35,12 @@ They represent:
 - **d**: **description** property for each new item;
 - **a**: **[[storagename]]** for each new item, with an optional t for the storage type;
 - **s**: **[[sqlstring]]** for each new item.
-- **c**: **[[cdf]]** for each new item(this property can since version 7.163 only be configured using the [[for_each_ind]] function
-- **u**: **url** property for each new item(this property can since version 7.163 only be configured using the for_each_ind function
+- **c**: **[[cdf]]** for each new item (this property can since version 7.163 only be configured using the [[for_each_ind]] function)
+- **u**: **url** property for each new item (this property can since version 7.163 only be configured using the for_each_ind function)
 
 ## description
 
-A for_each function is used to derive a set of new tree items, based on the occuring values of [[data items|data item]] in a domain unit.
+A for_each function is used to derive a set of new tree items, based on the occurring values of [[data items|data item]] in a domain unit.
 
 Different data items of this same domain unit can be used to specify the name, label, description etc. for the new set of tree items.
 
@@ -48,7 +48,7 @@ A template is used if the new items also request [[subitems|subitem]]. Often an 
 
 If as domain unit a [[parameter]] is configured, a values unit is also obligatory and vice versa.
 
-If a template is ONLY used to configure the domain unit and values unit for the resulting tree items, it is advised to use the domain unit and values unit [[arguments|argument]] in stead of a template (as in the example).
+If a template is ONLY used to configure the domain unit and values unit for the resulting tree items, it is advised to use the domain unit and values unit [[arguments|argument]] instead of a template (as in the example).
 
 The [[attribute]] used for naming the new items should contain values that are allowed as item names. If not, an error is generated. Use the [[AsItemName]] function if your item names do not meet this condition.
 
@@ -57,14 +57,14 @@ The [[attribute]] used for naming the new items should contain values that are a
 
 ## be aware
 
-The evaluation of a for_each is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes times consuming. Expanding tree items in the treeview becomes slow. Therefor we advice to use the contents of large primary data file (or complex calculations) as little as possible in the arguments of a for_each function.   
+The evaluation of a for_each is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes time consuming. Expanding tree items in the treeview becomes slow. Therefore we advise to use the contents of large primary data files (or complex calculations) as little as possible in the arguments of a for_each function.
 
 ## examples
 
 
 ### Example 1
 ```
-container regions := for_each_nedvld(> 
+container regions := for_each_nedvld(
        Relational/Region/Name                 // name
       ,'Relational/Region/NrInhabitants[rel]' // expression
       ,void                                   // domain unit
@@ -96,7 +96,7 @@ container FactorData := for_each_ndvnda(
   );   
 ```
 
-*result: container Factordata with an attribute for each factor. These factors are read from .tif storages. The name, domain and values unit, description, storagename and cdf for these attributes are determined by the for_each_ndvndacu function. The values units read from the data item: MetaData/Factors/ValuesUnit(fourth argument) need to be direct subitems of the Units(third argument) container.*
+*result: container Factordata with an attribute for each factor. These factors are read from .tif storages. The name, domain and values unit, description and storagename for these attributes are determined by the for_each_ndvnda function. The values units read from the data item: MetaData/Factors/ValuesUnit(fourth argument) need to be direct subitems of the Units(third argument) container.*
 
 ### Example 3
 ```

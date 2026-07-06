@@ -22,7 +22,7 @@ data item *a* with float32 or float64 [[value type]]
 attribute<float64> atanAngle_rad (ADomain) := atan(tanAngle_rad);
 ```
 
-| Angle(°) | Angle_rad(rad) |tanAngle_radA | **atanAngle_rad** |
+| Angle(°) | Angle_rad(rad) |tanAngle_rad  | **atanAngle_rad** |
 |---------:|---------------:|-------------:|------------------:|
 | 0        | 0              | 1            | **0**             |
 | 30       | 0.52           | 0.58         | **0.52**          |

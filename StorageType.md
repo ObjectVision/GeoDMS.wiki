@@ -8,5 +8,5 @@ List of available types:
 -   for raster data: "gdal.grid", "TIF", "BMP",
 -   for feature layers, tables and layer sets: "gdal.vect", "Shp", "DBF"
 -   for direct mapping of GeoDMS data: "fss", "cfs"
--   for value \<-> file storage: "str", "strfiles".
+-   for value <-> file storage: "str", "strfiles".
 -   to store data using GDAL: "gdalwrite.grid", "gdalwrite.vect"

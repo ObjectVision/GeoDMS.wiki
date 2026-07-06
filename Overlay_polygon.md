@@ -1,11 +1,11 @@
 *[[Geometric functions]] overlay_polygon*
 
-[[images/Intersect_w320.png]]
+![](images/Intersect_w320.png)
 
 ## syntax
 
 - overlay_polygon or bp_overlay_polygon (*first_polygon_data_item*, *second_polygon_data_item*) for integer coordinates, using the [[boost polygon]] library   
-- bg_overlay_polygon (*first_polygon_data_item*, *second_polygon_data_item*) works also on floating point coordinates, using the [[boost geometry]] libraray.   
+- bg_overlay_polygon (*first_polygon_data_item*, *second_polygon_data_item*) works also on floating point coordinates, using the [[boost geometry]] library.   
 
 ## description
 
@@ -40,9 +40,9 @@ attributes *first_polygon_data_item* and *second_polygon_data_item* with an ipoi
 
 ## conditions
 
-1.  The [[composition type|composition]]  of the *first_polygon_data_item* and *second_polygon_data* [[arguments|argument]] needs to be polygon.
-2.  The [[values unit]] of the *first_polygon_data_item* and *second_polygon_data* arguments items must match.
-3.  The order of the points in the *first_polygon_data_item* and *second_polygon_data* needs to be clockwise for exterior bounds and
+1.  The [[composition type|composition]]  of the *first_polygon_data_item* and *second_polygon_data_item* [[arguments|argument]] needs to be polygon.
+2.  The [[values unit]] of the *first_polygon_data_item* and *second_polygon_data_item* arguments must match.
+3.  The order of the points in the *first_polygon_data_item* and *second_polygon_data_item* needs to be clockwise for exterior bounds and
     counter clockwise for holes in polygons (right-hand-rule).
 
 This function results in problems for (integer) coordinates larger than 2^25 (after translation where the first point is moved to (0, 0)). If your integer coordinates for instance represent mm, 2^25[mm] = about 33 [km]. The reason is that for calculating intersections, products of coordinates are calculated and casted to float64 with a 53 bits mantissa (in the development/test environment of boost::polygon these were float80 values with a 64 bits mantissa). We advise to keep the size of your integer coordinates for polygons limited and for instance do not use a mm precision for country borders (meter or kilometer might be sufficient).

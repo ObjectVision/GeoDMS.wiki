@@ -10,7 +10,7 @@ sin(*angle*) results in the [**sine**](https://en.wikipedia.org/wiki/Sine) of [[
 
 ## description
 
-data item *angle* need to be expressed in the [[unit]] radian (radiaal), the [SI unit](https://en.wikipedia.org/wiki/International_System_of_Units) for angles.
+data item *angle* needs to be expressed in the [[unit]] radian, the [SI unit](https://en.wikipedia.org/wiki/International_System_of_Units) for angles.
 
 ## applies to
 
@@ -27,7 +27,7 @@ attribute<float64> Angle_rad    (ADomain) := Angle * pi() / 180.0;
 attribute<float64> sinAngle_rad (ADomain) := sin(Angle_rad);
 ```
 
-| Angle(°)  | Angle_rad(rad) |**sinAngle_radA**|
+| Angle(°)  | Angle_rad(rad) |**sinAngle_rad** |
 |----------:|---------------:|----------------:|
 | 0         | 0              | **0**           |
 | 30        | 0.52           | **0.5**         |

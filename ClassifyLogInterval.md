@@ -1,4 +1,4 @@
-[[Classify functions]] ClassifyLogInterval
+*[[Classify functions]] ClassifyLogInterval*
 
 ## syntax
 
@@ -13,9 +13,9 @@ ClassifyLogInterval(*a*, *domain unit*) results in a [[data item]] with class br
 
 ## description
 
-An logarithmic interval of classes means the data item to be classified is split up in classes with, as far as possible, an equal logarithmic interval size of each class.
+A logarithmic interval of classes means the data item to be classified is split up in classes with, as far as possible, an equal logarithmic interval size of each class.
 
-The same function can also be applied from the [[GUI|GeoDMS GUI]], by requesting the Palette Editor of a map layer and activate the Classify > Logarithmic Intervals classification.
+The same function can also be applied from the [[GUI|GeoDMS GUI]], by requesting the Palette Editor of a map layer and activating the Classify > Logarithmic Intervals classification.
 
 The ClassifyLogInterval results in a set of ClassBreaks that can be used in the [[classify]] function to classify a data item.
 

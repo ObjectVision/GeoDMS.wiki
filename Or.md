@@ -7,7 +7,7 @@
 
 ## definition
 
-or(*condition1* ,.., *conditionn*) or *condition1* || *condition2* combines two or more conditions or results in **true values if any condition is true** and in false values if all conditions are false.
+or(*condition1* ,.., *conditionn*) or *condition1* || *condition2* combines two or more conditions and results in **true values if any condition is true** and in false values if all conditions are false.
 
 ## applies to
 
@@ -22,7 +22,7 @@ The conditions need to match with regard to their [[domain unit]] or be [[void]]
 
 ```
 1. attribute<bool> condA_or_condB (LDomain) := or(condA, condB);
-2. attribute<bool> condA_or_condB (LDomain) := condA && condB;
+2. attribute<bool> condA_or_condB (LDomain) := condA || condB;
 ```
 
 | condA | condB |**condA_or_condB**|

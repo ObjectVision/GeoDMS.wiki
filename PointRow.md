@@ -1,6 +1,6 @@
 *[[Geometric functions]] PointRow*
 
-[[images/PointRow_function.png]]
+![](images/PointRow_function.png)
 
 ## syntax
 

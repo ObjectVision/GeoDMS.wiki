@@ -8,7 +8,7 @@
 
 arc2segm(*arc_polygon_dataitem*) **divides** an [[arc]] or [[polygon]] [[data item]] *arc_polygon_dataitem* **into [[segments|segment]]**.
 
-The function results in a new [[domain unit]] with two [[subitems|subitem]]:
+The function results in a new [[domain unit]] with three [[subitems|subitem]]:
 
 1. point: a [[point]] data item with the first point of each segment;
 2. nextpoint: a point data item with the last point of each segment.

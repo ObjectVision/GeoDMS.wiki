@@ -7,7 +7,7 @@
 
 ## definition
 
-- rth_element(*a*, *r*) results in a [[parameter|parameter]] with the **r \* (n-1)th element** of the ascending sorted [[data item]] *a* (n = number of elements).
+- rth_element(*a*, *r*) results in a [[parameter]] with the **r \* (n-1)th element** of the ascending sorted [[data item]] *a* (n = number of elements).
 - rth_element(*a*, *r*, *relation*) results in an [[attribute]] with the **r \* (n-1)th elements** of the ascending sorted data item a, grouped by [[relation]] (n = number of elements within a partition). The [[domain unit]] of the result is the [[values unit]] of the relation. The values unit of the result should match the values unit of attribute *a*.
 
 ## description
@@ -70,7 +70,7 @@
 
 *domain Region, nr of rows = 5*
 
-## **see also**
+## see also
 
 - [[nth_element]]
 - [[nth_element_weighted]]

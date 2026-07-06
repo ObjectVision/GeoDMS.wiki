@@ -8,11 +8,11 @@ Assume the following SQL Statement:
 
 **Select Distinct** Town **From** Appartment
 
-This statement can be applied on our [relation model](http://wiki.objectvision.nl/index.php/Relational_model_versus_Semantic_arrays), resulting in the following data:
+This statement can be applied on our [[relation model|Relational model versus Semantic arrays]], resulting in the following data:
 
-[[images/Relation_select_distinct_from.png]]
+![](images/Relation_select_distinct_from.png)
 
-For a SQL Distinct statement in the GeoDMS a new [[domain unit]] needs to be configured with the [[unique]] function. This function generates a [[subitem]] called Values, containing the unique occurrences of it's [[argument]], in alphabetic order.
+For a SQL Distinct statement in the GeoDMS a new [[domain unit]] needs to be configured with the [[unique]] function. This function generates a [[subitem]] called Values, containing the unique occurrences of its [[argument]], in alphabetic order.
 
 GeoDMS configuration (the Appartment domain unit is configured in a src container):
 

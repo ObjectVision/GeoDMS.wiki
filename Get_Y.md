@@ -1,6 +1,6 @@
 *[[Geometric functions]] Get_Y*
 
-[[images/PointRow_function.png]]
+![](images/PointRow_function.png)
 
 ## syntax
 
@@ -32,4 +32,4 @@ attribute<float32> Point_Y (ADomain) := Get_Y(pointXY);
 
 ## see also
 
-- [[Get_Y]]
+- [[Get_X]]

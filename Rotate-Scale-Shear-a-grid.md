@@ -1,6 +1,6 @@
 *[[Configuration examples]] Rotate Scale Shear a grid*
 
-The script presents an example how you can rotate, stretch and shear a raster domain.
+The script presents an example of how you can rotate, stretch and shear a raster domain.
 
 ## example
 
@@ -36,20 +36,20 @@ unit<spoint> rotated_grid_domain :=
 unit<spoint> conversion_matrix := range(spoint, point(0s,0s), point(2s,2s))
 ,  Using = "parameters"
 {
-    atrribute<float32> A_stretch  := union_data(., Y_stretch_factor, 0f, 0f, X_stretch_factor);
-    atrribute<float32> B_shear    := union_data(., 1f, shear_factor, 0f, 1f);
-    atrribute<float32> C_rotation := 
+    attribute<float32> A_stretch  := union_data(., Y_stretch_factor, 0f, 0f, X_stretch_factor);
+    attribute<float32> B_shear    := union_data(., 1f, shear_factor, 0f, 1f);
+    attribute<float32> C_rotation := 
        union_data(., cos(rotation_angle), sin(rotation_angle), -sin(rotation_angle), cos(rotation_angle));
-    atrribute<float32> AxB        := matr_mul(A_stretch, B_shear,.);
-    atrribute<float32> AxBxC      := matr_mul(AxB, C_rotation,.);
-    atrribute<float32> Result     := AxBxC;
+    attribute<float32> AxB        := matr_mul(A_stretch, B_shear,.);
+    attribute<float32> AxBxC      := matr_mul(AxB, C_rotation,.);
+    attribute<float32> Result     := AxBxC;
 }
 
 unit<upoint> grid_coords := range(upoint, point(0,0), point(2, #rotated_grid_domain))
 {
-   atrribute<float32> rotated_grid := 
+   attribute<float32> rotated_grid := 
       union_data(., PointCol(id(rotated_grid_domain))[float32], PointRow(id(rotated_grid_domain))[float32]);
-   atrribute<float32> rd           := matr_mul(conversion_matrix/Result, rotated_grid, .);
+   attribute<float32> rd           := matr_mul(conversion_matrix/Result, rotated_grid, .);
 }
 
 unit<uint32> grid_domain := range(uint32, 0, #rotated_grid_domain)
@@ -57,7 +57,7 @@ unit<uint32> grid_domain := range(uint32, 0, #rotated_grid_domain)
 ,  DialogData = "rotated_grid_rd"
 ,  DialogType = "map"
 { 
-   atrribute<Geography/rdc_meter> rotated_grid_rd  := 
+   attribute<Geography/rdc_meter> rotated_grid_rd  := 
      point( first(grid_coords/rd, pointcol(id(grid_coords))[.]) + Y_org
 	   , last(grid_coords/rd, pointcol(id(grid_coords))[.]) + X_org
      , geography/rdc_meter);

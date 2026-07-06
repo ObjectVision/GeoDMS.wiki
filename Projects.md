@@ -24,7 +24,7 @@
  - **Milieu en Natuur Planbureau**
    - 2007: Nederland Later
  - **RIVM**
-   - 2000: Wonen en werken ruimtelijke verkend: Waar wonen en werken we in 2020 volgens een compacted inrichtingsvariant voor Vijfde Nota Ruimtelijke Ordening?
+   - 2000: Wonen en werken ruimtelijke verkend: Waar wonen en werken we in 2020 volgens een compacte inrichtingsvariant voor Vijfde Nota Ruimtelijke Ordening?
 
 ### **Accessibility Modelling:**
  - **Planbureau voor de Leefomgeving (Netherlands Environmental Assessment Agency)**
@@ -54,7 +54,6 @@
 
 ## **PhD dissertations:**
  - Michel Grothe (1999) Keuze voor ruimte, ruimte voor keuze.
- - Florian Eppink (2007) Space for Species: spatial Ecological-Economic Analyses fo Biodiversity Conservation
+ - Florian Eppink (2007) Space for Species: spatial Ecological-Economic Analyses of Biodiversity Conservation
 
 ## **Scientific papers:**
- - 

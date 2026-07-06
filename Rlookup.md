@@ -6,22 +6,19 @@
 
 ## definition
 
-rlookup(*foreign_key*, *primary_key*) results in a [[relation]] from the [[domain unit]] of the *foreign_key* [[argument]] towards the domain unit of the *primary key* argument 
+rlookup(*foreign_key*, *primary_key*) results in a [[relation]] from the [[domain unit]] of the *foreign_key* [[argument]] towards the domain unit of the *primary_key* argument.
 
 ## applies to
 
 - *foreign_key*: an [[attribute]] which can serve as [primary key](https://en.wikipedia.org/wiki/Primary_key) for the domain unit of the *primary_key* argument, e.g. a region code.
 - *primary_key*: an attribute which can serve as primary key for its own domain unit and with the same [[values unit]] as the *foreign_key* attribute.
+- attributes *foreign_key* and *primary_key* with Numeric, Point, uint2, uint4, bool or string [[value type]]
 
 ## description
 
 We advise that the second argument can be used as primary key for the domain unit of this argument.
 
 If multiple instances of the second argument occur, the resulting value will be the first [[index number|index numbers]] found.
-
-## applies to
-
-- attributes *foreign_key* and *primary_key* with Numeric, Point, uint2, unit4, bool or string [[value type]]
 
 ## conditions
 

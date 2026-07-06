@@ -25,11 +25,10 @@ Placeholder | Description | Default Value | Expanded Value (example)
 %projBase% | Parent of the projDir. non-overridable | %projDir%\.. | C:/prj
 %configDir% | The directory in which the [config.ini](config.ini) and a set of configuration files are located. By default this is a subfolder of the projDir with as name the project name. | %currentDir%\%projName% | C:/prj/nl_later/cfg/nl_later
 %dataDir% | The base folder containing the project-specific primary data files, often also organised in subfolders. | %sourceDataProjDir%\data | C:/prj/nl_later/data
-%[localdatadir](localdatadir)% | The default base folder used for the project-specific localDataProjDirs. The local data folder is written to the Windows Registry (HKE_CURRENT_USER/Software/ObjectVision/DMS). | C:/LocalData | C:/LocalData
+%[localdatadir](localdatadir)% | The default base folder used for the project-specific localDataProjDirs. The local data folder is written to the Windows Registry (HKEY_CURRENT_USER/Software/ObjectVision/DMS). | C:/LocalData | C:/LocalData
 %LocalDataProjDir% | The folder used for the project-specific (intermediate) results and exports. Views are exported to this folder unless otherwise configured in an ExportSettings container of a view definition. | %localDataDir%/%projName% | C:/LocalData/nl_later
 %[sourcedatadir](sourcedatadir)% |   | c:/SourceData |  
 %sourceDataProjDir% |   | %sourceDataDir%/%projName% |  
-%CalcCacheDir% | The folder used for the for project-specific (intermediate) results. | %localDataProjDir%/ CalcCache | C:/LocalData/nl_later/CalcCache
 %DateTime% | Resolves %DateTime% placeholder to current time in local system time using the format: YYYY-m-D_H-M-S (available since GeoDMS 8.044) | non-overridable
 
 When a configuration is opened, the GeoDMS considers the folder that contains the root configuration file as currentDir. The physical paths for the other logical folders in the configuration are derived from this path but can be overruled by entries in the ConfigSettings container. 

@@ -1,5 +1,5 @@
 
-To sum population per origin over all destiantions within 120 km Euclidian:
+To sum population per origin over all destinations within 120 km Euclidean:
 
 ```
 unit<uint64> Combine_OrgDest := combine_unit_uint64(Orgs, Dests)

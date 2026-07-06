@@ -28,11 +28,11 @@ Use brackets to overrule the precedence rules.
 |+(binary) | plus | 3 | left to right | a + b means a plus b | [[add]]|
 |- (binary) | minus | 3 | left to right | a - b means a minus b | [[sub]]|
 |== | equal to | 4 | left to right | a == b means a equals b | [[eq]]|
-|!= | not equal to | 4 | left to right | a b means a not equals b | [[not]]|
+|!= | not equal to | 4 | left to right | a != b means a not equals b | [[ne]]|
 |< | less than | 4 | left to right | a < b means a less than b | [[lt]]|
-|<= | less than orequal to | 4 | left to right | a <= b means a less than or equal to b | [[le]]|
+|<= | less than or equal to | 4 | left to right | a <= b means a less than or equal to b | [[le]]|
 |> | greater than | 4 | left to right | a > b means a greater than b | [[gt]]|
-|>= | greater than orequal to | 4 | left to right | a >= b means a greater than or equal to b | [[ge]]|
+|>= | greater than or equal to | 4 | left to right | a >= b means a greater than or equal to b | [[ge]]|
 |! (unary) | not | 5 | right to left | !a means not a | [[not]]|
 |&& | and | 6 | left to right | a && b means a and b | [[and]]|
 |\|\| | or | 7 | left to right | a \|\| b means a or b | [[or]]|

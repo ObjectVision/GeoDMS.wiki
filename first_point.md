@@ -19,9 +19,9 @@ This is the counterpart to [[last_point]].
 
 ## arguments
 
-| argument  | description                              | type                |
-|-----------|------------------------------------------|---------------------|
-| sequences | Attribute containing sequence geometries | E->Sequence<Point>  |
+| argument  | description                              | type                  |
+|-----------|------------------------------------------|-----------------------|
+| sequences | Attribute containing sequence geometries | `E->Sequence<Point>`  |
 
 ## performance
 

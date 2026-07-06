@@ -1,4 +1,4 @@
-Trigonometric [[functions|Operators and functions]] (also called circular functions) are functions of an angle;
+Trigonometric [[functions|Operators and functions]] (also called circular functions) are functions of an angle:
 
 - [[sin(e)|sin]]
 - [[cos(ine)|cos]]

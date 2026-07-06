@@ -23,16 +23,16 @@ container kernel
 
 This basic kernel defines a grid with 101 * 101 = 10.201 cells.
 
-The distrMatr attribute calculates the square distances from each cell towards the center cell of the grid. The AbsWeight attribute gets the value one for each cell at a distance of less than or equal to 50 cells and a value of zero for cells at a distance of more than 50 cells from the center. This
+The distMatr attribute calculates the square distances from each cell towards the center cell of the grid. The AbsWeight attribute gets the value one for each cell at a distance of less than or equal to 50 cells and a value of zero for cells at a distance of more than 50 cells from the center. This
 AbsWeight attribute is shown in the next figure:
 
-[[images/Kernel_w200.png]]
+![](images/Kernel_w200.png)
 
 As in this AbsWeight attribute only the values 0 and 1 occur, potentials functions with such an attribute have no distance decay weight. Each cell in the kernel has the same weight.
 
 ## distance decay
 
-The next example shows the configuration of an weight attribute with a [distance decay function](https://en.wikipedia.org/wiki/Distance_decay), in which the weights diminish as a function of the distance:
+The next example shows the configuration of a weight attribute with a [distance decay function](https://en.wikipedia.org/wiki/Distance_decay), in which the weights diminish as a function of the distance:
 
 ```
 attribute<float32> AbsWeightDistDecay := distMatr <= 2500 ? 1f / float32(distMatr) : 0f;
@@ -42,13 +42,13 @@ As the distMatr [[attribute]] calculates square distances, this function models 
 
 This AbsWeightDistDecay attribute is shown in the next figure:
 
-[[images/Kernel_dd_w200.png]]
+![](images/Kernel_dd_w200.png)
 
 ## relative weights
 
-If a [[potential]] function is used to spread a certain amount over a region, it is often desirable to keep the sum of the spreaded out amount the same as the sum of the original amount.
+If a [[potential]] function is used to spread a certain amount over a region, it is often desirable to keep the sum of the spread out amount the same as the sum of the original amount.
 
-To achieve this, the sum of the weight values need to sum up to the value 1. This can be achieved with a relative weight attribute as configured in the next example.
+To achieve this, the weight values need to sum up to the value 1. This can be achieved with a relative weight attribute as configured in the next example.
 
 ```
 attribute<float32> RelWeight := scalesum(AbsWeightDistDecay, 1f);

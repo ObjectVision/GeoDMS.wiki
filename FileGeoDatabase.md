@@ -19,10 +19,10 @@ This configuration results in a set of endogenous items for each table and each 
 the GeoDMS a [[domain unit]] is created, used as parent and domain unit for the fields in this table. For each field an [[attribute]] is
 created with a [[value type]] corresponding to the data type of the field. Geometry is used as default name for the [[feature attribute]] of a table. The [[composition]] type is derived from the meta information of the features.
 
-The configured Query unit results in a new domain unit, based on a selection of the base_tbl. The * character in the [[SqlString]] indicates all fields are read from the table and for each field an endogenous attribute is created in the GeoDMS. Attributes can also be configured explicitly, but only if the values types of the field matches exactly with the configured values types (int32 for integer, float64 for floating points and string for strings).
+The configured Query unit results in a new domain unit, based on a selection of the base_tbl. The * character in the [[SqlString]] indicates all fields are read from the table and for each field an endogenous attribute is created in the GeoDMS. Attributes can also be configured explicitly, but only if the value types of the fields match exactly with the configured value types (int32 for integer, float64 for floating points and string for strings).
 
 ## limitations in using file Geodatabases
 
 1.  In general this format is not advised. The format is not open and if issues occur they can hardly be debugged.
-2.  The GeoDMS only supports reading data from file Geodatabase, not writing to.
+2.  The GeoDMS only supports reading data from a file Geodatabase, not writing to it.
 3.  The GeoDMS only reads [[vector data]], [[grid data]] can not be read.

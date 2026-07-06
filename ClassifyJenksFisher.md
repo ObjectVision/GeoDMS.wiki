@@ -14,10 +14,10 @@ The resulting [[values unit]] is the values unit of data item *a*, the resulting
 
 ## description
 
-The Jenks Fisher classification method, is a fast algorithm that results in breaks that minimize the sum of the square deviations from the class means, also known as natural breaks. The self contained code with an example usage is:
+The Jenks Fisher classification method is a fast algorithm that results in breaks that minimize the sum of the square deviations from the class means, also known as natural breaks. The self-contained code with an example usage is:
 [[CalcNaturalBreaks]]
 
-The same function can also be applied from the [[GUI|GeoDMS GUI]] by requesting the Palette Editor of a map layer and activate the Classify > JenksFisher classification.
+The same function can also be applied from the [[GUI|GeoDMS GUI]] by requesting the Palette Editor of a map layer and activating the Classify > JenksFisher classification.
 
 The ClassifyJenksFisher results in a set of ClassBreaks that can be used in the [[classify]] function to classify a data item.
 

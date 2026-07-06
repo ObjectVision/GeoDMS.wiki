@@ -15,6 +15,6 @@ parameter<int16>  PenStyle      := 0s          , DialogType = "PenStyle";
 [[coordinate system|How to configure a coordinate system]]. The PenWorldWidth specifies a size in e.g. meters, which is dependent on the zoom level in the map view. With this property a zoom dependent width can be configured.
 -   **PenStyle**: a data item with value type int16 and as expression values between 0 and 5, indicating the line style. The following examples show the     different penstyles:
 
-[[images/Arc_visualisation.png]]
+![](images/Arc_visualisation.png)
 
 Style 5 does not show the arc at all (which can be useful in a classification scheme where some arcs need to be hidden).

@@ -27,11 +27,11 @@ The select_with_attr_by_cond function does not generate a relation to the origin
 
 The select_with_attr_by_cond function is efficient for larger selections, think about selection with 3% or more of the entries of the original domain. For smaller selections, the [[select_with_attr_by_org_rel]] function is advised.
 
-The [[select_data]] function can be used in to relate [[attributes|attribute]] to the new domain unit.
+The [[select_data]] function can be used to relate [[attributes|attribute]] to the new domain unit.
 
-See this [[overview |selection operator comparison]] for when to choose which selection operator is feasable.
+See this [[overview|selection operator comparison]] for when to choose which selection operator is feasible.
 
-If you want to also collect attributes from a container with the same domain unit of the condition. You can use the [[collect_attr_by_org_rel]].
+If you want to also collect attributes from a container with the same domain unit as the condition, you can use the [[collect_attr_by_org_rel]] function.
 
 ## applies to
 
@@ -48,9 +48,9 @@ O(n) where n = number of elements in the domain of *condition*. Single pass eval
 ## example
 
 ```
-unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StoragReadOnly = "True"
+unit<uint32> City: StorageName = "city.csv", StorageType = "gdal.vect", StorageReadOnly = "True"
 {
-   attribute<string> name
+   attribute<string> name;
    attribute<uint32> RegionCode;
 }
 

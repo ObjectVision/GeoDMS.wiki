@@ -6,7 +6,7 @@
 
 ## definition
 
-The matr_inv(*point_att*) function calculates the **[invertible matrix](https://en.wikipedia.org/wiki/Invertible_matrix)** of the *point_att* [[argument]] with the same resulting [[domain unit]] as of the *point_att* argument.
+The matr_inv(*point_att*) function calculates the **[inverse matrix](https://en.wikipedia.org/wiki/Invertible_matrix)** of the *point_att* [[argument]] with the same resulting [[domain unit]] as of the *point_att* argument.
 
 The [[value type]] of the resulting [[attribute]] is the same as the value type of the *point_att* argument.
 

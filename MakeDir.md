@@ -6,15 +6,15 @@
 
 ## definition
 
-MakeDir(*target_foldername*) **creates a new folder** *target_foldername*, if it does not yet exists.
+MakeDir(*target_foldername*) **creates a new folder** *target_foldername*, if it does not yet exist.
 
 ## description
 
-In the GeoDMS use forward slashes(/) in path names in stead of backward slashes.
+In the GeoDMS use forward slashes (/) in path names instead of backward slashes.
 
 ## applies to
 
-[[data item|data item]] or [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming)) *target_foldername* with string [[value type]]
+[[data item]] or [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming)) *target_foldername* with string [[value type]]
 
 ## example
 

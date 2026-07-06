@@ -6,7 +6,7 @@
 
 ## definition
 
-strcount(*source*, *key*) results in a uint32 [[data item]] with the **number of occurences** of the substring *key* in the [[argument]] *source*.
+strcount(*source*, *key*) results in a uint32 [[data item]] with the **number of occurrences** of the substring *key* in the [[argument]] *source*.
 
 ## description
 

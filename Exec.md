@@ -10,7 +10,7 @@ Note: this function is withdrawn since GeoDms 18.0.0. Use the exec_ec function a
 
 exec(*command*) **executes** the *command* [[argument]].
 
-if the results of the exec command (for instance a list of files to be imported) are used further in the process, use the [[exec_ec]] function to make sure the command is executed or an error code is generated.
+If the results of the exec command (for instance a list of files to be imported) are used further in the process, use the [[exec_ec]] function to make sure the command is executed or an error code is generated.
 
 ## applies to
 

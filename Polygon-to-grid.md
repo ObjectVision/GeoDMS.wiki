@@ -11,7 +11,7 @@ unit<uint16> earthquake
 {
    attribute<LatLong> geometry (polygon); // LatLong must be the coordinate system unit
    attribute<int32>   zone;               
-   // HeatOption must be an attribute in the dbf file accompanying the shp file 
+   // zone must be an attribute in the dbf file accompanying the shp file 
 }
 
 attribute<earthquake> earthquake_rel (gtopo) := poly2grid(earthquake/geometry, gtopo); 

@@ -35,7 +35,7 @@ The value function can be used for [[coordinate conversions]] to convert the val
 
 With these expressions, the GeoDMS becomes aware that the values of these data items are expressed in euros (with the value type and [[metric]] as configured for the euro values unit).
 
-The data item can now be e.g. be summed with other data items expressed in euros, but not with other data items expressed e.g. in dollars or kg.
+The data item can now e.g. be summed with other data items expressed in euros, but not with other data items expressed e.g. in dollars or kg.
 
 ## see also
 

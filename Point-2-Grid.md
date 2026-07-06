@@ -9,7 +9,7 @@ The resulting attribute will contain the [[index numbers]] of the related grid d
 ## example
 ```
 // coordinate system 
-unit<fpoint> rdc_base : format = "EPSG:28992",
+unit<fpoint> rdc_base : format = "EPSG:28992";
 unit<fpoint> rdc      := range(rdc_base, point(300000f,0f), point(625000f,280000f));
 
 // configuration of grid domain, related to the rdc
@@ -28,19 +28,19 @@ unit<uint32> vectordomain: nrofrows = 4
 attribute<griddomain> grid_7015_and_later_rel (vectordomain) := vectordomain/point[griddomain];
 ```
 
-A grid and vector domain_unit are configured, both with rdc as coordinate unit. In the bold line the actual relation is configured. The [[value]] functions works as the coordinates used are expressed in the same coordinates (in this case rdc).
+A grid and vector domain unit are configured, both with rdc as coordinate unit. In the last line the actual relation is configured. The [[value]] function works as the coordinates used are expressed in the same coordinates (in this case rdc).
 
 The value function can also be applied to calculate coordinate transformations, if the format strings of the coordinate systems are known. These strings need to be configured in the format [[property]] of these base units for the [[coordinate systems|How to configure a coordinate system]].
 
-## backward incompability
+## backward incompatibility
 
-To make your configuration working both in versions before and after 7.015, you need to configure an expression in which the [[GeoDMSVersion]] function is used to determine the running GeoDMS version.
+To make your configuration work both in versions before and after 7.015, you need to configure an expression in which the [[GeoDMSVersion]] function is used to determine the running GeoDMS version.
 
 ### example
 ```
 attribute<griddomain> grid_rel (vectordomain) := = GeoDMSVersion() > 7.015
    ? 'vectordomain/point[rdc]'
-   : 'value((vectordomain/point - projOffset) / projFactor, griddomain")';
+   : 'value((vectordomain/point - projOffset) / projFactor, griddomain)';
 ```
 
 The expression in the example with the double == is an [[indirect expression]]. Based on the GeoDMSVersion the grid_rel is calculated in a different way.

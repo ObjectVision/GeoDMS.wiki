@@ -13,7 +13,7 @@ Without a *partition_attribute*, all polygons are unioned into one geometry firs
 
 With a *partition_attribute*, polygons are first grouped and dissolved per group value, and then each group's result is split into individual parts. The result includes a `part_rel` attribute relating each output polygon back to the partition group.
 
-The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](geos).
+The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
 Only [dpoint](Dpoint) (double precision) coordinates are fully supported for GEOS-based polygon operations. For [fpoint](Fpoint) coordinates a deprecation warning is issued; use [bp_split_union_polygon](bp_split_union_polygon) instead.
 

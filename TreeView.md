@@ -2,9 +2,9 @@ _[[User Guide GeoDMS GUI]]_ - TreeView
 
 ## introduction
 
-[[images/GUI/treeview.png]]
+![](images/GUI/treeview.png)
 
-The Treeview is the main navigation component of the application. It presents the hierarchical structure of a configuration in a view like the Windows Explorer. By default, the first level items are shown (the root item is not shown, it's name in presented in the title bar). Each item in the tree (called a [[Tree item]]) is presented with a [[name|Tree item name]] and an icon. 
+The Treeview is the main navigation component of the application. It presents the hierarchical structure of a configuration in a view like the Windows Explorer. By default, the first level items are shown (the root item is not shown, its name is presented in the title bar). Each item in the tree (called a [[Tree item]]) is presented with a [[name|Tree item name]] and an icon. 
 
 The selected item in the Treeview is the active item in the application. This is an important concept, as many functions of the application work on the active tree item. By clicking the right mouse button a pop-up menu can be activated, with a set of menu options that work on this active tree item. The [[Detail pages]] also present information on this active item.
 
@@ -14,12 +14,12 @@ The main purpose of the icons is to inform the user on the type of item and, if 
 
 |icon|description|
 |----|-----|
-| [[images/GUI/TV_globe.bmp]] |A [[data item]] that can be viewed in a map. This implies the [[domain unit]] of the data item has a geographic relation (see [[how to model]] for [[How to configure a coordinate system]]). Dependent on the geographic domain, the data is visualized in a [[grid]], [[point]], [[arc]] or [[polygon]] layer|
-|[[images/GUI/TV_table.bmp]] | A data item that cannot be visualised on a map (it has no geographic relation), its default viewer is a table.
-|[[images/GUI/TV_palette.bmp]] | A data item that contains a palette (a set of colour values, corresponding to a classification).
-|[[images/GUI/TV_container.bmp]] | A [[container]], not containing data items as direct [[subitem]]s.
-|[[images/GUI/TV_container_table.bmp]] | A container, containing data items as direct subitems, whose default viewer is a table. 
-|[[images/GUI/TV_unit_white.bmp]]|  A tree item with no data item and no subitems, e.g. a [[unit]].
+| ![](images/GUI/TV_globe.bmp) |A [[data item]] that can be viewed in a map. This implies the [[domain unit]] of the data item has a geographic relation (see [[how to model]] for [[How to configure a coordinate system]]). Dependent on the geographic domain, the data is visualized in a [[grid]], [[point]], [[arc]] or [[polygon]] layer|
+|![](images/GUI/TV_table.bmp) | A data item that cannot be visualised on a map (it has no geographic relation), its default viewer is a table.
+|![](images/GUI/TV_palette.bmp) | A data item that contains a palette (a set of colour values, corresponding to a classification).
+|![](images/GUI/TV_container.bmp) | A [[container]], not containing data items as direct [[subitem]]s.
+|![](images/GUI/TV_container_table.bmp) | A container, containing data items as direct subitems, whose default viewer is a table. 
+|![](images/GUI/TV_unit_white.bmp)|  A tree item with no data item and no subitems, e.g. a [[unit]].
 
 ## colours
 Starting from version 19.2.0, the TreeView utilises a combination of text colours, background colours, and status badges to provide detailed information about data provenance, calculation states, and integrity.
@@ -43,7 +43,7 @@ The background colour represents the current status of the calculation process a
 | **White** | **Idle** | Not calculated and not requested (no current interest). |
 | **Yellow** | **Pending** | Not yet calculated, but currently requested by a view or process. |
 | **Green** | **Available** | Calculated/updated and currently available for data retrieval. |
-| **Blue** | **Standby** | Available for use, but no longer actively requested. Kept in memory/cache for potential future use. |
+| **Blue** | **Standby** | Available for use, but no longer actively requested. Kept in memory for potential future use. |
 | **Red** | **Error** | Calculation failed (syntax error, calculation error, or data-read error). No data available. |
 
 ---
@@ -78,8 +78,8 @@ These badges indicate the status of data persistence and external access:
 Older versions:
 
 
-The color used for a tree item name indicate it's status. Three statuses are distinguished:
-1. **Not yet calculated**: an item is are not yet calculated.
+The color used for a tree item name indicates its status. Three statuses are distinguished:
+1. **Not yet calculated**: an item is not yet calculated.
 2. **Valid**: the results are calculated successfully and the integrity checks configured for the item and its suppliers are met.
 3. **Failed**: the application failed in updating the results or the integrity checks are not met. 
 In the first case, the results are not available; an error is raised indicating what problem occurred while updating the tree item. 
@@ -91,13 +91,13 @@ The application controls when and how to update tree items. If a user requests a
  
 
 ## pop-up/context menu
-[[images/GUI/popupmenu.png]]
+![](images/GUI/popupmenu.png)
 
-With a right mouse click, a pop-up menu can be requested for actions on the active tree item. This menu contains the following options, some options are only available for data items of for items with the status: failed
+With a right mouse click, a pop-up menu can be requested for actions on the active tree item. This menu contains the following options, some options are only available for data items or for items with the status: failed
 
 - **[[Export primary data]]** : exports the contents of the active data item (or the subitems of a container) with the export dialog.
 - **Step up to FailReason**: if a data item is failed, this option activates the first failed supplier. 
-- **Run up to Causa Prima (i.e. repeated Step up)**: if a data item is failed, the GeoDMS tries to find the the item for which the first error occurs.
+- **Run up to Causa Prima (i.e. repeated Step up)**: if a data item is failed, the GeoDMS tries to find the item for which the first error occurs.
 - **Open in Editor**: Opens the current item in the [[Configuration File Editor]] as configured in the Settings > Local machine options dialog, section Configuration File Editor.  
 - **Update TreeItem**: update the tree item, without showing the result in a view. The process is visualized with a process scheme. 
 - **Update SubTree**: update the tree item and all it's subitems, without showing the result in a view. The process is visualized with a process scheme. 

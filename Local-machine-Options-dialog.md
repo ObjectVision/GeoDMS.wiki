@@ -4,9 +4,9 @@ The Local machine Options dialog can be activated from the Settings main menu op
 
 ## dialog
 
-The Local machine Options dialog can be activated from the Settings main menu option. The settings in this dialog are related to the interface between the GeoDms and the local machine/computer. 
+The settings in this dialog are related to the interface between the GeoDMS and the local machine/computer. 
 
-[[images/GUI/local_machine_options.png]]
+![](images/GUI/local_machine_options.png)
 
 The following options can be set:
 
@@ -26,15 +26,15 @@ parameters can be set (see also the blue button with the i):
 Parallel processing is a type of computation in which many calculations are carried out simultaneously by using multiple cores that perform tasks in separate threads. The current options are:
 * **Suspend view update to favor gui**: keeps the GUI responsive by suspending further calculation steps whenever user events are queued, and resume these when idle.
 * **Data-segment production as separate tasks**: split up operations into separate tasks per data-segment.
-* **Multiple operations simultaneously**:performs multiple operations simultaneously.
-* **Pipelined operations**: pipeline data-segment processing by delaying data-segment production to the tasks that requests such segments.
+* **Multiple operations simultaneously**: performs multiple operations simultaneously.
+* **Pipelined operations**: pipeline data-segment processing by delaying data-segment production to the tasks that request such segments.
 
-It is advised to use the default settings in most cases. For specific configurations/machines it might be useful to deviate from these setting.
+It is advised to use the default settings in most cases. For specific configurations/machines it might be useful to deviate from these settings.
 
-**Treshold for memory flushing wait procedure**<br>
-If your machine is using (almost) all it's memory, it becomes less responsive. With this treshold you can set a percentage of the total memory used at which the GeoDMS starts flushing the memory to stay responsive. In general if you increase the value, the GeoDMS calculates faster, but becomes less responsive for calculations with large datasets. In most cases we advice to use a value between 80% and 90%.
+**Threshold for memory flushing wait procedure**<br>
+If your machine is using (almost) all its memory, it becomes less responsive. With this threshold you can set a percentage of the total memory used at which the GeoDMS starts flushing the memory to stay responsive. In general if you increase the value, the GeoDMS calculates faster, but becomes less responsive for calculations with large datasets. In most cases we advise to use a value between 80% and 90%.
 
 **Logging**<br>
 * **Write TraceLog file**:
-This option activates the generation of a log file (called trace.log) by the GeoDms. The trace.log file logs information about the calculation processes and can be used for debugging purposes. The log file is saved in the project specific subfolder of the configured Local Data placeholder.
+This option activates the generation of a log file (called trace.log) by the GeoDMS. The trace.log file logs information about the calculation processes and can be used for debugging purposes. The log file is saved in the project specific subfolder of the configured Local Data placeholder.
 

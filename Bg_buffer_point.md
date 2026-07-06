@@ -1,6 +1,6 @@
 *[[Geometric functions]] bg_buffer_point*
 
-[[images/Bg_buffer_point.png]]
+![](images/Bg_buffer_point.png)
 
 ## syntax
 
@@ -12,9 +12,9 @@ bg_buffer_point(*point_data_item*, *size*, *nr_angles*) results in a [[polygon]]
 
 The *size* argument indicates the buffer circle size.
 
-The *nr_angles* argument indicates how many angles are used to make the buffer circles. More angles results in smoother circles but also in more data.
+The *nr_angles* argument indicates how many angles are used to make the buffer circles. More angles result in smoother circles but also in more data.
 
-The *bg_* prefix of the function name indicates that the implementation of operator uses [boost geometry](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/index.html)
+The *bg_* prefix of the function name indicates that the implementation of the operator uses [boost geometry](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/index.html)
 library, more specifically, the [buffer](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/geometry/reference/algorithms/buffer/buffer_4.html) function.
 
 ## applies to

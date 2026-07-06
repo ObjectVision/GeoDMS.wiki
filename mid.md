@@ -1,7 +1,5 @@
 *[[Geometric functions]] mid*
 
-[[images/centroid_function.png]]
-
 ## syntax
 
 - mid(*polygon_data_item*)
@@ -14,7 +12,7 @@ mid(*polygon_data_item*) results in a [[point]] [[data item]] with the **middle*
 
 The middle of a [[polygon]] is determined by selecting a horizontal scan-line that separates 50% of the area of that polygon above and below that scan-line, and on that scan-line, the 50% percentile of a set of evenly distributed points on that scan-line that are within that polygon.
 
-If the scan line does not contain any points within the polygon (for example on a hourglass-shaped polygon with an zero-sided waist), other scan-lines are  tried until a point is found for which point_in_polygon would result in true.
+If the scan-line does not contain any points within the polygon (for example on an hourglass-shaped polygon with a zero-sided waist), other scan-lines are tried until a point is found for which point_in_polygon would result in true.
 
 ## applies to
 

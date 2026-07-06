@@ -6,7 +6,7 @@ explicitly. The units are used to [[check consistencies|Unit metric consistency]
 Unit consistency checks are an important feature of the GeoDMS to improve the quality of models, as modelling errors are often related with incorrect use of units and related conversion factors. See also <http://en.wikipedia.org/wiki/Units_conversion_by_factor-label>.
 
 For each [[operator and function|Operators and functions]] it is specified if and how the units of the arguments must relate.
-The [[add]] operator can e.g. not meaningfully combine values expressed in meters with values expressed in seconds. These values can however be meaningfully combined with the [[divide|div]] operator, resulting in a velocity attribute with values expressed in meter per second. More information on this topic can be found on the page [dimensional analysis](wikipedia:Dimensional_analysis "wikilink").
+The [[add]] operator can e.g. not meaningfully combine values expressed in meters with values expressed in seconds. These values can however be meaningfully combined with the [[divide|div]] operator, resulting in a velocity attribute with values expressed in meter per second. More information on this topic can be found on the page [dimensional analysis](https://en.wikipedia.org/wiki/Dimensional_analysis).
 
 ## syntax
 
@@ -25,9 +25,9 @@ A GeoDMS unit can have two roles:
 1.  [[domain unit]]
 2.  [[values unit]]
 
-This is similar to links forming a network by having an origin node and a destination node. The domain unit specifies the source of the mapping (entity) represented by a [[data item]]. The domain unit must be countable with a defined range (i.e. integer or a 2D rectangular integer rasterpointset or void). The values unit indicates in which value type and metric the values of a data items are expressed. 2D values (points, lines, polygons) can be a Projection, i.e. two affine translation of a basic coordinate System.
+This is similar to links forming a network by having an origin node and a destination node. The domain unit specifies the source of the mapping (entity) represented by a [[data item]]. The domain unit must be countable with a defined range (i.e. integer or a 2D rectangular integer rasterpointset or void). The values unit indicates in which value type and metric the values of a data items are expressed. 2D values (points, lines, polygons) can be a Projection, i.e. two affine translations of a basic coordinate system.
 
-It is important to understand that the same unit can have multiple roles in one configuration. Assume we have a set of houses and a set of regions. The domain_unit house and region are configured, indicating the number of elements and order for the attributes of these domains. If we make a [[relation]] which defines for each house in which region it is located, this would result in an attribute with as domain unit house and as values unit: region. So the unit region is used for both roles.
+It is important to understand that the same unit can have multiple roles in one configuration. Assume we have a set of houses and a set of regions. The domain units house and region are configured, indicating the number of elements and order for the attributes of these domains. If we make a [[relation]] which defines for each house in which region it is located, this would result in an attribute with as domain unit house and as values unit: region. So the unit region is used for both roles.
 
 ## value types
 

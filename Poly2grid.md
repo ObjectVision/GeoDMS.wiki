@@ -1,6 +1,6 @@
 *[[Geometric functions]] poly2grid*
 
-[[images/Poly2grid_w400.png]]
+![](images/Poly2grid_w400.png)
 
 ## syntax
 
@@ -8,7 +8,7 @@
 
 ## definition
 
-The poly2grid function results in **[[grid]] [[data item]] with a [[relation]] to the [[domain unit]]** of the *polygon_data_item*
+The poly2grid function results in a **[[grid]] [[data item]] with a [[relation]] to the [[domain unit]]** of the *polygon_data_item*.
 
 The resulting data item has:
 
@@ -29,7 +29,7 @@ From version 7.020 on, with the implementation of the GDAL function, a value of 
 ## applies to
 
 - data item *polygon_data_item* with a wpoint, spoint, upoint, ipoint, fpoint or dpoint [[value type]]
-- [[unit]] *gridunit* with a wpoint, spoint upoint, ipoint, fpoint, dpoint value type
+- [[unit]] *gridunit* with a wpoint, spoint, upoint, ipoint, fpoint or dpoint value type
 
 ## conditions
 

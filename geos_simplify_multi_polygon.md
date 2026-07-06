@@ -8,7 +8,7 @@
 
 geos_simplify_multi_polygon(*polygon_data_item*, *simplifyfactor*) results in a data item with the geometry of the *polygon_data_item*, in which the geometric structure is simplified. Near points are combined into a single point. What is near is configured with the *simplifyfactor*, a [parameter](Parameter) indicating for which distance points are combined. No metric needs to be configured for the *simplifyfactor*, it uses the [metric](Metric) of the [coordinate system](Coordinate-system).
 
-The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](geos).
+The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
 Only [dpoint](Dpoint) (double precision) coordinates are supported. For [fpoint](Fpoint) coordinates, use [bg_simplify_multi_polygon](bg_simplify_multi_polygon).
 

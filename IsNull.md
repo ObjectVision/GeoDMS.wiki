@@ -26,7 +26,7 @@ attribute<bool> IsNullA (ADomain) := IsNull(A);
 | -2.5       | **False**  |
 | 99.9       | **False**  |
 
-<em>ADomain, nr of rows = 5</em>
+*ADomain, nr of rows = 5*
 
 ## see also
 

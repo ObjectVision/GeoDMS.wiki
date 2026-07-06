@@ -13,7 +13,7 @@ Other data/value types can not be read from (e.g. date) or written to (e.g. all 
 ## Read
 The GeoDMS supports two ways of reading dbf files:
 
-- gdal.vect: we advice to use the gdal.vect StorageManager to read dbf files as it supports [[segmented|tile]] data, see the next subparagraph.
+- gdal.vect: we advise to use the gdal.vect StorageManager to read dbf files as it supports [[segmented|tile]] data, see the next subparagraph.
 - dbf StorageManager
 
 ### gdal.vect
@@ -49,14 +49,14 @@ unit<uint32> table: StorageName = "%projDir%/data/DBF.dbf"
 
 ## Write
 The GeoDMS supports two ways of writing dbf files:
-- gdalwrite.vect: we advice to use the gdalwrite.vect StorageManager to write dbf files see the next subparagraph.
+- gdalwrite.vect: we advise to use the gdalwrite.vect StorageManager to write dbf files, see the next subparagraph.
 - dbf StorageManager
 
 _Be aware: the names of attributes written to a .dbf file may not exceed 10 characters, as the .dbf file does not support longer fields._
 
 We advise to write attributes to dbf file that do not have [[null]] values, as strange results might occur. Use the [[MakeDefined]] function to convert null values to a specific missing data value for your dbf file.  
 
-### gdal.vect
+### gdalwrite.vect
 The following example shows how to write a .dbf file with the [[gdalwrite.vect]].
 
 #### example:

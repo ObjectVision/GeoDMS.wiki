@@ -9,7 +9,7 @@ Select GeoDmsGui->Tools->Options->Current Configuration->Minimum size
 for DataItem specific swapfiles in CalcCache and change the value from
 1000000 to 1000000000 to improve calculation speed for the price of
 increased probability of memory overflow related issues. This is
-recommended for Windows 10 where memory overflow issues seem to be delt
+recommended for Windows 10 where memory overflow issues seem to be dealt
 with well, and not recommended for Windows 2008 server.
 
 Fixes:
@@ -30,7 +30,7 @@ Fixes:
     Minimum size for DataItem specific swapfiles is now stored in the
     registry per user, per machine.
 -   [issue 1318](http://www.mantis.objectvision.nl/view.php?id=1318):
-    Dijkstra now warns when givens Mass and MaxImpedance attributes
+    Dijkstra now warns when given Mass and MaxImpedance attributes
     contain NULL values.
 
 ### 2019-11-01: [GeoDms Version 7.203 for x64](https://www.geodms.nl/downloads/Setup/GeoDms7203-Setup-x64.exe)
@@ -49,7 +49,7 @@ Fixes:
 -   [issue 1290](http://www.mantis.objectvision.nl/view.php?id=1290)
     Various other issues related to the display of diagnostic messages.
 -   [issue 1205](http://www.mantis.objectvision.nl/view.php?id=1205)
-    [1256](http://www.mantis.objectvision.nl/view.php?id=1256)[1294](http://www.mantis.objectvision.nl/view.php?id=1294)
+    [1256](http://www.mantis.objectvision.nl/view.php?id=1256) [1294](http://www.mantis.objectvision.nl/view.php?id=1294)
     Display of the Thousand separator is now settable per user and per
     machine in Tools->Options. Default is off.
 
@@ -95,7 +95,7 @@ replaced, the toolbar now contains 32x32 pixel icons similar to the
 qGis-look, GUI operations to change a model configuration have been
 removed (such as the Insert operations) as the use case of building a
 model configuration interactively never flew since the syntax of the
-configuration files in much more clear to work with.
+configuration files is much more clear to work with.
 
 Implements issues:
 
@@ -152,29 +152,22 @@ OS memory recollection.
 
 Fixed issues related to these changes:
 
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1192>
-    1192](http://www.mantis.objectvision.nl/view.php?id=1192_1192 "wikilink"):
+-   issue [1192](http://www.mantis.objectvision.nl/view.php?id=1192):
     lock already taken
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1192>
-    1191](http://www.mantis.objectvision.nl/view.php?id=1192_1191 "wikilink"):
+-   issue [1191](http://www.mantis.objectvision.nl/view.php?id=1191):
     combine(range(u, xb, xe), range(v, yb, ye)) now works
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1024>
-    1024](http://www.mantis.objectvision.nl/view.php?id=1024_1024 "wikilink"):
+-   issue [1024](http://www.mantis.objectvision.nl/view.php?id=1024):
     Startup issue on Windows 7.
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1183>
-    1183](http://www.mantis.objectvision.nl/view.php?id=1183_1183 "wikilink"):
+-   issue [1183](http://www.mantis.objectvision.nl/view.php?id=1183):
     memory allocation errors
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1184>
-    1184](http://www.mantis.objectvision.nl/view.php?id=1184_1184 "wikilink"):
+-   issue [1184](http://www.mantis.objectvision.nl/view.php?id=1184):
     domain unification error when using ParseXML
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1185>
-    1185](http://www.mantis.objectvision.nl/view.php?id=1185_1185 "wikilink"):
+-   issue [1185](http://www.mantis.objectvision.nl/view.php?id=1185):
     Layer Control names and unit specs are represented again.
 
 Other Fixed issue:
 
--   issue [<http://www.mantis.objectvision.nl/view.php?id=11177>
-    1177](http://www.mantis.objectvision.nl/view.php?id=11177_1177 "wikilink"):
+-   issue [1177](http://www.mantis.objectvision.nl/view.php?id=1177):
     numerical instability in the weight aggregation of
     nth_element_weighted could give undefined results. This could affect
     Fusion, 2UP, RSL and other projects using nth_element_weighted.
@@ -188,42 +181,35 @@ many potential dead-locks.
 
 New functionality:
 
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1092>
-    1092](http://www.mantis.objectvision.nl/view.php?id=1092_1092 "wikilink"):
+-   issue [1092](http://www.mantis.objectvision.nl/view.php?id=1092):
     code analysis for clean-up support: now a source can be set, more
     used items are included (such as when used indirectly in
     properties), and representation colors have been improved.
 
 Possible breaking change:
 
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1141>
-    1141](http://www.mantis.objectvision.nl/view.php?id=1141_1141 "wikilink"):
+-   issue [1141](http://www.mantis.objectvision.nl/view.php?id=1141):
     Now two domains are considered different if they refer to different
     items, even if their calculation rule is the same. For example:
-    unit<uint32> landuse_class: nrofrow=5; unit<uint32> building_type:
+    unit<uint32> landuse_class: nrofrows=5; unit<uint32> building_type:
     nrofrows=5; are now domain-incompatible. Thus, the entity
     compatibility check is now more strict. Tested projects (and adapted
     when necessary): Fusion, Vesta, RSL.
 
 Fixes:
 
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1094>
-    1094](http://www.mantis.objectvision.nl/view.php?id=1094_1094 "wikilink"):
+-   issue [1094](http://www.mantis.objectvision.nl/view.php?id=1094):
     color palettes are now hidden for Layers with more than 32 classes
     and for Wms Layers.
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1152>
-    1152](http://www.mantis.objectvision.nl/view.php?id=1152_1152 "wikilink"):
+-   issue [1152](http://www.mantis.objectvision.nl/view.php?id=1152):
     Viewing info in a feature layer with an indirect geometry now works.
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1157>
-    1157](http://www.mantis.objectvision.nl/view.php?id=1157_1157 "wikilink"):
+-   issue [1157](http://www.mantis.objectvision.nl/view.php?id=1157):
     After right-clicking a color in a layer-control, the GUI doesn't
     crash anymore.
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1159>
-    1159](http://www.mantis.objectvision.nl/view.php?id=1159_1159 "wikilink"):
+-   issue [1159](http://www.mantis.objectvision.nl/view.php?id=1159):
     Diagnostics: Detail pages now also provide info when an script-error
     was found when processing its contents.
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1166>
-    1166](http://www.mantis.objectvision.nl/view.php?id=1166_1166 "wikilink"):
+-   issue [1166](http://www.mantis.objectvision.nl/view.php?id=1166):
     CalcCache: no more illegal abstract error when opening an persistent
     sequence array from a previous session.
 
@@ -236,35 +222,28 @@ implemented.
 
 Implemented:
 
--   issue [<http://www.mantis.objectvision.nl/view.php?id=823>
-    823](http://www.mantis.objectvision.nl/view.php?id=823_823 "wikilink"):
+-   issue [823](http://www.mantis.objectvision.nl/view.php?id=823):
     now all GDAL 1.91 data is installed inside the GeoDMS program
     folder.
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1092>
-    1092](http://www.mantis.objectvision.nl/view.php?id=1092_1092 "wikilink"):
+-   issue [1092](http://www.mantis.objectvision.nl/view.php?id=1092):
     background of required items are colored in the TreeView when a
     target is set from the Popup menu->Code analysis...
 
 Fixed:
 
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1085>
-    1085](http://www.mantis.objectvision.nl/view.php?id=1085_1085 "wikilink"):
+-   issue [1085](http://www.mantis.objectvision.nl/view.php?id=1085):
     Group by > sort on attribute now works
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1086>
-    1086](http://www.mantis.objectvision.nl/view.php?id=1086_1086 "wikilink"):
+-   issue [1086](http://www.mantis.objectvision.nl/view.php?id=1086):
     nth_element_weighted now can process zero weights
 
 <!-- -->
 
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1088>
-    1088](http://www.mantis.objectvision.nl/view.php?id=1088_1088 "wikilink"):
+-   issue [1088](http://www.mantis.objectvision.nl/view.php?id=1088):
     Crash or not, depending on Order of calculation.
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1090>
-    1090](http://www.mantis.objectvision.nl/view.php?id=1090_1090 "wikilink"):
+-   issue [1090](http://www.mantis.objectvision.nl/view.php?id=1090):
     Enter when the Current Item Bar has focus, only activates that item;
     F5 has now been disabled.
--   issue [<http://www.mantis.objectvision.nl/view.php?id=1111>
-    1111](http://www.mantis.objectvision.nl/view.php?id=1111_1111 "wikilink"):
+-   issue [1111](http://www.mantis.objectvision.nl/view.php?id=1111):
     split_polygon(geometry parameter) now works.
 
 ### 2018-08-29: GeoDms Version 7.180 for [x64](https://www.geodms.nl/downloads/Setup/GeoDms7180-Setup-x64.exe) and [Win32](https://www.geodms.nl/downloads/Setup/GeoDms7180-Setup-Win32.exe)
@@ -359,7 +338,7 @@ functionality, more specifically:
     export now has the same set of attributes as a .csv export.
 -   issue [985](http://mantis.objectvision.nl/view.php?id=985): zoom
     level of the overview panel in the MapView.
--   issue [1001](http://mantis.objectvision.nl/view.php?id=10001) and
+-   issue [1001](http://mantis.objectvision.nl/view.php?id=1001) and
     related [644](http://mantis.objectvision.nl/view.php?id=644):
     different feature layers without thematic attribute now get
     different colors.
@@ -412,7 +391,7 @@ Implements:
     editable item path can be used to jump to other items (use F5 or
     mouse-click to search).
 -   issue [809](http://mantis.objectvision.nl/view.php?id=809) now
-    config files with UTF8 Byte Order Mark can be procesed.
+    config files with UTF8 Byte Order Mark can be processed.
 
 Fixes:
 
@@ -424,7 +403,7 @@ Fixes:
 -   issue [1030](http://mantis.objectvision.nl/view.php?id=1030) LUS
     Demo: issue with PP2 enabled
 -   issue [1035](http://mantis.objectvision.nl/view.php?id=1035)
-    ViewDetails unknonw exception.
+    ViewDetails unknown exception.
 
 ### 2018-04-30: GeoDms Version 7.170 for [x64](https://www.geodms.nl/downloads/Setup/GeoDms7170-Setup-x64.exe)
 
@@ -440,7 +419,7 @@ Performance improvement:
 -   [1021](http://mantis.objectvision.nl/view.php?id=1021):
     [[Impedance functions]] now run
     different origin zones in parallel when multiple CPU's are present.
-    With 8 CPU's this maked the production of an OD table approximately
+    With 8 CPU's this made the production of an OD table approximately
     6 times faster.
 
 ### 2018-04-19: GeoDms Version 7.168 for [x64](https://www.geodms.nl/downloads/Setup/GeoDms7168-Setup-x64.exe)
@@ -495,7 +474,7 @@ Fixes issues:
 -   [994](http://www.mantis.objectvision.nl/view.php?id=994): PolyData
     sneller in TableView
 -   [995](http://www.mantis.objectvision.nl/view.php?id=995):
-    TableCoposer operatoren AsString en AsList werken nu ook voor
+    TableComposer operatoren AsString en AsList werken nu ook voor
     tabellen van meer dan 4 GB.
 -   [999](http://www.mantis.objectvision.nl/view.php?id=999): some extra
     debug info with ViewDetails might help to diagnose this issue.
@@ -514,7 +493,7 @@ Fixed issues:
 Implemented issues:
 
 -   236, 312: background layers are only read when the current
-    zoom-factor don't rule them out.
+    zoom-factor doesn't rule them out.
 -   918: wms as background layer.
 
 Fixed issues:
@@ -571,7 +550,7 @@ Fixes:
 Poly2grid has been made even faster by using for each row a vector based
 linked list of edges that start in that row, which prevents sorting the
 edges. Now poly2grid is O(n+p+r\*log(k)) where n = the number of edges,
-p = the number of pixels to be painted, r - the number of rows, and k =
+p = the number of pixels to be painted, r = the number of rows, and k =
 the maximum number of edges crossing one row.
 
 Fixes:
@@ -600,12 +579,12 @@ edges from low to high rows.
 
 Fixes:
 
--   poly2grid drawing on too many pixes in case of a horizontal border
+-   poly2grid drawing on too many pixels in case of a horizontal border
     (issues 908 and 916).
 
 New:
 
--   Properties DomainUnit_FullName en ValuesUnit_FullName (issue 829).
+-   Properties DomainUnit_FullName and ValuesUnit_FullName (issue 829).
 -   Button for TableView export (issue 561)
 
 ### 2017-08-28: GeoDms Version 7.145 for [x64](https://www.geodms.nl/downloads/Setup/GeoDms7145-Setup-x64.exe)
@@ -629,9 +608,8 @@ worked in previous versions.
 
 Functional and/or Breaking changes:
 
--   Default code editor is now the default installation path for Notepad
-    ++, see [[configuration of your preferred code
-    editor|Configuration File Editor]]
+-   Default code editor is now the default installation path for
+    Notepad++, see [[configuration of your preferred code editor|Configuration File Editor]]
 
 Now Implemented:
 

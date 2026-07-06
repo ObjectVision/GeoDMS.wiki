@@ -77,6 +77,6 @@ unit<uint32> Region_sorted := unique(Region/indexTemp)
 | 3     |**11**         |
 | 4     |**12**         |
 | 5     |**14**         |
-| 9     |**14**         |
+| 6     |**14**         |
 
 *domain Region_sorted, nr of rows = 7*

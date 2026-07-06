@@ -1,6 +1,6 @@
 *[[Configuration Examples]] Explicit Tiling*
 
-For some time/memory intensive operations, such as the determination of a dwelling type of each pand in the [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG), an explicit tiling of polygons can be implemented limit the number of objects worked on simultaneously and thereby reducing the memory usage.
+For some time/memory intensive operations, such as the determination of a dwelling type of each pand in the [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG), an explicit tiling of polygons can be implemented to limit the number of objects worked on simultaneously and thereby reduce the memory usage.
 
 ## example
 

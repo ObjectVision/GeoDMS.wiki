@@ -6,7 +6,7 @@
 
 ## description
 
-bg_union (*polygon_data_itemA*, *polygon_data_itemB*) results in a new multi [[polygon]] [[data item]] with the **union** of the two *polygon_data_itemA* and *polygon_data_itemB* data items. Similar to adding to numbers. In other words, row for row. Whereas, [[Union_polygon (dissolve)]] aggregates similar to [[sum]] over multiple rows.
+bg_union (*polygon_data_itemA*, *polygon_data_itemB*) results in a new multi [[polygon]] [[data item]] with the **union** of the two *polygon_data_itemA* and *polygon_data_itemB* data items. Similar to adding two numbers. In other words, row for row. Whereas, [[Union_polygon (dissolve)]] aggregates similar to [[sum]] over multiple rows.
 
 ## conditions
 

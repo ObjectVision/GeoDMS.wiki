@@ -65,7 +65,7 @@ attribute<destination> servicearea (origin) := servicearea_ns[nr_OrgNode];
 | 20  | 21  |
 | 17  | 20  |
 
-*domain linkset, nr of rows = 19*
+*domain linkset, nr of rows = 20*
 
 | nr_DestNode |
 |------------:|
@@ -74,7 +74,7 @@ attribute<destination> servicearea (origin) := servicearea_ns[nr_OrgNode];
 | 2           |
 | 19          |
 
-*domain destination, nr of rows = 5*
+*domain destination, nr of rows = 4*
 
 | **servicearea** |
 |----------------:|

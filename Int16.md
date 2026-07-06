@@ -16,7 +16,7 @@ This page describes the int16() function.
 
 int16(*a*) results in a **16 bits(2 bytes) signed integer** [[item|tree item]] converted from item *a*. The function results for:
 
-- *integer* data items|data item: the integer value is interpreted as int16 value, if the value exceeds the allowed value range for the int16 value type, the resulting value will be [[null]];
+- *integer* data items: the integer value is interpreted as int16 value, if the value exceeds the allowed value range for the int16 value type, the resulting value will be [[null]];
 - *float32/64* data items: the value before the decimal point (so 1.9 will be rounded off to 1 and 2.0 to 2). If the value exceeds the allowed value range for the int16 value type, the resulting value will be null;
 - *boolean* data items: 1 for True values and 0 for False values;
 - *string* data items, if the value starts with an allowed numeric value for the value type, this value is converted to a int16 value type. Other characters after the numeric values are ignored. If the string does not start with an allowed numeric value for the value type, the resulting value will be null;

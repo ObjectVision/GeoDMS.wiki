@@ -7,19 +7,17 @@ wegennetwerk verbonden zijn.
 
 De eerste stap in het berekenen van afstanden is daarom dat de herkomst
 en bestemmingslocaties worden gekoppeld met het bestaande wegennetwerk,
-geïllustreerd door het volgende voorbeeld
+geïllustreerd door het volgende voorbeeld.
 
 *figuur 1: woonlokaties, voorzieningen, wegen en water*
 
 In figuur 1 geven de zwarte huisjes de locaties van woningen aan. De
-voorzieningen worden gepresteerd door rode vlaggetjes. De zwarte lijnen
+voorzieningen worden gerepresenteerd door rode vlaggetjes. De zwarte lijnen
 tonen de wegsegmenten.
 
 Voor iedere woning en voorziening wordt een verbinding gemaakt naar het
-dichtstbijzijnde wegsegment, resulterend in het volgend figuur (zie de
+dichtstbijzijnde wegsegment, resulterend in de volgende figuur (zie de
 [[connect]] functie):
-
-[<File:Afs> netwerk2.jpg](File:Afs_netwerk2.jpg "wikilink")
 
 *figuur 2: verbonden netwerk van woningen, voorzieningen en
 wegsegmenten*
@@ -31,8 +29,6 @@ punt naar ieder ander punt.
 
 Afstanden worden berekend door de som van de afstanden van af te leggen
 segmenten bij elkaar op te tellen, zie de volgende figuur:
-
-[<File:Afs> netwerk3.jpg](File:Afs_netwerk3.jpg "wikilink")
 
 *figuur 3: af te leggen segmenten voor de kortste route van bestemming A
 naar voorziening B.*

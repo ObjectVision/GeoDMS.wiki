@@ -11,14 +11,14 @@ To install the GeoDMS (GUI and dll's) see the [releases page](https://github.com
 
 The recent versions of the GeoDMS are 64 bits applications, built for Windows 10 and later and are no longer available for the 32 bits process model.
 
-After downloading, activate the setup program and follow the instructions. The software will be installed by default in a %ProgramFies%/ObjectVision/GeoDMS\<*versionnr*\> directory.
+After downloading, activate the setup program and follow the instructions. The software will be installed by default in a %ProgramFiles%/ObjectVision/GeoDMS\<*versionnr*\> directory.
 
 ## Obtain and organise the project specific (original) configuration, data and documentation
 
-The project specific files can be obtained from an archive file, e.g. zip or rar. Extract all files from the archive file, including the directory structure, in a free to choose base directory for your project. This directory is called the project directory. The source for the project specific files can also be our or any (git or svn) server. In that case an git or svn client such as [Tortoise](http://tortoisesvn.net/downloads.html) can be used to
+The project specific files can be obtained from an archive file, e.g. zip or rar. Extract all files from the archive file, including the directory structure, in a free to choose base directory for your project. This directory is called the project directory. The source for the project specific files can also be our or any (git or svn) server. In that case a git or svn client such as [Tortoise](http://tortoisesvn.net/downloads.html) can be used to
 download a specific version of these project files.
 
-After extracting and or downloading, the project directory consists of subdirectories with the configuration, the data and the documentation files. Temporary calculation results and export are stored in subdirectoires of the localDataProjDir. For more information on the these directories, see
+After extracting and/or downloading, the project directory consists of subdirectories with the configuration, the data and the documentation files. Temporary calculation results and exports are stored in subdirectories of the localDataProjDir. For more information on these directories, see
 [[Folders and Placeholders]].
 
 ## Performance Configuration
@@ -27,9 +27,9 @@ Telling MS Windows what to do and not to do with SourceData and LocalData can ma
 
 <details><summary>read more</summary>
 
-MsMpEng.exe and other virus protection programs are known to scan intermediate data files stored in LocalData and therewith spending more CPU time than the GeoDMS that produced them and sometimes even cause data-missing errors by quarantaining data files during a calculation process.
+MsMpEng.exe and other virus protection programs are known to scan intermediate data files stored in LocalData and therewith spending more CPU time than the GeoDMS that produced them and sometimes even cause data-missing errors by quarantining data files during a calculation process.
 
-SouceData, such as _C:\SourceData_
+SourceData, such as _C:\SourceData_
 
 -   Activate Disk Compression by View Folder Properties->Advanced Attributes and check "Compress contents to save disk space".
 -   Disable Indexing service by View Folder Properties->Advanced Attributes and clear "Allow files in this folder to have contents indexed ... "
@@ -51,10 +51,6 @@ To avoid memory allocation errors during calculations, set the initial size of t
   -   Go to Windows Settings, search for 'Advanced system settings' -> click on 'view advanced system settings'. This should open System properties. There, go to the tab Advanced -> click on \[Settings...\]
     under "Performance" -> Tab Advanced -> click on \[Change...\] under "Virtual memory", select any fast drive (preferably a SSD) and
     select Custom size with a large Initial size
-
-Furthermore,
-
--   Go to GeoDmsGui -> Main Menu ->Tools->Options->Advanced and set "Minimum size for ... swapfiles in CalcCache" to 2000000000 bytes (2\*10^9) and Threshold for Memory Flushing wait to 95%.
 
 </details>
 

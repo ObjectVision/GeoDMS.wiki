@@ -8,8 +8,8 @@
 
 has_any(a) is a boolean variant of the [[pcount]] function, resulting in the value **true if the number of entries** of a [[relation]] in the related [[domain unit]] **is more than zero and false if this number is zero**. The has_any(a) function can be defined as pcount(a) > 0.  
 
-## definition
-Use the has_any in stead of the pcount function in cases where not the number of cases but only the fact that cases occur is relevant, as the has_any function uses less memory.  
+## description
+Use the has_any instead of the pcount function in cases where not the number of cases but only the fact that cases occur is relevant, as the has_any function uses less memory.  
 
 ## applies to
 
@@ -18,7 +18,7 @@ Use the has_any in stead of the pcount function in cases where not the number of
 ## example
 
 ```
-attribute<uint32> has_anyReg (Region) := has_any(City/Region_rel);
+attribute<bool> has_anyReg (Region) := has_any(City/Region_rel);
 ```
 
 | City/Region_rel |

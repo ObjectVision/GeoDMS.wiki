@@ -11,9 +11,9 @@ We are aware of the following issues related to the following formats:
 - [found in 7.408; fixed in 7.411] Boolean data items seem to be written as numeric data items. Reading the written data results in the error: *column: BoolAtt, configured type: Bool, database type: Int32*
 - [found in 7.408; fixed in 7.411] Attribute field names with more than 10 characters result in unclear "invalid index" error
 - [found in 7.408; fixed in 7.409] Attributes with [[value type]] uint2/uint4 are not supported, errors:
-    * gdal.vect Error: Cannot read attribute data of type 1 into attribute of type 12/13*
+    *gdal.vect Error: Cannot read attribute data of type 1 into attribute of type 12/13*
 - [found in 7.408; fixed in 7.409] written numeric null values are reread as 0 values.
--  [behavior accepted, to be documentend] When writing data to a file that is locked (e.g. opened in MsExcel), no error dialog is presented. The error in the Detail Page is *gdal Error: error(1): D:/LocalData/storage/regr_results/gdalwrite_vect/gdal.dbf is not a directory,* which should be something like*: data can not be written as resulting file is locked.*
+-  [behavior accepted, to be documented] When writing data to a file that is locked (e.g. opened in MsExcel), no error dialog is presented. The error in the Detail Page is *gdal Error: error(1): D:/LocalData/storage/regr_results/gdalwrite_vect/gdal.dbf is not a directory*, which should be something like: *data can not be written as resulting file is locked*.
 
 ## [[ESRI Shapefile]]
 
@@ -32,7 +32,7 @@ We are aware of the following issues related to the following formats:
 
 ## Tiff
 
-- reading tiff files with uint32 data results in values between 0 and 255, even if in tiff file higher files occur
+- reading tiff files with uint32 data results in values between 0 and 255, even if in the tiff file higher values occur
 - reading tiff files with boolean data results in error: *GridData::ReadData Error: Cannot convert 1 bits DMS data from/to 8 bits Raster file data*
 - reading tiff files with palette data does not read the palette data
 - writing GeoTiff files results in error: *Committing Data (writing to storage) Failed, FailReason Check Failed Error: height == GetWidth(),  C:\\dev\\geodms7400\\stg\\dll\\src\\gdal\\gdal_grid.cpp(219):*

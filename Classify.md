@@ -11,7 +11,7 @@ classify(*a*, *ClassBreak*) results in a **classified data item** with the [[ind
 ## applies to
 
 - *a*: numeric data item with Numeric [[value type]] to be classified.
-- *ClassBreak*: [[data item]] with Numeric value type, used to classify the data. The ClassBreak data item contains the start value of each class. The end value of is derived from the ClassBreak value of the next class. The last class is always open.
+- *ClassBreak*: [[data item]] with Numeric value type, used to classify the data. The ClassBreak data item contains the start value of each class. The end value is derived from the ClassBreak value of the next class. The last class is always open.
 
 ## conditions
 

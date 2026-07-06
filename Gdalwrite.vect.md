@@ -1,4 +1,4 @@
-Gdalwrite.vect is the part of [[GDAL]], used to write [[vector data]] and non spatial data. 
+Gdalwrite.vect is the part of [[GDAL]], used to write [[vector data]] and non-spatial data. 
 
 Gdalwrite.vect is available since version 7.408.
 

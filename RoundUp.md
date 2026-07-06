@@ -6,7 +6,7 @@ roundUp(*a*)
 
 ## definition
 
-roundUp(*a*) results in a **integer data item rounded off upwards** from [[data item]] *a*. Float32/64 data items are rounded off to the int32 [[value type]], f/dpoint data items to the ipoint value type.
+roundUp(*a*) results in an **integer data item rounded off upwards** from [[data item]] *a*. Float32/64 data items are rounded off to the int32 [[value type]], f/dpoint data items to the ipoint value type.
 
 ## applies to
 

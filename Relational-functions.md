@@ -1,6 +1,6 @@
 Relational [[functions|Operators and functions]] are used to relate [[data items|data item]] of different [[domain units|domain unit]] like [[lookup]] or [[rjoin]] or create new domain units like [[unique]]. 
 
-Selection functions van be found on the separate page: [[Selection functions]].
+Selection functions can be found on the separate page: [[Selection functions]].
 
 - [[id]] - *index numbers*
 - [[mapping]] - *to map attributes between domain units*
@@ -10,8 +10,8 @@ Selection functions van be found on the separate page: [[Selection functions]].
 - [[lookup]] - *using a relation to find the relevant entries*
 - [[rlookup]] - *using a foreign key attribute to make a relation*
 - [[rjoin]] - *using a foreign key to find the relevant entries, combining lookup and rlookup*
-- [[join_equal_values]] - *find all combinations of A and B wherfe A.x_rel is equal to B.x_rel*
-- [[join_equal_values_uint8_16_32_64]] - *find all combinations of A and B wherfe A.x_rel is equal to B.x_rel, resulting in a domain unit with the explicit value type*
+- [[join_equal_values]] - *find all combinations of A and B where A.x_rel is equal to B.x_rel*
+- [[join_equal_values_uint8_16_32_64]] - *find all combinations of A and B where A.x_rel is equal to B.x_rel, resulting in a domain unit with the explicit value type*
 - [[join_near_values|join_near_values function]] - *creates a new unit with points nearby other points*
 <!-- -->
 

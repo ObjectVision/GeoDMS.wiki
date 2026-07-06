@@ -8,11 +8,11 @@
 
 regex_search(*source*, *searchsyntax* , *optionalflag*) results in a string [[data item]] with a substring of the *source* [[argument]] that meets the searchsyntax argument.
 
-A third optional argument *optionalflag* can be configured to control how the source string is matched against the *searchsyntax* expressed by the *syntax* argument.
+A third optional argument *optionalflag* can be configured to control how the source string is matched against the syntax expressed by the *searchsyntax* argument.
 
 ## description
 
-regex_match uses the [boost 1.51 regex_match](https://www.boost.org/doc/libs/1_51_0/libs/regex/doc/html/boost_regex/ref/regex_match.html) function. Click
+regex_search uses the [boost 1.51 regex_search](https://www.boost.org/doc/libs/1_51_0/libs/regex/doc/html/boost_regex/ref/regex_search.html) function. Click
 [here](https://www.boost.org/doc/libs/1_51_0/libs/regex/doc/html/boost_regex/syntax/perl_syntax.html) for valid regex syntax rules and semantics.
 
 The third, *optionalflag* argument is optional. More information on this argument can be found [here](https://www.boost.org/doc/libs/1_51_0/libs/regex/doc/html/boost_regex/ref/match_flag_type.html).
@@ -34,7 +34,7 @@ parameter<string> TextOk := dquote('Corop') + ';' + dquote('CoropLabel');
 // the following regex_search function searches the TextOk
 // parameter by the configured syntax
 
-parameter<bool> FindSubString := regex_search(Regex_match/TextOk,'"[^"]*+"',0); // result = "Corop"
+parameter<string> FindSubString := regex_search(TextOk,'"[^"]*+"',0); // result = "Corop"
 ````
 ## see also
 

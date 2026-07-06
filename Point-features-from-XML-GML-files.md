@@ -17,7 +17,7 @@ container vbo
       attribute<float64> x       := ReadElems(gml_pos, float64, const(0,.))
       {
           attribute<uint32> ReadPos (vbo); 
-          // explict configuration of ReadPos item
+          // explicit configuration of ReadPos item
           // is necessary to find vbo unit
       }
       attribute<float64> y := ReadElems(gml_pos, float64, x/ReadPos)

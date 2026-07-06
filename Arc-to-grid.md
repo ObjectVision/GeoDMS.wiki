@@ -2,7 +2,7 @@
 
 This example is used to make a [[grid]] representation of an [[arc]], see the figure:
 
-[[images/line2grid.png]]
+![](images/line2grid.png)
 
 In this figure the red arc is presented in the grid [[domain|domain unit]], the dark cells are the cells through which the arc passes.
 
@@ -12,16 +12,16 @@ A [[dyna_point]] function is used to split up the lines in a set of points. Use 
 
 An [[attribute]] of the arc domain, in this case roadtype, is made available for the segments and the dyna_point domain, in order to be used for the grid.
 
-In the resulting grid three attribute are configured:
+In the resulting grid three attributes are configured:
 - _dyna_point_rel_: a [[relation]] for each grid cell towards the dyna_point domain.
-- _is_road_: an boolean attribute indicating if the cell is passed through by an arc or not. Use this attribute if only this information is needed, as it is using the least memory.
+- _is_road_: a boolean attribute indicating if the cell is passed through by an arc or not. Use this attribute if only this information is needed, as it is using the least memory.
 - _roadtype_: an attribute of the original arc set made available for each cell. As a cell can contain multiple dyna_points, an aggregation method needs to be configured, in this example the [[modus]].        
 
 ## example
 ```
 container line2grid
 {
-   unit<uint32> arc: StorageName = "%SourceDataDir/OSM/roads.gpkg", StorageType = "gdal.vect"
+   unit<uint32> arc: StorageName = "%SourceDataDir%/OSM/roads.gpkg", StorageType = "gdal.vect"
    {
       attribute<geometries/rdc> geometry (arc) ;
       attribute<uint8>          roadtype; 

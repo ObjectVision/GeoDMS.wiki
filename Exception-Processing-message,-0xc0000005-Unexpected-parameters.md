@@ -4,4 +4,4 @@ If the Exception Processing message, 0xc0000005 occurs, see example, this could 
 
 ## solution
 
-The project you are working on might need a local machine with more memory RAM. Try to use a machine with more RAM memory.  
+The project you are working on might need a local machine with more RAM. Try to use a machine with more RAM.

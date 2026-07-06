@@ -24,7 +24,7 @@ container aggregation
    , StorageType = "gdal.vect"
   {
      attribute<string>       code;
-     attribute<units/nr_inh> nr_inhabitants
+     attribute<units/nr_inh> nr_inhabitants;
      attribute<units/perc>   perc_0_14_yr;
 
       // defined(_def) variants used to set missing values to zero
@@ -42,10 +42,10 @@ container aggregation
      attribute<units/nr_inh> sum_nr_inhabitants         := 
        sum(neighborhood/nr_inhabitants_def , neighborhood/municipality_rel);
      attribute<units/perc>   mean_perc_0_14_yr          := 
-       mean(neighborhood/P_00_14_JR_DEF, neighborhood/municipality_rel);
+       mean(neighborhood/perc_0_14_yr_def, neighborhood/municipality_rel);
      attribute<units/perc>   mean_weighted_perc_0_14_yr := 
-        sum(neighborhood/P_00_14_JR_DEF * float32(buurt/AANT_INW_DEF) , neighborhood/municipality_rel) 
-      / sum(float32(buurt/AANT_INW_DEF), neighborhood/municipality_rel);
+        sum(neighborhood/perc_0_14_yr_def * float32(neighborhood/nr_inhabitants_def) , neighborhood/municipality_rel) 
+      / sum(float32(neighborhood/nr_inhabitants_def), neighborhood/municipality_rel);
   }
 }
 ```

@@ -8,7 +8,7 @@
 
 The matr_mul(*left_att*, *right_att*, *result_domain*) function calculates the **[matrix product](https://en.wikipedia.org/wiki/Matrix_multiplication)** of the *left_att* and *right_att* [[attributes|attribute]] with as resulting [[domain unit]]: *result_domain*.
 
-The [[value type]] of the resulting attribute is the the value type of *left_att* and *right_att* [[arguments|argument]].
+The [[value type]] of the resulting attribute is the value type of the *left_att* and *right_att* [[arguments|argument]].
 
 ## applies to
 
@@ -18,7 +18,7 @@ The [[value type]] of the resulting attribute is the the value type of *left_att
 
 1. The value type of *left_att*, *right_att* and resulting attribute need to match.
 2. The domain unit of the *left_att*, *right_att* attribute must be a Point value type of the group CanBeDomainUnit.
-3. The *result_domain* argument must be a [[unit]] of with a Point value type of the group CanBeDomainUnit and match with the result of the matrix product calculation in terms of number or rows/columns.
+3. The *result_domain* argument must be a [[unit]] with a Point value type of the group CanBeDomainUnit and match with the result of the matrix product calculation in terms of number of rows/columns.
 
 ## since version
 

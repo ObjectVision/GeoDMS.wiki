@@ -6,7 +6,7 @@
 
 ## description
 
-The strrpos(*source*, *key*) function results in the **character offset (position) of the first occurence of** the *key* [[argument]] value in the *source* [[argument]], **starting from the end of the string value**.
+The strrpos(*source*, *key*) function results in the **character offset (position) of the first occurrence of** the *key* [[argument]] value in the *source* [[argument]], **starting from the end of the string value**.
 
 If no *key* value occurs as a substring in the *source* [[argument]], the resulting value is [[null]].
 
@@ -22,8 +22,8 @@ The [[domain unit]] of both arguments must match or be [[void]] ([literals](http
 attribute<uint32> strrposA (ADomain) := strrpos(A, 't');
 ```
 
-| A                  | **strposA** |
-|--------------------|------------:|
+| A                  | **strrposA** |
+|--------------------|-------------:|
 | 'Test'             | **0**       |
 | '88hallo99'        | **null**    |
 | '+)'               | **null**    |

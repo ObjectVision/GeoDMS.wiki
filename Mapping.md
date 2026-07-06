@@ -25,7 +25,7 @@ mapping(*SrcUnit*, *DstUnit*) is equivalent with [[convert]]([[id]] (*SrcUnit*),
 ```
 unit<uint32> RegionSrc: nrofrows = 5;
 unit<uint32> RegionDst: nrofrows = 5;
-attribute<Region> RegionDst_rel (RegionSrc) := mapping(RegionSrc, RegionDst);
+attribute<RegionDst> RegionDst_rel (RegionSrc) := mapping(RegionSrc, RegionDst);
 ```
 
 | **RegionDst_rel** |

@@ -10,15 +10,15 @@ geos_buffer_multi_polygon(*polygon_data_item*, *buffer_distance*, *nrPointsInCir
 
 The *buffer_distance* is a [Float64](Float64) value that specifies the buffer distance in the units of the [coordinate system](Coordinate-system). A positive value expands the polygon outward; a negative value contracts it inward.
 
-The *nrPointsInQuadrantofCircle* is a [UInt8](UInt8) value that specifies the number of points used to approximate rounded corners. A higher value results in a smoother buffer but increases computation time. The minimum value is 3.
+The *nrPointsInCircle* is a [UInt8](UInt8) value that specifies the number of points used to approximate rounded corners. A higher value results in a smoother buffer but increases computation time. The minimum value is 3.
 
-The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](geos).
+The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
 ## applies to
 
 * [attribute](Attribute) *polygon_data_item* with a polygon [value type](Value-type)
 * [parameter](Parameter) *buffer_distance* with a [Float64](Float64) value type
-* [parameter](Parameter) *nrPointsInQuadrantofCircle* with a [UInt8](UInt8) value type
+* [parameter](Parameter) *nrPointsInCircle* with a [UInt8](UInt8) value type
 
 ## conditions
 

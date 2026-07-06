@@ -12,7 +12,7 @@ combine_data(*combined_domain*, *a_rel*, *b_rel*) results in an [[attribute]] wi
 
 The first argument *combined_domain* is usually made with a [[combine]] function.
 
-The combine_data function results in an attribute with an index to *combined_domain* for each element of the domain of *a_rel* and *b_rel* by as [[values unit]] the first [[argument]] of the function (*domainunit*) and as [[domain unit]] the domain unit of data items: *a*, *b*, .. *n*.
+The combine_data function results in an attribute with an index to *combined_domain* for each element of the domain of *a_rel* and *b_rel*, with as [[values unit]] the first [[argument]] of the function (*combined_domain*) and as [[domain unit]] the domain unit of the data items *a_rel* and *b_rel*.
 
 ## applies to
 
@@ -34,13 +34,15 @@ O(n) where n = number of elements in the domain of *a_rel* and *b_rel*. Single p
 
 ## combining multiple indices
 
-combine_data can only be used to combine two indices
+combine_data can only be used to combine two indices.
 
-When 3 (or more ) indices need to be combined, chain them:
+When 3 (or more) indices need to be combined, chain them:
 
-- unit<uint32>   BC               := combine_unit(B,  C);
-- unit<uint32>   ABC              := combine_unit(A, BC);
-- attribute<ABC> ABC_rel (domain) := combine_data(ABC, domain/A_rel, combine_data(BC, domain/B_rel, domain/C_rel));
+```
+unit<uint32>   BC               := combine_unit(B,  C);
+unit<uint32>   ABC              := combine_unit(A, BC);
+attribute<ABC> ABC_rel (domain) := combine_data(ABC, domain/A_rel, combine_data(BC, domain/B_rel, domain/C_rel));
+```
 
 ## example
 

@@ -10,7 +10,7 @@ It contains [[attributes|attribute]] for each *[[PartioningAttribute]]* that def
 
 ## description
 
-The overlay function is used to derive a *AtomicRegions* [[unit]] with the set of relevant [[subitems|subitem]] for the discrete_alloc function, see the example.
+The overlay function is used to derive an *AtomicRegions* [[unit]] with the set of relevant [[subitems|subitem]] for the discrete_alloc function, see the example.
 
 ## applies to
 
@@ -18,9 +18,9 @@ unit AtomicRegions with [[value types|value type]]:
 -   [[uint8]] or
 -   [[uint16]]
 
-## applies to
+## conditions
 
-The names of the regions ([[subitems|subitem]] of the third argument of the [[overlay]] function need to match with the values of the [[PartioningName]] argument.
+The names of the regions ([[subitems|subitem]] of the third argument of the [[overlay]] function) need to match with the values of the [[PartioningName]] argument.
 
 ## example
 ````

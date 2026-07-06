@@ -34,10 +34,10 @@ If there are no values to be aggregated for a group, the resulting value will be
 ## example
 ```
 parameter<uint32> maxNrInh := max(City/NrInhabitants); result = 550
-parameter<uint32> maxCity  := max(City/CityName)     ; result = ‘Utrecht’
+parameter<string> maxCity  := max(City/CityName)     ; result = 'Utrecht'
 
 attribute<uint32> maxNrInhRegion    (Region) := max(City/NrInhabitants, City/Region_rel);
-attribute<uint32> maxCityNameRegion (Region) := max(City/CityName, City/Region_rel);
+attribute<string> maxCityNameRegion (Region) := max(City/CityName, City/Region_rel);
 ```
 
 | City/NrInhabitants | City/CityName | City/Region_rel |

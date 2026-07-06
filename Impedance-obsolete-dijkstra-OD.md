@@ -4,7 +4,7 @@
 >
 > **Use instead**: 
 > - [[impedance_matrix]] (replacement for `dijkstra_m`)
-> - [[impedance_matrix_od64]] (replacement for `dijkstra_m64`)
+> - [[impedance_matrix_od64|impedance_matrix]] (replacement for `dijkstra_m64`)
 
 ## syntax
 
@@ -14,7 +14,7 @@
 
 ## definition
 
-The dijkstra_od functions apply the [dijkstra algorithm](https://en.wikipedia.org/wiki/Dijkstra's_algorithm) to calculate the shortest network impedance from a set of origin points to a set of destination points.**The result is an O(rigin) D(estination) matrix,** in Dutch: Herkomst/Bestemmingsmatrix.
+The dijkstra_od functions apply the [dijkstra algorithm](https://en.wikipedia.org/wiki/Dijkstra's_algorithm) to calculate the shortest network impedance from a set of origin points to a set of destination points. **The result is an O(rigin) D(estination) matrix,** in Dutch: Herkomst/Bestemmingsmatrix.
 
 - dijkstra_od(*link_impedance,link_node1_rel, lin_node2_rel,originloc_node_rel, originloc_impedance, originloc_origin_rel,destloc_node, destloc_impedance, destloc_dest_rel*)
 
@@ -24,7 +24,8 @@ or
 
 with:
 
-- *link_impedance*: a [[data item]] with the [[impedance]] of the links of a linkset; *link_node1_rel*: a [[relation]] to the first node of a link set;
+- *link_impedance*: a [[data item]] with the [[impedance]] of the links of a linkset;
+- *link_node1_rel*: a [[relation]] to the first node of a link set;
 - *link_node2_rel*: a relation to the last node of a link set;
 
 - *originloc_node_rel*: a relation to the origin nodes;
@@ -44,7 +45,7 @@ To apply any dijkstra function, first configure a nodeset (based on the origin a
 These variants of the dijkstra function result in a new [[domain unit]] with a [[subitem]] called impedance. This subitem indicates the impedance from each origin point towards each destination point. The [[values unit]] is the values unit of the three impedance
 [[arguments|argument]]. The [[cardinality]] of the new domain unit is the product of the cardinality of the origin and destination domain units.
 
-The relations the to origin(originn_nr) and destination(destination_nr) domain units can be configured with the [[expressions|expression]] presented in the example.
+The relations to the origin (origin_nr) and destination (destination_nr) domain units can be configured with the [[expressions|expression]] presented in the example.
 
 ## applies to
 
@@ -68,8 +69,7 @@ unit<uint32> od := dijkstra_od(dist, F1, F2
 // replace this obsolete syntax to
 
 unit<uint32> odd := dijkstra_m(
-      'bidirectional;startPoint(Node_rel);endPoint(Node_rel);od:impedance
-      ,OrgZone_rel,DstZone_rel
+      'bidirectional;startPoint(Node_rel);endPoint(Node_rel);od:impedance,OrgZone_rel,DstZone_rel'
      , dist
      , F1
      , F2
@@ -77,8 +77,8 @@ unit<uint32> odd := dijkstra_m(
      , network/nr_DestNode
    )
 {
-   attribute<ODomain> originn_nr      :=     id(OD) / #DDomain;
-   attribute<DDomain> destination_rel := mod(id(OD) , #DDomain);
+   attribute<ODomain> origin_nr      :=     id(OD) / #DDomain;
+   attribute<DDomain> destination_nr := mod(id(OD) , #DDomain);
 }
 ```
 

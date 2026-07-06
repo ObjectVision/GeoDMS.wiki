@@ -42,4 +42,4 @@ or
 - Use **breakpoints** to pause execution at specific lines of code.
 - Use the **Watch** and **Locals** windows to inspect variable values.
 - Use **Debug** > **Windows** > **Call Stack** to view the current execution stack.
-- For performance issues, consider using the [[Profiler Agent|profiler_agent]] or Visual Studio's built-in profiling tools.
+- For performance issues, consider using Visual Studio's built-in profiling tools.

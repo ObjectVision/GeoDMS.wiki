@@ -6,7 +6,7 @@ The [(Geo)Tiff](https://en.wikipedia.org/wiki/GeoTIFF) format is our advised for
 
 ## Read
 The GeoDMS supports two ways of reading (Geo)Tiff files:
-- gdal.grid: for most (Geo)Tiff files, we advice to use gdal.grid (see next subparagraph), except for:
+- gdal.grid: for most (Geo)Tiff files, we advise to use gdal.grid (see next subparagraph), except for:
     - uint2, uint4 and boolean data.
     - palette based (Geo)Tiff files
 - tiff StorageManager
@@ -35,7 +35,7 @@ The [[geographic grid domain]] AHNTile is implicitly defined by the projection i
 
 The _GridData_ [[attribute]] has this AHNTile as [[domain unit]] and is read for the whole grid.
 
-The _ReadData_ attribute reads a subset of the data for another domain unit, in the example subdomain. This geographic domain unit needs to be configured and can be used to read for example the AHN data for a building or the land use for a country from a European land use file. If only a (small) selection of a GeoTiff file is needed, using such a _ReadData_ attribute as it is much faster than reading the GridData and making the selection afterwards.
+The _ReadData_ attribute reads a subset of the data for another domain unit, in the example subdomain. This geographic domain unit needs to be configured and can be used to read for example the AHN data for a building or the land use for a country from a European land use file. If only a (small) selection of a GeoTiff file is needed, using such a _ReadData_ attribute is much faster than reading the GridData and making the selection afterwards.
 
 Data read from a GeoTiff is automatically [[tiled|tile]] in the GeoDMS. Since GeoDMS 20.1.0, a grid-domain that is left unbound and read from the file adopts the file's *native* block/strip tiling, so even striped GeoTiffs (such as AHN, stored as `10000x1` strips) are read efficiently without retiling — see [[GeoDMS Default Tiling]].
 
@@ -64,11 +64,11 @@ unit<spoint> AHNTile
 
 The configuration is quite similar to the [[gdal.grid]] variant, only the StorageType does not have to be configured. 
 
-As [[GDAL]] does not support [[Sub Byte Element]] GeoTiff files, we advice to use the Tiff StorageManager to read boolean, uint2 and uint4 data. 
+As [[GDAL]] does not support [[Sub Byte Element]] GeoTiff files, we advise to use the Tiff StorageManager to read boolean, uint2 and uint4 data. 
 
 ### TrueColor
 
-Both the gdal.vect and the tiff StorageManager can read TrueColor (Geo)Tiff files.
+Both the gdal.grid and the tiff StorageManager can read TrueColor (Geo)Tiff files.
 
 The essence of a TrueColor Tiff is that the GridData contains a color value (rgb code) for each grid cell. The GeoDMS supports TrueColor Bitmap/GeoTiff images with 24 bits per pixel (1 byte for red, green and blue values). The [[value type]] for the grid data values in the GeoDMS needs to be: uint32.
 
@@ -87,7 +87,7 @@ The property DialogType = "BrushColor" is configured to inform the GeoDMS the gr
 
 ### palette based
 
-In this variant the GridData [[attribute]] contain index numbers for each grid cell. These index numbers are related to colors in a palette. The palette is also stored in the GeoTiff file. Based on the number of entries in the palette (related to the number of different colors in the file), the griddata of a palette based GeoTiff is usually configured with value type uint4 (for 16 colors) or uint8 (for a maximum of 255 colors).
+In this variant the GridData [[attribute]] contains index numbers for each grid cell. These index numbers are related to colors in a palette. The palette is also stored in the GeoTiff file. Based on the number of entries in the palette (related to the number of different colors in the file), the griddata of a palette based GeoTiff is usually configured with value type uint4 (for 16 colors) or uint8 (for a maximum of 255 colors).
 
 Palette based can at the moment only be read with the tiff StorageManager.
 
@@ -115,7 +115,7 @@ Other palettes (not directly read from the Tiff file) can also be used, e.g. def
 
 ### SqlString
 
-the SqlString [[property]] is in use for (Geo)Tiff files for 2 purposes:
+The SqlString [[property]] is in use for (Geo)Tiff files for 2 purposes:
 
 1) Aggregations
 If a SqlString = "number" is configured, a relation is made (if possible) between the grid data domain and the result domain based on the configured projection. This relation is used to count the number of occurrences of the configured class number in the original Tiff file for the new desired grid cell.
@@ -124,7 +124,7 @@ If a SqlString = "number" is configured, a relation is made (if possible) betwee
 The following example shows how to read multiple bands (only with gdal.grid)
 ``` 
 unit<uint32> grid_uint8_nth_band
-:  StorageName     = "%SourceDataDir%/intput/tiff_uint32.tif"
+:  StorageName     = "%SourceDataDir%/input/tiff_uint32.tif"
 ,  StorageType     = "gdal.grid"
 ,  DialogData      = "units/point_rd"
 ,  StorageReadOnly = "True"
@@ -139,14 +139,14 @@ unit<uint32> grid_uint8_nth_band
 ## Write
 
 The GeoDMS supports two ways of writing (Geo)Tiff files:
-- gdalwrite.grid: for most (Geo)Tiff files, we advice to use gdalwrite.grid (see next subparagraph), except for:
+- gdalwrite.grid: for most (Geo)Tiff files, we advise to use gdalwrite.grid (see next subparagraph), except for:
     - uint2, uint4 and boolean data.
     - palette based (Geo)Tiff files
 - tiff StorageManager
 
 ### gdalwrite.grid
 
-**!!! We noticed some issues with writing GeoTiff files with gdalwrite.grid. We advices to use the tiff StorageManager instead of gdalwrite.grid at the moment.**
+**!!! We noticed some issues with writing GeoTiff files with gdalwrite.grid. We advise to use the tiff StorageManager instead of gdalwrite.grid at the moment.**
 
 The following example shows how to write a (Geo)Tiff file with [[gdalwrite.grid]].
 
@@ -162,13 +162,13 @@ unit<spoint> Export_AHNTile := AHNTile
 
 #### options
 
-[[GDAL options]] can be configured for writing (Geo)Tiff files with gdal.grid.
+[[GDAL options]] can be configured for writing (Geo)Tiff files with gdalwrite.grid.
 
 See: <https://gdal.org/drivers/raster/gtiff.html#creation-options> for a full list of all creation options.
 
 ### tiff StorageManager
 
-The following example shows how to write a (Geo)Tiff file with the tiff.
+The following example shows how to write a (Geo)Tiff file with the tiff StorageManager.
 
 #### example 
 ```
@@ -181,11 +181,11 @@ unit<spoint> AHNTile
 
 In the same way as with reading, the configuration for writing GeoTiff files is quite similar to the [[gdalwrite.grid]] variant, only the StorageType does not have to be configured.
 
-As [[GDAL]] does not support [[Sub Byte Element]] GeoTiff files, we advice to use the Tiff StorageManager to write boolean, uint2 and uint4 data. 
+As [[GDAL]] does not support [[Sub Byte Element]] GeoTiff files, we advise to use the Tiff StorageManager to write boolean, uint2 and uint4 data. 
 
 ### palette based
 
-In this variant the GridData [[attribute]] contain index numbers for each grid cell. These index numbers are related to colors in a palette. The palette is also stored in the GeoTiff file. Based on the number of entries in the palette (related to the number of different colors in the file), the griddata of a palette based GeoTiff is usually configured with value type uint4 (for 16 colors) or uint8 (for a maximum of 255 colors).
+In this variant the GridData [[attribute]] contains index numbers for each grid cell. These index numbers are related to colors in a palette. The palette is also stored in the GeoTiff file. Based on the number of entries in the palette (related to the number of different colors in the file), the griddata of a palette based GeoTiff is usually configured with value type uint4 (for 16 colors) or uint8 (for a maximum of 255 colors).
 
 Palette based can at the moment only be written with the tiff StorageManager.
 

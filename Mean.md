@@ -8,7 +8,7 @@
 ## definition
 
 - mean(*a*) results in a [[parameter|parameter]] with the **average** of the non [[null]] values of [[attribute]] *a*.
-- mean(*a*, relation) results in a an [[attribute]] with the **average** of the non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the *relation*.
+- mean(*a*, *relation*) results in an [[attribute]] with the **average** of the non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the *relation*.
 
 ## applies to
 

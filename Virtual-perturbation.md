@@ -1,7 +1,7 @@
 # virtual perturbations of suitability maps
 
 In order to make exact allocation possible, equal suitabilities are
-virtually perturbated. It should never be the case that for any two
+virtually perturbed. It should never be the case that for any two
 cells i,l and types j,k, the distance from points S_i and S_l to the
 facet (j,k) is equal
 
@@ -12,22 +12,22 @@ or formally:
 ` (S_ij - S_ik) + (C_j  - C_k) <> (S_lj - S_lk) + ( C_j - C_k) unless i==l OR j==k which is equivalent to`
 ` (S_ij - S_ik)                <> (S_lj - S_lk) unless i==l OR j==k.`
 
-This is achieved by applying symbolic pertubations to the cost values
-and require some administration which points are compared.
+This is achieved by applying symbolic perturbations to the cost values
+and requires some administration of which points are compared.
 
 S_ij(epsilon) := S_ij + epsilon\*i\*j
 
 Thus S_ij(epsilon) \<\> S_kl(epsilon) for i\<\>k XOR j\<\>l since S_ij
-== S+kl implies S_ij(epsilon) - S_kl(epsilon) == epsilon\*(ij - kl)
+== S_kl implies S_ij(epsilon) - S_kl(epsilon) == epsilon\*(ij - kl)
 
 and (S_ij(epsilon) - S_ik(epsilon)) - (S_lj(epsilon) - S_lk(epsilon))
 
-## epsilon \* \[(ij - ik) - (lj - lk)\]
+== epsilon \* \[(ij - ik) - (lj - lk)\]
 
-epsilon \* \[(i-l)(j-k)\], which fullfills requirement (R1).
+== epsilon \* \[(i-l)(j-k)\], which fulfills requirement (R1).
 
 The sufficiency of (R1) and thus the fact that degeneracies such as S_ij
-== S_lk for i\<\>l AND j\<\>k doesn't matter follow from close analysis
+== S_lk for i\<\>l AND j\<\>k don't matter follow from close analysis
 of the used operators:
 
 -   We take and count maxima per cell i of (S_ij + C_j) over j.
