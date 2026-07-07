@@ -3,13 +3,13 @@
 There are four impedance functions:
 
 - **[[impedance_table(...)]]**: when all given startPoints have to be considered as a **single** origin zone, resulting in:
-    - an `attribute` DstZone->Impedance with the lowest route Impedance per destination zone.
+    - an `attribute` DstZone->Impedance with the lowest route Impedance per destination zone (when no endPoints are specified: per Node).
     - optional attributes as sub-items depending on the used options.
-    - so the result is a table with for each origin the impedance to the nearest destination.
+    - so the result is a table with, for each destination zone, the impedance of the shortest route from the nearest startPoint. In a bidirectional network this can be used to calculate the impedance from each location to the nearest destination by configuring the destinations as startPoints, see [[Impedance example origin to nearest destination]].
 - **[[impedance_matrix]]** when startPoints can relate to **multiple** origin zones, resulting in
     - a `unit<uint32>` reflecting the set of all or all found od-pairs
     - optional attributes as sub-items depending on the used options.
-- **impedance_matrix_od64(...)**, similar to **impedance_matrix(...)**, but resulting in a `unit<uint64>` in order to accommodate more than $2^{32} − 2$ od-pairs.
+- **[[impedance_matrix_od64(...)|impedance_matrix_od64]]**, similar to **impedance_matrix(...)**, but resulting in a `unit<uint64>` in order to accommodate more than $2^{32} − 2$ od-pairs.
 - [[griddist]] using an implied network between neighbouring raster cell centers to do something similar to **impedance_table(...)** with less effort.
 
 All these operations require at least the following four arguments:
@@ -29,7 +29,7 @@ The following functions are **deprecated** in GeoDMS 19.x and **obsolete** in Ge
 |-------------------|-------------|
 | `dijkstra_s(...)` | [[impedance_table|impedance_table(...)]] |
 | `dijkstra_m(...)` | [[impedance_matrix]] |
-| `dijkstra_m64(...)` | `impedance_matrix_od64(...)` |
+| `dijkstra_m64(...)` | [[impedance_matrix_od64(...)|impedance_matrix_od64]] |
 
 ## see also
 

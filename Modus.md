@@ -85,3 +85,4 @@ The attributes SeqA, SeqB, SeqC and SeqD all contain multiple most occurring non
 ## see also
 
 - [[modus_weighted]]
+- [[modus_count]]

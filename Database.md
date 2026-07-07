@@ -5,7 +5,7 @@ The [[SqlString]] property can be used to select the relevant data in a relevant
 In GeoDMS projects data is read from the following databases:
 
 -   [[Geopackage]]
--   PostGis
+-   [[PostGis]]
 -   [[FileGeoDatabase]]
 
 ## issues with databases in GeoDMS applications

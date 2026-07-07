@@ -19,7 +19,7 @@ The optional **startPoint(Node_rel,impedance,OrgZone_rel,OrgZone_loc):max_imp** 
 
 <details><summary>options:</summary>
 
-- the **Node_rel**, optional for **impedance_matrix_od**, indicates the presence of an additional argument: startPoint → Node, a Node attribute of startPoint in order to select a subset of nodes as startPoints. Required for the **impedance_table** function. Default: when omitted with the **impedance_matrix** function, all Nodes are considered as startPoints and **startPoint** := **Node**.
+- the **Node_rel**, optional for **impedance_matrix** and **impedance_matrix_od64**, indicates the presence of an additional argument: startPoint → Node, a Node attribute of startPoint in order to select a subset of nodes as startPoints. Required for the **impedance_table** function. Default: when omitted with the **impedance_matrix** function, all Nodes are considered as startPoints and **startPoint** := **Node**.
 
 - the optional **impedance** indicates the presence of an additional argument: startPoint → Impedance, as departure impedance attribute of startPoint, useful mainly when origin zones contain multiple startPoints with specific departure impedances. Default value when omitted: zero.
 
@@ -31,7 +31,7 @@ The optional **startPoint(Node_rel,impedance,OrgZone_rel,OrgZone_loc):max_imp** 
 
 - when no additional arguments are indicated, this section should be omitted; **startPoint()** is a non-allowed syntax.
 
-- when no startPoints are specified (not allowed with **impedance_matrix_s**), all Nodes are considered as separate origin zones. 
+- when no startPoints are specified (not allowed with **impedance_table**), all Nodes are considered as separate origin zones. 
 
 </details>
 
@@ -164,7 +164,7 @@ Calculated products (at least one should be specified):
 <details><summary>options:</summary>
 
 - The optional **node:TraceBack** (only available for **impedance_table**) produces a subitem TraceBack : Node → Link, a Link attribute of Node, indicating for each node which Link of the grown tree(s) traces back to the origin of startPoint Node(s).
-For the **impedance_matrix_od** function, producing this info is complicated by the fact that a traceback would be available for each origin.
+For the **impedance_matrix** and **impedance_matrix_od64** functions, producing this info is complicated by the fact that a traceback would be available for each origin.
 
 </details>
 

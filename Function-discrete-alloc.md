@@ -140,7 +140,7 @@ Given that in a Win32 process, approximately 1.5 GiB is available as heap addres
 
 #### memory usage of the ordered heaps
 
-For each claim j that has an overlapping region with claim $k$, there is a facet with an ordered heap that registers reallocation options from $j$ to $k$. The number of facets is bounded by $K$ and the number of atomic regions to ...
+For each claim j that has an overlapping region with claim $k$, there is a facet with an ordered heap that registers reallocation options from $j$ to $k$. There is one facet for each ordered pair of claims for different land use types that relate to overlapping land units, so the number of facets is bounded by $K*(K-1)$ times the number of atomic regions.
 
 The number of reallocation alternatives that are stored in these heaps is bounded by $(K-1)*N$, except that for performance reasons, the execution of a reallocation from $j$ to $k$ does not directly remove the other alternatives that became obsolete from the different facets of $j$.
 
@@ -159,3 +159,9 @@ The discrete_alloc function supports the domain of the suitability maps and atom
 An unfortunate permutation of the domain can result in choices in the first tile(s) that are not optimal or even result in an [[Infeasible Solution]] when taking the alternatives of later tiles into account.
 
 ## see also
+
+- concept overview: [[Discrete Allocation|Discrete-Allocation]]
+- overview of [[Allocation functions|Allocation-functions]]
+- configuration example: [[Discrete Allocation Example|Discrete-Allocation-Example]]
+- [[AtomicRegions]]
+- [[FeasibilityTest]]

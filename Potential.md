@@ -15,7 +15,7 @@ The resulting [[value type]] is float32 or float64, based on the value type of t
 Because the potential function uses a [Fast Fourier Transformation](https://nl.wikipedia.org/wiki/Fast_Fourier_transform) (further denoted as FFT),
 [[calculating results is fast|expression]] even with large kernels. 
 
-FFT can result in small oscillations. A smoothing step is applied to the result to set near-zero values to zero unless a raw-variant is selected.
+FFT can result in small oscillations. A smoothing step is applied to the result to set near-zero values to zero unless a [[raw variant|Potential-variants]] is selected.
 
 In other GIS software, this operation is also known as the [focal statistics](http://webhelp.esri.com/arcgisdesktop/9.3/index.cfm?TopicName=Focal%20Statistics), statistic type: SUM
 
@@ -65,8 +65,5 @@ attribute<float32> potgrid (GridDomain) := potential(float32(sourcegrid), pot3Ra
 *GridDomain, nr of rows = 5, nr of cols = 5*
 
 ## see also
-- potentialIpps64: 32 bits internally converted to 64 bits, to give a more precise result, both for float32 and float64.
-- potentialRaw64: same as potentialIpps64, but without smoothing. Both for float32 and float64.
-- potentialSlow: implemented with 4 nested loops, without FFT. Only for float32.
-- potentialPacked: an implementation that skips the padding prior to calling IPPS (for experimental purposes only). Only for float32.
-- potentialRawPacked: same as potentialPacked, but without smoothing. Only for float32.
+- [[Potential variants|Potential-variants]]: potentialIpps64, potentialRaw64, potentialSlow, potentialPacked and potentialRawPacked
+- [[proximity]]

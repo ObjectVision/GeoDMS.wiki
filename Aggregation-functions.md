@@ -9,7 +9,7 @@ Aggregation [[functions|operators and functions]] are used to aggregate [[data i
 - [[last]]
 - [[modus]]
 - [[modus_weighted]]
-- modus_count
+- [[modus_count]]
 - [[unique_count]]
 - [[entropy]]
 - [[average_entropy]]

@@ -4,7 +4,7 @@ There are many polygon operators available in the GeoDMS. You might have seen so
 - [[union_polygon|union_polygon (dissolve)]]
 - [[partitioned_union_polygon|Partitioned_union_polygon (dissolve by attribute)]]
 - [[split_polygon]]
-- split_union_polygon
+- [[split_union_polygon]]
 - [[split_partitioned_union_polygon]]
 
 These can then be combined with the following suffixes, twice!

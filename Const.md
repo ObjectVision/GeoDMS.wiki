@@ -20,7 +20,7 @@ The *values unit* can be configured with the *value* argument or explicitly as t
 ## applies to
 
 - [literal](https://en.wikipedia.org/wiki/Literal) *value* with Numeric, Point, uint2, uint4, bool or string [[value type]]
-- [[unit]] domain unit with value type of group CanBeDomainUnit
+- [[unit]] domain unit with value type of group [[CanBeDomainUnit]]
 - unit [[values unit]] with Numeric, Point, uint2, uint4, bool or string value type
 
 ## conditions

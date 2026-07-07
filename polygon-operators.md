@@ -18,13 +18,13 @@ Back to [[Geometric functions]]
 - [[add (union)]] - *element-wise union of two polygon arrays, where both domains match or one is void*
 - [[box_connectivity]] - *find connected polygons based on bounding box overlap (faster, but less precise than [[polygon_connectivity]])*
 
-#### Operators based on the [geos](https://libgeos.org/) library (recommended: faster, reliable, supports float64/dpoint coordinates):
+#### Operators based on the [[geos|Geos]] library (recommended: faster, reliable, supports float64/dpoint coordinates):
 
 - [[geos_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
 - [[geos_difference]] - *element-wise difference of two polygon arrays (A minus B); also invoked by the `-` operator for fpoint/dpoint coordinates*
 - [[geos_intersect]] - *element-wise intersection of two polygon arrays; also invoked by the `*` and `&` operators for fpoint/dpoint coordinates*
 - [[geos_overlay_polygon]] - *spatial overlay between two polygon datasets, producing all intersecting pairs with their intersection geometry*
-- [[geos_polygon]] - *clean and validate polygon geometry using GEOS*
+- [[geos_polygon]] - *clean and validate polygon geometry using [[GEOS|Geos]]*
 - [[geos_polygon_connectivity]] - *find all pairs of adjacent or overlapping polygons*
 - [[geos_simplify_multi_polygon]] - *simplify the geometry of a multi polygon*
 - [[geos_split_polygon]] - *split multi-polygons into individual single-polygon parts, each as a separate domain entry*
@@ -56,7 +56,7 @@ To be developed operators:
 
 *Several boost polygon functions can be combined in a single operator; for the full list of those combinations, see [[here|Boost polygon functions]].*
 
-#### Operators based on the [[boost geometry]] library (float64/dpoint coordinates; largely superseded by `geos_` variants):
+#### Operators based on the [[boost geometry]] library (float64/dpoint coordinates; largely superseded by their [[geos|Geos]] equivalents):
 - [[bg_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
 - [[bg_buffer_single_polygon]] - *creates a buffer polygon for each single polygon; see [[bg_buffer_multi_polygon]]*
 - [[bg_difference]] - *element-wise difference of two polygon arrays*
