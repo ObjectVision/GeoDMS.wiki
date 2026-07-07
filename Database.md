@@ -1,11 +1,10 @@
-Spatial [[vector data]] and non spatial data can be read from different databases with the ODBC and [[gdal.vect]] [[StorageManager]].
+Spatial [[vector data]] and non spatial data can be read from different databases with the [[gdal.vect]] [[StorageManager]].
 
 The [[SqlString]] property can be used to select the relevant data in a relevant sequence from one or multiple tables/views/queries.
 
 In GeoDMS projects data is read from the following databases:
 
 -   [[Geopackage]]
--   [[MsAccess]] / [[MsExcel]] ([[ODBC]])
 -   PostGis
 -   [[FileGeoDatabase]]
 
