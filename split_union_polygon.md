@@ -6,7 +6,7 @@
 
 ## description
 
-split_union_polygon(*polygon_data_item*) results in a new uint32 [[domain unit]] with **single polygons** for the union of all (multi)[[polygon|polygons]] in the *polygon_data_item* [[argument]].
+split_union_polygon(*polygon_data_item*) results in a new uint32 [[domain unit]] with **single polygons** for the union of all (multi)[[polygons|Polygon]] in the *polygon_data_item* [[argument]].
 
 The function is a combination of [[union_polygon (dissolve)]] and [[split_polygon]]: it first dissolves all polygons of the *polygon_data_item* into one geometry, in which the lines between adjacent polygons are removed, and then splits this geometry into individual single polygons.
 

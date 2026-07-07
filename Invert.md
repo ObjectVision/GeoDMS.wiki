@@ -38,10 +38,10 @@ attribute<Region> invertRegion_rel (Region) := invert(City/Region_rel);
 
 | **InvertRegion_rel** |
 |---------------------:|
-| **1**                |
-| **4**                |
+| **0**                |
 | **3**                |
-| **7**                |
+| **2**                |
+| **6**                |
 | **null**             |
 
 *domain Region, nr of rows = 5*

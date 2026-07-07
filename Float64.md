@@ -49,7 +49,7 @@ data item or unit with Numeric, uint2, uint4, bool or string value type
 | 0          | 'Hello'     | **0**       | **null**     |
 | 1          | 'Test'      | **1**       | **null**     |
 | 1000000    | null        | **1000000** | **null**     |
-| -2.5       | 'Two words' | **-2**      | **null**     |
-| 99.9       | '88a'       | **99**      | **88**       |
+| -2.5       | 'Two words' | **-2.5**    | **null**     |
+| 99.9       | '88a'       | **99.9**    | **88**       |
 
 *ADomain, nr of rows = 5*

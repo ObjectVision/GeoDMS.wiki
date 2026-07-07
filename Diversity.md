@@ -10,7 +10,9 @@ diversity(*grid_data_item*, *radius*, *square_or_circle*) results in a new [[att
 
 The [[argument]] *radius* defines the neighbourhood size, in number of cells.
 
-The argument *square_or_circle* indicates if a square (value 0) or a circle (value 1) is used to define the shape of the neighbourhood.
+The argument *square_or_circle* indicates if a square (value 0) or a circle (value 1) is used to define the shape of the neighbourhood. A square neighbourhood contains all cells with row and column offsets of at most *radius*, a circle neighbourhood contains all cells at a Euclidean distance of at most *radius* from the cell.
+
+The neighbourhood of a cell includes the cell itself. [[null]] values and cells outside the grid are not counted.
 
 The resulting item has the same [[domain unit]] as the *grid_data_item* and a uint8 or uint32 [[value type]] (based on the value type of the *grid_data_item*).
 
@@ -44,12 +46,12 @@ attribute<uint32> divgrid (GridDomain) := diversity(sourcegrid, 2w, 1w);
 
 **divgrid**
 
-|          |       |       |       |       |
-|---------:|------:|------:|------:|------:|
-| **null** | **0** | **0** | **0** | **1** |
-| **0**    | **0** | **2** | **1** | **1** |
-| **0**    | **2** | **3** | **3** | **3** |
-| **1**    | **1** | **1** | **3** | **0** |
-| **0**    | **1** | **0** | **1** | **3** |
+|       |       |       |       |       |
+|------:|------:|------:|------:|------:|
+| **1** | **2** | **4** | **4** | **3** |
+| **3** | **4** | **4** | **4** | **4** |
+| **4** | **4** | **4** | **4** | **3** |
+| **3** | **4** | **4** | **3** | **3** |
+| **2** | **3** | **3** | **3** | **3** |
 
 *GridDomain, nr of rows = 5, nr of cols = 5*
