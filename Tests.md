@@ -1,32 +1,16 @@
-The GeoDMS software is tested on multiple aspects (improving our test process is an ongoing process):
+The GeoDMS software is tested on multiple aspects before a version is released.
 
-## performance/expected results
+## test process
 
-Until October 2021 we tested our software on OVDB01, an Intel(R) Core(TM) i7-2600 CPU @ 3.40GHz machine with 4 cores and 16 GB RAM memory.
+Each release candidate is tested with an automated suite of regression and performance tests, implemented in the [GeoDMS-Test repository](https://github.com/ObjectVision/GeoDMS-Test). The suite ranges from small tests, such as operator tests (in tiled and untiled variants) and storage tests (verifying that results written to configured storages are stored and reread properly), to full runs of network and land use models on large datasets, under different multithreading settings.
 
-For our new projects we prefer to test on a machine with more cores and RAM memory.
+For each test item, the framework reports:
 
-Therefore since October 2021 we migrated our tests to OVSRV05, an AMD Ryzen 9 5900X CPU @ 3.70GHz machine with 24 cores and 64 GB RAM memory.
+- whether the new GeoDMS version produces the same results as earlier versions;
+- the duration and resource usage (cpu, memory, i/o) of the calculation, compared to earlier versions.
 
-**OVSRV05:**
+A setup can already be made available on the releases page before the test results are ready, but then as pre-release. After the test results are checked and published, the version may become the (latest) release.
 
-**Since 8.6.2 we make the test results available with the [release](https://github.com/ObjectVision/GeoDMS/releases)**
+## test results
 
--   [Versions 8.043 .. 8.036](http://www.geodms.nl/downloads/PerfomanceTests/OVSRV05/8_043___8_036_public.html)
--   [Versions 8.039 .. 8.036](http://www.geodms.nl/downloads/PerfomanceTests/OVSRV05/8_039___8_036_public.html)
--   [Versions 8.033 .. 7.412](http://www.geodms.nl/downloads/PerfomanceTests/OVSRV05/8_033___7_412_public.html)
--   [Versions 7.412 .. 7.410](http://www.geodms.nl/downloads/PerfomanceTests/OVSRV05/7_412___7_410_public.html)
--   [Versions 7.410 .. 7.314](http://www.geodms.nl/downloads/PerfomanceTests/OVSRV05/7_410___7_314_public.html)
-
-**OVDB01:**
-
--   [Versions 7.318 .. 7.202](http://www.geodms.nl/downloads/PerfomanceTests/7_318___7_202.html)
-
-<!-- -->
-
--   [Versions 7.229 ..
-    7.168](http://www.objectvision.nl/PerfomanceTests/7_229___7_168.html)
--   [Versions 7.198 ..
-    7.168](http://www.objectvision.nl/PerfomanceTests/7_198___7_168.html)
--   [Versions 7.175 ..
-    7.168](http://www.objectvision.nl/PerfomanceTests/7_175___7_168.html)
+Since GeoDMS 8.6.2, the test results are published with each [release](https://github.com/ObjectVision/GeoDMS/releases).

@@ -74,7 +74,7 @@ Denk daarbij aan vragen als:
 -   **bereikbaarheid voorzieningen**: Zijn
     dagelijkse voorzieningen als supermarkt en openbaar vervoer, maar
     ook zorg en welzijnsvoorzieningen op loopafstand bereikbaar?
--   **[[looproutes]]**: In hoeverre is de openbare
+-   **looproutes**: In hoeverre is de openbare
     ruimte voldoende toegankelijk om de voorzieningen ook te kunnen
     bereiken?
 
@@ -112,7 +112,18 @@ kijken/beter benutten* van
 
 De toepassingen in het sociaal domein maken we momenteel vooral
 beschikbaar via [open websites](https://en.wikipedia.org/wiki/Web_mapping) met vooral
-kaartbeelden, zie [[Webmapping]]. Zie bijvoorbeeld:
+kaartbeelden. Deze webmapping-producten ontwikkelen we niet zelf; we
+werken hiervoor samen met [Baasgeo](https://www.baasgeo.com),
+ontwikkelaar van MapGallery, een krachtige en intuïtieve
+WebGIS-oplossing die monitoring en prognoses met animaties ondersteunt.
+Op [demo.wzwkaart.nl](https://demo.wzwkaart.nl) staan voorbeelden van
+informatieproducten die met de GeoDMS zijn gemaakt en met MapGallery
+worden gepresenteerd; ook de
+[WoonZorgwijzer](https://www.woonzorgwijzer.nl) gebruikt MapGallery als
+viewer. Daarnaast ondersteunen we
+[Mapification](https://mapification.nl), waar GeoDMS-scripts worden
+gebruikt om de informatieproducten in hun viewers te genereren. Zie
+bijvoorbeeld:
 
 [**Wonen en Zorg op de kaart**](https://wonenenzorgopdekaart.nl)
 
@@ -142,3 +153,17 @@ van de bereikbaarheid van voorzieningen gepresenteerd.
 
 Meer toepassingen zijn te vinden via de
 [WoonZorgwijzer](https://www.woonzorgwijzer.info), sectie: toepassingen.
+
+Naast deze websites passen we ook netwerkanalyses toe, zoals de analyse
+van looproutes van bijvoorbeeld woningen naar scholen. Met een
+[[impedance functie|Impedance-general]] wordt voor iedere
+herkomstlocatie de reisweerstand (afstand, reistijd) naar de
+dichtstbijzijnde bestemmingslocatie berekend; door vervolgens per
+wegsegment te tellen in hoeveel van deze routes het segment voorkomt,
+ontstaat een beeld van de belangrijkste (loop)routes. Indien
+bijvoorbeeld uit de leerlingenadministratie van een gemeente bekend is
+naar welke scholen leerlingen feitelijk gaan, kunnen ook de looproutes
+naar de feitelijk gekozen scholen in beeld gebracht worden. Dergelijke
+analyses zijn onder meer van belang voor het prioriteren van
+verkeersveiligheidsmaatregelen en van maatregelen om de openbare ruimte
+beter toegankelijk te maken.

@@ -24,7 +24,7 @@ Only [dpoint](Dpoint) (double precision) coordinates are supported. For [fpoint]
 
 ## since version
 
-7.202
+
 
 ## example
 

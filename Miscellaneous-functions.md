@@ -11,9 +11,9 @@ Miscellaneous [[functions|Operators and functions]] are functions not categorise
 - [[rnd_permutation]] - *random permutation of the index numbers of the domain unit argument*
 - [[subitem]] - *reference to the subitem of a parent item*
 - [[GeoDMSVersion]] - *parameter with the GeoDMS version number, function has become obsolete*
-- [[GeoDmsMajorVersionNumber]] - *parameter with the GeoDMS major version number*
-- [[GeoDmsMinorVersionNumber]] - *parameter with the GeoDMS minor version number*
-- [[GeoDmsPatchNumber]] - *parameter with the GeoDMS patch number*
+- [[GeoDmsMajorVersionNumber|GeoDMSVersion]] - *parameter with the GeoDMS major version number*
+- [[GeoDmsMinorVersionNumber|GeoDMSVersion]] - *parameter with the GeoDMS minor version number*
+- [[GeoDmsPatchNumber|GeoDMSVersion]] - *parameter with the GeoDMS patch number*
 - [[GeoDmsBuildConfig]] - *parameter indicating if the running GeoDMS executable is a Release or Debug version*
 - [[GeoDmsPlatform]] - *parameter indicating if the running GeoDMS executable is a Win32 or X64 version*
 - [[PhaseContainer]] - *structure used to calculate a set of items in a configured sequence*

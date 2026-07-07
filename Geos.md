@@ -1,4 +1,4 @@
-[GEOS (Geometry Engine, Open Source)](https://libgeos.org/) is a C/C++ geometry library, developed as a port of the Java [JTS Topology Suite](https://locationtech.github.io/jts/). It implements the OGC Simple Features geometry model and is also used by, among others, QGIS, PostGIS and Shapely. In the GeoDMS, GEOS is used alongside the [[cgal]], [[boost geometry]] and [[boost polygon]] libraries for geometric functions (functions with the *geos_* prefix).
+[GEOS (Geometry Engine, Open Source)](https://libgeos.org/) is a C/C++ geometry library, developed as a port of the Java [JTS Topology Suite](https://locationtech.github.io/jts/). It implements the OGC Simple Features geometry model and is also used by, among others, QGIS, PostGIS and Shapely. In the GeoDMS, GEOS is used alongside the [[cgal]], [[boost geometry|boost-polygon]] and [[boost polygon]] libraries for geometric functions (functions with the *geos_* prefix).
 
 GEOS-based operators in the GeoDMS perform their calculations on double precision (float64) coordinates. Unlike the [[boost polygon]] operators, coordinates do not need to be cast to integer values first. For most polygon operations, the *geos_* operators are the recommended choice, as they combine good performance with reliable results.
 
@@ -41,7 +41,7 @@ Simplification:
 The GeoDMS offers geometric operations based on four libraries, recognizable by the prefix of the function name:
 
 - *geos_*: GEOS, double precision coordinates, recommended for most use cases
-- *bg_*: [[boost geometry]], floating point coordinates
+- *bg_*: [[boost geometry|boost-polygon]], floating point coordinates
 - *bp_*: [[boost polygon]], integer coordinates only
 - *cgal_*: [[cgal]], exact predicates and constructions, for cases where maximum numerical precision is required
 
@@ -56,5 +56,4 @@ Most *geos_* operators are available since GeoDMS version 14.0. The family has b
 - [[polygon operators]] - overview of all polygon operators
 - [GEOS](https://libgeos.org/) - the GEOS project website
 - [[cgal]] - CGAL library
-- [[boost geometry]] - Boost Geometry library
-- [[boost polygon]] - Boost Polygon library
+- [[boost polygon]] - Boost Polygon and Boost Geometry libraries

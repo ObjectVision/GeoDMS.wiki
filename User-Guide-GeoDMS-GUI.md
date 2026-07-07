@@ -22,3 +22,19 @@ The GeoDMS GUI is a Windows-based application. This user guide does not describe
 - [[GUI Options dialog]]
 - [[Local machine Options dialog]]
 - [[Config Options dialog]]
+
+## code analysis (clean-up support)
+
+Configurations, especially for continuing projects with multiple contributors, tend to expand to a level that the overview on the whole configuration gets lost. Configuration parts are added, but less attention is given to removing unused parts of the configuration/source data, partly because it is not always clear which items/data are still 'in use'.
+
+The GUI helps the user in finding out unused parts of the configuration/source data. From the [[TreeView]] pop-up menu or the main menu (Tools > Code analysis...) items can be set as:
+
+-   **source** (set source, Alt-K): to find out which other items are using this item.
+-   **target** (set target, Alt-B): to find out which other items are used to calculate this item. Additional targets can be added with add target (Alt-N); the selection is reset with clear target.
+
+The items involved are indicated in the TreeView. The aim of this tooling is not to be a fully automatic clean-up procedure, as:
+
+-   there is no objective manner to find out if configuration parts/data are not useful anymore.
+-   cleaning up configuration files automatically would also mean reformatting, which we think can better be done by the modeller.
+
+Furthermore, the Source Descr tab of the [[Detail pages]] can be used to find all data sources used for a certain result or container.

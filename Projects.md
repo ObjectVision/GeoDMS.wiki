@@ -43,7 +43,7 @@
  - **Planbureau voor de Leefomgeving (Netherlands Environmental Assessment Agency)**
    - ?-2024: [[Vesta|Vesta Model]] ([VESTA](https://www.pbl.nl/modellen/vesta))
    - ?-2024: [Hestia](https://www.pbl.nl/modellen/hestia)
-   - 2019-2021: [[MONDAINE]] ([external](https://energytransition.gitbook.io/esdl/projects/mondaine))
+   - 2019-2021: MONDAINE ([external](https://energytransition.gitbook.io/esdl/projects/mondaine)): coupled the Vesta model to the MONDAINE Suite via the ESDL exchange language; this project has ended.
 
 ### **Social Domain:**
  - **Together with [Stichting Infact](https://infact.eu) and [BaasGeo](https://baasgeom.com)**

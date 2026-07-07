@@ -44,7 +44,7 @@ The buffered result is the same as it was when arc or polygon geometry was passe
 
 ## since version
 
-7.202
+
 
 ## example
 
