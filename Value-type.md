@@ -15,7 +15,7 @@ parameter<meter>   ScaledWagonLength := WagonScale * RealWagonLength;
 
 ### Available value types
 
-<sup>Name</sup> | <sup>Description</sup> | <sup>Size</sup> | <sup>Min Value</sup> | <sup>Max Value</sup> | <sup>Missing Value</sup> | <sup>[[Can Be Domain Unit|CanBeDomainUnit]]</sup> | <sup>Numeric Group</sup> | <sup>Signed Group</sup> | <sup>Point Group</sup> | <sup>Suffix</sup>
+<sup>Name</sup> | <sup>Description</sup> | <sup>Size</sup> | <sup>Min Value</sup> | <sup>Max Value</sup> | <sup>Missing Value</sup> | <sup>[[Can Be Domain Unit\|CanBeDomainUnit]]</sup> | <sup>Numeric Group</sup> | <sup>Signed Group</sup> | <sup>Point Group</sup> | <sup>Suffix</sup>
 :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :--
 <sup>[[bool]]</sup> | <sup>boolean</sup> | <sup>1 bit</sup> | <sup>false</sup> | <sup>true</sup> | <sup>n/a</sup> | <sup>X</sup> |   |   |   |  
 <sup>[[uint2]]</sup> | <sup>unsigned integer</sup> | <sup>2 bits</sup> | <sup>0</sup> | <sup>3</sup> | <sup>n/a</sup> | <sup>X</sup> |   |   |   | <sup>u2</sup>
