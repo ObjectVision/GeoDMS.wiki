@@ -1,6 +1,6 @@
 This page describes how to compile GeoDms from source on Windows 11 and up. The process is bound to change through an ongoing effort to make the source code more accessible to the open-source community. This document is written as a chronological guide. Are you stuck or encounter incomplete information? Feel free to open an [issue](https://github.com/ObjectVision/GeoDMS/issues)! 
 
-> **Last updated: 2026-07-02 — describes the build settings as they are for GeoDMS 20.6.0.**
+> **Last updated: 2026-07-10 — describes the build settings as they are for GeoDMS 20.7.0.**
 > The pinned compiler toolset, vcpkg baseline and Qt version below are specific to this release; earlier or later versions may differ.
 
 ## Install Microsoft Visual Studio Community edition
@@ -94,11 +94,11 @@ So the only thing a developer needs to do is **open `all22.sln` or run a CMake c
 
 * Alternatively, you can build each component individually by right-clicking it in the Solution Explorer and selecting Build, in the order below (each layer builds only on the layers above it):
 
+> **Reduced in 20.7.0:** the former **Sym** (Symbolic) and **Tic** (Tree Item Classes) DLLs were merged into **Rtc**, cutting the DLL count from 8 to 6. Their sources now live under `rtc\dll\src\sym` and `rtc\dll\src\tic`, and the separate `DmSym` / `DmTic` projects are gone — documentation or scripts that still reference them are out of date.
+
 | DLL | Name | Responsibility |
 |-----|------|----------------|
-| Rtc | **R**un-**t**ime **C**ore | Foundation library: value types, pointers, memory management, serialization and geometry primitives. Depends on nothing else. |
-| Sym | **Sym**bolic | LISP-style expression trees (`LispRef`), the expression parser and the rewrite rules that form the internal representation of a model's calculation rules. |
-| Tic | **T**ree **I**tem **C**lasses | The core data model: `TreeItem`, `AbstrUnit`, `AbstrDataItem` and related services (units, data items, tree). |
+| Rtc | **R**un-**t**ime **C**ore | Foundation library (as of 20.7.0 also subsumes the former **Sym** and **Tic**): value types, pointers, memory management, serialization and geometry primitives; the LISP-style expression trees (`LispRef`), the expression parser and the rewrite rules; and the core data model (`TreeItem`, `AbstrUnit`, `AbstrDataItem` and related unit / data-item / tree services). Depends on nothing else. |
 | Stx | **S**yn**t**a**x** | Configuration syntax parser; reads `.dms` files and produces the internal representation of a model and its calculation rules. |
 | Stg | **St**ora**g**e | Storage Managers: a generic interface to GDAL, Proj and native implementations (`.shp`, `.dbf`, TIFF, ODBC connections). |
 | Clc | **C**a**lc**ulation | Implementation of the common operators and the calculation engine. |
