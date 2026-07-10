@@ -204,7 +204,7 @@ following the lines of the latter induction proof it can be shown (elaborate!) t
 # source code
 
 Source code is part of the [GeoDms](https://github.com/ObjectVision/GeoDMS) and can be found [[here|CalcNaturalBreaks]] or in our
-GitHub Repository, look for the function [ClassifyJenksFisher()](https://github.com/ObjectVision/GeoDMS/blob/main/clc/dll/src1/CalcClassBreaks.cpp).
+GitHub Repository, look for the function [ClassifyJenksFisher()](https://github.com/ObjectVision/GeoDMS/blob/main/clc/dll/src/CalcClassBreaks.cpp).
 
 # acknowledgements
 
