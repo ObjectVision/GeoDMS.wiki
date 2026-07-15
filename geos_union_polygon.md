@@ -40,6 +40,17 @@ parameter<dpoint> country_geometry := geos_union_polygon(district/geometry);
 
 // Dissolve districts grouped by province
 attribute<dpoint> province_geometry (province) := geos_union_polygon(district/geometry, district/province_rel);
+
+
+unit<uint32> SinglePolygon := range(uint32, 0, 1)
+{
+	attribute<rdc_meter> geometry (poly) := geos_union_polygon(province/geometry, const(0[.], province));
+}
+
+unit<UInt32> Union_with_parameter_poly := union_unit(province, void)
+{
+	attribute<rdc_meter> geometry  (poly) := union_data(., province/geometry, geos_union_polygon(province/geometry));
+}
 ```
 
 ## see also
