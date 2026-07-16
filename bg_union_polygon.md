@@ -2,6 +2,8 @@
 
 ![](images/Union_polygon_part_w320.png)
 
+## DO NOT USE: current implementation does not produce reliable results
+
 ## syntax
 
 - bg_union_polygon(*polygon_data_item*)
