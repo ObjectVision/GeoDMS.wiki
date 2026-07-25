@@ -58,3 +58,7 @@ container templateName: IsTemplate = "True"
 ```
 
 is also supported, but the *Template* keyword syntax is preferred as it is shorter.
+
+## see also
+
+- [[Function-definition]] — from GeoDMS version 20.9.0, a **function** is a typed alternative to a template: its parameters and result carry declared types, it is checked once at its definition, and an application `F(args)` is an [[expression]] that nests like any other. See also [[Generic-function]], [[Function-signature]], [[Closure]] and [[Anonymous-function]].
