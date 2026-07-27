@@ -86,9 +86,30 @@ unit<uint32> Rd {
 
 At the call the parameter binds by reference to the actual argument — the argument's data is not copied.
 
+## scope — lexical from the definition site
+
+Identifiers in a function's expressions resolve to what is visible at the **point of definition**, as everywhere else in the language. A body sees, in order:
+
+1. the function's parameters,
+2. its own body items (nearest enclosing body scope first),
+3. [[containers|Container]] explicitly imported with a `using` clause,
+4. the surrounding namespace of the definition — the definition parent and its ancestors, with their `using` directives — exactly as any ordinary calculation rule written at that spot would see them,
+5. the auto-imported prelude of standard function definitions, as implicit outermost namespace.
+
+So a unit, parameter or sibling function declared next to the function is simply visible in its body, without any import:
+
+```
+parameter<float64> outside := 42.0;
+
+function F(unit<uint32> Rd; attribute<float64> x (Rd))
+-> attribute<float64> (Rd) := x * outside;
+```
+
+What a function never sees is the **call site**. The only channel from the caller is the argument list, and argument expressions are resolved in the *caller's* scope. This call-site isolation is the crucial difference from a [[Template]], whose instantiated body also keeps names at the instantiation point reachable as a fallback.
+
 ## the `using` import clause
 
-A function's scope is closed: only its parameters, its own body items and explicitly imported [[containers|Container]] are visible; the surrounding namespace is not. To bring outside names in, add a `using` clause after the parameter list. Its paths are resolved at the definition site.
+A `using` clause after the parameter list imports additional [[containers|Container]] into the function's scope; its paths are resolved at the definition site.
 
 ```
 function Capped(
@@ -135,7 +156,7 @@ A [[Template]] and a function both package reusable model logic, but differ in w
 | parameters | untyped; the "first N subitems", matched by argument count | declared, named, typed telescope; arity checked at the call |
 | checking | body checked per instantiation, at every call site | type-checked once, at the definition |
 | composability | cannot be used as a sub-expression | `F(args)` is an expression of the result type, nestable |
-| scope | definition scope, with the surrounding namespace as fallback | closed: parameters, locals and explicit `using` imports only |
+| scope | definition scope first, with the instantiation site as fallback | lexical definition scope; the call site is never visible |
 | result | some subitem, by convention; untyped | a typed, named result (default `result`) |
 
 ## see also
