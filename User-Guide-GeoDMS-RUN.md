@@ -1,132 +1,156 @@
-To run the [[GeoDMSRun]], activate the Command Prompt Window. The GeoDMSRun.exe can then be activated from the [command line](https://en.wikipedia.org/wiki/Command-line_interface). The following parameters can/need to be specified:
+[[GeoDMSRun]] (`GeoDmsRun.exe`) updates [[tree items|tree item]] without a user interface, from a shell or from a script. It is the tool of choice for batch calculations, nightly runs, CI checks and any "calculate this and write it to its storage" job.
 
--   (Optional) */Llogfilename* (since version 5.55)
--   (Optional) any combination of /C1 /S1 /C2 /S2 /C3 /S3 to Clear or Set Multiple Threading level 1, 2, or 3. If these parameters are not     configured, the default settings (see the GUI, Tools> Options> Advanced dialog) are used. 
--   (Optional) /CW or /SW, which sets or clears producing warnings on deprecated case mix-ups in tokens, which are item names and function names.
--   (Required) *ConfigFileName*
--   zero or more [[tree items|tree item]] names (space separated) to be calculated. Multiple item names can be specified, calculated results will be saved in storages where configured.
+You can drive it from either shell that ships with Windows:
 
-### examples
+- **Command Prompt** (`cmd.exe`) — the classic way; still the right choice for the `.cmd` / `.bat` files that many GeoDMS projects already use.
+- **PowerShell** (`powershell.exe` 5.1, or the modern `pwsh.exe` 7.x) — the recommended shell for new automation: real error handling, structured output, `Tee-Object` logging, and no `%ErrorLevel%` quoting traps.
 
-1: Update the result item in the *C:\prj\test\cfg\stam.dms* configuration
+Both are documented below. Everything about the *program* (options, item names, exit codes) is identical; only the *shell syntax* differs.
 
-```
-"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\prj\test\cfg\stam.dms" /result
-```
-
-2: Update the *Arithmetics/plus/test_attr* and *Arithmetics/sub/test_attr* items in the *C:\prj\test\cfg\operator.dms* configuration
+## command line
 
 ```
-"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "C:\prj\test\cfg\operator.dms" /Arithmetics/plus/test_attr /Arithmetics/sub/test_attr       
+GeoDmsRun.exe [/L<LogFileName>] [/S<X> /C<X> ...] <ConfigFileName> [<ItemOrCommand> ...]
 ```
 
-3: Update the results item in the *C:\prj\test\cfg\stam.dms* configuration with log information stored in the *C:\tmp\log.txt* file.
+The arguments are processed strictly left to right.
 
-```
-"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" "/LC:\tmp\log.txt" "C:\prj\test\cfg\stam.dms" /result
-```
+| Argument | Required | Description |
+|---|---|---|
+| `/L<LogFileName>` | optional | Write a log file. **Must be the very first argument.** No space between `/L` and the path (`/LC:\tmp\log.txt`). Available since version 5.55. |
+| `/S<X>` / `/C<X>` | optional | **S**et or **C**lear a status flag `<X>`. Any number of them, in any order, but they must come **before** the configuration file name. See [status flags](#status-flags). |
+| `<ConfigFileName>` | **required** | The `.dms` configuration to load. |
+| `<ItemOrCommand>` | zero or more | [[Tree item|tree item]] paths to calculate, and/or `@…` [action commands](#item-action-commands). Results are written to the storages configured for those items. |
 
+Anything else that starts with `/` (on Linux: with `-`) after the status flags is rejected with
+*"Unknown command-line option …"* and exit code 2.
 
-4: Update the *result* item in the *C:\prj\test\cfg\stam.dms* configuration with Multi Tasking StatusFlags 1 and 2 set (even if
-these are not the default settings).
+> **Note** — the built-in usage text mentions a `/PProjName` option. That option is **not** implemented; use the `%projDir%` placeholder mechanism instead (see [[Folders and Placeholders]]).
 
-```
-"C:\Program Files\ObjectVision\GeoDms7317\GeoDmsRun.exe" /S1 /S2 "C:\prj\test\cfg\stam.dms" /result
-```
+### status flags
 
-Quotes in the examples are needed for the file names, as spaces may occur in these names. In the [[tree item]] names
-quotes are not needed, as spaces are not allowed in these names. Note that: The value for [[LocalDataDir]] is read
-from the registry key Software\ObjectVision\DMS\LocalDataDir (default: C:\LocalData) which can be changed in the Tools -> Options
-dialog from the [[GeoDMS GUI]]. 
+| Flag | Meaning |
+|---|---|
+| `/S1` `/S2` `/S3` | Set multiple-threading level 1, 2 and 3. `/C1` `/C2` `/C3` clear them. |
+| `/SW` / `/CW` | Show / hide warnings about deprecated case mix-ups in tokens (item and function names). |
+| `/SM` / `/CM` | Set / clear debug mode. |
+| `/SA` / `/CA` | Set / clear admin mode. |
+| `/SH` / `/CH` | Show / hide the thousand separator in reported numbers. |
 
-The GeoDMS GUI settings about logging as saved in the registry are ignored for the GeoDMSRun, use the /L option to enable logging.
+The remaining flags (`/SC`, `/SV`, `/SD`, `/SE`, `/ST`, `/SI`, `/SR`, `/SS`) control GUI elements and have
+no effect in GeoDmsRun. If no threading flags are given, the settings from the registry are used —
+the same ones shown in the [[GeoDMS GUI]] under *Tools > Options > Advanced*.
 
-Commands can also be combined in a [batch file](https://en.wikipedia.org/wiki/Batch_file).
+For a reproducible batch run, always set the threading flags explicitly (`/S1 /S2 /S3`), so the run
+does not depend on whatever the interactive user last configured.
 
-### Item-action commands (`@…`)
+### item names
 
-GeoDMS Run accepts a small set of *action* commands prefixed with `@` that change what is done with each subsequent item on the command line. Item names are processed left-to-right; an `@…` command sets the *current action* and applies to **every item that follows it**, until the next `@…` command. The default action is `@commit`.
+- Item paths are resolved **relative to the configuration's root**, which is the desktop root — *not*
+  relative to the top-level container in the file. For `container foo { … export { … } }` you write
+  `/export`, not `/foo/export`.
+- Whole subtrees are allowed: naming a container calculates the container **and all its descendants**.
+- Item names never contain spaces, so they never need quotes in `cmd`. In PowerShell they do not need
+  quotes either — but see the `@` trap below.
+- If an item is not found, or fails to calculate, the run continues with the next item and the exit
+  code becomes 1.
+
+## item-action commands (`@…`)
+
+GeoDMS Run accepts a set of *action* commands prefixed with `@`. An `@…` command sets the *current
+action* and applies to **every item that follows it**, until the next `@…` command. The default
+action is `@commit`.
 
 | Command | Effect |
 |---|---|
-| `@commit` | (default) Update the item; if it has a writable storage configured, write the data there. |
-| `@statistics` | Update the item, then print the same numeric statistics shown in the GUI's *Statistics* detail page (count, min, max, sum, mean, variance, stddev, #nulls, plus a value/count breakdown for boolean/categorical items). |
+| `@commit` | *(default)* Update the item; if it has a writable storage configured, write the data there. |
+| `@statistics` | Update the item, then print the numeric statistics also shown on the GUI's *Statistics* detail page (count, min, max, sum, mean, variance, stddev, #nulls, plus a value/count breakdown for boolean/categorical items). |
+| `@file <path>` | Redirect *subsequent* `@statistics` / `@histogram` / `@list` output to `<path>` instead of stdout. Takes the next argument as the file name. Only one output file at a time. |
+| `@checkfunctions` | Type-check **every** [[function definition|Function-definition]] in the configuration, including never-referenced ones that the ordinary application-triggered checker never reaches. Reports one line per definition and raises the exit code to 1 if any definition fails. Acts immediately, on the configuration as a whole; it is not tied to the items around it. *(since 20.9.0)* |
+| `@dumpconfig <path>` | Write the loaded configuration back out in DMS syntax — the same serialization the GUI's *Configuration* detail page shows. Useful for round-trip checks and for inspecting how items (functions in particular) are represented. Takes the next argument as the file name. *(since 20.9.0)* |
 | `@histogram` | *(reserved — not yet implemented; currently prints a placeholder line)* |
 | `@list` | *(reserved — under construction; currently prints a placeholder line)* |
-| `@file <path>` | Redirect *subsequent* `@statistics` / `@histogram` / `@list` output to `<path>` instead of stdout. Takes the next argument as the file name. Only one output file at a time. |
 
-Source: see `enum class itemCmd { commit, statistics, histogram, list, file }` and the parsing loop in [`run/exe/src/MainRun.cpp`](https://github.com/ObjectVision/GeoDMS/blob/main/run/exe/src/MainRun.cpp).
+Source: `enum class itemCmd` and the parsing loop in
+[`run/exe/src/MainRun.cpp`](https://github.com/ObjectVision/GeoDMS/blob/main/run/exe/src/MainRun.cpp).
 
-#### Examples
+## exit codes
 
-1. Print statistics for `results/att` to the console:
+GeoDmsRun communicates its result through the process exit code — `%ErrorLevel%` in `cmd`,
+`$LASTEXITCODE` in PowerShell. **Always check it**; a failed run still ends "normally".
 
-   ```
-   "C:\Program Files\ObjectVision\GeoDms20.0.0\GeoDmsRun.exe" "C:\prj\test\cfg\stam.dms" @statistics results/att
-   ```
+| Code | Meaning |
+|---|---|
+| `0` | Success. |
+| `1` | One or more items were not found or failed to update (or a `@checkfunctions` definition failed). The configuration itself loaded fine. |
+| `2` | The configuration could not be read, no arguments were given, an unknown option was passed, or an exception was caught while updating. |
+| `3` | Unexpected termination (a failed assertion in a Debug build). |
+| `-1073741819` | Access violation (`0xC0000005`). Contact Object Vision for support. |
 
-2. Redirect statistics to a file:
+---
 
-   ```
-   "C:\Program Files\ObjectVision\GeoDms20.0.0\GeoDmsRun.exe" "C:\prj\test\cfg\stam.dms" @file D:\log\stat_att.txt @statistics results/att
-   ```
+# Running from the Command Prompt (`cmd.exe`)
 
-3. Mix actions on a single command line — first `commit` (write storage) for `results/output_layer`, then `statistics` (to file) for two diagnostic attributes:
+Quotes are needed around file names, because those may contain spaces. Item names never need quotes.
 
-   ```
-   "C:\Program Files\ObjectVision\GeoDms20.0.0\GeoDmsRun.exe" /S1 /S2 /S3 cfg.dms ^
-       results/output_layer ^
-       @file D:\log\diag.txt @statistics ^
-       results/dbg/coverage results/dbg/null_count
-   ```
+**1 — Update `/result` in a configuration**
 
-4. Inspect numeric range / NULL count of a single attribute without writing any storage — useful for debugging "is this attribute really NULL where I expect?" questions:
-
-   ```
-   GeoDmsRun.exe /S1 /S2 /S3 cfg.dms @statistics results/some_attribute
-   ```
-
-   The output reports `Minimum`, `Maximum`, `#Nulls` and (for boolean attributes) the count of `False` vs `True` — much faster than re-writing a whole gpkg/fss just to inspect a single column.
-
-### Additional examples
-
-``` 
-set AlleenEindjaar=TRUE
-
-if "%1%" equ "" CHOICE /M "Wil je alleen eindjaar uitrekenen, dus 2030 en 2040 overslaan?"
-if ErrorLevel 2 set AlleenEindjaar=FALSE
-if "%1%" equ "N" set AlleenEindjaar=FALSE
-
-``` 
-
-``` 
-REM deletes the old BaseData folder
-rmdir %LocalDataProjDir%\Basedata /s /q 
+```bat
+"C:\Program Files\ObjectVision\GeoDms20.8.0\GeoDmsRun.exe" "C:\prj\test\cfg\stam.dms" /result
 ```
 
-``` 
-set RSL_VARIANT_NAME=BAU
-call ..\batch\RunVariantData.cmd
+**2 — Update several items in one run**
+
+```bat
+"C:\Program Files\ObjectVision\GeoDms20.8.0\GeoDmsRun.exe" "C:\prj\test\cfg\operator.dms" /Arithmetics/plus/test_attr /Arithmetics/sub/test_attr
 ```
 
-``` 
-call ..\batch\RunImpl.cmd %ProjDir%\cfg\main.dms /WriteBasedata/Generate_Run1
-echo "ErrorLevel is " %ErrorLevel% 
+**3 — Same, with a log file**
+
+```bat
+"C:\Program Files\ObjectVision\GeoDms20.8.0\GeoDmsRun.exe" "/LC:\tmp\log.txt" "C:\prj\test\cfg\stam.dms" /result
+```
+
+**4 — Force multi-threading levels 1 and 2 on**
+
+```bat
+"C:\Program Files\ObjectVision\GeoDms20.8.0\GeoDmsRun.exe" /S1 /S2 "C:\prj\test\cfg\stam.dms" /result
+```
+
+**5 — Print statistics for an attribute instead of writing storage**
+
+```bat
+"C:\Program Files\ObjectVision\GeoDms20.8.0\GeoDmsRun.exe" "C:\prj\test\cfg\stam.dms" @statistics /results/att
+```
+
+**6 — Mix actions on one command line: commit one item, then write statistics of two diagnostic attributes to a file**
+
+```bat
+"C:\Program Files\ObjectVision\GeoDms20.8.0\GeoDmsRun.exe" /S1 /S2 /S3 "C:\prj\test\cfg\main.dms" ^
+    /results/output_layer ^
+    @file "D:\log\diag.txt" @statistics ^
+    /results/dbg/coverage /results/dbg/null_count
+```
+
+The `@statistics` output reports `Minimum`, `Maximum`, `#Nulls` and (for boolean attributes) the count
+of `False` vs `True` — much faster than re-writing a whole GeoPackage or `.fss` just to inspect one column.
+
+**7 — Check the exit code**
+
+```bat
+"%ProgramPath%" %MT_FLAGS% "%ProjDir%\cfg\main.dms" /WriteBasedata/Generate_Run1
+echo ErrorLevel is %ErrorLevel%
 if %ErrorLevel% NEQ 0 goto ErrorEnd
 ```
 
-``` 
-:ErrorEnd
-echo "%ErrorLevel%"
-echo "Er gaat iets mis..."
-pause
+## batch file (`.cmd`) example
 
-exit
-```
+A typical project batch file collects the settings at the top, calls one or more runs, and ends with a
+shared error handler.
 
-```
-REM ========== PARAMETER INSTELLINGEN ================
-set geodmsversion=GeoDms19.0.0
+```bat
+REM ========== PARAMETER SETTINGS ================
+set geodmsversion=GeoDms20.8.0
 set exe_dir=C:\Program Files\ObjectVision\%geodmsversion%
 set ProgramPath=%exe_dir%\GeoDmsRun.exe
 set LocalDataProjDir=C:\LocalData\RSopen
@@ -137,18 +161,34 @@ set CurrentDir=%CD%
 CD ..
 set ProjDir=%CD%
 CD %CurrentDir%
-REM ========= EINDE PARAMETER INSTELLINGEN ===========
-```
+REM ========= END PARAMETER SETTINGS ===========
 
-```
+REM optional: ask the user what to calculate
+set AlleenEindjaar=TRUE
+if "%1%" equ "" CHOICE /M "Only calculate the final year, i.e. skip 2030 and 2040?"
+if ErrorLevel 2 set AlleenEindjaar=FALSE
+if "%1%" equ "N" set AlleenEindjaar=FALSE
+
+REM start from a clean BaseData folder
+rmdir %LocalDataProjDir%\Basedata /s /q
+
+set RSL_VARIANT_NAME=BAU
+call ..\batch\RunVariantData.cmd
+
+call ..\batch\RunImpl.cmd %ProjDir%\cfg\main.dms /WriteBasedata/Generate_Run1
+echo "ErrorLevel is " %ErrorLevel%
+if %ErrorLevel% NEQ 0 goto ErrorEnd
+
+goto End
+
 :ErrorEnd
 echo "ErrorLevel is " %ErrorLevel%
 
 if %ErrorLevel% == 3 (
- echo ERROR: Unexpected termination after loading %1 to update %2. 
+ echo ERROR: Unexpected termination after loading %1 to update %2.
 )
 if %ErrorLevel% == 2 (
- echo ERROR: failed to load %1 or caught exception during updating %2. 
+ echo ERROR: failed to load %1 or caught exception during updating %2.
 )
 if %ErrorLevel% == 1 (
  echo ERROR: updating of item %2 in %1 failed.
@@ -158,6 +198,222 @@ if %ErrorLevel% == -1073741819 (
 )
 
 echo batch will be aborted after pause because of a detected failure
+pause
+exit /b %ErrorLevel%
+
+:End
 ```
 
+---
 
+# Running from PowerShell
+
+PowerShell (5.1 or 7.x) is the modern alternative. The arguments are exactly the same; the shell
+syntax is not.
+
+## the four rules
+
+**1 — Call the executable with the call operator `&`.**
+A quoted string on its own is just a string; `&` tells PowerShell to execute it.
+
+```powershell
+$geoDms = 'C:\Program Files\ObjectVision\GeoDms20.8.0\GeoDmsRun.exe'
+& $geoDms 'C:\prj\test\cfg\stam.dms' /result
+```
+
+**2 — Quote every argument that starts with `@`.** *(the one real trap)*
+In PowerShell `@name` is the **splatting** operator, so a bare `@statistics` is read as "expand the
+variable `$statistics` into arguments" — and since that variable normally does not exist, the argument
+**silently disappears**. The run then *commits* the item instead of printing its statistics, with no
+warning at all. Always write `'@statistics'`, `'@file'`, `'@checkfunctions'`, `'@commit'`.
+
+```powershell
+# WRONG - @statistics vanishes, the item gets committed instead
+& $geoDms $cfg @statistics /results/att
+
+# RIGHT
+& $geoDms $cfg '@statistics' /results/att
+```
+
+**3 — Check `$LASTEXITCODE`, not `$?`.**
+`$LASTEXITCODE` holds the exit code of the last native program. `$?` only says "did it run".
+
+**4 — Keep `/L` first, and glue it to the path.**
+
+```powershell
+& $geoDms '/LC:\tmp\log.txt' $cfg /result
+```
+
+Paths with spaces are fine inside one quoted string: `'/LD:\my logs\run.log'`.
+
+## examples
+
+**1 — Update `/result` in a configuration**
+
+```powershell
+$geoDms = 'C:\Program Files\ObjectVision\GeoDms20.8.0\GeoDmsRun.exe'
+& $geoDms 'C:\prj\test\cfg\stam.dms' /result
+```
+
+**2 — Update several items in one run**
+
+```powershell
+& $geoDms 'C:\prj\test\cfg\operator.dms' /Arithmetics/plus/test_attr /Arithmetics/sub/test_attr
+```
+
+**3 — Same, with a log file**
+
+```powershell
+& $geoDms '/LC:\tmp\log.txt' 'C:\prj\test\cfg\stam.dms' /result
+```
+
+**4 — Force multi-threading levels on, and report the result**
+
+```powershell
+& $geoDms /S1 /S2 /S3 'C:\prj\test\cfg\stam.dms' /result
+if ($LASTEXITCODE -ne 0) { Write-Error "GeoDmsRun failed with code $LASTEXITCODE" }
+```
+
+**5 — Statistics of one attribute, without writing any storage**
+
+```powershell
+& $geoDms /S1 /S2 /S3 'C:\prj\test\cfg\stam.dms' '@statistics' /results/some_attribute
+```
+
+**6 — Build the argument list first, then splat it**
+
+This is where `@` *is* what you want: `@dmsArgs` expands the array into separate arguments. It keeps
+long command lines readable and lets you assemble them conditionally.
+
+```powershell
+$dmsArgs = @(
+    '/S1', '/S2', '/S3'
+    'C:\prj\test\cfg\main.dms'
+    '/results/output_layer'
+    '@file', 'D:\log\diag.txt'
+    '@statistics'
+    '/results/dbg/coverage', '/results/dbg/null_count'
+)
+& $geoDms @dmsArgs
+```
+
+**7 — Show live progress on screen *and* keep a readable log**
+
+```powershell
+& cmd /c "`"$geoDms`" /S1 /S2 /S3 `"$cfg`" /result 2>&1" | Tee-Object -FilePath 'D:\log\run.log'
+```
+
+`cmd /c "... 2>&1"` merges **stderr** into stdout *inside cmd*. That avoids Windows PowerShell 5.1
+wrapping every native stderr line as a red `NativeCommandError`. `Tee-Object` then shows the output
+live and writes it to a file you can grep afterwards:
+
+```powershell
+Select-String -Path 'D:\log\run.log' -Pattern 'Error|Failure|Warning'
+```
+
+In PowerShell 7 you can usually drop the `cmd /c` wrapper and redirect directly:
+
+```powershell
+& $geoDms /S1 /S2 /S3 $cfg /result 2>&1 | Tee-Object -FilePath 'D:\log\run.log'
+```
+
+**8 — Calculate a list of items, one run each, stop at the first failure**
+
+```powershell
+$items = '/WriteBasedata/Generate_Run1', '/WriteBasedata/Generate_Run2', '/Export/Maps'
+foreach ($item in $items) {
+    Write-Host "=== $item ===" -ForegroundColor Cyan
+    & $geoDms /S1 /S2 /S3 $cfg $item
+    if ($LASTEXITCODE -ne 0) {
+        Write-Error "Aborting: $item failed with exit code $LASTEXITCODE"
+        break
+    }
+}
+```
+
+**9 — Type-check all function definitions in a configuration** *(since 20.9.0)*
+
+Handy as a CI / pre-commit gate: it fails on any [[function definition|Function-definition]] that does
+not type-check, including ones nothing in the configuration references yet.
+
+```powershell
+& $geoDms $cfg '@checkfunctions'
+if ($LASTEXITCODE -ne 0) { throw "function definition check failed" }
+```
+
+## a reusable PowerShell wrapper
+
+The PowerShell equivalent of the classic `RunImpl.cmd` — one function that runs a config, translates
+the exit code into a readable message, and throws on failure so a calling script stops.
+
+```powershell
+function Invoke-GeoDmsRun {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)] [string]   $ConfigFile,
+        [Parameter(Mandatory)] [string[]] $Item,
+        [string]   $GeoDmsVersion = 'GeoDms20.8.0',
+        [string]   $LogFile,
+        [string[]] $Flags = @('/S1', '/S2', '/S3')
+    )
+
+    $exe = Join-Path "C:\Program Files\ObjectVision\$GeoDmsVersion" 'GeoDmsRun.exe'
+    if (-not (Test-Path $exe)) { throw "GeoDmsRun not found: $exe" }
+
+    $dmsArgs = @()
+    if ($LogFile) { $dmsArgs += "/L$LogFile" }   # /L must stay first
+    $dmsArgs += $Flags
+    $dmsArgs += $ConfigFile
+    $dmsArgs += $Item
+
+    Write-Verbose "& $exe $($dmsArgs -join ' ')"
+    & $exe @dmsArgs
+    $code = $LASTEXITCODE
+
+    $message = switch ($code) {
+        0            { $null }
+        1            { "updating of item(s) '$($Item -join ', ')' in $ConfigFile failed" }
+        2            { "failed to load $ConfigFile, or an exception was caught while updating" }
+        3            { "unexpected termination after loading $ConfigFile" }
+        -1073741819  { 'Access Violation. Contact Object Vision for support.' }
+        default      { "GeoDmsRun returned $code" }
+    }
+    if ($message) { throw "GeoDmsRun (exit $code): $message" }
+
+    Write-Host "OK: $ConfigFile $($Item -join ' ')" -ForegroundColor Green
+}
+```
+
+Usage:
+
+```powershell
+Invoke-GeoDmsRun -ConfigFile 'C:\prj\test\cfg\main.dms' `
+                 -Item '/WriteBasedata/Generate_Run1' `
+                 -LogFile 'D:\log\run1.log' -Verbose
+```
+
+## PowerShell notes
+
+- **Windows PowerShell 5.1 vs PowerShell 7 (`pwsh`).** Both work. PowerShell 7 handles native-command
+  stderr and argument quoting more predictably; 5.1 is what is preinstalled on every Windows machine.
+- **Make failures terminating.** Setting both `$PSNativeCommandUseErrorActionPreference = $true` and
+  `$ErrorActionPreference = 'Stop'` (PowerShell 7.3 and later) turns a non-zero exit code from
+  GeoDmsRun into a terminating error, so you no longer have to test `$LASTEXITCODE` after every call.
+- **Execution policy.** A downloaded `.ps1` may be blocked. Run it once with
+  `powershell -ExecutionPolicy Bypass -File .\run.ps1`, or unblock the file with
+  `Unblock-File .\run.ps1`.
+- **Environment variables** are `$env:ProjDir` in PowerShell, not `%ProjDir%`.
+- **Line continuation** is a backtick `` ` `` at end of line, not `^`.
+
+---
+
+## further notes
+
+- **`LocalDataDir`.** Its value is read from the registry key
+  `Software\ObjectVision\DMS\LocalDataDir` (default `C:\LocalData`), and can be changed via
+  *Tools > Options* in the [[GeoDMS GUI]]. GeoDmsRun prints the value it uses as the first line of its
+  output.
+- **Logging.** The GUI's logging settings saved in the registry are **ignored** by GeoDmsRun — use the
+  `/L` option to enable logging.
+- **The GUI equivalent.** For an interactive session, see [[User Guide GeoDMS GUI|User-Guide-GeoDMS-GUI]];
+  for scripting the GUI itself, see [[Gui scripting]].
