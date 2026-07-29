@@ -1,5 +1,14 @@
 GeoDMS is an open-source platform for building large, fast and transparent spatial models. It combines a declarative modelling language, a high-performance calculation engine and an interactive map-and-table viewer, and it has been the engine behind national and European policy models since the late 1990s.
 
+## Project wikis
+Models built with GeoDMS, with their own documentation:
+* [RSopen](https://github.com/ObjectVision/RSopen/wiki) — Spatial allocation model (PBL)
+* [CRISP](https://github.com/ObjectVision/CRISP/wiki) - Cities and Rural Integrated Spatial Projections (EU-JRC)
+* [NetworkModel PBL](https://github.com/ObjectVision/NetworkModel_PBL/wiki) — Accessibility-/networkmodel Netherlands (PBL)
+* [NetworkModel EU](https://github.com/ObjectVision/NetworkModel_EU/wiki) - Accessiblity-/networkmodel Europe (EU-JRC)
+* [Pand Hoogte Nederland](https://github.com/ObjectVision/PandHoogteNederland/wiki) - Determine building height from AHN and add to BAG
+* [BAG-Tools](https://github.com/ObjectVision/BAG-Tools/wiki) - BAG-toolkit
+
 ![image](https://github.com/user-attachments/assets/bb7a96df-d70a-47fc-8e67-6365dc538676)
 
 ## Why GeoDMS?
