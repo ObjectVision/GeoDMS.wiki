@@ -43,9 +43,9 @@ With yx-coord the point-definition is:
 ```
 attribute<rdc>    point    := union_data(.
    , point_rdc
-   , point_rdc + point(0[meter] , gridsize, rdc)
-   , point_rdc + point(-gridsize, gridsize, rdc)
-   , point_rdc + point(-gridsize, 0[meter], rdc)
+   , point_rdc + point_yx(0[meter] , gridsize, rdc)
+   , point_rdc + point_yx(-gridsize, gridsize, rdc)
+   , point_rdc + point_yx(-gridsize, 0[meter], rdc)
    , point_rdc
 );
 ```
