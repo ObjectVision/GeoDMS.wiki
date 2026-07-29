@@ -26,9 +26,9 @@ unit<uint32> polydomain := select_with_org_rel(IsDefined(griddomain/GridData))
    {
        attribute<rdc>    point    := union_data(.
           , point_rdc                                         // left top 
-          , point_rdc + point(gridsize, 0[meter], rdc)        // right top 
-          , point_rdc + point(gridsize, -gridsize, rdc)       // right bottom 
-          , point_rdc + point(0[meter], -gridsize, rdc)       // left bottom 
+          , point_rdc + point_xy(gridsize, 0[meter], rdc)        // right top 
+          , point_rdc + point_xy(gridsize, -gridsize, rdc)       // right bottom 
+          , point_rdc + point_xy(0[meter], -gridsize, rdc)       // left bottom 
           , point_rdc                                         // left top 
        );
        attribute<..>     sequence := union_data(., id(..), id(..), id(..), id(..), id(..))[uint32];
