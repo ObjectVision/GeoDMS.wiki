@@ -96,6 +96,8 @@ The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit
 
 This describes the theory of a free or origin-constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus $β_j = 1.0$; no constraint on the destination side).
 
+For the wider theory, from the gravity model through Wilson's family of constrained models to the GTM, see [Spatial Interaction Models](https://github.com/ObjectVision/AccessibilityModelling/wiki/Spatial-Interaction-Models) in the Accessibility Modelling wiki. In Wilson's terms, $α$ spans the unconstrained model ($α = 1$) and the production constrained model ($α = 0$, where $M_{ix} = v_i$); the attraction constrained and doubly constrained models are outside what this option computes, so destinations with hard capacity limits need a competition corrected measure instead.
+
 - $M_{ij} = v_i \cdot w_j \cdot t_{ij} \cdot D_i^{α-1}$
 
 in which:
