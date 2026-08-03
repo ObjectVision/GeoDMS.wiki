@@ -1,5 +1,7 @@
 ## Overview of projects wherein the GeoDMS is in use or has been used
 
+The dated record, kept for reference: every assignment we know of, per field, with the year, plus the dissertations and papers that came out of them. For the current work described in context, with the clients and the reports, see [objectvision.nl/projects](https://www.objectvision.nl/projects/).
+
 ### **Land-use Modelling:**
  - **Planbureau voor de Leefomgeving (Netherlands Environmental Assessment Agency)**
    - 2024: GLOBIO
