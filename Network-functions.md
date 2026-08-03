@@ -1,5 +1,7 @@
 Network [[functions|Operators and functions]] are used to build and calculate with [network topologies](https://en.wikipedia.org/wiki/Network_topology) like [[connect]] or [[impedance|Impedance-functions]]
 
+These pages document what each function does and how to call it. For the methods they implement, such as how to choose an accessibility indicator, which network data to start from and how to connect origins and destinations to a network, see the [Accessibility Modelling wiki](https://github.com/ObjectVision/AccessibilityModelling/wiki).
+
 - [[first_node]] - *a point data item with the coordinates of the first point of an arc or polygon*
 - [[last_node]]  - *a point data item with the coordinates of the last point of an arc or polygon*
 

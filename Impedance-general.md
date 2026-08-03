@@ -31,6 +31,16 @@ impedance per start point and/or endpoint.
 When no od-pair-related output is requested, the memory usage remains proportional to the memory size of the given network and calculation
 time remains proportional to the number of actually visited nodes (plus some initialization time proportional to the size of the network).
 
+## background
+
+This page documents the implementation. For the method behind it, what these calculations are used
+to measure and which choices that involves, see the
+[Accessibility Modelling wiki](https://github.com/ObjectVision/AccessibilityModelling/wiki), in
+particular
+[Shortest path and the Dijkstra algorithm](https://github.com/ObjectVision/AccessibilityModelling/wiki/Shortest-path-and-the-Dijkstra-algorithm)
+and
+[Travel impedance](https://github.com/ObjectVision/AccessibilityModelling/wiki/Travel-impedance).
+
 ## see also
 
 - [[Impedance key entities]]
