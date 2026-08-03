@@ -41,4 +41,4 @@ Most modellers who consider GeoDMS already know Python, and the real question is
 
 GeoDMS is the engine behind models that national and European policy leans on: the RuimteScanner and Vesta at PBL, LUISA and CRISP at the Joint Research Centre, the spatial projections in the United Nations' World Urbanization Prospects 2025, and the WoonZorgWijzer used by Dutch provinces and municipalities.
 
-Who commissioned what, with the reports and the applications themselves, is on [objectvision.nl/projects](https://www.objectvision.nl/projects/). The dated record of every assignment, including dissertations and papers, is in [[Projects]].
+Who commissioned what, per client and with the year, is on [objectvision.nl/projects](https://www.objectvision.nl/projects/), and the reports and dissertations that came out of it on [objectvision.nl/publications](https://www.objectvision.nl/publications/).
