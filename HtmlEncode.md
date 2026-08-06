@@ -1,5 +1,7 @@
 *[[String functions]] HtmlEncode*
 
+> **NOT YET IMPLEMENTED**: as of GeoDMS 20.8.0 this operator name is registered but reserved; calling it results in *There is no implemented operator for operator name ...*. This page describes the intended behaviour.
+
 The HtmlEncode function encodes strings for safe use in HTML content by escaping special characters.
 
 ## syntax

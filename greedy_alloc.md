@@ -4,11 +4,11 @@ The greedy_alloc family of functions performs land-use allocation using a greedy
 
 ## syntax
 
-- greedy_alloc(*arguments*)
+- greedy_alloc(*label*, *land_unit_domain*, *type_names*, *partitioning_attribute*, *partitioning_name*, *atomic_region_map*, *suitability_maps*, *partitioning_relation*, *min_claims*, *max_claims*, *threshold*) - same 11 arguments as [[discrete_alloc|Function discrete alloc]]
 - greedy_alloc_16(*arguments*)
-- greedy_alloc_sp(*arguments*)
+- greedy_alloc_sp(*arguments*) - 8-argument variant (cf. discrete_alloc_sp)
 - greedy_alloc_sp_16(*arguments*)
-- greedy_alloc_np(*arguments*)
+- greedy_alloc_np(*arguments*) - 6-argument variant (cf. discrete_alloc_np)
 - greedy_alloc_np_16(*arguments*)
 
 Where:

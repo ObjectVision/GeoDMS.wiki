@@ -1,5 +1,7 @@
 *[[String functions]] HtmlDecode*
 
+> **NOT YET IMPLEMENTED**: as of GeoDMS 20.8.0 this operator name is registered but reserved; calling it results in *There is no implemented operator for operator name ...*. This page describes the intended behaviour.
+
 The HtmlDecode function decodes HTML-encoded strings back to their original form.
 
 ## syntax
