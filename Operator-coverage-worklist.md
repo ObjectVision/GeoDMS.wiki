@@ -4,87 +4,19 @@ Notes:
 - the `for_each_*` suffix family (1632 registered letter combinations of one metascript construct) is collapsed; document them on the [[for_each]] page only.
 - typed suffix variants (`sum_uint32`, `argmax_uint8`, `select_uint16_*`, ...) are best documented as variant lists on their base page rather than as separate pages.
 
-## A. Tested operators with an existing page that is not linked from any category page (75)
+## A. Tested operators with an existing page that is not linked from any category page (7)
 
 Adding the category link is enough to make these count as documented:
 
-- [[arc2segm]]
-- [[arc_length]]
-- [[area]]
-- [[bg_buffer_linestring]]
-- [[bg_buffer_multi_point]]
-- [[bg_buffer_multi_polygon]]
-- [[bg_buffer_point]]
-- [[bg_buffer_single_polygon]]
-- [[bg_difference]]
-- [[bg_intersect]]
-- [[bg_outer_multi_polygon]]
-- [[bg_outer_single_polygon]]
-- [[bg_overlay_polygon]]
-- [[bg_split_polygon]]
-- [[bg_split_union_polygon]]
-- [[bg_union]]
-- [[bg_union_polygon]]
-- [[bg_xor]]
-- [[bp_overlay_polygon]]
-- [[bp_polygon]]
-- [[bp_split_polygon]]
-- [[bp_union_polygon]]
-- [[center_bound]]
-- [[centroid]]
-- [[centroid_or_mid]]
-- [[cgal_intersect]]
-- [[cgal_overlay_polygon]]
-- [[cgal_union_polygon]]
-- [[dist]]
-- [[dyna_point]]
-- [[dyna_segment]]
 - [[geos_buffer]]
-- [[geos_buffer_linestring]]
-- [[geos_buffer_multi_point]]
-- [[geos_buffer_multi_polygon]]
-- [[geos_buffer_point]]
-- [[geos_difference]]
-- [[geos_intersect]]
-- [[geos_overlay_polygon]]
-- [[geos_polygon]]
-- [[geos_polygon_connectivity]]
-- [[geos_simplify_linestring]]
-- [[geos_simplify_multi_polygon]]
-- [[geos_split_polygon]]
-- [[geos_split_union_polygon]]
-- [[geos_union]]
-- [[geos_union_polygon]]
-- [[geos_xor]]
-- [[get_x]]
-- [[get_y]]
-- [[LatLongWgs842RD]]
-- [[lower_bound]]
 - [[mid]]
 - [[outer_single_polygon]]
-- [[point_in_all_polygons]]
-- [[point_in_polygon]]
-- [[point_in_ranked_polygon]]
-- [[point_xy]]
-- [[point_yx]]
-- [[pointcol]]
-- [[pointrow]]
 - [[points2arc]]
-- [[points2multi_point]]
-- [[poly2allgrids]]
-- [[poly2allgrids_uint64]]
-- [[poly2grid]]
-- [[polygon_connectivity]]
-- [[RD2LatLong]]
-- [[RD2LatLongEd50]]
-- [[RD2LatLongGE]]
-- [[RD2LatLongWgs84]]
 - [[sqrdist]]
 - [[SubItem]]
-- [[upper_bound]]
 - [[Void]]
 
-## B. Tested operators without a wiki page (59)
+## B. Tested operators without a wiki page (56)
 
 These are verified working by the operator test; a page still needs to be written:
 
@@ -100,7 +32,6 @@ These are verified working by the operator test; a page still needs to be writte
 - argmin_ifdefined_uint8
 - argmin_uint16
 - argmin_uint8
-- as_unique_list
 - asExprList_with_null
 - asItemList_with_null
 - canyon
@@ -109,10 +40,8 @@ These are verified working by the operator test; a page still needs to be writte
 - cov
 - DocData
 - DocStorageManagers
-- dyna_point_with_ends
 - dyna_segment_with_ends
 - exp
-- impedance_table
 - log
 - null_b
 - null_c
@@ -148,52 +77,25 @@ These are verified working by the operator test; a page still needs to be writte
 - sum_uint8
 - unique_with_null
 
-## C. Registered operator groups that are neither tested nor documented (211)
+## C. Registered operator groups that are neither tested nor documented (166)
 
 Triage: test and document, or mark as internal in the test exclusion list (batch/generic/operator_coverage_exclusions.txt in GeoDMS-Test):
 
-- arc2segm_uint64
 - argmax_fast
 - argmin_fast
-- bg_polygon
-- bg_polygon_connectivity
-- bg_simplify_linestring
-- bg_simplify_multi_polygon
-- bg_simplify_polygon
 - bitxor
-- box_connectivity
-- bp_buffer_linestring
-- bp_buffer_multi_point
-- bp_buffer_multi_polygon
-- bp_buffer_point
-- bp_difference
-- bp_intersect
-- bp_polygon_connectivity
 - bp_polygon_deflated
 - bp_polygon_filtered
 - bp_polygon_inflated
 - bp_split_polygon_deflated
 - bp_split_polygon_filtered
 - bp_split_polygon_inflated
-- bp_split_union_polygon
 - bp_split_union_polygon_deflated
 - bp_split_union_polygon_filtered
 - bp_split_union_polygon_inflated
-- bp_union
 - bp_union_polygon_deflated
 - bp_union_polygon_filtered
 - bp_union_polygon_inflated
-- bp_xor
-- cgal_buffer_linestring
-- cgal_buffer_multi_point
-- cgal_buffer_point
-- cgal_difference
-- cgal_polygon
-- cgal_polygon_connectivity
-- cgal_split_polygon
-- cgal_split_union_polygon
-- cgal_union
-- cgal_xor
 - claim_corr
 - claim_corrF32D
 - claim_corrF32DL
@@ -222,11 +124,8 @@ Triage: test and document, or mark as internal in the test exclusion list (batch
 - dijkstra_m
 - dijkstra_m64
 - dijkstra_s
-- discrete_alloc
 - discrete_alloc_16
-- discrete_alloc_np
 - discrete_alloc_np_16
-- discrete_alloc_sp
 - discrete_alloc_sp_16
 - dist_info_eq
 - dist_info_ne
@@ -250,14 +149,6 @@ Triage: test and document, or mark as internal in the test exclusion list (batch
 - dyna_segment_with_ends_uint64
 - Generate
 - GenerateDirect
-- GeoDmsMajorVersionNumber
-- GeoDmsMinorVersionNumber
-- GeoDmsPatchNumber
-- greedy_alloc_16
-- greedy_alloc_np
-- greedy_alloc_np_16
-- greedy_alloc_sp
-- greedy_alloc_sp_16
 - griddist_maximp_latitude_specific
 - griddist_maximp_untiled
 - griddist_maximp_untiled_latitude_specific
@@ -283,7 +174,6 @@ Triage: test and document, or mark as internal in the test exclusion list (batch
 - join_near_values_uint8
 - max_elem_fast
 - min_elem_fast
-- mls_length
 - modus_count_uint17
 - modus_count_uint32
 - modus_count_uint64
@@ -297,10 +187,7 @@ Triage: test and document, or mark as internal in the test exclusion list (batch
 - null_wp
 - ordinal
 - outer_multi_polygon
-- pcount_uint16
-- pcount_uint32
 - pcount_uint64
-- pcount_uint8
 - points2arc_p
 - points2arc_po
 - points2arc_ps
@@ -309,7 +196,6 @@ Triage: test and document, or mark as internal in the test exclusion list (batch
 - points2multi_point_po
 - points2multi_point_ps
 - points2multi_point_pso
-- points2polygon
 - points2polygon_p
 - points2polygon_po
 - points2polygon_ps
@@ -318,7 +204,6 @@ Triage: test and document, or mark as internal in the test exclusion list (batch
 - points2sequence_po
 - points2sequence_ps
 - points2sequence_pso
-- poly2grid_untiled
 - potentialIpps64
 - potentialPacked
 - potentialRaw64
@@ -346,7 +231,6 @@ Triage: test and document, or mark as internal in the test exclusion list (batch
 - sum_float32
 - sum_ipoint
 - sum_upoint
-- triangualize
 - union_unit_uint16
 - union_unit_uint32
 - union_unit_uint64
