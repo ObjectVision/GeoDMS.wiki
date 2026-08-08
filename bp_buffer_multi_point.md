@@ -17,7 +17,7 @@ The *bp_* prefix of the function name indicates that the implementation of the o
 ## applies to
 
 * [attribute](Attribute) *multipoint_data_item* with a point [value type](Value-type) with integer coordinates ([ipoint](Ipoint) or [spoint](Spoint)) and multipoint [composition](Composition)
-* [parameter](Parameter) *buffer_distance* with an integer value type
+* [parameter](Parameter) *buffer_distance* with a [Float64](Float64) value type
 * [parameter](Parameter) *nrPointsInCircle* with a [UInt8](UInt8) value type
 
 ## conditions
