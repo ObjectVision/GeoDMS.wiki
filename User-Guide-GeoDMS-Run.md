@@ -36,7 +36,7 @@ Anything else that starts with `/` (on Linux: with `-`) after the status flags i
 | `/SM` / `/CM` | Set / clear debug mode. |
 | `/SA` / `/CA` | Set / clear admin mode. |
 | `/SH` / `/CH` | Show / hide the thousand separator in reported numbers. |
-| `/Sq` / `/SQ` | Enable [[resource-aware scheduling|Resource-aware-scheduling]] for this run in shadow (log-only) resp. enforce mode; `/Cq` or `/CQ` switch it off. Off by default. *(since 20.10.0)* |
+| `/Sq` / `/SQ` | Enable [resource-aware scheduling](https://github.com/ObjectVision/GeoDMS/wiki/Resource-aware-scheduling) for this run in shadow (log-only) resp. enforce mode; `/Cq` or `/CQ` switch it off. Off by default. *(since 20.10.0)* |
 | `/SB<MB>` | Cap the admission memory budget of resource-aware scheduling at `<MB>` megabytes, e.g. `/SB65536` for 64 GB. No space before the number, like `/L`. `/CB` restores the budget derived from the machine. *(since 20.10.0)* |
 | `/SF` / `/CF` | Switch free-store drainage on (the default) / off. With drainage on, freed memory blocks are handed back to the operating system once memory use passes the `MemoryFlushThreshold` percentage, instead of being kept in the free store for re-use. See **MemoryDrainage** in [[(Registry) Settings]]. *(since 20.11.0)* |
 
