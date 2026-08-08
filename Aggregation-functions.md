@@ -5,6 +5,10 @@ Aggregation [[functions|operators and functions]] are used to aggregate [[data i
 - [[mean]]
 - [[minimum|min]]
 - [[maximum|max]]
+- [[min_ifdefined]] - *(20.10.0 and later) minimum of the defined values, null for groups without any defined value*
+- [[max_ifdefined]] - *(20.10.0 and later) maximum of the defined values, null for groups without any defined value*
+- [[min_alldefined]] - *(20.10.0 and later) minimum, null for groups with any null value (or without values)*
+- [[max_alldefined]] - *(20.10.0 and later) maximum, null for groups with any null value (or without values)*
 - [[first]]
 - [[last]]
 - [[modus]]
