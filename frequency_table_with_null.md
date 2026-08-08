@@ -14,9 +14,11 @@
 
 The result per partition is a string of the form `value1: count1; value2: count2; ...`, where:
 
-- values are listed in ascending order (the order defined by the [[values unit]] of attribute *a*),
+- values are listed in ascending order (the order defined by the [[values unit]] of attribute *a*), with null **first**,
 - only values with a non-zero count are included,
 - null values in *a* are **included** in the frequency table and are shown as `<null>: count`.
+
+Null sorts before every defined value regardless of [[value type]]. Note that this is not the order of the underlying bit pattern for the unsigned int types, whose null is their maximum value.
 
 This function is identical to [[frequency_table]] except that null values in *a* are counted and included in the result string. Elements mapped to a null partition (null *relation* value) are still excluded from all groups.
 
@@ -31,13 +33,15 @@ This function is identical to [[frequency_table]] except that null values in *a*
 
 ## since version
 
-14.4.0
+16.1.1
+
+Counting nulls in the *relation* variant works from 16.1.1 on; in the no-*relation* variant nulls were silently skipped until 20.12.0.
 
 ## example
 
 ```
 parameter<string> freqLifeStyleCodeWithNull := frequency_table_with_null(City/LifeStyleCode);
-// result = "0: 2; 1: 3; 2: 1; <null>: 1"
+// result = "<null>: 1; 0: 2; 1: 3; 2: 1"
 
 attribute<string> freqLifeStyleCodeWithNullPerRegion (Region) := frequency_table_with_null(City/LifeStyleCode, City/Region_rel);
 ```
@@ -59,7 +63,7 @@ attribute<string> freqLifeStyleCodeWithNullPerRegion (Region) := frequency_table
 | **"2: 1"**                            |
 | **"0: 2"**                            |
 | **"1: 1"**                            |
-| **"1: 1; &lt;null&gt;: 1"**          |
+| **"&lt;null&gt;: 1; 1: 1"**          |
 | **""**                                |
 
 *domain Region, nr of rows = 5*

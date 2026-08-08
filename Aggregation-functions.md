@@ -50,5 +50,6 @@ Aggregation [[functions|operators and functions]] are used to aggregate [[data i
 - [[max_index]] - *index number of the maximum value of the non null values*
 
 - [[as_unique_list|asUniqueList]]
+- [[as_unique_list_with_null]]
 - [[frequency_table]]  
 - [[frequency_table_with_null]]

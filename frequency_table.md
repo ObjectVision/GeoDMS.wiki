@@ -31,7 +31,7 @@ To include null values in the frequency table, use [[frequency_table_with_null]]
 
 ## since version
 
-14.4.0
+16.1.1
 
 ## example
 
