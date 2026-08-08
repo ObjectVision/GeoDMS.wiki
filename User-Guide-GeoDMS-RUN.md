@@ -3,6 +3,8 @@ To run the [[GeoDMSRun]], activate the Command Prompt Window. The GeoDMSRun.exe 
 -   (Optional) */Llogfilename* (since version 5.55)
 -   (Optional) any combination of /C1 /S1 /C2 /S2 /C3 /S3 to Clear or Set Multiple Threading level 1, 2, or 3. If these parameters are not     configured, the default settings (see the GUI, Tools> Options> Advanced dialog) are used. 
 -   (Optional) /CW or /SW, which sets or clears producing warnings on deprecated case mix-ups in tokens, which are item names and function names.
+-   (Optional, GeoDMS 20.10.0 and later) /Sq or /SQ to enable [[resource-aware scheduling|Resource-aware-scheduling]] for this run in shadow (log-only) resp. enforce mode; /Cq or /CQ to disable it. /SB*MB* (e.g. /SB65536 for 64 GB) caps the scheduler's admission memory budget at *MB* megabytes; /CB restores the derived budget.
+-   (Optional, GeoDMS 20.11.0 and later) /CF to switch off free-store drainage for this run, /SF to switch it back on (the default). With drainage on, freed memory blocks are handed back to the operating system once memory use passes the MemoryFlushThreshold percentage, instead of being kept in the free store for re-use. See the **MemoryDrainage** setting in [[(Registry) Settings]].
 -   (Required) *ConfigFileName*
 -   zero or more [[tree items|tree item]] names (space separated) to be calculated. Multiple item names can be specified, calculated results will be saved in storages where configured.
 
