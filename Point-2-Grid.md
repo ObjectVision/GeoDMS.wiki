@@ -22,10 +22,14 @@ unit<spoint> griddomain := range(
  // configuration of vector domain, with a point attribute in rdc coordinates
 unit<uint32> vectordomain: nrofrows = 4
 {
-   attribute<rdc> point: [{20427,69272},{17502,95885},{3188,80531},{12620,112190}];
+   attribute<rdc>  point: [{20427,69272},{17502,95885},{3188,80531},{12620,112190}];
+   attribute<bool> Ispoint := const(true,.);
+
 }
 
 attribute<griddomain> grid_7015_and_later_rel (vectordomain) := vectordomain/point[griddomain];
+// count number of points in grid
+attribute<uint32> count_per_griddomain (griddomain) := sum_uint32(vectordomain/Ispoint, grid_7015_and_later_rel);
 ```
 
 A grid and vector domain unit are configured, both with rdc as coordinate unit. In the last line the actual relation is configured. The [[value]] function works as the coordinates used are expressed in the same coordinates (in this case rdc).

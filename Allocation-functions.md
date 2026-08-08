@@ -50,6 +50,12 @@
   - *MaxClaims*: for each *TypeNames* { Domain of *PartioningAttribute* -> UInt32 }, 
   - *Threshold*: ->Int32)
 
+The heuristic regimes below take the same arguments as their discrete_alloc counterparts, but rank
+the land units once and then serve them in that order, without shadow prices and without
+reallocation. They are faster and not optimal; see their own pages.
+
+[[greedy_alloc]] serves the highest bidders first (ranked by best suitability):
+
 -   [[greedy_alloc_np|greedy_alloc]]
 -   [[greedy_alloc_sp|greedy_alloc]]
 -   [[greedy_alloc]]
@@ -57,6 +63,16 @@
 -   [[greedy_alloc_np_16|greedy_alloc]]
 -   [[greedy_alloc_sp_16|greedy_alloc]]
 -   [[greedy_alloc_16|greedy_alloc]]
+
+[[needy_alloc]] serves the neediest first (ranked by regret: best minus next best suitability):
+
+-   [[needy_alloc_np|needy_alloc]]
+-   [[needy_alloc_sp|needy_alloc]]
+-   [[needy_alloc]]
+
+-   [[needy_alloc_np_16|needy_alloc]]
+-   [[needy_alloc_sp_16|needy_alloc]]
+-   [[needy_alloc_16|needy_alloc]]
 
 ## definition
 
