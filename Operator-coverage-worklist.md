@@ -16,7 +16,7 @@ Adding the category link is enough to make these count as documented:
 - [[SubItem]]
 - [[Void]]
 
-## B. Tested operators without a wiki page (56)
+## B. Tested operators without a wiki page (55)
 
 These are verified working by the operator test; a page still needs to be written:
 
@@ -53,7 +53,6 @@ These are verified working by the operator test; a page still needs to be writte
 - null_u
 - null_u64
 - null_w
-- ordererd_union_data
 - reg_count_uint16
 - reg_count_uint8
 - select_uint16_with_attr_by_cond

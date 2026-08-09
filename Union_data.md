@@ -74,3 +74,4 @@ unit<uint32> HollandCity := union_unit(NHCity, ZHCity)
 ## see also
 
 - [[union_unit]]
+- [[ordered_union_data]] - *the variant with which is stated that all unioned values are non-decreasing*
