@@ -30,13 +30,13 @@ count(i, j) = rowCount(i) * colCount(j)
 
 So a W × H *orgGridUnit* costs W + H reductions instead of W · H cell visits, and the retained state is W + H numbers instead of the full result.
 
-When the transformation is *not* coordinate separable, the counts have to be scattered from the source: every *orgGridUnit* cell is transformed and incremented into the destination. Destination cells are then no longer independent of one another, so this runs as one pass over the source tiles and the result cannot be tile pipelined. The same holds without MT3: the result is then calculated as a whole.
+A transformation is coordinate separable in cases 1 and 2 below. When it is *not*, the counts have to be scattered from the source: every *orgGridUnit* cell is transformed and incremented into the destination. Destination cells are then no longer independent of one another, so this runs as one pass over the source tiles and the result cannot be tile pipelined. The same holds without MT3: the result is then calculated as a whole.
 
 ### different SpatialReferences
 
 The *orgGridUnit* and the *dstGridUnit* need not share a [[SpatialReference]]. Three cases are handled differently, in increasing cost:
 
-1. **Same SpatialReference, different [[Projection]].** Two grids over the same coordinate unit that differ only in grid size and offset — the usual grid-to-grid case. The conversion is the per-axis affine composed from the two `UnitProjection`s; **no PROJ call is made at all**.
+1. **Same SpatialReference, different [[Projection]].** Two grids over the same coordinate unit that differ only in grid size and offset — the usual grid-to-grid case. The conversion is the per-axis affine composed from the two `UnitProjection`s, which is separable by construction: **no PROJ call is made at all**, and the outer product below applies just as it does to case 2.
 
 2. **Different SpatialReference, coordinate separable.** GDAL/PROJ is used, but the transformation is recognised as one whose easting is a function of the longitude alone and whose northing is a function of the latitude alone. Only one transformed x per *orgGridUnit* column and one transformed y per row are computed: **W + H** PROJ calls for the whole domain instead of W · H. The prime example is Web Mercator (`EPSG:3857`) to and from LatLong (`EPSG:4326`), both over the WGS 84 datum. Also recognised: Mercator (`merc`, e.g. `EPSG:3395`), Equirectangular / Plate Carrée (`eqc`), Miller (`mill`) and Cylindrical Equal Area (`cea`), each against an unchanged datum.
 
