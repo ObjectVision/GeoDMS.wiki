@@ -10,4 +10,5 @@ Logical [[functions|operators and functions]] are used to provide basic comparis
 
 - [[bitand]] - *bitwise and operator*
 - [[bitor]] - *bitwise or operator*
+- bitxor - *bitwise xor of two integer data items*
 - [[complement]] - *bitwise not operator*

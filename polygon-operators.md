@@ -6,6 +6,7 @@ Back to [[Geometric functions]]
 - [[centroid]] - *center of mass of each polygon*
 - [[mid]] - *a point in the polygon, cheaper than [[centroid]]*
 - [[outer_single_polygon]] - *outer ring of a single polygon (drops holes)*
+- outer_multi_polygon - *outer ring(s) of each multi_polygon (drops the holes)*
 - [[geos_buffer]] - *buffer of a (multi)polygon, geos implementation*
 - [[canyon]] - *street-canyon heights for road points from surrounding heights*
 - [[centroid_or_mid]] - *the centroid if located within the polygon, otherwise a mid-point*
@@ -54,6 +55,9 @@ To be developed operators:
 - [[bp_split_union_polygon]] (or old syntax [[split_partitioned_union_polygon]]) - *dissolve polygons (optionally grouped by attribute), then split into individual parts (integer coordinates). Combination of [[split_polygon]] and [[partitioned_union_polygon|partitioned_union_polygon (dissolve by attribute)]]*
 - [[bp_union]] - *element-wise union of two polygon arrays (integer coordinates)*
 - [[bp_union_polygon]] (or old syntax [[union_polygon (dissolve)]] or [[partitioned_union_polygon (dissolve by attribute)]]) - *dissolve all polygons into one, optionally grouped by a partition attribute (integer coordinates)*
+- bp_polygon_filtered, bp_union_polygon_filtered, bp_split_polygon_filtered, bp_split_union_polygon_filtered - *bp-set operations that drop rings smaller than the given area*
+- bp_polygon_inflated, bp_union_polygon_inflated, bp_split_polygon_inflated, bp_split_union_polygon_inflated - *bp-set operations after growing the polygons with the given distance*
+- bp_polygon_deflated, bp_union_polygon_deflated, bp_split_polygon_deflated, bp_split_union_polygon_deflated - *bp-set operations after shrinking the polygons with the given distance*
 - [[bp_xor]] - *element-wise symmetric difference of two polygon arrays (integer coordinates)*
 - [[polygon inflated]] - *increases each polygon by expanding its boundary outward*
 - [[polygon deflated]] - *decreases each polygon by contracting its boundary inward*

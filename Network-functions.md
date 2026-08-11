@@ -14,6 +14,8 @@ These pages document what each function does and how to call it. For the methods
 - [[connect_info]] - *information for each point on the connection to an arc/polygon data item, as made by the connect function*
 - [[connect_info_eq]] - *information for each point on the connection to an arc/polygon data item, as made by the connect_eq function*
 - [[connect_info_ne]] - *information for each point on the connection to an arc/polygon data item, as made by the connect_ne function*
+- dist_info_eq - *as [[dist_info]], but points only connect to arcs with an EQUAL (uint32) match value*
+- dist_info_ne - *as [[dist_info]], but points only connect to arcs with an UNequal (uint32) match value*
 - [[dist_info]] - *variant of [[connect_info]] to only show the distance between arc/polygon data item and points*
 - [[connected_parts]] - *the connected (sub)networks that exist in a set of links*
 - [[strongly_connected_components]] - *identifies strongly connected components in a directed graph*
@@ -42,3 +44,5 @@ These pages document what each function does and how to call it. For the methods
 
 - [[trace_back]] - *the amount of flow for each link in the network.*
 - [[service_area]] - *the relation to the nearest destination node for each node in the node set.*
+
+- spatialIndex - *quadtree cell id per (lowerbound, upperbound) range; the level argument type selects the result type (uint4 level -> uint32 id, uint2 -> uint8, bool -> uint4)*
