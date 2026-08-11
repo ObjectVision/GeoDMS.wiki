@@ -25,3 +25,5 @@ See also:
 -   [[last_point]] - *last point of each sequence*
 -   [[split_piped_string]] - *split strings by pipe character*
 -   [[split_multi_linestring]] - *split multi-linestrings at undefined points*
+-   [[points2arc]] - *as [[Points2sequence]], resulting in arc composition*
+-   [[sequence_element_count]] - *number of points of each sequence*

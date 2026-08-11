@@ -31,12 +31,13 @@ Selection functions can be found on the separate page: [[Selection functions]].
 
 <!-- -->
 - [[unique]] - *configures a new unit, based on the unique values*
+- unique_with_null - *is the [[unique]] variant that keeps a null entry when the input contains null values*
 - [[unique_uint8_16_32_64]] - *configures a new unit, based on the unique values, with a uint8_16_32_64 values unit*
 - [[union]] - *obsolete, only in use for backward compatibility*
 - [[union_unit]] - *configures a new unit, based on the union of other units*
 - [[union_unit_uint8_16_32_64]] - *configures a new unit, based on the union of other units, with a uint8_16_32_64 values unit*
 - [[union_data]] - *configures a new attribute, based on the union of other data items*
-- [[ordered_union_data]] - *union_data variant, stating that all unioned values are non-decreasing*
+- [[ordered_union_data]] - *union_data variant, stating that all unioned values are non-decreasing; registered operator name [[ordererd_union_data]] (sic)*
 - [[combine]] - *configures a new unit, based on the Cartesian product of other units*
 - [[combine_unit_uint8_16_32_64]] - *configures a new unit, without subitems, based on the Cartesian product of other units, with a uint8_16_32_64 values unit*
 - [[combine_uint8_16_32_64]] - *configures a new unit, based on the Cartesian product of other units, with a uint8_16_32_64 values unit*

@@ -14,6 +14,7 @@ Point operators create, decompose, and measure [[point]] geometries. For buffer 
 - [[Get_Y]] - *get the Y coordinate of each point*
 - [[dist(ance)|dist]] - *calculate the Euclidean distance between two point sets (element-wise)*
 - [[sq(ua)r(e)dist(ance)|dist2]] - *calculate the squared Euclidean distance between two point sets (element-wise); faster than dist when only ranking is needed*
+- [[sqrdist]] - *square distance between two points, see [[dist2]]*
 - [[join_near_values]] - *find all pairs of points from two datasets within a specified distance*
 - [[triangualize]] - *Delaunay triangulation of a point set, as a network with one row per edge*
 - [[voronoi]] - *Voronoi (Thiessen) cell polygon per point, clipped to a given extent; the dual of triangualize*
@@ -38,5 +39,3 @@ Point operators create, decompose, and measure [[point]] geometries. For buffer 
 
 * [[cgal_buffer_point]] - *creates a circular buffer polygon around each single point (CGAL)*
 * [[cgal_buffer_multi_point]] - *creates a buffer polygon enclosing all points per entity (CGAL)*
-
-

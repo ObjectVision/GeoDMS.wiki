@@ -34,7 +34,9 @@ String [[functions|Operators and functions]] operate on [[data items|data item]]
 -   [[asList]] - *aggregates string values to a new string data item with a configurable character separator*
 -   [[asUniqueList]] - *aggregates the unique string values to a new string data item with a configurable character separator*
 -   [[asExprList]] - *aggregates string values to a new string data item, semicolon delimited and single quoted*
+- asExprList_with_null - *is the [[asExprList]] variant that includes null values*
 -   [[asItemList]] - *aggregates string values to a new string data item, comma delimited*
+- asItemList_with_null - *is the [[asItemList]] variant that includes null values*
 -   [[asDataString]] - *aggregates string values to a new string parameter, comma delimited and single quoted*
 
 <!-- -->

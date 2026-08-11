@@ -4,79 +4,17 @@ Notes:
 - the `for_each_*` suffix family (1632 registered letter combinations of one metascript construct) is collapsed; document them on the [[for_each]] page only.
 - typed suffix variants (`sum_uint32`, `argmax_uint8`, `select_uint16_*`, ...) are best documented as variant lists on their base page rather than as separate pages.
 
-## A. Tested operators with an existing page that is not linked from any category page (7)
+## A. Tested operators with an existing page that is not linked from any category page (0)
 
 Adding the category link is enough to make these count as documented:
 
-- [[geos_buffer]]
-- [[mid]]
-- [[outer_single_polygon]]
-- [[points2arc]]
-- [[sqrdist]]
-- [[SubItem]]
-- [[Void]]
 
-## B. Tested operators without a wiki page (55)
+## B. Tested operators without a wiki page (0)
 
 These are verified working by the operator test; a page still needs to be written:
 
-- argmax_alldefined_uint16
-- argmax_alldefined_uint8
-- argmax_ifdefined_uint16
-- argmax_ifdefined_uint8
-- argmax_uint16
-- argmax_uint8
-- argmin_alldefined_uint16
-- argmin_alldefined_uint8
-- argmin_ifdefined_uint16
-- argmin_ifdefined_uint8
-- argmin_uint16
-- argmin_uint8
-- asExprList_with_null
-- asItemList_with_null
-- canyon
-- ClassifyNonzeroEqualCount
-- corr
-- cov
-- DocData
-- DocStorageManagers
-- dyna_segment_with_ends
-- exp
-- log
-- null_b
-- null_c
-- null_d
-- null_f
-- null_i
-- null_i64
-- null_s
-- null_u
-- null_u64
-- null_w
-- reg_count_uint16
-- reg_count_uint8
-- select_uint16_with_attr_by_cond
-- select_uint16_with_attr_by_org_rel
-- select_uint16_with_org_rel
-- select_uint32_with_attr_by_cond
-- select_uint32_with_attr_by_org_rel
-- select_uint32_with_org_rel
-- select_uint8_with_attr_by_cond
-- select_uint8_with_attr_by_org_rel
-- select_uint8_with_org_rel
-- sequence_element_count
-- sum_float64
-- sum_int16
-- sum_int32
-- sum_int64
-- sum_int8
-- sum_uint16
-- sum_uint32
-- sum_uint64
-- sum_uint8
-- unique_with_null
 
-## C. Registered operator groups that are neither tested nor documented (166)
+## C. Registered operator groups that are neither tested nor documented (161)
 
 Triage: test and document, or mark as internal in the test exclusion list (batch/generic/operator_coverage_exclusions.txt in GeoDMS-Test):
 
@@ -105,7 +43,6 @@ Triage: test and document, or mark as internal in the test exclusion list (batch
 - claim_minmax_corrF32D
 - claim_minmax_corrF32L
 - claim_minmax_corrF64
-- ClassifyNonzeroEqualInterval
 - collect_by_org_rel
 - combine_uint16
 - combine_uint32
@@ -123,9 +60,6 @@ Triage: test and document, or mark as internal in the test exclusion list (batch
 - dijkstra_m
 - dijkstra_m64
 - dijkstra_s
-- discrete_alloc_16
-- discrete_alloc_np_16
-- discrete_alloc_sp_16
 - dist_info_eq
 - dist_info_ne
 - district_4
@@ -161,7 +95,6 @@ Triage: test and document, or mark as internal in the test exclusion list (batch
 - griddist_zonal_untiled
 - griddist_zonal_untiled_latitude_specific
 - IntegrityCheck
-- ipf_alloc
 - iterate
 - join_equal_values_uint16
 - join_equal_values_uint32

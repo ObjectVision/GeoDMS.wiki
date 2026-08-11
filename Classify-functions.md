@@ -7,4 +7,6 @@ Classify [[functions|operators and functions]] are used to classify the [[values
 - [[ClassifyUniqueValues]]
 - [[ClassifyJenksFisher]]
 - [[ClassifyNonzeroJenksFisher]]
+- [[ClassifyNonzeroEqualCount]] - *[[ClassifyEqualCount]] on the nonzero values only*
+- [[ClassifyNonzeroEqualInterval]] - *[[ClassifyEqualInterval]] on the nonzero values only*
 - [[ClassifyLogInterval]]

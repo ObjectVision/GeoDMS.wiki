@@ -4,6 +4,10 @@ Back to [[Geometric functions]]
 
 - [[area]] - *calculates the surface area of each polygon*
 - [[centroid]] - *center of mass of each polygon*
+- [[mid]] - *a point in the polygon, cheaper than [[centroid]]*
+- [[outer_single_polygon]] - *outer ring of a single polygon (drops holes)*
+- [[geos_buffer]] - *buffer of a (multi)polygon, geos implementation*
+- [[canyon]] - *street-canyon heights for road points from surrounding heights*
 - [[centroid_or_mid]] - *the centroid if located within the polygon, otherwise a mid-point*
 - [[poly2grid]] - *a grid representation of polygons*
 - [[poly2grid_untiled]] - *a grid representation of polygons (untiled variant)*

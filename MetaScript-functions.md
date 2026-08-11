@@ -9,3 +9,7 @@ Metascript [[functions|Operators and functions]] are used to generate script (li
 -   [[SubItem_PropValues]] - *a domain unit with a string attribute containing the property values of the direct subitems*
 -   [[Inherited_PropValues]] - *a domain unit with a string attribute containing the property values of the direct subitems of the item argument and of all referred items in the namespace.*
 -   [[SubTree_PropValues]] - *a domain unit with a string attribute containing the property values of all subitems*
+
+- [[subitem]] - *access a subitem by name*
+- [[DocData]] - *introspection: all registered operators as data*
+- [[DocStorageManagers]] - *introspection: all registered storage managers as data*

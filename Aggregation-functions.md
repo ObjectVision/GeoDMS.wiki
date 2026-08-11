@@ -2,6 +2,15 @@ Aggregation [[functions|operators and functions]] are used to aggregate [[data i
 
 - [[count]]
 - [[sum]]
+- sum_float64 - *is the [[sum]] variant resulting in a float64 data item*
+- sum_int8 - *is the [[sum]] variant resulting in a int8 data item*
+- sum_int16 - *is the [[sum]] variant resulting in a int16 data item*
+- sum_int32 - *is the [[sum]] variant resulting in a int32 data item*
+- sum_int64 - *is the [[sum]] variant resulting in a int64 data item*
+- sum_uint8 - *is the [[sum]] variant resulting in a uint8 data item*
+- sum_uint16 - *is the [[sum]] variant resulting in a uint16 data item*
+- sum_uint32 - *is the [[sum]] variant resulting in a uint32 data item*
+- sum_uint64 - *is the [[sum]] variant resulting in a uint64 data item*
 - [[mean]]
 - [[minimum|min]]
 - [[maximum|max]]
@@ -31,7 +40,9 @@ Aggregation [[functions|operators and functions]] are used to aggregate [[data i
 - [[standard deviance(sd)|standard deviance(sd)]] - *(alternative page)*
 - [[(var)iance|variance]] - *(alternative page)*
 - [[(corr)elation|correlation]]
+- [[corr|correlation]] - *short operator name for correlation*
 - [[(cov)ariance|covariance]]
+- [[cov|covariance]] - *short operator name for covariance*
 
 <!-- -->
 
@@ -47,6 +58,8 @@ Aggregation [[functions|operators and functions]] are used to aggregate [[data i
 - pcount_uint32 - *is the [[pcount]] variant resulting in uint32 data item*
 - [[mapping_count]] - *count the number of cells of a grid unit in another grid unit*
 - [[reg_count]] - *count the non null values of an attribute towards a regional level*
+- reg_count_uint16 - *is the [[reg_count]] variant resulting in a uint16 data item*
+- reg_count_uint8 - *is the [[reg_count]] variant resulting in a uint8 data item*
 
 <!-- -->
 
