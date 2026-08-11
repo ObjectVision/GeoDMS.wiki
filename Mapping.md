@@ -20,9 +20,9 @@ The result takes part in [[tile pipelining|GeoDMS-Default-Tiling]]: under multi-
 
 For a coordinate separable transformation (see below) what is retained between those recomputations is not the relation but the two transformed coordinate arrays — one transformed x per *SrcUnit* column and one transformed y per row. A cell (r, c) is then read back as (x[c], y[r]). For a W × H domain that is W + H retained values instead of W · H, and refilling a released tile costs no coordinate transformation at all — which is what makes releasing it cheap enough to be the default. Measured on a 49 M cell grid, filling the tiles from those two arrays is indistinguishable from merely enumerating the domain.
 
-### different SpatialReferences
+### SpatialReference and Projection handling
 
-The *SrcUnit* and the *DstUnit* need not share a [[SpatialReference]]. Three cases are handled differently, in increasing cost:
+The *SrcUnit* and the *DstUnit* need not share a [[SpatialReference]]. Three cases are distinguished, in increasing cost. The first two are handled the same way — through the two transformed coordinate arrays — and differ only in whether PROJ is needed to fill those arrays:
 
 1. **Same SpatialReference, different [[Projection]].** Two grids over the same coordinate unit that differ only in grid size and offset — the usual grid-to-grid case. The conversion is the per-axis affine composed from the two `UnitProjection`s, which is separable by construction: **no PROJ call is made at all**, and the transformed coordinate arrays are used just as they are in case 2.
 
@@ -46,7 +46,7 @@ The transformed coordinate arrays are addressed at absolute grid positions, so e
 
 7.119
 
-20.13.0: tile pipelining (MT3) of the result, and the handling of differing SpatialReferences described above.
+20.13.0: tile pipelining (MT3) of the result, and the coordinate-array treatment of every separable transformation described above — both the same-SpatialReference affine and separable CRS conversions.
 
 ## example
 
