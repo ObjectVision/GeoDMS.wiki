@@ -28,7 +28,7 @@ The plain **potential** function is a synonym for the fastest full-precision var
 - **potentialIpps64**: the default implementation. The convolution is calculated with a Fast Fourier Transformation (FFT); kernel and intermediate buffers are kept in float64, also for float32 arguments, to give a more precise result. A smoothing step is applied afterwards.
 - **potentialRaw64**: same as potentialIpps64, but without the smoothing step.
 - **potentialSlow**: the classic reference implementation with four nested loops, without FFT. It calculates the sums directly in the value type of the arguments. As no FFT is used, no oscillation artifacts occur and no smoothing is applied. It requires O(n\*m\*k\*j) operations for an n\*m grid and a k\*j kernel and is therefore much slower for large kernels; it is primarily meant for verifying and benchmarking the FFT-based variants.
-- **potentialPacked**: an FFT-based implementation that keeps the kernel buffer and the two per-tile working buffers (the padded input and the overlapping output) in float32 instead of widening them to float64, which roughly halves the memory that the convolution needs. The FFT itself is evaluated in double precision in both cases, so the loss of precision is limited to what is stored in those buffers. Only available for float32 arguments.
+- **potentialPacked**: an FFT-based implementation that keeps the kernel buffer and the two per-tile working buffers (the padded input and the overlapping output) in float32 instead of widening them to float64. The FFT itself is evaluated in double precision in both cases -- the double-precision FFTW3 transform allocates its own float64 work buffers regardless -- so the loss of precision is limited to what is stored in the packed buffers, and the memory that the convolution needs goes down by about a sixth rather than by half. Only available for float32 arguments.
 - **potentialRawPacked**: same as potentialPacked, but without the smoothing step.
 
 ## description
@@ -37,7 +37,7 @@ The plain **potential** function is a synonym for the fastest full-precision var
 
 **naming**: the *Ipps* part of the names refers to the Intel Performance Primitives signal processing library that was originally used for the FFT-based implementation. The current implementation uses the [FFTW3](https://www.fftw.org/) library; the operator names have been kept.
 
-**which variant to use**: for regular use, apply [[potential]]. Use potentialRaw64 if near-zero result values are meaningful and must not be reset to zero by the smoothing step. Use potentialSlow to verify results of the FFT-based variants on small grids. Consider potentialPacked for large float32 grids where the memory that the convolution needs is a limiting factor.
+**which variant to use**: for regular use, apply [[potential]]. Use potentialRaw64 if near-zero result values are meaningful and must not be reset to zero by the smoothing step. Use potentialSlow to verify results of the FFT-based variants on small grids. The packed variants only trade a modest amount of memory against precision and are primarily meant for testing and benchmarking.
 
 ## applies to
 
