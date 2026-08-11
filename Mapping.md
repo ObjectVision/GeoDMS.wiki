@@ -24,7 +24,7 @@ For a coordinate separable transformation (see below) what is retained between t
 
 The *SrcUnit* and the *DstUnit* need not share a [[SpatialReference]]. Three cases are handled differently, in increasing cost:
 
-1. **Same SpatialReference, different [[Projection]].** Two grids over the same coordinate unit that differ only in grid size and offset — the usual grid-to-grid case. The conversion is the per-axis affine composed from the two `UnitProjection`s; **no PROJ call is made at all**. The affine is cheap enough per cell that mapping applies it directly rather than through the coordinate arrays.
+1. **Same SpatialReference, different [[Projection]].** Two grids over the same coordinate unit that differ only in grid size and offset — the usual grid-to-grid case. The conversion is the per-axis affine composed from the two `UnitProjection`s, which is separable by construction: **no PROJ call is made at all**, and the transformed coordinate arrays are used just as they are in case 2.
 
 2. **Different SpatialReference, coordinate separable.** GDAL/PROJ is used, but the transformation is recognised as one whose easting is a function of the longitude alone and whose northing is a function of the latitude alone. Only one transformed x per *SrcUnit* column and one transformed y per row are computed: **W + H** PROJ calls for the whole domain instead of W · H. The prime example is Web Mercator (`EPSG:3857`) to and from LatLong (`EPSG:4326`), both over the WGS 84 datum. Also recognised: Mercator (`merc`, e.g. `EPSG:3395`), Equirectangular / Plate Carrée (`eqc`), Miller (`mill`) and Cylindrical Equal Area (`cea`), each against an unchanged datum.
 
