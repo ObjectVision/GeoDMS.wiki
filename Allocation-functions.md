@@ -36,9 +36,9 @@
   - *MaxClaims*: for each *TypeNames* { Domain of *PartioningAttribute* -> UInt32 }, 
   - *Threshold*: ->Int32)
 
-- discrete_alloc_np_16
-- discrete_alloc_sp_16
-- discrete_alloc_16(
+- discrete_alloc_np_16 - *as [[discrete_alloc_np|Function discrete alloc np]] for a uint16 land use type set*
+- discrete_alloc_sp_16 - *as [[discrete_alloc_sp|Function discrete alloc sp]] for a uint16 land use type set*
+- [[discrete_alloc_16|Function discrete alloc]](
   - *TypeNames*: (LUT: Uint16)->ItemName, 
   - *LandUnitDomain*, 
   - *SuitabilityMaps*: for each *TypeNames* { *LandUnitDomain*->Int32 }, 

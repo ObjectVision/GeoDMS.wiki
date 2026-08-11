@@ -53,3 +53,5 @@ Examples how to convert coordinates can be found [[here|coordinate conversions]]
 
 -   [[rgb]]
 -   [[AsHex]]
+
+- Void - *cast towards the void value type*

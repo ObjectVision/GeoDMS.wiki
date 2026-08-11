@@ -17,6 +17,12 @@ Ordering [[functions|operators and functions]] are used to compare or order [[da
 <!-- -->
 
 - [[argmax]] - *the order number of the argument with the highest value*
+- argmax_uint16 - *is the [[argmax]] variant resulting in a uint16 data item*
+- argmax_uint8 - *is the [[argmax]] variant resulting in a uint8 data item*
+- argmax_alldefined_uint16 - *is the [[argmax_alldefined]] variant resulting in a uint16 data item*
+- argmax_alldefined_uint8 - *is the [[argmax_alldefined]] variant resulting in a uint8 data item*
+- argmax_ifdefined_uint16 - *is the [[argmax_ifdefined]] variant resulting in a uint16 data item*
+- argmax_ifdefined_uint8 - *is the [[argmax_ifdefined]] variant resulting in a uint8 data item*
 - argmax_uint8_16 - *versions of the [[argmax]] function resulting in a uint8/16 data item*
 - [[argmax_alldefined]] - *variant of the [[argmax]] with defined values for all defined arguments*
 - argmax_alldefined_uint8_16 - *versions of the [[argmax_alldefined]] function resulting in a uint8/16 data item*
@@ -26,6 +32,16 @@ Ordering [[functions|operators and functions]] are used to compare or order [[da
 <!-- -->
 
 - [[argmin]] - *the order number of the argument with the lowest value*
+- argmin_uint16 - *is the [[argmin]] variant resulting in a uint16 data item*
+- argmin_uint8 - *is the [[argmin]] variant resulting in a uint8 data item*
+- argmin_alldefined_uint16 - *is the [[argmin_alldefined]] variant resulting in a uint16 data item*
+- argmin_alldefined_uint8 - *is the [[argmin_alldefined]] variant resulting in a uint8 data item*
+- argmin_ifdefined_uint16 - *is the [[argmin_ifdefined]] variant resulting in a uint16 data item*
+- argmin_ifdefined_uint8 - *is the [[argmin_ifdefined]] variant resulting in a uint8 data item*
+- argmin_fast - *[[argmin]] without null-checking (use only on fully defined data)*
+- argmax_fast - *[[argmax]] without null-checking (use only on fully defined data)*
+- min_elem_fast - *[[min_elem]] without null-checking (use only on fully defined data)*
+- max_elem_fast - *[[max_elem]] without null-checking (use only on fully defined data)*
 - argmin_uint8_16 - *versions of the [[argmin]] function resulting in a uint8/16 data item*
 - [[argmin_alldefined]] - *variant of the [[argmin]] with defined values for all defined arguments*
 - argmin_alldefined_uint8_16 - *versions of the [[argmin_alldefined]] function resulting in a uint8/16 data item*
