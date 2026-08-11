@@ -65,5 +65,5 @@ attribute<float32> potgrid (GridDomain) := potential(float32(sourcegrid), pot3Ra
 *GridDomain, nr of rows = 5, nr of cols = 5*
 
 ## see also
-- [[Potential variants|Potential-variants]]: potentialIpps64, potentialRaw64, potentialSlow, potentialPacked and potentialRawPacked
+- [[Potential variants|Potential-variants]]: potential64, potentialRaw64, potentialSlow, potential32 and potentialRaw32
 - [[proximity]]

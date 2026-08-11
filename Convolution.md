@@ -5,7 +5,7 @@ requires O(n\*m\*k\*j) operations.
 
 To make this possible, the 2D *n* \* *m* grid and *k* \* *j* grid are translated to two uniform signals of *N* = (*n*+*k*−1) \* (*m*+*j*−1) elements each with appropriate zero-padding.
 
-The resulting grid can sometimes contain small round-off errors resulting from different frequencies that have to cancel-out, especially in empty zero-valued regions sometimes very small values occur, sometimes even negative when all input is non-negative. In order to remove these undesired artifacts, a smoothing post-processing is performed by default that resets to zero all values that are nearer to zero than $\\sqrt{\\sum\\limits_i(v_i^2) \\over 1000000000.0}$. The [[raw variants|Potential-variants]] (potentialRaw64 and potentialRawPacked) do not perform this post-processing.
+The resulting grid can sometimes contain small round-off errors resulting from different frequencies that have to cancel-out, especially in empty zero-valued regions sometimes very small values occur, sometimes even negative when all input is non-negative. In order to remove these undesired artifacts, a smoothing post-processing is performed by default that resets to zero all values that are nearer to zero than $\\sqrt{\\sum\\limits_i(v_i^2) \\over 1000000000.0}$. The [[raw variants|Potential-variants]] (potentialRaw64 and potentialRaw32) do not perform this post-processing.
 
 ## note: polygon convolution (Minkowski sum)
 

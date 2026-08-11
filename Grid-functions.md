@@ -18,9 +18,9 @@ Grid [[functions|operators and functions]] are used to calculate with [[data ite
 
 -   [[potential]] - *a neighborhood operation to sum the values of neighbouring cells in a grid, based on a kernel*
 - potentialSlow - *[[potential]] with the direct (non-FFT) reference backend; identical result*
-- potentialIpps64 - *[[potential]] with the IPP 64-bit FFT backend; identical result*
-- potentialRaw64 - *[[potential]] with the raw IPP 64-bit backend; identical result*
-- potentialPacked, potentialRawPacked - *packed-FFTW backends; currently unusable on generic input (GeoDMS issue 1174)*
+- potential64 - *[[potential]] with the float64 FFT backend; identical result*
+- potentialRaw64 - *[[potential]] with the float64 FFT backend, without the smoothing step*
+- potential32, potentialRaw32 - *[[potential]] with the float32 FFT backend: half the memory, a relative error in the order of 10^-6*
 -   [[proximity]] - *a neighborhood operation to get the maximum value of neighbouring cells in a grid, based on a kernel*
 -   [[diversity]] - *the number of different occurrences in the neighbourhood of each cell in a grid*
 

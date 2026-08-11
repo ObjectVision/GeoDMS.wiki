@@ -69,10 +69,10 @@ What are these?
 - [[greedy_alloc]]
 - greedy_alloc_16
 - [[potential]]
-- potentialIpps64
-- potentialPacked
+- potential32
+- potential64
+- potentialRaw32
 - potentialRaw64
-- potentialRawPacked
 - potentialSlow
 
 
