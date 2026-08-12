@@ -24,7 +24,23 @@ The number of entries/elements of a [[domain unit]] can be configured with this 
 - all arguments can be configured explicitly, but can also be the results of calculations.
 - the *startvalue* argument can be different than the default value of 0.
 
-In earlier GeoDMS versions also a range property was in use. This property was used to specify the range of a unit with two arguments, a *startvalue* and *endvalue*. This property is no longer supported.
+## range property
+
+Next to the range function there is a range [[property]], which sets the same half open range from a string:
+
+```
+unit<uint32> Province: range = "[1, 13)";
+```
+
+The range function is to be preferred in new configurations: its arguments can be the result of a calculation, whereas the property takes a literal string. The property is what GeoDMS itself writes when it records a calculated unit range, for instance in the `0Dictionary.dms` of an [[MMD]] storage.
+
+For a two-dimensional unit each bound is a point. **Since GeoDMS 20.14.0** those points are tagged, so the coordinate order is stated rather than assumed:
+
+```
+unit<fpoint> rdc_meter: range = "[xy(0; 300000), xy(280000; 625000))";
+```
+
+`yx(y; x)` is accepted as well, and so is the legacy untagged `{first, second}`, which always meant `{row, col}`. See [[XY-order]] for the full description.
 
 ## applies to
 
@@ -68,15 +84,15 @@ unit<spoint> GridDomain := range(spoint, point(10s, 14s), point(15s, 19s))
 }
 ```
 
-GridDomain/id
+GridDomain/id, as rendered since GeoDMS 20.14.0 (before that: `{10, 14}` for the first cell, see [[XY-order]])
 
-|         |         |          |         |         |
-|--------:|--------:|---------:|--------:|--------:|
-| (10,14) | (10,15) | (10,16)  | (10,17) | (10,18) |
-| (11,14) | (11,15) | (11,16)  | (11,17) | (11,18) |
-| (12,14) | (12,15) | (12,16)  | (12,17) | (12,18) |
-| (13,14) | (13,15) | (13,16)  | (13,17) | (13,18) |
-| (14,14) | (14,15) | (14,16)  | (14,17) | (14,18) |
+|            |            |            |            |            |
+|-----------:|-----------:|-----------:|-----------:|-----------:|
+| xy(14; 10) | xy(15; 10) | xy(16; 10) | xy(17; 10) | xy(18; 10) |
+| xy(14; 11) | xy(15; 11) | xy(16; 11) | xy(17; 11) | xy(18; 11) |
+| xy(14; 12) | xy(15; 12) | xy(16; 12) | xy(17; 12) | xy(18; 12) |
+| xy(14; 13) | xy(15; 13) | xy(16; 13) | xy(17; 13) | xy(18; 13) |
+| xy(14; 14) | xy(15; 14) | xy(16; 14) | xy(17; 14) | xy(18; 14) |
 
 *GridDomain, nr of rows = 5, nr of cols = 5*
 

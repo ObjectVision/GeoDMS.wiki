@@ -25,7 +25,7 @@ Since GeoDMS version 7.015 this is done with the [[value]] function, see [[Confi
 ## example
 
 ```
-unit<fpoint> rdc_meter: range = "[{300000, 0}, {625000, 280000})";
+unit<fpoint> rdc_meter: range = "[xy(0; 300000), xy(280000; 625000))";
 unit<spoint> rdc_100 :=
    range(
       gridset(

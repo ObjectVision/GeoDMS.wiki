@@ -11,7 +11,7 @@ The example presents how to configure all [[arguments|argument]] and the functio
 
 container Allocation
 {
-	unit<fpoint>  TestCoords : Range = "[{100, 0}, {600, 600})";
+	unit<fpoint>  TestCoords : Range = "[xy(0; 100), xy(600; 600))";
 	unit<float32> Meter      := BaseUnit('m', float32);
 	unit<float32> Meter2     := Meter * Meter;
 	unit<float32> Ha         := 10000.0 * Meter2;

@@ -22,7 +22,7 @@ The dist2 function is mainly used in the configuration of a [[kernel]], used for
 ## example
 
 ```
-unit<spoint> pot3Range: range = "[{-1, -1}, {2, 2})"
+unit<spoint> pot3Range: range = "[xy(-1; -1), xy(2; 2))"
 {
    attribute<uint32> distMatr := dist2(point(0s, 0s, pot3Range), uint32);
 };

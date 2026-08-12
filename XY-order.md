@@ -23,6 +23,37 @@ Starting from GeoDMS 14.9.0, the point function and point literal syntax are mar
 * We've planned to internally revert the (first=row, second=col) order to (first=x, second=y) order to guarantee that DMS-order == traditional-GIS-order in GeoDMS 15.0.0; we expect the [[area]] function and boost::polygon clipping functions to be unaffected (as its implementation takes the definition of the DMS-order into account). Still, conversions to string, CSV output, and table-column representation will be affected.
 * in a later version, the old functions that depend on the ConfigPointColRow setting will become obsolete.
 
+## textual representation
+
+**Since GeoDMS 20.14.0**, every textual rendering of a point states which coordinate comes first, in the same `xy(..)` / `yx(..)` spelling that point literals in [[data blocks|data block]] have used since 18.1.0. Output is always **`xy(x; y)`**:
+
+| where | example |
+|---|---|
+| the [[range]] and [[cat_range]] [[property]] | `range = "[xy(0; 300000), xy(280000; 625000))"` |
+| the `Range` entry in an [[MMD]] `0Dictionary.dms` | `Range = "[xy(0; 0), xy(5; 4)) "` |
+| `string(..)` of a point | `xy(280000; 625000)` |
+| `string(..)` of an [[arc]] or [[polygon]] | `{5: xy(10; 10) xy(20; 10) xy(20; 20) xy(10; 20) xy(10; 10)}` |
+| the Range row of the [[detail pages]] | `From xy(0; 300,000) to xy(280,000; 625,000)` |
+
+Reading is lenient, so nothing that was configured earlier stops working:
+
+* `xy(x; y)` states the x coordinate first, `yx(y; x)` the y coordinate first;
+* a bare `{first, second}` is the **legacy untagged form** and always meant `{row, col}`, that is `{y, x}` — the same reading as before 20.14.0;
+* `,` and `;` are interchangeable, both between the two coordinates of a point and between the two bounds of a range.
+
+So the following four all denote the same rectangle, x in [0, 280000) and y in [300000, 625000):
+
+```
+unit<fpoint> rdc_meter: range = "[xy(0; 300000), xy(280000; 625000))"; // written by 20.14.0
+unit<fpoint> rdc_meter: range = "[xy(0, 300000), xy(280000, 625000))";
+unit<fpoint> rdc_meter: range = "[yx(300000, 0), yx(625000, 280000))";
+unit<fpoint> rdc_meter: range = "[{300000, 0}, {625000, 280000})";     // legacy, still accepted
+```
+
+Before 20.14.0 the untagged form was not only ambiguous but inconsistent: the range property rendered a point as `{row, col}` while the detail pages rendered the very same rectangle as `{col, row}`.
+
+The same release also stopped GeoDMS from rendering whole numbers in scientific notation — a coordinate of 300000 used to come out as `3e+05`, and with thousand separators switched on as the corrupted `3e,+05`. Plain notation is now used whenever the value permits it, and a value that does still need scientific notation never gets thousand separators.
+
 ## examples
 
 The following two examples show how to configure a geographic [[Grid Domain]] based on the setting for the X, Y order:

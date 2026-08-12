@@ -42,5 +42,18 @@ When domains are stored in the MMD and then read back, they are unrelated to the
 
 Furthermore, the user is responsible for first producing MMD data before using it.
 
+## the dictionary
+
+Next to the data files, an MMD folder holds a `0Dictionary.dms` describing what was written: the value type of each attribute and the [[range]] of each [[unit]] that is stored in the MMD. A domain that is stored in the MMD can only be read back when its range is recorded there, so this entry is what makes such a domain usable.
+
+For a two-dimensional unit the range is written with tagged coordinates **since GeoDMS 20.14.0**:
+
+```
+unit<ipoint> sub2d:
+	Range = "[xy(0; 0), xy(5; 4)) "
+```
+
+Dictionaries written by older versions use the untagged `{row, col}` form and keep being read correctly; see [[XY-order]]. Note that a dictionary written by 20.14.0 or later is not readable by an older GeoDMS if it contains a two-dimensional unit.
+
 ## since
 The format was available as early as 2024, but its initial problems have been resolved in version 18.1.2.

@@ -9,7 +9,7 @@ The example presents how to configure all [[arguments|argument]] and the functio
 ```
 container allocation
 {
-  unit<fpoint> TestCoords: Range = "[{300000, 0}, {625000, 280000})";
+  unit<fpoint> TestCoords: Range = "[xy(0; 300000), xy(280000; 625000))";
 
   unit<spoint> DomainGrid := range(
         gridset(TestCoords, point(  -500f, 500f, TestCoords), point(625000f, 10000f, TestCoords), spoint)
