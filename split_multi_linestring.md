@@ -22,7 +22,7 @@ unit<uint32> splitted_multi_linestring := split_multi_linestring (arc_poly_datai
 
 |**arc_poly_dataitem**|
 |---------------------|
-|0;{5: {100, 100} {null, null} {200, 200} {null, null} {300, 300}}|
+|0;{5: xy(100; 100) {null, null} xy(200; 200) {null, null} xy(300; 300)}|
 
 *SourceDomain, nr of rows = 1*
 
@@ -32,8 +32,8 @@ unit<uint32> splitted_multi_linestring := split_multi_linestring (arc_poly_datai
 
 |geometry|org_rel |
 |--------|--------|
-|{1; {100, 100}}|0|
-|{1; {200, 200}}|0|
-|{1; {300, 300}}|0|
+|{1; xy(100; 100)}|0|
+|{1; xy(200; 200)}|0|
+|{1; xy(300; 300)}|0|
 
 *Domain: splitted_multi_linestring, nr of rows = 3* 

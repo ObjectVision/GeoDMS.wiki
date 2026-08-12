@@ -49,7 +49,7 @@ This text means that an optimal allocation has been generated with an average ma
 
 This text means that no allocation was attempted because the claims themselves cannot be met, see [[FeasibilityTest]].
 
-`ClaimRange(type 0 (Urban), Nuts2 3 (ITC3: Liguria)) = [min 25883, max 26057]; 26062 allocated for price {0, 0}; `
+`ClaimRange(type 0 (Urban), Nuts2 3 (ITC3: Liguria)) = [min 25883, max 26057]; 26062 allocated for price xy(0; 0); `
 
 This indicates that five more land units were allocated than the max claim because no alternatives could be found for allocating urban land use without violating other restrictions.
 

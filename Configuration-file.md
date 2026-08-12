@@ -49,7 +49,7 @@ unit<uint32> PointSet : nrofrows = 4
 {
    attribute<fpoint> geometry : 
    [
-      {0,0},{1,1},{2,2},{3,3}
+      yx(0,0), yx(1,1), yx(2,2), yx(3,3)
    ];
 }
 ```

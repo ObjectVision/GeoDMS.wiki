@@ -33,15 +33,17 @@ attribute<fpoint> pointXY (ADomain) := point_xy(Xcoord, Ycoord, fpoint);
 
 | Ycoord | Xcoord | **pointXY** 1)       |
 |-------:|-------:|----------------------|
-| 401331 | 115135 | **{401331, 115135}** |
-| 399476 | 111803 | **{399476, 111803}** |
-| 399289 | 114903 | **{399289, 114903}** |
-| 401729 | 111353 | **{401729, 111353}** |
-| 398696 | 111741 | **{398696, 111741}** |
+| 401331 | 115135 | **xy(115135; 401331)** |
+| 399476 | 111803 | **xy(111803; 399476)** |
+| 399289 | 114903 | **xy(114903; 399289)** |
+| 401729 | 111353 | **xy(111353; 401729)** |
+| 398696 | 111741 | **xy(111741; 398696)** |
 
 *ADomain, nr of rows = 5*
 
-_1) default visualisation order of point data items in the table view is YX._
+_1) since GeoDMS 20.14.0 the table view renders a point as `xy(x; y)`, which states the
+coordinate order rather than leaving it to the reader; before that it showed the untagged
+`{y, x}`. See [[XY-order]]._
 
 ## see also
 * [[point_yx]]

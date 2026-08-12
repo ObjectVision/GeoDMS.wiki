@@ -43,17 +43,17 @@ unit<uint32> district_relations := point_in_all_polygons(Pointdomain/point, dist
 
 | Pointdomain/id | Pointdomain/label | Pointdomain/point |
 |---------------:|-------------------|-------------------|
-| 0              | A                 | {401331, 115135}  |
-| 1              | B                 | {399476, 111803}  |
-| 2              | C                 | {399289, 114903}  |
+| 0              | A                 | xy(115135; 401331)  |
+| 1              | B                 | xy(111803; 399476)  |
+| 2              | C                 | xy(114903; 399289)  |
 |                |                   |                   |
 
 *domain Pointdomain, nr of rows = 3*
 
 | District/id | District/geometry      |
 |------------:|------------------------|
-| 0           | {21:{403025, 113810},{4|
-| 1           | {17:{400990, 113269},{4|
+| 0           | {21:xy(113810; 403025),{4|
+| 1           | {17:xy(113269; 400990),{4|
 |             |                        |
 
 *domain District, nr of rows = 2*

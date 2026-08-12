@@ -22,7 +22,7 @@ unit<spoint> griddomain := range(
  // configuration of vector domain, with a point attribute in rdc coordinates
 unit<uint32> vectordomain: nrofrows = 4
 {
-   attribute<rdc>  point: [{20427,69272},{17502,95885},{3188,80531},{12620,112190}];
+   attribute<rdc>  point: [yx(20427,69272), yx(17502,95885), yx(3188,80531), yx(12620,112190)];
    attribute<bool> Ispoint := const(true,.);
 
 }

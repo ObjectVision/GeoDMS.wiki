@@ -86,10 +86,10 @@ attribute<float64>    griddist       (GridDomain) := griddist(resistance, GridDo
 
 | GridDomain_rel |
 |----------------|
-| {1, 1}         |
-| {1, 3}         |
-| {4, 1}         |
-| {4, 4}         |
+| xy(1; 1)         |
+| xy(3; 1)         |
+| xy(1; 4)         |
+| xy(4; 4)         |
 
 *domain destination, nr of rows = 4*
 
