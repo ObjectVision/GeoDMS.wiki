@@ -4,6 +4,20 @@
 
 ## DO NOT USE: current implementation does not produce reliable results
 
+Use [[geos_union_polygon]] instead; it is the recommended default for polygon set operations.
+
+Boost.Geometry documents invalid geometry as undefined behaviour, and unioning real-world
+polygons (BAG building footprints, for instance) regularly produces intermediate results that
+Boost.Geometry itself then rejects as invalid. Those get repaired with GEOS `MakeValid`, but the
+repair does not always yield geometry that Boost.Geometry accepts.
+
+Up to and including 20.13.0 the still-invalid geometry was passed on to `boost::geometry::union_`
+anyway, which could kill the process without any `[E]` line in the log
+([#1176](https://github.com/ObjectVision/GeoDMS/issues/1176)). Since that issue the engine cleans
+degenerate rings out of the repair result and raises a regular error instead of continuing into
+undefined behaviour, so a failure is now reported rather than fatal — but the operator still
+cannot complete a union over such data.
+
 ## syntax
 
 - bg_union_polygon(*polygon_data_item*)

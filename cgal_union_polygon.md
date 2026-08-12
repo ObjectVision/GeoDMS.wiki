@@ -30,6 +30,17 @@ The *cgal_* prefix of the function name indicates that the implementation of the
 
 14.0
 
+## known issue, fixed after 20.13.0
+
+Up to and including 20.13.0, reading a multi-polygon subtracted every inner ring from the whole
+polygon set instead of from the polygon that inner ring belongs to. A polygon nested inside
+another polygon's hole — an annex in the courtyard of a merged building block, for example — was
+therefore dropped. This only shows up on input that is itself a multi-polygon with holes, such as
+the result of an earlier union, and it cost about 0.3% of the area when uniting the partition
+unions of the BAG building footprints of inner-city Amsterdam
+([#1178](https://github.com/ObjectVision/GeoDMS/issues/1178)). Elementary unions of single
+polygons were never affected.
+
 ## example
 
 ```
