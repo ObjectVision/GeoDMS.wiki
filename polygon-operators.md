@@ -45,7 +45,7 @@ To be developed operators:
 - geos_outer_multi_polygon - *selects only the outer ring of a multi polygon; see [[bg_outer_multi_polygon]]*
 
 #### Operators based on the [[boost polygon]] library (usually slower than the _bg__-variants, and can only process integer coordinates):
-- [[bp_buffer_multi_polygon]] - *creates a buffer polygon around each multi polygon (integer coordinates)*
+- ~~[[bp_buffer_multi_polygon]]~~ - *removed in 20.13.0: never implemented; use bg_buffer_multi_polygon or geos_buffer_multi_polygon*
 - [[bp_difference]] - *element-wise difference of two polygon arrays (integer coordinates)*
 - [[bp_intersect]] - *element-wise intersection of two polygon arrays (integer coordinates)*
 - [[bp_overlay_polygon]] (or old syntax [[overlay_polygon]]) - *spatial overlay between two polygon datasets, producing all intersecting pairs (integer coordinates)*

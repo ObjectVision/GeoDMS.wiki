@@ -41,7 +41,7 @@ attribute<ipoint> buffer_geometry (polygon, road) := bp_buffer_linestring(road/g
 
 ## see also
 
-* [bp_buffer_multi_polygon](bp_buffer_multi_polygon)
+* [bg_buffer_multi_polygon](Bg_buffer_multi_polygon)
 * [geos_buffer_linestring](geos_buffer_linestring)
 * [bg_buffer_linestring](Bg_buffer_linestring)
 * [cgal_buffer_linestring](cgal_buffer_linestring)

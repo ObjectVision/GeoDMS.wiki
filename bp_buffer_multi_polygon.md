@@ -1,5 +1,7 @@
 *[Geometric functions](Geometric-functions) > bp_buffer_multi_polygon*
 
+> **REMOVED**: this operator name was registered but never implemented - calling it resulted in *There is no implemented operator for operator name ...* - and the name was removed in GeoDMS 20.13.0 (see [issue 1177](https://github.com/ObjectVision/GeoDMS/issues/1177)). Use [bg_buffer_multi_polygon](Bg_buffer_multi_polygon) or [geos_buffer_multi_polygon](geos_buffer_multi_polygon) instead; both accept float coordinates as well. The description below is kept for reference only.
+
 ## syntax
 
 * bp_buffer_multi_polygon(*polygon_data_item*, *buffer_distance*, *nrPointsInCircle*)

@@ -1,7 +1,5 @@
 *[[String functions]] HtmlDecode*
 
-> **NOT YET IMPLEMENTED**: as of GeoDMS 20.8.0 this operator name is registered but reserved; calling it results in *There is no implemented operator for operator name ...*. This page describes the intended behaviour.
-
 The HtmlDecode function decodes HTML-encoded strings back to their original form.
 
 ## syntax
@@ -20,10 +18,14 @@ Converts HTML-encoded strings back to their original format by replacing HTML en
 | `&gt;`     | `>`       |
 | `&amp;`    | `&`       |
 | `&quot;`   | `"`       |
-| `&#39;`    | `'`       |
-| `&nbsp;`   | (space)   |
+| `&apos;`   | `'`       |
+| `&nbsp;`   | no-break space (U+00A0, two bytes in UTF-8) |
 
-Also decodes numeric character references like `&#60;` and `&#x3C;`.
+The first five are the predefined XML/HTML entities that [[HtmlEncode]] produces, so `HtmlDecode(HtmlEncode(x))` returns `x`. `&nbsp;` is accepted as well because it is ubiquitous in HTML, although HtmlEncode never produces it.
+
+Also decodes numeric character references, decimal `&#60;` as well as hexadecimal `&#x3C;`, emitting the code point as UTF-8.
+
+Anything that is not a reference this function knows is copied through verbatim rather than being an error: an unknown name (`&unknown;`), an unterminated reference (`&amp x`) and an out-of-range numeric reference all stay as they are, since that is what the input meant literally. `&amp;lt;` therefore decodes to `&lt;`, not to `<`: decoding is applied once, not repeatedly.
 
 ## arguments
 
@@ -65,4 +67,4 @@ attribute<String> decoded (HtmlContent) := HtmlDecode(encoded);
 
 ## since version
 
-7.0
+20.13.0

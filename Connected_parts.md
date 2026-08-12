@@ -8,7 +8,9 @@
 
 The connected_parts function is used to find out **how many connected (sub)networks exist** in a set of [links](https://en.wikipedia.org/wiki/Network_topology).
 
-connected_parts(*F1*, *F2*) results in a new [[domain unit]] with as [[subitem]] the [[attribute]]: PartNr.
+connected_parts(*F1*, *F2*) results in a new [[domain unit]] with as [[subitem]] the [[attribute]]: part_rel.
+
+The same attribute is also generated under its old name **PartNr**, which is depreciated and will be removed in GeoDMS 21.x; use part_rel.
 
 The arguments *F1* and *F2* are the [[relations|relation]] towards the first and last node of a link set.
 
@@ -55,8 +57,8 @@ unit<uint32> connected_parts := connected_parts(F1, F2);
 
 *domain linkset, nr of rows = 20*
 
-| **PartNr** |
-|-----------:|
+| **part_rel** |
+|-------------:|
 | **0**      |
 | **1**      |
 | **0**      |

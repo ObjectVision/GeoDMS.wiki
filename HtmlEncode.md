@@ -1,7 +1,5 @@
 *[[String functions]] HtmlEncode*
 
-> **NOT YET IMPLEMENTED**: as of GeoDMS 20.8.0 this operator name is registered but reserved; calling it results in *There is no implemented operator for operator name ...*. This page describes the intended behaviour.
-
 The HtmlEncode function encodes strings for safe use in HTML content by escaping special characters.
 
 ## syntax
@@ -20,7 +18,9 @@ Converts strings to HTML-safe format by replacing special characters with HTML e
 | `>`       | `&gt;`     |
 | `&`       | `&amp;`    |
 | `"`       | `&quot;`   |
-| `'`       | `&#39;`    |
+| `'`       | `&apos;`   |
+
+These five are the predefined XML/HTML entities, and they are the only substitutions made: every other byte is passed through unchanged, so UTF-8 text stays UTF-8 instead of becoming a stream of numeric character references. [[HtmlDecode]] is the exact inverse.
 
 This prevents:
 - Cross-site scripting (XSS) vulnerabilities
@@ -70,4 +70,4 @@ parameter<String> html_template := '<div class="content">' + safe_html[0] + '</d
 
 ## since version
 
-7.0
+20.13.0

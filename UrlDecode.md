@@ -10,7 +10,7 @@ UrlDecode(strings: E->String) -> E->String
 
 ## definition
 
-Converts URL-encoded strings back to their original format by replacing percent-encoded sequences with the corresponding characters (e.g., %20 becomes space, %26 becomes &).
+Converts URL-encoded strings back to their original format by replacing percent-encoded sequences with the corresponding characters (e.g., %20 becomes space, %26 becomes &). It is the exact inverse of [[UrlEncode]].
 
 Common encodings that are decoded:
 - %20 → space
@@ -19,7 +19,8 @@ Common encodings that are decoded:
 - %2F → /
 - %3A → :
 - %3F → ?
-- Plus sign (+) may or may not be decoded to space depending on the encoding standard used
+- A plus sign (+) is decoded to a space; a literal plus must therefore be encoded as %2B
+- Percent-encoded non-ASCII bytes are passed through as bytes, so UTF-8 sequences (e.g. %C3%BC) decode to UTF-8 text
 
 ## arguments
 
@@ -35,7 +36,7 @@ Decoded strings are typically shorter than input strings.
 
 ## conditions
 
-- Invalid percent sequences (e.g., %ZZ) may produce undefined results
+- An invalid percent sequence (e.g. %ZZ, or a % at the end of the string) is an error: *UrlDecode: invalid escape code*
 - UTF-8 encoded sequences are properly decoded
 
 ## example

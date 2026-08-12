@@ -46,7 +46,7 @@ attribute<ipoint> buffer_geometry (district, polygon)    := bp_buffer_multi_poin
 
 ## see also
 
-* [bp_buffer_multi_polygon](bp_buffer_multi_polygon)
+* [bg_buffer_multi_polygon](Bg_buffer_multi_polygon)
 * [bp_buffer_linestring](bp_buffer_linestring)
 * [geos_buffer_multi_point](geos_buffer_multi_point)
 * [bg_buffer_multi_point](Bg_buffer_multi_point)
