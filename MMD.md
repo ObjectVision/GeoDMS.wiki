@@ -55,5 +55,30 @@ unit<ipoint> sub2d:
 
 Dictionaries written by older versions use the untagged `{row, col}` form and keep being read correctly; see [[XY-order]]. Note that a dictionary written by 20.14.0 or later is not readable by an older GeoDMS if it contains a two-dimensional unit.
 
+## what the dictionary records about units defined elsewhere
+
+A stored attribute may refer to a unit that is **not** stored in the MMD — a values unit such as `meter`, or a domain that the configuration declares itself. Such a unit is referenced by name, and that name is resolved again, in the reading configuration, against whatever is declared there under that name. When that declaration changed since the data was written, the reader used to bind the new element type to the old bytes silently: the case that produced garbage, or a crash, when an `fpoint` values unit had become `dpoint`.
+
+**Since GeoDMS 20.14.0** the dictionary therefore records what the bytes were written against, as an IntegrityCheck on the dictionary root:
+
+```
+container store:
+	IntegrityCheck = "PropValue(dom, 'ValueType') == 'uint32' && LowerBound(dom) == uint32(0) && UpperBound(dom) == uint32(50) && PropValue(vu, 'ValueType') == 'float32'"
+```
+
+* the **value type** is recorded for every external unit;
+* for an external **domain** the extent is recorded as well, when it is known at the moment the dictionary is written.
+
+Units stored inside the MMD describe themselves and get no entry. Because the restriction sits on the root of the dictionary, it guards every attribute read through it, so a reading configuration that has changed one of these units fails loudly instead of reinterpreting the stored bytes.
+
+## how a reader is expected to declare the storage
+
+A reading configuration names the storage and nothing else: the sub-items come from the dictionary. Two shapes are refused rather than half-honoured:
+
+* **sub-items declared by the reader** under a read-only MMD holder — the dictionary defines those, and a second declaration can disagree with it;
+* **an IntegrityCheck on the read holder**, which would collide with the restrictions the dictionary puts there.
+
+An IntegrityCheck is refused on the writing side too, on any item below a storage holder that is being written: it would suppress the dictionary altogether, leaving an `.mmd` that cannot be read back. Configure the check on the storage holder instead.
+
 ## since
 The format was available as early as 2024, but its initial problems have been resolved in version 18.1.2.

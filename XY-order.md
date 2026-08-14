@@ -41,6 +41,8 @@ Reading is lenient, so nothing that was configured earlier stops working:
 * a bare `{first, second}` is the **legacy untagged form** and always meant `{row, col}`, that is `{y, x}` — the same reading as before 20.14.0;
 * `,` and `;` are interchangeable, both between the two coordinates of a point and between the two bounds of a range.
 
+Reading a [[range]] written in the untagged form now reports a **deprecation warning**, naming the `xy(..)` spelling to replace it with. The reading itself is unchanged, so a configuration that triggers the warning still produces the same rectangle; the warning marks a spelling whose meaning is not visible in the text, and which a future major version is intended to stop accepting.
+
 So the following four all denote the same rectangle, x in [0, 280000) and y in [300000, 625000):
 
 ```

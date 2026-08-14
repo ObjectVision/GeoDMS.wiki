@@ -71,6 +71,21 @@ parameter<string> phase_input_expr :=
 parameter<uint32> phase_input := =phase_input_expr;
 ```
 
+## evaluating to no calculation rule
+
+An indirect expression may evaluate to the **empty string**, and that means: this item has no calculation rule. It is how such a rule makes itself conditional — the item then keeps whatever the configuration gave it, such as a configured [[range]] — and **since GeoDMS 20.14.0** it is accepted silently:
+
+```
+unit<uint32> dom := =cond ? '' : 'some_expression';
+```
+
+Two neighbouring spellings are *not* the same thing:
+
+* an expression that evaluates to **null** keeps being reported as an error. Only the empty string states the absence of a rule deliberately; a null result is the symptom of an undefined value in the referenced item, which is worth reporting rather than treating as "no rule". This is the difference between `''` and, say, `string(0/0)`;
+* a rule that is written as empty **in the configuration** (`CalcRule = ""`) is warned about, since the item then has no rule, no storage and no data, and would otherwise only report that much later, and indirectly.
+
+The `=;` and `=,` spellings remain syntax errors.
+
 ## be aware
 
 The evaluation of indirect expressions is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes time consuming. Expanding tree items in the treeview becomes slow. Therefore we advise to use the contents of large primary data files (or complex calculations) as little as possible in indirect expressions.
