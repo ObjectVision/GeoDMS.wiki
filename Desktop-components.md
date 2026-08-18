@@ -20,6 +20,11 @@ A configuration can be opened in the following ways:
   [[GUI Options dialog]], section Startup. The GeoDMS then loads the configuration of the previous
   session again, without asking.
 
+The splash screen is only shown when the GeoDMS starts empty. When a configuration is loaded at
+start-up -- from the command line or through the option above -- the main window is presented right
+away and the configuration is read behind it, so that any error message about the configuration is
+reported on top of a window that is already there.
+
 ## desktop
 After activating the application, the following window is presented:
 
