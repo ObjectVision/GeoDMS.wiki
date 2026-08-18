@@ -1,5 +1,25 @@
 _[[User Guide GeoDMS GUI]]_ - desktop components
 
+## starting the application
+
+**Since GeoDMS 20.15.1** the GeoDMS GUI starts with an *empty* project: no configuration is loaded
+until you open one. Earlier versions reopened the configuration of the previous session, from GeoDMS
+20.0.4 after a _Reopen last configuration?_ confirmation dialog. That dialog is gone.
+
+A configuration can be opened in the following ways:
+
+* **File > Open Configuration (Ctrl-O)**: select a configuration file.
+* **File > _Recent configurations_**: pick one of the previously opened configurations.
+* **File > Reopen last Configuration (Alt-R)**: opens the configuration that was open last, i.e. the
+  first entry of the _Recent configurations_ list. With a configuration already loaded, the same
+  menu option and shortcut reload *that* configuration (see [[Main menu]]).
+* **From a shortcut or the command line**: pass the configuration file as argument, e.g.
+  `GeoDmsGuiQt.exe C:/prj/myproject/cfg/main.dms`. This is the recommended way to open a project
+  you use often. Optionally add the full name of a tree item to activate after loading.
+* **Automatically at start-up**: activate _Reopen last configuration at startup_ in the
+  [[GUI Options dialog]], section Startup. The GeoDMS then loads the configuration of the previous
+  session again, without asking.
+
 ## desktop
 After activating the application, the following window is presented:
 

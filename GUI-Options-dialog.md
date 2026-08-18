@@ -19,4 +19,9 @@ The following options can be set:
 * **Minimum pixel size for drawing polygons**: on a large scale, small polygons might become invisible. With this setting polygons that are drawn less than the configured pixel size at a certain scale are not drawn. Increasing this size makes drawing a polygon layer faster. The PenWidth/PenWorldWidth settings are not taken into account while deciding on whether or not to draw a polygon.   
 
 **Table/Statistics View**
-* **Show thousand separator**: A thousand separator in numbers can be set to make (large) numbers easier to read. 
+* **Show thousand separator**: A thousand separator in numbers can be set to make (large) numbers easier to read.
+
+**Startup** (since GeoDMS 20.15.1)
+* **Reopen last configuration at startup**: if activated, the GeoDMS GUI loads the configuration of the previous session again when it is started without a configuration on the command line. By default this option is **off**: the GeoDMS starts with an empty project, and a configuration is opened with File > Open Configuration, from the list of recent configurations, or with File > Reopen last Configuration (Alt-R). See [[Desktop components]], section starting the application.
+
+  Before GeoDMS 20.15.1 the last configuration was always reopened; GeoDMS 20.0.4 up to 20.15.0 asked for a confirmation first in a _Reopen last configuration?_ dialog, which could end up behind other windows. Users who want the old behaviour back activate this option once.

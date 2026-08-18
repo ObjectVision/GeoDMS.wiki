@@ -10,7 +10,8 @@ In this page all the menu options are briefly described.
 ![](images/GUI/main_menu_file.png)
 
 * **Open Configuration (Ctrl-O)**: Open a file dialog to select a new configuration. The current configuration is closed.
-* **Reopen current Configuration (Alt-R)**: Reopen the current configuration with the same items expanded. 
+* **Reopen current Configuration (Alt-R)**: Reopen the current configuration with the same items expanded.
+* **Reopen last Configuration (Alt-R)**: with no configuration loaded -- the state the GeoDMS GUI starts in since GeoDMS 20.15.1 -- the same menu option and shortcut open the configuration that was open last, i.e. the first entry of the _Recent configurations_ list below. The option is disabled when that list is empty. See [[Desktop components]], section starting the application.
 * **Quit**: Exit the application.<br>
 ![](images/GUI/horizontal_line.png)
 * **_Recent configurations_**: The recently opened configurations are presented as separate menu items. Select a configuration with the mouse or by pressing the number on the keyboard. The number of configurations in this list is not limited. With the right mouse click a pop-up menu can be activated with the following two options:
