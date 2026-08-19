@@ -85,7 +85,17 @@ Attributes of all value types, except for value types of the point group, are wr
 
 A typical pattern is to let the GeoDMS write a Parquet input file, run a Python script on it, and read the Parquet output back. Running the script and reading its output are ordered automatically by using the [ExitCode](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-) of [[exec_ec]] in the [[StorageName]] of the output; writing the input, however, has to be a [[GeoDmsRun|User-Guide-GeoDMS-Run]] call of its own, because *exec_ec* runs at meta-information time and a GeoDMS write happens later. See [[exec_ec]] for the mechanism and a worked end-to-end example.
 
-The same applies to [R](https://www.r-project.org/): see [[R]] for applying a model saved with `saveRDS` to a GeoDMS data matrix.
+The same applies to [R](https://www.r-project.org/): see [[R]] for applying a model saved with `saveRDS` to a GeoDMS data matrix, and to [Julia](https://julialang.org/): see [[Julia]].
+
+## Arrow
+
+[Arrow](https://arrow.apache.org/) is Parquet's sibling: the same [[GDAL]] drivers write and read it, it carries the [[value type]] of each column just as Parquet does, and it is uncompressed, which makes it the faster of the two for a file that is written and read again immediately. Set the driver explicitly when reading, since the *.arrow* extension is not recognised by every GDAL build:
+
+```
+parameter<string> GDAL_DRIVER := 'Arrow';
+```
+
+Prefer Arrow when the files are also read by Julia (`Arrow.Table`) or R (`arrow::read_ipc_file`); prefer Parquet when they are archived or shipped, where the compression matters. See [[Julia]] for a pipeline built on Arrow.
 
 ## see also
 
@@ -94,3 +104,4 @@ The same applies to [R](https://www.r-project.org/): see [[R]] for applying a mo
 - [[exec_ec]]
 - [[Python Bindings]]
 - [[R]]
+- [[Julia]]

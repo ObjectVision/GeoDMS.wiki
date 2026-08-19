@@ -35,6 +35,11 @@ Use [[parquet]]. It carries the [[value type]] of every column in the file itsel
 - `nanoparquet::read_parquet()` / `nanoparquet::write_parquet()`, which has no further
   dependencies and is therefore the lighter installation.
 
+[Arrow](https://arrow.apache.org/) is the equally good sibling, written and read through the
+same [[GDAL]] storage managers, and R takes it with `arrow::read_ipc_file()` /
+`arrow::write_ipc_file()`. Pick Arrow when the same files are also read by Julia, which
+takes it directly with `Arrow.Table` - see [[Julia]] for a production pipeline built on it.
+
 [[csv]] also works and is a reasonable fallback, but then the types are guessed on at least
 one of the two sides.
 
@@ -144,8 +149,12 @@ saveRDS(randomForest::randomForest(y ~ ., df), args[2])
   the meantime. The `exec: still waiting for ... after n seconds` notices in the message log
   (20.16.0 and later) are what shows that the run is progressing.
 
+Export an explicit `id` column with the predictors and join the results back on it, rather
+than relying on the script preserving row order; [[Julia]] shows that pattern with [[rjoin]].
+
 ## see also
 
 - [[exec_ec]]
 - [[parquet]]
+- [[Julia]]
 - [[GeoDMS-through-Python]]

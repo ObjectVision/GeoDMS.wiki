@@ -194,7 +194,8 @@ ExitCode ordering does hold, since both happen at meta-information time. It is o
 GeoDMS *write* in step 1 that has to be a call of its own.
 
 See [[parquet]] for the exchange format and for how to relate the read *output* domain to
-an already configured domain, and [[R]] for running an R model this way.
+an already configured domain, [[R]] for running an R model this way, and [[Julia]] for a
+production pipeline that does exactly this across many study areas.
 
 ## see also
 
@@ -203,3 +204,4 @@ an already configured domain, and [[R]] for running an R model this way.
 - [[ExplicitSuppliers]]
 - [[parquet]]
 - [[R]]
+- [[Julia]]
