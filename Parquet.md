@@ -83,7 +83,9 @@ Attributes of all value types, except for value types of the point group, are wr
 
 ## use for data exchange with Python
 
-A typical pattern is to let the GeoDMS write a Parquet input file, run a Python script on it, and read the Parquet output back. The script can be triggered automatically the moment its output is requested, by using the [ExitCode](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-) of [[exec_ec]] in the [[StorageName]] of the output. See [[exec_ec]] for a worked end-to-end example.
+A typical pattern is to let the GeoDMS write a Parquet input file, run a Python script on it, and read the Parquet output back. Running the script and reading its output are ordered automatically by using the [ExitCode](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-) of [[exec_ec]] in the [[StorageName]] of the output; writing the input, however, has to be a [[GeoDmsRun|User-Guide-GeoDMS-Run]] call of its own, because *exec_ec* runs at meta-information time and a GeoDMS write happens later. See [[exec_ec]] for the mechanism and a worked end-to-end example.
+
+The same applies to [R](https://www.r-project.org/): see [[R]] for applying a model saved with `saveRDS` to a GeoDMS data matrix.
 
 ## see also
 
@@ -91,3 +93,4 @@ A typical pattern is to let the GeoDMS write a Parquet input file, run a Python 
 - [[GDAL]]
 - [[exec_ec]]
 - [[Python Bindings]]
+- [[R]]
