@@ -71,6 +71,22 @@ container store:
 
 Units stored inside the MMD describe themselves and get no entry. Because the restriction sits on the root of the dictionary, it guards every attribute read through it, so a reading configuration that has changed one of these units fails loudly instead of reinterpreting the stored bytes.
 
+## the length of a stored array is checked against the domain
+
+A stored attribute is a keyless positional array: element *i* of the file is element *i* of the domain, and nothing in the file itself says which domain that was. **Since GeoDMS 20.15.1** the reader compares the length of every stored array with the length its domain requires, and refuses the store when the two differ:
+
+```
+FileTileArray Error: stored array 'C:/.../store.mmd/val' holds 40 bytes, but the domain it is read
+into requires exactly 36 bytes (9 elements in 1 tile(s)). The array was written for a different
+domain; recreate the storage or restore the domain it was written with.
+```
+
+Before that, a file holding **more** elements than the domain was accepted silently: the surplus was dropped and the remaining values were handed out as if they belonged to the current domain. Every value could then be attached to the wrong element while all totals stayed plausible, so nothing downstream looked wrong. A file holding **fewer** elements did fail, but as a Windows error from the memory mapping (`CreateFileMapping ... ErrorCode 5: Access is denied`) that named neither the domain nor the sizes.
+
+For attributes of variable-length values (strings, sequences) the check covers the index array; the accompanying `.seq` file has no length that follows from the domain.
+
+This check is independent of the dictionary restrictions above and does not rely on them, so it also guards stores whose dictionary carries no restriction — every `.mmd` written before 20.14.0. Expect it to fire on the first run after upgrading when a domain was changed after its `.mmd` was written: such a store must be rewritten.
+
 ## how a reader is expected to declare the storage
 
 A reading configuration names the storage and nothing else: the sub-items come from the dictionary. Two shapes are refused rather than half-honoured:
