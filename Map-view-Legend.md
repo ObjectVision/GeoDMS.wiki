@@ -14,6 +14,8 @@ The legend of the map view has two functions:
 In the example the colors are used to indicate each class. The two squares in each colored box indicate the layer is a [[grid]] layer. For [[polygon]] layers, two circles are used. For [[arc]] layers, a line symbol and for [[point]] layer the configured or default symbol (house) is used.  
 - to activate layer specific functionality of the layers in the map view.
 
+**Since GeoDMS 20.16.0** the selected (active) layer is easier to pick out: its layer control is drawn on a background 20 shades darker than the default, in addition to the highlighted caption bar it already had, and layer controls are framed by a three-pixel 3D border instead of a two-pixel one. Table header controls keep their two-pixel border.
+
 With the right mouse click on a layer, a pop-up menu is activated:
 
 ### menu
