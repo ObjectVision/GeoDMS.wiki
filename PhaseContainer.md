@@ -12,6 +12,8 @@ Starting from version 14.4.0, any calculation task that is scheduled after the c
 
 Note that this operator is especially effective when using it to denote a 'calculation block' of which all preparatory steps can be removed from memory when finished calculating. Then, only the result (in the PhaseContainer) is kept in memory and ready for use in the next step in the model.
 
+If the message is all that is wanted and the serialisation is not, use [[CalcAndWrite]] instead: it posts the same kind of message when an item has finished calculating, without fencing anything.
+
 ## example
 
 ```

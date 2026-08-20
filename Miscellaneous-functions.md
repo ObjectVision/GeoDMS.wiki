@@ -17,6 +17,7 @@ Miscellaneous [[functions|Operators and functions]] are functions not categorise
 - [[GeoDmsBuildConfig]] - *parameter indicating if the running GeoDMS executable is a Release or Debug version*
 - [[GeoDmsPlatform]] - *parameter indicating if the running GeoDMS executable is a Win32 or X64 version*
 - [[PhaseContainer]] - *structure used to calculate a set of items in a configured sequence*
+- [[CalcAndWrite]] - *posts a message in the EventLog when an item has finished calculating, and results in that item*
 - [[Mandelbrot]] - *generate Mandelbrot set fractal*
 - [[entropy]] - to be added
 - [[average_entropy]] - to be added
