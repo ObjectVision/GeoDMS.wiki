@@ -25,6 +25,14 @@ The relation towards the domain unit of argument *values* can be derived from an
 
 The [[rjoin]] function can be used to relate on foreign key attributes, without the explicit use of index numbers.
 
+## value info
+
+Both ways a resulting value can be **null** are visible in the [[value info]] dialog without further
+explanation, because it resolves the explained row into *relation* and then follows that value into
+*values*. In the example below, row 2 shows `Region_rel` = 2 and `Region/Temp` at row 2 = null, while
+row 5 shows `Region_rel` = null and stops there. A *relation* value outside the [[domain unit]] of
+*values* is shown as `<OutOfRange>`.
+
 ## performance
 
 O(n) where n = number of elements in the domain of *relation*. Direct array indexing for each element.

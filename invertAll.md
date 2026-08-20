@@ -20,6 +20,13 @@ For a relation A→B, invertAll produces:
 
 This is more memory-efficient than [[invert]] when many A elements map to the same B, as it avoids creating a separate domain for all (B,A) pairs.
 
+## value info
+
+For a resulting row that is **null**, the [[value info]] dialog reports *no row of the inverted
+attribute refers to this row*: nothing in the *relation* argument maps onto that element of B. For a
+row that does have a value, the dialog lists the elements of *relation* that map onto it. *(since
+20.16.0)*
+
 ## arguments
 
 | argument | description                           | type       |

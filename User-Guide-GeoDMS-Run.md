@@ -69,9 +69,10 @@ action is `@commit`.
 |---|---|
 | `@commit` | *(default)* Update the item; if it has a writable storage configured, write the data there. |
 | `@statistics` | Update the item, then print the numeric statistics also shown on the GUI's *Statistics* detail page (count, min, max, sum, mean, variance, stddev, #nulls, plus a value/count breakdown for boolean/categorical items). |
-| `@file <path>` | Redirect *subsequent* `@statistics` / `@histogram` / `@list` output to `<path>` instead of stdout. Takes the next argument as the file name. Only one output file at a time. |
+| `@file <path>` | Redirect *subsequent* `@statistics` / `@valueinfo` / `@histogram` / `@list` output to `<path>` instead of stdout. Takes the next argument as the file name. Only one output file at a time. |
 | `@checkfunctions` | Type-check **every** [[function definition|Function-definition]] in the configuration, including never-referenced ones that the ordinary application-triggered checker never reaches. Reports one line per definition and raises the exit code to 1 if any definition fails. Acts immediately, on the configuration as a whole; it is not tied to the items around it. *(since 20.9.0)* |
 | `@dumpconfig <path>` | Write the loaded configuration back out in DMS syntax — the same serialization the GUI's *Configuration* detail page shows. Useful for round-trip checks and for inspecting how items (functions in particular) are represented. Takes the next argument as the file name. *(since 20.9.0)* |
+| `@valueinfo <row>` | Update the item, then print the [[value info|ValueInfo]] page for element `<row>` — the same explanation the GUI shows, as HTML. Takes the next argument as the row number, which then applies to every item that follows. Use it to inspect *why* a value is what it is — in particular why it is null — from a script or a log, without starting the GUI. *(since 20.16.0)* |
 | `@histogram` | *(reserved — not yet implemented; currently prints a placeholder line)* |
 | `@list` | *(reserved — under construction; currently prints a placeholder line)* |
 
@@ -229,7 +230,7 @@ $geoDms = 'C:\Program Files\ObjectVision\GeoDms20.8.0\GeoDmsRun.exe'
 In PowerShell `@name` is the **splatting** operator, so a bare `@statistics` is read as "expand the
 variable `$statistics` into arguments" — and since that variable normally does not exist, the argument
 **silently disappears**. The run then *commits* the item instead of printing its statistics, with no
-warning at all. Always write `'@statistics'`, `'@file'`, `'@checkfunctions'`, `'@commit'`.
+warning at all. Always write `'@statistics'`, `'@valueinfo'`, `'@file'`, `'@checkfunctions'`, `'@commit'`.
 
 ```powershell
 # WRONG - @statistics vanishes, the item gets committed instead
@@ -343,6 +344,25 @@ not type-check, including ones nothing in the configuration references yet.
 ```powershell
 & $geoDms $cfg '@checkfunctions'
 if ($LASTEXITCODE -ne 0) { throw "function definition check failed" }
+```
+
+**10 — Ask why one element is null** *(since 20.16.0)*
+
+Prints the [[value info|ValueInfo]] page for row 181569 of `/JFS_rel` — the trace of arguments and
+values behind that one element, including the reason a relational function found nothing to relate.
+
+```powershell
+& $geoDms $cfg '@valueinfo' '181569' /JFS_rel
+```
+
+The page comes out as HTML. To read it as text, or to grep a batch of rows for the ones that report a
+missing relation:
+
+```powershell
+foreach ($row in 0..99) {
+    $page = & $geoDms $cfg '@valueinfo' "$row" /JFS_rel
+    if ($page -match 'no row of .* (refers to this row|has this value)') { "row $row : unrelated" }
+}
 ```
 
 ## a reusable PowerShell wrapper

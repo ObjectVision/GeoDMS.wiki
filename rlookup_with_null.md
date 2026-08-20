@@ -17,7 +17,15 @@ attribute<uint32> rlk  (D5) := rlookup(D5/vn, uqn/values);           // [2,null,
 attribute<uint32> rlkn (D5) := rlookup_with_null(D5/vn, uqn/values); // [2,0,3,1,4]
 ```
 
+## value info
+
+Because a null *foreign_key* value can match here, the [[value info]] dialog also reports *no row of
+the searched attribute has this value* for a null key, when *target_values* holds no null entry. In
+[[rlookup(relational function)|rlookup]] that case is left unreported, since there a null key never
+matches and the dialog already shows it as null. *(since 20.16.0)*
+
 ## see also
 
 - [[rlookup(relational function)|rlookup]]
 - [[unique]]
+- [[value info|ValueInfo]]

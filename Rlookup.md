@@ -20,6 +20,13 @@ We advise that the second argument can be used as primary key for the domain uni
 
 If multiple instances of the second argument occur, the resulting value will be the first [[index number|index numbers]] found.
 
+## value info
+
+The [[value info]] dialog traces a resulting value back to the *primary_key* row that was found, by
+showing the *foreign_key* value at the explained row and then the row of *primary_key* it matched.
+When the result is **null** it adds *no row of the searched attribute has this value* — unless the
+*foreign_key* value at that row is itself null, which the trace already shows. *(since 20.16.0)*
+
 ## conditions
 
 The values unit of the arguments *foreign_key* and *primary_key* must match.
