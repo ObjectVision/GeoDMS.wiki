@@ -12,7 +12,7 @@ The editor is activated from the [[Map View Legend]], with the pop-up menu optio
 
 ## columns
 
-- **BrushColor**: a column showing the colors used as [[BrushColor|Polygon visualisation]]. Individual colors can be edited by double-clicking on a specific color cell. A Windows color dialogue appears. The pop-up menu option for this column contains (additional to the generic applicable [[table|Table View]] column menu options) the following options:
+- **BrushColor**: a column showing the colors used as [[BrushColor|Polygon visualisation]]. Individual colors can be edited by double-clicking on a specific color cell. A color dialogue appears. **Since GeoDMS 20.16.0** this is the Qt color dialogue instead of the Windows common control, which also makes it available on Linux; it has an opacity slider, where 0% sets the color to fully transparent. Only fully opaque and fully transparent are drawn: pick an intermediate opacity and the color is stored as the nearest of the two, with a warning in the event log saying which. The pop-up menu option for this column contains (additional to the generic applicable [[table|Table View]] column menu options) the following options:
    - **Remove BrushColor**: remove the column from the view.
    - **ramp Colors**: ramp the colors between the start and end color or between the start and an intermediate color and between an intermediate color and the end color. To set an intermediate color, select a cell in the column, choose a color and keep the cell highlighted.
    - **Change Brush/Pen Color**: select a color from a palette editor or set the color to fully transparent for the brush or the pen.
