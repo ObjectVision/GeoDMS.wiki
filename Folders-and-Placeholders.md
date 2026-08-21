@@ -46,6 +46,25 @@ There are also other placeholders that refer to other parts of the execution env
 | **%computername%**    ||
 | %XXX%                 | (for XXX not matching any of the above) if XXX is defined as parameter<string> in /ConfigSettings/Overridable, take the value of that parameter. If the user overrides that value in the GUI in Tools->Options->Config Settings, the override value is taken (which is stored as machine-specific registry setting under Software/ObjectVision/Overridable).|
 
+If a placeholder matches nothing at all — not a name in the tables above, not an
+`/ConfigSettings/Overridable` parameter, not a registry setting — expansion does **not**
+fail. The GeoDMS writes a warning to the event log,
+
+```
+Unable to find placeholder: %XXX%.
+```
+
+and then uses the placeholder's own text as the value, so `%XXX%/file.fss` resolves to a
+literal `XXX/file.fss` relative to the config directory. A misspelled placeholder therefore
+shows up as data written to an unexpected folder rather than as an error, and the warning is
+the thing to look for.
+
+One placeholder was removed this way: **%calcCacheDir%** pointed at the CalcCache directory
+of the GeoDMS 7 series and was dropped in GeoDMS 20.17.0, since that cache has not existed
+since the 8 series (see [[Strategic decoupling]]). A configuration still using it keeps
+working, warns as above, and writes to a literal `calcCacheDir` folder instead of the former
+`%localDataProjDir%/CalcCache<platform>.v<major>.<minor>`.
+
 
 
 

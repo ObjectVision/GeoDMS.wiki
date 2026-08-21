@@ -34,7 +34,7 @@ In earlier versions settings were also stored in Computer\\HKEY_CURRENT_USER\\So
 -   **SchedulerBudgetMB**: (GeoDMS 20.10.0 and later) memory budget in MB for the admission gate of [[Resource-aware-scheduling]]. The default 0 means: derive the budget from the physical memory and the MemoryFlushThreshold percentage. Can be set per run with the /SB command line option.
 -   **SourceDataDir**: the path to the [[SourceDataDir]], where source data for one or more projects are stored. This path can be set/edited with  the [[GUI|GeoDMS GUI]], Tools > Options > General Settings > SourceDataDir.
 -   **StatusFlags**: a value indicating multiple status flags (e.g. if parallel processing is in use). These settings can be set/edited with the [[GUI|GeoDMS GUI]], Tools > Options > General Settings > User modes.
--   **SwapfileMinSize**: only relevant for GeoDMS 7 and earlier, which stored intermediate results in an automatic disk cache. This setting indicated the minimum data size for a data item to be swapped to disk. It is no longer in use since the GeoDMS 8 series.
+-   **SwapfileMinSize**: **removed in GeoDMS 20.17.0**; only ever relevant to GeoDMS 7 and earlier, which stored intermediate results in the CalcCache, an automatic disk cache. The setting indicated the minimum data size for a data item to be swapped to disk. It stopped having any effect in the GeoDMS 8 series, and the key is no longer read at all — an existing value in the registry is simply ignored and can be deleted. See [[Strategic decoupling]] for how stable intermediates are persisted now.
 <!-- -->
 -   **RecentFiles**: the set of recently opened configuration files.
 
