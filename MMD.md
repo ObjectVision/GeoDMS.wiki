@@ -63,11 +63,12 @@ A stored attribute may refer to a unit that is **not** stored in the MMD — a v
 
 ```
 container store:
-	IntegrityCheck = "PropValue(dom, 'ValueType') == 'uint32' && LowerBound(dom) == uint32(0) && UpperBound(dom) == uint32(50) && PropValue(vu, 'ValueType') == 'float32'"
+	IntegrityCheck = "LowerBound(dom) == uint32(0) && UpperBound(dom) == uint32(50) && PropValue(vu, 'ValueType') == 'float32'"
 ```
 
-* the **value type** is recorded for every external unit;
-* for an external **domain** the extent is recorded as well, when it is known at the moment the dictionary is written.
+* for an external **domain** the extent is recorded, when it is known at the moment the dictionary is written. The bound literals carry the value type (`uint32(0)`), so they pin the type as well and no separate value-type restriction is written for that unit — **since GeoDMS 20.15.1**; earlier versions wrote both;
+* the **value type** is recorded for every other external unit: a values unit, and a domain whose extent could not be established (an unknown range, or 64-bit integral bounds);
+* every unit is named exactly as the attribute declarations in the same dictionary name it — **since GeoDMS 20.15.1**. Before that the check used the spelling of the configuration that wrote the store, so a domain configured there as `../RegioUnit` produced `LowerBound(../RegioUnit)` next to a declaration that said `(/BaseData/…/RegioUnit)`. A reader that merges such a dictionary elsewhere in its tree cannot resolve that relative name and reports `Unknown identifier '../RegioUnit'`, which made the store unreadable.
 
 Units stored inside the MMD describe themselves and get no entry. Because the restriction sits on the root of the dictionary, it guards every attribute read through it, so a reading configuration that has changed one of these units fails loudly instead of reinterpreting the stored bytes.
 
