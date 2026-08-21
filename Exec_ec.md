@@ -88,19 +88,30 @@ it off the worker pool, so the GeoDms user interface does not repaint while a ch
 
 ## when does *exec_ec* run?
 
-*exec_ec* carries the *calc_requires_metainfo* operator policy: the child process is
-started while the GeoDMS is still establishing **meta-information**, before any data is
-calculated. That is precisely what makes the [[StorageName]] construction above work -
-the storage name of *output* cannot be established until *exitcode* is known, so the
-child runs first and the file is read afterwards.
+*exec_ec* runs when its result is demanded, and **what consumes the result decides the
+moment**:
 
-The same property sets a hard limit in the other direction.
+- Consumed by **meta-scripting** - an indirect [[StorageName]] as in the constructions
+  above - the child is started while the GeoDMS is still establishing meta-information,
+  before any data is calculated. The storage name cannot be established until *exitcode*
+  is known, so the child runs first and the file is read afterwards.
+- Consumed as an **ordinary supplier** - via [[ExplicitSuppliers]] on the item that must
+  wait for it - the child runs at calculation time, when the demand reaches it through
+  the supplier chain. **Since GeoDMS 20.16.0** this is a fully supported ordering for
+  *reading* storages too; see the next sections.
 
-## a storage the GeoDMS writes cannot be ordered before an *exec_ec*
+In both cases the operator's *calc_requires_metainfo* policy keeps the child on the main
+thread for the duration of the run.
 
-**A storage that the GeoDMS itself writes cannot be forced to happen before an *exec_ec*
-within a single run**, because writing happens when data is calculated, which is *after*
-meta-information. Each of the following was tried and does **not** force the write first:
+The meta-scripting form sets a hard limit in the other direction.
+
+## a storage the GeoDMS writes cannot be ordered before a *meta-time* *exec_ec*
+
+**When *exec_ec* runs at meta-information time** - that is, when its result is consumed by
+meta-scripting such as an indirect StorageName - **a storage that the GeoDMS itself writes
+cannot be forced to happen before it within a single run**, because writing happens when
+data is calculated, which is *after* meta-information. Each of the following was tried and
+does **not** force the write first:
 
 - `PropValue(input, 'StorageName')`. PropValue only reads the property text; its first
   argument carries the *calc_never* argument policy, so the named item is never
@@ -127,9 +138,79 @@ parameter<string> RevisionInfo
 ,  ExplicitSuppliers = "SvnImpl/Writer";
 ```
 
+## since GeoDMS 20.16.0: the whole round trip as ordinary suppliers, in one run
+
+**Since GeoDMS 20.16.0** a full **write &rarr; run &rarr; read** round trip can run inside
+a single GeoDmsRun call, with every step an ordinary supplier of the next. The reader
+declares its layout, defers all file access past meta-information, and names the *exec_ec*
+result as its explicit supplier:
+
+```
+// step 1: written by the GeoDMS; forced before the exec by ITS ExplicitSuppliers
+container input : StorageName = "= Dir + '/input.parquet'", StorageType = "gdalwrite.vect"
+{
+   attribute<uint32>  id          (src/objecten) := src/objecten/id;
+   attribute<float32> oppervlakte (src/objecten) := src/objecten/oppervlakte;
+}
+
+// step 2: the script; the write happens first because input is its explicit supplier
+container run
+{
+   parameter<uint32> exitcode := exec_ec("python"
+      ,  '"%LocalDataProjDir%/Python/script.py" "' + Dir + '/input.parquet"'
+      ,  Dir), ExplicitSuppliers = "../input";
+}
+
+// step 3: the reader; declared layout, no file access at meta, read waits for the exec
+unit<uint32> output := src/objecten
+:  StorageName       = "= Dir + '/output.parquet'"   // filename only: no exec reference
+,  StorageType       = "gdal.vect"
+,  StorageReadOnly   = "True"
+,  SyncMode          = "None"                        // defer ALL file access past meta
+,  ExplicitSuppliers = "run/exitcode"
+{
+   attribute<float32> result: ExplicitSuppliers = "run/exitcode";
+}
+```
+
+The elements that make this work, each indispensable:
+
+- **`SyncMode = "None"`** on the reader keeps the meta-phase free of the file: no open, no
+  existence check, so the configuration loads while the file does not exist yet. This
+  requires the domain and **all** attributes to be declared - with `SyncMode = "None"`
+  nothing is synchronised from the storage, and a stored array whose length does not match
+  its declared domain is refused at read time.
+- **A filename-only indirect `StorageName`** - it may compose paths and parameters, but
+  must not reference the *exec_ec* result, or the child is dragged back to
+  meta-information time.
+- **`ExplicitSuppliers` on the reader unit and on each declared attribute**, naming the
+  *exec_ec* result. Each attribute read then waits for the child to complete. No
+  [[PhaseContainer]] fence is needed for this: the ExplicitSuppliers become prerequisites of
+  the read itself, which holds with the parallel scheduler on - the very case in which an
+  unfenced read used to run ahead of the child.
+- The *exec_ec* item's own `ExplicitSuppliers` naming the written input: at calculation
+  time this DOES order the GeoDMS write before the child - the limitation of the previous
+  section applies to the meta-time form only.
+
+**On releases before 20.16.0 this construction silently fails**: the read of a stored
+item was scheduled without honouring its ExplicitSuppliers, so the read races ahead of the
+still-running child and finds a missing or half-written file. On those releases, use the
+meta-scripting patterns above or the batch-file round trip below.
+
+Why go through this trouble: in a model that steps through years (or other chained
+periods) with one external call per step, the meta-scripting form runs each call in its
+own isolated update wave, and everything computed for earlier steps is released between
+waves. Step *k* then re-derives the state of all *k−1* previous steps: computation time
+per step grows linearly and the total quadratically. With the supplier form the whole
+chain is under [[interest|Interest]] before anything substantial is calculated, each
+step's state stays alive exactly until the next step has consumed it, and the total is
+linear. Measured on a 13-step national model: constant 13-16 s per step instead of
+79-188 s growing, total 6 minutes instead of 33, peak memory 28 GB instead of 68 GB.
+
 ## writing, running and reading: drive the steps from a batch file
 
-Because of the above, a full round trip **write &rarr; run &rarr; read** has to be driven
+On releases before 20.16.0 - or when the extra robustness of process isolation is worth
+two extra process starts - a full round trip **write &rarr; run &rarr; read** can be driven
 from outside the GeoDMS, with one [[GeoDmsRun|User-Guide-GeoDMS-Run]] call per step. Each call is a separate
 process, so step *n+1* starts only after step *n* has finished and closed its files -
 which settles the synchronisation question completely, and is a good deal easier to debug
