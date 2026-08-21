@@ -160,7 +160,6 @@ container run
       ,  '"%LocalDataProjDir%/Python/script.py" "' + Dir + '/input.parquet"'
       ,  Dir), ExplicitSuppliers = "../input";
 }
-container fence := PhaseContainer(run, "dummy item");
 
 // step 3: the reader; declared layout, no file access at meta, read waits for the exec
 unit<uint32> output := src/objecten
@@ -168,9 +167,9 @@ unit<uint32> output := src/objecten
 ,  StorageType       = "gdal.vect"
 ,  StorageReadOnly   = "True"
 ,  SyncMode          = "None"                        // defer ALL file access past meta
-,  ExplicitSuppliers = "fence/exitcode"
+,  ExplicitSuppliers = "run/exitcode"
 {
-   attribute<float32> result: ExplicitSuppliers = "fence/exitcode";
+   attribute<float32> result: ExplicitSuppliers = "run/exitcode";
 }
 ```
 
@@ -185,8 +184,10 @@ The elements that make this work, each indispensable:
   must not reference the *exec_ec* result, or the child is dragged back to
   meta-information time.
 - **`ExplicitSuppliers` on the reader unit and on each declared attribute**, naming the
-  *exec_ec* result (through a [[PhaseContainer]] fence, which separates the phases for the
-  parallel scheduler). Each attribute read then waits for the child to complete.
+  *exec_ec* result. Each attribute read then waits for the child to complete. No
+  [[PhaseContainer]] fence is needed for this: the ExplicitSuppliers become prerequisites of
+  the read itself, which holds with the parallel scheduler on - the very case in which an
+  unfenced read used to run ahead of the child.
 - The *exec_ec* item's own `ExplicitSuppliers` naming the written input: at calculation
   time this DOES order the GeoDMS write before the child - the limitation of the previous
   section applies to the meta-time form only.
