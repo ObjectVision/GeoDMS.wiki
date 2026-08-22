@@ -88,7 +88,7 @@ unit<uint32> City
 {
    attribute<string> name;
    attribute<uint32> RegionCode;
-   container geo { attribute<point_rd> point; }
+   container geo { attribute<point_rd> point (City); }
 }
 
 unit<uint32> ZHCities := select_spec('attr;sub', City, City/RegionCode == 200);
@@ -99,6 +99,10 @@ the result carries *ZHCities/name*, *ZHCities/RegionCode* and *ZHCities/geo/poin
 [[Units|unit]], [[templates|template]] and [[functions|Function-definition]] among the sub-items are
 not descended into; only containers are. As at the top level, sub-items whose [[domain unit]] does
 not match are skipped.
+
+An attribute inside a sub-container needs its [[domain unit]] spelled out —
+`attribute<point_rd> point (City)` — because it is not a direct sub-item of the unit and there is
+nothing to infer the domain from. Without it the attribute has no domain to match and is skipped.
 
 ## applies to
 

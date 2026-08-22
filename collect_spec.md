@@ -44,8 +44,34 @@ container attrs := collect_spec('by_org_rel;ref', Stops, Selection, Selection/or
 Without `ref`, *Stops* has nothing to collect and the call only warns. `ref` reaches the attributes
 of *Network/Stops* through the reference — the same chain that makes `Stops/name` resolve.
 
+With `by_cond` the last argument is a condition on the source domain instead, exactly as
+[[collect_attr_by_cond]] takes it:
+
+```
+container attrs := collect_spec('by_cond', City, ZHCities, City/RegionCode == 200);
+```
+
+### sub
+
+`sub` mirrors a sub-container into the collected result. For a *City* that keeps its coordinates in
+a sub-container:
+
+```
+unit<uint32> City
+{
+   attribute<string> name;
+   container geo { attribute<point_rd> point (City); }
+}
+
+container attrs := collect_spec('by_org_rel;sub', City, ZHCities, ZHCities/org_rel);
+```
+
+gives *attrs/name* and *attrs/geo/point*. Note that an attribute in a sub-container needs its
+[[domain unit]] spelled out — it is not a direct sub-item of the unit, so there is nothing to infer
+it from.
+
 `ref` and `sub` mean exactly what they mean for [[select_spec]]; see that page for the shadowing rule
-and for how `sub` mirrors a sub-container into the result.
+and for the scopes in full.
 
 ## applies to
 
