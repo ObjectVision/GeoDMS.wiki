@@ -3,6 +3,7 @@ _[[User Guide GeoDMS GUI]]_ - TreeView
 ## introduction
 
 ![](images/GUI/treeview.png)
+_This screenshot predates the 20.17.0 icon set described below._
 
 The Treeview is the main navigation component of the application. It presents the hierarchical structure of a configuration in a view like the Windows Explorer. By default, the first level items are shown (the root item is not shown, its name is presented in the title bar). Each item in the tree (called a [[Tree item]]) is presented with a [[name|Tree item name]] and an icon. 
 
@@ -10,16 +11,38 @@ The selected item in the Treeview is the active item in the application. This is
 
 ## icons
 
-The main purpose of the icons is to inform the user on the type of item and, if relevant, show which default viewer will be used for the item. Double-clicking or pressing the Enter key on a selected tree item activates this viewer. The following icons are in use:
+The icon tells you what kind of item you are looking at and, for [[data item]]s and containers, which default viewer will be used for it. Double-clicking or pressing the Enter key on a selected tree item activates that viewer.
+
+**Since GeoDMS 20.17.0** the icon set is larger and the icons are drawn from a font instead of from bitmaps, so they stay sharp when Windows scales the interface. **[[Unit]]s now have icons of their own**, and which icon an item gets is decided by what the item *is* rather than by which views can be opened on it. Two long-standing oddities disappear with that:
+
+* a unit that happened to have [[subitem]]s used to be drawn as a container -- it is now drawn as a unit;
+* a container with no subitems at all matched none of the old rules and fell through to the measuring-tape icon, which is why empty containers looked like units. The measuring tape now marks a **[[base unit]] only**.
 
 |icon|description|
 |----|-----|
-| ![](images/GUI/TV_globe.bmp) |A [[data item]] that can be viewed in a map. This implies the [[domain unit]] of the data item has a geographic relation (see [[how to model]] for [[How to configure a coordinate system]]). Dependent on the geographic domain, the data is visualized in a [[grid]], [[point]], [[arc]] or [[polygon]] layer|
-|![](images/GUI/TV_table.bmp) | A data item that cannot be visualised on a map (it has no geographic relation), its default viewer is a table.
-|![](images/GUI/TV_palette.bmp) | A data item that contains a palette (a set of colour values, corresponding to a classification).
-|![](images/GUI/TV_container.bmp) | A [[container]], not containing data items as direct [[subitem]]s.
-|![](images/GUI/TV_container_table.bmp) | A container, containing data items as direct subitems, whose default viewer is a table. 
-|![](images/GUI/TV_unit_white.bmp)|  A tree item with no data item and no subitems, e.g. a [[unit]].
+| ![](images/GUI/TV_icon_data_item_map.png) |A [[data item]] that can be viewed in a map. This implies the [[domain unit]] of the data item has a geographic relation (see [[how to model]] for [[How to configure a coordinate system]]). Dependent on the geographic domain, the data is visualized in a [[grid]], [[point]], [[arc]] or [[polygon]] layer|
+|![](images/GUI/TV_icon_data_item.png) | A data item that cannot be visualised on a map (it has no geographic relation), its default viewer is a table. The icon is one column of the table its [[domain unit]] carries, which is the whole table.
+|![](images/GUI/TV_icon_data_item_palette.png) | A data item that contains a palette (a set of colour values, corresponding to a [[classification]]) or a set of class breaks. Class-break attributes used to get the table icon.
+|![](images/GUI/TV_icon_container.png) | A [[container]], not containing data items as direct [[subitem]]s -- **also when it has no subitems at all**.
+|![](images/GUI/TV_icon_container_table.png) | A container, containing data items as direct subitems, whose default viewer is a table. 
+|![](images/GUI/TV_icon_template.png) | A [[template]] definition.
+|![](images/GUI/TV_icon_function.png) | A `function` definition. A function body is inert like a template body, so before 20.17.0 the two shared the template icon; the box now carries the letter that tells them apart.
+|![](images/GUI/TV_icon_unit_grid_domain.png) | A **grid domain**: a [[domain unit]] over a two-dimensional value type such as `spoint` or `upoint`. |
+|![](images/GUI/TV_icon_unit_domain.png) | Any other domain unit, i.e. a countable unit such as `unit<uint32>`. It is drawn as the whole table, the attributes over it being its columns. |
+|![](images/GUI/TV_icon_unit_base.png) | A **base unit**: a unit whose metric is a single symbol, as `BaseUnit(symbol, valuetype)` yields. A unit that declares a *projected* [[SpatialReference]] in metres gets this icon too -- see below. |
+|![](images/GUI/TV_icon_unit_values.png) | Any other [[values unit]], i.e. one whose metric is derived (`m/s`, `1000 * m`) or absent. A two-dimensional *coordinate* unit such as `unit<fpoint> rdc` is one of these, not a grid domain: it is not countable. |
+
+Items **within** a template are drawn in grey, as they were before.
+
+### why a coordinate unit can show the measuring tape
+
+A unit that declares a projected coordinate reference system measured in metres carries the metric `m`, and is therefore drawn as the base unit it is -- with the compass badge beside it, since it is also georeferenced:
+
+```
+unit<fpoint> rdc_base : SpatialReference = "EPSG:28992";   // measuring tape + compass
+```
+
+That metric is what makes `area(geom, m2)` work over such a chain (GeoDMS #1119). A **geographic** CRS such as `EPSG:4326` is measured in degrees and deliberately carries no metric, so it shows the values-unit icon instead. A unit *derived* from a CRS-bearing one -- `range(rdc_base, …)`, `gridset(rdc, …)` -- carries the projection rather than the metric, so it keeps its own icon and inherits only the compass.
 
 ## colours
 Starting from version 19.2.0, the TreeView utilises a combination of text colours, background colours, and status badges to provide detailed information about data provenance, calculation states, and integrity.
@@ -72,6 +95,12 @@ These badges indicate the status of data persistence and external access:
 * **Grey DB**: Data is available to be read but has not been accessed yet.
 * **Black DB**: Data has been successfully read from the source.
 * **Red DB**: A read error occurred while accessing the external data source.
+
+##### 3. Spatial Reference Badge
+
+**Since GeoDMS 20.17.0.** ![](images/GUI/TV_badge_spatial_reference.png) A compass next to the name of a unit means the unit is in a coordinate reference system: it either declares a [[SpatialReference]] of its own, or inherits one through its projection -- a `gridset()` over a CRS-bearing coordinate unit carries the compass as well. Hovering the item shows which CRS it is.
+
+Unlike the badges above this one says nothing about a state; it is a property of the unit. It is a badge rather than part of the icon because being georeferenced is independent of what the unit is: both a grid domain and an `fpoint` coordinate unit can carry a CRS, and each keeps its own icon.
 
 -------------
 

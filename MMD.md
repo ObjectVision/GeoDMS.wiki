@@ -63,17 +63,18 @@ A stored attribute may refer to a unit that is **not** stored in the MMD — a v
 
 ```
 container store:
-	IntegrityCheck = "PropValue(dom, 'ValueType') == 'uint32' && LowerBound(dom) == uint32(0) && UpperBound(dom) == uint32(50) && PropValue(vu, 'ValueType') == 'float32'"
+	IntegrityCheck = "LowerBound(dom) == uint32(0) && UpperBound(dom) == uint32(50) && PropValue(vu, 'ValueType') == 'float32'"
 ```
 
-* the **value type** is recorded for every external unit;
-* for an external **domain** the extent is recorded as well, when it is known at the moment the dictionary is written.
+* for an external **domain** the extent is recorded, when it is known at the moment the dictionary is written. The bound literals carry the value type (`uint32(0)`), so they pin the type as well and no separate value-type restriction is written for that unit — **since GeoDMS 20.17.0**; earlier versions wrote both;
+* the **value type** is recorded for every other external unit: a values unit, and a domain whose extent could not be established (an unknown range, or 64-bit integral bounds);
+* every unit declared **outside** the dictionary is named by its **absolute path**, in the restrictions and in the attribute declarations alike — **since GeoDMS 20.17.0**. A reader merges the dictionary into a container of its own naming, so any relative spelling resolves against the reader's tree rather than the writer's: a `../RegioUnit` cannot be resolved there at all (`Unknown identifier '../RegioUnit'`), the [[dots notation|Tree item]] `...` silently lands on whatever sits at that position (`LowerBound Error: … arg1 of type TreeItem`), and a bare name binds to whatever the reader declares under that name. Earlier versions wrote whichever spelling the writing configuration happened to use. Units **inside** the dictionary keep their relative form, which is the only one that survives the merge.
 
 Units stored inside the MMD describe themselves and get no entry. Because the restriction sits on the root of the dictionary, it guards every attribute read through it, so a reading configuration that has changed one of these units fails loudly instead of reinterpreting the stored bytes.
 
 ## the length of a stored array is checked against the domain
 
-A stored attribute is a keyless positional array: element *i* of the file is element *i* of the domain, and nothing in the file itself says which domain that was. **Since GeoDMS 20.15.1** the reader compares the length of every stored array with the length its domain requires, and refuses the store when the two differ:
+A stored attribute is a keyless positional array: element *i* of the file is element *i* of the domain, and nothing in the file itself says which domain that was. **Since GeoDMS 20.16.0** the reader compares the length of every stored array with the length its domain requires, and refuses the store when the two differ:
 
 ```
 FileTileArray Error: stored array 'C:/.../store.mmd/val' holds 40 bytes, but the domain it is read
@@ -89,7 +90,9 @@ This check is independent of the dictionary restrictions above and does not rely
 
 ## how a reader is expected to declare the storage
 
-A reading configuration names the storage and nothing else: the sub-items come from the dictionary. Two shapes are refused rather than half-honoured:
+A reading configuration names the storage and nothing else: the sub-items come from the dictionary. The reading container may be named freely: the dictionary carries the name of the container that *wrote* the store, and in the usual decoupling pattern the two differ — the writing project may not even be the same project. **Since GeoDMS 20.17.0** that difference is no longer reported as a warning; it is a minor trace naming both, so the event log of a normal run stays clean.
+
+Two shapes are refused rather than half-honoured:
 
 * **sub-items declared by the reader** under a read-only MMD holder — the dictionary defines those, and a second declaration can disagree with it;
 * **an IntegrityCheck on the read holder**, which would collide with the restrictions the dictionary puts there.

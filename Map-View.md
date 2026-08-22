@@ -10,7 +10,7 @@ By double clicking on an element, a [[ValueInfo]] window appears.
 
 ## activate map view  
 
-To view data in a map view, first activate a [[tree item|Tree Item]] that can be geographically related (indicated with a map icon ![](images/GUI/TV_globe.bmp)). 
+To view data in a map view, first activate a [[tree item|Tree Item]] that can be geographically related (indicated with a map icon ![](images/GUI/TV_icon_data_item_map.png)). 
 
 A new map can be created or a layer can be added to an existing map by activating one of the following actions listed in the table. 
 

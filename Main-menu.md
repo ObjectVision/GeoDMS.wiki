@@ -11,7 +11,7 @@ In this page all the menu options are briefly described.
 
 * **Open Configuration (Ctrl-O)**: Open a file dialog to select a new configuration. The current configuration is closed.
 * **Reopen current Configuration (Alt-R)**: Reopen the current configuration with the same items expanded.
-* **Reopen last Configuration (Alt-R)**: with no configuration loaded -- the state the GeoDMS GUI starts in since GeoDMS 20.15.1 -- the same menu option and shortcut open the configuration that was open last, i.e. the first entry of the _Recent configurations_ list below. The option is disabled when that list is empty. See [[Desktop components]], section starting the application.
+* **Reopen last Configuration (Alt-R)**: with no configuration loaded -- the state the GeoDMS GUI starts in since GeoDMS 20.16.0 -- the same menu option and shortcut open the configuration that was open last, i.e. the first entry of the _Recent configurations_ list below. The option is disabled when that list is empty. See [[Desktop components]], section starting the application.
 * **Quit**: Exit the application.<br>
 ![](images/GUI/horizontal_line.png)
 * **_Recent configurations_**: The recently opened configurations are presented as separate menu items. Select a configuration with the mouse or by pressing the number on the keyboard. The number of configurations in this list is not limited. With the right mouse click a pop-up menu can be activated with the following two options:
@@ -29,7 +29,7 @@ In this page all the menu options are briefly described.
 
 ![](images/GUI/main_menu_view.png)
 
-* **Default**: Activate the default viewer for the active [[data item]] (the option is only enabled for data items). The default viewer for all data that can be visualized in a map is the map view. For all other data items, the default viewer is the Table view. The icon in the [[TreeView]] indicates the default viewer.
+* **Default**: Activate the default viewer for the active [[data item]] (the option is only enabled for data items). The default viewer for all data that can be visualized in a map is the map view. For all other data items, the default viewer is the Table view. For data items and containers the icon in the [[TreeView]] tells you which of the two it will be; since GeoDMS 20.17.0 the icon says what an item *is* rather than which viewer opens on it, so a unit's icon does not indicate a viewer.
 * **Table**: Activate the [[Table View]] for the active data item. The option becomes enabled if the tree item can be visualized in a table.
 * **Map**: Activate the [[Map View]] for the active data item. The option becomes enabled if the tree item can be visualized in a map.
 * **Statistics**: Activate a Window with general statistics for the active data item. The option becomes enabled for data items. _The results in the Statistics view can differ slightly from calculated aggregated values. The Statistics view calculates all present values in a float64 format. If an aggregation is performed on a float32 data item, the results are rounded off after the calculations to a float32 format._
