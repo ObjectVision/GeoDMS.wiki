@@ -35,6 +35,27 @@ Here nothing ever asks for the *value* of `Results/Generate`; the string `'Ready
 
 **What changes when you upgrade.** A configuration written this way now actually gets the serialisation it asked for. Expect two visible differences: `PhaseContainer(...)` messages that never appeared before start appearing in the EventLog, and work that used to overlap may now be held back until the phase in front of it has completed. If a model got faster than intended because its fences were inert, this is where that shows up. Removing a fence that was only ever inert is the way to get the old behaviour back.
 
+## what a phase calculates
+
+A phase calculates the members that are demanded, and leaves the rest of the fenced container alone.
+
+**Up to GeoDMS 20.16.0** it calculated all of them. One reference to `phase/x` took interest on every
+member of the fenced container, so the phase materialised the whole of it. A fence placed to bound
+the working set was therefore widening it: a fence over a container of three results with only one
+consumed calculated all three, where the same container without the fence calculated one. The same
+effect made a fence over a container of source data report
+
+```
+PhaseContainer: Source <item> has no calculation rule so its data cannot be collected
+```
+
+for every attribute in it that is read from a storage and that nothing referred to -- a member with
+no calculation rule is nothing for the phase to collect, and it should never have been asked for.
+Both are gone; if you removed members from a fenced container to keep it cheap, they can go back.
+
+The units of a fenced container are still supplied as a whole, because a consumer that names
+`phase/u` as its domain resolves through the mirror unit. Only the values are on demand.
+
 ## what the message means
 
 The `PhaseContainer(<n>): <message>` line reports that the phase has **completed**: the work behind the fence that this phase collected has finished and its results have been handed to the phase's members. It is therefore usable as per-tile progress reporting in a tiled batch model.
