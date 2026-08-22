@@ -122,6 +122,7 @@ collected.
 
 - [[select_with_attr_by_cond]]
 - [[select_with_attr_by_org_rel]]
+- [[collect_spec]]
 - [[collect_attr_by_cond]]
 - [[collect_attr_by_org_rel]]
 - [[selection operator comparison]]
