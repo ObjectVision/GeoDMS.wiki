@@ -37,17 +37,15 @@ Here nothing ever asks for the *value* of `Results/Generate`; the string `'Ready
 
 ## what the message means
 
-The `PhaseContainer(<n>): <message>` line reports that the phase result has been **delivered to a consumer**, not that the work behind the phase has just finished. The work is started when the phase is reached; the message follows when a consumer collects the result.
+The `PhaseContainer(<n>): <message>` line reports that the phase has **completed**: the work behind the fence that this phase collected has finished and its results have been handed to the phase's members. It is therefore usable as per-tile progress reporting in a tiled batch model.
 
-The practical consequence is that a phase with no eager consumer reports late. If several independent phases are collected by one expression, for example
+**Up to GeoDMS 20.16.0** that was not reliable. The phase's completion step was driven by a consumer joining it, so a phase with no eager consumer reported only when the final collecting expression pulled it. With several independent phases gathered by one expression, for example
 
 ```
 parameter<string> Generate := ='add(' + AsList('PerTile/' + Tiles/name + '/Results/Generate', ',') + ')';
 ```
 
-then every tile's work runs in turn, but all their messages appear together at the very end, when the collecting expression finally pulls them. A phase whose result is consumed immediately -- as in `attribute<float64> work (domain) := ... phase/Tile_name ...` -- reports on time.
-
-If you use these messages as per-tile progress reporting, give each phase an eager consumer: let tile *k+1* name tile *k*'s phase result in its [[ExplicitSuppliers]]. That restores the per-tile timing, at the price of coupling tiles that would otherwise be independent (invalidating tile *k* then invalidates every later tile).
+each tile's work ran in turn, but all the messages appeared together in a burst at the very end, long after the work they announced. The workaround was to give each phase an eager consumer -- letting tile *k+1* name tile *k*'s phase result in its [[ExplicitSuppliers]] -- at the price of coupling tiles that are otherwise independent, so that invalidating tile *k* invalidated every later tile. That workaround is no longer needed and can be removed.
 
 ## a dependency through an indirect property escapes the fence
 
