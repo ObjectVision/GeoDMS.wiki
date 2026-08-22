@@ -29,10 +29,20 @@ The icon tells you what kind of item you are looking at and, for [[data item]]s 
 |![](images/GUI/TV_icon_function.png) | A `function` definition. A function body is inert like a template body, so before 20.17.0 the two shared the template icon; the box now carries the letter that tells them apart.
 |![](images/GUI/TV_icon_unit_grid_domain.png) | A **grid domain**: a [[domain unit]] over a two-dimensional value type such as `spoint` or `upoint`. |
 |![](images/GUI/TV_icon_unit_domain.png) | Any other domain unit, i.e. a countable unit such as `unit<uint32>`. It is drawn as the whole table, the attributes over it being its columns. |
-|![](images/GUI/TV_icon_unit_base.png) | A **base unit**, i.e. a unit declared with `BaseUnit(symbol, valuetype)`. |
+|![](images/GUI/TV_icon_unit_base.png) | A **base unit**: a unit whose metric is a single symbol, as `BaseUnit(symbol, valuetype)` yields. A unit that declares a *projected* [[SpatialReference]] in metres gets this icon too -- see below. |
 |![](images/GUI/TV_icon_unit_values.png) | Any other [[values unit]], i.e. one whose metric is derived (`m/s`, `1000 * m`) or absent. A two-dimensional *coordinate* unit such as `unit<fpoint> rdc` is one of these, not a grid domain: it is not countable. |
 
 Items **within** a template are drawn in grey, as they were before.
+
+### why a coordinate unit can show the measuring tape
+
+A unit that declares a projected coordinate reference system measured in metres carries the metric `m`, and is therefore drawn as the base unit it is -- with the compass badge beside it, since it is also georeferenced:
+
+```
+unit<fpoint> rdc_base : SpatialReference = "EPSG:28992";   // measuring tape + compass
+```
+
+That metric is what makes `area(geom, m2)` work over such a chain (GeoDMS #1119). A **geographic** CRS such as `EPSG:4326` is measured in degrees and deliberately carries no metric, so it shows the values-unit icon instead. A unit *derived* from a CRS-bearing one -- `range(rdc_base, …)`, `gridset(rdc, …)` -- carries the projection rather than the metric, so it keeps its own icon and inherits only the compass.
 
 ## colours
 Starting from version 19.2.0, the TreeView utilises a combination of text colours, background colours, and status badges to provide detailed information about data provenance, calculation states, and integrity.
