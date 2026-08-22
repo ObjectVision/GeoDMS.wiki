@@ -5,6 +5,8 @@ With GDAL it is easy to [[convert]] coordinates between coordinate systems.
  
 In a GeoDMS Map view only coordinates of one coordinate system can be combined. If an EPSG code is configured, it is shown in the title of the Map View in which these coordinates are used. 
 
+Since GeoDMS 20.17.0 the [[TreeView]] marks every unit that is in a coordinate reference system with a compass badge next to its name, whether the unit declares the SpatialReference itself or inherits it through its projection; hovering the item shows the CRS.
+
 _Until 8.7.0 the format property was used instead of SpatialReference._
 
 ## example
