@@ -66,15 +66,15 @@ container store:
 	IntegrityCheck = "LowerBound(dom) == uint32(0) && UpperBound(dom) == uint32(50) && PropValue(vu, 'ValueType') == 'float32'"
 ```
 
-* for an external **domain** the extent is recorded, when it is known at the moment the dictionary is written. The bound literals carry the value type (`uint32(0)`), so they pin the type as well and no separate value-type restriction is written for that unit — **since GeoDMS 20.15.1**; earlier versions wrote both;
+* for an external **domain** the extent is recorded, when it is known at the moment the dictionary is written. The bound literals carry the value type (`uint32(0)`), so they pin the type as well and no separate value-type restriction is written for that unit — **since GeoDMS 20.17.0**; earlier versions wrote both;
 * the **value type** is recorded for every other external unit: a values unit, and a domain whose extent could not be established (an unknown range, or 64-bit integral bounds);
-* every unit is named exactly as the attribute declarations in the same dictionary name it — **since GeoDMS 20.15.1**. Before that the check used the spelling of the configuration that wrote the store, so a domain configured there as `../RegioUnit` produced `LowerBound(../RegioUnit)` next to a declaration that said `(/BaseData/…/RegioUnit)`. A reader that merges such a dictionary elsewhere in its tree cannot resolve that relative name and reports `Unknown identifier '../RegioUnit'`, which made the store unreadable.
+* every unit is named exactly as the attribute declarations in the same dictionary name it — **since GeoDMS 20.17.0**. Before that the check used the spelling of the configuration that wrote the store, so a domain configured there as `../RegioUnit` produced `LowerBound(../RegioUnit)` next to a declaration that said `(/BaseData/…/RegioUnit)`. A reader that merges such a dictionary elsewhere in its tree cannot resolve that relative name and reports `Unknown identifier '../RegioUnit'`, which made the store unreadable.
 
 Units stored inside the MMD describe themselves and get no entry. Because the restriction sits on the root of the dictionary, it guards every attribute read through it, so a reading configuration that has changed one of these units fails loudly instead of reinterpreting the stored bytes.
 
 ## the length of a stored array is checked against the domain
 
-A stored attribute is a keyless positional array: element *i* of the file is element *i* of the domain, and nothing in the file itself says which domain that was. **Since GeoDMS 20.15.1** the reader compares the length of every stored array with the length its domain requires, and refuses the store when the two differ:
+A stored attribute is a keyless positional array: element *i* of the file is element *i* of the domain, and nothing in the file itself says which domain that was. **Since GeoDMS 20.16.0** the reader compares the length of every stored array with the length its domain requires, and refuses the store when the two differ:
 
 ```
 FileTileArray Error: stored array 'C:/.../store.mmd/val' holds 40 bytes, but the domain it is read
@@ -90,7 +90,7 @@ This check is independent of the dictionary restrictions above and does not rely
 
 ## how a reader is expected to declare the storage
 
-A reading configuration names the storage and nothing else: the sub-items come from the dictionary. The reading container may be named freely: the dictionary carries the name of the container that *wrote* the store, and in the usual decoupling pattern the two differ — the writing project may not even be the same project. **Since GeoDMS 20.15.1** that difference is no longer reported as a warning; it is a minor trace naming both, so the event log of a normal run stays clean.
+A reading configuration names the storage and nothing else: the sub-items come from the dictionary. The reading container may be named freely: the dictionary carries the name of the container that *wrote* the store, and in the usual decoupling pattern the two differ — the writing project may not even be the same project. **Since GeoDMS 20.17.0** that difference is no longer reported as a warning; it is a minor trace naming both, so the event log of a normal run stays clean.
 
 Two shapes are refused rather than half-honoured:
 

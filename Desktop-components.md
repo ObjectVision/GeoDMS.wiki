@@ -2,7 +2,7 @@ _[[User Guide GeoDMS GUI]]_ - desktop components
 
 ## starting the application
 
-**Since GeoDMS 20.15.1** the GeoDMS GUI starts with an *empty* project: no configuration is loaded
+**Since GeoDMS 20.16.0** the GeoDMS GUI starts with an *empty* project: no configuration is loaded
 until you open one. Earlier versions reopened the configuration of the previous session, from GeoDMS
 20.0.4 after a _Reopen last configuration?_ confirmation dialog. That dialog is gone.
 
