@@ -26,6 +26,10 @@ For an overview of select operations and their recommended use, see https://gith
 - select_uint64_with_org_rel_with_attr_by_cond - *is the [[select_with_org_rel_with_attr_by_cond]] variant with a uint64 result domain*
 - select_uint8_16_32_64_with_org_rel_with_attr_by_cond - *versions of the [[select_with_org_rel_with_attr_by_cond]] function, resulting in a unit with the explicit value type*
 
+- [[select_spec]] - *the whole family with its configuration in the first argument: result value type,
+  org_rel, whether attributes are collected, and how far (`ref` through a linked unit, `sub` into
+  sub-containers). Reaches combinations that have no name of their own.*
+
 Note: select_data is replaced by [[collect_by_cond]]
 
 - select_uint8 - *is the [[select]] variant with a uint8 result domain (domain only, no org_rel or attributes)*

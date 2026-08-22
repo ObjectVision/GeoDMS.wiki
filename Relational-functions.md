@@ -32,6 +32,7 @@ Selection functions can be found on the separate page: [[Selection functions]].
 <!-- -->
 - [[collect_attr_by_org_rel]] - *collects a set of attributes to a new domain unit, using an org_rel attribute (lookup)*
 - [[collect_attr_by_cond]] - *collects a set of attributes to a new domain unit, using a condition*
+- [[collect_spec]] - *as above, with the choice of org_rel/condition and the collection scope taken from the first argument*
 - [[collect_by_cond]] - *collects an attributes to a new domain unit, using a condition*
 - [[recollect_by_cond]] -  *recollects attribute values of a selection back to an original set using the condition for the selection.*
 - collect_by_org_rel - *collects values via an org_rel relation; synonymous with [[lookup]] (the arrow/array-index operator)*
