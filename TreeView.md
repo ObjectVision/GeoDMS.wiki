@@ -20,13 +20,13 @@ The icon tells you what kind of item you are looking at and, for [[data item]]s 
 |icon|description|
 |----|-----|
 | ![](images/GUI/TV_icon_data_item_map.png) |A [[data item]] that can be viewed in a map. This implies the [[domain unit]] of the data item has a geographic relation (see [[how to model]] for [[How to configure a coordinate system]]). Dependent on the geographic domain, the data is visualized in a [[grid]], [[point]], [[arc]] or [[polygon]] layer|
-|![](images/GUI/TV_icon_data_item.png) | A data item that cannot be visualised on a map (it has no geographic relation), its default viewer is a table.
+|![](images/GUI/TV_icon_data_item.png) | A data item that cannot be visualised on a map (it has no geographic relation), its default viewer is a table. The icon is one column of the table its [[domain unit]] carries, which is the whole table.
 |![](images/GUI/TV_icon_data_item_palette.png) | A data item that contains a palette (a set of colour values, corresponding to a [[classification]]) or a set of class breaks. Class-break attributes used to get the table icon.
 |![](images/GUI/TV_icon_container.png) | A [[container]], not containing data items as direct [[subitem]]s -- **also when it has no subitems at all**.
 |![](images/GUI/TV_icon_container_table.png) | A container, containing data items as direct subitems, whose default viewer is a table. 
 |![](images/GUI/TV_icon_template.png) | A [[template]] definition.
 |![](images/GUI/TV_icon_unit_grid_domain.png) | A **grid domain**: a [[domain unit]] over a two-dimensional value type such as `spoint` or `upoint`. |
-|![](images/GUI/TV_icon_unit_domain.png) | Any other domain unit, i.e. a countable unit such as `unit<uint32>`. |
+|![](images/GUI/TV_icon_unit_domain.png) | Any other domain unit, i.e. a countable unit such as `unit<uint32>`. It is drawn as the whole table, the attributes over it being its columns. |
 |![](images/GUI/TV_icon_unit_base.png) | A **base unit**, i.e. a unit declared with `BaseUnit(symbol, valuetype)`. |
 |![](images/GUI/TV_icon_unit_values.png) | Any other [[values unit]], i.e. one whose metric is derived (`m/s`, `1000 * m`) or absent. A two-dimensional *coordinate* unit such as `unit<fpoint> rdc` is one of these, not a grid domain: it is not countable. |
 
