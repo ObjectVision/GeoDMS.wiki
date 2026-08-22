@@ -26,6 +26,7 @@ The icon tells you what kind of item you are looking at and, for [[data item]]s 
 |![](images/GUI/TV_icon_container.png) | A [[container]], not containing data items as direct [[subitem]]s -- **also when it has no subitems at all**.
 |![](images/GUI/TV_icon_container_table.png) | A container, containing data items as direct subitems, whose default viewer is a table. 
 |![](images/GUI/TV_icon_template.png) | A [[template]] definition.
+|![](images/GUI/TV_icon_function.png) | A `function` definition. A function body is inert like a template body, so before 20.17.0 the two shared the template icon; the box now carries the letter that tells them apart.
 |![](images/GUI/TV_icon_unit_grid_domain.png) | A **grid domain**: a [[domain unit]] over a two-dimensional value type such as `spoint` or `upoint`. |
 |![](images/GUI/TV_icon_unit_domain.png) | Any other domain unit, i.e. a countable unit such as `unit<uint32>`. It is drawn as the whole table, the attributes over it being its columns. |
 |![](images/GUI/TV_icon_unit_base.png) | A **base unit**, i.e. a unit declared with `BaseUnit(symbol, valuetype)`. |
