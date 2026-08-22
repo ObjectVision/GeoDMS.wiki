@@ -3,6 +3,7 @@ _[[User Guide GeoDMS GUI]]_ - TreeView
 ## introduction
 
 ![](images/GUI/treeview.png)
+_This screenshot predates the 20.17.0 icon set described below._
 
 The Treeview is the main navigation component of the application. It presents the hierarchical structure of a configuration in a view like the Windows Explorer. By default, the first level items are shown (the root item is not shown, its name is presented in the title bar). Each item in the tree (called a [[Tree item]]) is presented with a [[name|Tree item name]] and an icon. 
 

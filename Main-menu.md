@@ -29,7 +29,7 @@ In this page all the menu options are briefly described.
 
 ![](images/GUI/main_menu_view.png)
 
-* **Default**: Activate the default viewer for the active [[data item]] (the option is only enabled for data items). The default viewer for all data that can be visualized in a map is the map view. For all other data items, the default viewer is the Table view. The icon in the [[TreeView]] indicates the default viewer.
+* **Default**: Activate the default viewer for the active [[data item]] (the option is only enabled for data items). The default viewer for all data that can be visualized in a map is the map view. For all other data items, the default viewer is the Table view. For data items and containers the icon in the [[TreeView]] tells you which of the two it will be; since GeoDMS 20.17.0 the icon says what an item *is* rather than which viewer opens on it, so a unit's icon does not indicate a viewer.
 * **Table**: Activate the [[Table View]] for the active data item. The option becomes enabled if the tree item can be visualized in a table.
 * **Map**: Activate the [[Map View]] for the active data item. The option becomes enabled if the tree item can be visualized in a map.
 * **Statistics**: Activate a Window with general statistics for the active data item. The option becomes enabled for data items. _The results in the Statistics view can differ slightly from calculated aggregated values. The Statistics view calculates all present values in a float64 format. If an aggregation is performed on a float32 data item, the results are rounded off after the calculations to a float32 format._
