@@ -37,6 +37,8 @@ The detail page shows the configuration syntax of the active tree item (and if a
 
 This detail page describes, if relevant, information about all sources used to calculate a data item. If a source property is configured for a data item, this information is presented, if not the data source names (files) are presented.
 
+**Since GeoDMS 20.17.0** a [[StorageName]] configured on a container is reported for every item that is read from or written to that storage, and therefore also for every item calculated from such an item elsewhere in the configuration. Before, only the item that literally carried the StorageName property reported a source at all, so the page stayed empty for a subitem of a storage container and for anything derived from one -- which is precisely what the **All** option is meant to answer. Items inside a storage container that are neither read from it (they have their own calculation rule) nor written to it (the storage is [[StorageReadOnly]]) still report no source of their own; what their suppliers read is listed as before. For a subitem, the **ReadOnly** / **Non ReadOnly** split follows the StorageReadOnly property of the container that carries the storage, as that property is not inherited by subitems.
+
 This detail page has a toggle state with five options:
 - **Configured**: For storages for which a Source property is configured, the contents of these properties are shown. If not, the file/db names are presented.
 - **ReadOnly** : All file/db names are presented used to read data from (configured with StorageReadOnly = True).
