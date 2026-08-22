@@ -90,7 +90,9 @@ This check is independent of the dictionary restrictions above and does not rely
 
 ## how a reader is expected to declare the storage
 
-A reading configuration names the storage and nothing else: the sub-items come from the dictionary. Two shapes are refused rather than half-honoured:
+A reading configuration names the storage and nothing else: the sub-items come from the dictionary. The reading container may be named freely: the dictionary carries the name of the container that *wrote* the store, and in the usual decoupling pattern the two differ — the writing project may not even be the same project. **Since GeoDMS 20.15.1** that difference is no longer reported as a warning; it is a minor trace naming both, so the event log of a normal run stays clean.
+
+Two shapes are refused rather than half-honoured:
 
 * **sub-items declared by the reader** under a read-only MMD holder — the dictionary defines those, and a second declaration can disagree with it;
 * **an IntegrityCheck on the read holder**, which would collide with the restrictions the dictionary puts there.
