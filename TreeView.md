@@ -9,6 +9,10 @@ The Treeview is the main navigation component of the application. It presents th
 
 The selected item in the Treeview is the active item in the application. This is an important concept, as many functions of the application work on the active tree item. By clicking the right mouse button a pop-up menu can be activated, with a set of menu options that work on this active tree item. The [[Detail pages]] also present information on this active item.
 
+### the prelude container
+
+**Since GeoDMS 20.9.0**, with Settings > [[GUI options|GUI Options dialog]] > _Show hidden items_ activated, a container named `prelude` shows up among the first-level items of every configuration. It is not part of the configuration and is never written back to it: the GeoDMS adds the standard [[function|Function definition]] definitions it ships in `prelude.dms`, next to the executable, to each loaded tree as a hidden container, so that `sqr`, `rescale`, `MakeDefined` and their kin can be called without configuring them. They used to be untyped rewrite rules inside the engine -- see [[GeoDMS GUI]], section _the standard prelude_, for what that means for name resolution and why it changed.
+
 ## icons
 
 The icon tells you what kind of item you are looking at and, for [[data item]]s and containers, which default viewer will be used for it. Double-clicking or pressing the Enter key on a selected tree item activates that viewer.
