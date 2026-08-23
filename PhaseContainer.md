@@ -68,16 +68,20 @@ parameter<string> Generate := ='add(' + AsList('PerTile/' + Tiles/name + '/Resul
 
 each tile's work ran in turn, but all the messages appeared together in a burst at the very end, long after the work they announced. The workaround was to give each phase an eager consumer -- letting tile *k+1* name tile *k*'s phase result in its [[ExplicitSuppliers]] -- at the price of coupling tiles that are otherwise independent, so that invalidating tile *k* invalidated every later tile. That workaround is no longer needed and can be removed.
 
-## a dependency through an indirect property escapes the fence
+## phase results cannot be used in indirect expressions
 
-A phase orders the items it can see as suppliers. A dependency that exists only through an indirect property -- most commonly an indirect [[StorageName]] such as
+**Since GeoDMS 20.18.0** an indirect expression may not use an item whose calculation requires a PhaseContainer. This includes indirect properties -- most commonly an indirect [[StorageName]] such as
 
 ```
 unit<uint32> WriteResults : nrofrows = 1
 , StorageName = "='%LocalDataDir%/out/' + Start/Tile_name + '.dbf'";
 ```
 
--- is not visible to the scan that assigns items to phases, so such an item stays in front of the fence and its work is not held back by it. Add an explicit reference to the phase result in [[ExplicitSuppliers]] to make the dependency visible.
+-- as well as indirect calculation rules. GeoDMS reports the item carrying the indirect expression and the phase result it requires.
+
+Indirect expressions are resolved inline while the item's calculation rule or metadata is being determined. Entering a PhaseContainer from there cannot preserve the fence's scheduling guarantee. Up to GeoDMS 20.17.0 the dependency was not visible to the phase scan, so the item could run in front of the fence; adding the phase result to [[ExplicitSuppliers]] made that particular dependency visible but did not make evaluation of the indirect expression safe.
+
+Make the indirect expression depend only on pre-fence values. It may still *produce* an expression that names a phase result; only using a phase result to calculate the expression text is forbidden. For example, choose the member name from pre-fence data and return `Start/result`, instead of reading `Start/selector` while constructing that name. `ExplicitSuppliers` is not a workaround for this error.
 
 ## example
 
