@@ -73,6 +73,34 @@ function CongestionRatio2(
 -> attribute<float64> (Rd) := min_elem(Rd/flow / Rd/cap, 1.0);
 ```
 
+## subitems of a typed result
+
+**Since GeoDMS 20.18.0**, direct subitems declared beneath a typed result body item are retained
+when the function is applied. This allows a function to return a fresh domain together with its
+relations or other attributes:
+
+```
+function sorted_domain<V: any, D: domains>(attribute<V> value (D))
+-> unit<D> := result
+{
+    attribute<D> permutation (D) := index(value);
+    unit<D> result := unique(permutation)
+    {
+        attribute<D> org_rel := lookup(result/values, permutation);
+    }
+}
+```
+
+The caller receives both the fresh unit and `org_rel`:
+
+```
+unit<uint32> Sorted := sorted_domain(Source/value);
+attribute<uint32> original_row (Sorted) := Sorted/org_rel;
+```
+
+This remains a value-returning function application: only the result item and its subitems are
+materialized. Other intermediate body items are still retained only by `instantiate`.
+
 ## structured unit parameters
 
 A `unit` parameter may carry a member block declaring the attributes the argument table must supply. This is a declared interface only: the body reaches the members *through* the parameter, as `Rd/flow`.
