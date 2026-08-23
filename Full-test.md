@@ -8,6 +8,8 @@ The entrypoint of testing a new geodms release candidate is full.py which can be
 ```shell
 full.py -version 17.4.6 -MT1 S1 -MT2 S2 -MT3 S3
 ``` 
+`full.py -h` lists the further options: running a subset (`-tests`), continuing an interrupted round (`-resume`), rebuilding only the report (`-report-only`), and `-sp` for PerformanceLogging, which is off by default since 2026-08-23 ([GeoDMS #1203](https://github.com/ObjectVision/GeoDMS/issues/1203)) and makes timings incomparable with the default runs. The operational details of running the suite live in the [GeoDMS-Test wiki](https://github.com/ObjectVision/GeoDMS-Test/wiki).
+
 Invoking the above command runs all defined tests for version 17.4.6 under multithreading settings S1 S2 S3. At the end of the testing process a final report is produced. The profiler gathers the results of the version currently tested plus results of all geodms versions with semantic version number smaller or equal to the currently tested version. A final report looks as follows:
 ![image](https://github.com/user-attachments/assets/4a51d355-c162-4269-bfd6-9abaad565755)
 
