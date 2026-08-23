@@ -29,6 +29,11 @@ The second form, with a *src_tree_item*, applies when the spec contains `attr`.
 
 An unknown word is reported where the item is defined, listing what is accepted.
 
+`attr` makes the operation a catch-all collector: every matching item in the requested scope
+becomes an update dependency. `use_org_rel` changes how all those attributes are collected, while
+`ref` and especially `sub` broaden the scan. Use these words only when those extra dependencies are
+intended and cannot create a recursion.
+
 ## equivalences
 
 | named function | select_spec |

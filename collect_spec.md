@@ -24,6 +24,10 @@ One of `by_org_rel` / `by_cond` is **required**: the last argument is read as on
 guessing would silently produce a different result. An unknown word is reported where the item is
 defined.
 
+Collection is intrinsically catch-all: every matching item in the requested scope becomes an
+update dependency. `ref` and especially `sub` broaden that scan, so use them only when those extra
+dependencies are intended and cannot create a recursion.
+
 ## equivalences
 
 | named function | collect_spec |
