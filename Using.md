@@ -26,4 +26,9 @@ The [[units|unit]] meter and EuroPoints can not be found in the search path of t
 Items in the Using property can be combined with the [semicolon (;)](https://en.wiktionary.org/wiki/semicolon) delimiter, e.g. Using =
 "Units;SourceData" refers to both the Units and the Sourcedata container.
 
+Using namespaces are searched in reverse order: with `Using = "Units;SourceData"`, `SourceData`
+is searched before `Units`. Both are searched before the ordinary parent namespace, but after the
+current container and its referred-item chain. The first matching name wins; later matches are
+shadowed. See [[NameSpace]] for the complete search order.
+
 Although Using properties are powerful to reduce code, they should be used carefully. Multiple Using properties make search paths complex and confusing. In most configurations they are only in use for Units, Classifications and sometimes Geography containers.
