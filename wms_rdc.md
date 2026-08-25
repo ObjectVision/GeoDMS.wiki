@@ -12,9 +12,9 @@ The example presents how a [[coordinate system is configured|How to configure a 
 ```
 unit<fpoint> point_rd_base  
    : DialogData = "wmts_layer" 
-   , Format     = "EPSG:28992";
+   , SpatialReference = "EPSG:28992";
 
-unit<fpoint> point_rd := range(point_rd_base, point(300000[m],0[m]), point(625000[m],280000[m]));
+unit<fpoint> point_rd := range(point_rd_base, point_yx(300000[m],0[m]), point_yx(625000[m],280000[m]));
 
 container wmts_layer 
 {

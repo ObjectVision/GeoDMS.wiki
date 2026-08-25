@@ -8,6 +8,19 @@ applies to the direct [[subitems|subitem]] of each of the parents of the item. F
 
 Within the GeoDMS items are found in their search path. This path starts in the context of the configured item containing the reference. If the referred item is not found in this context, the parent level of this item is searched, until the root level is reached.
 
+At each level, the container's own direct subitems are searched first, followed by the direct
+subitems of its referred-item chain, nearest reference first. Only after that chain
+has been exhausted does lookup continue through explicitly configured [[Using]] namespaces and
+then the parent level. When more than one `Using` namespace is configured, the last one has the
+highest priority.
+
+This order is intentionally asymmetric: an item can be found in the referred-item chain of a
+parent, but lookup never moves from a referred item to that referred item's parent. In other
+words, it searches `parent` and then `parent.ref`, not `current.ref.parent`.
+
+The first item with the requested name wins. Later items with the same name are shadowed, even
+when the winning item is not otherwise suitable for the operation that requested it.
+
 Items configured in side branches are not part of this search path. The GeoDMS needs to be informed about the side branches in which the requested items occur. This can be done by specifying this branch information in the name of the referred items. The relevant parent item names need to be added to the name of the
 referred item, until the level of a parent item is reached which is part of the search path.
 

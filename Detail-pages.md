@@ -18,7 +18,14 @@ And, if the tree item is a [[data item]]:
 
 ## explore accessible namespaces 
 ![](images/GUI/detail_page_explore.png)<br>
-This detail page shows the name, description and storage type of the items in the NameSpace of the active Tree Item.
+**Since GeoDMS 20.18.0**, this page makes name precedence explicit.
+
+This detail page shows the ordered namespaces from which names are accessible to the active Tree
+Item. Each namespace container is numbered in search order. When an item name was already found
+in an earlier container, its row remains visible but is visually muted and marked **hidden by
+*n***, where *n* is the number of the winning container. Referred containers are shown separately:
+lookup can continue from a parent into that parent's referred-item chain, but never from a
+referred item into that referred item's parent. See [[NameSpace]] for the complete search rules.
 
 ## all/non-default properties 
 ![](images/GUI/detail_page_properties.png)
@@ -50,5 +57,3 @@ This detail page has a toggle state with five options:
 ![](images/GUI/detail_page_meta.png)
 
 For more information on a tree item, a URL [[property]] can be configured that refers to a document on the local machine or on the web. A reference to this document is shown in this detail page for the item for which the URL property is configured as well as for each [[subitem]].
-
- 
