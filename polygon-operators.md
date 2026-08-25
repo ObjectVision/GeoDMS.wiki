@@ -23,6 +23,13 @@ Back to [[Geometric functions]]
 - [[add (union)]] - *element-wise union of two polygon arrays, where both domains match or one is void*
 - [[box_connectivity]] - *find connected polygons based on bounding box overlap (faster, but less precise than [[polygon_connectivity]])*
 
+#### Ring order (winding) operators:
+
+- [[reverse_polygon]] - *reverse the winding order of every ring, without changing the sequence layout*
+- [[fix_winding_order]] - *give every ring the clockwise-outer / counter-clockwise-hole order, deriving the ring roles from their nesting; repairs half-flipped multi-polygons that a reversal cannot*
+- [[has_correct_winding]] - *True for each element whose ring order is certifiably correct; the replacement for the `area(g) < 0` test, which misses a half-flipped feature*
+- [[fix_polygon]] - *[[fix_winding_order]] plus repair of self-intersections and other invalidity ([[GEOS|Geos]] MakeValid)*
+
 #### Operators based on the [[geos|Geos]] library (recommended: faster, reliable, supports float64/dpoint coordinates):
 
 - [[geos_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
