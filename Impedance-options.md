@@ -172,7 +172,7 @@ For the **impedance_matrix** and **impedance_matrix_od64** functions, producing 
 
 ## od-pair specification and attribute production
 
-the optional **od(precalculated_NrDstZones):impedance,OrgZone_rel,DstZone_rel,LinkSet**, indicates the production of a specific kind of od-pair entity and related attributes.
+the optional **od(precalculated_NrDstZones):impedance,OrgZone_rel,DstZone_rel,StartPoint_rel,EndPoint_rel,LinkSet**, indicates the production of a specific kind of od-pair entity and related attributes.
 
 <details><summary>options:</summary>
 
@@ -180,6 +180,8 @@ the optional **od(precalculated_NrDstZones):impedance,OrgZone_rel,DstZone_rel,Li
 - the optional **impedance** indicates the production of a subitem **impedance : OD → Impedance**, an attribute with the lowest route impedance per found od-pair. This impedance includes startPoint(impedance) and endPoint(impedance) but not OrgZone_min nor DstZone_min.
 - the optional **OrgZone_rel** indicates the production of a subitem **OrgZone_rel : OD → OrgZone**, an attribute with the OrgZone of each od-pair.
 - the optional **DstZone_rel** indicates the production of a subitem **DstZone_rel : OD → DstZone**, an attribute with the DstZone of each od-pair.
+- the optional **StartPoint_rel** indicates the production of a subitem **StartPoint_rel : OD → startPoint**, an attribute with the startPoint from which the shortest route of each od-pair departed. This only adds information beyond **OrgZone_rel** when **startPoint(...,OrgZone_rel)** puts several startPoints in one origin zone; it then tells which of them was used. Undefined for od-pairs without an available route. This option is available in GeoDMS 20.18 and later versions.
+- the optional **EndPoint_rel** indicates the production of a subitem **EndPoint_rel : OD → endPoint**, an attribute with the endPoint at which the shortest route of each od-pair arrived, analogous to **StartPoint_rel** and similarly informative only when **endPoint(...,DstZone_rel)** puts several endPoints in one destination zone.
 - the optional **LinkSet** indicates the production of a subitem **LinkSet : OD → Link-sequence**, an attribute with the sequence of Links of each od-pair route.
 
 When no od-pair-related products are requested (including no **alt_imp**), the memory footprint of the operation will be greatly reduced as intermediate potentials and route flows per od-pair are produced per OrgZone and directly aggregated to the OrgZone, DstZone, and/or Link level and no storage is required per od-pair simultaneously for different OrgZones.
