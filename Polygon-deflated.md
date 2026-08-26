@@ -6,6 +6,12 @@
 - polygon_dXd(*polygon_data_item*, *deflatesize*)
 - polygon_dXhv(*polygon_data_item*, *deflatesize*)
 
+> **Depreciated since GeoDMS 20.18.0.** The kernel shape is an argument now, not part of the operator
+> name: write `bp_minkowski_difference(bp_polygon(g), size, '4D')` instead of `bp_polygon_d4D(g, size)`.
+> These operators still work but log a warning naming the replacement. The unprefixed `polygon_d…`
+> spellings shown below were already removed in v20 — use the `bp_`-prefixed ones.
+> See [[minkowski_difference]] and the migration table on [[Boost polygon functions]].
+
 ## description
 
 The polygon_dXX functions result in deflated versions of an original *polygon_data_item*.
@@ -67,3 +73,4 @@ attribute<ipoint> building_deflated_4HV75(polygon, source/bld) := polygon_d4HV(b
 - [[bg_buffer_multi_polygon]]
 - [[polygon inflated]]
 - [[polygon filtered]]
+- [[minkowski_difference]] - *the replacement: the kernel as an argument, on all four geometry backends*

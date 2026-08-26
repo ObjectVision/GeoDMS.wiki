@@ -61,3 +61,5 @@ more examples of buffer functions can be found here: [[Buffer processing|Buffer 
 - [[bg_buffer_point]]
 - [[bg_buffer_linestring]]
 - [[bg_buffer_multi_point]]
+- [[minkowski_sum]] - *a buffer is the Minkowski sum with a disc; use minkowski_sum when the kernel is a specific or anisotropic shape rather than a circle*
+- [[minkowski_difference]]

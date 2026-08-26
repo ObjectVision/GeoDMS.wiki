@@ -6,6 +6,12 @@
 - polygon_iXd(*polygon_data_item*, *inflatesize*)
 - polygon_iXhv(*polygon_data_item*, *inflatesize*)
 
+> **Depreciated since GeoDMS 20.18.0.** The kernel shape is an argument now, not part of the operator
+> name: write `bp_minkowski_sum(bp_polygon(g), size, '4D')` instead of `bp_polygon_i4D(g, size)`.
+> These operators still work but log a warning naming the replacement. The unprefixed `polygon_i…`
+> spellings shown below were already removed in v20 — use the `bp_`-prefixed ones.
+> See [[minkowski_sum]] and the migration table on [[Boost polygon functions]].
+
 ## description
 
 These functions result in inflated versions of an original *polygon_data_item*.
@@ -67,3 +73,4 @@ attribute<ipoint> building_inflated_4HV75 (polygon, source/bld) := polygon_i4HV(
 - [[bg_buffer_multi_polygon]]
 - [[polygon deflated]]
 - [[polygon filtered]]
+- [[minkowski_sum]] - *the replacement: the kernel as an argument, on all four geometry backends*
