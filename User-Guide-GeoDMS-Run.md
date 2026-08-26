@@ -42,7 +42,7 @@ The complete, authoritative table of `/S<X>` / `/C<X>` flags — for both execut
 | `/SF` / `/CF` | Switch free-store drainage on (the default) / off. With drainage on, freed memory blocks are handed back to the operating system once memory use passes the `MemoryFlushThreshold` percentage, instead of being kept in the free store for re-use. See **MemoryDrainage** in [[(Registry) Settings]]. *(since 20.11.0)* |
 | `/SP` / `/CP` | Switch performance logging on / off (off by default). With `/SP`, each operation and storage read logs a timing and memory-estimate line under the `[performance]` tag. *(since 20.10.0)* **Since GeoDMS 20.14.0** the memory diagnostic lines — the per-allocation `huge alloc N[MB]; live now M[MB]` line, the periodic `census:` line and the end-of-run `alloc histogram` — also appear only with this flag on; in 20.11.0–20.13.x they were always logged. The end-of-run memory summary and `vmcalls` line remain unconditional. |
 
-The remaining flags (`/SA`, `/SC`, `/SV`, `/SD`, `/SE`, `/ST`, `/SI`, `/SR`, `/SS`) address the GUI and
+The remaining flags (`/SA`, `/SC`, `/SS`) address the GUI and
 have no effect in GeoDmsRun. If no threading flags are given, the settings from the registry are used —
 the same ones shown in the [[GeoDMS GUI]] under *Tools > Options > Advanced*.
 

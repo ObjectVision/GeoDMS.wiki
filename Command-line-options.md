@@ -67,10 +67,6 @@ A status flag is a single character, switched on with `/S` and off with `/C`. Th
 | `/SB<MB>` / `/CB` | Cap the admission memory budget of resource-aware scheduling at `<MB>` megabytes, e.g. `/SB65536` for 64 GB. No space before the number, like `/L`. `/CB` restores the budget derived from the machine. *(since 20.10.0)* | GUI, Run |
 | `/SF` / `/CF` | Switch free-store drainage on (the default) / off. With drainage on, freed memory blocks are handed back to the operating system once memory use passes the `MemoryFlushThreshold` percentage, instead of being kept in the free store for re-use. See **MemoryDrainage** in [[(Registry) Settings]]. *(since 20.11.0)* | GUI, Run |
 
-### accepted, but without effect
-
-`/SV` `/SD` `/SE` `/ST` `/SI` `/SR` (and their `/C…` counterparts) set the TreeView, Details, EventLog, Toolbar, CurrentItemBar and DynamicROI flags. Nothing in the GUI or in GeoDmsRun reads them. They are still accepted, so existing scripts keep working, but they change nothing: panel visibility is a per-user setting of the GUI itself.
-
 ### unrecognised letters
 
 A letter that is not in the list above does **not** abort the run: it is reported as *"Unrecognised command line Set option /S…"* and parsing continues with the next argument. Check the event log or console output if a flag seems to have no effect — a typo is silent apart from that one line.
