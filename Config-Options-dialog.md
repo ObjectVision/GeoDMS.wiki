@@ -20,7 +20,7 @@ Most entries under _ConfigSettings_ > _Overridable_ are read by the configuratio
 
 Such a setting is applied to the session, not written to the registry: the user's own preference in the [[GUI Options dialog]] stays as it was, the checkbox there still works for the rest of the session, and reopening the configuration applies its value again. A `/SA` or `/CA` on the [[command line|Command-line-options]] was an explicit choice for that one session and wins over the configuration.
 
-A value that is neither true nor false is ignored, with a warning in the [[Eventlog]].
+A value that is neither true nor false is ignored, with a warning in the [[Eventlog]]. So is a value that cannot be calculated at all — the setting decides whether a tree item is visible, and that is never a reason to refuse to open the configuration.
 
 For background on the Multi Tasking (MT1/MT2) options, see [[Multi Tasking|Multi-Tasking]].
 
