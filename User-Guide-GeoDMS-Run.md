@@ -23,26 +23,27 @@ The arguments are processed strictly left to right.
 | `<ItemOrCommand>` | zero or more | [[Tree item|tree item]] paths to calculate, and/or `@…` [action commands](#item-action-commands). Results are written to the storages configured for those items. |
 
 Anything else that starts with `/` (on Linux: with `-`) after the status flags is rejected with
-*"Unknown command-line option …"* and exit code 2.
-
-> **Note** — the built-in usage text mentions a `/PProjName` option. That option is **not** implemented; use the `%projDir%` placeholder mechanism instead (see [[Folders and Placeholders]]).
+*"Unknown command-line option …"* and exit code 2. The message names the accepted options and points
+at [[Command line options|Command-line-options]], the reference page for both executables.
 
 ### status flags
+
+The complete, authoritative table of `/S<X>` / `/C<X>` flags — for both executables — is on
+[[Command line options|Command-line-options]]. The ones that matter for a batch run are:
 
 | Flag | Meaning |
 |---|---|
 | `/S1` `/S2` `/S3` | Set multiple-threading level 1, 2 and 3. `/C1` `/C2` `/C3` clear them. |
 | `/SW` / `/CW` | Show / hide warnings about deprecated case mix-ups in tokens (item and function names). |
 | `/SM` / `/CM` | Set / clear debug mode. |
-| `/SA` / `/CA` | Set / clear admin mode. |
 | `/SH` / `/CH` | Show / hide the thousand separator in reported numbers. |
-| `/Sq` / `/SQ` | Enable [resource-aware scheduling](https://github.com/ObjectVision/GeoDMS/wiki/Resource-aware-scheduling) for this run in shadow (log-only) resp. enforce mode; `/Cq` or `/CQ` switch it off. Off by default. *(since 20.10.0)* |
+| `/Sq` / `/SQ` | Enable [[resource-aware scheduling\|Resource-aware-scheduling]] for this run in shadow (log-only) resp. enforce mode; `/Cq` or `/CQ` switch it off. Off by default. *(since 20.10.0)* |
 | `/SB<MB>` | Cap the admission memory budget of resource-aware scheduling at `<MB>` megabytes, e.g. `/SB65536` for 64 GB. No space before the number, like `/L`. `/CB` restores the budget derived from the machine. *(since 20.10.0)* |
 | `/SF` / `/CF` | Switch free-store drainage on (the default) / off. With drainage on, freed memory blocks are handed back to the operating system once memory use passes the `MemoryFlushThreshold` percentage, instead of being kept in the free store for re-use. See **MemoryDrainage** in [[(Registry) Settings]]. *(since 20.11.0)* |
 | `/SP` / `/CP` | Switch performance logging on / off (off by default). With `/SP`, each operation and storage read logs a timing and memory-estimate line under the `[performance]` tag. *(since 20.10.0)* **Since GeoDMS 20.14.0** the memory diagnostic lines — the per-allocation `huge alloc N[MB]; live now M[MB]` line, the periodic `census:` line and the end-of-run `alloc histogram` — also appear only with this flag on; in 20.11.0–20.13.x they were always logged. The end-of-run memory summary and `vmcalls` line remain unconditional. |
 
-The remaining flags (`/SC`, `/SV`, `/SD`, `/SE`, `/ST`, `/SI`, `/SR`, `/SS`) control GUI elements and have
-no effect in GeoDmsRun. If no threading flags are given, the settings from the registry are used —
+The remaining flags (`/SA`, `/SC`, `/SV`, `/SD`, `/SE`, `/ST`, `/SI`, `/SR`, `/SS`) address the GUI and
+have no effect in GeoDmsRun. If no threading flags are given, the settings from the registry are used —
 the same ones shown in the [[GeoDMS GUI]] under *Tools > Options > Advanced*.
 
 For a reproducible batch run, always set the threading flags explicitly (`/S1 /S2 /S3`), so the run
