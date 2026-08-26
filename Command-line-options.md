@@ -57,7 +57,7 @@ A status flag is a single character, switched on with `/S` and off with `/C`. Th
 
 | Option | Effect | Honoured by |
 |---|---|---|
-| `/SA` / `/CA` | **Admin mode**: show / hide items configured with the [[property]] `IsHidden = "True"`, and their sub-items, in the [[TreeView]]. The same switch as *Show hidden items* in the [[GUI Options dialog]]. **On** when the registry holds no StatusFlags value yet. | GUI |
+| `/SA` / `/CA` | **Admin mode**: show / hide items configured with the [[property]] `IsHidden = "True"`, and their sub-items, in the [[TreeView]]. The same switch as *Show hidden items* in the [[GUI Options dialog]]. **On** when the registry holds no StatusFlags value yet. A configuration can carry its own value for this one, as `ShowHiddenItems` — see [[Config Options dialog]] — and the flag given here wins over it. | GUI |
 | `/SC` / `/CC` | Show / hide the state colours of tree items in the [[TreeView]]. | GUI |
 | `/SM` / `/CM` | Set / clear **debug mode**, which adds internal detail to the [[detail pages\|Detail-pages]] and to some diagnostics. | GUI, Run |
 | `/SH` / `/CH` | Show / hide the thousand separator in reported numbers. | GUI, Run |
@@ -84,7 +84,7 @@ A letter that is not in the list above does **not** abort the run: it is reporte
 - A flag on the command line always wins over the registry, whatever the user last configured. This is what makes it usable in a shortcut or a batch file.
 - But it is **not** a read-only override. During the session the user can flip the same switch in the GUI, and if they open *Settings > GUI Options* and press OK, all of that dialog's checkboxes — including the value that came from the command line — are written to the registry, and thus become the new default for that user. The same holds for the parallel-processing options.
 
-The value does not travel with the configuration. Opening the same configuration by double-clicking a `.dms` file, through the recent-files list, or through *Reopen last configuration at startup* uses the registry setting, not the flags of some earlier command line.
+The value does not travel with the configuration. Opening the same configuration by double-clicking a `.dms` file, through the recent-files list, or through *Reopen last configuration at startup* uses the registry setting, not the flags of some earlier command line. For *Show hidden items* there is a way around that: a configuration can carry the setting itself as `ConfigSettings/Overridable/ShowHiddenItems`, which is applied on every load of that configuration and overruled by `/SA` or `/CA`. See [[Config Options dialog]].
 
 ## seeing which flags are active
 
