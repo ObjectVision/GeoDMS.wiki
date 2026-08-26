@@ -104,6 +104,10 @@ The difference between the configuration of points, arcs and polygons is the con
 
 ## Write
 
+A shapefile without its `.dbf` is not a complete shapefile: QGIS opens one, ArcGIS Pro refuses
+it. If an export produced no `.dbf`, see [[Export primary data]] — two defects that caused
+exactly that were fixed in GeoDMS 20.18.0.
+
 The GeoDMS supports two ways of writing ESRI Shapefiles:
 
 - gdalwrite.vect: for most shape files, we advise to use [[gdalwrite.vect]] (see next subparagraph) to write these files as it:
