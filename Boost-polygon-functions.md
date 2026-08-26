@@ -16,7 +16,7 @@ These can then be combined with the following suffixes:
 # The kernel suffixes are depreciated
 
 **Since GeoDMS 20.18.0** the twelve *kernel* suffixes — `_i4HV`, `_i4D`, `_i8D`, `_i16D`, `_iXHV`,
-`_iXD` and their `_d…` counterparts — are [[depreciated|Depreciation]]. They still work, but every
+`_iXD` and their `_d…` counterparts — are depreciated. They still work, but every
 use logs a warning naming the replacement.
 
 They existed because the kernel shape was part of the operator *name*. Twelve suffixes times the
@@ -53,7 +53,7 @@ element otherwise. On the `union` forms that is negligible; on a large per-eleme
 one extra pass over the geometry.
 
 **What it buys.** Any kernel, not just twelve; the same operator on
-[[GEOS|Geos]] (float64), [[boost geometry]] and CGAL, not only boost.polygon's integer coordinates;
+[[GEOS|Geos]] (float64), [[boost geometry|boost-polygon]] and CGAL, not only boost.polygon's integer coordinates;
 and 48 fewer mixed-case operator names.
 
 # implement in script

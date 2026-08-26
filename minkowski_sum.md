@@ -20,7 +20,7 @@ the origin that grows *A* outward by the kernel's shape, which is what the older
 (`bp_polygon_i4HV`, `bp_split_union_polygon_dXD`, and 46 more), so only those twelve shapes were
 reachable and only through the boost.polygon backend. The kernel is now an argument, and all four
 geometry backends have the operator. The name-suffixed operators still work but are
-[[depreciated|Depreciation]] — see the migration table on [[Boost polygon functions]].
+depreciated — see the migration table on [[Boost polygon functions]].
 
 ## description
 
@@ -57,7 +57,7 @@ bit-for-bit:
 |---|---|---|---|
 | `bp_minkowski_sum`   | [[boost polygon]] | spoint, ipoint | its own convolution, under the winding rule |
 | `cgal_minkowski_sum` | CGAL | all point types | `CGAL::minkowski_sum_2`, exact reduced convolution |
-| `bg_minkowski_sum`   | [[boost geometry]] | all point types | union of convex cells (see below) |
+| `bg_minkowski_sum`   | [[boost geometry|boost-polygon]] | all point types | union of convex cells (see below) |
 | `geos_minkowski_sum` | [[GEOS|Geos]] | dpoint only | union of convex cells, one cascaded union |
 
 boost.geometry and GEOS have no Minkowski primitive, so for those the kernel is split into convex
@@ -77,16 +77,19 @@ ordinary union exact here.
 
 1. **The kernel must be a single ring** — no holes, no islands. This is the same restriction
    boost.polygon's own convolution documents, and keeping all four backends to it is what lets them
-   agree. A kernel with more than one ring is an error naming the item.
+   agree. A kernel with more than one ring is a configuration error.
 2. The ring must be simple (non-self-intersecting) and enclose an area.
-3. The order of points follows the usual rule: clockwise for exterior bounds
+3. *variant* must be a [[parameter]]. It selects one of six fixed rings and is read once, before any
+   tile is calculated, so a per-element variant is rejected rather than quietly resolved to the first
+   element's value. *size* and *kernel* may vary per element; *variant* may not.
+4. The order of points follows the usual rule: clockwise for exterior bounds
    (see [[Point order in polygons]]).
-4. For `bp_minkowski_sum` the integer-coordinate limits of [[boost polygon]] apply: coordinates must
+5. For `bp_minkowski_sum` the integer-coordinate limits of [[boost polygon]] apply: coordinates must
    stay below 2^25 after translation, and a kernel smaller than one coordinate unit rounds away to
    nothing. The error says so rather than returning an empty result silently.
-5. A Minkowski sum multiplies vertices: a geometry with *n* vertices and a kernel with *m* produces
+6. A Minkowski sum multiplies vertices: a geometry with *n* vertices and a kernel with *m* produces
    on the order of *n·m* cells before they collapse. On large dissolved geometry this is slow, in
-   the same way [[bg_overlay_polygon|bg_overlay_polygon]] is; prefer a coarse kernel (`'4HV'`,
+   the same way [[bg_overlay_polygon]] is; prefer a coarse kernel (`'4HV'`,
    `'4D'`) where the rounding does not matter.
 
 ## since version
