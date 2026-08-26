@@ -47,9 +47,9 @@ Back to [[Geometric functions]]
 - [[geos_union_polygon]] - *dissolve all polygons into one, optionally grouped by a partition attribute*
 - [[geos_xor]] - *element-wise symmetric difference of two polygon arrays; also invoked by the `^` operator for fpoint/dpoint coordinates*
 
-To be developed operators:
-- geos_simplify_single_polygon - *simplify the geometry of a single polygon; see [[bg_simplify_multi_polygon]]*
-- geos_buffer_single_polygon - *creates a buffer polygon for each single polygon; see [[bg_buffer_multi_polygon]]*
+To be potentially developed operators:
+- geos_simplify_single_polygon - *simplify the geometry of a single polygon; see [[geos_simplify_multi_polygon]]*
+- geos_buffer_single_polygon - *creates a buffer polygon for each single polygon; see [[geos_buffer_multi_polygon]]*
 - geos_outer_single_polygon - *selects only the outer ring of a single polygon; see [[bg_outer_multi_polygon]]*
 - geos_outer_multi_polygon - *selects only the outer ring of a multi polygon; see [[bg_outer_multi_polygon]]*
 
