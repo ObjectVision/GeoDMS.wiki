@@ -7,7 +7,7 @@ File, Folder and Read [[functions|Operators and functions]] operate on files and
 
 <!-- -->
 
--   [[CurrentDir]] - *the folder of the root file of the loaded configuration*
+-   [[CurrentDir]] - *the working directory of the process; the configuration folder in the GUI, but not under GeoDmsRun*
 -   [[MakeDir]] - *creates a new folder*
 -   [[fullPathName]] - *full path name of the folder_or_filename argument*
 
