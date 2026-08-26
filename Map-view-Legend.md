@@ -45,3 +45,18 @@ Based on the type of layer some additional layer specific options are available:
    - The class attributes that the GeoDMS generated for a view (under `/Desktops/...`) are overwritten in place. A **configured** or **calculated** classification is never overwritten, since it is shared with every other view that uses it: an editable copy is generated instead and the layer is re-themed onto it, with a message in the event log saying so.
    - A paste is refused when a class break cannot be represented by the [[value type]] of the thematic values, for instance a negative break on a uint32 attribute. Nothing is changed in that case.
    - The clipboard format is one class per line, `ClassBreak;Color;Label`, preceded by comment lines that record the source. It is read back tolerantly, so a table of class breaks pasted from a spreadsheet or from another GIS also lands: tab, semicolon and comma all work as separator, a header line is optional, colors are read as `rgb(r,g,b)`, `#RRGGBB` or `0x00BBGGRR`, and a bare column of numbers is a valid list of class breaks.
+
+## editing a color, a label or a class break that a calculation rule configures
+
+**Since GeoDMS 20.18.0** a cell of the legend, and of the [[Classification and Palette editor]], can be edited even when the [[data item]] behind it has a [[calculation rule]]. Before, the color dialogue and the label editor simply did not open for such an item, and ramping reported _Cannot change derived data; try to copy the attribute and change the copied data_.
+
+That copy is now made for you, on the first edit:
+
+- The configured item itself is **never written**. It belongs to the configuration and is shared with every other view that uses the same classification, so editing it would silently change those views too.
+- Instead, the values the rule currently computes are copied into a new item under `/Desktops/<desktop>/ViewData/`, the layer is re-themed onto that copy, and the edit is applied there. The event log names both items.
+- Every following edit of the same cell goes to that same copy, so a second color change continues from the first one rather than starting over from the configured values.
+- Like every other edit made from the legend or the palette editor, the copy lives only for the current session. To keep it, put it in the [[configuration file]]; see [[classification]].
+
+What this does **not** cover is the **number of classes**: adding or removing a class resizes the class unit itself rather than one of its attributes, and no copy is made for that. Use **Copy Classbreaks** / **Paste Classbreaks** above to move to a differently sized classification, which generates a whole new one for the view.
+
+A calculation rule that is a plain reference to another item, such as `PenColor := BrushColor`, is not copied: the edit reaches the referred item directly, exactly as it did before.

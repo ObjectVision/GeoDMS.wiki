@@ -8,6 +8,8 @@ The (number of) classes, the type of classification and the colors used for each
 
 Edits made with this editor are only in use for the current session. If you want to save the edits, you need to add or edit the relevant [[configuration file]], see the section [[classification]].  
 
+**Since GeoDMS 20.18.0** a color, a label or a class break can also be edited when the [[data item]] behind it has a [[calculation rule]]. The configured item is never written: the values it currently computes are copied into a view-local item under `/Desktops/<desktop>/ViewData/` on the first edit, the layer is re-themed onto that copy, and every following edit of the same cell goes there. See [[Map View Legend]] for what is and is not copied; changing the **number of classes** resizes the class unit itself and is not covered by this copy.
+
 The editor is activated from the [[Map View Legend]], with the pop-up menu option: Edit Palette on a layer with a classification.
 
 ## reusing a classification in another view
