@@ -12,7 +12,7 @@ Arguments are processed strictly left to right, and **the order shown above is t
 
 | Argument | Description |
 |---|---|
-| `/L<LogFile>` | Write a session log to `<LogFile>`. **Must be the very first argument.** No space between `/L` and the path (`/LC:\tmp\log.txt`). Also switches on the `%LocalDataDir%/trace.log` trace log for this session. |
+| `/L<LogFile>` | Write a session log to `<LogFile>`. **Must be the very first argument.** No space between `/L` and the path (`/LC:\tmp\log.txt`). |
 | `/T<TestScript>` | Replay a [[GUI script\|Gui scripting]] and exit with its result. Must come after `/L` and before the status flags. Used by the [[Release Testing System]]. |
 | `/S<X>` / `/C<X>` | **S**et or **C**lear status flag `<X>`. Any number of them, in any order, but they must come **before** the configuration file name. See [status flags](#status-flags). |
 | `/noconfig` | Start with no configuration loaded, even when *Reopen last configuration at startup* is switched on. |
@@ -44,6 +44,8 @@ GeoDmsRun.exe [/L<LogFile>] [/S<X> /C<X> …] <ConfigFileName> [<ItemOrCommand> 
 ```
 
 Same rules: `/L` first, then the status flags, then the configuration, then the items and `@…` action commands. Unknown options are rejected with exit code 2. The full description — action commands, exit codes, `cmd` and PowerShell examples — is in [[User Guide GeoDMS RUN|User-Guide-GeoDMS-Run]].
+
+Here `/L` does one thing more than in the GUI: it also switches on the *TraceLogFile* status flag for the run. The GUI has that flag as a separate setting, under Settings > Local machine options.
 
 Up to and including version 20.17, the built-in usage text of GeoDmsRun mentioned a `/PProjName` option. That option was never implemented and has been removed from the text; use the `%projDir%` placeholder mechanism instead, see [[Folders and Placeholders]].
 
