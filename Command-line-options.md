@@ -47,8 +47,6 @@ Same rules: `/L` first, then the status flags, then the configuration, then the 
 
 Here `/L` does one thing more than in the GUI: it also switches on the *TraceLogFile* status flag for the run. The GUI has that flag as a separate setting, under Settings > Local machine options.
 
-Up to and including version 20.17, the built-in usage text of GeoDmsRun mentioned a `/PProjName` option. That option was never implemented and has been removed from the text; use the `%projDir%` placeholder mechanism instead, see [[Folders and Placeholders]].
-
 ## status flags
 
 A status flag is a single character, switched on with `/S` and off with `/C`. They are the command-line face of the **StatusFlags** registry value (see [[(Registry) Settings]]), which is also what the checkboxes in the GUI's options dialogs write.
@@ -71,7 +69,7 @@ A status flag is a single character, switched on with `/S` and off with `/C`. Th
 
 ### accepted, but without effect
 
-`/SV` `/SD` `/SE` `/ST` `/SI` `/SR` (and their `/C…` counterparts) set the TreeView, Details, EventLog, Toolbar, CurrentItemBar and DynamicROI flags. These date from the MFC GUI; nothing in the current Qt GUI or in GeoDmsRun reads them. They are still accepted, so existing scripts keep working, but they change nothing. Panel visibility is a per-user setting of the GUI itself.
+`/SV` `/SD` `/SE` `/ST` `/SI` `/SR` (and their `/C…` counterparts) set the TreeView, Details, EventLog, Toolbar, CurrentItemBar and DynamicROI flags. Nothing in the GUI or in GeoDmsRun reads them. They are still accepted, so existing scripts keep working, but they change nothing: panel visibility is a per-user setting of the GUI itself.
 
 ### unrecognised letters
 
