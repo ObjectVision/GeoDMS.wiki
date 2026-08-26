@@ -5,6 +5,21 @@ _[[User Guide GeoDMS GUI]]_ - [[map view|Map View]] legend
 The upper part of the legend presents an overview with a zoomed out extent of the contents of the configured [[background layer]].
 With the Toggle buttons (![](images/GUI/tools/TB_toggle_layout_3.bmp) ![](images/GUI/tools/TB_toggle_layout_2.bmp)![](images/GUI/tools/TB_toggle_layout_1.bmp)), the overview and legend view can be made (in)visible.
 
+## width of the legend
+
+The Toggle buttons above switch the legend on and off as a whole. Its **width** is changed with two separate actions; there is no draggable splitter between the map and the legend.
+
+|action|effect|
+|------|------|
+|**Ctrl-Shift-Left**|the legend becomes 10 pixels wider, at the expense of the map. On a hidden legend, it makes the legend visible again|
+|**Ctrl-Shift-Right**|the legend becomes 10 pixels narrower, in favour of the map. Narrowing beyond the minimum hides the legend altogether|
+
+The legend never becomes wider than its contents need, nor wider than the map view itself, so repeating **Ctrl-Shift-Left** stops at the width at which every layer control fits.
+
+The same two actions are also in the pop-up menu of the map view, as **Widen LayerControl** and **Narrow LayerControl**, together with **Copy LayerControl to Clipboard** (**Ctrl-G**), which puts a bitmap of the legend on the clipboard. Right click on an empty area of the legend, below the layer controls, or anywhere in the map, to get them.
+
+**Since GeoDMS 20.18.0** these menu options name what they do and which keys work. From GeoDMS 17.9.5, when the width control was added, they were called **Drag LayerControl Left (Ctrl-S)** and **Drag LayerControl Right (Ctrl-D)**. The keys changed in **GeoDMS 18.2.1**: **Ctrl-D** had become the shortcut for opening a [[table view|Table View]], so pressing it in a map view opened a table instead of resizing the legend, and both **Ctrl-S** and **Ctrl-D** were then replaced by the **Ctrl-Shift-Left**/**Ctrl-Shift-Right** pair above. The menu captions were not corrected at the time and kept naming the two keys that no longer did anything, which is what made the options look broken.
+
 ## legend
 ![](images/GUI/legend.png)<br>
 _example of a legend with three layers_

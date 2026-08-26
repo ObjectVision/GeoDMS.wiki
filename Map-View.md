@@ -39,6 +39,8 @@ Next to the [[tools|Map view Tools]] in the toolbar, the visible part of the map
 
 These keyboard shortcuts are sent to the desktop component that has the keyboard focus. Click in the map view to give it the focus; other components use the same keys for their own purposes, the [[treeview|Desktop components]] for instance expands and collapses an item with **+** and **-**.
 
+**Ctrl-Shift-Left** and **Ctrl-Shift-Right** do not move the map but change the width of the [[legend|Map view Legend]] column, in steps of 10 pixels; see [[Map view Legend]].
+
 **Since GeoDMS 20.15.1** a click in a map view always moves the keyboard focus to that view. In the versions 20.0.0 up to and including 20.15.0 the focus could remain on the component that was used before — usually the treeview, after activating another item there — so the keyboard shortcuts silently stopped working, while the mouse wheel kept zooming. This was most noticeable in a remote desktop session, in which the mouse wheel is often not forwarded to the application.
 
 ## topics
