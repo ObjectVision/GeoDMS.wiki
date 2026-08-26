@@ -21,7 +21,16 @@ At the right side of the eventlog, 4 tools are available:
 ## filter
 ![](images/GUI/eventlog_with_options.png)
 
-The eventlog filter is used to make a selection of relevant messages in the eventlog. The left side contains categories like _Calculation Progress_ and _Storage_. The relevant message categories can be selected with the check boxes. The eventlog filter also functions as a legend, indicating which text colors are used for which category.
+The eventlog filter is used to make a selection of relevant messages in the eventlog. The relevant message categories can be selected with the check boxes. The eventlog filter also functions as a legend, indicating which text colors are used for which category.
+
+The left side groups the check boxes per subject:
+* _Calculation Progress_: **minor** and **major** progress messages.
+* _Storage_: messages on reading from (**read**) and writing to (**write**) a storage.
+* _Background Layer_: messages on the **connection** to a background layer server and on the individual tile **request**s.
+* the row underneath these three blocks selects on severity rather than on subject: **Case mix-up warnings** (warnings on deprecated mix-ups of upper and lower case in item and function names, which can also be switched for a single run with the `/SW` resp. `/CW` [[command line option|Command-line-options]]), **other warnings** and **error**.
+* the column to the right of the blocks selects the remaining message categories: **commands**, **memory** and **other**.
+
+**Since GeoDMS 20.18.0** the panel shows all of these check boxes in full. In earlier versions its bottom row could be drawn clipped, because the panel was laid out slightly smaller than its contents; the check boxes were still there and still worked, but their text was cut off.
 
 The _Filter on text part_ of the eventlog is used to filter messages on text parts (case insensitive). The **Filter** button becomes active if a (new) text is typed into the textbox. With the button the filter is applied in the text box. The **Clear** button can be used to clear the contents of the textbox (if the box contains characters).
 
