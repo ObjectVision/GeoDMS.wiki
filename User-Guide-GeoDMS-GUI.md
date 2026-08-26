@@ -22,6 +22,21 @@ The GeoDMS GUI is a Windows-based application. This user guide does not describe
 - [[GUI Options dialog]]
 - [[Local machine Options dialog]]
 - [[Config Options dialog]]
+- [[Command line options]]
+
+## starting the GUI from a shortcut or a script
+
+`GeoDmsGuiQt.exe` accepts a configuration to open, an item to select in it, and a set of *status flags*
+that overrule the user's own settings for that one session:
+
+```
+GeoDmsGuiQt.exe [/L<LogFile>] [/T<TestScript>] [/S<X> /C<X> …] [/noconfig] [<ConfigFile.dms> [<Item>]]
+```
+
+This is how a project shortcut can open one configuration with, say, hidden items visible (`/SA`) or
+state colours off (`/CC`), without changing the setting for every other project. See
+[[Command line options]] for the arguments, the full status-flag table, and the order they must be
+given in.
 
 ## code analysis (clean-up support)
 

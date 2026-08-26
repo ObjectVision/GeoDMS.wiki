@@ -18,6 +18,12 @@ The resulting area values need to be positive; if the values are negative it mea
 
 The order of points in a sequence needs to be clockwise for exterior bounds and counter clockwise for holes in polygons (right-hand-rule)
 
+Beware that `area(g) < 0` is not a complete check on the point order. It is a single signed sum
+over the whole sequence, so it only catches a feature whose rings are **all** in the wrong
+direction; a multi-polygon where only one lake is turned the wrong way comes out too *large*
+rather than negative. Use [[has_correct_winding]] to test the point order, and
+[[fix_winding_order]] to repair it.
+
 ## applies to
 
 - [[data item]] *polygon_data_item* with fpoint or dpoint [[value type]] and [[composition type|composition]] polygon.

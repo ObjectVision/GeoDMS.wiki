@@ -85,6 +85,22 @@ The optional **alternative(link_imp, link_attr):alt_imp,link_attr** specifies th
 - the optional product **link_attr** indicates the production of an Impedance3 attribute of the resulting od-pair entity named **link_attr** with the total $e_l$ of the found route for each od-pair.
 - when this section is omitted, the original Impedance is used in the interaction calculation and the unit Impedance2 is set to be equal to Impedance.
 - when no filtering applies, some od-pairs may represent combinations without connecting routes. The impedance is MAX_VALUE<ImpType> there but the alt_imp is [[null]] there. Both values will not be taken into account in an interaction distribution.
+- by itself, this section does not influence which routes are found: routes are chosen on the original Impedance alone, and the alternative impedance is only accumulated along those routes. The **pareto** section below makes the alternative impedance a second search criterion instead.
+
+</details>
+
+## pareto
+
+The optional **pareto(OrgZone_max_imp2)** switches the route search to a bi-criteria (Pareto) mode: the original Impedance and the alternative link impedance are BOTH search criteria, and a partial route is only discarded when another route is at least as good in both criteria (and better in one). The result holds one row per Pareto-optimal route, so per (OrgZone, DstZone) combination there can be several rows: each row is a route, identified by the tuple (OrgZone, DstZone, impedance, alt_imp). This answers questions a single-criterion search cannot, such as finding the cheapest route within a maximum travel time when the fastest and the cheapest route differ: a single-criterion search on time discards a fast-but-expensive route section even when it is the only way to stay within the time budget, whereas the pareto mode keeps it until it is genuinely worse in both time and cost. This option is available in GeoDMS 20.18 and later versions.
+
+<details><summary>options:</summary>
+
+- the optional **OrgZone_max_imp2** indicates the presence of an additional argument: OrgZone → Impedance2, which can also be a single value ([[void]]), bounding the second criterion per origin zone: routes whose alternative impedance reaches this bound are discarded. Analogous to **cut(OrgZone_max_imp)**, which bounds the first criterion.
+- this section requires the **od** result form (**impedance_matrix** or **impedance_matrix_od64**; not **impedance_table**), the **alternative(link_imp)** argument as the second criterion, and **cut(OrgZone_max_imp)**: a bound on the first criterion is what keeps the set of Pareto-optimal routes bounded.
+- the produced od-pair entity holds the Pareto-optimal routes per OrgZone, ordered per OrgZone by increasing **impedance** and, within one DstZone, decreasing **alt_imp**. The FIRST row per (OrgZone, DstZone) carries the same impedance as a run without the **pareto** section: the minimum-impedance route is always part of the front.
+- the od-pair products keep their meaning, now per route: **impedance** and **alt_imp** are the two criteria of the row's route, and **OrgZone_rel**, **DstZone_rel**, **StartPoint_rel** and **EndPoint_rel** are attributes of that route -- which zones it connects and which startPoint and endPoint it used. **LinkSet** is not (yet) supported in this mode, and neither are the **interaction** section, **limit(OrgZone_max_mass,DstZone_mass)**, **alternative(link_attr)** and **precalculated_NrDstZones**. The **euclid(maxSqrDist)** filter, **bidirectional** variants and startPoint/endPoint impedances (which apply to the first criterion) combine normally.
+- in this mode the alternative link impedances and the startPoint/endPoint impedances must be nonnegative, like the original Impedance: they now drive the route selection.
+- performance: the number of Pareto-optimal routes per node is bounded by the number of DISTINCT alternative-impedance totals below the **OrgZone_max_imp2** bound. Supply the alternative impedance in coarse units (for instance integer cents or tenths of euros rather than fractional euros) to keep the fronts, and thereby computation time and result size, small; the cut on the first criterion and **OrgZone_max_imp2** are the other two controls. The calculation remains exact for the impedances as given.
 
 </details>
 
@@ -172,7 +188,9 @@ For the **impedance_matrix** and **impedance_matrix_od64** functions, producing 
 
 ## od-pair specification and attribute production
 
-the optional **od(precalculated_NrDstZones):impedance,OrgZone_rel,DstZone_rel,LinkSet**, indicates the production of a specific kind of od-pair entity and related attributes.
+the optional **od(precalculated_NrDstZones):impedance,OrgZone_rel,DstZone_rel,StartPoint_rel,EndPoint_rel,LinkSet**, indicates the production of a specific kind of od-pair entity and related attributes.
+
+Routes are per (OrgZone, DstZone) combination: without the **pareto** section each found combination owns one row holding its least-impedance route, with the **pareto** section each Pareto-optimal route owns a row, so several rows per combination can occur and a row is identified by the tuple (OrgZone, DstZone, impedance, alt_imp). In both cases the attributes below are attributes of the row's route: which zones it connects, its impedance(s), and which startPoint and endPoint it used.
 
 <details><summary>options:</summary>
 
@@ -180,6 +198,8 @@ the optional **od(precalculated_NrDstZones):impedance,OrgZone_rel,DstZone_rel,Li
 - the optional **impedance** indicates the production of a subitem **impedance : OD → Impedance**, an attribute with the lowest route impedance per found od-pair. This impedance includes startPoint(impedance) and endPoint(impedance) but not OrgZone_min nor DstZone_min.
 - the optional **OrgZone_rel** indicates the production of a subitem **OrgZone_rel : OD → OrgZone**, an attribute with the OrgZone of each od-pair.
 - the optional **DstZone_rel** indicates the production of a subitem **DstZone_rel : OD → DstZone**, an attribute with the DstZone of each od-pair.
+- the optional **StartPoint_rel** indicates the production of a subitem **StartPoint_rel : OD → startPoint**, an attribute with the startPoint from which the shortest route of each od-pair departed. This only adds information beyond **OrgZone_rel** when **startPoint(...,OrgZone_rel)** puts several startPoints in one origin zone; it then tells which of them was used. Undefined for od-pairs without an available route. **Warning**: this option is only correctly implemented since version 20.18.0. Earlier versions do accept **StartPoint_rel** in the **od:** list and do produce the sub-item, but never fill it, so the attribute contains uninitialized memory rather than start point references. Results calculated with **StartPoint_rel** before 20.18.0 are therefore invalid and have to be recalculated.
+- the optional **EndPoint_rel** indicates the production of a subitem **EndPoint_rel : OD → endPoint**, an attribute with the endPoint at which the shortest route of each od-pair arrived, analogous to **StartPoint_rel** and similarly informative only when **endPoint(...,DstZone_rel)** puts several endPoints in one destination zone.
 - the optional **LinkSet** indicates the production of a subitem **LinkSet : OD → Link-sequence**, an attribute with the sequence of Links of each od-pair route.
 
 When no od-pair-related products are requested (including no **alt_imp**), the memory footprint of the operation will be greatly reduced as intermediate potentials and route flows per od-pair are produced per OrgZone and directly aggregated to the OrgZone, DstZone, and/or Link level and no storage is required per od-pair simultaneously for different OrgZones.

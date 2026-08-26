@@ -71,6 +71,8 @@ The function returns a `unit<uint32>` representing the set of OD pairs, with sub
 | **alt_imp** | OD→Float64 | Alternative impedance sum (if requested) |
 | **link_attr** | OD→Float64 | Link attribute sum along path (if requested) |
 
+With the **pareto** option (GeoDMS 20.18 and later), routes are searched on (impedance, alternative impedance) with Pareto-dominance pruning and the OD-pair set holds one row per Pareto-optimal route, so several rows per (origin zone, destination zone) combination can occur; the subitems then describe each row's route, and StartPoint_rel/EndPoint_rel tell which start and end point that route used. See [Impedance options](Impedance-options) for the specification and its requirements.
+
 ## performance
 
 | aspect | indication |

@@ -10,6 +10,10 @@ Edits made with this editor are only in use for the current session. If you want
 
 The editor is activated from the [[Map View Legend]], with the pop-up menu option: Edit Palette on a layer with a classification.
 
+## reusing a classification in another view
+
+**Since GeoDMS 20.18.0** the pop-up menu of the editor itself (right mouse click outside the columns) offers **Copy Classbreaks** and **Paste Classbreaks**, next to the Classify submenu. Together with the same two options in the [[Map View Legend]] pop-up menu they carry a classification, with its colors and labels, from one view to another over the clipboard. See the [[Map View Legend]] for the clipboard format, and for what happens when the classification of the target layer is configured rather than generated for the view.
+
 ## columns
 
 - **BrushColor**: a column showing the colors used as [[BrushColor|Polygon visualisation]]. Individual colors can be edited by double-clicking on a specific color cell. A color dialogue appears. **Since GeoDMS 20.16.0** this is the Qt color dialogue instead of the Windows common control, which also makes it available on Linux; it has an opacity slider, where 0% sets the color to fully transparent. Only fully opaque and fully transparent are drawn: pick an intermediate opacity and the color is stored as the nearest of the two, with a warning in the event log saying which. The pop-up menu option for this column contains (additional to the generic applicable [[table|Table View]] column menu options) the following options:
