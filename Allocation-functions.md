@@ -76,9 +76,10 @@ reallocation. They are faster and not optimal; see their own pages.
 
 ### the _pi64 suffix: a wider perturbation term
 
-Every name above also exists with an extra `_pi64` suffix: `discrete_alloc_pi64`,
-`discrete_alloc_np_16_pi64`, `greedy_alloc_sp_pi64`, and so on. They take the same arguments and
-produce the same result; what differs is internal.
+Each of the six discrete_alloc names above also exists with an extra `_pi64` suffix:
+`discrete_alloc_pi64`, `discrete_alloc_16_pi64`, `discrete_alloc_sp_pi64`,
+`discrete_alloc_sp_16_pi64`, `discrete_alloc_np_pi64` and `discrete_alloc_np_16_pi64`. They take the
+same arguments and produce the same result; what differs is internal.
 
 To keep the allocation exact when several land units have equal suitabilities, the GeoDms adds an
 infinitesimal perturbation `i * j` to the suitability of land unit `i` for land use type `j`
@@ -95,8 +96,8 @@ shadow price of each claim grows from 8 to 16 bytes, and that value is copied th
 reallocation queues and the price adjustment. Use the plain names unless the model is large enough
 to need the wider term.
 
-For [[greedy_alloc]] and [[needy_alloc]] the suffix is accepted for symmetry but has no effect:
-those regimes use neither shadow prices nor the perturbation.
+[[greedy_alloc]] and [[needy_alloc]] have no `_pi64` names: those regimes use neither shadow
+prices nor the perturbation, so there is nothing for a wider term to do.
 
 ## definition
 

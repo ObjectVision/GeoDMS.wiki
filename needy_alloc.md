@@ -24,10 +24,10 @@ Where:
 - `_sp` suffix is the single-partitioning variant
 - `_np` suffix is the no-partitioning variant
 
-Each of these names also exists with a trailing `_pi64`. That suffix widens the internal
+There is no `_pi64` variant of these names. That suffix widens the internal
 Simulation-of-Simplicity perturbation term of [[discrete_alloc|Function discrete alloc]] (see
-[[Allocation functions]]); it is accepted here for symmetry, but has no effect on needy_alloc, which
-uses neither shadow prices nor that term.
+[[Allocation functions]]), which needy_alloc does not use: it works from the raw suitabilities and
+keeps no shadow prices.
 
 ## definition
 
