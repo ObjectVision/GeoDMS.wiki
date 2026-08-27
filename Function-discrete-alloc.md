@@ -4,7 +4,7 @@
 
 - discrete_alloc(*TypeNames*, *LandUnitDomain*, *SuitabilityMaps*, *Partitionings*, *PartitioningNames*, *AtomicRegions*, *AtomicRegionMap*, *MinClaims*, *MaxClaims*, *Threshold*, *FeasibleSolution*)
 
-The last argument (*FeasibleSolution*) may be omitted. Variants for a single or no regional partitioning (discrete_alloc_sp, discrete_alloc_np) and for large sets of land-use types (discrete_alloc_16) are listed on the [[Allocation functions|Allocation-functions]] page.
+The last argument (*FeasibleSolution*) may be omitted. Variants for a single or no regional partitioning (discrete_alloc_sp, discrete_alloc_np) and for large sets of land-use types (discrete_alloc_16) are listed on the [[Allocation functions|Allocation-functions]] page, as is the `_pi64` suffix that widens the internal Simulation-of-Simplicity perturbation term for very large land unit sets.
 
 ## definition
 

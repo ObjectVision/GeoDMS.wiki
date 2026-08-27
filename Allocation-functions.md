@@ -74,6 +74,30 @@ reallocation. They are faster and not optimal; see their own pages.
 -   [[needy_alloc_sp_16|needy_alloc]]
 -   [[needy_alloc_16|needy_alloc]]
 
+### the _pi64 suffix: a wider perturbation term
+
+Every name above also exists with an extra `_pi64` suffix: `discrete_alloc_pi64`,
+`discrete_alloc_np_16_pi64`, `greedy_alloc_sp_pi64`, and so on. They take the same arguments and
+produce the same result; what differs is internal.
+
+To keep the allocation exact when several land units have equal suitabilities, the GeoDms adds an
+infinitesimal perturbation `i * j` to the suitability of land unit `i` for land use type `j`
+(Simulation of Simplicity). The plain names carry that term in int32, which suffices as long as
+`nrLandUnits * (nrLandUseTypes - 1)` stays below 2^31. A 100 m national grid (~2.9e7 land units)
+reaches that at 74 land use types; a 25 m one (~4.6e8 land units) already at 6. Past it, two land
+units within one confrontation can end up with the same perturbation, and the strict ordering that
+the allocation relies on no longer holds.
+
+The GeoDms detects that and stops with an error naming the `_pi64` variant to use, so no
+configuration returns a silently wrong allocation for this reason. The `_pi64` names carry the term
+in int64, which puts the limit out of reach of any grid. What that costs is memory and speed: the
+shadow price of each claim grows from 8 to 16 bytes, and that value is copied throughout the
+reallocation queues and the price adjustment. Use the plain names unless the model is large enough
+to need the wider term.
+
+For [[greedy_alloc]] and [[needy_alloc]] the suffix is accepted for symmetry but has no effect:
+those regimes use neither shadow prices nor the perturbation.
+
 ## definition
 
 The [[discrete_alloc|Function discrete alloc]] function is used to find the discrete allocation of land use to land units that maximize total suitability under the constraints of minimum and maximum claims.

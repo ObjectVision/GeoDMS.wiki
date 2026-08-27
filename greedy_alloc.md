@@ -24,6 +24,11 @@ Where:
 - `_sp` suffix is the single-partitioning variant
 - `_np` suffix is the no-partitioning variant
 
+Each of these names also exists with a trailing `_pi64`. That suffix widens the internal
+Simulation-of-Simplicity perturbation term of [[discrete_alloc|Function discrete alloc]] (see
+[[Allocation functions]]); it is accepted here for symmetry, but has no effect on greedy_alloc, which
+uses neither shadow prices nor that term.
+
 See [[Allocation functions]] for the argument lists; they are identical to the discrete_alloc
 counterparts, including the *Threshold* and the (unused) *FeasibleSolution* container.
 
