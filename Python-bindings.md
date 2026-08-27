@@ -1,8 +1,8 @@
-_Note that currently, as in GeoDms 20.5.0 d.d. 25/06/2026, the geodms bindings are a work in progress and only available for python versions 3.13.2._
+_The geodms bindings are a work in progress. Starting with GeoDMS 20.18.0, the Windows setups provide interfaces for 64-bit CPython 3.9, 3.12, 3.13, and 3.14._
 
 > This page describes the **geodms module**, which embeds the GeoDMS engine inside Python (load a configuration, find items, update them). This is a different mechanism from exchanging **data files** between a GeoDMS configuration and a separate Python script: for that, write/read tabular data as [[parquet]] (or [[csv]]) and, if needed, let the GeoDMS run the script on demand via [[exec_ec]]. See [[GeoDMS through Python|GeoDMS-through-Python]] for an overview of all three integration architectures.
 
-Update, d.d. 12/03/2026: we currently compile `PyDms.pyd` with Python 3.13 installed and the environment variables `PYTHON3_INCLUDE_DIR` and `PYTHON3_LIBRARIES` referring to that installation.
+The setup contains one ABI-tagged `geodms` extension per supported CPython minor. Python automatically selects its matching file. Release builders supply the development installations through `PYTHON39_ROOT`, `PYTHON312_ROOT`, `PYTHON313_ROOT`, and `PYTHON314_ROOT` (or the corresponding ABI-specific `*_INCLUDE_DIR` and `*_LIBRARIES` pairs); the setup does not bundle Python itself.
 
 GeoDMS [version 15.0.1](https://github.com/ObjectVision/GeoDMS/releases/tag/v15.0.1) introduces the **geodms** module for python. This document describes through code examples how to use the currently exposed set of geodms functionalities.
 

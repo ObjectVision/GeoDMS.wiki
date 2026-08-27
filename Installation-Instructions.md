@@ -13,6 +13,22 @@ The recent versions of the GeoDMS are 64 bits applications, built for Windows 10
 
 After downloading, activate the setup program and follow the instructions. The software will be installed by default in a %ProgramFiles%/ObjectVision/GeoDMS\<*versionnr*\> directory. The setups are code-signed to keep virus scanners from blocking the download/installation, see [[Certificate]].
 
+### Python binding
+
+**Since GeoDMS 20.18.0**, the regular Windows `.m` and `.c` build flavours provide ABI-tagged Python extensions for 64-bit **CPython 3.12, 3.13, and 3.14**:
+
+- `geodms.cp312-win_amd64.pyd`
+- `geodms.cp313-win_amd64.pyd`
+- `geodms.cp314-win_amd64.pyd`
+
+Install one of these CPython versions separately and add the GeoDMS installation directory to Python's module and DLL search paths before importing `geodms`. Python automatically selects the file matching the running interpreter. Python supplies its own runtime; the GeoDMS setup deliberately does not install `python3*.dll`.
+
+Each regular extension uses the current GDAL, PROJ, and GEOS DLLs shipped in the same GeoDMS directory. A Python process which also imports a different GDAL build from QGIS, OSGeo4W, `osgeo`, `rasterio`, or another distribution is not safe: Windows resolves the common `gdal.dll` name process-wide. GeoDMS refuses the import when a `gdal.dll` from another directory was loaded first, but it cannot make the reverse import order safe. Use matching GDAL builds or run the two stacks in separate processes.
+
+For GLOBIO, install the separate **`.g` flavour** (`GeoDms<version>.g-Setup-x64.exe`). It provides `geodms.cp39-win_amd64.pyd` and is built against the exact GLOBIO environment: **CPython 3.9.18, GDAL 3.1.4, PROJ 8.0.1, and GEOS 3.9.1**. The setup carries the matching `gdal301.dll` dependency closure, so `osgeo` and `geodms` can be imported in either order inside that exact environment. A differently built `gdal301.dll` is rejected even if its version number happens to match.
+
+The Linux setup currently does not ship the `geodms` Python extension. Its `python3` package dependency is for the supplied command-line utilities, not a promise of Python-binding ABI compatibility.
+
 ## Obtain and organise the project specific (original) configuration, data and documentation
 
 The project specific files can be obtained from an archive file, e.g. zip or rar. Extract all files from the archive file, including the directory structure, in a free to choose base directory for your project. This directory is called the project directory. The source for the project specific files can also be our or any (git or svn) server. In that case a git or svn client such as [Tortoise](http://tortoisesvn.net/downloads.html) can be used to

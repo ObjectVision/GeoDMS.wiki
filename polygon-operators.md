@@ -35,6 +35,8 @@ Back to [[Geometric functions]]
 - [[geos_buffer_multi_polygon]] - *creates a buffer polygon for each multi polygon*
 - [[geos_difference]] - *element-wise difference of two polygon arrays (A minus B); also invoked by the `-` operator for fpoint/dpoint coordinates*
 - [[geos_intersect]] - *element-wise intersection of two polygon arrays; also invoked by the `*` and `&` operators for fpoint/dpoint coordinates*
+- [[geos_minkowski_sum|minkowski_sum]] - *grow each geometry by a kernel: the kernel as a polygon argument, or one of six named shapes at a given size*
+- [[geos_minkowski_difference|minkowski_difference]] - *shrink each geometry by a kernel; the eroding counterpart*
 - [[geos_overlay_polygon]] - *spatial overlay between two polygon datasets, producing all intersecting pairs with their intersection geometry*
 - [[geos_polygon]] - *clean and validate polygon geometry using [[GEOS|Geos]]*
 - [[geos_polygon_connectivity]] - *find all pairs of adjacent or overlapping polygons*
@@ -45,9 +47,9 @@ Back to [[Geometric functions]]
 - [[geos_union_polygon]] - *dissolve all polygons into one, optionally grouped by a partition attribute*
 - [[geos_xor]] - *element-wise symmetric difference of two polygon arrays; also invoked by the `^` operator for fpoint/dpoint coordinates*
 
-To be developed operators:
-- geos_simplify_single_polygon - *simplify the geometry of a single polygon; see [[bg_simplify_multi_polygon]]*
-- geos_buffer_single_polygon - *creates a buffer polygon for each single polygon; see [[bg_buffer_multi_polygon]]*
+To be potentially developed operators:
+- geos_simplify_single_polygon - *simplify the geometry of a single polygon; see [[geos_simplify_multi_polygon]]*
+- geos_buffer_single_polygon - *creates a buffer polygon for each single polygon; see [[geos_buffer_multi_polygon]]*
 - geos_outer_single_polygon - *selects only the outer ring of a single polygon; see [[bg_outer_multi_polygon]]*
 - geos_outer_multi_polygon - *selects only the outer ring of a multi polygon; see [[bg_outer_multi_polygon]]*
 
@@ -65,11 +67,9 @@ To be developed operators:
 - bp_polygon_filtered, bp_union_polygon_filtered, bp_split_polygon_filtered, bp_split_union_polygon_filtered - *bp-set operations that drop rings smaller than the given area*
 - bp_polygon_inflated, bp_union_polygon_inflated, bp_split_polygon_inflated, bp_split_union_polygon_inflated - *bp-set operations after growing the polygons with the given distance*
 - bp_polygon_deflated, bp_union_polygon_deflated, bp_split_polygon_deflated, bp_split_union_polygon_deflated - *bp-set operations after shrinking the polygons with the given distance*
-- bp kernel-suffix variants - *every bp set operation also exists with a resize-kernel suffix: d/i = deflate/inflate with the given distance before the set operation, 4/8/16/X = the number of corner segments, D/HV = diagonal or horizontal-vertical corner treatment:*
-- bp_polygon_d4D, bp_polygon_d8D, bp_polygon_d16D, bp_polygon_dXD, bp_polygon_d4HV, bp_polygon_dXHV, bp_polygon_i4D, bp_polygon_i8D, bp_polygon_i16D, bp_polygon_iXD, bp_polygon_i4HV, bp_polygon_iXHV - *kernel-suffix variants of [[bp_union_polygon]]*
-- bp_union_polygon_d4D, bp_union_polygon_d8D, bp_union_polygon_d16D, bp_union_polygon_dXD, bp_union_polygon_d4HV, bp_union_polygon_dXHV, bp_union_polygon_i4D, bp_union_polygon_i8D, bp_union_polygon_i16D, bp_union_polygon_iXD, bp_union_polygon_i4HV, bp_union_polygon_iXHV - *kernel-suffix variants of [[bp_union_polygon]]*
-- bp_split_polygon_d4D, bp_split_polygon_d8D, bp_split_polygon_d16D, bp_split_polygon_dXD, bp_split_polygon_d4HV, bp_split_polygon_dXHV, bp_split_polygon_i4D, bp_split_polygon_i8D, bp_split_polygon_i16D, bp_split_polygon_iXD, bp_split_polygon_i4HV, bp_split_polygon_iXHV - *kernel-suffix variants of [[bp_split_polygon]]*
-- bp_split_union_polygon_d4D, bp_split_union_polygon_d8D, bp_split_union_polygon_d16D, bp_split_union_polygon_dXD, bp_split_union_polygon_d4HV, bp_split_union_polygon_dXHV, bp_split_union_polygon_i4D, bp_split_union_polygon_i8D, bp_split_union_polygon_i16D, bp_split_union_polygon_iXD, bp_split_union_polygon_i4HV, bp_split_union_polygon_iXHV - *kernel-suffix variants of [[bp_split_union_polygon]]*
+- [[bp_minkowski_sum|minkowski_sum]] - *grow each geometry by a kernel: the kernel as a polygon argument, or one of six named shapes at a given size*
+- [[bp_minkowski_difference|minkowski_difference]] - *shrink each geometry by a kernel; the eroding counterpart*
+- ~~bp kernel-suffix variants~~ - *DEPRECATED since 20.18.0: the 48 names `bp_polygon_i4HV` … `bp_split_union_polygon_dXD` (12 kernels x {plain, union, split, split_union}) that carried the kernel shape in the operator name. They still work but warn, naming the replacement. The kernel is an argument now: use [[bp_minkowski_sum|minkowski_sum]] / [[bp_minkowski_difference|minkowski_difference]] on the result of the same operator without the suffix. See the migration table on [[Boost polygon functions]].*
 - [[bp_xor]] - *element-wise symmetric difference of two polygon arrays (integer coordinates)*
 - [[polygon inflated]] - *increases each polygon by expanding its boundary outward*
 - [[polygon deflated]] - *decreases each polygon by contracting its boundary inward*
@@ -81,6 +81,8 @@ To be developed operators:
 - [[bg_buffer_single_polygon]] - *creates a buffer polygon for each single polygon; see [[bg_buffer_multi_polygon]]*
 - [[bg_difference]] - *element-wise difference of two polygon arrays*
 - [[bg_intersect]] - *element-wise intersection of two polygon arrays*
+- [[bg_minkowski_sum|minkowski_sum]] - *grow each geometry by a kernel: the kernel as a polygon argument, or one of six named shapes at a given size*
+- [[bg_minkowski_difference|minkowski_difference]] - *shrink each geometry by a kernel; the eroding counterpart*
 - [[bg_outer_multi_polygon]] - *selects only the outer ring of each multi polygon (removes holes)*
 - [[bg_outer_single_polygon]] - *selects only the outer ring of each single polygon; see for documentation: [[bg_outer_multi_polygon]]*
 - [[bg_overlay_polygon]] - *spatial overlay between two polygon datasets, producing all intersecting pairs*
@@ -100,6 +102,8 @@ _For examples, see [[here|Polygon processing example]]._
 
 - [[cgal_difference]] - *element-wise difference of two polygon arrays (CGAL)*
 - [[cgal_intersect]] - *element-wise intersection of two polygon arrays (CGAL)*
+- [[cgal_minkowski_sum|minkowski_sum]] - *grow each geometry by a kernel, through `CGAL::minkowski_sum_2`: the exact one of the four backends*
+- [[cgal_minkowski_difference|minkowski_difference]] - *shrink each geometry by a kernel; the eroding counterpart*
 - [[cgal_overlay_polygon]] - *spatial overlay between two polygon datasets, producing all intersecting pairs (CGAL)*
 - [[cgal_polygon]] - *clean and validate polygon geometry using CGAL*
 - [[cgal_polygon_connectivity]] - *find all pairs of adjacent or overlapping polygons (CGAL)*

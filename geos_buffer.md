@@ -53,6 +53,8 @@ attribute<fpoint> station_buffer (city)  := geos_buffer(city/stations, 100.0, 16
 * [geos_buffer_linestring](geos_buffer_linestring)
 * [geos_buffer_multi_point](geos_buffer_multi_point)
 * [geos_buffer_point](geos_buffer_point)
+* [minkowski_sum](minkowski_sum) - *a buffer is the Minkowski sum with a disc; use minkowski_sum when the kernel is a specific or anisotropic shape rather than a circle*
+* [minkowski_difference](minkowski_difference)
 * [Composition](Composition)
 
 *GeoDMS ©[Object Vision BV](https://objectvision.nl/). Source code distributed under [GNU GPL-3](https://github.com/ObjectVision/GeoDMS/blob/v14/license.txt). Documentation distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).*

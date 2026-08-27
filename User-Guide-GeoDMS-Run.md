@@ -91,8 +91,9 @@ GeoDmsRun communicates its result through the process exit code — `%ErrorLevel
 | `0` | Success. |
 | `1` | One or more items were not found or failed to update (or a `@checkfunctions` definition failed). The configuration itself loaded fine. |
 | `2` | The configuration could not be read, no arguments were given, an unknown option was passed, or an exception was caught while updating. |
-| `3` | Unexpected termination (a failed assertion in a Debug build). |
+| `3` | Unexpected termination: a failed assertion in a Debug build, and **since GeoDMS 20.18.0** also a fatal error in a Release build — an error that reached a point in the program where it could no longer be handled. The log file then ends with a `FATAL:` block; see *the log file and fatal errors* in [[Command line options\|Command-line-options]]. |
 | `-1073741819` | Access violation (`0xC0000005`). Contact Object Vision for support. |
+| `-1073740791` | Fatal error (`0xC0000409`). Up to and including 20.17 this is how a Release-build fatal error ended, without writing anything to the log. Since 20.18.0 it should no longer occur; if it does, report it — it means the failure happened somewhere the new handler does not cover. |
 
 ---
 

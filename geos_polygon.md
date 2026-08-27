@@ -19,7 +19,7 @@ Only [dpoint](Dpoint) (double precision) coordinates are fully supported for GEO
 ## conditions
 
 1. The [composition type](Composition) of the *polygon_data_item* needs to be polygon.
-2. The order of points in the *polygon_data_item* needs to be clockwise for exterior bounds and counterclockwise for holes (right-hand-rule).
+2. The order of points in the *polygon_data_item* needs to be clockwise for exterior bounds and counterclockwise for holes (right-hand-rule). **Since GeoDMS 20.18.0** a feature whose rings are *all* flipped is read correctly anyway and comes back correctly wound; before that its outer ring was silently dropped and a lake was promoted to outer ring. A feature that is only *partly* flipped still needs [fix_winding_order](fix_winding_order). See [Point order in polygons](Point-order-in-polygons#what-the-readers-accept).
 
 ## since version
 

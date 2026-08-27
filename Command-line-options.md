@@ -47,6 +47,31 @@ Same rules: `/L` first, then the status flags, then the configuration, then the 
 
 Here `/L` does one thing more than in the GUI: it also switches on the *TraceLogFile* status flag for the run. The GUI has that flag as a separate setting, under Settings > Local machine options.
 
+## the log file and fatal errors
+
+**Since GeoDMS 20.18.0** a `/L` log file survives a fatal error, and says what caused it. This applies to both executables.
+
+Log lines are buffered before they are written to disk. Until 20.18.0 that buffer was only emptied when the log was closed in an orderly shutdown, so a run that ended in a *fatal* error — an error reaching a point in the program where it could no longer be handled — lost everything still in the buffer. In practice that meant the log of a crashing run stopped well before the crash, and the last messages before the failure, the ones worth reading, were exactly the ones thrown away.
+
+Such a run now ends with a block like this, written to the log **and** to standard error, and flushed immediately:
+
+```
+FATAL: ==================================================================
+FATAL: std::terminate called on thread 27
+FATAL: uncaught task_canceled -- a cancellation escaped its CancelableFrame
+FATAL: context chain of this thread (innermost first):
+FATAL:   [0] while in ReadData for /SomeContainer/SomeItem
+FATAL:   [1] ...
+FATAL: see GeoDMS issue #1191; report this log.
+FATAL: ==================================================================
+```
+
+The context chain names what the failing thread was working on, which for a calculation thread is the item and operation being computed. **When reporting a problem, send this block**: it is the part that identifies where the failure happened.
+
+The process then ends with exit code `3` — see the exit-code table in [[User Guide GeoDMS RUN|User-Guide-GeoDMS-Run]] — the same code a failed assertion in a Debug build gives. Before 20.18.0 it ended with `-1073740791` (`0xC0000409`) and no message at all — so an automated run saw a crash where it now sees an ordinary non-zero exit code, and a batch file that checks `%ErrorLevel%` or `$LASTEXITCODE` keeps working unchanged.
+
+A fatal error is a defect in GeoDMS, not a configuration error. Errors in a configuration are reported as ordinary errors, in the [[Eventlog]] and with exit code 1 or 2.
+
 ## status flags
 
 A status flag is a single character, switched on with `/S` and off with `/C`. They are the command-line face of the **StatusFlags** registry value (see [[(Registry) Settings]]), which is also what the checkboxes in the GUI's options dialogs write.

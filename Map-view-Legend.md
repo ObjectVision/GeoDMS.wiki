@@ -5,6 +5,21 @@ _[[User Guide GeoDMS GUI]]_ - [[map view|Map View]] legend
 The upper part of the legend presents an overview with a zoomed out extent of the contents of the configured [[background layer]].
 With the Toggle buttons (![](images/GUI/tools/TB_toggle_layout_3.bmp) ![](images/GUI/tools/TB_toggle_layout_2.bmp)![](images/GUI/tools/TB_toggle_layout_1.bmp)), the overview and legend view can be made (in)visible.
 
+## width of the legend
+
+The Toggle buttons above switch the legend on and off as a whole. Its **width** is changed with two separate actions; there is no draggable splitter between the map and the legend.
+
+|action|effect|
+|------|------|
+|**Ctrl-Shift-Left**|the legend becomes 10 pixels wider, at the expense of the map. On a hidden legend, it makes the legend visible again|
+|**Ctrl-Shift-Right**|the legend becomes 10 pixels narrower, in favour of the map. Narrowing beyond the minimum hides the legend altogether|
+
+The legend never becomes wider than its contents need, nor wider than the map view itself, so repeating **Ctrl-Shift-Left** stops at the width at which every layer control fits.
+
+The same two actions are also in the pop-up menu of the map view, as **Widen LayerControl** and **Narrow LayerControl**, together with **Copy LayerControl to Clipboard** (**Ctrl-G**), which puts a bitmap of the legend on the clipboard. Right click on an empty area of the legend, below the layer controls, or anywhere in the map, to get them.
+
+**Since GeoDMS 20.18.0** these menu options name what they do and which keys work. From GeoDMS 17.9.5, when the width control was added, they were called **Drag LayerControl Left (Ctrl-S)** and **Drag LayerControl Right (Ctrl-D)**. The keys changed in **GeoDMS 18.2.1**: **Ctrl-D** had become the shortcut for opening a [[table view|Table View]], so pressing it in a map view opened a table instead of resizing the legend, and both **Ctrl-S** and **Ctrl-D** were then replaced by the **Ctrl-Shift-Left**/**Ctrl-Shift-Right** pair above. The menu captions were not corrected at the time and kept naming the two keys that no longer did anything, which is what made the options look broken.
+
 ## legend
 ![](images/GUI/legend.png)<br>
 _example of a legend with three layers_
@@ -45,3 +60,18 @@ Based on the type of layer some additional layer specific options are available:
    - The class attributes that the GeoDMS generated for a view (under `/Desktops/...`) are overwritten in place. A **configured** or **calculated** classification is never overwritten, since it is shared with every other view that uses it: an editable copy is generated instead and the layer is re-themed onto it, with a message in the event log saying so.
    - A paste is refused when a class break cannot be represented by the [[value type]] of the thematic values, for instance a negative break on a uint32 attribute. Nothing is changed in that case.
    - The clipboard format is one class per line, `ClassBreak;Color;Label`, preceded by comment lines that record the source. It is read back tolerantly, so a table of class breaks pasted from a spreadsheet or from another GIS also lands: tab, semicolon and comma all work as separator, a header line is optional, colors are read as `rgb(r,g,b)`, `#RRGGBB` or `0x00BBGGRR`, and a bare column of numbers is a valid list of class breaks.
+
+## editing a color, a label or a class break that a calculation rule configures
+
+**Since GeoDMS 20.18.0** a cell of the legend, and of the [[Classification and Palette editor]], can be edited even when the [[data item]] behind it has a [[calculation rule]]. Before, the color dialogue and the label editor simply did not open for such an item, and ramping reported _Cannot change derived data; try to copy the attribute and change the copied data_.
+
+That copy is now made for you, on the first edit:
+
+- The configured item itself is **never written**. It belongs to the configuration and is shared with every other view that uses the same classification, so editing it would silently change those views too.
+- Instead, the values the rule currently computes are copied into a new item under `/Desktops/<desktop>/ViewData/`, the layer is re-themed onto that copy, and the edit is applied there. The event log names both items.
+- Every following edit of the same cell goes to that same copy, so a second color change continues from the first one rather than starting over from the configured values.
+- Like every other edit made from the legend or the palette editor, the copy lives only for the current session. To keep it, put it in the [[configuration file]]; see [[classification]].
+
+What this does **not** cover is the **number of classes**: adding or removing a class resizes the class unit itself rather than one of its attributes, and no copy is made for that. Use **Copy Classbreaks** / **Paste Classbreaks** above to move to a differently sized classification, which generates a whole new one for the view.
+
+A calculation rule that is a plain reference to another item, such as `PenColor := BrushColor`, is not copied: the edit reaches the referred item directly, exactly as it did before.
