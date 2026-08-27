@@ -29,7 +29,9 @@ In this page all the menu options are briefly described.
 
 ![](images/GUI/main_menu_view.png)
 
-* **Default**: Activate the default viewer for the active [[data item]] (the option is only enabled for data items). The default viewer for all data that can be visualized in a map is the map view. For all other data items, the default viewer is the Table view. For data items and containers the icon in the [[TreeView]] tells you which of the two it will be; since GeoDMS 20.17.0 the icon says what an item *is* rather than which viewer opens on it, so a unit's icon does not indicate a viewer.
+**Since GeoDMS 20.18.0** the icons in this menu, in the Window menu below and on the title bar of every view window come from the same font as the [[TreeView]] icons, so a view and the item it shows are recognisable as the same thing. What they say differs: a tree icon says what an item *is*, a menu icon says which view the entry opens.
+
+* **Default View**: Activate the default viewer for the active [[data item]] (the option is only enabled for data items). The default viewer for all data that can be visualized in a map is the map view. For all other data items, the default viewer is the Table view. **Since GeoDMS 20.18.0** this entry is named _Default View_ -- it was named _Default_ -- and it carries the icon of the viewer it is going to open on the active item, so it shows the same icon as the _Map_ or the _Table_ entry below it. For data items and containers the icon in the [[TreeView]] also tells you which of the two it will be; since GeoDMS 20.17.0 that icon says what an item *is* rather than which viewer opens on it, so a unit's icon does not indicate a viewer.
 * **Table**: Activate the [[Table View]] for the active data item. The option becomes enabled if the tree item can be visualized in a table.
 * **Map**: Activate the [[Map View]] for the active data item. The option becomes enabled if the tree item can be visualized in a map.
 * **Statistics**: Activate a Window with general statistics for the active data item. The option becomes enabled for data items. _The results in the Statistics view can differ slightly from calculated aggregated values. The Statistics view calculates all present values in a float64 format. If an aggregation is performed on a float32 data item, the results are rounded off after the calculations to a float32 format._
@@ -69,7 +71,7 @@ In this page all the menu options are briefly described.
 * **Close All**: Close all currently opened data views.
 * **Close All But This**: Close all opened data viewers except the currently active data view
 ![](images/GUI/horizontal_line.png)
-* **_Views_**: All opened data views are presented as separate menu items. The active view is presented with a blue background color in the icon. Each view can be selected from this list.
+* **_Views_**: All opened data views are presented as separate menu items, each with the icon of the kind of view it is. The active view is marked with a check mark. Each view can be selected from this list.
 
 ## Help
 

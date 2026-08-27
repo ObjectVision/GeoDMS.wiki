@@ -38,6 +38,8 @@ The icon tells you what kind of item you are looking at and, for [[data item]]s 
 
 Items **within** a template are drawn in grey, as they were before.
 
+**Since GeoDMS 20.18.0** the [[Main menu]] and the title bars of the view windows draw their icons from this same set. A tree icon and a menu icon say different things, though: this one says what an item *is*, while a menu icon says which view that entry opens.
+
 ### why a coordinate unit can show the measuring tape
 
 A unit that declares a projected coordinate reference system measured in metres carries the metric `m`, and is therefore drawn as the base unit it is -- with the compass badge beside it, since it is also georeferenced:
