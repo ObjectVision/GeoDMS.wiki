@@ -141,7 +141,10 @@ With a right mouse click, a pop-up menu can be requested for actions on the acti
   - _set target_: set the item as target item for the calculation process 
   - _add target_: add the item as target item for the calculation process
   - _clear target_: clear the item as target item for the calculation process
-- **Default**: calculate the results and use the default views (indicated by the icon) to view the results.
-- **Table**: calculate the results and present the results in a table view
-- **Map**: calculate the results and present the results in a map view
+- **Default View**: calculate the results and use the default view to present them. **Since GeoDMS 20.18.0** the entry carries the icon of the view it is going to open on this item, so it shows the same icon as the _Table View_ or the _Map View_ entry below it.
+- **Table View**: calculate the results and present the results in a table view
+- **Map View**: calculate the results and present the results in a map view
 - **Statistics**: calculate the results and present the results in a statistics window
+- **Histogram Chart**, **Scatter Chart**, **Line Chart**, **Bar Chart**: calculate the results and present them as a chart; see [[Main menu]], section View, for what each of the four draws.
+
+The eight view entries above are the same menu entries as the View menu of the [[Main menu]] holds; they act on the tree item you right-click. **Since GeoDMS 20.18.0** they are named after the view they open: _Default View_, _Table View_ and _Map View_ were named _Default_, _Table_ and _Map_, and the four chart entries lost their leading _Create_.

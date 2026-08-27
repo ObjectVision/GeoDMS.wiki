@@ -29,12 +29,18 @@ In this page all the menu options are briefly described.
 
 ![](images/GUI/main_menu_view.png)
 
-**Since GeoDMS 20.18.0** the icons in this menu, in the Window menu below and on the title bar of every view window come from the same font as the [[TreeView]] icons, so a view and the item it shows are recognisable as the same thing. What they say differs: a tree icon says what an item *is*, a menu icon says which view the entry opens.
+**Since GeoDMS 20.18.0** the icons in this menu, in the Window menu below and on the title bar of every view window come from the same font as the [[TreeView]] icons, so a view and the item it shows are recognisable as the same thing. What they say differs: a tree icon says what an item *is*, a menu icon says which view the entry opens. The entries are named after that view in the same release: _Default View_, _Table View_ and _Map View_ (they were _Default_, _Table_ and _Map_), and the four chart entries lost their leading _Create_.
 
-* **Default View**: Activate the default viewer for the active [[data item]] (the option is only enabled for data items). The default viewer for all data that can be visualized in a map is the map view. For all other data items, the default viewer is the Table view. **Since GeoDMS 20.18.0** this entry is named _Default View_ -- it was named _Default_ -- and it carries the icon of the viewer it is going to open on the active item, so it shows the same icon as the _Map_ or the _Table_ entry below it. For data items and containers the icon in the [[TreeView]] also tells you which of the two it will be; since GeoDMS 20.17.0 that icon says what an item *is* rather than which viewer opens on it, so a unit's icon does not indicate a viewer.
-* **Table**: Activate the [[Table View]] for the active data item. The option becomes enabled if the tree item can be visualized in a table.
-* **Map**: Activate the [[Map View]] for the active data item. The option becomes enabled if the tree item can be visualized in a map.
+The [[TreeView]] offers these same entries in its pop-up menu, where they act on the tree item you right-click.
+
+* **Default View**: Activate the default viewer for the active [[data item]] (the option is only enabled for data items). The default viewer for all data that can be visualized in a map is the map view. For all other data items, the default viewer is the Table view. **Since GeoDMS 20.18.0** it carries the icon of the viewer it is going to open on the active item, so it shows the same icon as the _Map View_ or the _Table View_ entry below it. For data items and containers the icon in the [[TreeView]] also tells you which of the two it will be; since GeoDMS 20.17.0 that icon says what an item *is* rather than which viewer opens on it, so a unit's icon does not indicate a viewer.
+* **Table View**: Activate the [[Table View]] for the active data item. The option becomes enabled if the tree item can be visualized in a table.
+* **Map View**: Activate the [[Map View]] for the active data item. The option becomes enabled if the tree item can be visualized in a map.
 * **Statistics**: Activate a Window with general statistics for the active data item. The option becomes enabled for data items. _The results in the Statistics view can differ slightly from calculated aggregated values. The Statistics view calculates all present values in a float64 format. If an aggregation is performed on a float32 data item, the results are rounded off after the calculations to a float32 format._
+* **Histogram Chart**: Activate a chart with a histogram of the active data item's (classified) values.
+* **Scatter Chart**: Activate a chart that plots the active data item's values against their row number.
+* **Line Chart**: Activate a chart that connects the active data item's values, in row order, with a line.
+* **Bar Chart**: Activate a chart that draws the active data item's values as vertical bars.
 * **Calculation times**: Activate a Window with the calculation times and memory usage of the last task that took more than 1 second to complete. This option becomes enabled if such tasks are available.
 * **List of loaded Configuration Files**: Activate a Window with the currently loaded configuration files, including their read date & time.<br>
 ![](images/GUI/horizontal_line.png)
