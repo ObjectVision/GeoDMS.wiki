@@ -37,6 +37,11 @@ The [[TreeView]] offers these same entries in its pop-up menu, where they act on
 * **Table View**: Activate the [[Table View]] for the active data item. The option becomes enabled if the tree item can be visualized in a table.
 * **Map View**: Activate the [[Map View]] for the active data item. The option becomes enabled if the tree item can be visualized in a map.
 * **Statistics**: Activate a Window with general statistics for the active data item. The option becomes enabled for data items. _The results in the Statistics view can differ slightly from calculated aggregated values. The Statistics view calculates all present values in a float64 format. If an aggregation is performed on a float32 data item, the results are rounded off after the calculations to a float32 format._
+Each of the four chart entries carries an icon of its own, and so does the window it opens. Up to
+and including GeoDMS 20.17.x all four wore the icon of the Statistics view. What tells the two bar
+icons apart is what tells the two charts apart: the bins of a histogram touch, the bars of a bar
+chart stand apart.
+
 * **Histogram Chart**: Activate a chart with a histogram of the active data item's (classified) values.
 * **Scatter Chart**: Activate a chart that plots the active data item's values against their row number.
 * **Line Chart**: Activate a chart that connects the active data item's values, in row order, with a line.
