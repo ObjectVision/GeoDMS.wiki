@@ -11,11 +11,11 @@ The example presents how to configure all [[arguments|argument]] and the functio
 
 container Allocation
 {
-	unit<fpoint>  TestCoords : Range = "[xy(0; 100), xy(600; 600))";
+	unit<fpoint>  TestCoords : range = "[xy(0; 100), xy(600; 600))";
 	unit<float32> Meter      := BaseUnit('m', float32);
 	unit<float32> Meter2     := Meter * Meter;
 	unit<float32> Ha         := 10000.0 * Meter2;
-	parameter<Float32> gridsize := 500f;
+	parameter<float32> gridsize := 500f;
 	
 	unit<spoint> DomainGrid :=
 			range(
@@ -23,7 +23,7 @@ container Allocation
 				fpoint, 
 				point_yx(-gridsize, gridsize, TestCoords), 
 				point_yx(625000f, 10000f, TestCoords), 
-				SPoint
+				spoint
 			  ),
 			  point_yx(int16(0), int16(0))
 			, point_yx(int16(6), int16(6))
@@ -80,7 +80,7 @@ container Allocation
 			unit <uint8> p2: nrofrows = 2;
 
 			attribute<p1> p1Map (DomainGrid) := const(0, DomainGrid, p1);
-			attribute<p2> p2Map (DomainGrid) := pointRow(ID(DomainGrid)) < int16(4) ? value(0,p2) : value(1,p2);
+			attribute<p2> p2Map (DomainGrid) := pointrow(id(DomainGrid)) < int16(4) ? value(0,p2) : value(1,p2);
 		}
 		container claim_sources
 		{
@@ -134,20 +134,20 @@ container Allocation
 		}
 		unit<uint16> AtomicRegions := overlay(lu_type/PartioningName, DomainGrid, regionSets);
 
-		attribute<Bool> InRegio (DomainGrid):
+		attribute<bool> InRegio (DomainGrid):
 		[
-		 True, True, True,True,False,True,
-		 True, True, True,True,False,True,
-		 True, True, True,True,True,True,
-		 True, True, True,True,True,True,
-		 True, True, True,True,False,True,
-		 True, True, True,True,True,True
+		 true, true, true,true,false,true,
+		 true, true, true,true,false,true,
+		 true, true, true,true,true,true,
+		 true, true, true,true,true,true,
+		 true, true, true,true,false,true,
+		 true, true, true,true,true,true
 		];
-		attribute<Bool> FreeLand (DomainGrid) := InRegio;
+		attribute<bool> FreeLand (DomainGrid) := InRegio;
 
 		container Compacted
 		{
-			unit <uint32>      ADomain := select_with_org_rel(FreeLand = True),
+			unit <uint32>      ADomain := select_with_org_rel(FreeLand = true),
 				label = "allocation domain";
 			attribute<ADomain> BaseGrid (DomainGrid) :=invert(ADomain/org_rel);
 			

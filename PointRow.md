@@ -4,11 +4,11 @@
 
 ## syntax
 
-- PointRow(*point data item*)
+- pointrow(*point data item*)
 
 ## definition
 
-PointRow(*point data item*) results in a [[data item]] with the **row numbers** of the *point data item* [[point]] data item.
+pointrow(*point data item*) results in a [[data item]] with the **row numbers** of the *point data item* [[point]] data item.
 
 _Be aware, the result is depending on the [[XY order]]._
 
@@ -19,7 +19,7 @@ data item *point data item* with a Point [[value type]]
 ## example
 
 ```
-attribute<float32> PointRowXY (ADomain) := PointRow(pointXY);
+attribute<float32> PointRowXY (ADomain) := pointrow(pointXY);
 ```
 
 | pointXY          | **PointRowXY** |

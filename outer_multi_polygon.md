@@ -40,15 +40,15 @@ Memory efficient as it typically reduces geometry size by removing hole vertices
 
 ```
 unit<uint32> Parcels: nrofrows = 500;
-attribute<DPoint> parcel_geometry (poly, Parcels);  // multi-polygons with possible holes
+attribute<dpoint> parcel_geometry (poly, Parcels);  // multi-polygons with possible holes
 
 // Remove all holes (ponds, excluded areas, etc.)
-attribute<DPoint> filled_parcels (poly, Parcels) := outer_multi_polygon(parcel_geometry);
+attribute<dpoint> filled_parcels (poly, Parcels) := outer_multi_polygon(parcel_geometry);
 
 // Compare areas
-attribute<Float64> original_area (Parcels) := area(parcel_geometry);
-attribute<Float64> filled_area (Parcels) := area(filled_parcels);
-attribute<Float64> hole_area (Parcels) := filled_area - original_area;
+attribute<float64> original_area (Parcels) := area(parcel_geometry);
+attribute<float64> filled_area (Parcels) := area(filled_parcels);
+attribute<float64> hole_area (Parcels) := filled_area - original_area;
 ```
 
 ## use cases

@@ -31,7 +31,7 @@ In the GeoDMS this argument is passed as a uint32 [[parameter]], see the [enumer
 
 ````
 parameter<string> Text  := dquote('Corop') + ';' + dquote('CoropLabel');
-parameter<string> Quote :=  quote('Corop') + ';' +  quote('CoropLabel');
+parameter<string> Quoted :=  quote('Corop') + ';' +  quote('CoropLabel');
 parameter<string> Comma := dquote('Corop') + ',' + dquote('CoropLabel');
 
 // the following regex_match functions check if the text parameters only

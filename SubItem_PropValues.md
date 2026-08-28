@@ -2,13 +2,13 @@
 
 ## syntax
 
-- Subitem_PropValues(*item*, *property*)
-- Subitem_PropValues(*item*, *attribute*)
+- SubItem_PropValues(*item*, *property*)
+- SubItem_PropValues(*item*, *attribute*)
 
 ## definition
 
-- Subitem_PropValues(*item*, *property*) results in a new uint32 [[domain unit]] with a string [[attribute]] containing the property values of the direct [[subitems|subitem]] of the *item* [[argument]]. The name of this attribute is the name of the [[property]].
-- Subitem_PropValues(*item*, *attribute*) results in a new uint32 domain unit with a set of string attributes containing multiple property values of the direct subitems of the *item* argument. The names of the resulting attributes are the names of the properties.
+- SubItem_PropValues(*item*, *property*) results in a new uint32 [[domain unit]] with a string [[attribute]] containing the property values of the direct [[subitems|subitem]] of the *item* [[argument]]. The name of this attribute is the name of the [[property]].
+- SubItem_PropValues(*item*, *attribute*) results in a new uint32 domain unit with a set of string attributes containing multiple property values of the direct subitems of the *item* argument. The names of the resulting attributes are the names of the properties.
 
 ## applies to
 
@@ -29,7 +29,7 @@ container PropValueSource
    parameter<string> label:['ABC'];
    parameter<uint32> sumNrInhabitants (ADomain): [2,5,3,2,0];
    unit<uint32>      domainA: nrofrows = 9;
-   unit<float64>     valuesB := baseunit('b', float64);
+   unit<float64>     valuesB := BaseUnit('b', float64);
 
    container sublevel
    {
@@ -66,7 +66,7 @@ unit<uint32> name_and_expr := SubItem_PropValues(PropValueSource, property/name)
 |                       |
 |                       |
 |                       |
-| baseunit('b',float64) |
+| BaseUnit('b',float64) |
 |                       |
 
 *domain expr, nr of rows = 5*
@@ -76,7 +76,7 @@ unit<uint32> name_and_expr := SubItem_PropValues(PropValueSource, property/name)
 | label            |                       |
 | sumNrInhabitants |                       |
 | domainA          |                       |
-| valuesB          | baseunit('b',float64) |
+| valuesB          | BaseUnit('b',float64) |
 | sublevel         |                       |
 
 *domain name_and_expr, nr of rows = 5*

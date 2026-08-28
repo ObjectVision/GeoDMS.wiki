@@ -26,7 +26,7 @@ The polygon example describes a data structure where each element in a domain un
 container administrative
 {
    unit<uint8> province
-   :  NrofRows   = 13
+   :  nrofrows   = 13
    ,  DialogData = "ProvinceShapes/prvnr"
    ,  DialogType = "Map"
    {

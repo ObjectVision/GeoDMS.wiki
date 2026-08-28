@@ -11,7 +11,7 @@ See the following examples:
 
 ```
 attribute<NrHa>   ForestAndNature (rdc_100l) := LandUseClass/Forest + LandUseClass/Nature;
-unit<float32>     meter                      := baseunit('m', float32);
+unit<float32>     meter                      := BaseUnit('m', float32);
 parameter<string> capitol                    := 'Amsterdam';
 parameter<meter>  marathon                   := 42195[meter];
 ```
@@ -23,7 +23,7 @@ The original syntax (and only syntax until GeoDMS Version 7.104) is to configure
 See the following examples:
 ```
 attribute<NrHa>   ForestAndNature (rdc_100l) : expr = "LandUseClass/Forest + LandUseClass/Nature";
-unit<float32>     m                          : expr = "baseunit('m', float32)";
+unit<float32>     m                          : expr = "BaseUnit('m', float32)";
 parameter<string> capitol                    : expr = "'Amsterdam'";
 parameter<meter>  marathon                   : expr = "42195[meter]";
 ```

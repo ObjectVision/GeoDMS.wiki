@@ -50,7 +50,7 @@ For a two-dimensional unit the range is written with tagged coordinates **since 
 
 ```
 unit<ipoint> sub2d:
-	Range = "[xy(0; 0), xy(5; 4)) "
+	range = "[xy(0; 0), xy(5; 4)) "
 ```
 
 Dictionaries written by older versions use the untagged `{row, col}` form and keep being read correctly; see [[XY-order]]. Note that a dictionary written by 20.14.0 or later is not readable by an older GeoDMS if it contains a two-dimensional unit.

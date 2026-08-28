@@ -2,11 +2,11 @@
 
 ## syntax
 
-- int8Seq(*a*)
+- int8seq(*a*)
 
 ## definition
 
-int8Seq(*a*) results in a **sequence of 8 bits signed integers** derived from string [[data item]] *a*.
+int8seq(*a*) results in a **sequence of 8 bits signed integers** derived from string [[data item]] *a*.
 
 The syntax for string [[argument]] *a* needs to be: {10: 41 9999 42 10 600 1 7 116 0 110}.
 
@@ -28,7 +28,7 @@ The [[composition type|composition]] needs to be configured to poly. The [[Seque
 
 ```
 parameter<string> param             := '{10: 41 9999 42 10 600 1 7 116 0 110}';
-parameter<int8>   param_int8 (poly) := int8Seq(source/param);
+parameter<int8>   param_int8 (poly) := int8seq(source/param);
 ```
 
 | param_int8                                |

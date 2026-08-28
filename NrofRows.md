@@ -29,7 +29,7 @@ NrofRows(*domainunit*) or \#*domainunit* results in a uint32 [[parameter]] with 
 ## example
 
 ```
-1. parameter<uint32> rowsRegions := NrofRows(Region); // result = 5
+1. parameter<uint32> rowsRegions := nrofrows(Region); // result = 5
 2. parameter<uint32> rowsRegions := #RegionDomain;    // result = 5
 ```
 
@@ -61,7 +61,7 @@ The [[range]] function can be used as an alternative for the NrOfRows property a
 The NrofRows [[property]], due to historical reasons, has a slightly different syntax (no double quotes) than a normal property, see the example
 
 ```
-unit<uint8> WeekDays: NrofRows = 7
+unit<uint8> WeekDays: nrofrows = 7
 {
    attribute<string> name : ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 }

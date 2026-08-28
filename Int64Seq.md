@@ -2,11 +2,11 @@
 
 ## syntax
 
-- int64Seq(*a*)
+- int64seq(*a*)
 
 ## definition
 
-int64Seq(*a*) results in a **sequence of 64 bits signed integers** derived from string [[data item]] *a*.
+int64seq(*a*) results in a **sequence of 64 bits signed integers** derived from string [[data item]] *a*.
 
 The syntax for string [[argument]] *a* needs to be: {10: 41 9999 42 10 600 1 7 116 0 110}.
 
@@ -27,7 +27,7 @@ The [[composition type|composition]] needs to be configured to poly. The [[Seque
 ## example
 ```
 parameter<string> param              := '{10: 41 9999 42 10 600 1 7 116 0 110}';
-parameter<int64>  param_int64 (poly) := int64Seq(source/param);
+parameter<int64>  param_int64 (poly) := int64seq(source/param);
 ```
 
 | param_int64                              |

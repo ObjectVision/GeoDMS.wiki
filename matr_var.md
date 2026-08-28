@@ -46,16 +46,16 @@ For large datasets, this is more efficient than explicitly forming the transpose
 
 ```
 // Data: 100 observations, 5 variables
-unit<SPoint> DataDomain := range(SPoint, point_xy(0s, 0s), point_xy(100s, 5s));  // 100x5
-unit<SPoint> CovDomain  := range(SPoint, point_xy(0s, 0s), point_xy(5s, 5s));    // 5x5
+unit<spoint> DataDomain := range(spoint, point_xy(0s, 0s), point_xy(100s, 5s));  // 100x5
+unit<spoint> CovDomain  := range(spoint, point_xy(0s, 0s), point_xy(5s, 5s));    // 5x5
 
-attribute<Float64> X (DataDomain);  // input data
+attribute<float64> X (DataDomain);  // input data
 
 // Compute X'X (covariance components)
-attribute<Float64> XtX (CovDomain) := matr_var(X, CovDomain);
+attribute<float64> XtX (CovDomain) := matr_var(X, CovDomain);
 
 // For OLS regression: beta = (X'X)^-1 * X'Y
-attribute<Float64> XtX_inv (CovDomain) := matr_inv(XtX);
+attribute<float64> XtX_inv (CovDomain) := matr_inv(XtX);
 ```
 
 ## see also

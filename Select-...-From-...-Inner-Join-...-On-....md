@@ -54,7 +54,7 @@ unit<uint32> CartesianProduct := combine(src/Appartment,src/Building)
    attribute<string> AppartmentId  := src/Appartment/id[nr_1];
    attribute<string> BuildingId    := src/Building/id[nr_2];
    attribute<bool>   JoinCondition := 
-      isDefined(
+      IsDefined(
          rlookup(
             AppartmentId + '_' + BuildingId
             ,  src/AppartmentBuildingRelation/AppartmentId + '_' + 

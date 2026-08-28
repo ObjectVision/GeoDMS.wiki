@@ -16,7 +16,7 @@ unit<ipoint> ahn
 ,  DialogData     = "rdc_meter"
 ,  LazyCalculated = "True"
 {
-    attribute<Float32> GridData (rdc_05m);
+    attribute<float32> GridData (rdc_05m);
     attribute<float32> resample (rdc_50m) := mean(GridData, rdc_50m_rel);
     attribute<float32> modus    (rdc_50m) := modus(GridData, rdc_50m_rel);
 }
@@ -55,10 +55,10 @@ container ahn_data
     unit<ipoint> blad_05m;
 
     // World origin (from the projection) and pixel dimensions of the tile:
-    parameter<int32> x     := int32(Get_X(lowerbound(blad_05m))); // origin x in meters
-    parameter<int32> y     := int32(Get_Y(lowerbound(blad_05m))); // origin y in meters
-    parameter<int32> nrrow := pointrow(upperbound(blad_05m));     // number of pixel rows
-    parameter<int32> nrcol := pointcol(upperbound(blad_05m));     // number of pixel columns
+    parameter<int32> x     := int32(get_x(LowerBound(blad_05m))); // origin x in meters
+    parameter<int32> y     := int32(get_y(LowerBound(blad_05m))); // origin y in meters
+    parameter<int32> nrrow := pointrow(UpperBound(blad_05m));     // number of pixel rows
+    parameter<int32> nrcol := pointcol(UpperBound(blad_05m));     // number of pixel columns
 
     // Coarse 50 m grid-domain, DEFAULT (256x256) tiling, aligned to blad_05m:
     unit<ipoint> blad_50m :=
@@ -87,7 +87,7 @@ In a measurement on tile `n69CN2` (10000 x 12500 pixels, stored as `Block=10000x
 
 Key points that make this work:
 - `blad_05m` is declared but **not** assigned (`unit<ipoint> blad_05m;`); the storage fills in its range, projection and tiling.
-- `lowerbound(blad_05m)` returns the **world** origin (from the projection); `upperbound(blad_05m)` returns the **pixel** count. Together they parameterise the aligned coarse [[gridset]].
+- `LowerBound(blad_05m)` returns the **world** origin (from the projection); `UpperBound(blad_05m)` returns the **pixel** count. Together they parameterise the aligned coarse [[gridset]].
 - [[mapping]] relates each fine cell to its coarse cell; [[mean]] does the averaging.
 
 When you only need to *read and aggregate* such files, this is the simplest and most efficient route. Retiling the source (next section) remains useful when you also want optimally tiled storage for repeated use, smaller files, or fast neighbour access across many files as in [[raster_merge]].

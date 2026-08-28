@@ -2,11 +2,11 @@
 
 ## syntax
 
-- upperbound(*unit*)
+- UpperBound(*unit*)
 
 ## definition
 
-upperbound(*unit*) results in **the maximum allowed value** for the *unit* [[argument]].
+UpperBound(*unit*) results in **the maximum allowed value** for the *unit* [[argument]].
 
 If a range is configured for a *unit*, the upperbound function results in the maximum value of this range.
 
@@ -20,7 +20,7 @@ If not, the upperbound results in the default maximum value for the [[value type
 
 ```
 unit<float32> unit_defined            := range(float32, 2.0, 7.5);
-parameter<float32> upperbound_unit_defined := upperbound(unit_defined);
+parameter<float32> upperbound_unit_defined := UpperBound(unit_defined);
 ```
 
 *result upperbound_unit_defined = 7.5*

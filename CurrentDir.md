@@ -1,17 +1,17 @@
-*[[File, Folder and Read functions]] CurrentDir(ectory)*
+*[[File, Folder and Read functions]] currentDir(ectory)*
 
 ## syntax
 
-- CurrentDir()
+- currentDir()
 
 ## definition
 
-- CurrentDir() results in a string [[parameter]] with the **working directory of the
+- currentDir() results in a string [[parameter]] with the **working directory of the
   process**.
 
 In the GeoDMS GUI that is the folder of the root file of the loaded configuration: the
 GUI changes the working directory to that folder when it opens a configuration. **GeoDmsRun
-does not**, so under GeoDmsRun CurrentDir() returns whatever folder the run was started
+does not**, so under GeoDmsRun currentDir() returns whatever folder the run was started
 from, which is usually not the configuration folder.
 
 Do not confuse this with the `%currDir%` [[placeholder|Folders and Placeholders]], which
@@ -21,7 +21,7 @@ always resolves to the folder of the root configuration file, in every executabl
 ## example
 
 ```
-parameter<string> cdir := CurrentDir();
+parameter<string> cdir := currentDir();
 ```
 
 *result in the GUI, configuration opened from that folder: cdir = 'c:/data/dev/prj/tst/Operator/cfg'*

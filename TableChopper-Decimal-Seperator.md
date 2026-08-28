@@ -10,7 +10,7 @@ container data :=
           BodyLines
          ,string
          ,'+ MakeDefined(
-             Field/Name[ID(Field)-1] + '/ReadPos'
+             Field/Name[id(Field)-1] + '/ReadPos'
             ,'const(0, Domain)'
          ) + '
       )'
@@ -28,7 +28,7 @@ container data :=
            BodyLines
           ,string
           ,'+MakeDefined(
-              Field/Name[ID(Field)-1] + '/ReadPos'
+              Field/Name[id(Field)-1] + '/ReadPos'
              ,'const(0,Domain)'
           )+',1
        )'

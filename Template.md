@@ -18,7 +18,7 @@ The following example shows a template used to:
 -   [[Instantiate another template|Case instantiation]] that aggregates the results to different spatial levels
 
 ```
-Template CombineDistWithANDcond
+template CombineDistWithANDcond
 {
   // begin case parameters
   attribute<meter> dist1 (bag/vbo);

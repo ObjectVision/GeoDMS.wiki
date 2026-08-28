@@ -2,11 +2,11 @@
 
 ## syntax
 
-- float64Seq(*a*)
+- float64seq(*a*)
 
 ## definition
 
-float64Seq(*a*) results in a **sequence of 64 bits floating points** derived from string [[data item]] *a*.
+float64seq(*a*) results in a **sequence of 64 bits floating points** derived from string [[data item]] *a*.
 
 The syntax for string [[argument]] *a* needs to be: {10: 41 9999 42 10 600 1 7 116 0 110}.
 
@@ -28,7 +28,7 @@ The [[composition type|composition]] needs to be configured to poly. The [[Seque
 
 ```
 parameter<string>  param                := '{10: 41 9999 42 10 600 1 7 116 0 110}';
-parameter<float64> param_float64 (poly) := float64Seq(source/param);
+parameter<float64> param_float64 (poly) := float64seq(source/param);
 ```
 
 | param_float64                            |

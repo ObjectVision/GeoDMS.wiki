@@ -27,9 +27,9 @@ The domain unit of [[arguments|argument]] *a* and *relation* must match.
 ## example
 
 ```
-parameter<bool> allA := all(A); result = True
-parameter<bool> allB := all(B); result = False
-parameter<bool> allC := all(C); result = False
+parameter<bool> allA := all(A); result = true
+parameter<bool> allB := all(B); result = false
+parameter<bool> allC := all(C); result = false
 ```
 
 | **A**    | **B**     | **C**     |

@@ -37,15 +37,15 @@ Memory efficient as it typically reduces geometry size by removing hole vertices
 
 ```
 unit<uint32> Buildings: nrofrows = 100;
-attribute<DPoint> building_footprint (poly, Buildings);  // may have courtyards (holes)
+attribute<dpoint> building_footprint (poly, Buildings);  // may have courtyards (holes)
 
 // Remove courtyards, keep only outer boundary
-attribute<DPoint> outer_boundary (poly, Buildings) := outer_single_polygon(building_footprint);
+attribute<dpoint> outer_boundary (poly, Buildings) := outer_single_polygon(building_footprint);
 
 // Useful for simplified visualization or area calculations including holes
-attribute<Float64> gross_area (Buildings) := area(outer_boundary);
-attribute<Float64> net_area (Buildings) := area(building_footprint);
-attribute<Float64> courtyard_area (Buildings) := gross_area - net_area;
+attribute<float64> gross_area (Buildings) := area(outer_boundary);
+attribute<float64> net_area (Buildings) := area(building_footprint);
+attribute<float64> courtyard_area (Buildings) := gross_area - net_area;
 ```
 
 ## see also

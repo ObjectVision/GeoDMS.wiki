@@ -59,7 +59,7 @@ unit<uint32> PointSet : nrofrows = 4
 Configuring attribute values as in the earlier example is not so user-friendly for tabular data with multiple attributes. With the following configuration example, primary data can be stored in a configuration file and be edited as a table:
 
 ```
-unit<uint32> supermarket: NrOfRows = 3
+unit<uint32> supermarket: nrofrows = 3
 {
     parameter<uint32> nrAttr := 5;
     unit<uint32> elem := range(uint32, 0, nrAttr * #supermarket) // domain of all cells in a table

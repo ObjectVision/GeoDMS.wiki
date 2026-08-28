@@ -21,8 +21,8 @@ AsHex(*a*) results in a string [[data item]] with the **hexadecimal representati
 attribute<uint8>  A8     (ADomain) : [ 0, 1, 11, 100, 255];
 attribute<uint32> A32    (ADomain) := uint32(A8);
 
-attribute<string> AsHexA (ADomain) := asHex(A32);
-attribute<string> AsHexB (ADomain) := asHex(A8);
+attribute<string> AsHexA (ADomain) := AsHex(A32);
+attribute<string> AsHexB (ADomain) := AsHex(A8);
 ```
 
 | A8  | AsHexA (prior to 7.408) | AsHexA (since 7.408) | AsHexB (since 7.408) |

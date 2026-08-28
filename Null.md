@@ -79,8 +79,8 @@ To confirm without re-writing the gpkg every iteration, diagnostic intermediates
 attribute<bool>  dbg_vbo_isNull       := IsNull(impl/nummeraanduiding_met_geom/vbo_point),    DisableStorage = "True";
 attribute<bool>  dbg_lp_src_isNull    := IsNull(impl/nummeraanduiding_met_geom/lp/point_src), DisableStorage = "True";
 attribute<bool>  dbg_geom_mm_isNull   := IsNull(geometry_mm),                                 DisableStorage = "True";
-attribute<int32> dbg_geom_X_mm        := PointCol(geometry_mm),                               DisableStorage = "True";
-attribute<int32> dbg_geom_Y_mm        := PointRow(geometry_mm),                               DisableStorage = "True";
+attribute<int32> dbg_geom_X_mm        := pointcol(geometry_mm),                               DisableStorage = "True";
+attribute<int32> dbg_geom_Y_mm        := pointrow(geometry_mm),                               DisableStorage = "True";
 ```
 
 Then queried via [`GeoDmsRun … @statistics …`](User-Guide-GeoDMS-RUN#item-action-commands--):
@@ -97,9 +97,9 @@ GeoDmsRun.exe /S1 /S2 /S3 cfg.dms @file diag.txt @statistics ^
 Output (abridged):
 
 ```
-dbg_vbo_isNull       True: 0          False: 1,138,872
-dbg_lp_src_isNull    True: 0          False: 1,138,872
-dbg_geom_mm_isNull   True: 0          False: 1,138,872
+dbg_vbo_isNull       true: 0          false: 1,138,872
+dbg_lp_src_isNull    true: 0          false: 1,138,872
+dbg_geom_mm_isNull   true: 0          false: 1,138,872
 dbg_geom_X_mm        Minimum: -1      Maximum: 171,423,377    #Nulls: 0
 dbg_geom_Y_mm        Minimum: -1      Maximum: 479,558,859    #Nulls: 0
 ```
@@ -112,4 +112,4 @@ Reading these:
 
 The bug is therefore in `rjoin`'s handling of the no-match case for point-typed source attributes: the internal UInt32 row-relation NULL bytes are flowing through to the Int32 point components instead of being translated to per-component `INT32_MIN`. Downstream `MakeDefined(vbo_point, lp/point, sp/point)` then picks the `(−1, −1)` "defined" value over the genuinely NULL fallbacks, and the gpkg writer emits `POINT(−0.001 −0.001)` instead of `POINT EMPTY`.
 
-**Lesson:** When debugging NULL propagation, `@statistics` on `IsNull(...)`-typed and component-extracted (`PointCol` / `PointRow`) intermediates is a very fast way to locate where a NULL gets converted to a defined-but-garbage value. Compare the observed minimum against the table above to identify *which* type's NULL sentinel was reinterpreted.
+**Lesson:** When debugging NULL propagation, `@statistics` on `IsNull(...)`-typed and component-extracted (`pointcol` / `pointrow`) intermediates is a very fast way to locate where a NULL gets converted to a defined-but-garbage value. Compare the observed minimum against the table above to identify *which* type's NULL sentinel was reinterpreted.

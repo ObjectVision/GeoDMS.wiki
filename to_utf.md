@@ -5,7 +5,7 @@ The to_utf function converts strings from the system's local encoding to UTF-8.
 ## syntax
 
 ```
-to_utf(strings: E->String) -> E->String
+to_utf(strings: E->string) -> E->string
 ```
 
 ## definition
@@ -43,10 +43,10 @@ UTF-8 encoded strings may be longer than input strings for characters outside th
 
 ```
 unit<uint32> LegacyData: nrofrows = 100;
-attribute<String> names (LegacyData);  // read from Windows-1252 encoded file
+attribute<string> names (LegacyData);  // read from Windows-1252 encoded file
 
 // Convert to UTF-8 for consistent processing
-attribute<String> names_utf8 (LegacyData) := to_utf(names);
+attribute<string> names_utf8 (LegacyData) := to_utf(names);
 
 // Now safe to use with UTF-8 aware operations
 ```

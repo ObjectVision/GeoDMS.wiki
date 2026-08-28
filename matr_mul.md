@@ -42,13 +42,13 @@ For large matrices, performance depends on:
 
 ```
 // Define matrix domains
-unit<SPoint> MatrixA := range(SPoint, point_xy(0s, 0s), point_xy(3s, 4s));  // 3x4
-unit<SPoint> MatrixB := range(SPoint, point_xy(0s, 0s), point_xy(4s, 2s));  // 4x2
-unit<SPoint> MatrixR := range(SPoint, point_xy(0s, 0s), point_xy(3s, 2s));  // 3x2
+unit<spoint> MatrixA := range(spoint, point_xy(0s, 0s), point_xy(3s, 4s));  // 3x4
+unit<spoint> MatrixB := range(spoint, point_xy(0s, 0s), point_xy(4s, 2s));  // 4x2
+unit<spoint> MatrixR := range(spoint, point_xy(0s, 0s), point_xy(3s, 2s));  // 3x2
 
-attribute<Float64> A (MatrixA);  // input
-attribute<Float64> B (MatrixB);  // input
-attribute<Float64> Result (MatrixR) := matr_mul(A, B, MatrixR);
+attribute<float64> A (MatrixA);  // input
+attribute<float64> B (MatrixB);  // input
+attribute<float64> Result (MatrixR) := matr_mul(A, B, MatrixR);
 ```
 
 ## see also

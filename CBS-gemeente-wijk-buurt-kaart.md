@@ -12,7 +12,7 @@ The data is available in [[ESRI Shapefile]] (example 1) and in [[Geopackage]] fo
 ## example 1: Shapefiles
 
 ```
-unit<float32> m             := baseunit('meter', float32);
+unit<float32> m             := BaseUnit('meter', float32);
 unit<fpoint>  point_rd_base : Format = "EPSG:28992";
 unit<fpoint>  point_rd      := range(point_rd_base, point(300000[m], 0[m]), point(625000[m], 280000[m]));
 

@@ -55,7 +55,7 @@ The latitude factor computation adds minimal overhead as factors are precomputed
 
 ```
 // Grid in WGS84 lat/long coordinates
-attribute<Float64> travel_time (GlobalGrid) := griddist_latitude_specific(
+attribute<float64> travel_time (GlobalGrid) := griddist_latitude_specific(
     travel_cost,
     destination/GlobalGrid_rel
 );

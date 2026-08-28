@@ -41,7 +41,7 @@ When a configuration is opened, the GeoDMS considers the folder that contains th
 > `%currDir%` is also a different thing from the [[CurrentDir]] **operator**, which
 > returns the process working directory. The GeoDMS GUI sets that to the folder of
 > the configuration it loads, so there the two agree; GeoDmsRun does not, so under
-> GeoDmsRun `CurrentDir()` returns whatever folder the run was started from while
+> GeoDmsRun `currentDir()` returns whatever folder the run was started from while
 > `%currDir%` still points at the configuration.
 
 There are also other placeholders that refer to other parts of the execution environment and sometimes based on the context of usage:

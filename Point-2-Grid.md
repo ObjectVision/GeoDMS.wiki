@@ -42,7 +42,7 @@ To make your configuration work both in versions before and after 7.015, you nee
 
 ### example
 ```
-attribute<griddomain> grid_rel (vectordomain) := = GeoDMSVersion() > 7.015
+attribute<griddomain> grid_rel (vectordomain) := = GeoDmsVersion() > 7.015
    ? 'vectordomain/point[rdc]'
    : 'value((vectordomain/point - projOffset) / projFactor, griddomain)';
 ```

@@ -2,9 +2,9 @@
 
 ## syntax
 
-- exec_ec(*command line*)
-- exec_ec(*command line*, *current folder path*)
-- exec_ec(*application name*, *command line*, *current folder path*)
+- EXEC_EC(*command line*)
+- EXEC_EC(*command line*, *current folder path*)
+- EXEC_EC(*application name*, *command line*, *current folder path*)
 
 ## definition
 
@@ -33,12 +33,12 @@ container folderinfo
   container impl
   {
      parameter<string> FileNameDirInfo := '%LocalDataProjDir%/dirinfo_' + date +'.str';
-     parameter<string> DirCmdOrg       := Expand(., 'Dir '+ XmlDir +'/*.xml > ' + FileNameDirInfo);
-     parameter<string> DirCmd          := Replace(DirCmdOrg, '/', '\\') + ' /B';
+     parameter<string> DirCmdOrg       := expand(., 'Dir '+ XmlDir +'/*.xml > ' + FileNameDirInfo);
+     parameter<string> DirCmd          := replace(DirCmdOrg, '/', '\\') + ' /B';
    }
 
    parameter<uint32> writeFileList     := 
-      exec_ec(Expand(., '%env:ComSpec%'), '/c ' + impl/DirCmd, Expand(., '%LocalDataProjDir%'));
+      EXEC_EC(expand(., '%env:ComSpec%'), '/c ' + impl/DirCmd, expand(., '%LocalDataProjDir%'));
    parameter<bool>   CanGenerate       := writeFileList== 0;
 }
 ```
@@ -46,21 +46,21 @@ container folderinfo
 ```
 container wait_for_exec_ec
 {
-    parameter<uint32> exitcode := exec_ec(
+    parameter<uint32> exitcode := EXEC_EC(
         "python",
         "C:/path/to/script.py --output C:/path/to/output.csv"
     );
     unit<uint32> output
-        StorageName   = = "C:/path/to/output" + String(exitcode - exitcode) + ".csv"
+        StorageName   = = "C:/path/to/output" + string(exitcode - exitcode) + ".csv"
         StorageType   = "gdal.vect"
         StorageReadOnly = "True"
     {
-        attribute<String> indicator_A;
+        attribute<string> indicator_A;
     }
 }
 ```
 
-The term `String(exitcode - exitcode)` always evaluates to the string `"0"`, so it does not change the resulting file name. Its only purpose is to make the [[StorageName]] **depend on** *exitcode*: because the storage name can only be determined after *exitcode* is known, the GeoDMS first runs the *exec_ec* process (the Python script) and only then opens *output* and reads it. This guarantees the script has finished before its output is read.
+The term `string(exitcode - exitcode)` always evaluates to the string `"0"`, so it does not change the resulting file name. Its only purpose is to make the [[StorageName]] **depend on** *exitcode*: because the storage name can only be determined after *exitcode* is known, the GeoDMS first runs the *exec_ec* process (the Python script) and only then opens *output* and reads it. This guarantees the script has finished before its output is read.
 
 ### what the child process writes to stdout and stderr
 
@@ -129,8 +129,8 @@ read **after** an *exec_ec* has run. This is how a revision-info file is picked 
 ```
 container SvnImpl
 {
-   parameter<String> RevisionInfoCmd := Replace(Expand(., 'SubWCRev %projDir% > %projDir%/SubWCRevData.str'), '/', '\\');
-   container Writer := exec_ec(Expand(., '%env:ComSpec%'), '/c ' + RevisionInfoCmd, Expand(., '%projdir%'));
+   parameter<string> RevisionInfoCmd := replace(expand(., 'SubWCRev %projDir% > %projDir%/SubWCRevData.str'), '/', '\\');
+   container Writer := EXEC_EC(expand(., '%env:ComSpec%'), '/c ' + RevisionInfoCmd, expand(., '%projdir%'));
 }
 ...
 parameter<string> RevisionInfo
@@ -156,7 +156,7 @@ container input : StorageName = "= Dir + '/input.parquet'", StorageType = "gdalw
 // step 2: the script; the write happens first because input is its explicit supplier
 container run
 {
-   parameter<uint32> exitcode := exec_ec("python"
+   parameter<uint32> exitcode := EXEC_EC("python"
       ,  '"%LocalDataProjDir%/Python/script.py" "' + Dir + '/input.parquet"'
       ,  Dir), ExplicitSuppliers = "../input";
 }
@@ -240,7 +240,7 @@ with a configuration along these lines:
 ```
 container run_model
 {
-   parameter<string> Dir := Expand(., '%LocalDataProjDir%/temp');
+   parameter<string> Dir := expand(., '%LocalDataProjDir%/temp');
 
    // step 1: written by the GeoDMS when /run_model/input is requested
    unit<uint32> input := src/objecten
@@ -253,7 +253,7 @@ container run_model
    }
 
    // step 2: run the script on it
-   parameter<uint32> exitcode := exec_ec("python"
+   parameter<uint32> exitcode := EXEC_EC("python"
       ,  '"%LocalDataProjDir%/Python/script.py" "' + Dir + '/input.parquet"'
       ,  Dir);
 

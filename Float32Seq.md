@@ -2,11 +2,11 @@
 
 ## syntax
 
-- float32Seq(*a*)
+- float32seq(*a*)
 
 ## definition
 
-float32Seq(*a*) results in a **sequence of 32 bits floating points** derived from string [[data item]] *a*.
+float32seq(*a*) results in a **sequence of 32 bits floating points** derived from string [[data item]] *a*.
 
 The syntax for string [[argument]] *a* needs to be: {10: 41 9999 42 10 600 1 7 116 0 110}.
 
@@ -27,7 +27,7 @@ The [[composition type|composition]] needs to be configured to poly. The [[Seque
 ## example
 ```
 parameter<string>  param                := '{10: 41 9999 42 10 600 1 7 116 0 110}';
-parameter<float32> param_float32 (poly) := float32Seq(source/param);
+parameter<float32> param_float32 (poly) := float32seq(source/param);
 ```
 
 | param_float32                            |

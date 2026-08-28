@@ -30,7 +30,7 @@
 ```
 parameter<uint32> firstNrInh    := first(City/NrInhabitants);  result = 550
 parameter<string> firstCityName := first(City/CityName);       result = 'Amsterdam'
-parameter<bool>   firstIsCap    := first(City/IsCapital);      result = True
+parameter<bool>   firstIsCap    := first(City/IsCapital);      result = true
 
 attribute<uint32> firstNrInhRegion    (Region) := first(City/NrInhabitants, City/Region_rel);
 attribute<string> firstCityNameRegion (Region) := first(City/CityName,      City/Region_rel);

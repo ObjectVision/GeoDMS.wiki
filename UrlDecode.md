@@ -5,7 +5,7 @@ The UrlDecode function decodes URL-encoded strings back to their original form.
 ## syntax
 
 ```
-UrlDecode(strings: E->String) -> E->String
+UrlDecode(strings: E->string) -> E->string
 ```
 
 ## definition
@@ -43,13 +43,13 @@ Decoded strings are typically shorter than input strings.
 
 ```
 unit<uint32> EncodedParams: nrofrows = 3;
-attribute<String> encoded (EncodedParams) := union_data(EncodedParams,
+attribute<string> encoded (EncodedParams) := union_data(EncodedParams,
     'hello%20world',
     'price%3D100%26tax%3D20',
     'name%3DM%C3%BCller'
 );
 
-attribute<String> decoded (EncodedParams) := UrlDecode(encoded);
+attribute<string> decoded (EncodedParams) := UrlDecode(encoded);
 // decoded = {'hello world', 'price=100&tax=20', 'name=Müller'}
 ```
 

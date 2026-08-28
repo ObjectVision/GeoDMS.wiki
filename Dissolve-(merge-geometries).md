@@ -9,7 +9,7 @@ In the GeoDMS this can also be done based on a [[relational attribute|relation]]
 ```
 container dissolve
 {
-   unit<float32> meter    := baseunit('meter', float32);
+   unit<float32> meter    := BaseUnit('meter', float32);
    unit<fpoint>  point_rd_base;
    unit<fpoint>  point_rd := 
       range(point_rd_base, point(300000[meter],0[meter]), point(625000[meter],280000[meter]));

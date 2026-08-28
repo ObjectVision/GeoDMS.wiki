@@ -2,11 +2,11 @@
 
 ## syntax
 
-- IsPositive(*a*)
+- isPositive(*a*)
 
 ## definition
 
-IsPositive(*a*) results in a boolean [[data item]] with values **True for positive and False for negative and zero values** of data item *a*.
+isPositive(*a*) results in a boolean [[data item]] with values **True for positive and False for negative and zero values** of data item *a*.
 
 ## applies to
 
@@ -15,7 +15,7 @@ IsPositive(*a*) results in a boolean [[data item]] with values **True for positi
 ## example
 
 ```
-attribute<bool> IsPositiveA (ADomain) := IsPositive(A);
+attribute<bool> IsPositiveA (ADomain) := isPositive(A);
 ```
 
 | A(float32) |**IsPositiveA** |

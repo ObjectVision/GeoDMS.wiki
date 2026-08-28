@@ -4,10 +4,20 @@ A Value Type indicates the kind of values that can be stored in parameters and a
 - A [[parameter]] stores one element value, for which the value type is determined by the [[values unit]] of the parameter.
 - An [[attribute]] is implemented as an array of elements of a specific value type. The value type of these elements is determined by the values unit of the attribute. The location of these elements is implicitly determined by their position in the array. The set of valid locations and the type of these location elements is determined by its [[domain unit]].
 
+## spelling
+
+The engine registers the names of the value types in lower case: `bool`, `uint8`, `uint32`,
+`int32`, `float32`, `float64`, `spoint`, `dpoint`, `string`, `void` and their siblings. Names are
+case insensitive, so `Float32` and `UInt32` still resolve to the same type, but a spelling that
+differs only in case from the registered one is reported in the event log as a
+[[case mix-up warning|Tree-item-name]]. **Since GeoDMS 20.19.0** the files the engine itself ships
+agree with that spelling, so such a warning now points at the configuration; the examples on this
+wiki are written the way the engine records the names.
+
 ## examples of the usage of the value type float32
 
 ```
-unit<float32>      meter             := baseunit('m', float32);
+unit<float32>      meter             := BaseUnit('m', float32);
 parameter<meter>   RealWagonLength   := 22[meter];
 parameter<float32> WagonScale        := float32(1.0 / 87.0);
 parameter<meter>   ScaledWagonLength := WagonScale * RealWagonLength;
@@ -34,6 +44,6 @@ parameter<meter>   ScaledWagonLength := WagonScale * RealWagonLength;
 <sup>[[wpoint]]</sup> | <sup>two uint16 coördinates (row, col)</sup> | <sup>8 bytes</sup> | <sup>(MinValue of uint16)^2</sup> | <sup>(MaxValue of uint16)^2</sup> | <sup>(MissingValue of uint16)^2</sup> | <sup>X</sup> |   |   | <sup>X</sup> |  
 <sup>[[ipoint]]</sup> | <sup>two int32 coördinates (row, col)</sup> | <sup>8 bytes</sup> | <sup>(MinValue of int32)^2</sup> | <sup>(MaxValue of int32)^2</sup> | <sup>(MissingValue of int32)^2</sup> | <sup>X</sup> |   |   | <sup>X</sup> |  
 <sup>[[upoint]]</sup> | <sup>two uint32 coördinates (row, col)</sup> | <sup>8 bytes</sup> | <sup>(MinValue of uint32)^2</sup> | <sup>(MaxValue of uint32)^2</sup> | <sup>(MissingValue of uint32)^2</sup> | <sup>X</sup> |   |   | <sup>X</sup> |  
-<sup>[[fpoint]]</sup> | <sup>two float32 coördinates (x, y)</sup> | <sup>8 bytes</sup> | <sup>(MinValue of Float32)^2</sup> | <sup>(MaxValue of Float32)^2</sup> | <sup>(MissingValue of Float32)^2</sup> |   |   |   | <sup>X</sup> |  
-<sup>[[dpoint]]</sup> | <sup>two float64 coördinates (x, y)</sup> | <sup>16 bytes</sup> | <sup>(MinValue of Float64)^2</sup> | <sup>(MaxValue of Float64)^2</sup> | <sup>(MissingValue of Float64)^2</sup> |   |   |   | <sup>X</sup> |  
-<sup>[[string]]</sup> | <sup>sequence of chars</sup> | <sup>2*sizeof(UInt32) + n*sizeof(uint8)</sup> |   | <sup>0x255 0x255 0x255 0x255</sup> | <sup>'null'</sup> |   |   |   |   |  
+<sup>[[fpoint]]</sup> | <sup>two float32 coördinates (x, y)</sup> | <sup>8 bytes</sup> | <sup>(MinValue of float32)^2</sup> | <sup>(MaxValue of float32)^2</sup> | <sup>(MissingValue of float32)^2</sup> |   |   |   | <sup>X</sup> |  
+<sup>[[dpoint]]</sup> | <sup>two float64 coördinates (x, y)</sup> | <sup>16 bytes</sup> | <sup>(MinValue of float64)^2</sup> | <sup>(MaxValue of float64)^2</sup> | <sup>(MissingValue of float64)^2</sup> |   |   |   | <sup>X</sup> |  
+<sup>[[string]]</sup> | <sup>sequence of chars</sup> | <sup>2*sizeof(uint32) + n*sizeof(uint8)</sup> |   | <sup>0x255 0x255 0x255 0x255</sup> | <sup>'null'</sup> |   |   |   |   |  

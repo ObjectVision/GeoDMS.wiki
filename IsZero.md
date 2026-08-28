@@ -2,11 +2,11 @@
 
 ## syntax
 
-- IsZero(*a*)
+- isZero(*a*)
 
 ## definition
 
-IsZero(*a*) results in a boolean [[data item]] with values **True for zero and False for all other values** of data item *a*.
+isZero(*a*) results in a boolean [[data item]] with values **True for zero and False for all other values** of data item *a*.
 
 ## applies to
 
@@ -15,7 +15,7 @@ IsZero(*a*) results in a boolean [[data item]] with values **True for zero and F
 ## example
 
 ```
-attribute<bool> IsZeroA (ADomain) := IsZero(A);
+attribute<bool> IsZeroA (ADomain) := isZero(A);
 ```
 
 | A(float32) | **IsZeroA** |

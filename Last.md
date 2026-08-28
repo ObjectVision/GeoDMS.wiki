@@ -30,7 +30,7 @@
 ```
 parameter<uint32> lastNrInh    := last(City/NrInhabitants);  result = 175
 parameter<string> lastCityName := last(City/CityName);       result = ‘Haarlem’
-parameter<bool>   lastIsCap    := last(City/IsCapital);      result = False
+parameter<bool>   lastIsCap    := last(City/IsCapital);      result = false
 
 attribute<uint32> lastNrInhRegion    (Region):= last(City/NrInhabitants, City/Region_rel);
 attribute<string> lastCityNameRegion (Region):= last(City/CityName,      City/Region_rel);

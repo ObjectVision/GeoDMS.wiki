@@ -18,7 +18,7 @@ An element is True when all of the following hold:
 3. the geometry is topologically valid: no self-intersecting ring, no hole outside its shell, no
    overlapping outer rings.
 
-Anything else gives False, so `has_correct_winding(g) == False` never *under*-selects the features
+Anything else gives False, so `has_correct_winding(g) == false` never *under*-selects the features
 that need attention.
 
 This is the test that `area(g) < 0` used to stand in for. The area test only catches a feature

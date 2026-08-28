@@ -58,8 +58,8 @@ Indirect expressions tend to make configurations harder to read and debug (see a
 2. Give each part of the condition its own named [[parameter]], so the evaluated rule and each individual test can be read and checked on their own:
 
 ```
-parameter<bool> python_output_filename_exists := ExistingFile('', python_output_filename) == Expand(., python_output_filename);
-parameter<bool> BAG_output_filename_exists    := ExistingFile('', BAG_output_filename)    == Expand(., BAG_output_filename);
+parameter<bool> python_output_filename_exists := ExistingFile('', python_output_filename) == expand(., python_output_filename);
+parameter<bool> BAG_output_filename_exists    := ExistingFile('', BAG_output_filename)    == expand(., BAG_output_filename);
 
 parameter<string> phase_input_expr :=
     switch(

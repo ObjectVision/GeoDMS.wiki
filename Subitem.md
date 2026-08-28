@@ -10,14 +10,14 @@ Sometimes a distinction is made between direct and indirect subitems. Direct sub
 
 Indirect subitems are subitems at lower levels.
 
-## Subitem() function
+## SubItem() function
 
 The subitem function can be used to refer to a [[tree item]], see the example:
 
 ### example
 
 ```
-attribute<uint32> att (ADomain) := subitem(unique/Regions,'Values');
+attribute<uint32> att (ADomain) := SubItem(unique/Regions,'Values');
 ```
 
 results in a reference to the values subitem of unique/Regions

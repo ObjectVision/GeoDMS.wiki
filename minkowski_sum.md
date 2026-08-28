@@ -29,7 +29,7 @@ depreciated — see the migration table on [[Boost polygon functions]].
 origin, so a kernel that sits off-centre displaces the result by that much. To grow a shape
 symmetrically, centre the kernel on (0, 0).
 
-The kernel's [[domain unit]] is either [[Void]] — one kernel for the whole attribute, the usual
+The kernel's [[domain unit]] is either [[void|Void]] — one kernel for the whole attribute, the usual
 case — or the same domain as the geometry, for a kernel per element.
 
 **The variant form**, `xx_minkowski_sum(geometry, size, variant)`, builds one of the six classic

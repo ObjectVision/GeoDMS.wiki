@@ -57,7 +57,7 @@ container source
 
 container Compacted
 {
-   unit<uint32> ADomain := select_with_org_rel(FreeLand = True), label = "allocation domain";
+   unit<uint32> ADomain := select_with_org_rel(FreeLand = true), label = "allocation domain";
 
    unit<uint32> SuitabilityMaps := Adomain
    {

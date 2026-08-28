@@ -38,14 +38,14 @@ Memory efficient as it only accesses the last element of each sequence without l
 
 ```
 unit<uint32> Roads: nrofrows = 100;
-attribute<FPoint> geometry (poly, Roads);  // road linestrings
+attribute<fpoint> geometry (poly, Roads);  // road linestrings
 
 // Get start and end points of each road
-attribute<FPoint> start_point (Roads) := first_point(geometry);
-attribute<FPoint> end_point (Roads) := last_point(geometry);
+attribute<fpoint> start_point (Roads) := first_point(geometry);
+attribute<fpoint> end_point (Roads) := last_point(geometry);
 
 // Road length from first to last point (simplified)
-attribute<Float64> straight_distance (Roads) := dist(start_point, end_point);
+attribute<float64> straight_distance (Roads) := dist(start_point, end_point);
 ```
 
 ## see also

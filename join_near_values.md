@@ -62,8 +62,8 @@ For large datasets, consider using smaller maxDist values or filtering points be
 unit<uint32> Shops: nrofrows = 100;
 unit<uint32> Customers: nrofrows = 10000;
 
-attribute<DPoint> shop_location (Shops);
-attribute<DPoint> customer_location (Customers);
+attribute<dpoint> shop_location (Shops);
+attribute<dpoint> customer_location (Customers);
 
 // Find all customer-shop pairs within 500 meters
 unit<uint32> NearbyPairs := join_near_values(
@@ -76,7 +76,7 @@ attribute<Customers> customer_rel (NearbyPairs) := NearbyPairs/first_rel;
 attribute<Shops>     shop_rel     (NearbyPairs) := NearbyPairs/second_rel;
 
 // Distance for each pair
-attribute<Float64> distance (NearbyPairs) := 
+attribute<float64> distance (NearbyPairs) := 
     dist(customer_location[customer_rel], shop_location[shop_rel]);
 ```
 

@@ -36,8 +36,8 @@ unit<uint32> blad
 {
 	attribute<string> naam            := 'm_' + ahn;
 	parameter<string> ExistingFileStr := 'ExistingFile(''File does not exist'', ''%AHN_Dir%/AHN4/DTM_tiled/@TN@.tif'')';
-	attribute<string> ExistingFile    := ='union_data(.,'+AsItemList(replace(ExistingFileStr, '@TN@', naam))+')';
-	attribute<bool>   HasFile         := ExistingFile == 'c:/projdir/resample_05mtr_to_50mtr_ahn/File does not exist' ? FALSE : TRUE;
+	attribute<string> ExistingFile    := ='union_data(.,'+asItemList(replace(ExistingFileStr, '@TN@', naam))+')';
+	attribute<bool>   HasFile         := ExistingFile == 'c:/projdir/resample_05mtr_to_50mtr_ahn/File does not exist' ? false : true;
 	
 	unit<uint32> subset := select_with_attr_by_cond(., HasFile);
 }

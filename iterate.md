@@ -13,7 +13,7 @@ iterate instantiates *template* once per entry of the string [[attribute]] *iter
 ```
 unit<uint32> iters: nrofrows = 3 { attribute<string> name := 'it' + string(id(.)); }
 parameter<string> init := 'uint32(0)';
-Template step
+template step
 {
     parameter<uint32> currValue;
     parameter<uint32> nextValue := currValue + uint32(1);

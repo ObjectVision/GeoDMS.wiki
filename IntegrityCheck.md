@@ -61,7 +61,7 @@ container ReadOpbrengsten_perOP  :=
 
 ```
 attribute<city> city_rel (neighborhood) := rlookup(city_code, regions/city/city_code)
-, IntegrityCheck = "isDefined(city_rel)";
+, IntegrityCheck = "IsDefined(city_rel)";
 ```
 
 The [[attribute]] uses the [[rlookup]] function to find the [[relation]] to the regions/city [[domain unit]].<BR> 

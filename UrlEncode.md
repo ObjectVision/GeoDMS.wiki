@@ -5,7 +5,7 @@ The UrlEncode function encodes strings for safe use in URLs by escaping special 
 ## syntax
 
 ```
-UrlEncode(strings: E->String) -> E->String
+UrlEncode(strings: E->string) -> E->string
 ```
 
 ## definition
@@ -40,18 +40,18 @@ Encoded strings are typically longer than input strings (each special character 
 
 ```
 unit<uint32> QueryParams: nrofrows = 3;
-attribute<String> values (QueryParams) := union_data(QueryParams,
+attribute<string> values (QueryParams) := union_data(QueryParams,
     'hello world',
     'price=100&tax=20',
     'name=Müller'
 );
 
-attribute<String> encoded (QueryParams) := UrlEncode(values);
+attribute<string> encoded (QueryParams) := UrlEncode(values);
 // encoded = {'hello+world', 'price%3D100%26tax%3D20', 'name%3DM%C3%BCller'}
 
 // Building URL query string
-parameter<String> base_url := 'https://api.example.com/search?q=';
-attribute<String> full_url (QueryParams) := base_url + encoded;
+parameter<string> base_url := 'https://api.example.com/search?q=';
+attribute<string> full_url (QueryParams) := base_url + encoded;
 ```
 
 ## see also

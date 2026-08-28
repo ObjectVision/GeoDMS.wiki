@@ -19,7 +19,7 @@ round(*a*) results in an **integer data item rounded off** from [[data item]] *a
 ## example
 
 ```
-attribute<int32> roundA (ADomain) := round(A);
+attribute<int32> roundA (ADomain) := Round(A);
 ```
 
 | A     |**roundA**|

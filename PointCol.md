@@ -4,11 +4,11 @@
 
 ## syntax
 
-- PointCol(*point data item*)
+- pointcol(*point data item*)
 
 ## definition
 
-PointCol(*point data item*) results in a [[data item]] with the **column numbers** of the *point data item* [[point]] data item.
+pointcol(*point data item*) results in a [[data item]] with the **column numbers** of the *point data item* [[point]] data item.
 
 _Be aware, the result is depending on the [[XY order]]._
 
@@ -19,7 +19,7 @@ data item *point data item* with a Point [[value type]]
 ## example
 
 ```
-attribute<float32> PointColXY (ADomain) := PointCol(pointXY);
+attribute<float32> PointColXY (ADomain) := pointcol(pointXY);
 ```
 
 | pointXY          | **PointColXY** |

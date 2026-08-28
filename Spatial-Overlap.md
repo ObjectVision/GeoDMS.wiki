@@ -57,7 +57,7 @@ container SpatialOverlap
 
    container vector
    {
-      unit<float32> m  := baseunit('m', float32);
+      unit<float32> m  := BaseUnit('m', float32);
       unit<float32> m2 := m * m;
       unit<ipoint>  point_rd_mm :=
          gridset(

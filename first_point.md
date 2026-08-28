@@ -38,14 +38,14 @@ Memory efficient as it only accesses the first element of each sequence without 
 
 ```
 unit<uint32> Roads: nrofrows = 100;
-attribute<FPoint> geometry (poly, Roads);  // road linestrings
+attribute<fpoint> geometry (poly, Roads);  // road linestrings
 
 // Get start and end points of each road
-attribute<FPoint> start_point (Roads) := first_point(geometry);
-attribute<FPoint> end_point (Roads) := last_point(geometry);
+attribute<fpoint> start_point (Roads) := first_point(geometry);
+attribute<fpoint> end_point (Roads) := last_point(geometry);
 
 // Check if roads form closed loops
-attribute<Bool> is_closed (Roads) := start_point = end_point;
+attribute<bool> is_closed (Roads) := start_point = end_point;
 ```
 
 ## see also

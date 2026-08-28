@@ -2,13 +2,13 @@
 
 ## syntax
 
-- AsItemList(*string_dataitem*)
-- AsItemList(*string_dataitem*, *relation*)
+- asItemList(*string_dataitem*)
+- asItemList(*string_dataitem*, *relation*)
 
 ## definition
 
-- AsItemList(*string_dataitem*) results in a string [[parameter]] with **all values** of *string_dataitem*, **comma delimited**.
-- AsItemList(*string_dataitem*, *relation*) results in a string [[attribute]] with all values of *string_dataitem*, comma delimited, grouped by the [[relation]] [[data item]]. The [[domain unit]] of the resulting attribute is the [[values unit]] of the *[[relation]]* [[argument]].
+- asItemList(*string_dataitem*) results in a string [[parameter]] with **all values** of *string_dataitem*, **comma delimited**.
+- asItemList(*string_dataitem*, *relation*) results in a string [[attribute]] with all values of *string_dataitem*, comma delimited, grouped by the [[relation]] [[data item]]. The [[domain unit]] of the resulting attribute is the [[values unit]] of the *[[relation]]* [[argument]].
 
 ## applies to
 
@@ -28,10 +28,10 @@ The domain units of the arguments *string_dataitem* and *relation* must match.
 ## example
 
 ```
-1. parameter<string> CityListParam := AsItemList(City/Name); 
+1. parameter<string> CityListParam := asItemList(City/Name); 
 result = 'Groningen,Delfzijl,Winschoten,Leeuwarden,Dokkum,Bolsward,Emmen,Assen,Hoogeveen'
 
-2. attribute<string> CityList (Region) := AsItemList(City/Name, City/Region_rel);
+2. attribute<string> CityList (Region) := asItemList(City/Name, City/Region_rel);
 ```
 
 | City/Name    | City/Region_rel |

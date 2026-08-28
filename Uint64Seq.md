@@ -2,11 +2,11 @@
 
 ## syntax
 
-- uint64Seq(*a*)
+- uint64seq(*a*)
 
 ## definition
 
-uint64Seq(*a*) results in a **sequence of 64 bits unsigned integers** derived from string [[data item]] *a*.
+uint64seq(*a*) results in a **sequence of 64 bits unsigned integers** derived from string [[data item]] *a*.
 
 The syntax for string [[argument]] *a* needs to be: {10: 41 9999 42 10 600 1 7 116 0 110}.
 
@@ -27,7 +27,7 @@ The [[composition type|composition]] needs to be configured to poly. The [[Seque
 ## example
 ```
 parameter<string> param               := '{10: 41 9999 42 10 600 1 7 116 0 110}';
-parameter<uint64> param_uint64 (poly) := uint64Seq(source/param);
+parameter<uint64> param_uint64 (poly) := uint64seq(source/param);
 ```
 
 | param_uint64                           |

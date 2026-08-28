@@ -5,8 +5,8 @@ The griddist_zonal function calculates grid-based distances with additional impe
 ## syntax
 
 ```
-griddist_zonal(impedanceGrid: raster->Float, pointset_raster_rel: pointset->raster, zoneGrid: raster->UInt16, zoneBarrier: Float)
-griddist_zonal(impedanceGrid: raster->Float, pointset_raster_rel: pointset->raster, zoneGrid: raster->UInt16, zoneBarrier: Float, startvalues: pointset->Float)
+griddist_zonal(impedanceGrid: raster->Float, pointset_raster_rel: pointset->raster, zoneGrid: raster->uint16, zoneBarrier: Float)
+griddist_zonal(impedanceGrid: raster->Float, pointset_raster_rel: pointset->raster, zoneGrid: raster->uint16, zoneBarrier: Float, startvalues: pointset->Float)
 ```
 
 Additional variants:
@@ -50,7 +50,7 @@ The zone boundary check adds minimal overhead as it only compares adjacent cell 
 ## example
 
 ```
-attribute<Float64> travel_time (GridDomain) := griddist_zonal(
+attribute<float64> travel_time (GridDomain) := griddist_zonal(
     travel_cost,
     destination/GridDomain_rel,
     municipality_grid,

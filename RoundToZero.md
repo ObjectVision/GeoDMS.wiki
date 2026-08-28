@@ -2,11 +2,11 @@
 
 ## syntax
 
-roundToZero(*a*)
+RoundToZero(*a*)
 
 ## definition
 
-roundToZero(*a*) results in an **integer data item rounded off towards zero** from [[data item]] *a*. Float32/64 data items are rounded off to the int32 [[value type]], f/dpoint data items to the ipoint value type.
+RoundToZero(*a*) results in an **integer data item rounded off towards zero** from [[data item]] *a*. Float32/64 data items are rounded off to the int32 [[value type]], f/dpoint data items to the ipoint value type.
 
 ## applies to
 
@@ -19,7 +19,7 @@ roundToZero(*a*) results in an **integer data item rounded off towards zero** fr
 ## example
 
 ```
-attribute<int32> roundToZeroA (ADomain) := roundToZero(A);
+attribute<int32> roundToZeroA (ADomain) := RoundToZero(A);
 ```
 
 | A     |**roundToZeroA**|

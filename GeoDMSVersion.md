@@ -1,4 +1,4 @@
-*[[Miscellaneous functions]] GeoDMSVersion*
+*[[Miscellaneous functions]] GeoDmsVersion*
 
 GeoDMS offers three functions to request the version number of the running GeoDMS executable. Since November 2022 GeoDMS uses [semantic versioning](https://semver.org/), following the format MajorVersion.MinorVersion.PatchNumber. The original GeoDmsVersion() function no longer works, see the deprecated section below.
 
@@ -21,13 +21,13 @@ GeoDMS offers three functions to request the version number of the running GeoDM
 ## example
 
 ```
-GeoDmsMajorVersionNumber(): UInt32
-GeoDmsMinorVersionNumber(): UInt32
-GeoDmsPatchNumber(): UInt32
+GeoDmsMajorVersionNumber(): uint32
+GeoDmsMinorVersionNumber(): uint32
+GeoDmsPatchNumber(): uint32
 ```
 
 ```
-parameter<string> GeoDMSVersion := string(GeoDmsMajorVersionNumber()) 
+parameter<string> versionString := string(GeoDmsMajorVersionNumber()) 
                                      +'.'+ 
                                    string(GeoDmsMinorVersionNumber()) 
                                      +'.'+ 

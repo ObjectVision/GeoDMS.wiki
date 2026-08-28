@@ -63,7 +63,7 @@ The `PhaseContainer(<n>): <message>` line reports that the phase has **completed
 **Up to GeoDMS 20.16.0** that was not reliable. The phase's completion step was driven by a consumer joining it, so a phase with no eager consumer reported only when the final collecting expression pulled it. With several independent phases gathered by one expression, for example
 
 ```
-parameter<string> Generate := ='add(' + AsList('PerTile/' + Tiles/name + '/Results/Generate', ',') + ')';
+parameter<string> Generate := ='add(' + asList('PerTile/' + Tiles/name + '/Results/Generate', ',') + ')';
 ```
 
 each tile's work ran in turn, but all the messages appeared together in a burst at the very end, long after the work they announced. The workaround was to give each phase an eager consumer -- letting tile *k+1* name tile *k*'s phase result in its [[ExplicitSuppliers]] -- at the price of coupling tiles that are otherwise independent, so that invalidating tile *k* invalidated every later tile. That workaround is no longer needed and can be removed.

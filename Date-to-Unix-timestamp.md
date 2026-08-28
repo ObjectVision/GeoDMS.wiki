@@ -10,7 +10,7 @@ It is common to transform a date to the number of days from January 1st, 1970.
 ```
 container StartDate2UnixTimeStamp  := Date2UnixTimeStamp_T(domain, string(StartDate)); //date needs to be in the format: YYYYMMDD.
 
-Template Date2UnixTimeStamp_T
+template Date2UnixTimeStamp_T
 {
    // begin case parameters
    unit<uint32>      domain;

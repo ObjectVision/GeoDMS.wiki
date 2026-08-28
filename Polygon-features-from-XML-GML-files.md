@@ -9,7 +9,7 @@ container pand
 {
 attribute<string> FileName(File):
    ['9999PND08012016-000001.xml','9999PND008012016-000003.xml'];
-attribute<String> XmlData (File)
+attribute<string> XmlData (File)
 :   StorageType = "strfiles"
 ,   StorageName = "%SourceDataDir%/BAG";
 
@@ -114,7 +114,7 @@ unit<uint32> impl := posList
    attribute<string>  str_sequence := 
       '{'+string(uint32(count) * uint32(srsDimension)) +':'+ values +'}'
    ,  IntegrityCheck = "srsDimension == '2' || srsDimension == '3'";
-   attribute<Float64> f64_sequence(poly) := Float64Seq(str_sequence);
+   attribute<float64> f64_sequence(poly) := float64seq(str_sequence);
 
    unit<uint32> posListunit := range(uint32, 0, #posList)
    {
@@ -190,7 +190,7 @@ container impl
 attribute<rdc_mm> result(poly,Exterior) := impl/count == 0 
    ? ExtGeometry 
    : impl/result;
-attribute<int32>  area  (Exterior)      := area(result, Int32);
+attribute<int32>  area  (Exterior)      := area(result, int32);
 }
 
 template union 
@@ -234,7 +234,7 @@ container impl
 attribute<rdc_mm> result (poly,parent) := impl/count <= 1 
    ? geometry[invert(parent_rel)] 
    : impl/nonTrivialChild/union;
-attribute<Int32>  area   (parent)      := area(result, Int32);
+attribute<int32>  area   (parent)      := area(result, int32);
 }
 
 template one2one_union 
@@ -249,7 +249,7 @@ attribute<parent> parent_rel(child);
 container impl 
 {
    parameter<bool> Check := 
-      (#child == #parent) && all(parent_rel == ID(child));
+      (#child == #parent) && all(parent_rel == id(child));
 }
 attribute<rdc_mm> result(poly,parent) := union_data(parent, geometry)
 , IntegrityCheck = "impl/Check";

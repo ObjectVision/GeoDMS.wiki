@@ -35,7 +35,7 @@ conversions within a coordinate system, for instance to integer coordinates or f
 
 See the following example (default order of Y, X in point functions, see [[XY order]]):
 ```
-unit<float32> m               := baseunit('m', float32), label = "meter";
+unit<float32> m               := BaseUnit('m', float32), label = "meter";
 unit<fpoint>  point_rd_base   : SpatialReference = "EPSG:28992";
 unit<fpoint>  point_rd        := range(point_rd_base, point(300000[m],0[m]), point(625000[m],280000[m]));
 unit<ipoint>  point_rd_ipoint := ipoint(point_rd);

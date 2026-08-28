@@ -30,7 +30,7 @@ Starting from GeoDMS 14.9.0, the point function and point literal syntax are mar
 | where | example |
 |---|---|
 | the [[range]] and [[cat_range]] [[property]] | `range = "[xy(0; 300000), xy(280000; 625000))"` |
-| the `Range` entry in an [[MMD]] `0Dictionary.dms` | `Range = "[xy(0; 0), xy(5; 4)) "` |
+| the `range` entry in an [[MMD]] `0Dictionary.dms` | `range = "[xy(0; 0), xy(5; 4)) "` |
 | `string(..)` of a point | `xy(280000; 625000)` |
 | `string(..)` of an [[arc]] or [[polygon]] | `{5: xy(10; 10) xy(20; 10) xy(20; 20) xy(10; 20) xy(10; 10)}` |
 | the Range row of the [[detail pages]] | `From xy(0; 300,000) to xy(280,000; 625,000)` |
@@ -63,7 +63,7 @@ The following two examples show how to configure a geographic [[Grid Domain]] ba
 **I** (default order of **Y, X**):
 
 ```
-unit<fpoint> rdc_meter: Range = "[{300000, 0}, {625000, 280000})";
+unit<fpoint> rdc_meter: range = "[{300000, 0}, {625000, 280000})";
 
 parameter<rdc_meter> TopLeftCoord := point(float32(625000), float32(10000), rdc_meter);
 
@@ -87,7 +87,7 @@ unit<spoint> rdc_100m
 **II** (order overruled to **X, Y**):
 
 ```
-unit<point> rdc_meter: Range = "[{0, 300000}, {280000, 625000})";
+unit<point> rdc_meter: range = "[{0, 300000}, {280000, 625000})";
 
 parameter<rdc_meter> TopLeftCoord := point(float32(10000), float32(625000), rdc_meter);
 
@@ -111,7 +111,7 @@ unit<spoint> rdc_100m
 **III** (advised from GeoDMS 14.9.0):
 
 ```
-unit<fpoint> rdc_meter := Range(fpoint, point_xy(0, 300000), point_xy(280000, 625000));
+unit<fpoint> rdc_meter := range(fpoint, point_xy(0, 300000), point_xy(280000, 625000));
 
 parameter<rdc_meter> TopLeftCoord := point_xy(float32(10000), float32(625000), rdc_meter);
 

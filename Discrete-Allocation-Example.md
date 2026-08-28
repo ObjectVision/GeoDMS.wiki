@@ -9,7 +9,7 @@ The example presents how to configure all [[arguments|argument]] and the functio
 ```
 container allocation
 {
-  unit<fpoint> TestCoords: Range = "[xy(0; 300000), xy(280000; 625000))";
+  unit<fpoint> TestCoords: range = "[xy(0; 300000), xy(280000; 625000))";
 
   unit<spoint> DomainGrid := range(
         gridset(TestCoords, point(  -500f, 500f, TestCoords), point(625000f, 10000f, TestCoords), spoint)
@@ -21,7 +21,7 @@ container allocation
   container source
   {
      unit<int32> EurM2:   range    = "[int32, 0, 20)";
-     unit<uint8> lu_type: NrOfRows = 3
+     unit<uint8> lu_type: nrofrows = 3
      {
         attribute<string>  Name:           ['Living', 'Working', 'Nature'];
         attribute<string>  PartioningName: ['Living', 'Working', 'Nature'];
@@ -68,11 +68,11 @@ container allocation
       }
       container regMaps
       {
-         unit<uint8> p1: NrOfRows = 1;
-         unit<uint8> p2: NrOfRows = 2;
+         unit<uint8> p1: nrofrows = 1;
+         unit<uint8> p2: nrofrows = 2;
 
          attribute<p1> p1Map (DomainGrid) := const(0, DomainGrid, p1);
-         attribute<p2> p2Map (DomainGrid) := pointRow(id(DomainGrid)) < 4s ? 0[p2] : 1[p2];
+         attribute<p2> p2Map (DomainGrid) := pointrow(id(DomainGrid)) < 4s ? 0[p2] : 1[p2];
       }
       container claim_sources
       {
@@ -113,20 +113,20 @@ container allocation
       }
       unit<uint16> AtomicRegions := overlay(lu_type/PartioningName, DomainGrid, regionSets);
 
-      attribute<Bool> InRegio (DomainGrid):
+      attribute<bool> InRegio (DomainGrid):
       [
-       True, True, True, True, False, True,
-       True, True, True, True, False, True,
-       True, True, True, True, True,  True,
-       True, True, True, True, True,  True,
-       True, True, True, True, False, True,
-       True, True, True, True, True,  True
+       true, true, true, true, false, true,
+       true, true, true, true, false, true,
+       true, true, true, true, true,  true,
+       true, true, true, true, true,  true,
+       true, true, true, true, false, true,
+       true, true, true, true, true,  true
       ];
-      attribute<Bool> FreeLand (DomainGrid) := InRegio;
+      attribute<bool> FreeLand (DomainGrid) := InRegio;
 
       container Compacted
       {
-         unit<uint32> ADomain := select_with_org_rel(FreeLand = True), label = "allocation domain";
+         unit<uint32> ADomain := select_with_org_rel(FreeLand = true), label = "allocation domain";
  
          attribute<ADomain> BaseGrid (DomainGrid) := invert(ADomain/org_rel);
  

@@ -42,7 +42,7 @@ template Simplify
       {
          attribute<geometries/rdc> point := 
            union_data(., LastIter/NextValue/point, first(LastIter/NextValue/point, LastIter/NextValue/SequenceNr));
-         attribute<uint32>         SequenceNr := union_data(., LastIter/NextValue/SequenceNr, ID(Iteratie_domain));
+         attribute<uint32>         SequenceNr := union_data(., LastIter/NextValue/SequenceNr, id(Iteratie_domain));
       }
       attribute<geometries/rdc> convex_hull (iter_domain, poly) := 
          points2sequence(domain_with_endpoints /point, domain_with_endpoints /SequenceNr);
@@ -65,8 +65,8 @@ template Simplify
 
            attribute<bool>            IsFirst  := id(.) == min_index[SequenceNr];
            attribute<bool>            IsLast   := id(.) == max_index[SequenceNr];
-           attribute<uint32>          prev_id  := IsFirst ? rjoin(SequenceNr, id(domain), max_index) : ID(.)-1;
-           attribute<uint32>          next_id  := Islast  ? rjoin(SequenceNr, id(domain), min_index) : ID(.)+1;
+           attribute<uint32>          prev_id  := IsFirst ? rjoin(SequenceNr, id(domain), max_index) : id(.)-1;
+           attribute<uint32>          next_id  := Islast  ? rjoin(SequenceNr, id(domain), min_index) : id(.)+1;
            attribute<geometries/rdc>  A        := point[prev_id];
            attribute<geometries/rdc>  B        := point;
            attribute<geometries/rdc>  C        := point[next_id];

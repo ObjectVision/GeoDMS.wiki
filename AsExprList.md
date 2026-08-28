@@ -2,13 +2,13 @@
 
 ## syntax
 
-- AsExprList(*string_dataitem*)
-- AsExprList(*string_dataitem*, *relation*)
+- asExprList(*string_dataitem*)
+- asExprList(*string_dataitem*, *relation*)
 
 ## definition
 
-- AsExprList(*string_dataitem*) results in a string [[parameter]] with **all values** of *string_dataitem*, **semicolon delimited** and **single quoted**.
-- AsExprList(*string_dataitem*, *relation*) results in a string [[attribute]] with all values of *string_dataitem*, semicolon delimited and single quoted, grouped by the *[[relation]]* [[argument]]. The [[domain unit]] of the resulting attribute is the [[values unit]] of the *relation*.
+- asExprList(*string_dataitem*) results in a string [[parameter]] with **all values** of *string_dataitem*, **semicolon delimited** and **single quoted**.
+- asExprList(*string_dataitem*, *relation*) results in a string [[attribute]] with all values of *string_dataitem*, semicolon delimited and single quoted, grouped by the *[[relation]]* [[argument]]. The [[domain unit]] of the resulting attribute is the [[values unit]] of the *relation*.
 
 ## applies to
 
@@ -21,10 +21,10 @@ The domain units of arguments *string_dataitem* and *relation* must match.
 
 ## example
 ```
-1. parameter<string> CityListParam := AsExprList(City/Name);
+1. parameter<string> CityListParam := asExprList(City/Name);
 result = 'Groningen';'Delfzijl';'Winschoten';'Leeuwarden';'Dokkum';'Bolsward';'Emmen';'Assen';'Hoogeveen'
 
-2. attribute<string> CityList (Region) := AsExprList(City/Name, City/Region_rel);
+2. attribute<string> CityList (Region) := asExprList(City/Name, City/Region_rel);
 ```
 
 | City/Name    | City/Region_rel |

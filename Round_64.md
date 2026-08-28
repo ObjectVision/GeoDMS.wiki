@@ -2,11 +2,11 @@
 
 ## syntax
 
-round_64(*a*)
+Round_64(*a*)
 
 ## definition
 
-round_64(*a*) results in an **integer data item rounded off** from [[data item]] *a*. Float32/64 data items are rounded off to the int64 [[value type]].
+Round_64(*a*) results in an **integer data item rounded off** from [[data item]] *a*. Float32/64 data items are rounded off to the int64 [[value type]].
 
 ## applies to
 
@@ -19,7 +19,7 @@ round_64(*a*) results in an **integer data item rounded off** from [[data item]]
 ## example
 
 ```
-attribute<int64> round_64A (ADomain) := round_64(A);
+attribute<int64> round_64A (ADomain) := Round_64(A);
 ```
 
 | A     |**round_64A**|

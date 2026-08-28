@@ -38,7 +38,7 @@ unit<uint32> PropValueSource := Region
    parameter<uint32> sumNrInhabitants : [2,5,3,2,0];
 
    unit<uint32>      domainA: nrofrows = 9;
-   unit<float64>     valuesB := baseunit('b', float64);
+   unit<float64>     valuesB := BaseUnit('b', float64);
 
    container sublevel
    {
@@ -79,7 +79,7 @@ unit<uint32> name_and_expr := Inherited_PropValues(PropValueSource, property/nam
 |                       |
 |                       |
 |                       |
-| baseunit('b',float64) |
+| BaseUnit('b',float64) |
 |                       |
 |                       |
 |                       |
@@ -94,7 +94,7 @@ unit<uint32> name_and_expr := Inherited_PropValues(PropValueSource, property/nam
 | label            |                       |
 | sumNrInhabitants |                       |
 | domainA          |                       |
-| valuesB          | baseunit('b',float64) |
+| valuesB          | BaseUnit('b',float64) |
 | sublevel         |                       |
 | RegionNr         |                       |
 | MetaScriptName   |                       |

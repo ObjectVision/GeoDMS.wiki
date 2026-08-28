@@ -2,11 +2,11 @@
 
 ## syntax
 
-roundUp(*a*)
+RoundUp(*a*)
 
 ## definition
 
-roundUp(*a*) results in an **integer data item rounded off upwards** from [[data item]] *a*. Float32/64 data items are rounded off to the int32 [[value type]], f/dpoint data items to the ipoint value type.
+RoundUp(*a*) results in an **integer data item rounded off upwards** from [[data item]] *a*. Float32/64 data items are rounded off to the int32 [[value type]], f/dpoint data items to the ipoint value type.
 
 ## applies to
 
@@ -19,7 +19,7 @@ roundUp(*a*) results in an **integer data item rounded off upwards** from [[data
 ## example
 
 ```
-attribute<int32> roundUpA (ADomain) := roundUp(A);
+attribute<int32> roundUpA (ADomain) := RoundUp(A);
 ```
 
 | A     |**roundUpA**|

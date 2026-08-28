@@ -2,11 +2,11 @@
 
 ## syntax
 
-- lowerbound(*unit*)
+- LowerBound(*unit*)
 
 ## definition
 
-lowerbound(*unit*) results in **the minimum allowed value** for the *unit* [[argument]].
+LowerBound(*unit*) results in **the minimum allowed value** for the *unit* [[argument]].
 
 If a range is configured for a *[[unit]]*, the lowerbound function results in the minimum value of this range.
 
@@ -20,7 +20,7 @@ If not, the lowerbound results in the default minimum value for the [[value type
 
 ```
 unit<float32> unit_defined            := range(float32, 2.0, 7.5);
-parameter<float32> lowerbound_unit_defined := lowerbound(unit_defined);
+parameter<float32> lowerbound_unit_defined := LowerBound(unit_defined);
 ```
 
 *result lowerbound_unit_defined = 2.0*

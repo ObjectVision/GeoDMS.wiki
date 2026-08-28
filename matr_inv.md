@@ -40,15 +40,15 @@ If the matrix is singular (not invertible), the result values will be undefined 
 
 ```
 // Define a 3x3 matrix domain
-unit<SPoint> Matrix3x3 := range(SPoint, point_xy(0s, 0s), point_xy(3s, 3s));
+unit<spoint> Matrix3x3 := range(spoint, point_xy(0s, 0s), point_xy(3s, 3s));
 
-attribute<Float64> A (Matrix3x3) := union_data(Matrix3x3, 
+attribute<float64> A (Matrix3x3) := union_data(Matrix3x3, 
     1.0, 2.0, 3.0,
     0.0, 1.0, 4.0,
     5.0, 6.0, 0.0
 );
 
-attribute<Float64> A_inv (Matrix3x3) := matr_inv(A);
+attribute<float64> A_inv (Matrix3x3) := matr_inv(A);
 
 // Verify: matr_mul(A, A_inv, Matrix3x3) should approximate identity matrix
 ```

@@ -24,11 +24,11 @@ container TableComposer
 
   parameter<string> newline := '\n';
   parameter<string> header  := FieldList;
-  attribute<string> body (context) := = AsList(
+  attribute<string> body (context) := = asList(
         'string(context/' + field/name + ')', ' + '+quote(fieldseparator)+' + '
      );
  
-  parameter<string> result := header + newline + AsList(body, newline)
+  parameter<string> result := header + newline + asList(body, newline)
   ,  StorageName = "= filename"
   ,  StorageType = "str";
 }
@@ -56,17 +56,17 @@ container TableComposer
                := IsDefined(SepPos) ? substr(FieldDescr, SepPos+1, strlen(FieldDescr)) : FieldDescr;
             attribute<string> metric      :=  
                ='union_data(.,'+
-                    AsList('+PropValue(ValuesUnit(table/'+impl/Field/NameInTable+'),'+quote('metric') + ')', ',') +
+                    asList('+PropValue(ValuesUnit(table/'+impl/Field/NameInTable+'),'+quote('metric') + ')', ',') +
                 ')';
            }
         }
         parameter<string> header 
-           := AsList(Quote(impl/Field/name +(impl/field/metric == '' ? '' : ' [' + impl/Field/metric +']')), ';');
+           := asList(quote(impl/Field/name +(impl/field/metric == '' ? '' : ' [' + impl/Field/metric +']')), ';');
 
         parameter<string> body_expr    
-           := AsList('AsExprList(table/' + impl/field/NameInTable + ', id(table))',' + '';'' + ');
+           := asList('AsExprList(table/' + impl/field/NameInTable + ', id(table))',' + '';'' + ');
         attribute<string> body (table) := = body_expr;
-        parameter<string> result := header + '\n' + AsList(body+'\n', '')
+        parameter<string> result := header + '\n' + asList(body+'\n', '')
         , StorageName  = "=filename"
         , StorageType  = "str";
  }
@@ -93,7 +93,7 @@ With the [[AsList]] function, the concatenated values are combined to one string
 Other [[properties|property]] can also be exported to the delimited ASCII file. The example shows how to add an extra line between the header and the body with the [[metric]] of the attributes to be exported.
 
 ```
-parameter<string> metric := = AsList(
+parameter<string> metric := = asList(
        quote('[')+'+PropValue(
          ValuesUnit(context/' + field/name +')
          ,' + quote('metric') + '
@@ -107,7 +107,7 @@ This parameter results in the metric of each exported attribute between square b
 To add this parameter to the resulting file, replace the configuration of the resulting parameter result by:
 
 ```
-parameter<string> result := header + newline + metric + newline + AsList(body, newline)
+parameter<string> result := header + newline + metric + newline + asList(body, newline)
 ,  StorageName = "=FileName"
 ,  StorageType = "str";
 ```

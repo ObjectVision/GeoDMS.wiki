@@ -13,6 +13,6 @@ _Until 8.7.0 the format property was used instead of SpatialReference._
 The following example shows how to configure the Dutch coordinate system ([Rijksdriehoekmeting](https://nl.wikipedia.org/wiki/Rijksdriehoekscoördinaten)):
 
 ```
-unit<float32> m := baseunit('m', float32);
+unit<float32> m := BaseUnit('m', float32);
 unit<fpoint> point_rd_base: SpatialReference = "EPSG:28992"; 
 ```

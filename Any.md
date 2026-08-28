@@ -27,9 +27,9 @@ The domain of [[arguments|argument]] *a* and *relation* must match.
 ## example
 
 ```
-parameter<bool> anyA := any(A); result = True
-parameter<bool> anyB := any(B); result = True
-parameter<bool> anyC := any(C); result = False
+parameter<bool> anyA := any(A); result = true
+parameter<bool> anyB := any(B); result = true
+parameter<bool> anyC := any(C); result = false
 ```
 
 | **A**    | **B**     | **C**     |

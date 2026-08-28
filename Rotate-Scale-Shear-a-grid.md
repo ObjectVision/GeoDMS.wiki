@@ -48,7 +48,7 @@ unit<spoint> conversion_matrix := range(spoint, point(0s,0s), point(2s,2s))
 unit<upoint> grid_coords := range(upoint, point(0,0), point(2, #rotated_grid_domain))
 {
    attribute<float32> rotated_grid := 
-      union_data(., PointCol(id(rotated_grid_domain))[float32], PointRow(id(rotated_grid_domain))[float32]);
+      union_data(., pointcol(id(rotated_grid_domain))[float32], pointrow(id(rotated_grid_domain))[float32]);
    attribute<float32> rd           := matr_mul(conversion_matrix/Result, rotated_grid, .);
 }
 

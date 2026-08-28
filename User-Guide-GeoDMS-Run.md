@@ -141,7 +141,7 @@ Quotes are needed around file names, because those may contain spaces. Item name
 ```
 
 The `@statistics` output reports `Minimum`, `Maximum`, `#Nulls` and (for boolean attributes) the count
-of `False` vs `True` — much faster than re-writing a whole GeoPackage or `.fss` just to inspect one column.
+of `false` vs `true` — much faster than re-writing a whole GeoPackage or `.fss` just to inspect one column.
 
 **7 — Check the exit code**
 

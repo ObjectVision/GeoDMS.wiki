@@ -5,7 +5,7 @@ The Mandelbrot function generates the Mandelbrot set fractal as a raster image.
 ## syntax
 
 ```
-Mandelbrot(gridDomain: SPoint unit, countRange: UInt32 unit, origin: {Void}->DPoint, increment: {Void}->DPoint) -> gridDomain->UInt32
+Mandelbrot(gridDomain: spoint unit, countRange: uint32 unit, origin: {void}->dpoint, increment: {void}->dpoint) -> gridDomain->uint32
 ```
 
 ## definition
@@ -48,13 +48,13 @@ In practice, many cells escape quickly, so average performance is much better. T
 
 ```
 // Create a 800x600 grid centered on the Mandelbrot set
-unit<SPoint> MandelbrotGrid := range(SPoint, point_xy(0s, 0s), point_xy(800s, 600s));
-unit<UInt32> IterationRange := range(UInt32, 0, 256);  // max 256 iterations
+unit<spoint> MandelbrotGrid := range(spoint, point_xy(0s, 0s), point_xy(800s, 600s));
+unit<uint32> IterationRange := range(uint32, 0, 256);  // max 256 iterations
 
-parameter<DPoint> origin    := point_xy(-2.5, -1.2);   // complex plane origin
-parameter<DPoint> increment := point_xy(0.004, 0.004); // 0.004 per pixel
+parameter<dpoint> origin    := point_xy(-2.5, -1.2);   // complex plane origin
+parameter<dpoint> increment := point_xy(0.004, 0.004); // 0.004 per pixel
 
-attribute<UInt32> fractal (MandelbrotGrid) := Mandelbrot(
+attribute<uint32> fractal (MandelbrotGrid) := Mandelbrot(
     MandelbrotGrid,
     IterationRange,
     origin,

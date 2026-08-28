@@ -48,9 +48,9 @@ O(n) where n = total number of cells in target grid. For each cell, determines s
 ```
 attribute<uint16> indexmap (DomainM) :=
   switch(
-     case(pointRow(id(DomainM)) <  2s && pointCol(id(DomainM)) <  2s, 0)
-    ,case(pointRow(id(DomainM)) >= 2s && pointCol(id(DomainM)) <  2s, 1)
-    ,case(pointRow(id(DomainM)) >= 2s && pointCol(id(DomainM)) >= 2s, 2)
+     case(pointrow(id(DomainM)) <  2s && pointcol(id(DomainM)) <  2s, 0)
+    ,case(pointrow(id(DomainM)) >= 2s && pointcol(id(DomainM)) <  2s, 1)
+    ,case(pointrow(id(DomainM)) >= 2s && pointcol(id(DomainM)) >= 2s, 2)
     ,3
   );
 

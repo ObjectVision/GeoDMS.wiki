@@ -11,5 +11,5 @@ I'll try to collect them on this page with possibly some indication of preferred
 -   land use class aka [Land Use Type](https://github.com/ObjectVision/LandUseModelling/wiki/Land-Use-Types)
 -   landuse aka land-use aka [Land Use](https://github.com/ObjectVision/LandUseModelling/wiki/Land-Use)
 -   Land Use Scanner aka Ruimtescanner (in Dutch)
--   [[Float32]] aka float
--   [[Float64]] aka double
+-   [[float32|Float32]] aka float
+-   [[float64|Float64]] aka double

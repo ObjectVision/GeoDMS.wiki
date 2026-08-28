@@ -2,11 +2,11 @@
 
 ## syntax
 
-- uint16Seq(*a*)
+- uint16seq(*a*)
 
 ## definition
 
-uint16Seq(*a*) results in a **sequence of 16 bits unsigned integers** derived from string [[data item]] *a*.
+uint16seq(*a*) results in a **sequence of 16 bits unsigned integers** derived from string [[data item]] *a*.
 
 The syntax for string [[argument]] *a* needs to be: {10: 41 9999 42 10 600 1 7 116 0 110}.
 
@@ -27,7 +27,7 @@ The [[composition type|composition]] needs to be configured to poly. The [[Seque
 ## example
 ```
 parameter<string> param               := '{10: 41 9999 42 10 600 1 7 116 0 110}';
-parameter<uint16> param_uint16 (poly) := uint16Seq(source/param);
+parameter<uint16> param_uint16 (poly) := uint16seq(source/param);
 ```
 
 | param_uint16                           |

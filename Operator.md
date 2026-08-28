@@ -18,7 +18,7 @@ Use brackets to overrule the precedence rules.
 |- (unary) | minus | 0 | right to left | -a means -a | [[sub]]|
 |# | nrofrows | 0 | - | #u means number of rows of unit u | [[nrofrows]]|
 |^ | power | 1 | left to right | a ^ b means a to the b-th power | [[pow]]|
-|! | subitem | 1 | left to right | a!b means subitem(a, b) | [[subitem]]|
+|! | subitem | 1 | left to right | a!b means SubItem(a, b) | [[subitem]]|
 |. | parent item | 1 | left to right | id(.) means id(parent item) |  |
 |[..] or -> | array access | 1 | left to right | a[b] means lookup(b, a) if b is a data item | [[lookup]]|
 |[..] | value | 1 | left to right | a[b] means value(a,b) if b is a unit | [[value]]|

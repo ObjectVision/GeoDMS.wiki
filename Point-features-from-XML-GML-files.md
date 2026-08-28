@@ -5,7 +5,7 @@ container vbo
 {
    attribute<string> FileName(File):
       ['9999VBO08012016-000001.xml','9999VBO008012016-000003.xml'];
-   attribute<String> XmlData (File)
+   attribute<string> XmlData (File)
    :   StorageType = "strfiles"
    ,   StorageName = "%SourceDataDir%/BAG";
 
@@ -24,7 +24,7 @@ container vbo
       {
          attribute<uint32> ReadPos (vbo);
       }
-      attribute<rdc_mm> geometry_mm := point(round(y * 1000.0), round(x * 1000.0), rdc_mm);
+      attribute<rdc_mm> geometry_mm := point(Round(y * 1000.0), Round(x * 1000.0), rdc_mm);
 
       template scheme
       {

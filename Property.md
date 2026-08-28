@@ -154,7 +154,7 @@ unit<dpoint> LatLong_Base: Format = "EPSG:4326", DialogData = "wms_layer_llh"
 ```
 
 ```
-unit<float32>       s               := baseunit('s', float32)   , label = "second", cdf = "seconden/ClassBreaks";
+unit<float32>       s               := BaseUnit('s', float32)   , label = "second", cdf = "seconden/ClassBreaks";
 
 unit<uint8> seconden : nrofrows = 3
 {

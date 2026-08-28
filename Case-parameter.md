@@ -6,7 +6,7 @@ template.
 Case parameters in the GeoDMS can be any [[tree item]] (not only [[parameters|parameter]]). They are not explicitly marked in the GeoDMS syntax. Therefore it is a good habit to mark the begin and the end of the case parameters with comments, as in this example.
 
 ```
-Template CombineDistWithANDcond
+template CombineDistWithANDcond
 {
   // begin case parameters
   attribute<meter> dist1 (bag/vbo);

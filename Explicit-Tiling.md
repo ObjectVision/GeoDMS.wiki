@@ -6,10 +6,10 @@ For some time/memory intensive operations, such as the determination of a dwelli
 
 ```
 unit<uint32> TileDomain := 
- ='union_unit('+AsItemList('CreateTiles/LoopPolygons/'+string(CreateTiles/TileSet/name)+'/shape')+')'
+ ='union_unit('+asItemList('CreateTiles/LoopPolygons/'+string(CreateTiles/TileSet/name)+'/shape')+')'
 {  
     attribute<rdc> geometry (poly) := 
-     ='union_data(.,'+AsItemList(
+     ='union_data(.,'+asItemList(
          'CreateTiles/LoopPolygons/'+string(CreateTiles/TileSet/name)+'/shape/geometry')+
       ')';
 }

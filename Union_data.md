@@ -54,7 +54,7 @@ Swapping the factors is what that advice means here: `combine(bool, link)` split
 
 [[combine_unit_uint8_16_32_64]] is the better choice in this idiom anyway, since the *first_rel* and *second_rel* [[subitems|subitem]] that [[combine]] adds are not used here.
 
-**What is not checked.** A single data item is a plain relabel and is never judged. Neither are a *domainunit* whose calculation rule is neither of the two forms above, a union_unit whose number of arguments differs from the number of data items, a combine of three or more factors, and any data item whose domain unit is not (yet) known. A [[parameter]] fits any part, so filling a domain unit with parameters — the `= 'union_data(' + AsItemList(..) + ')'` idiom — never warns.
+**What is not checked.** A single data item is a plain relabel and is never judged. Neither are a *domainunit* whose calculation rule is neither of the two forms above, a union_unit whose number of arguments differs from the number of data items, a combine of three or more factors, and any data item whose domain unit is not (yet) known. A [[parameter]] fits any part, so filling a domain unit with parameters — the `= 'union_data(' + asItemList(..) + ')'` idiom — never warns.
 
 ## applies to
 

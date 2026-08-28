@@ -43,7 +43,7 @@ O(n log n) where n = number of elements in the domain of *a*. Sorts values to id
 ## example
 
 ```
-unit<UInt32> Region := unique(City/RegionCode)
+unit<uint32> Region := unique(City/RegionCode)
 {
    attribute<string> name := rjoin(Values, City/RegionCode, City/RegionName);
 }

@@ -5,7 +5,7 @@ The HtmlEncode function encodes strings for safe use in HTML content by escaping
 ## syntax
 
 ```
-HtmlEncode(strings: E->String) -> E->String
+HtmlEncode(strings: E->string) -> E->string
 ```
 
 ## definition
@@ -43,17 +43,17 @@ Encoded strings are typically slightly longer than input strings.
 
 ```
 unit<uint32> UserContent: nrofrows = 3;
-attribute<String> raw_text (UserContent) := union_data(UserContent,
+attribute<string> raw_text (UserContent) := union_data(UserContent,
     'Hello <world>',
     'A & B',
     'Quote: "test"'
 );
 
-attribute<String> safe_html (UserContent) := HtmlEncode(raw_text);
+attribute<string> safe_html (UserContent) := HtmlEncode(raw_text);
 // safe_html = {'Hello &lt;world&gt;', 'A &amp; B', 'Quote: &quot;test&quot;'}
 
 // Safe to include in HTML output
-parameter<String> html_template := '<div class="content">' + safe_html[0] + '</div>';
+parameter<string> html_template := '<div class="content">' + safe_html[0] + '</div>';
 ```
 
 ## use cases

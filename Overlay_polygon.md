@@ -24,7 +24,7 @@ It is similar to:
 unit<uint32> CartesianProduct := combine(DomainUnit(first_polygon_data_item), DomainUnit(second_polygon_data_item))
 {
     attribute<ValuesUnit(first_polygon_data_item)> Geometry(poly) := first_polygon_data_item[first_rel] * second_polygon_data_item[second_rel];
-    attribute<bool>   IsIntersecting := area(Geometry, Float64) > 0.0;
+    attribute<bool>   IsIntersecting := area(Geometry, float64) > 0.0;
 }
 unit<uint32> result := select(CartesianProduct/IsIntersecting)
 {

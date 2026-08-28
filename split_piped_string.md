@@ -5,8 +5,8 @@ The split_piped_string function splits strings by the pipe character (|) into se
 ## syntax
 
 ```
-split_piped_string(strings: E->String) -> unit F with:
-    - attribute<String> (F): the split parts
+split_piped_string(strings: E->string) -> unit F with:
+    - attribute<string> (F): the split parts
     - attribute<E> org_rel (F): relation back to original strings
 ```
 
@@ -48,7 +48,7 @@ Memory usage scales with the total number of split parts produced.
 
 ```
 unit<uint32> Records: nrofrows = 3;
-attribute<String> categories (Records) := union_data(Records,
+attribute<string> categories (Records) := union_data(Records,
     'red|green|blue',
     'apple|orange',
     'single'

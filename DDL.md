@@ -30,7 +30,7 @@ Defining such a unit in the GeoDMS is usually combined with reading/configuring 
 multiple storage formats (see [[StorageManagers|StorageManager]]), but for small amounts of data also from the configuration. The following example presents the configuration of the Building entity in the GeoDMS with its [[attributes|attribute]] and data:
 
 ```
-unit<uint32> Building: NrOfRows = 4
+unit<uint32> Building: nrofrows = 4
 {
     attribute<string>     Id:               ['bui001','bui002','bui003','bui004'];
     attribute<units/year> ConstructionYear: [2010,2012,2015,2016];
@@ -51,7 +51,7 @@ In the GeoDMS [primary keys](https://en.wikipedia.org/wiki/Relational_database#P
 The presented configuration structure with primary data configured between square brackets is not so user-friendly for editing tables, as the data is not presented in a tabular structure to the editor. A more editor friendly configuration of the same data is presented in the following example:
 
 ```
-unit<uint32> Building: NrOfRows = 4
+unit<uint32> Building: nrofrows = 4
 {
     attribute<string>      id               := data/element/values[value(id(.) * data/nrAttr, data/element)];
     attribute<units/year>  ConstructionYear := 
@@ -61,7 +61,7 @@ unit<uint32> Building: NrOfRows = 4
     container data
     {
         parameter<uint32> nrAttr := 3;
-        unit<uint32> element := Range(uint32, 0, nrAttr * #Building)
+        unit<uint32> element := range(uint32, 0, nrAttr * #Building)
         {
            attribute<string> values: [
               //    id  , ConstructionYear, Footprint                 

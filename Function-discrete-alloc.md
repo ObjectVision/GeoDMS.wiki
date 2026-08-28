@@ -32,7 +32,7 @@ The result of the discrete_alloc function is a container with:
 -   parameter<Bool> statusFlag: a boolean value indicating if the allocation was feasible
 -   parameter<String> status: a text value that explains the value of `statusFlag`
 -   container shadow_prices: a container with for each LandUseType an `attribute<Price> %Lut.Name%(%Lut.ClaimRegions%)` with the resulting shadow price per claim region.
--   container total_allocated: a container with for each LandUseType an `attribute<UInt32> %Lut.Name%(%Lut.ClaimRegions%)`.
+-   container total_allocated: a container with for each LandUseType an `attribute<uint32> %Lut.Name%(%Lut.ClaimRegions%)`.
 -   attribute<Price> bid_price (domain): an attribute that indicates the augmented suitability of the highest bidder per each land unit, i.e. $S_{ij} + \lambda_j$ for the land use type $j$ that the land unit $i$ was allocated to; null for unallocated land units.
 
 If the [[FeasibilityTest]] fails, no allocation is attempted: landuse, bid_price, shadow_prices and total_allocated are all filled with null values and only status and statusFlag are informative. If the allocation itself completes with violated claims (statusFlag false), landuse and bid_price still contain the best allocation found, but shadow_prices and total_allocated are filled with null values.
@@ -98,7 +98,7 @@ container Disc_alloc :=
 - `Value 65535 (a.k.a. null-value) out of range of valid Atomic Regions`
   - cause: the AtomicRegionMap contains values that are no element of the AtomicRegions unit; most often these are null values (255 for uint8, 65535 for uint16) for land units that are not covered by any region. There might be gaps between regions, which will become null with poly2grid.
   - solution: check for null values in the AtomicRegionMap.
-- `Claim attribute should contain UInt32 values`
+- `Claim attribute should contain uint32 values`
   - solution: configure all MinClaims and MaxClaims attributes with value type uint32.
 - `Land Unit set had N elements, but total nr of elements in tiles is M. Use a land unit set with a completely covering tiling`
   - solution: the [[tiling|Tiled-Domain]] of the LandUnitDomain must cover the domain completely.

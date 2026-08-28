@@ -11,10 +11,10 @@ The following examples show the configuration of Classification Schemes for Nume
 
 *example 1.1: Numerical data, explicitly defined colors*
 ```
-unit<float32> meter := baseunit('m', float32)
+unit<float32> meter := BaseUnit('m', float32)
 ,   cdf = "Classifications/m_4K/ClassBreaks";
 
-unit<uint8> m_4K: NrofRows = 4
+unit<uint8> m_4K: nrofrows = 4
 {
   attribute<meter> ClassBreaks: DialogType = "Classification",
       [0, 200, 400, 800];

@@ -5,7 +5,7 @@ The script presents an example to cut out a [[polygon]] from another polygon.
 ## example
 
 ```
-unit<uint32> Square : NrofRows = 1
+unit<uint32> Square : nrofrows = 1
 {
    // create a square 
    attribute<meter> left   := const(      0,.,meter);

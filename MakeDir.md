@@ -1,12 +1,12 @@
-*[[File, Folder and Read functions]] MakeDir(ectory)*
+*[[File, Folder and Read functions]] makeDir(ectory)*
 
 ## syntax
 
-- MakeDir(*target_foldername*)
+- makeDir(*target_foldername*)
 
 ## definition
 
-MakeDir(*target_foldername*) **creates a new folder** *target_foldername*, if it does not yet exist.
+makeDir(*target_foldername*) **creates a new folder** *target_foldername*, if it does not yet exist.
 
 ## description
 
@@ -19,7 +19,7 @@ In the GeoDMS use forward slashes (/) in path names instead of backward slashes.
 ## example
 
 ```
-parameter<string> MakeDir := MakeDir('c:/tmp');
+parameter<string> newFolder := makeDir('c:/tmp');
 ```
 
 *result: updating this parameter creates a new folder: c:\tmp.*

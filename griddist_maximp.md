@@ -42,7 +42,7 @@ The maxImp parameter significantly improves performance by limiting the search s
 ## example
 
 ```
-attribute<Float64> travel_time (GridDomain) := griddist_maximp(
+attribute<float64> travel_time (GridDomain) := griddist_maximp(
     travel_cost,
     destination/GridDomain_rel,
     3600.0  // max 1 hour in seconds

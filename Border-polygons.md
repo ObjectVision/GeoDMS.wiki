@@ -31,7 +31,7 @@ container polygon_border
 {
 	container units
 	{
-		unit<float32> m := baseunit('m', float32), label = "meter";
+		unit<float32> m := BaseUnit('m', float32), label = "meter";
 	}
 
 	container Geography: Using = "units"
@@ -122,7 +122,7 @@ container polygon_border
 	{
 		unit<uint32> points_gemeente := sequence2points(cbs_gemeente_2022/geometry_ipoint)
 		{
-			attribute<bool> isBorderPoint := isDefined(rlookup(point, points_nl/point));
+			attribute<bool> isBorderPoint := IsDefined(rlookup(point, points_nl/point));
 		}
 
 		unit<uint32> points_nl := sequence2points(nl_ipoint);

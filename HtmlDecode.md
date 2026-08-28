@@ -5,7 +5,7 @@ The HtmlDecode function decodes HTML-encoded strings back to their original form
 ## syntax
 
 ```
-HtmlDecode(strings: E->String) -> E->String
+HtmlDecode(strings: E->string) -> E->string
 ```
 
 ## definition
@@ -43,13 +43,13 @@ Decoded strings are typically slightly shorter than input strings.
 
 ```
 unit<uint32> HtmlContent: nrofrows = 3;
-attribute<String> encoded (HtmlContent) := union_data(HtmlContent,
+attribute<string> encoded (HtmlContent) := union_data(HtmlContent,
     'Hello &lt;world&gt;',
     'A &amp; B',
     'Quote: &quot;test&quot;'
 );
 
-attribute<String> decoded (HtmlContent) := HtmlDecode(encoded);
+attribute<string> decoded (HtmlContent) := HtmlDecode(encoded);
 // decoded = {'Hello <world>', 'A & B', 'Quote: "test"'}
 ```
 

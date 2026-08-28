@@ -4,11 +4,11 @@
 
 ## syntax
 
-- Get_X(*point data item*)
+- get_x(*point data item*)
 
 ## definition
 
-Get_X(*point data item*) results in a [[data item]] with the **X coordinates** of the [[argument]] *point data item*.
+get_x(*point data item*) results in a [[data item]] with the **X coordinates** of the [[argument]] *point data item*.
 
 ## applies to
 
@@ -17,7 +17,7 @@ data item *point data item* with a Point [[value type]]
 ## example
 
 ```
-attribute<float32> Point_X (ADomain) := Get_X(pointXY);
+attribute<float32> Point_X (ADomain) := get_x(pointXY);
 ```
 
 | pointXY          | **Point_X** |

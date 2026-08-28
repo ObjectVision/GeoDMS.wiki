@@ -35,7 +35,7 @@ unit<uint32> building
    attribute<uint32> buildingyear;
 }
 
-unit<uint8> ehs_class: NrOfRows = 8
+unit<uint8> ehs_class: nrofrows = 8
 {
     attribute<uint32> color:
    [

@@ -2,11 +2,11 @@
 
 ## syntax
 
-- int16Seq(*a*)
+- int16seq(*a*)
 
 ## definition
 
-int16Seq(*a*) results in a **sequence of 16 bits signed integers** derived from string [[data item]] *a*.
+int16seq(*a*) results in a **sequence of 16 bits signed integers** derived from string [[data item]] *a*.
 
 The syntax for string [[argument]] *a* needs to be: {10: 41 9999 42 10 600 1 7 116 0 110}.
 
@@ -28,7 +28,7 @@ The [[composition type|composition]] needs to be configured to poly. The [[Seque
 
 ```
 parameter<string> param              := '{10: 41 9999 42 10 600 1 7 116 0 110}';
-parameter<int16>  param_int16 (poly) := int16Seq(source/param);
+parameter<int16>  param_int16 (poly) := int16seq(source/param);
 ```
 
 | param_int16                              |

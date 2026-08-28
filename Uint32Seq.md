@@ -2,11 +2,11 @@
 
 ## syntax
 
-- uint32Seq(*a*)
+- uint32seq(*a*)
 
 ## definition
 
-uint32Seq(*a*) results in a **sequence of 32 bits unsigned integers** derived from string [[data item]] *a*.
+uint32seq(*a*) results in a **sequence of 32 bits unsigned integers** derived from string [[data item]] *a*.
 
 The syntax for string [[argument]] *a* needs to be: {10: 41 9999 42 10 600 1 7 116 0 110}.
 
@@ -27,7 +27,7 @@ The [[composition type|composition]] needs to be configured to poly. The [[Seque
 ## example
 ```
 parameter<string> param               := '{10: 41 9999 42 10 600 1 7 116 0 110}';
-parameter<uint32> param_uint32 (poly) := uint32Seq(source/param);
+parameter<uint32> param_uint32 (poly) := uint32seq(source/param);
 ```
 
 | param_uint32                           |

@@ -71,8 +71,8 @@ command and reading `log.txt` back as a `str` storage.
 ```
 container suitability_model
 {
-   parameter<string> Dir      := Expand(., '%LocalDataProjDir%/R');
-   parameter<string> RScript  := Expand(., '%env:ProgramFiles%/R/R-4.3.3/bin/Rscript.exe');
+   parameter<string> Dir      := expand(., '%LocalDataProjDir%/R');
+   parameter<string> RScript  := expand(., '%env:ProgramFiles%/R/R-4.3.3/bin/Rscript.exe');
 
    // step 1: the predictors, written by the GeoDMS
    unit<uint32> X := domain
@@ -85,10 +85,10 @@ container suitability_model
    }
 
    // step 2: apply the saved model
-   parameter<uint32> exitcode := exec_ec(RScript
-      ,  DQuote(Dir + '/predict.R') + ' ' + DQuote(Dir + '/temp/X.parquet')
-                                    + ' ' + DQuote(Dir + '/model.rds')
-                                    + ' ' + DQuote(Dir + '/temp/y.parquet')
+   parameter<uint32> exitcode := EXEC_EC(RScript
+      ,  dquote(Dir + '/predict.R') + ' ' + dquote(Dir + '/temp/X.parquet')
+                                    + ' ' + dquote(Dir + '/model.rds')
+                                    + ' ' + dquote(Dir + '/temp/y.parquet')
       ,  Dir);
 
    // step 3: read the predictions back. The ExitCode in the StorageName orders the read

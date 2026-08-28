@@ -2,11 +2,11 @@
 
 ## syntax
 
-roundDown(*a*)
+RoundDown(*a*)
 
 ## definition
 
-roundDown(*a*) results in an **integer data item rounded off downwards** from [[data item]] *a*. Float32/64 data items are rounded off to the int32 [[value type]], f/dpoint data items to the ipoint value type.
+RoundDown(*a*) results in an **integer data item rounded off downwards** from [[data item]] *a*. Float32/64 data items are rounded off to the int32 [[value type]], f/dpoint data items to the ipoint value type.
 
 ## applies to
 
@@ -19,7 +19,7 @@ roundDown(*a*) results in an **integer data item rounded off downwards** from [[
 ## example
 
 ```
-attribute<int32> roundDownA (ADomain) := roundDown(A);
+attribute<int32> roundDownA (ADomain) := RoundDown(A);
 ```
 
 | A     |**roundDownA**|

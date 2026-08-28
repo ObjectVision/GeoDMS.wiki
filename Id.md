@@ -21,7 +21,7 @@ An id(*domain unit*, [[relation]]) function is not implemented. Use the [[cumula
 ## example
 
 ```
-unit<uint32> Region: NrofRows = 5;
+unit<uint32> Region: nrofrows = 5;
 attribute<Region> idRegion (Region) := id(Region);
 ```
 

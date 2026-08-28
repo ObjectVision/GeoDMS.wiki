@@ -48,7 +48,7 @@ example (default order of Y, X in point functions, see [[XY order]]):
 container grid
 {
    // configure the units for the coordinate system
-   unit<float32> m:= baseunit('m', float32);
+   unit<float32> m:= BaseUnit('m', float32);
    unit<fpoint>  rdc_meter_base
       : DialogData = "ngr_layer" 
       , SpatialReference = "EPSG:28992"; // before version 8.70, use the property Format instead of SpatialReference
@@ -82,7 +82,7 @@ example (X, Y order in point functions, see [[XY order]]):
 container grid
 {
    // configure the units for the coordinate system
-   unit<float32> m:= baseunit('m', float32);
+   unit<float32> m:= BaseUnit('m', float32);
    unit<fpoint>  rdc_meter_base
       : DialogData = "ngr_layer" 
       , SpatialReference = "EPSG:28992"; // before version 8.70, use the property Format instead of SpatialReference

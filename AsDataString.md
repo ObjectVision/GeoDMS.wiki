@@ -2,11 +2,11 @@
 
 ## syntax
 
-- AsDataString(*string_dataitem*)
+- asDataString(*string_dataitem*)
 
 ## definition
 
-- AsDataString(*string_dataitem*) results in a string [[parameter]] with **all values** of *string_dataitem*, **comma delimited** and **single quoted**, with the whole list enclosed in **square brackets**. [[null]] values are written as null, without quotes.
+- asDataString(*string_dataitem*) results in a string [[parameter]] with **all values** of *string_dataitem*, **comma delimited** and **single quoted**, with the whole list enclosed in **square brackets**. [[null]] values are written as null, without quotes.
 
 ## applies to
 
@@ -15,7 +15,7 @@
 ## example
 
 ```
-parameter<string> CityListParam := AsDataString(City/Name);  
+parameter<string> CityListParam := asDataString(City/Name);  
   result = ['Groningen','Delfzijl','Winschoten','Leeuwarden','Dokkum','Bolsward','Emmen','Assen','Hoogeveen']
 ```
 

@@ -16,7 +16,7 @@ The background layerset is configured with the [[DialogData]] property for the [
 *Example:*
 
 ```
-unit<fpoint> point_rd := baseunit('m', fpoint)
+unit<fpoint> point_rd := BaseUnit('m', fpoint)
 ,  DialogData = "SourceData/reference/level_III/Amsterdam/map_bw;SourceData/reference/level_III/Utrecht/map_bw";
 ```
 

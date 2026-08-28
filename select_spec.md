@@ -69,7 +69,7 @@ References are followed when a name is *looked up*, which is why a condition suc
 `ref` makes the enumeration follow the same chain the lookup follows, so the two agree:
 
 ```
-Template StaticNetsCreator
+template StaticNetsCreator
 {
    // begin case parameters
    unit<uint32> inStops;

@@ -14,7 +14,7 @@ The cdf property always needs to refer to the ClassBreaks item of a Classificati
 
 
 ```
-unit<float32> s:= baseunit('s', float32), label = "second", cdf = "seconden/ClassBreaks";
+unit<float32> s:= BaseUnit('s', float32), label = "second", cdf = "seconden/ClassBreaks";
 
 unit<uint8> seconden : nrofrows = 3
 {

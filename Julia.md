@@ -80,7 +80,7 @@ Three things in there are worth copying:
   **not** work: GeoDmsRun then sees one long, unresolvable item path.
 - **The study area comes from the environment**, not from an edited file. The batch sets
   `STUDY_AREA` per iteration and the configuration picks it up with
-  `parameter<string> StudyArea_ext := Expand(., '%%env:STUDY_AREA%%');`, so the repository
+  `parameter<string> StudyArea_ext := expand(., '%%env:STUDY_AREA%%');`, so the repository
   file is never touched by a run.
 - **`/L<logfile>` per step, and `if errorlevel 1` after every call.** GeoDmsRun returns a
   non-zero exit code on failure; without the check a later step happily consumes the output
@@ -99,7 +99,7 @@ already finished, no ExitCode construction is needed here - the ordering is the 
 job. Wrapping the read in a [[template]] lets one definition serve every solver variant:
 
 ```
-Template ReadResults_T
+template ReadResults_T
 {
    parameter<string> type;       // 'lp' or 'greedy'
    parameter<string> assignment; // 'central' or 'nearest'
@@ -115,7 +115,7 @@ Template ReadResults_T
    }
 
    attribute<min_f> ClientTravelTime (Client) :=
-      rjoin(ID(Client), convert(ResultingClientAssignment/id, Client), ResultingClientAssignment/t_ij);
+      rjoin(id(Client), convert(ResultingClientAssignment/id, Client), ResultingClientAssignment/t_ij);
 }
 
 container SolverResults

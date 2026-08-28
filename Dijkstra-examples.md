@@ -43,18 +43,18 @@ unit<uint64> Dijkstra_fullOD := //calculation a full origin-destination matrix
        , NetworkSpec/OrgToDest/nr_destNode
    )
 {
-   attribute<string> impedance_min := string(round(impedance / 60f)); 
+   attribute<string> impedance_min := string(Round(impedance / 60f)); 
    //Convert the impedance from seconds to minutes, round it off, and store it as a string value.
 
    unit<uint32> Matrix_Array := org
    {
        attribute<string> org_name           := org/label;
-       attribute<string> impedance_min_list := AsList(impedance_min, ';', OrgZone_rel);
+       attribute<string> impedance_min_list := asList(impedance_min, ';', OrgZone_rel);
    }
 
    unit<uint32> Header : nrofrows = 1
    {
-       attribute<string> values := AsList(dest/name, ';', const(0[Header],dest));
+       attribute<string> values := asList(dest/name, ';', const(0[Header],dest));
    }
 
    unit<uint32> Matrix_met_header := union_unit(Header, Matrix_Array) 

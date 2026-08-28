@@ -30,7 +30,7 @@ container PropValueSource
    parameter<uint32> sumNrInhabitants (ADomain): [2,5,3,2,0];
 
    unit<uint32>  domainA: nrofrows = 9;
-   unit<float64> valuesB:= baseunit('b',float64);
+   unit<float64> valuesB:= BaseUnit('b',float64);
    container sublevel
    {
       attribute<uint32> meanNrInhabitants(PropValueSource): [1,2,1,1,0];
@@ -68,7 +68,7 @@ unit<uint32> name_and_expr := SubTree_PropValues(PropValueSource, property/name)
 |                       |
 |                       |
 |                       |
-| baseunit('b',float64) |
+| BaseUnit('b',float64) |
 |                       |
 |                       |
 
@@ -79,7 +79,7 @@ unit<uint32> name_and_expr := SubTree_PropValues(PropValueSource, property/name)
 | label             |                       |
 | sumNrInhabitants  |                       |
 | domainA           |                       |
-| valuesB           | baseunit('b',float64) |
+| valuesB           | BaseUnit('b',float64) |
 | sublevel          |                       |
 | meanNrInhabitants |                       |
 

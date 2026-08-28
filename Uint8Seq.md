@@ -2,11 +2,11 @@
 
 ## syntax
 
-- uint8Seq(*a*)
+- uint8seq(*a*)
 
 ## definition
 
-uint8Seq(*a*) results in a **sequence of 8 bits unsigned integers** derived from string [[data item]] *a*.
+uint8seq(*a*) results in a **sequence of 8 bits unsigned integers** derived from string [[data item]] *a*.
 
 The syntax for string [[argument]] *a* needs to be: {10: 41 9999 42 10 600 1 7 116 0 110}.
 
@@ -28,7 +28,7 @@ The [[composition type|composition]] needs to be configured to poly. The [[Seque
 
 ```
 parameter<string> param              := '{10: 41 9999 42 10 600 1 7 116 0 110}';
-parameter<uint8>  param_uint8 (poly) := uint8Seq(source/param);
+parameter<uint8>  param_uint8 (poly) := uint8seq(source/param);
 ```
 
 | param_uint8                               |

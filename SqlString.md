@@ -46,7 +46,7 @@ container Import := for_each_nxs(rest_red/naam_underscore, uint32, rest_red/SqlS
 ,	StorageType     = "gdal.vect"
 ,	SqlString       = "=rest_red/SqlString"
 {
-	unit<uint32> Beperkt_kwetsbare_gebouwen : sqlstring="SELECT * FROM merge_wnd_hard_wt56_nat_ana_v3 WHERE rest_red = 'Beperkt kwetsbare gebouwen'"
+	unit<uint32> Beperkt_kwetsbare_gebouwen : SqlString="SELECT * FROM merge_wnd_hard_wt56_nat_ana_v3 WHERE rest_red = 'Beperkt kwetsbare gebouwen'"
 	{
 		attribute<rdc_meter> geometry(poly);
 	}
@@ -62,12 +62,12 @@ container Read_Roads_pbf
 , 	SyncMode        = "None"
 , 	DialogData      = "wgs84"
 {
-	unit<uint32> multilinestrings : sqlstring = "SELECT * FROM multilinestrings"
+	unit<uint32> multilinestrings : SqlString = "SELECT * FROM multilinestrings"
 	{
 		attribute<wgs84>                        geometry (arc);
 		attribute<string>                       other_tags;
 	}
-	unit<uint32> lines : sqlstring = "SELECT * FROM lines"
+	unit<uint32> lines : SqlString = "SELECT * FROM lines"
 	{
 		attribute<wgs84>                        geometry (arc);
 		attribute<string>                       highway;
