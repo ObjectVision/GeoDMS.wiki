@@ -5,7 +5,15 @@ We have experience and made language definition files available (highlighting th
 As the development of Crimson Editor has stopped, we advise using Notepad++.
 
 ## Visual Studio Code or Visual Studio 22/26
-For intensive users, we recommend using Visual Studio Code (https://code.visualstudio.com/download). You can also download a language server file from [GeoDMS_Languages/releases/latest](https://github.com/ObjectVision/GeoDMS_Languages/releases/latest), and install it via the extension window (ctrl+shift+x). 
+For intensive users, we recommend using Visual Studio Code (https://code.visualstudio.com/download).
+
+There are two places to get the GeoDMS language extension, and they are kept in step with the release:
+
+- **Packaged, and always the newest:** [github.com/ObjectVision/GeoDMS_Languages/releases/latest](https://github.com/ObjectVision/GeoDMS_Languages/releases/latest) publishes a `.vsix` for Visual Studio Code and one for Visual Studio 2022/2026. In VS Code install it from the Extensions panel (ctrl+shift+x) with the `...` menu > *Install from VSIX...*; in Visual Studio, double-click the `.vsix`.
+- **Bundled with your GeoDMS:** **since GeoDMS 20.19.0** the setup also installs the extension into `%programfiles%/ObjectVision/GeoDms<version>/VSCode/geodms-language`, with a `README-vscode-extension.txt` beside it. That copy matches the engine you have. The setup additionally copies it into the `.vscode\extensions` folder of the account that ran the setup - which, because the setup runs elevated, need not be the account you edit with; if the extension does not show up, copy the folder from the installation yourself.
+
+Use an extension that is not older than your GeoDMS. Before 20.19.0 the extension completed the value types as `UInt32`, `Float64`, `SPoint` and the literals as `TRUE`/`FALSE`, and *inserted* those spellings into your configuration; the engine has registered them in lower case since 20.9, so each one reports a [[case mix-up warning|Tree-item-name]].
+
 
 In the GeoDMS GUI, configure the Local Machine Option to enable jumping to the editor. By setting up the application field to:
 
