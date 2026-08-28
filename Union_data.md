@@ -22,7 +22,7 @@ union_data(*newdomain*, *att_old_domain*) can be used to convert attributes from
 
 union_data is a **concatenating relabel**. The only requirement is that the number of elements of *domainunit* equals the sum of the numbers of elements of the domain units of *a*, *b*, .., *n*; nothing forces those domain units to have any relation to *domainunit*, which is what makes the conversion use above possible.
 
-A consequence is that swapping or repeating arguments of equal size is not an error. To still catch the most common form of that mistake, the GeoDMS looks at how *domainunit* itself was made. In two cases its calculation rule states the intended division into parts, and every data item is then checked against the part it lands in. A mismatch is reported as a **warning** that names the item being calculated; the calculation itself continues, and no data is read to perform the check.
+A consequence is that swapping or repeating arguments of equal size is not an error. To still catch the most common form of that mistake, the GeoDMS looks at how *domainunit* itself was made. In two cases its calculation rule states the intended division into parts, and every data item is then checked against the part it lands in. A mismatch is reported as a **warning** that names the item being calculated; the calculation itself continues, and no data is read to perform the check. Only the first mismatching data item is reported, with a count of the others.
 
 **domainunit made with [[union_unit]].** When *domainunit* := union_unit(*u₁*, .., *uₖ*) and the number of data items equals *k*, the domain unit of the *i*-th data item must be *uᵢ*:
 
@@ -36,7 +36,7 @@ attribute<string> wrong (HollandCity) := union_data(HollandCity, NHCity/name, NH
 Both are accepted when NHCity and ZHCity have the same number of elements, but the second one reports:
 
 ```
-[[/City/wrong]] union_data: argument 3 (/NHCity/name) has domain /NHCity, but part 2 of the result domain /HollandCity is /ZHCity. Only the total number of rows is checked, so the values are concatenated in an order that probably does not match the intended parts.
+[[/City/wrong]] union_data: argument 3 [[/NHCity/name]] has domain [[/NHCity]], but part 2 of the result domain [[/HollandCity]] is [[/ZHCity]].
 ```
 
 **domainunit made with [[combine]] or [[combine_unit_uint8_16_32_64]].** These enumerate their arguments with the **first varying slowest**, so combine(*a*, *b*) falls apart into as many consecutive blocks as *a* has elements, each running over *b*. When *domainunit* := combine(*a*, *b*) and two or more data items are given, the domain unit of every data item must therefore be *b*. Writing the factors in the wrong order is the usual mistake:
@@ -47,7 +47,7 @@ attribute<rdc> point (pointset) := union_data(pointset, link/from, link/to);
 ```
 
 ```
-[[/net/point]] union_data: argument 2 (/net/link/from) has domain /net/link, but the result domain /net/pointset is defined as combine(/net/link, /bool), which decomposes into consecutive blocks of /bool and not of /net/link. Write combine(/bool, /net/link) if the arguments are meant to be those blocks.
+[[/net/point]] union_data: argument 2 [[/net/link/from]] has domain [[/net/link]], but the result domain combine([[/net/link]], [[/bool]]) splits into blocks of [[/bool]]; write combine([[/bool]], [[/net/link]]) for blocks of [[/net/link]].
 ```
 
 [[combine_unit_uint8_16_32_64]] is the better choice in this idiom anyway, since the *first_rel* and *second_rel* [[subitems|subitem]] that [[combine]] adds are not used here.
