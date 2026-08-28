@@ -1,6 +1,6 @@
 To make configurations clear (also for non-developers), maintainable, and transferable, it is strongly recommended that you follow the conventions when naming your [[tree items|tree item]]. Clear, meaningful, and unambiguous naming of items in your model is essential for understanding the logic and maintainability of your model. Therefore, we advise you to consider your tree item names; avoid using abstract variable names like 'a', 'b', 'c', or 'var1', 'var2', or 'var3'.
 
-Tree item names are case-insensitive with regard to the normal (i.e. A..Z) letters; however, names are case-sensitive for other characters, like the Greek alphabet (allowed since version 7.315). Use lower case for keywords like [[container]], [[attribute]] and [[unit]].
+Tree item names are case-insensitive with regard to the normal (i.e. A..Z) letters; however, names are case-sensitive for other characters, like the Greek alphabet (allowed since version 7.315). Use lower case for keywords like [[container]], [[attribute]] and [[unit]]. Since GeoDMS 20.19.0 the engine's own names are lower case as well, so writing `unit`, `value`, `nrofrows` or a [[value type]] in mixed case now raises a [[case mix-up warning|Tree-item-name]] in the event log.
 
 The conventions are often not binding, and the GeoDMS will not generate syntax errors if the conventions are not complied with. See [[tree item name]] for the allowed syntax for tree item names.
 
@@ -122,12 +122,12 @@ These different unit types are configured in various containers, often referred 
 
 - **Use the prefix Nr for numbers**, like NrInhabitants, NrResidences.
 - **Use the range property** to specify the range of floating-point units. If they are known and different from the default range of the value type, see [[value type|value type]] for the range of the value types.
-- **Use the NrOfRows property** to specify the range of integer units, if known.
+- **Use the [[nrofrows|NrofRows]] property** to specify the range of integer units, if known.
 
 ## class units
 
 - Configure class units in a **Classifications** container.
-- Use the [[NrOfRows]] property or [[cat_range]] to indicate the number of classes.
+- Use the [[nrofrows|NrofRows]] property or [[cat_range]] to indicate the number of classes.
 - As sub-items of a class unit, the following attributes are often configured:
 
 * A ClassBreaks item, with the class boundaries translated into class numbers. The DialogType property for this attribute needs to be configured with the value Classification. Example:

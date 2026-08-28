@@ -7,6 +7,12 @@
 
 The first part of this page describes the NrofRows() function, the last paragraph describes the NrofRows property
 
+Names are case insensitive, so `nrofrows`, `NrofRows` and `NrOfRows` all work. **Since GeoDMS
+20.19.0 the engine registers this name as `nrofrows`**, so that is the spelling it reports back
+(in `DocData()`, in error messages) and the one that does not raise a
+[[case mix-up warning|Tree-item-name]]. Configurations that write `NrOfRows` keep working but now
+see that warning once.
+
 ## syntax
 
 - NrofRows(*domainunit*)
