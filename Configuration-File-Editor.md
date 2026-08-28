@@ -22,7 +22,7 @@ And the parameters field:
 
 We recommend using the text editor [Notepad++](https://notepad-plus-plus.org/downloads). A language file for each software release is available in the same folder as the installed GeoDMS software (%programfiles%/ObjectVision/GeoDmsVersion).  
 
-For instructions on how to import the language file into Notepad++ see [[Setup GeoDMS language file in Notepad|Setup-GeoDMS-language-file-in-Notepad]].
+For instructions on how to import the language file into Notepad++ see [[Setup GeoDMS language file in Notepad|Setup-GeoDMS-language-file-in-Notepad]]. Take the one that ships with your GeoDMS version: **since 20.19.0** it spells operators and [[value types|value type]] the way the engine registers them, so a config written with its completions raises no [[case mix-up warnings|Tree-item-name]].
 
 To make sure GeoDMS understands where Notepad++ is installed, select your application with the folder button next to the application. 
 The application control shows the path of the editor, e.g.: 
