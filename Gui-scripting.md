@@ -43,9 +43,35 @@ Token matching is case-sensitive. Where two names appear, both are accepted.
 | `CascadeSubWindows` | — | Cascade the MDI sub-windows. |
 | `TileSubWindows` | — | Tile the MDI sub-windows. |
 | `SaveValueInfo` | `<file-path>` | Save the current ValueInfo content to a file. |
+| `ExportPrimaryData` | — | Run Export Primary Data on the currently active tree item with the settings the export dialog proposes itself, and press Export. See below. |
+| `BringToFront` | — | Raise the main window in the Z-order and give it focus. Handled in the script thread, without a message. |
+| `EditConfigSource` / `EditConfigRootSource` | — | Fire the "edit config source" action for the current item, respectively for the configuration root: the stored `DmsEditor` command is expanded and launched detached, and the resulting command line is written to the trace log under the `commands` category, where a headless test can assert on it. |
 | `SEND` | `<code> <count> [<dword>...]` | Low-level escape hatch: post a `WM_COPYDATA` message with command code `<code>` and `<count>` 32-bit unsigned integers as payload. Used for actions not yet wrapped by a named keyword. |
 
 Unrecognised tokens are reported on stderr (`Unrecognized keyword: <token>`) and skipped; the script continues with the next token.
+
+### ExportPrimaryData
+
+**Since GeoDMS 20.19.0.** The verb is the scripted equivalent of right-clicking a tree item,
+choosing Export Primary Data and pressing Export without touching the dialog: it takes no
+arguments, and driver, folder and file name are the ones the dialog fills in for the active item.
+For a mappable item that is the native ESRI Shapefile writer, into
+`%localDataProjDir%/<parent item path>/<item name>.shp`; for an item that is not mappable it is
+CSV. The export writes one line to the event log naming the item, the resulting file and the
+driver, so a script that redirects the log with `/L` can assert on where the export went:
+
+```text
+Export /Output_PerProvincie to C:/LocalData/scratch/Output_PerProvincie.shp with driver ESRI Shapefile, native
+```
+
+Two things to know when scripting it:
+
+* **Follow it with a `WAIT`.** The verb queues the dialog and the export on the event loop rather
+  than running them inside the message handler, so the script has to give the GUI its turn. A few
+  seconds is enough for a small table; an export that has to calculate first needs more.
+* **Open a view on the item first** (`DefaultView` plus a `WAIT`) when the item is a unit defined
+  as an alias of another unit. Opening the export dialog on such an item cold parks the GUI in the
+  view-style query the dialog does while filling in its driver list.
 
 ### detail-page numbers
 
@@ -87,6 +113,7 @@ The `SEND` keyword takes a numeric command code matching the `CommandCode` enum 
 | 15 | ExpandAll | |
 | 16 | ExpandRecursive | |
 | 17 | SaveValueInfo | Payload: zero-terminated path. |
+| 18 | ExportPrimaryData | No payload. Equivalent to the `ExportPrimaryData` keyword. |
 
 ## linux
 
@@ -105,6 +132,8 @@ DefaultView
 WAIT          1000
 SaveValueInfo "C:\TestOut\valueinfo.html"
 TileSubWindows
+ExportPrimaryData                     // writes the item out, see the log line
+WAIT          3000
 ```
 
 ## requested / not yet implemented
