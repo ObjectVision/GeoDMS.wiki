@@ -8,6 +8,10 @@ Pass a script file via the `/T` command-line switch (no space between `/T` and t
 GeoDmsGuiQt.exe /TC:\path\to\my.script C:\path\to\config.dms
 ```
 
+**End every script with `SEND 1 3 16 0 0`.** The log file that `/L` names is written when the
+process exits cleanly: kill the GUI instead and the log is left empty, which is a poor way to find
+out what the run did.
+
 The script runs on the main (GUI) thread after the main window is shown. Each line is executed sequentially; a script line is dispatched as a single posted operation, so commands take effect in the same event-loop turn.
 
 ## file format
@@ -70,8 +74,13 @@ Two things to know when scripting it:
   than running them inside the message handler, so the script has to give the GUI its turn. A few
   seconds is enough for a small table; an export that has to calculate first needs more.
 * **Open a view on the item first** (`DefaultView` plus a `WAIT`) when the item is a unit defined
-  as an alias of another unit. Opening the export dialog on such an item cold parks the GUI in the
-  view-style query the dialog does while filling in its driver list.
+  as an alias of another unit that carries a calculated attribute. Opening the export dialog on
+  such an item cold parks the GUI in the view-style query the dialog does while filling in its
+  driver list. See #1226.
+* **An export that fails leaves a modal box** saying so, and a modal box swallows the `WM_CLOSE`
+  that ends the script, so the process stays alive and the run looks like a hang. Dismiss the box
+  with `SEND 2 3 256 13 0` (a Return to the focused window) before closing, and the script ends
+  normally with the failure in the log.
 
 ### detail-page numbers
 
