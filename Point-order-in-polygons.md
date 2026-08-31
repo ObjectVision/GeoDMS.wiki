@@ -29,7 +29,7 @@ block, for instance.
 
 ## what the readers accept
 
-**Since GeoDMS 20.18.0** all three float64 geometry families read a ring's role *relative* to the
+**Since GeoDMS 20.19.0** all three float64 geometry families read a ring's role *relative* to the
 feature it belongs to: the first ring that survives decides what "outer" means, a ring wound the
 other way is a hole of it, and a ring wound like it opens the next polygon. A feature whose rings
 are **all** flipped — the usual cause is a source that lists coordinates in latitude/longitude
@@ -37,8 +37,9 @@ order — therefore arrives with the right topology. [[geos_polygon]] and [[cgal
 back a correctly wound result, because both normalise the winding of what they produce;
 [[bg_polygon]] preserves the shape it read, so its result stays negatively wound.
 
-Before 20.18.0 the geos and cgal readers judged each ring **absolutely**: outer if and only if
-clockwise. On a uniformly counter-clockwise feature that skipped the shell before any polygon was
+Before 20.19.0 — **20.18.0 included**, whose binaries predate the repair — the geos and cgal
+readers judged each ring **absolutely**: outer if and only if clockwise. On a uniformly
+counter-clockwise feature that skipped the shell before any polygon was
 open, so the next ring — a lake — was promoted to shell and the island inside that lake became its
 hole. What came back was ordinary-looking geometry with a *smaller* area (36 − 4 rather than
 100 − 36 + 4 for a 10×10 shell with a 6×6 lake and a 2×2 island) and no message of any kind, so a
@@ -71,7 +72,7 @@ Which operator to reach for depends on what is wrong:
 
 | symptom | operator |
 |---|---|
-| every ring of the feature is flipped, e.g. a source in latitude/longitude order | [[reverse_polygon]] — since 20.18.0 the readers cope with this on their own, so this is about *storing* the layer the documented way |
+| every ring of the feature is flipped, e.g. a source in latitude/longitude order | [[reverse_polygon]] — since 20.19.0 the readers cope with this on their own, so this is about *storing* the layer the documented way |
 | some rings flipped and others not; islands in lakes ending up as the wrong role | [[fix_winding_order]] |
 | self-intersecting rings, holes outside their shell, overlapping outer rings | [[fix_polygon]] |
 
