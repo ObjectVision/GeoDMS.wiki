@@ -27,6 +27,14 @@ container Export : StorageName = "='%LocalDataDir%/result.csv'", StorageType = "
 
 **Since GeoDMS 20.19.1** this works again: the companion columns are brought into play when the layer is actually written, instead of when a column comes under [[interest]]. On the affected versions, the workaround is to let both attributes refer to the source directly (`RekenstapNaam := org_rel->name;`) instead of to the sibling column.
 
+**Since GeoDMS 20.19.0** a written column carries the engine's canonical spelling of its
+[[attribute]] name, which for a name that case-folds onto one of the engine's own names
+(`value`, `attr`, `unit`, `item`, `param`, `nrofrows`, a [[value type]]) is lower case: an
+attribute configured as `Value` produces a column named `value`. See
+[[case sensitivity|Tree-item-name]] for the rule, the measured before/after, and what it means
+for consumers that read a column by its exact name.
+
 ## see also
 - [[gdal.vect]]
 - [[gdalwrite.grid]]
+- [[tree item name]] - case folding of written column names

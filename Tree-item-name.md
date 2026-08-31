@@ -40,6 +40,32 @@ it was silent before now reports a case mix-up once for each such name. The spel
 names remain case insensitive - but the lower-case form is the one the engine records, so it is the
 one to migrate to.
 
+### The canonical spelling is the one that gets written out
+
+The recorded spelling is not only what the [[event log|Eventlog]] and the GUI show: it is the name
+the engine **writes into exported data**. An [[attribute]] you named `Value` or `Attr` is emitted as
+a column named `value` / `attr` - in a [[gdalwrite.vect]] CSV header, in a GeoPackage column, and in
+the item paths of an `@statistics` page ([[User Guide GeoDMS Run]]).
+
+Measured on the same three-column export, written by two builds of the same configuration:
+
+| column as configured | written by 20.18.0 | written by 20.19.0 and later |
+|---|---|---|
+| `Woningen` (collides with nothing) | `Woningen` | `Woningen` |
+| `Value` | `Value` | `value` |
+| `Attr` | `Attr` | `attr` |
+
+So a consumer that reads an exported file **by exact column name** - a pandas/geopandas
+`df['Value']`, an ArcGIS or QGIS field mapping, a SQL query against a GeoPackage - can stop finding
+its column after an upgrade to 20.19.0, even though nothing in the configuration changed. Only names
+that case-fold onto one of the engine's own names are affected; every other name is written exactly
+as configured. Reading is **not** affected: a source column spelled `Value` still binds to an
+attribute declared `Value`, because field matching stays case insensitive.
+
+If downstream consumers depend on the old spelling, rename the item to a name that does not collide
+with an engine name (`Woningen`, `sel_value`, ...) rather than relying on its capitalisation, since
+the case-folded table makes the engine's spelling win.
+
 ## Naming Conventions
 
 For the naming of tree items see [[naming conventions]].
