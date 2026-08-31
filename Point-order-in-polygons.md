@@ -51,6 +51,17 @@ Only a **uniformly** flipped feature is covered by this. When some rings of a fe
 and others are not, no rule based on orientation can recover the roles; use [[fix_winding_order]],
 which derives them from the nesting instead.
 
+Such a **partly** flipped feature also changes on upgrade, and — unlike the uniform case — it can
+get *smaller*, not larger. The old absolute rule dropped a leading counter-clockwise ring outright
+instead of cutting it out, so the feature was read **too large**; the relative rule keeps that ring
+and treats the rings wound the other way as its holes. Measured on the national CBS land-use
+polygons (`NBBG2020`, 358,753 features, none of them uniformly flipped): 20.18.0 read **232**
+features a combined **2,298 ha too large**, while 20.19.0 reproduces the stored area of the whole
+layer exactly. So an area that *shrinks* on upgrade is the expected result for this class of
+feature, and the older number was again the wrong one. These features are irregular in other ways
+too — [[outer_multi_polygon]] reports overlapping outer rings on them — so [[fix_winding_order]]
+remains the right treatment rather than relying on either reader rule.
+
 ## validation
 
 Use [[has_correct_winding]]: it is True only when every ring's orientation agrees with its nesting,
