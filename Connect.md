@@ -6,10 +6,11 @@
 
 1. connect(*point_dataitem_dest*, *point_dataitem_org*)
 2. connect(*arc_polygon_dataitem*, *point_dataitem, [optional]maxSqrDist*)
+3. connect(*point_dataitem*, *arc_polygon_dataitem, [optional]maxSqrDist*)
 
 ## definition
 
-The connect function **connects nearby geometries**. It has two variants:
+The connect function **connects nearby geometries**. It has three variants:
 
 1. Both [[arguments|argument]] are single [[point]] [[data items|data item]] (syntax 1). This variant is used to find the nearest     *point_dataitem_dest* for each *point_dataitem_org*. The function results in a [[relation]] for the [[domain unit]] of *point_dataitem_org* towards the
  domain unit of *point_dataitem_dest*.
@@ -17,7 +18,9 @@ The connect function **connects nearby geometries**. It has two variants:
     - a geometry [[subitem]] (previously named UnionData) containing a new [[geometry]], combining the original geometry of the *arc_polygon_dataitem* and the new connections to the *point_dataitem*.
     - an arc_rel [[subitem]] (previously named Nr_OrgEntity) with a [[relation]] to the domain of the *arc_polygon_dataitem* ([[null]] for the new connections).
 
-Additionally, an optional maxSqrDist can be specified, with the squares of the maximum distance that each point of the 2nd argument is allowed to look around.
+3. **Since GeoDMS 20.19.2** the same two arguments may be given in the other order (syntax 3): a point data item first, an arc or polygon data item second. The *point_dataitem* is then a **choice set**: one connection is made per **arc**, to the nearest of the points, instead of one connection per point to the nearest arc. The result has the same shape as variant 2 — a new domain unit with a geometry and an arc_rel subitem — but a different set of connections: the point nearest to an arc need not have that arc as its own nearest arc, and a point may serve several arcs or none.
+
+Additionally, an optional maxSqrDist can be specified, with the squares of the maximum distance that each feature that is to be connected is allowed to look around: each point of the 2nd argument in variant 2, each arc of the 2nd argument in variant 3. Its domain unit is that of the feature it bounds, or void for a [[parameter|parameters]]. **Since GeoDMS 20.19.2** it can also be given to [[connect_eq]] and [[connect_ne]].
 
 The figure illustrates this second variant. The dark green houses represent the *point_dataitem*, the light green lines the *arc_polygon_dataitem*. The resulting UnionData subitem of the connect function is presented with the blue lines.
 

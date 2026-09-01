@@ -3,6 +3,7 @@
 ## syntax
 
 - connect_info(*arcs*, *points, [optional] maxSqrDist*)
+- connect_info(*points*, *arcs, [optional] maxSqrDist*)
 
 ## definition
 
@@ -19,6 +20,36 @@ The result contains the following attributes:
 -   InArc: true if the CutPoint is not the first or last point;
 -   InSegm: true if the CutPoint is not an (intermediate or final) point of the sequence of points;
 -   SegmID: the id of the segment in the arc to which the point is connected.
+
+## reversed arguments: the nearest point for each arc
+
+**Since GeoDMS 20.19.2** the two geometry arguments may be given in the other order:
+connect_info(*points*, *arcs*) — a point data item first, an arc or polygon data item
+second. The *points* are then a **choice set**: for each entry of the domain unit of
+*arcs*, the nearest of the *points* is selected, measured to the nearest location on that
+arc. The result is a [[container]] for the domain unit of the *arcs*, with:
+
+-   dist: the distance between the selected point and the CutPoint on this arc;
+-   **point_rel**: the [[relation]] towards the domain unit of the *points*. This member
+    replaces arc_rel, which only exists in the forward direction (with its deprecated
+    ArcID alias);
+-   CutPoint, InArc, InSegm, SegmID: as above, all describing the connection on **this**
+    arc.
+
+Note that this is **not** the transpose of the forward result: the point nearest to an
+arc need not have that arc as its own nearest arc. An arc for which no point qualifies
+gets a null point_rel and a dist of the maximum float value.
+
+The optional *maxSqrDist* is the square of the maximum distance each arc is allowed to
+look around, and therefore has the domain unit of the *arcs* (or is a
+[[parameter|parameters]]). In the forward direction it has the domain unit of the
+*points*, as before.
+
+The reversed order is available for [[connect_info_eq]], [[connect_info_ne]],
+[[dist_info]] and [[connect]] in the same way. For the _eq / _ne variants the match data
+items travel with their own geometry, so the argument list stays
+(*points*, *point_match_dataitem*, *arcs*, *arc_match_dataitem*), and it is now the
+**arc** whose null match value waives the comparison — the mirror of the forward rule.
 
 ## description
 

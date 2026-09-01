@@ -4,7 +4,8 @@
 
 ## syntax
 
-- connect_ne(*arc_polygon_dataitem*, *arc_polygon_match_dataitem*, *point_dataitem*, *point_match_dataitem*)
+- connect_ne(*arc_polygon_dataitem*, *arc_polygon_match_dataitem*, *point_dataitem*, *point_match_dataitem, [optional] maxSqrDist*)
+- connect_ne(*point_dataitem*, *point_match_dataitem*, *arc_polygon_dataitem*, *arc_polygon_match_dataitem, [optional] maxSqrDist*)
 
 ## definition
 
@@ -21,6 +22,13 @@ The [[value type]] of matching [[arguments|argument]]: *arc_polygon_match_datait
 Points with [[null]] values for the *point_match_dataitem* will always be connected to the nearest road (even if the road has a null value in the *arc_polygon_match_dataitem*).
 
 To arcs/polygons with null values for the *arc_polygon_match_dataitem*, no points will be connected (except for points that are nearest to these roads and have a null value as *point_match_dataitem*).
+
+**Since GeoDMS 20.19.2** the geometry arguments may be given in the other order, each with
+its own match data item: the points come first and become a **choice set**, so that one
+connection is made per arc, to the nearest qualifying point. It is then the **arc** whose
+null match value waives the comparison, mirroring the rule above. See [[connect_info]] for
+what the reversed order means, and for the domain unit of the optional maxSqrDist, which
+this function accepts since the same version.
 
 ## applies to
 
