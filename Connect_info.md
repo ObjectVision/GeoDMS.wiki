@@ -110,6 +110,7 @@ container location2road := connect_info(road/geometry, location/geometry);
 ## see also
 
 - [[connect]]
+- [[connect_matrix]] - *all points within a cutoff per feature, not only the nearest one*
 - [[connect_info_eq]]
 - [[connect_info_ne]]
 - [[dist_info]]

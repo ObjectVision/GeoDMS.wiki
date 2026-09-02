@@ -66,3 +66,4 @@ attribute<float32> dist2road (location) := dist_info(road/geometry, location/geo
 ## see also
 
 - [[connect_info]]
+- [[dist_matrix]] - *all pairs within a cutoff, not only the nearest feature per point*

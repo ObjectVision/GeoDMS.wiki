@@ -17,6 +17,10 @@ These pages document what each function does and how to call it. For the methods
 - dist_info_eq - *as [[dist_info]], but points only connect to arcs with an EQUAL (uint32) match value*
 - dist_info_ne - *as [[dist_info]], but points only connect to arcs with an UNequal (uint32) match value*
 - [[dist_info]] - *variant of [[connect_info]] to only show the distance between arc/polygon data item and points*
+- [[connect_matrix]] - *ALL points within a maximum distance per feature, as a sparse matrix of pairs, instead of only the nearest one*
+- connect_matrix_eq / connect_matrix_ne - *as [[connect_matrix]], but only pairs whose (uint32) match values are equal resp. unequal*
+- [[dist_matrix]] - *variant of [[connect_matrix]] that reports only the distance of each pair*
+- dist_matrix_eq / dist_matrix_ne - *as [[dist_matrix]], with the same match condition as connect_matrix_eq / _ne*
 - [[connected_parts]] - *the connected (sub)networks that exist in a set of links*
 - [[strongly_connected_components]] - *identifies strongly connected components in a directed graph*
 - [[capacitated_connect]] - *finds the nearest point in a point data item from another point data item with a capacity constraint*
