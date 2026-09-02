@@ -77,6 +77,24 @@ The background colour represents the current status of the calculation process a
 
 ---
 
+#### the active item
+
+**Since GeoDMS 20.19.2** the active tree item -- the item the [[Detail pages]] describe and the item every menu option acts on -- is marked by **tinting** its background colour with the selection colour of the desktop theme, and, while the TreeView has the keyboard focus, by a **dotted caret** drawn around it.
+
+Before, nothing marked the active item at all: no colour change and no caret. A thin blue outline was meant to mark it, but the item background was painted over that outline before it ever reached the screen, so in practice the TreeView gave no sign of which item it was on. After clicking in a [[Map View]], a [[Table View]] or the [[Eventlog]] there was likewise nothing to say which item the Detail pages were still describing.
+
+| situation | how the item is drawn |
+| :--- | :--- |
+| active item, the TreeView has the keyboard focus | its state colour, tinted with the theme's selection colour, and a dotted caret around the item |
+| active item, the keyboard focus is elsewhere | the same tint, weaker, and no caret |
+| item under the mouse pointer | a dashed outline, as before |
+
+The state colour is *tinted* rather than replaced, because a full selection fill would hide the calculation state that the background colour stands for. Where a state colour happens to be the selection colour itself -- a blue *standby* item under the default Windows theme -- the tint is lightened or darkened instead, so that an active item never ends up looking like an inactive one.
+
+The colours are taken from the desktop theme rather than being fixed, so they follow the accent colour and dark mode, with Settings > [[GUI options|GUI Options dialog]] > _Follow OS layout_ either on or off. On a machine on which GeoDMS has never run, that option is off.
+
+---
+
 #### Status Badges
 Small icons (badges) provide additional context regarding data integrity and storage status.
 
