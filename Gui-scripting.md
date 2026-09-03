@@ -24,6 +24,7 @@ Scripts are plain text, parsed one line at a time:
 | comment | `//` starts a comment; the rest of the line is ignored. There is no block-comment syntax. |
 | empty line | skipped. |
 | token separator | any whitespace (`isspace`) between tokens. |
+| encoding | bytes. A UTF-8 byte order mark at the start of the file is skipped, and a byte outside ASCII is an ordinary token character (**since GeoDMS 20.19.2**; before, any such byte, a byte order mark included, aborted the run of a Debug build in the tokenizer, and what a Release build did with it was not defined, see #1239). |
 | quoted token | `"..."` keeps a single token together up to the next `"`; the surrounding quotes are stripped. Use this for paths or names that contain spaces. |
 | max tokens per line | 20 (`MAX_ARG_COUNT`). Excess tokens on a line are silently ignored. |
 
@@ -52,7 +53,23 @@ Token matching is case-sensitive. Where two names appear, both are accepted.
 | `EditConfigSource` / `EditConfigRootSource` | — | Fire the "edit config source" action for the current item, respectively for the configuration root: the stored `DmsEditor` command is expanded and launched detached, and the resulting command line is written to the trace log under the `commands` category, where a headless test can assert on it. |
 | `SEND` | `<code> <count> [<dword>...]` | Low-level escape hatch: post a `WM_COPYDATA` message with command code `<code>` and `<count>` 32-bit unsigned integers as payload. Used for actions not yet wrapped by a named keyword. |
 
-Unrecognised tokens are reported on stderr (`Unrecognized keyword: <token>`) and skipped; the script continues with the next token.
+## errors in a script
+
+**Since GeoDMS 20.19.2** an error in a script is written to the session log (`/L`) and to the event
+log, as an error under the `commands` category, and the run goes on. The exit code of the process
+is not affected, so a test that must notice greps the log for `[E]`.
+
+* An unrecognised token is reported as `TestScript: Unrecognized keyword: <token>` and skipped; the
+  script continues with the next token on the line. Before 20.19.2 the message went to stderr only,
+  which a GUI process does not show, and the token still sent an uninitialised message to the main
+  window.
+* A line whose number does not parse, such as `WAIT abc`, is reported as
+  `TestScript: line <n> "<line>" skipped: <reason>` and skipped; the script continues with the next
+  line. Before 20.19.2 such a line hung the run: the script thread waited for a result that never
+  came, the GUI stayed open, and the log never got its `Logging ended` marker.
+* A `SEND` menu path that names a pop-up menu item which is not there is reported as
+  `TestScript: no menu item starts with '<name>'`, with the items at that level, and nothing is
+  fired for that path.
 
 ### ExportPrimaryData
 
