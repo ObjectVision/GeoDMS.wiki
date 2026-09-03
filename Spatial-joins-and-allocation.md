@@ -21,7 +21,7 @@ When the two sides share a key, the GeoDMS functions correspond to SQL one to on
 | `A LEFT JOIN B ON A.key = B.key`, B.key unique | [[rlookup]](A/key, B/key) | relation A → B, null where B has no such key |
 | `SELECT B.v FROM A LEFT JOIN B …` | [[rjoin]](A/key, B/key, B/v), which is rlookup followed by [[lookup]] | attribute of A |
 | `… GROUP BY A.id` with `SUM`, `COUNT`, `MIN` | [[sum]], [[pcount]], [[min]] over the relation | attribute of A, or of B over the other relation |
-| `A CROSS JOIN B WHERE cond` | [[combine]] and a [[selection|Selection functions]] on the product | pair domain, after materialising all of A × B |
+| `A CROSS JOIN B WHERE cond` | [[combine]] and a [[selection\|Selection functions]] on the product | pair domain, after materialising all of A × B |
 
 The last row is the general fallback and the one to avoid for anything but small sets: the [[Spatial join]] example sums population within 120 km that way, and its intermediate domain has #origins × #destinations rows. Everything below exists so that this product is never formed.
 
