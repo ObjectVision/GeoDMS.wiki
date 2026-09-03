@@ -56,6 +56,7 @@ attribute<float64> Result (MatrixR) := matr_mul(A, B, MatrixR);
 - [[matr_inv]]
 - [[matr_var]]
 - [[Matrix functions]]
+- [[Linear and logistic regression|Linear-and-logistic-regression]] - regression models built from matr_var, matr_inv and matr_mul
 
 ## since version
 

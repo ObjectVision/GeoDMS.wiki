@@ -41,6 +41,7 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 |:-|:-|:-|
 |[[Special characters]] |[[Indirect expression file/foldername\|Indirect expression file foldername]] |[[Discrete Allocation\|Discrete Allocation Example]]|
 |[[BAG relate attributes and make grids\|BAG relate attributes and make grids example]] |[[Date to Unix timestamp]] |[[Logit regression\|Logit-regression]] |
+|[[Linear and logistic regression\|Linear-and-logistic-regression]] | | |
 
 ## full configuration examples
 

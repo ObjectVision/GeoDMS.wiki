@@ -77,4 +77,4 @@ $({\\partial log \\sum\\limits_{j}w_{ij} \\over \\partial \\beta_p }
 
 # example
 
-logit regression of rehousing.
+[[Linear and logistic regression|Linear-and-logistic-regression]] estimates a binomial and a multinomial logit model of this form in a GeoDMS configuration, with the [[matrix functions]] and an [[iterate]] loop for the Newton-Raphson steps, and says how a nested logit fits the same building blocks.

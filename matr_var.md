@@ -63,6 +63,7 @@ attribute<float64> XtX_inv (CovDomain) := matr_inv(XtX);
 - [[matr_mul]]
 - [[matr_inv]]
 - [[Matrix functions]]
+- [[Linear and logistic regression|Linear-and-logistic-regression]] - regression models built from matr_var, matr_inv and matr_mul
 - [[var]] - for element-wise variance
 
 ## since version

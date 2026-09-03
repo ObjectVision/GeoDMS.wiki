@@ -58,6 +58,7 @@ attribute<float64> A_inv (Matrix3x3) := matr_inv(A);
 - [[matr_mul]]
 - [[matr_var]]
 - [[Matrix functions]]
+- [[Linear and logistic regression|Linear-and-logistic-regression]] - regression models built from matr_var, matr_inv and matr_mul
 
 ## since version
 
