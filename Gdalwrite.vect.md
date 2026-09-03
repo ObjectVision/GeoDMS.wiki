@@ -38,8 +38,8 @@ for consumers that read a column by its exact name.
 
 **Since GeoDMS 20.19.2** the column that carries a layer's [[geometry]] is recognized by its
 [[composition]] — `polygon`, `arc` or a point — and no longer by being called `geometry`.
-A geometry under another name, as in the [[ESRI Shapefile]] example that writes `region (polygon)`,
-now gives its layer that geometry type and its features their shape.
+A geometry under another name, say `region (polygon)`, now gives its layer that geometry type
+and its features their shape.
 
 **Before 20.19.2 it did not.** The layer was created without a geometry field, so its features had no
 shape and, for a shapefile, only the `.dbf` appeared next to the configured `.shp` — without an error.
@@ -58,6 +58,12 @@ So a layer written as a whole fails outright on 20.19.1 and writes shapeless fea
 earlier version, while a geometry [[attribute]] carrying its own `StorageName` was refused the same
 way on 20.19.0 too. Naming the column `geometry` avoids all of that and is what the examples on this
 wiki do; from 20.19.2 the name is free.
+
+That last case, a geometry [[attribute]] with its own `.shp` [[StorageName]] next to a `.dbf` on the
+[[domain unit]], is not a gdalwrite.vect configuration at all unless you say so: it needs
+`StorageType = "shp"`, the [[ESRI Shapefile]] storage manager, which writes the one attribute it is
+configured on and leaves the .dbf to the domain unit. Writing it with gdalwrite.vect instead makes
+GDAL create a whole layer, .dbf included, on top of the .dbf the domain unit writes.
 
 ## see also
 - [[gdal.vect]]

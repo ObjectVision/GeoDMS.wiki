@@ -20,7 +20,7 @@ The GeoDMS supports two ways of reading ESRI Shapefiles:
     - is shorter to configure
     - supports open options 
     - supports segmented data (If the file has more than 50.000 records, [[tiled domain]] with segments of maximum 50.000 entries will be made)
-- shapefile/[[dbf]] [[StorageManager]]
+- shapefile/[[dbf]] [[StorageManager]]: the GeoDMS specific ESRI shapefile storage manager, which keeps the .shp and the .dbf as two independent storages.
 
 ### gdal.vect
 
@@ -78,19 +78,19 @@ Shapefiles can also still be read with the GeoDMS specific shapefile/dbf Storage
 ```
 unit<uint32> location: StorageName = "%projDir%/data/location.dbf"
 {
-   attribute<point_rd> geometry: StorageName = "%projDir%/data/location.shp";
+   attribute<point_rd> geometry: StorageName = "%projDir%/data/location.shp", StorageType = "shp";
    attribute<string>   name;
 }
 
 unit<uint32> region: StorageName = "%projDir%/data/region.dbf"
 {
-   attribute<point_rd> region (polygon): StorageName = "%projDir%/data/region.shp";
+   attribute<point_rd> region (polygon): StorageName = "%projDir%/data/region.shp", StorageType = "shp";
    attribute<string>   name;
 }
 
 unit<uint32> road:  StorageName = "%projDir%/data/road.dbf"
 {
-   attribute<point_rd> geometry (arc): StorageName = "%projDir%/data/road.shp";
+   attribute<point_rd> geometry (arc): StorageName = "%projDir%/data/road.shp", StorageType = "shp";
    attribute<string>   name;
 }
 ```
@@ -98,6 +98,8 @@ unit<uint32> road:  StorageName = "%projDir%/data/road.dbf"
 The dbf file is configured as StorageName of the domain unit. The number of elements is read from this file. 
 
 The feature attribute with the coordinates is configured as subitem of the domain unit. This attribute is read from the explicitly configured .shp file. The .shx file is not configured, the file needs to be available in the same folder as the .shp file.
+
+**Since GeoDMS 17.0.0 the [[StorageType]] has to be spelled out.** Before that, a StorageName ending in .shp selected this storage manager on its extension; the extension now maps to [[gdal.vect]] instead. Reading mostly still succeeds through GDAL, so a configuration without a StorageType keeps working, but it is then read by a stricter reader: GDAL refuses a [[polygon]] whose rings are not closed, with _Check Failed Error: ring->getY(0) == ring->getY(numPoints-1)_, where this storage manager reads such a ring and closes it itself. The GeoDMS writes the rings of a polygon as it holds them, so a shapefile written by the GeoDMS itself can be one that only this storage manager reads back.
 
 The difference between the configuration of points, arcs and polygons is the configured [[composition type|composition]].
 </details>
@@ -115,7 +117,7 @@ The GeoDMS supports two ways of writing ESRI Shapefiles:
     - is more generic 
     - is shorter to configure
     - supports open options 
-- shapefile/dbf StorageManager
+- shapefile/dbf StorageManager: for the cases [[gdalwrite.vect]] cannot express, since it writes one layer in which every record has one geometry, as GDAL and ESRI require. This storage manager writes the .shp and the .dbf as two independent storages, so the [[feature attribute]] and the tabular attributes need not be one on one related.
 
 ### gdalwrite.vect
 
@@ -139,8 +141,8 @@ unit<uint32> region := SourceData/region
    attribute<string>   name               := SourceData/region/name;
 }
 
-unit<uint32> road
-:  StorageName = "%projDir%/vectordata/road.shp"
+unit<uint32> road := SourceData/road
+,  StorageName = "%projDir%/vectordata/road.shp"
 ,  StorageType = "gdalwrite.vect"
 {
    attribute<point_rd> geometry (arc) := SourceData/road/geometry;
@@ -186,34 +188,32 @@ This example shows how to export an ESRI Shapefile with a spatial index file (.q
 
 ### shapefile/dbf StorageManager
 
-Shapefiles can also still be written with the GeoDMS specific shapefile/dbf StorageManagers (mainly for backward compatibility).
+Shapefiles can also still be written with the GeoDMS specific shapefile/dbf StorageManagers. Use them where the [[feature attribute]] and the tabular attributes are not one on one related, which is what [[gdalwrite.vect]] (and ESRI) require: here the .shp and the .dbf are two independent storages, each configured on its own item.
 
 #### examples 
 <details><summary>how to configure writing point, polygon and arc data with shapefile/dbf StorageManager:</summary>
 
-The example shows how to export an ESRI Shapefile with a spatial index file (.qix extension). Furthermore the resulting .dbf file is resized to an optimal size, this we advise especially for all ESRI Shapefiles to keep the size of the .dbf file limited. 
-
 ```
 container export
 {
-   unit<uint32> optionSet := range(uint32, 0, 2);
-   attribute<string> GDAL_LayerCreationOptions (optionSet) : ["SPATIAL_INDEX=YES","RESIZE=YES"];
-
    unit<uint32> location := SourceData/location, StorageName = "%projDir%/data/location.dbf"
    {
-      attribute<point_rd> geometry := SourceData/Location/geometry, StorageName = "%projDir%/data/location.shp";
+      attribute<point_rd> geometry := SourceData/Location/geometry
+      ,  StorageName = "%projDir%/data/location.shp", StorageType = "shp";
       attribute<string>   name     := SourceData/Location/name;
    }
    
    unit<uint32> region := SourceData/region, StorageName = "%projDir%/data/region.dbf"
    {
-      attribute<point_rd> region (polygon) := SourceData/region/geometry,  StorageName = "%projDir%/data/region.shp";
+      attribute<point_rd> region (polygon) := SourceData/region/geometry
+      ,  StorageName = "%projDir%/data/region.shp", StorageType = "shp";
       attribute<string>   name             := SourceData/region/name;
    }
 
    unit<uint32> road := SourceData/road,  StorageName = "%projDir%/data/road.dbf"
    {
-      attribute<point_rd> geometry (arc) := SourceData/road/geometry, StorageName = "%projDir%/data/road.shp";
+      attribute<point_rd> geometry (arc) := SourceData/road/geometry
+      ,  StorageName = "%projDir%/data/road.shp", StorageType = "shp";
       attribute<string>   name           := SourceData/road/name;
    }
 }
@@ -221,11 +221,15 @@ container export
 
 The dbf file is configured as StorageName of the domain unit. The attributes (with supported .[[dbf]] [[value types|value type]]) are written to the .dbf file with this filename.
 
-The feature attribute is written to the explicitly configured .shp file.
+The feature attribute is written to the explicitly configured .shp file. An index file is also written together with it, with the same name but with the .shx extension.
 
-The feature attribute above is called _region_, not _geometry_. **Since GeoDMS 20.19.2** the geometry is recognized by its [[composition]], so any name will do. Before that, a geometry column under another name was either refused with _"driver ESRI Shapefile does not support writing of values type fpoint"_, or, where the whole layer was written at once, silently written without its shape. See [[gdalwrite.vect]]. 
+**Since GeoDMS 17.0.0 the [[StorageType]] = "shp" is required here**; without it the run stops on the feature attribute and no .shp file is written. Before that, a StorageName ending in .shp selected this storage manager on its extension; the extension now maps to [[gdal.vect]], which cannot write, so the run stops on the feature attribute with _Item has both a Calculation Rule and a read-only storage spec_.
 
-An index file is also written together with the .shp file, with the same name but with the .shx extension.
+Do not configure StorageType = "gdalwrite.vect" on the feature attribute instead. That writes a whole layer, .dbf included, over the .dbf that the domain unit writes, and which of the two survives depends on the order in which they run.
+
+The feature attribute above is called _region_, not _geometry_: this storage manager writes the item that carries the .shp StorageName, whatever its name. The name rule of [[gdalwrite.vect]], where the geometry is recognized by its [[composition]] **since GeoDMS 20.19.2**, applies there and not here.
+
+[[GDAL options]] have no effect on this storage manager, which reads none of them: a .qix spatial index and RESIZE are options of the GDAL ESRI Shapefile driver, see the [[gdalwrite.vect]] subparagraph above.
 
 The difference between the configuration of points, arcs and polygons is the configured [[composition type|composition]].
 </details>
