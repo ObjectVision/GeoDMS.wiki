@@ -6,7 +6,7 @@
 
 ## definition
 
-iterate instantiates *template* once per entry of the string [[attribute]] *iteration_names* and chains the iterations: the **first subitem** of each instantiation (by convention `currValue`) receives as expression the previous iteration's `nextValue` (the first iteration receives the expression held by the string [[parameter]] *init_expr_item*). The result container also exposes **lastValue**: the `nextValue` of the final iteration.
+iterate instantiates *template* once per entry of the string [[attribute]] *iteration_names* and chains the iterations: the **first subitem** of each instantiation (by convention `currValue`) receives as expression the previous iteration's `nextValue` (the first iteration receives the expression held by the string [[parameter]] *init_expr_item*). The result container also gets an item **lastValue** with the `nextValue` of the final iteration as its expression. That item is untyped, so a typed [[parameter]] or [[attribute]] cannot take `lastValue` as its calculation rule: the engine reports *ItemType DataItem is incompatible with the result of the calculation which is of type TreeItem* (checked with GeoDMS 20.19). Refer to the `nextValue` of the last iteration by name instead, `res/it2/nextValue` in the example below.
 
 ## example
 
@@ -21,7 +21,7 @@ template step
 container res := iterate(iters/name, step, init);
 ```
 
-res/lastValue results in 3.
+res/it2/nextValue results in 3. A worked example with attributes as the iterated value, the Newton-Raphson steps of a logistic regression, is on [[Linear and logistic regression|Linear-and-logistic-regression]].
 
 ## see also
 
