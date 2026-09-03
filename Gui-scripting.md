@@ -56,8 +56,10 @@ Token matching is case-sensitive. Where two names appear, both are accepted.
 ## errors in a script
 
 **Since GeoDMS 20.19.2** an error in a script is written to the session log (`/L`) and to the event
-log, as an error under the `commands` category, and the run goes on. The exit code of the process
-is not affected, so a test that must notice greps the log for `[E]`.
+log, as an error under the `commands` category, and the run goes on. When the script has run,
+`GeoDmsGuiQt` exits with code 1 instead of 0 if at least one script error was reported, so a test
+runner notices without reading the log; the log still says which line. Before 20.19.2 the exit
+code was 0 whatever the script had reported.
 
 * An unrecognised token is reported as `TestScript: Unrecognized keyword: <token>` and skipped; the
   script continues with the next token on the line. Before 20.19.2 the message went to stderr only,
