@@ -3,12 +3,25 @@
 ## syntax
 
 - arc_length(*arc_poly_dataitem*, *valuesunit of coordinate system*)
+- arc_length(*arc_poly_dataitem*)
 
 ## definition
 
 arc_length(*arc_poly_dataitem*, *valuesunit*) calculates the **length** of an [[arc]] or the **outline** of a [[polygon]] [[data item]] *arc_poly_dataitem*.
 
-The resulting [[values unit]] is configured as second [[argument]]. This gives an interpretation to the resulting values. It does not convert them. For example, if the coordinate system is in meters, then the resulting output is in meters, but you should also configure it to be interpreted as meters. If you want kilometers as output, you'll have to manually convert it to km.
+The resulting [[values unit]] is configured as second [[argument]]. **Since GeoDMS 20.3.0** it also
+converts: coordinates in metres read out as arc_length(*road/geometry*, km) give kilometres, where
+before 20.3.0 the second argument only relabelled the metres and you had to divide by 1000 yourself.
+A values unit whose [[metric]] does not match the metric of the coordinates at all is reported as a
+warning and still accepted as a label, which is deprecated behaviour.
+
+**Since GeoDMS 20.3.0** the second argument may also be left out. arc_length(*arc_poly_dataitem*)
+derives the resulting [[values unit]] from the coordinates themselves, so m for a
+[[coordinate system]] in metres.
+
+**Since GeoDMS 20.19.2** that single-argument form also works on coordinates that have a metric,
+which is the normal case for a projected [[SpatialReference]]. Before 20.19.2 it crashed the GeoDMS
+GUI on exactly those coordinates; see [[area]], where the same derivation is described.
 
 Furthermore, note that multi-linestrings are sequences of points that contain <null> values as separators between linestrings and that arc-length returns <null> for any point sequence that contains one or more <null> values. For multi-linestrings, use the function [[mls_length]].
 
@@ -27,7 +40,8 @@ If you want to calculate the [[perimeter]], use a [[split_polygon]] function fir
 ## example
 
 ```
-attribute<meter> road_length (Road) := arc_length(road/geometry, meter);
+attribute<meter> road_length    (Road) := arc_length(road/geometry, meter);
+attribute<meter> road_length_v2 (Road) := arc_length(road/geometry); // same values, meter derived from the coordinates
 ```
 
 |road/geometry                                       |road_length|
