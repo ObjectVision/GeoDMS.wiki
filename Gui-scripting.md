@@ -147,6 +147,11 @@ The `SEND` keyword takes a numeric command code matching the `CommandCode` enum 
 
 On non-Windows builds, the same command vocabulary works, but commands are invoked by direct method calls on the main window rather than through `WM_COPYDATA`. Most `SEND` codes are not implemented on Linux; only `WM_CLOSE` (via `SendMain` with message `16`), `WM_KEYDOWN` (`256`), `WM_CHAR` (`258`), and `WM_COMMAND` (`273`) are dispatched, plus `WmCopyActiveDmsControl` data forwarded to `DataView::OnCopyData`.
 
+The keywords are two hand-written lists, one per platform, so a keyword can be present on one and
+missing on the other. `SaveValueInfo` is dispatched on Linux **since GeoDMS 20.19.2**: the Linux
+list, written in April 2026, had left it out, so a Linux run of a script with it reported an
+unrecognised keyword and wrote no file (#1239).
+
 ## example
 
 ```text
