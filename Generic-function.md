@@ -22,7 +22,7 @@ The constraint keywords name classes over the closed universe of GeoDMS value ty
 | `floats` | floating-point value types |
 | `uints` / `unsigned_ints` | unsigned integer value types |
 | `sints` / `signed_ints` | signed integer value types |
-| `domains` | value types usable as a [[domain unit|Unit]] |
+| `domains` | value types usable as a [[domain unit\|Unit]] |
 | `points` | point value types |
 | `domain_points` | point types eligible as a grid domain |
 

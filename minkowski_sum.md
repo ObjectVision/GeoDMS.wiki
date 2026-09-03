@@ -57,8 +57,8 @@ bit-for-bit:
 |---|---|---|---|
 | `bp_minkowski_sum`   | [[boost polygon]] | spoint, ipoint | its own convolution, under the winding rule |
 | `cgal_minkowski_sum` | CGAL | all point types | `CGAL::minkowski_sum_2`, exact reduced convolution |
-| `bg_minkowski_sum`   | [[boost geometry|boost-polygon]] | all point types | union of convex cells (see below) |
-| `geos_minkowski_sum` | [[GEOS|Geos]] | dpoint only | union of convex cells, one cascaded union |
+| `bg_minkowski_sum`   | [[boost geometry\|boost-polygon]] | all point types | union of convex cells (see below) |
+| `geos_minkowski_sum` | [[GEOS\|Geos]] | dpoint only | union of convex cells, one cascaded union |
 
 boost.geometry and GEOS have no Minkowski primitive, so for those the kernel is split into convex
 parts and the sum is assembled as the union of the geometry shifted to each part, together with the

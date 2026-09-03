@@ -57,9 +57,9 @@ The concepts of GeoDMS map naturally onto what you already know (see also [[Rela
 | vectorised arithmetic on columns | an [[expression]]; all operations are vectorised |
 | `df.merge(other, on=key)` | [[rjoin]], or a [[relation]] with [[lookup]] |
 | `df.groupby('region')['x'].sum()` | `sum(x, region_rel)`, see [[aggregation functions]] |
-| chunking large rasters by hand, or dask | automatic [[tiling|GeoDMS Default Tiling]] |
-| ad-hoc caching: pickles and parquet dumps scattered through code | [[strategic decoupling|Strategic decoupling]]: intermediates declared as storages in the configuration |
-| units tracked in your head or in comments | [[units|Unit]] with a metric, checked by the engine |
+| chunking large rasters by hand, or dask | automatic [[tiling\|GeoDMS Default Tiling]] |
+| ad-hoc caching: pickles and parquet dumps scattered through code | [[strategic decoupling\|Strategic decoupling]]: intermediates declared as storages in the configuration |
+| units tracked in your head or in comments | [[units\|Unit]] with a metric, checked by the engine |
 
 A groupby-sum in pandas:
 
