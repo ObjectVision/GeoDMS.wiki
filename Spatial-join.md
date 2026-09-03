@@ -1,4 +1,6 @@
 
+This example joins two point sets on a distance condition through the Cartesian product of their domain units, which is the general form of a spatial join and the one to use only for small sets: the intermediate domain has #Orgs × #Dests rows. For the functions that evaluate such a condition with a spatial index instead, and how their results relate to a JOIN in SQL, see [[Spatial joins and allocation]].
+
 To sum population per origin over all destinations within 120 km Euclidean:
 
 ```

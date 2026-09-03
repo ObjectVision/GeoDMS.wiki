@@ -53,4 +53,5 @@ unit<uint32> overlay := geos_overlay_polygon(land_use/geometry, district/geometr
 * [geos_polygon_connectivity](geos_polygon_connectivity)
 * [bg_overlay_polygon](bg_overlay_polygon)
 * [bp_overlay_polygon](bp_overlay_polygon)
+* [[Spatial joins and allocation]] - *the overlay as a spatial inner join*
 

@@ -2,7 +2,7 @@ Back to [[Geometric functions]]
 
 ----
 
-Point-polygon operators relate [[point]] geometries to [[polygon]] geometries, and convert between points and vertex sequences. These are among the most commonly used operators in spatial analysis, enabling joins between point datasets and area datasets.
+Point-polygon operators relate [[point]] geometries to [[polygon]] geometries, and convert between points and vertex sequences. These are among the most commonly used operators in spatial analysis, enabling joins between point datasets and area datasets. How these joins relate to the other matching functions, and to a JOIN in SQL, is described in [[Spatial joins and allocation]].
 
 * [[point_in_polygon]] - *for each point, return the index of the polygon that contains it (or null if none)*
 * [[point_in_ranked_polygon]] - *for each point, return the index of the polygon that contains it according to a ranking attribute; used when polygons may overlap*

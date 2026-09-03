@@ -143,5 +143,6 @@ unit<uint32> OD := impedance_matrix(
 * [Impedance options](Impedance-options) - detailed options documentation
 * [Impedance general](Impedance-general) - algorithm description
 * [griddist](griddist) - for grid-based shortest paths
+* [[Spatial joins and allocation]] - the od-pair set as a spatial inner join, and the interaction model as its aggregation
 
 *GeoDMS ©[Object Vision BV](https://objectvision.nl/). Source code distributed under [GNU GPL-3](https://github.com/ObjectVision/GeoDMS/blob/v14/license.txt). Documentation distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).*

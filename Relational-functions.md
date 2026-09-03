@@ -1,4 +1,4 @@
-Relational [[functions|Operators and functions]] are used to relate [[data items|data item]] of different [[domain units|domain unit]] like [[lookup]] or [[rjoin]] or create new domain units like [[unique]]. 
+Relational [[functions|Operators and functions]] are used to relate [[data items|data item]] of different [[domain units|domain unit]] like [[lookup]] or [[rjoin]] or create new domain units like [[unique]]. For the spatial counterparts of a join, and how they lead on to allocation, see [[Spatial joins and allocation]]. 
 
 Selection functions can be found on the separate page: [[Selection functions]].
 

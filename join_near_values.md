@@ -86,6 +86,7 @@ attribute<float64> distance (NearbyPairs) :=
 - [[connect_info]] - detailed nearest point information
 - [[Geometric functions]]
 - [[Relational functions]]
+- [[Spatial joins and allocation]] - *this function among the other pair-producing joins*
 
 ## since version
 

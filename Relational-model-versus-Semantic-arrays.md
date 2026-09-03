@@ -47,3 +47,4 @@ See for example the Select From Where example.
 
 -   See [[DDL]] for how to configure SQL data definition statements (Create Table, Alter Table, ..)
 -   See [[DML]] for how to configure SQL data manipulation statements (Select Statements)
+-   See [[Spatial joins and allocation]] for how the join of the relational model maps onto the spatial matching functions, and where the analogy stops

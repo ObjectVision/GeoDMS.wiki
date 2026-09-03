@@ -162,3 +162,7 @@ container allocate_discrete :=
 ## full script
 
 -   [[full discrete alloc script]]
+
+## see also
+
+- [[Spatial joins and allocation]] - *where allocation stands among the functions that match two domain units, from the join on a key to the allocation under claims*

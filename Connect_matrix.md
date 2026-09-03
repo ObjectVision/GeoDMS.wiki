@@ -97,4 +97,5 @@ attribute<uint32>  nr_turbines      (pand) := pcount(pand2turbine/arc_rel);
 
 - [[connect_info]] - *only the nearest point per feature*
 - [[dist_matrix]] - *the same pairs, without the cut-point members*
+- [[Spatial joins and allocation]] - *the pair domain as an inner join, and its aggregation to a left join*
 - [[connect]]

@@ -28,6 +28,7 @@ The GeoDMS configuration language is a [declarative](https://en.wikipedia.org/wi
 -   [[Expression]]
 -   [[Geography]]
 -   [[Relational model versus Semantic arrays]]
+-   [[Spatial joins and allocation]]
 -   [[Template]]
 -   [[Classification]]
 -   [[Visualisation Style]]
