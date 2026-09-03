@@ -34,6 +34,31 @@ attribute configured as `Value` produces a column named `value`. See
 [[case sensitivity|Tree-item-name]] for the rule, the measured before/after, and what it means
 for consumers that read a column by its exact name.
 
+## the geometry column may have any name
+
+**Since GeoDMS 20.19.2** the column that carries a layer's [[geometry]] is recognized by its
+[[composition]] — `polygon`, `arc` or a point — and no longer by being called `geometry`.
+A geometry under another name, as in the [[ESRI Shapefile]] example that writes `region (polygon)`,
+now gives its layer that geometry type and its features their shape.
+
+**Before 20.19.2 it did not.** The layer was created without a geometry field, so its features had no
+shape and, for a shapefile, only the `.dbf` appeared next to the configured `.shp` — without an error.
+**20.19.1** turned that silence into a refusal:
+
+```
+GDAL Error: driver ESRI Shapefile does not support writing of values type fpoint
+```
+
+because the column was measured against the driver's creation *field* types, and no OGR field type
+corresponds to `fpoint`, `dpoint` or `spoint`. A geometry is not a field: the driver writes it as
+coordinates, so its field types say nothing about it, and a shapefile stores those coordinates as
+doubles whichever point [[value type]] the model uses.
+
+So a layer written as a whole fails outright on 20.19.1 and writes shapeless features on every
+earlier version, while a geometry [[attribute]] carrying its own `StorageName` was refused the same
+way on 20.19.0 too. Naming the column `geometry` avoids all of that and is what the examples on this
+wiki do; from 20.19.2 the name is free.
+
 ## see also
 - [[gdal.vect]]
 - [[gdalwrite.grid]]

@@ -221,7 +221,9 @@ container export
 
 The dbf file is configured as StorageName of the domain unit. The attributes (with supported .[[dbf]] [[value types|value type]]) are written to the .dbf file with this filename.
 
-The feature attribute is written to the explicitly configured .shp file. 
+The feature attribute is written to the explicitly configured .shp file.
+
+The feature attribute above is called _region_, not _geometry_. **Since GeoDMS 20.19.2** the geometry is recognized by its [[composition]], so any name will do. Before that, a geometry column under another name was either refused with _"driver ESRI Shapefile does not support writing of values type fpoint"_, or, where the whole layer was written at once, silently written without its shape. See [[gdalwrite.vect]]. 
 
 An index file is also written together with the .shp file, with the same name but with the .shx extension.
 
