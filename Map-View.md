@@ -4,6 +4,8 @@ _[[User Guide GeoDMS GUI]]_ - map view
 
 The map view presents [[data items|data item]] that can be geographically located. Each map view has a [projection](https://en.wikipedia.org/wiki/Map_projection), indicating a coordinate system. For instance in Dutch applications usually the "[Rijks Driehoek (RD)](https://nl.wikipedia.org/wiki/Rijksdriehoeksco%C3%B6rdinaten)" coordinate system is used. [EPSG](https://en.wikipedia.org/wiki/EPSG_Geodetic_Parameter_Dataset) codes are used as identifiers for the most common coordinate systems. The EPSG code is shown in the title of each map view, if configured as [[SpatialReference]] [[property]] for the base unit of the [[coordinate system|How to configure a coordinate system]].
 
+**Since GeoDMS 20.19.2** the title of a map view names the view itself first, then the coordinate system and the active layer: _MapView with EPSG:28992 - Active layer: buurt (#buurt = 14,262)_. When the base unit declares neither a [[SpatialReference]] nor a [[Label property|Property]] to stand in for it, the title reads _MapView No SpatialReference_, followed by the active layer as usual. Up to and including GeoDMS 20.19.1 nothing at all was written for the coordinate system in that case, so the title began with a bare comma and gave no indication that the SpatialReference was missing.
+
 A map view consists of layers, each layer is related to one or more data items. All geographically related data items using the same projection can be combined in the same map view window. They can also be opened in multiple separate map views. The number of opened map views is not limited.
 
 By double clicking on an element, a [[ValueInfo]] window appears.

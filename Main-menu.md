@@ -46,6 +46,9 @@ chart stand apart.
 * **Scatter Chart**: Activate a chart that plots the active data item's values against their row number.
 * **Line Chart**: Activate a chart that connects the active data item's values, in row order, with a line.
 * **Bar Chart**: Activate a chart that draws the active data item's values as vertical bars.
+
+**Since GeoDMS 20.19.2** the title of a chart window names the kind of chart it shows: _Histogram of x_, _Scatterplot of x_, _Line Chart of x_ or _Bar Chart of x_, where all four used to read _Chart of x_. The title follows the chart, not the menu entry that opened it, so switching the drawing with **Show chart as ...** in the pop-up menu of the layer control retitles the window as well.
+
 * **Calculation times**: Activate a Window with the calculation times and memory usage of the last task that took more than 1 second to complete. This option becomes enabled if such tasks are available.
 * **List of loaded Configuration Files**: Activate a Window with the currently loaded configuration files, including their read date & time.<br>
 ![](images/GUI/horizontal_line.png)
