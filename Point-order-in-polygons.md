@@ -10,6 +10,11 @@ The following rules apply to the sequence of points in a [[polygon]]:
 
 If the sequence of points is configured manually and used in the [[sequence2points]], always configure the correct sequence, although for the map and functions like [[point_in_polygon]] an incorrect sequence might not matter.
 
+Rule 3 is the one the engine repairs for you on the way out: **since GeoDMS 20.19.2** both shapefile
+writers close a ring that the value left open, so an [[ESRI Shapefile]] the GeoDMS writes can be read
+back by [[gdal.vect]], QGIS and ArcGIS. Rules 1 and 2 are never touched by a writer — see
+[[fix_winding_order]] and [[reverse_polygon]] below.
+
 ## multi-polygons
 
 A multi-polygon lives in the same single point sequence. Each ring is written closed, one after

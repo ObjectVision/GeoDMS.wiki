@@ -99,7 +99,9 @@ The dbf file is configured as StorageName of the domain unit. The number of elem
 
 The feature attribute with the coordinates is configured as subitem of the domain unit. This attribute is read from the explicitly configured .shp file. The .shx file is not configured, the file needs to be available in the same folder as the .shp file.
 
-**Since GeoDMS 17.0.0 the [[StorageType]] has to be spelled out.** Before that, a StorageName ending in .shp selected this storage manager on its extension; the extension now maps to [[gdal.vect]] instead. Reading mostly still succeeds through GDAL, so a configuration without a StorageType keeps working, but it is then read by a stricter reader: GDAL refuses a [[polygon]] whose rings are not closed, with _Check Failed Error: ring->getY(0) == ring->getY(numPoints-1)_, where this storage manager reads such a ring and closes it itself. The GeoDMS writes the rings of a polygon as it holds them, so a shapefile written by the GeoDMS itself can be one that only this storage manager reads back.
+**Since GeoDMS 17.0.0 the [[StorageType]] has to be spelled out.** Before that, a StorageName ending in .shp selected this storage manager on its extension; the extension now maps to [[gdal.vect]] instead. Reading mostly still succeeds through GDAL, so a configuration without a StorageType keeps working, but it is then read by a stricter reader: GDAL refuses a [[polygon]] whose rings are not closed, with _Check Failed Error: ring->getY(0) == ring->getY(numPoints-1)_, where this storage manager reads such a ring and closes it itself.
+
+A shapefile the GeoDMS itself wrote **before 20.19.2** can be exactly such a file, because both writers stored the rings of a polygon as the value held them — see _polygon rings are closed on write_ under Write below. Reading such an older file back needs `StorageType = "shp"`, or rewriting it with 20.19.2 or later.
 
 The difference between the configuration of points, arcs and polygons is the configured [[composition type|composition]].
 </details>
@@ -118,6 +120,32 @@ The GeoDMS supports two ways of writing ESRI Shapefiles:
     - is shorter to configure
     - supports open options 
 - shapefile/dbf StorageManager: for the cases [[gdalwrite.vect]] cannot express, since it writes one layer in which every record has one geometry, as GDAL and ESRI require. This storage manager writes the .shp and the .dbf as two independent storages, so the [[feature attribute]] and the tabular attributes need not be one on one related.
+
+### polygon rings are closed on write
+
+**Since GeoDMS 20.19.2** both writers close the rings of a [[polygon]] as the ESRI specification
+requires: where the value does not repeat a ring's first point at the end, the writer appends it.
+This applies to [[gdalwrite.vect]] and to the shapefile/[[dbf]] storage manager alike, and it is the
+only place where the written coordinates differ from the ones the [[feature attribute]] holds.
+
+**Before 20.19.2** the rings were stored exactly as held, so a value with an unclosed ring produced a
+file that violates the specification and that the GeoDMS's own default reader refuses:
+
+```
+gdal Warning(1): Non closed ring detected. To avoid accepting it, set the
+                 OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+Check Failed Error: ring->getY(0) == ring->getY(numPoints-1)
+```
+
+Only `StorageType = "shp"` read such a file back, because that reader closes a ring itself, so the
+defect stayed invisible in a configuration that wrote and re-read with the same storage manager and
+surfaced the moment the file went to [[gdal.vect]], QGIS or ArcGIS. Note that a value can only be
+unclosed when the [[polygon]] has a **single** ring: a multi-ring value delimits its rings by a point
+that repeats the ring's own first point, so its rings are closed by construction. Files written by an
+older version stay as they are; rewrite them, or read them with `StorageType = "shp"`.
+
+Closing at write time does not repair a point sequence that is wrong in other ways. Winding order is
+not touched here — see [[Point order in polygons]] and [[fix_winding_order]].
 
 ### gdalwrite.vect
 

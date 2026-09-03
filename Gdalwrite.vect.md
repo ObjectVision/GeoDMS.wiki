@@ -65,6 +65,18 @@ That last case, a geometry [[attribute]] with its own `.shp` [[StorageName]] nex
 configured on and leaves the .dbf to the domain unit. Writing it with gdalwrite.vect instead makes
 GDAL create a whole layer, .dbf included, on top of the .dbf the domain unit writes.
 
+## polygon rings are closed on write
+
+**Since GeoDMS 20.19.2** every ring of a [[polygon]] is written closed: where the value does not
+repeat a ring's first point at the end, gdalwrite.vect appends it before handing the ring to GDAL.
+Closure is what the ESRI Shapefile specification and OGC simple features require, and GDAL does not
+add the point for us.
+
+**Before 20.19.2** the ring went out as held, so a single-ring polygon that the model left open
+produced a file that [[gdal.vect]] refuses to read back, with _Check Failed Error: ring->getY(0) ==
+ring->getY(numPoints-1)_. See [[ESRI Shapefile]] for the message in full, for why only single-ring
+values can be affected, and for what to do with a file an older version wrote.
+
 ## see also
 - [[gdal.vect]]
 - [[gdalwrite.grid]]
