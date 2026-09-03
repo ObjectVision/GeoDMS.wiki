@@ -71,9 +71,9 @@ When only the nearest match per row is wanted, a function that decides it intern
 | the nearest arc or polygon outline for each point, and where on it | [[connect_info]], or [[dist_info]] for the distance alone | container, resp. attribute, of the points: arc_rel, dist, CutPoint |
 | the nearest point for each arc | connect_info(points, arcs), the reversed order, since GeoDMS 20.19.2 | container of the arcs: point_rel, dist |
 | the polygon each point lies in | [[point_in_polygon]], or [[point_in_ranked_polygon]] where polygons overlap | relation points → polygons, null outside all of them |
-| the impedance to the nearest destination, over a network | [[impedance_table|impedance_table(...)]] with the destinations as start points | attribute of the nodes, see [[Impedance example origin to nearest destination]] |
+| the impedance to the nearest destination, over a network | [[impedance_table\|impedance_table(...)]] with the destinations as start points | attribute of the nodes, see [[Impedance example origin to nearest destination]] |
 | the nearest destination whose capacity admits the origin's weight | [[capacitated_connect]] | relation origins → destinations; the capacity is a condition per pair, like the key of [[connect_eq]], not a budget the earlier origins use up |
-| one land use type per land unit, under regional claims | [[discrete_alloc|Function-discrete-alloc]] | the landuse attribute of the land units, with a shadow price per claim |
+| one land use type per land unit, under regional claims | [[discrete_alloc\|Function-discrete-alloc]] | the landuse attribute of the land units, with a shadow price per claim |
 
 [[impedance_matrix]] belongs here too when its `interaction(…)` section is used without any `od:` product: the per-origin and per-destination sums $D_i$, $M_{ix}$, $C_j$, $M_{xj}$ and the link flows are then accumulated while each origin's tree is grown and no pair is stored, which is the `GROUP BY` without the join table. [[Impedance options]] describes the products; [[Impedance interaction potential]] how to get the pair-level $t_{ij}$ and $M_{ij}$ back when they are wanted.
 
