@@ -12,6 +12,8 @@ The result is a [[data item]] for the domain unit of the *point_dataitem_org* wi
 
 ## description
 
+The capacity is a condition per pair, not a budget: it is not reduced by the origins already connected to a destination, so the origins do not compete for it and the result does not depend on their order. For an allocation in which destinations do get used up, see [[Spatial joins and allocation]].
+
 The *point_dataitem_dest* argument should contain unique geometries. Use the [[unique]] function to make a domain unit with unique geometries.
 
 ## applies to
