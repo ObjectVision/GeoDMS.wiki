@@ -26,7 +26,7 @@ function.
 
 ## changed restriction
 
-Since version 20.2.0 the first argument is expected to have [[composition type|composition]] **multipoint**. Passing an **arc** or **polygon** attribute is deprecated: it still works but produces a deprecation warning, and is slated to become an error in a future major version. Construct genuine multipoint geometry with [[points2sequence|points2multi_point]]. Before 20.2.0 this operator accepted arc or polygon geometry (their coordinates were treated as a set of points).
+Since version 20.2.0 the first argument is expected to have [[composition type|composition]] **multipoint**. Passing an **arc** or **polygon** attribute is deprecated: it still works but produces a deprecation warning, and from GeoDMS 21 it is an error. Construct genuine multipoint geometry with [[points2sequence|points2multi_point]]. Before 20.2.0 this operator accepted arc or polygon geometry (their coordinates were treated as a set of points).
 
 ## since version
 

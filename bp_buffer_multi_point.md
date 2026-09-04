@@ -31,7 +31,7 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 
 ## changed restriction
 
-Since version 20.2.0 the first argument is expected to have **multipoint** [composition type](Composition). Passing an **arc** or **polygon** attribute is deprecated: it still works but produces a deprecation warning, and is slated to become an error in a future major version. Construct genuine multipoint geometry with [points2multi_point](Points2sequence). Before 20.2.0 this operator accepted arc or polygon geometry (their coordinates were treated as a set of points).
+Since version 20.2.0 the first argument is expected to have **multipoint** [composition type](Composition). Passing an **arc** or **polygon** attribute is deprecated: it still works but produces a deprecation warning, and from GeoDMS 21 it is an error. Construct genuine multipoint geometry with [points2multi_point](Points2sequence). Before 20.2.0 this operator accepted arc or polygon geometry (their coordinates were treated as a set of points).
 
 ## since version
 
