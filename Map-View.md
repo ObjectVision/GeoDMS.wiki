@@ -45,6 +45,22 @@ These keyboard shortcuts are sent to the desktop component that has the keyboard
 
 **Since GeoDMS 20.15.1** a click in a map view always moves the keyboard focus to that view. In the versions 20.0.0 up to and including 20.15.0 the focus could remain on the component that was used before — usually the treeview, after activating another item there — so the keyboard shortcuts silently stopped working, while the mouse wheel kept zooming. This was most noticeable in a remote desktop session, in which the mouse wheel is often not forwarded to the application.
 
+## tooltip
+
+Resting the mouse pointer on a layer raises a tooltip describing what is under it. For a grid [[layer|Map View Layers]] it names the grid location as _[column, row]_, followed by the index of that cell in the [[grid domain|Grid Domain]], the row it occupies in the data when the domain is [[tiled|Tiled Domain]] and that row differs from the index, and the value of the active [[attribute]] there:
+
+_GridLayer_
+_[15, 19], Index: 15,215, DataRow: 3,815, Value: 34_
+
+A tooltip is only raised for a layer the pointer is actually on, so a position outside the extent of every layer raises none at all.
+
+**Since GeoDMS 20.19.3** a position that is inside a grid layer but on no cell of it reports the grid location and stops, with _not in any tile_ in place of the data row and the value:
+
+_GridLayer_
+_[382, 60], Index: 48,382, not in any tile_
+
+This is possible only for a domain tiled with the irregular form of [[TiledUnit]], whose tiles are not required to cover the source range without gaps — a [[TiledUnit]] over a sparse study area, one tile per continent for instance, leaves the sea uncovered. Up to and including GeoDMS 20.19.2 moving the mouse over such a position **terminated the GeoDMS GUI**, with no error message and without writing a [[crash dump|Debugging]]: the engine looked the cell up anyway and read past the end of the tile administration. To a user this looked like the window simply disappearing. Selecting a rectangle, circle or polygon that reached across an uncovered part of such a grid could end the same way, and no longer does.
+
 ## topics
 - [[layers|Map View Layers]]
 - [[tools|Map view Tools]]

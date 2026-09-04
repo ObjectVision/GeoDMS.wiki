@@ -89,3 +89,5 @@ unit<ipoint> domain_sub := TiledUnit(StudyAreaTile/LB_sub, StudyAreaTile/UB_sub)
 
 ## remarks
 For two-dimensional regular tiling, sorted-value optimisations downstream are only available when the tiling has a single column (i.e. horizontal stripes of full width). Square tilings such as 256 by 256 prevent these optimisations but are typically the better choice for raster operations because they match the GeoDMS default tile layout and the block layout of well-tiled GeoTIFF source data.
+
+When an irregularly tiled grid domain is shown in a [[map view|Map View]], the cells in the gaps do not exist: **since GeoDMS 20.19.3** the tooltip over such a position reports the grid location and _not in any tile_ instead of a value. Up to and including 20.19.2 moving the mouse there terminated the GUI; see [[Map View]].
