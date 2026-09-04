@@ -19,7 +19,9 @@ The iif function results in a data item with the same [[domain unit]] and [[valu
 attribute<crs> geometry (poly) := use_override ? overrides/geometry[overrides_rel] : geometry;
 ```
 
-Before 20.19.3 the result of such a choice was always an **arc**. The declared **poly** was then reported as deprecated (*the declared ValueComposition 'poly' differs from the 'arc' of the calculation result*) and replaced by that arc, which propagated to every item reading the attribute, so the choice had to be written as a [[lookup]] in a [[union_unit]] of both geometries instead. When *then* and *else* have a different composition type, the result is an **arc**, the composition type that can hold both.
+Before 20.19.3 the result of such a choice was always an **arc**. The declared **poly** was then reported as deprecated (*the declared ValueComposition 'poly' differs from the 'arc' of the calculation result*) and replaced by that arc, which propagated to every item reading the attribute, so the choice had to be written as a [[lookup]] in a [[union_unit]] of both geometries instead.
+
+When *then* and *else* have a **different** composition type, there is no composition type that describes the result, since it would be part ring and part polyline. The GeoDMS reports this as deprecated and results in **poly**, the rule it has always used for such a mixture; **from GeoDMS 21 it is an error**. Make the two branches agree instead, with [[points2sequence]], [[points2polygon]] or [[points2multi_point]].
 
 iif statements can be nested, but it is advised to use the [[switchcase]] function for nested statements.
 

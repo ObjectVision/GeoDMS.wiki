@@ -22,4 +22,8 @@ The composition type of a calculated feature attribute follows from its [[expres
 
 and continues with the calculated composition type, which is also what the item hands on to its readers. This is slated to become an error in a future major version, so configuration and expression should be made to agree.
 
-Operators that select or copy geometry keep the composition type of their argument: a [[lookup]], [[union_data]], a [[convert]] or value type cast, and, **since GeoDMS 20.19.3**, [[iif]] and the `? :` operator when both value arguments have the same composition type (before that they always resulted in an **arc**). Operators that construct geometry set it: [[points2sequence]] results in **arc**, [[points2polygon]] in **poly** and [[points2multi_point]] in **multipoint**.
+Operators that construct geometry set the composition type: [[points2sequence]] results in **arc**, [[points2polygon]] in **poly** and [[points2multi_point]] in **multipoint**.
+
+Operators that only select or copy geometry keep the composition type of their argument: a [[lookup]], [[union_data]], [[union]], a [[convert]] or value type cast, and, **since GeoDMS 20.19.3**, [[iif]] and the `? :` operator. Before 20.19.3 iif and `? :` always resulted in an **arc**, and a **multipoint** argument came out of a lookup, union and union_data as an **arc** as well.
+
+When the value arguments of such an operator have **different** composition types, no composition type describes the result: it would be part ring and part polyline, and the composition type is what a [[StorageManager]] writes as its geometry type. The GeoDMS reports this as deprecated and results in **poly**, the rule it has always used for such a mixture, and **from GeoDMS 21 it is an error**. Make the arguments agree instead.
