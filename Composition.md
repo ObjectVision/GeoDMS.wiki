@@ -11,3 +11,15 @@ The composition type is configured for [[feature attributes|feature attribute]] 
 Multipoint geometry can be read from vector sources (e.g. ESRI shapefiles or other formats via gdal.vect) and, since GeoDMS 20.2.0, constructed from a point table with [[points2sequence|points2multi_point]].
 
 For [[point]] feature attributes no composition type has to be configured.
+
+## composition type of a calculated attribute
+
+The composition type of a calculated feature attribute follows from its [[expression]]. When the configured composition type differs from the calculated one, the GeoDMS reports
+
+```
+[W] /polys/geometry: Depreciated: the declared ValueComposition 'poly' differs from the 'arc' of the calculation result.
+```
+
+and continues with the calculated composition type, which is also what the item hands on to its readers. This is slated to become an error in a future major version, so configuration and expression should be made to agree.
+
+Operators that select or copy geometry keep the composition type of their argument: a [[lookup]], [[union_data]], a [[convert]] or value type cast, and, **since GeoDMS 20.19.3**, [[iif]] and the `? :` operator when both value arguments have the same composition type (before that they always resulted in an **arc**). Operators that construct geometry set it: [[points2sequence]] results in **arc**, [[points2polygon]] in **poly** and [[points2multi_point]] in **multipoint**.

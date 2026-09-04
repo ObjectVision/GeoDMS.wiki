@@ -13,6 +13,14 @@ iif(*condition*, *then*, *else*) or *condition* ? *then* : *else* results in a [
 
 The iif function results in a data item with the same [[domain unit]] and [[values unit]] as the subexpressions *then* and *else*.
 
+**Since GeoDMS 20.19.3** the result also keeps the [[composition|Composition]] type of *then* and *else* when both have the same one, so choosing between two polygon attributes results in a polygon attribute:
+
+```
+attribute<crs> geometry (poly) := use_override ? overrides/geometry[overrides_rel] : geometry;
+```
+
+Before 20.19.3 the result of such a choice was always an **arc**. The declared **poly** was then reported as deprecated (*the declared ValueComposition 'poly' differs from the 'arc' of the calculation result*) and replaced by that arc, which propagated to every item reading the attribute, so the choice had to be written as a [[lookup]] in a [[union_unit]] of both geometries instead. When *then* and *else* have a different composition type, the result is an **arc**, the composition type that can hold both.
+
 iif statements can be nested, but it is advised to use the [[switchcase]] function for nested statements.
 
 In the evaluation of an iif function, both *then* and *else* subexpressions are calculated. Use an [[indirect expression]] if the calculation of one of both subexpressions is time consuming or illogical.
