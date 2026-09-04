@@ -17,10 +17,11 @@ For [[point]] feature attributes no composition type has to be configured.
 The composition type of a calculated feature attribute follows from its [[expression]]. When the configured composition type differs from the calculated one, the GeoDMS reports
 
 ```
-[W] /polys/geometry: Depreciated: the declared ValueComposition 'poly' differs from the 'arc' of the calculation result.
+[W] /shapes/geometry: Depreciated: the declared ValueComposition 'poly' differs from the 'multipoint' of the calculation result of union_data(., mp)[id(.)].
+[W] Make the configuration explicit about the intended composition (use points2sequence for arc, points2polygon for poly and points2multi_point for multipoint). This will become an error in GeoDms 21.
 ```
 
-and continues with the calculated composition type, which is also what the item hands on to its readers. This is slated to become an error in a future major version, so configuration and expression should be made to agree.
+and continues with the calculated composition type, which is also what the item hands on to its readers. The item named is the one that carries the differing declaration, so that is where the configuration has to change. **Since GeoDMS 20.19.3** the message also quotes the calculation rule of that item, as the starting point for finding what decided the composition: the deciding operator is often not in the rule itself but in an item the rule refers to, since the operators listed below pass a composition on rather than construct one. **From GeoDMS 21 the difference is an error**, so configuration and expression should be made to agree.
 
 Operators that construct geometry set the composition type: [[points2sequence]] results in **arc**, [[points2polygon]] in **poly** and [[points2multi_point]] in **multipoint**.
 
