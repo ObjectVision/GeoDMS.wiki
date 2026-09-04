@@ -99,5 +99,28 @@ Two shapes are refused rather than half-honoured:
 
 An IntegrityCheck is refused on the writing side too, on any item below a storage holder that is being written: it would suppress the dictionary altogether, leaving an `.mmd` that cannot be read back. Configure the check on the storage holder instead.
 
+## DisableStorage below a storage holder is refused
+
+Everything below the storage holder is part of the store. **Since GeoDMS 20.19.3** an item below a holder that is being written and that carries [[DisableStorage]] `= "True"` makes the write fail, naming the item:
+
+```
+[[/store/meta/domain]] DisableStorage is not supported below the MMD storage C:/.../store.mmd that is being written:
+every item below its holder /store is part of the store. Move this item outside the holder or drop the property.
+```
+
+Before that, such an item was silently left out of the dictionary, and any attribute declared on a DisableStorage'd unit was written against a domain the dictionary did not carry. A template's case parameter with `DisableStorage = "True"` fared worse: the property was lost on instantiation, so the parameter unit was written as a stored domain of its own, with a copy of the argument attribute beside it. The store read back without complaint; only an expression combining, say, `store/meta/UPPER` with the store itself failed, with a *Domain mismatch* naming `store/meta/domain`. Expect the refusal to fire on the first write after upgrading for a configuration that instantiates such a template below an MMD holder: put the instantiation outside the holder, or declare the group's attributes on the holder's own domain, `(..)`, and let the template do without a domain parameter.
+
+The refusal concerns what a configuration declares. A unit whose calculation result carries sub-items of its own, such as `unit<uint32> sub := select_with_attr_by_org_rel(...)`, still shows the result's `org_rel` below `sub`; that inherited item is kept out of the store as before and does not trip the refusal.
+
+## an empty attribute reads back
+
+An attribute of a domain with zero elements is stored as a zero-length file. **Since GeoDMS 20.19.3** it reads back as an empty array, like any other. Before that, reading its values failed on the file mapping:
+
+```
+FileMapHandle('<store>.mmd/sub/s') ErrorCode 1006: The volume for a file has been externally altered so that the opened file is no longer valid.
+```
+
+while the count of the domain, which comes from the dictionary, read normally. Any store with an optional sub-table hit this as soon as one instance had no rows, which is a normal outcome and not an error. The stores themselves were written correctly; a store written by an older version reads back on 20.19.3 without being rewritten.
+
 ## since
 The format was available as early as 2024, but its initial problems have been resolved in version 18.1.2.
