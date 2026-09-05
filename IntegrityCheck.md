@@ -16,6 +16,15 @@ What counts as "below" is tree position, not item kind. A [[container]] and a [[
 
 **Since GeoDMS 20.18** this also covers items **read from a storage**. An item with a StorageName and no calculation rule used to escape the weaving: a check on it or on its ancestors was only evaluated in the validation phase, after the data had been read. The guard now travels with every use of the imported data, so a calculation or table that consumes such an item fails when the check fails, exactly as for calculated items. Requesting the imported item itself still validates in the validation phase after reading — the data of a failed item can then still be inspected, as described above.
 
+**Since GeoDMS 20.20.0** a check on an item read from a storage may also refer to that item itself, by name or as `this`, just as a check on a calculated item may:
+
+```
+parameter<string> x : StorageName = "%SourceDataDir%/x.txt", StorageType = "str"
+, IntegrityCheck = "strlen(x) > 0";
+```
+
+In older versions such a check failed while it was being built, with `SubstitutionError` reported on the checked item, whichever item was requested: the checker was handed the item's own calculation rule to refer to, and an item read from a storage has none. Placing the same check on a sibling did work. The stored item is read once; the check is evaluated on the data read.
+
 ## A check travels along ExplicitSuppliers
 
 **Since GeoDMS 20.18** a check also guards the items that declare the checked item — or an item below it — as an [[ExplicitSuppliers|ExplicitSupplier]]. Declaring a supplier means "evaluate this first", and the checks that apply to that supplier — its own, its ancestors', and, transitively, those of its own ExplicitSuppliers — now apply to the declaring item as well: they are woven into its calculation like ancestor checks, and a failing one fails the declaring item and everything computed from it.
