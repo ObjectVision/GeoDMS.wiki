@@ -12,8 +12,8 @@ The resulting polygon is the intersection (also known as overlap) of the [[argum
 
 ## description
 
-Use the [[overlay_polygon]] function to find the intersections of all combinations of two (possibly unrelated) domains with polygon data items.
-Use the [[polygon_connectivity]] function to find out which polygons in a rowset are intersecting or touching.
+Use the [[bp_overlay_polygon]] function (or [[geos_overlay_polygon]] for dpoint coordinates) to find the intersections of all combinations of two (possibly unrelated) domains with polygon data items.
+Use the [[polygon_connectivity]] function to find out which polygons in a rowset are intersecting or touching; the comparison of these pair-finding operators is on [[polygon operators]].
 
 Use the [[area]] function on the results of the multiplied polygons to find out the size of the overlap.
 
@@ -37,6 +37,6 @@ attribute<ipoint> geometry (poly) := square/geometry[0] * union_polygon/geometry
 ```
 
 ## see also
-- [[overlay_polygon]]
+- [[bp_overlay_polygon]]
 - [[sub (difference)]]
 - [[mul]]

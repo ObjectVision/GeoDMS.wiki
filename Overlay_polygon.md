@@ -1,11 +1,13 @@
 *[[Geometric functions]] overlay_polygon*
 
+**Since GeoDMS 18.0.0 the unprefixed name overlay_polygon no longer exists.** It was the [[boost polygon]] implementation, which lives on as [[bp_overlay_polygon]] with the same arguments; a configuration that still uses the old name fails with an unknown-operator error and is repaired by adding the `bp_` prefix. The other implementations are [[bg_overlay_polygon]], [[cgal_overlay_polygon]] and [[geos_overlay_polygon]]; see [[polygon operators]] for the choice between them, and for the [[polygon_connectivity]] family that finds the same pairs without the intersection geometry.
+
 ![](images/Intersect_w320.png)
 
 ## syntax
 
-- overlay_polygon or bp_overlay_polygon (*first_polygon_data_item*, *second_polygon_data_item*) for integer coordinates, using the [[boost polygon]] library   
-- bg_overlay_polygon (*first_polygon_data_item*, *second_polygon_data_item*) works also on floating point coordinates, using the [[boost geometry|boost-polygon]] library.   
+- overlay_polygon (*first_polygon_data_item*, *second_polygon_data_item*), until GeoDMS 18.0.0; now [[bp_overlay_polygon]] for integer coordinates, using the [[boost polygon]] library
+- [[bg_overlay_polygon]] (*first_polygon_data_item*, *second_polygon_data_item*) works also on floating point coordinates, using the [[boost geometry|boost-polygon]] library.   
 
 ## description
 
@@ -59,5 +61,14 @@ O(n * m * log(n + m)) where n = number of first polygons and m = number of secon
 ## example
 
 ```
-unit<uint32> intersect := overlay_polygon(Building/geometry, District/geometry);
+unit<uint32> intersect := bp_overlay_polygon(Building/geometry, District/geometry);
 ```
+
+## see also
+
+- [[bp_overlay_polygon]] - *the current name of this operator*
+- [[polygon_connectivity]] - *which pairs of polygons within one set touch or overlap, as relations only: the question overlay_polygon answers for two sets, without the intersection geometry*
+- [[bp_polygon_connectivity]], [[bg_polygon_connectivity]], [[cgal_polygon_connectivity]], [[geos_polygon_connectivity]] - *the same pairs as an overlay finds, as relations only*
+- [[mul (polygon intersection)|Mul (polygon intersection)]] - *the intersection of two polygons element by element, for pairs that are already known*
+- [[polygon operators]] - *the comparison of the operators that find pairs of polygons*
+- [[Border polygons]] - *configuration example*

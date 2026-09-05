@@ -22,7 +22,7 @@ This script explores different [[polygon]] processing operations, using differen
 - [[points2sequence]]
 - [[Polygon inflated]]
 - [[Polygon deflated]]
-- [[overlay_polygon]] - *domain unit with the intersecting part of each polygon*
+- [[bp_overlay_polygon]] (the former overlay_polygon) - *domain unit with the intersecting part of each polygon*
 - [[split_polygon]] - *domain unit with all single polygons*
 - [[split_partitioned_union_polygon]] - *combination of [[split_polygon]] and [[partitioned_union_polygon|partitioned_union_polygon (dissolve by attribute)]]*
 - [[union_polygon (dissolve)]] - *remove lines of adjacent polygons*
@@ -39,7 +39,7 @@ Test:
 - [[bg_simplify_polygon]]
 - [[bg_outer_multi_polygon]]
 - [[overlay]]
-- [[overlay_polygon]]
+- [[bp_overlay_polygon]]
 - [[overlay32]]
 - [[overlay64]]
 - [[partitioned_union_polygon|Partitioned_union_polygon (dissolve by attribute)]]
