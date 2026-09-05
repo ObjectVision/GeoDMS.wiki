@@ -51,3 +51,15 @@ A StorageManager is configured by setting [[properties|Property]] to a data item
 - [[GeoDMS own formats]]
   - [[MMD]]
   - [[FSS]]
+
+## reading as a calculation
+
+**Since GeoDMS 20.20.0** a [[gdal.vect]] table and a [[str]] parameter are read as an operator application: the table unit gets a key expression `storage_read_table(...)` that names the storage, the sql string, the layer and every stored attribute, and each stored attribute is a member of that result. The consequences a modeller can notice:
+
+- Only the attributes that are actually requested are read; the other columns of the table are left alone, also when [[SyncMode]] declared them.
+- A read is scheduled like any calculation, so an [[IntegrityCheck]] on the table unit guards every attribute read from it, and a check may refer to the item it is configured on (see [[IntegrityCheck]]).
+- The [[ExplicitSuppliers]] of a stored item are part of the identity of its read: they are calculated before the read and a change in them re-reads.
+- The `HasCalculator` property of such an item reads True, while the [[GeoDMS GUI]] keeps showing it as a stored item (tree icon, DataSource row of the detail page) and refuses to edit it: its authentic value is in the storage.
+- An item read from a storage is never written back to that storage, also when the storage is not [[StorageReadOnly]].
+
+The other storage managers ([[dbf]], [[shp|ESRI Shapefile]], [[MMD]], [[FSS]], [[GeoTiff]], ...) still read through the previous mechanism; they follow in a later version.
