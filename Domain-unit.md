@@ -21,3 +21,5 @@ Only domains with unit types of more than 2 bytes (all point types, uint32, int3
 ## configuration
 
 See [[domain unit example]] for how to configure domain units.
+
+An [[attribute]] that names no domain takes the nearest unit above it in the tree: its parent, or **since GeoDMS 21** the first unit above the [[containers|container]] it is grouped in.

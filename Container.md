@@ -2,6 +2,8 @@ A container is a structuring [[tree item]], not being a [[unit]] or [[data item]
 
 A container often has a role as a [folder](https://en.wikipedia.org/wiki/Directory_(computing)#Folder_metaphor) in a directory structure (although in a GeoDMS configuration also units and data items can contain [[subitems|subitem]]).
 
+A container inside a [[unit]] groups [[attributes|attribute]] of that unit. **Since GeoDMS 21** an attribute in such a group that names no domain takes the unit above the container as its domain; see [[attribute]].
+
 To configure a container use the keyword container, followed by its name (see example).
 
 Curly brackets { and } are used to configure the subitems of a container.
