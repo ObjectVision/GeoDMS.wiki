@@ -34,7 +34,7 @@ Here the join condition is geometric — within a distance, inside, overlapping,
 | points and points | [[join_near_values]](A/geometry, B/geometry, maxDist) | none; compute [[dist]] through first_rel and second_rel | maxDist, a distance |
 | points and arcs or polygons | [[connect_matrix]] and [[dist_matrix]], since GeoDMS 20.19.2 | dist, and for connect_matrix the CutPoint on the feature | a squared distance per point and one per feature, both required; optionally the number of nearest points kept per feature |
 | points inside polygons | [[point_in_all_polygons]](points, polygons) | none; containment is the condition | none needed, containment bounds itself |
-| polygons and polygons | [[geos_overlay_polygon]](A/geometry, B/geometry) | the intersection geometry, hence its [[area]] | none; only overlapping pairs are found |
+| polygons and polygons | [[geos_overlay_polygon]](A/geometry, B/geometry) | the intersection geometry, hence its [[area]] | none; only the pairs that overlap or touch are found, and a touching pair has an empty geometry |
 | origins and destinations over a network | [[impedance_matrix]] with `od:impedance,OrgZone_rel,DstZone_rel` | the impedance of the shortest route, optionally an alternative impedance and the link sequence | `cut(OrgZone_max_imp)` on the impedance, `limit(OrgZone_max_mass,DstZone_mass)` on the destination mass reached, `euclid(maxSqrDist)` on the straight-line distance; see [[Impedance options]] |
 
 The relations carry different names — first_rel and second_rel, arc_rel and point_rel, OrgZone_rel and DstZone_rel — but they are the same thing: a relation from the pair domain towards one argument. Which argument's rows get counted, summed or minimised over is decided by which relation the aggregation is given.

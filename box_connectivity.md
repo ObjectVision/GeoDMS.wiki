@@ -7,7 +7,7 @@
 
 box_connectivity(*lower_bound(polygon_data_item)*, *upper_bound(polygon_data_item)*) results in a new uint32 [[domain unit]] with **one entry for each 'connection'** in the *polygon_data_item* [[argument]].
 
-A 'connection' is defined as two polygons having at least one common interior point.
+A 'connection' is a pair of bounding boxes that overlap or touch. The polygons themselves are not looked at, so a connection is a candidate pair, not a proof that the two polygons meet: [[polygon_connectivity]] and the [[xxx_polygon_connectivity|bp_polygon_connectivity]] operators test the geometry, at a higher cost.
 
 ## description
 
@@ -46,4 +46,8 @@ unit<uint32> connection := box_connectivity(lower_bound(district/geometry), uppe
 ```
 
 ## see also
+- [[polygon_connectivity]] - *the exact version: pairs of polygons that overlap or touch, with the same F1 and F2 layout*
+- [[bp_polygon_connectivity]], [[bg_polygon_connectivity]], [[cgal_polygon_connectivity]], [[geos_polygon_connectivity]] - *exact pairing within one set or between two sets, as relations first_rel and second_rel*
+- [[bp_overlay_polygon]], [[bg_overlay_polygon]], [[cgal_overlay_polygon]], [[geos_overlay_polygon]] - *exact pairing with the intersection geometry of each pair*
+- [[polygon operators]] - *the comparison of the operators that find pairs of polygons*
 - configuration example: [[Border polygons]]

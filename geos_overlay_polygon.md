@@ -9,15 +9,17 @@
 
 geos_overlay_polygon computes the spatial overlay between polygon sets, resulting in a new domain containing all intersecting polygon pairs with their combined geometry.
 
-With one argument, geos_overlay_polygon(*polygon_data_item*) computes a self-overlay: all pairs of polygons within the dataset that spatially overlap are found and their intersection geometries are computed.
+With one argument, geos_overlay_polygon(*polygon_data_item*) computes a self-overlay: all pairs of polygons within the dataset that spatially overlap or touch are found and their intersection geometries are computed. Each pair occurs once, with first_rel < second_rel, and a polygon is never paired with itself. **Since GeoDMS 15.7.0.**
 
-With two arguments, geos_overlay_polygon(*polygon_data_item1*, *polygon_data_item2*) computes an overlay between two polygon datasets. All pairs of polygons from the two datasets that spatially overlap are found and their intersection geometries are computed.
+With two arguments, geos_overlay_polygon(*polygon_data_item1*, *polygon_data_item2*) computes an overlay between two polygon datasets. All pairs of polygons from the two datasets that spatially overlap or touch are found and their intersection geometries are computed.
+
+Two polygons form a pair when their intersection is not empty: polygons with a common interior point, and also polygons that only touch, along a shared edge or at a single point. A touching pair has an empty geometry, since a line or a point is not a polygon, so its [[area]] is zero; select on `area(geometry) > 0` to keep the overlapping pairs only, which is what [[bp_overlay_polygon]], [[bg_overlay_polygon]] and [[cgal_overlay_polygon]] find. When only the pairing is needed and not the geometry, [[geos_polygon_connectivity]] finds the same pairs as relations only.
 
 The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
 ## applies to
 
-* [attribute](Attribute) *polygon_data_item1* with a polygon [value type](Value-type)
+* [attribute](Attribute) *polygon_data_item1* with a polygon [value type](Value-type) with [[dpoint|Dpoint]] coordinates. **Since GeoDMS 20** the other point types are refused with an error; convert with [[dpolygon|Dpolygon]] first.
 * [attribute](Attribute) *polygon_data_item2* (optional) with a polygon [value type](Value-type), compatible with *polygon_data_item1*
 
 ## conditions
@@ -41,7 +43,7 @@ The result is a container (new domain unit of type uint32) with:
 ```
 unit<uint32> overlay := geos_overlay_polygon(land_use/geometry, district/geometry)
 {
-    attribute<fpoint>    geometry;
+    attribute<dpoint>    geometry;
     attribute<land_use>  first_rel;
     attribute<district>  second_rel;
 }
@@ -49,9 +51,10 @@ unit<uint32> overlay := geos_overlay_polygon(land_use/geometry, district/geometr
 
 ## see also
 
-* [geos_intersect](geos_intersect)
-* [geos_polygon_connectivity](geos_polygon_connectivity)
-* [bg_overlay_polygon](bg_overlay_polygon)
-* [bp_overlay_polygon](bp_overlay_polygon)
+* [[geos_polygon_connectivity]] - *the same pairs as relations only, without the intersection geometry*
+* [[geos_intersect]] - *the intersection of two polygons element by element, for pairs that are already known*
+* [[bg_overlay_polygon]], [[cgal_overlay_polygon]], [[bp_overlay_polygon]] - *the same operator on the other geometry libraries, which leave the touching pairs out*
+* [[polygon_connectivity]] - *the unprefixed pairing within one set of integer coordinates, touching polygons included, with relations F1 and F2*
+* [[polygon operators]] - *the comparison of the operators that find pairs of polygons*
 * [[Spatial joins and allocation]] - *the overlay as a spatial inner join*
 

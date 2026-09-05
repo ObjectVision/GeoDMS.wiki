@@ -9,9 +9,11 @@
 
 cgal_overlay_polygon computes the spatial overlay between polygon sets, resulting in a new domain containing all intersecting polygon pairs with their combined geometry.
 
-With one argument, cgal_overlay_polygon(*polygon_data_item*) computes a self-overlay: all pairs of polygons within the dataset that spatially overlap are found and their intersection geometries are computed.
+With one argument, cgal_overlay_polygon(*polygon_data_item*) computes a self-overlay: all pairs of polygons within the dataset that spatially overlap are found and their intersection geometries are computed. Each pair occurs once, with first_rel < second_rel, and a polygon is never paired with itself. **Since GeoDMS 15.7.0.**
 
 With two arguments, cgal_overlay_polygon(*polygon_data_item1*, *polygon_data_item2*) computes an overlay between two polygon datasets. All pairs of polygons from the two datasets that spatially overlap are found and their intersection geometries are computed.
+
+Two polygons form a pair when their intersection has an area, that is when they have a common interior point. Polygons that only touch, along a shared edge or at a single point, are not a pair; [[geos_overlay_polygon]] differs there. When only the pairing is needed and not the geometry, [[cgal_polygon_connectivity]] finds the same pairs as relations only.
 
 The *cgal_* prefix of the function name indicates that the implementation of the operator uses [CGAL](cgal), which provides exact predicates and exact constructions for maximum numerical precision.
 
@@ -49,9 +51,10 @@ unit<uint32> overlay := cgal_overlay_polygon(land_use/geometry, district/geometr
 
 ## see also
 
-* [cgal_intersect](cgal_intersect)
-* [cgal_polygon_connectivity](cgal_polygon_connectivity)
-* [geos_overlay_polygon](geos_overlay_polygon)
-* [bg_overlay_polygon](bg_overlay_polygon)
-* [bp_overlay_polygon](bp_overlay_polygon)
+* [[cgal_polygon_connectivity]] - *the same pairs as relations only, without the intersection geometry*
+* [[cgal_intersect]] - *the intersection of two polygons element by element, for pairs that are already known*
+* [[geos_overlay_polygon]], [[bg_overlay_polygon]], [[bp_overlay_polygon]] - *the same operator on the other geometry libraries; the geos_ one also pairs polygons that only touch*
+* [[polygon_connectivity]] - *the unprefixed pairing within one set of integer coordinates, touching polygons included, with relations F1 and F2*
+* [[polygon operators]] - *the comparison of the operators that find pairs of polygons*
+* [[Spatial joins and allocation]] - *the overlay as a spatial inner join*
 

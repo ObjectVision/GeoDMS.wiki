@@ -9,7 +9,7 @@
 
 polygon_connectivity(*polygon_data_item*) results in a new uint32 [[domain unit]] with **one entry for each 'connection'** in the *polygon_data_item* [[argument]].
 
-A 'connection' is defined as two polygons having at least one common interior point.
+Two polygons are connected when they overlap or touch: when they have a common interior point, share a boundary segment, or meet in a single boundary point. The operator is the connectivity extraction of the [[boost polygon]] library. To keep only the pairs that really overlap, intersect the two polygons of each pair and test the [[area]], as the [[Spatial Overlap]] example does.
 
 ## description
 
@@ -18,6 +18,8 @@ The function results in an F1 and F2 [[attribute]] with [[relations|relation]] t
 The relations indicate which connections exist, each connection only occurs once (a connection between polygon 0 and 1 only occurs as F1: 0 and F2: 1 and not vice versa).
 
 Use the [[multiply|Mul (polygon intersection)]] operator for [[polygons|polygon]] to calculate the overlap between connected polygons.
+
+The prefixed [[bp_polygon_connectivity]], [[bg_polygon_connectivity]], [[cgal_polygon_connectivity]] and [[geos_polygon_connectivity]] are a different implementation of the same idea, not a renaming of this operator: they also take two polygon sets, they name their relations first_rel and second_rel, and the bp_, bg_ and cgal_ ones require a common interior point, so a pair that only touches is not found there. Their [[xxx_overlay_polygon|bp_overlay_polygon]] counterparts find the same pairs with the intersection geometry of each pair. The comparison is on [[polygon operators]].
 
 ## applies to
 
@@ -60,4 +62,9 @@ unit<uint32> connection := polygon_connectivity(district/geometry);
 *domain connection, nr of rows = 13*
 
 ## see also
-- configuration example: [[Border polygons]]
+- [[bp_overlay_polygon]], [[bg_overlay_polygon]], [[cgal_overlay_polygon]], [[geos_overlay_polygon]] - *the pairs of two polygon sets, or of one set in the one-argument form, with the intersection geometry of each pair*
+- [[bp_polygon_connectivity]], [[bg_polygon_connectivity]], [[cgal_polygon_connectivity]], [[geos_polygon_connectivity]] - *the same pairs as those overlays find, as relations first_rel and second_rel only*
+- [[box_connectivity]] - *the cheap approximation on bounding boxes, with the same F1 and F2 layout*
+- [[triangualize]] - *the same F1/F2 network shape, for the Delaunay neighbours of points*
+- [[polygon operators]] - *the comparison of the operators that find pairs of polygons*
+- configuration examples: [[Border polygons]], [[Spatial Overlap]]

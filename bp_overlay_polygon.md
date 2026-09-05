@@ -4,7 +4,8 @@
 
 ## syntax
 
-- bp_overlay_polygon (*first_polygon_data_item*, *second_polygon_data_item*) (formerly known as [[overlay_polygon]])
+- bp_overlay_polygon (*first_polygon_data_item*, *second_polygon_data_item*) (formerly known as [[overlay_polygon]], a name that was removed in GeoDMS 18.0.0)
+- bp_overlay_polygon (*polygon_data_item*): the pairs within one polygon set, each pair once (first_rel < second_rel), with their intersection geometry. **Since GeoDMS 15.7.0.**
 
 ## description
 
@@ -16,6 +17,8 @@ The function generates three [[subitems|subitem]] for the new domain unit:
 - second_rel: a relation for the new domain unit towards the domain of the *second_polygon_data_item*.
 
 In QGIS, this operation is known as `intersect`.
+
+Two polygons form a pair when their intersection has an area, that is when they have a common interior point. Polygons that only touch, along a shared edge or at a single point, are not a pair; [[geos_overlay_polygon]] differs there. When only the pairing is needed and not the geometry, [[bp_polygon_connectivity]] finds the same pairs as relations only.
 
 Suggestion:
 Set as the right-side argument the set with the largest cardinality. This should give the most efficient result.
@@ -54,3 +57,13 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 ```
 unit<uint32> intersect := bp_overlay_polygon(Building/geometry, District/geometry);
 ```
+
+## see also
+
+- [[bp_polygon_connectivity]] - *the same pairs as relations only, without the intersection geometry*
+- [[bg_overlay_polygon]], [[cgal_overlay_polygon]], [[geos_overlay_polygon]] - *the same operator on the other geometry libraries; the geos_ one also pairs polygons that only touch*
+- [[polygon_connectivity]] - *the unprefixed pairing within one set, touching polygons included, with relations F1 and F2*
+- [[mul (polygon intersection)|Mul (polygon intersection)]] - *the intersection of two polygons element by element, for pairs that are already known*
+- [[polygon operators]] - *the comparison of the operators that find pairs of polygons*
+- [[Spatial joins and allocation]] - *the overlay as a spatial inner join*
+- [[Border polygons]] - *configuration example*

@@ -22,6 +22,20 @@ Back to [[Geometric functions]]
 - [[mul (polygon intersection)]] - *element-wise overlap of two polygon arrays, where both domains match or one is void*
 - [[add (union)]] - *element-wise union of two polygon arrays, where both domains match or one is void*
 - [[box_connectivity]] - *find connected polygons based on bounding box overlap (faster, but less precise than [[polygon_connectivity]])*
+- [[polygon_connectivity]] - *find all pairs of polygons in one set that overlap or touch, as relations F1 and F2 (integer coordinates)*
+
+#### Finding pairs of polygons:
+
+Two families of operators find the pairs of polygons that meet, one pair per row of a new [[domain unit]] with a [[relation]] towards each polygon of the pair. The `xxx_overlay_polygon` operators compute the intersection geometry of every pair as well; the `xxx_polygon_connectivity` operators return the relations only. Both take one polygon set, for the pairs within it (each pair once, first_rel < second_rel), or two sets, for the pairs between them. The libraries differ in which pairs they find: the bp_, bg_ and cgal_ variants pair polygons with a common interior point, the geos_ variants also pair polygons that only touch, along an edge or at a point, with an empty geometry for such a pair. The unprefixed [[polygon_connectivity]] pairs touching polygons too and names its relations F1 and F2, as does [[box_connectivity]], which only compares bounding boxes. For the intersection of two polygons that are already paired element by element, use [[mul (polygon intersection)|Mul (polygon intersection)]] or one of the `xxx_intersect` operators below.
+
+| operator | pairs | a pair when | result items |
+|---|---|---|---|
+| [[bp_overlay_polygon]], [[bg_overlay_polygon]], [[cgal_overlay_polygon]] | within one set, or between two sets | the polygons have a common interior point | geometry, first_rel, second_rel |
+| [[geos_overlay_polygon]] | within one set, or between two sets | the polygons overlap or touch; a touching pair has an empty geometry | geometry, first_rel, second_rel |
+| [[bp_polygon_connectivity]], [[bg_polygon_connectivity]], [[cgal_polygon_connectivity]] | within one set, or between two sets | the polygons have a common interior point | first_rel, second_rel |
+| [[geos_polygon_connectivity]] | within one set, or between two sets | the polygons overlap or touch | first_rel, second_rel |
+| [[polygon_connectivity]] | within one set, integer coordinates | the polygons overlap or touch | F1, F2 |
+| [[box_connectivity]] | within one set | the bounding boxes overlap or touch | F1, F2 |
 
 #### Ring order (winding) operators:
 
@@ -57,9 +71,9 @@ To be potentially developed operators:
 - ~~[[bp_buffer_multi_polygon]]~~ - *removed in 20.13.0: never implemented; use bg_buffer_multi_polygon or geos_buffer_multi_polygon*
 - [[bp_difference]] - *element-wise difference of two polygon arrays (integer coordinates)*
 - [[bp_intersect]] - *element-wise intersection of two polygon arrays (integer coordinates)*
-- [[bp_overlay_polygon]] (or old syntax [[overlay_polygon]]) - *spatial overlay between two polygon datasets, producing all intersecting pairs (integer coordinates)*
+- [[bp_overlay_polygon]] (the former [[overlay_polygon]], a name that was removed in 18.0.0) - *spatial overlay between two polygon datasets, or within one, producing all intersecting pairs with their intersection geometry (integer coordinates)*
 - [[bp_polygon]] - *clean and validate polygon geometry using Boost Polygon (integer coordinates)*
-- [[bp_polygon_connectivity]] (or old syntax [[polygon_connectivity]]) - *find all pairs of adjacent or overlapping polygons (integer coordinates)*
+- [[bp_polygon_connectivity]] - *find all pairs of overlapping polygons, between two datasets or within one, as relations only (integer coordinates); not a renaming of [[polygon_connectivity]], which pairs touching polygons too and names its relations F1 and F2*
 - [[bp_split_polygon]] (or old syntax [[split_polygon]]) - *split multi-polygons into individual single-polygon parts (integer coordinates)*
 - [[bp_split_union_polygon]] (or old syntax [[split_partitioned_union_polygon]]) - *dissolve polygons (optionally grouped by attribute), then split into individual parts (integer coordinates). Combination of [[split_polygon]] and [[partitioned_union_polygon|partitioned_union_polygon (dissolve by attribute)]]*
 - [[bp_union]] - *element-wise union of two polygon arrays (integer coordinates)*
