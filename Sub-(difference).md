@@ -34,5 +34,6 @@ parameter<ipoint> geometry (poly) := square/geometry[0] - union_polygon/geometry
 ```
 
 ## see also
+- [[dms_difference]] - *the fault-tolerant implementation, for input that is not valid, with an optional grid size as tolerance*
 - [[sub]]
 - [[Mul (polygon intersection)]]

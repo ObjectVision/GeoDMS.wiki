@@ -44,6 +44,7 @@ attribute<fpoint> geometry_difference (district) := district/geometry - water/ge
 * [geos_union](geos_union)
 * [geos_xor](geos_xor)
 * [bg_difference](bg_difference)
+* [[dms_difference]] - *GeoDMS's own implementation, for input that is not valid, with an optional grid size as tolerance*
 * [[Sub (difference)|Sub-(difference)]]
 
 

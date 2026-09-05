@@ -44,6 +44,7 @@ attribute<fpoint> geometry_intersection (district) := district/geometry * munici
 * [geos_difference](geos_difference)
 * [geos_xor](geos_xor)
 * [bg_intersect](bg_intersect)
+* [[dms_intersect]] - *GeoDMS's own implementation, for input that is not valid, with an optional grid size as tolerance*
 * [[Mul (polygon intersection)|Mul-(polygon-intersection)]]
 
 

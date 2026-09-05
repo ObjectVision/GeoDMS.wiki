@@ -45,6 +45,7 @@ attribute<fpoint> geometry_union (district) := district/geometry + municipality/
 * [geos_xor](geos_xor)
 * [geos_union_polygon](geos_union_polygon)
 * [bg_union](bg_union)
+* [[dms_union]] - *GeoDMS's own implementation, for input that is not valid, with an optional grid size as tolerance*
 * [[Add (union)|Add-(union)]]
 
 

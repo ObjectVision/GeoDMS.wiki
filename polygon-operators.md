@@ -126,3 +126,14 @@ _For examples, see [[here|Polygon processing example]]._
 - [[cgal_union]] - *element-wise union of two polygon arrays (CGAL)*
 - [[cgal_union_polygon]] - *dissolve all polygons into one, optionally grouped by a partition attribute (CGAL)*
 - [[cgal_xor]] - *element-wise symmetric difference of two polygon arrays (CGAL)*
+
+#### Operators implemented by GeoDMS itself (prefix `dms_`), since 20.20.0:
+
+A snap-rounding sweep of GeoDMS's own, the fifth family next to the four libraries. Its distinction is fault tolerance: the operands need not be valid polygons. Rings may self-intersect, self-touch, overlap, touch or fail to close, and are read under the even-odd rule, and an optional third argument gives the grid size that near-coincident vertices and slivers snap to. All six point types; the result has clockwise shells, counter-clockwise holes and no collinear vertices. The infix operators `*`, `+`, `-` and `^` keep their bp_ (integer) and geos_ (float) bindings.
+
+- [[dms_intersect]] - *element-wise intersection of two polygon arrays, with an optional grid size as tolerance*
+- [[dms_union]] - *element-wise union of two polygon arrays, with an optional grid size as tolerance; dms_union(A, A) is the clean-up of an invalid polygon*
+- [[dms_difference]] - *element-wise difference of two polygon arrays (A minus B), with an optional grid size as tolerance*
+- [[dms_xor]] - *element-wise symmetric difference of two polygon arrays, with an optional grid size as tolerance*
+
+To be developed on the same sweep: dms_union_polygon, dms_polygon, dms_polygon_connectivity, dms_overlay_polygon, dms_minkowski_sum and dms_minkowski_difference.

@@ -4,6 +4,8 @@ GeoDMS supports four geometry libraries with different trade-offs. [geos](https:
 
 For most polygon and arc operations, a `geos_` variant should be the first choice. For buffering of points, arcs and polygons, all four libraries provide equivalent operators; the `geos_` variants are recommended unless there is a specific reason to use another.
 
+**Since GeoDMS 20.20.0** there is a fifth family, prefix `dms_`, implemented by GeoDMS itself as a snap-rounding sweep: [[dms_intersect]], [[dms_union]], [[dms_xor]] and [[dms_difference]]. It is the one to use on input that is not valid, rings that self-intersect, touch, overlap or do not close, which it reads under the even-odd rule, and it takes an optional grid size as the tolerance at which near-coincident vertices and slivers merge. It works on all six point types.
+
 See the sub-pages below for detailed operator lists:
 - [[point operators]]
 - [[polygon operators]]

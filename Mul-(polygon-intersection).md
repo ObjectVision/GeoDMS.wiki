@@ -37,6 +37,7 @@ attribute<ipoint> geometry (poly) := square/geometry[0] * union_polygon/geometry
 ```
 
 ## see also
+- [[dms_intersect]] - *the fault-tolerant implementation, for input that is not valid, with an optional grid size as tolerance*
 - [[bp_overlay_polygon]]
 - [[sub (difference)]]
 - [[mul]]

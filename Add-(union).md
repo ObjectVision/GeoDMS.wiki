@@ -30,5 +30,6 @@ parameter<ipoint> NorthHolland (poly) := Land/geometry + Texel/geometry;
 
 ## see also
 
+- [[dms_union]] - *the fault-tolerant implementation, for input that is not valid, with an optional grid size as tolerance*
 - [[union_polygon (dissolve)]]
 - [[add]]

@@ -44,5 +44,6 @@ attribute<fpoint> geometry_xor (district) := geometry_A ^ geometry_B;
 * [geos_union](geos_union)
 * [geos_difference](geos_difference)
 * [bg_xor](bg_xor)
+* [[dms_xor]] - *GeoDMS's own implementation, for input that is not valid, with an optional grid size as tolerance*
 
 
