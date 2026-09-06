@@ -6,7 +6,7 @@ Configuration file can include other configuration files by using the [[include]
 
 Configuration files can be viewed or edited with a [[configuration file editor]].
 
-Configuration files always use the [extension](https://en.wikipedia.org/wiki/Filename_extension): .dms
+Configuration files use the [extension](https://en.wikipedia.org/wiki/Filename_extension): .dms. A file with the extension .xml is read as an [[XML configuration syntax]] fragment, an alternative notation that is rarely used.
 
 ## contents
 

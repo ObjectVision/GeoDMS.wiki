@@ -25,3 +25,7 @@ container LandUseAllocationProject
    #include <ScenarioComponents.dms>
 }
 ```
+
+## xml fragments
+
+An included file whose name ends in .xml is read as an [[XML configuration syntax]] fragment instead of as a .dms configuration file. The same folder rule applies. This notation is rarely used.
