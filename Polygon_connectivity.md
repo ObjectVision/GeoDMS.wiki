@@ -64,6 +64,7 @@ unit<uint32> connection := polygon_connectivity(district/geometry);
 ## see also
 - [[bp_overlay_polygon]], [[bg_overlay_polygon]], [[cgal_overlay_polygon]], [[geos_overlay_polygon]] - *the pairs of two polygon sets, or of one set in the one-argument form, with the intersection geometry of each pair*
 - [[bp_polygon_connectivity]], [[bg_polygon_connectivity]], [[cgal_polygon_connectivity]], [[geos_polygon_connectivity]] - *the same pairs as those overlays find, as relations first_rel and second_rel only*
+- [[dms_polygon_connectivity]] and [[dms_overlay_polygon]] - *the same two, on the sweep GeoDMS implements itself, which does not require valid operands*
 - [[box_connectivity]] - *the cheap approximation on bounding boxes, with the same F1 and F2 layout*
 - [[triangualize]] - *the same F1/F2 network shape, for the Delaunay neighbours of points*
 - [[polygon operators]] - *the comparison of the operators that find pairs of polygons*

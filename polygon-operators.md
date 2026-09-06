@@ -34,6 +34,8 @@ Two families of operators find the pairs of polygons that meet, one pair per row
 | [[geos_overlay_polygon]] | within one set, or between two sets | the polygons overlap or touch; a touching pair has an empty geometry | geometry, first_rel, second_rel |
 | [[bp_polygon_connectivity]], [[bg_polygon_connectivity]], [[cgal_polygon_connectivity]] | within one set, or between two sets | the polygons have a common interior point | first_rel, second_rel |
 | [[geos_polygon_connectivity]] | within one set, or between two sets | the polygons overlap or touch | first_rel, second_rel |
+| [[dms_overlay_polygon]] | within one set, or between two sets | the polygons have a common interior point; the operands need not be valid | geometry, first_rel, second_rel |
+| [[dms_polygon_connectivity]] | within one set, or between two sets | the polygons have a common interior point; the operands need not be valid | first_rel, second_rel |
 | [[polygon_connectivity]] | within one set, integer coordinates | the polygons overlap or touch | F1, F2 |
 | [[box_connectivity]] | within one set | the bounding boxes overlap or touch | F1, F2 |
 
@@ -132,8 +134,14 @@ _For examples, see [[here|Polygon processing example]]._
 A snap-rounding sweep of GeoDMS's own, the fifth family next to the four libraries. Its distinction is fault tolerance: the operands need not be valid polygons. Rings may self-intersect, self-touch, overlap, touch or fail to close, and are read under the even-odd rule, and an optional third argument gives the grid size that near-coincident vertices and slivers snap to. All six point types; the result has clockwise shells, counter-clockwise holes and no collinear vertices. The infix operators `*`, `+`, `-` and `^` keep their bp_ (integer) and geos_ (float) bindings. The family page is [[dms polygon operators]]; the worked example is [[Cleaning invalid polygons]].
 
 - [[dms_intersect]] - *element-wise intersection of two polygon arrays, with an optional grid size as tolerance*
-- [[dms_union]] - *element-wise union of two polygon arrays, with an optional grid size as tolerance; dms_union(A, A) is the clean-up of an invalid polygon*
+- [[dms_union]] - *element-wise union of two polygon arrays, with an optional grid size as tolerance*
 - [[dms_difference]] - *element-wise difference of two polygon arrays (A minus B), with an optional grid size as tolerance*
 - [[dms_xor]] - *element-wise symmetric difference of two polygon arrays, with an optional grid size as tolerance*
-
-To be developed on the same sweep: dms_union_polygon, dms_polygon, dms_polygon_connectivity, dms_overlay_polygon, dms_minkowski_sum and dms_minkowski_difference.
+- [[dms_polygon]] - *read each element under the even-odd rule and write it back as a valid polygon: the clean-up*
+- [[dms_union_polygon]] - *dissolve all polygons into one, optionally grouped by a partition attribute*
+- [[dms_split_polygon]] - *split multi-polygons into their single polygons*
+- [[dms_split_union_polygon]] - *dissolve, then split into single polygons*
+- [[dms_overlay_polygon]] - *all intersecting pairs of two polygon sets, or within one, with their intersection geometry*
+- [[dms_polygon_connectivity]] - *the same pairs, as relations only*
+- [[dms_minkowski_sum|minkowski_sum]] - *grow each geometry by a kernel*
+- [[dms_minkowski_difference|minkowski_difference]] - *shrink each geometry by a kernel*

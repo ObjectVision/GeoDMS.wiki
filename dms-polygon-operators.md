@@ -8,12 +8,33 @@ The `dms_` operators are the polygon set operations that GeoDMS implements itsel
 
 ## the operators
 
-- [[dms_intersect]] - *element-wise intersection of two polygon arrays*
-- [[dms_union]] - *element-wise union of two polygon arrays; dms_union(A, A) cleans a single argument*
-- [[dms_difference]] - *element-wise difference of two polygon arrays (A minus B)*
-- [[dms_xor]] - *element-wise symmetric difference of two polygon arrays*
+Element by element, on two polygon arrays:
 
-Each takes two polygon [[data items|data item]] of the same [[value type]] and [[values unit]], over the same [[domain unit]] or with one of them a [[parameter]], and each takes an optional third argument, the grid size. All six polygon value types are supported: [[spoint]], [[ipoint]], [[wpoint]], [[upoint]], [[fpoint]] and [[dpoint]].
+- [[dms_intersect]] - *element-wise intersection*
+- [[dms_union]] - *element-wise union*
+- [[dms_difference]] - *element-wise difference (A minus B)*
+- [[dms_xor]] - *element-wise symmetric difference*
+
+Each takes two polygon [[data items|data item]] of the same [[value type]] and [[values unit]], over the same [[domain unit]] or with one of them a [[parameter]], and each takes an optional third argument, the grid size.
+
+Cleaning, dissolving and splitting:
+
+- [[dms_polygon]] - *read each element under the even-odd rule and write it back as a valid polygon*
+- [[dms_union_polygon]] - *dissolve all polygons into one, optionally grouped by a partition attribute*
+- [[dms_split_polygon]] - *split multi-polygons into their single polygons, each a separate domain entry*
+- [[dms_split_union_polygon]] - *dissolve, then split into single polygons*
+
+Overlay and connectivity:
+
+- [[dms_overlay_polygon]] - *all pairs of two polygon sets, or within one, with the intersection geometry of each pair*
+- [[dms_polygon_connectivity]] - *the same pairs, as relations only*
+
+Growing and shrinking:
+
+- [[dms_minkowski_sum|minkowski_sum]] - *grow each geometry by a kernel: the kernel as a polygon argument, or one of six named shapes at a given size*
+- [[dms_minkowski_difference|minkowski_difference]] - *shrink each geometry by a kernel; the eroding counterpart*
+
+All six polygon value types are supported throughout: [[spoint]], [[ipoint]], [[wpoint]], [[upoint]], [[fpoint]] and [[dpoint]]. That is wider than any of the libraries, where geos is dpoint-only and boost polygon integer-only.
 
 ## what an operand may look like: the even-odd rule
 
@@ -69,9 +90,11 @@ dms_union: 1240 sequences; 87 crossings snapped to the grid, 0 extra noding roun
 
 The crossing count is how many intersections were moved onto the grid, the noding rounds are the passes in which that snapping created a new incidence that had to be resolved, and the last number counts the elements that came out undefined.
 
-## still to come in this family
+## what is not in this family
 
-The sweep is meant to carry the rest of the polygon operations as well; these do not exist yet, so use the library variants for now: dms_union_polygon (dissolve), dms_polygon (clean), dms_polygon_connectivity, dms_overlay_polygon, dms_minkowski_sum and dms_minkowski_difference. The infix operators `*`, `+`, `-` and `^` keep their boost polygon binding for integer coordinates ([[bp_intersect]] and its family) and their geos binding for float coordinates ([[geos_intersect]] and its family).
+The infix operators `*`, `+`, `-` and `^` keep their boost polygon binding for integer coordinates ([[bp_intersect]] and its family) and their geos binding for float coordinates ([[geos_intersect]] and its family). To get the fault-tolerant reading, call the operator by name.
+
+There are no `dms_` buffer or simplify operators; use the [[geos|Geos]] ones, which need valid input, or clean first with [[dms_polygon]].
 
 ## examples
 

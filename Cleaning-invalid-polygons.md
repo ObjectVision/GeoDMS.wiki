@@ -41,18 +41,20 @@ container CleaningInvalidPolygons
 
 ## 1. cleaning a source
 
-Until dms_polygon exists, uniting an argument with itself is the clean-up: the sweep reads the operand, resolves whatever it finds and writes a valid polygon.
+[[dms_polygon]] is the clean-up: the sweep reads the operand, resolves whatever it finds and writes a valid polygon.
 
 ```
-attribute<ipoint> cleaned (Solo, polygon) := dms_union(geometry, geometry);
+attribute<ipoint> cleaned (Solo, polygon) := dms_polygon(geometry);
 ```
 
 Applied to the bow tie this is the even-odd reading: the ring crosses itself in the middle, so the result is the two triangles, `area` 2 x 2500 = 5000, and not the 10000 of the square that its four corners span.
 
 ```
-attribute<ipoint>  cleaned_bowtie (Solo, polygon) := dms_union(bowtie, bowtie);
+attribute<ipoint>  cleaned_bowtie (Solo, polygon) := dms_polygon(bowtie);
 parameter<float64> a_bowtie := sum(float64(area(cleaned_bowtie)));   // 5000
 ```
+
+To clean and dissolve a whole layer in one step, [[dms_union_polygon]] reads every element the same way before it merges them.
 
 The same call on geometry that is already valid returns it unchanged apart from vertices that lie on a straight line between their neighbours, which are dropped.
 

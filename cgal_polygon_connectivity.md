@@ -55,3 +55,4 @@ unit<uint32> overlap := cgal_polygon_connectivity(district/geometry)
 * [[box_connectivity]] - *the cheap approximation on bounding boxes*
 * [[geos_polygon_connectivity]], [[bg_polygon_connectivity]], [[bp_polygon_connectivity]] - *the same operator on the other geometry libraries*
 * [[polygon operators]] - *the comparison of the operators that find pairs of polygons*
+* [[dms_polygon_connectivity]] - *the same operator on the sweep GeoDMS implements itself, which accepts operands that are not valid polygons*

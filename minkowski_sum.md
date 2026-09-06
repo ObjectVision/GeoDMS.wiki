@@ -6,6 +6,7 @@
 - bp_minkowski_sum(*polygon_data_item*, *size*, *variant*)
 
 and the same two forms for **bg_minkowski_sum**, **cgal_minkowski_sum** and **geos_minkowski_sum**.
+**Since GeoDMS 20.20.0** also **dms_minkowski_sum**, on the sweep GeoDMS implements itself, which is the one that accepts a geometry argument that is not a valid polygon; see [[dms polygon operators]].
 
 See [[minkowski_difference]] for the eroding counterpart.
 

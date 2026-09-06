@@ -8,6 +8,8 @@
 and the same two forms for **bg_minkowski_difference**, **cgal_minkowski_difference** and
 **geos_minkowski_difference**.
 
+**Since GeoDMS 20.20.0** also **dms_minkowski_difference**, on the sweep GeoDMS implements itself, which is the one that accepts a geometry argument that is not a valid polygon; see [[dms polygon operators]].
+
 ## definition
 
 The **Minkowski difference** (erosion) of a geometry *A* by a kernel *K* is the set of positions at

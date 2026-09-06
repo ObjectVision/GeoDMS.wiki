@@ -56,5 +56,6 @@ unit<uint32> overlay := cgal_overlay_polygon(land_use/geometry, district/geometr
 * [[geos_overlay_polygon]], [[bg_overlay_polygon]], [[bp_overlay_polygon]] - *the same operator on the other geometry libraries; the geos_ one also pairs polygons that only touch*
 * [[polygon_connectivity]] - *the unprefixed pairing within one set of integer coordinates, touching polygons included, with relations F1 and F2*
 * [[polygon operators]] - *the comparison of the operators that find pairs of polygons*
+* [[dms_overlay_polygon]] - *the same operator on the sweep GeoDMS implements itself, which accepts operands that are not valid polygons*
 * [[Spatial joins and allocation]] - *the overlay as a spatial inner join*
 

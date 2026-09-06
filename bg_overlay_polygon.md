@@ -60,4 +60,5 @@ unit<uint32> intersect := bg_overlay_polygon(Building/geometry, District/geometr
 - [[polygon_connectivity]] - *the unprefixed pairing within one set of integer coordinates, touching polygons included, with relations F1 and F2*
 - [[mul (polygon intersection)|Mul (polygon intersection)]] - *the intersection of two polygons element by element, for pairs that are already known*
 - [[polygon operators]] - *the comparison of the operators that find pairs of polygons*
+- [[dms_overlay_polygon]] - *the same operator on the sweep GeoDMS implements itself, which accepts operands that are not valid polygons*
 - [[Spatial joins and allocation]] - *the overlay as a spatial inner join*
