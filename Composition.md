@@ -25,6 +25,8 @@ and continues with the calculated composition type, which is also what the item 
 
 Operators that construct geometry set the composition type: [[points2sequence]] results in **arc**, [[points2polygon]] in **poly** and [[points2multi_point]] in **multipoint**.
 
+The composition type that a [[StorageManager]] writes as the geometry type of its layer is the calculated one, so this difference is not only a warning. A geometry declared **poly** but calculated with [[points2sequence]] is written as a polyline layer: an [[ESRI Shapefile]] gets shape type PolyLine instead of Polygon, a [[GeoPackage]] a LineString layer. Reading such a file back into an attribute declared **poly** then fails with *Value composition is "poly", which is incompatible with GDAL's geometry type "Line String"*, which is how the polygons of a written file go missing. Use [[points2polygon]] where polygons are meant.
+
 Operators that only select or copy geometry keep the composition type of their argument: a [[lookup]], [[union_data]], [[union]], a [[convert]] or value type cast, and, **since GeoDMS 20.19.3**, [[iif]] and the `? :` operator. Before 20.19.3 iif and `? :` always resulted in an **arc**, and a **multipoint** argument came out of a lookup, union and union_data as an **arc** as well.
 
 When the value arguments of such an operator have **different** composition types, no composition type describes the result: it would be part ring and part polyline, and the composition type is what a [[StorageManager]] writes as its geometry type. The GeoDMS reports this as deprecated and results in **poly**, the rule it has always used for such a mixture, and **from GeoDMS 21 it is an error**. Make the arguments agree instead.
