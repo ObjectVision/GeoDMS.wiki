@@ -31,7 +31,7 @@ function compose3<V: numerics, D: domains>(f: nuf<V, D>; g: nuf<V, D>) -> nuf<V,
     := function(attribute<V> x (D)) -> attribute<V> (D) := f(g(x));
 ```
 
-A result-position literal requires a `-> function` or [[signature-typed|Function-signature]] result; it is rejected under a plain data result type.
+A result-position literal requires a [[signature-typed|Function-signature]] result; it is rejected under a plain data result type. **Since GeoDMS 20.20.0** that signature is the only spelling: the older `-> function` is not a type and is rejected there too.
 
 ## literals in expression positions
 

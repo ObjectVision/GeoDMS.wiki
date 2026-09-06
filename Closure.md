@@ -8,14 +8,18 @@ Closures let a configuration build small, specialised functions on the fly and a
 
 ## returning a function
 
-A function returns a function by declaring its result type as `function` and designating a nested function named `result`:
+A function returns a function by declaring the [[signature|Function-signature]] it returns and designating a nested function named `result`:
 
 ```
-function adder(parameter<float64> a) -> function
+f64un = (attribute<float64> x) -> attribute<float64>;
+
+function adder(parameter<float64> a) -> f64un
 {
 	function result(attribute<float64> x) -> attribute<float64> := x + a;
 }
 ```
+
+**Since GeoDMS 20.20.0** the result type has to be such a signature. Older configurations wrote `-> function`, which said only "some function" and constrained nothing; that spelling is now rejected, and so is `f: function` on a parameter. Declaring the signature and referring to it by name is the replacement, and it is what makes the closure below checkable at all.
 
 `adder(10.0)` does not compute anything — it yields a function value in which the parameter `a` has been fixed to `10.0`. That value is then *applied* to data by chaining a second argument list:
 
@@ -34,10 +38,12 @@ function double_<V: numerics>(attribute<V> x) -> attribute<V> := x + x;
 function inc<V: numerics>(attribute<V> x) -> attribute<V> := x + 1.0;
 ```
 
-a `compose` function that returns "f after g" is written:
+a `compose` function that returns "f after g" is written, with one signature naming the type of `double_`, of `inc` and of the composed result:
 
 ```
-function compose(f: function; g: function) -> function
+unary = function<V: numerics>(attribute<V> x) -> attribute<V>;
+
+function compose(f: unary; g: unary) -> unary
 {
 	function result<V: numerics>(attribute<V> x) -> attribute<V> := f(g(x));
 }
@@ -54,10 +60,10 @@ attribute<float64> quad (Road) := compose(compose(double_, inc), inc)(Road/flow)
 
 ## passing a function to a function
 
-A function value can be handed to another function through a parameter of type `function`, which then applies it:
+A function value can be handed to another function through a parameter typed by a signature, which then applies it:
 
 ```
-function apply1(h: function; attribute<float64> y) -> attribute<float64> := h(y);
+function apply1(h: unary; attribute<float64> y) -> attribute<float64> := h(y);
 
 attribute<float64> viaArg (Road) := apply1(compose(double_, inc), Road/flow); // [4,6,8]
 ```
@@ -66,12 +72,13 @@ Here the composed closure `compose(double_, inc)` is the *value* bound to `h`, a
 
 ## typed closures
 
-The `function` result and parameter types above accept any function of matching arity. To constrain what may be passed or produced, declare a [[Function-signature]] and use it in place of the bare `function` keyword:
+A signature may carry [[type variables|Generic-function]], so that one alias describes a whole family of functions and a closure over any of them stays typed:
 
 ```
-nuf = function<V: numerics, D: domains>(attribute<V> (D)) -> attribute<V> (D);
+nuf  = function<V: numerics, D: domains>(attribute<V> (D)) -> attribute<V> (D);
+nuf1 = function<V: numerics>(attribute<V> x) -> attribute<V>;
 
-function twice(h: nuf) -> function
+function twice(h: nuf) -> nuf1
 {
 	function result<V: numerics>(attribute<V> x) -> attribute<V> := h(h(x));
 }
