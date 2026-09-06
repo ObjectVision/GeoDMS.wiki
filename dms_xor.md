@@ -46,8 +46,12 @@ attribute<ipoint> changed (district, polygon) := dms_xor(district/geometry_2024,
 parameter<float64> changed_area := sum(float64(area(changed)));
 ```
 
+See [[Cleaning invalid polygons]] for a worked example, including the use of a zero xor area as an exact equality test between two polygon attributes.
+
 ## see also
 
+* [[dms polygon operators]] - *the family: the even-odd rule, the grid, and what the result looks like*
+* [[Cleaning invalid polygons]] - *the worked example*
 * [[dms_intersect]], [[dms_union]], [[dms_difference]] - *the other three operations of the family*
 * [[geos_xor]], [[bp_xor]], [[bg_xor]], [[cgal_xor]] - *the same operation on the geometry libraries, for valid input; the `^` operator keeps its bp_ (integer) and geos_ (float) binding*
 * [[polygon operators]] - *the operator families side by side*

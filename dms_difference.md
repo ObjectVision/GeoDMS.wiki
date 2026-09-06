@@ -47,8 +47,12 @@ attribute<ipoint> land (district, polygon) := dms_difference(district/geometry, 
 parameter<dpoint> open_space (polygon) := dms_difference(study_area/geometry, built_up/geometry, 0.5);
 ```
 
+See [[Cleaning invalid polygons]] for a worked example, including the hole that a difference cuts and how its sequence layout looks.
+
 ## see also
 
+* [[dms polygon operators]] - *the family: the even-odd rule, the grid, and what the result looks like*
+* [[Cleaning invalid polygons]] - *the worked example*
 * [[dms_intersect]], [[dms_union]], [[dms_xor]] - *the other three operations of the family*
 * [[geos_difference]], [[bp_difference]], [[bg_difference]], [[cgal_difference]] - *the same operation on the geometry libraries, for valid input*
 * [[Sub (difference)]] - *the `-` operator, which keeps its bp_ (integer) and geos_ (float) binding*

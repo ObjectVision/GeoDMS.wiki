@@ -47,8 +47,12 @@ attribute<ipoint> overlap (district, polygon) := dms_intersect(district/geometry
 attribute<dpoint> overlap_d (district, polygon) := dms_intersect(district/geometry_d, municipality/geometry_d, 0.01);
 ```
 
+See [[Cleaning invalid polygons]] for a worked example: cleaning a source, using an invalid ring as an operand, closing slivers with a grid size and cutting a hole.
+
 ## see also
 
+* [[dms polygon operators]] - *the family: the even-odd rule, the grid, and what the result looks like*
+* [[Cleaning invalid polygons]] - *the worked example*
 * [[dms_union]], [[dms_difference]], [[dms_xor]] - *the other three operations of the family*
 * [[geos_intersect]], [[bp_intersect]], [[bg_intersect]], [[cgal_intersect]] - *the same operation on the geometry libraries, for valid input*
 * [[Mul (polygon intersection)]] - *the `*` operator, which keeps its bp_ (integer) and geos_ (float) binding*

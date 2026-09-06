@@ -19,7 +19,7 @@ This section presents small configuration blocks to perform specific tasks, e.g.
 | [[Simplify geometry]] | [[Cut out polygon from other polygon]] |[[Border polygons]]|
 | [[Polygon to grid]] | [[Arc to grid]] | [[CBS gemeente/wijk/buurt kaart\|CBS gemeente wijk buurt kaart]] |
 | [[WMTS background layer]] | [[Spatial join]] | [[Distances in LatLong coordinate system]] |
-| [[Convex Hull\|convex hull example script]] | | |
+| [[Convex Hull\|convex hull example script]] | [[Cleaning invalid polygons]] | |
 
 
 | **Grids** | | |

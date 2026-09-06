@@ -49,8 +49,12 @@ attribute<ipoint> merged (district, polygon) := dms_union(district/geometry, ann
 attribute<ipoint> parcel (parcel, polygon) := dms_union(parcel/left, parcel/right, 10.0);
 ```
 
+See [[Cleaning invalid polygons]] for a worked example: cleaning a source with dms_union(A, A), using an invalid ring as an operand, closing slivers with a grid size and cutting a hole.
+
 ## see also
 
+* [[dms polygon operators]] - *the family: the even-odd rule, the grid, and what the result looks like*
+* [[Cleaning invalid polygons]] - *the worked example*
 * [[dms_intersect]], [[dms_difference]], [[dms_xor]] - *the other three operations of the family*
 * [[geos_union]], [[bp_union]], [[bg_union]], [[cgal_union]] - *the same operation on the geometry libraries, for valid input*
 * [[Add (union)]] - *the `+` operator, which keeps its bp_ (integer) and geos_ (float) binding*

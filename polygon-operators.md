@@ -129,7 +129,7 @@ _For examples, see [[here|Polygon processing example]]._
 
 #### Operators implemented by GeoDMS itself (prefix `dms_`), since 20.20.0:
 
-A snap-rounding sweep of GeoDMS's own, the fifth family next to the four libraries. Its distinction is fault tolerance: the operands need not be valid polygons. Rings may self-intersect, self-touch, overlap, touch or fail to close, and are read under the even-odd rule, and an optional third argument gives the grid size that near-coincident vertices and slivers snap to. All six point types; the result has clockwise shells, counter-clockwise holes and no collinear vertices. The infix operators `*`, `+`, `-` and `^` keep their bp_ (integer) and geos_ (float) bindings.
+A snap-rounding sweep of GeoDMS's own, the fifth family next to the four libraries. Its distinction is fault tolerance: the operands need not be valid polygons. Rings may self-intersect, self-touch, overlap, touch or fail to close, and are read under the even-odd rule, and an optional third argument gives the grid size that near-coincident vertices and slivers snap to. All six point types; the result has clockwise shells, counter-clockwise holes and no collinear vertices. The infix operators `*`, `+`, `-` and `^` keep their bp_ (integer) and geos_ (float) bindings. The family page is [[dms polygon operators]]; the worked example is [[Cleaning invalid polygons]].
 
 - [[dms_intersect]] - *element-wise intersection of two polygon arrays, with an optional grid size as tolerance*
 - [[dms_union]] - *element-wise union of two polygon arrays, with an optional grid size as tolerance; dms_union(A, A) is the clean-up of an invalid polygon*

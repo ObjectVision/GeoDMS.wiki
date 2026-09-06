@@ -1,0 +1,85 @@
+Back to [[Geometric functions]] and [[polygon operators]]
+
+----
+
+The `dms_` operators are the polygon set operations that GeoDMS implements itself, as a snap rounding sweep, next to the four geometry libraries ([[geos|Geos]], [[boost geometry|boost-polygon]], [[boost polygon]] and [[cgal]]). They differ from those in the one respect that matters when the data is not perfect: **they accept polygons that are not valid**. Rings may cross themselves, touch themselves, overlap each other, touch each other or fail to close, and an optional grid size merges vertices and slivers that are too close to be meant apart.
+
+**Since GeoDMS 20.20.0.**
+
+## the operators
+
+- [[dms_intersect]] - *element-wise intersection of two polygon arrays*
+- [[dms_union]] - *element-wise union of two polygon arrays; dms_union(A, A) cleans a single argument*
+- [[dms_difference]] - *element-wise difference of two polygon arrays (A minus B)*
+- [[dms_xor]] - *element-wise symmetric difference of two polygon arrays*
+
+Each takes two polygon [[data items|data item]] of the same [[value type]] and [[values unit]], over the same [[domain unit]] or with one of them a [[parameter]], and each takes an optional third argument, the grid size. All six polygon value types are supported: [[spoint]], [[ipoint]], [[wpoint]], [[upoint]], [[fpoint]] and [[dpoint]].
+
+## what an operand may look like: the even-odd rule
+
+The [[polygon]] value of one element is a sequence of points, with the rings of a multi polygon strung together by zero-width corridors. The `dms_` operators read that sequence as one closed walk: consecutive points are line segments, and the last point is connected back to the first. Which part of the plane is then inside is decided by the **even-odd rule**:
+
+> a point lies inside the polygon when a ray from that point to infinity crosses the boundary an odd number of times.
+
+Three consequences a modeller can use:
+
+- **Ring orientation does not matter on input.** A shell given counter-clockwise, a hole given clockwise, or a feature whose rings are only partly flipped, are all read the same way. This is what [[has_correct_winding]] and [[fix_winding_order]] exist for on the other families.
+- **A self-intersecting ring has a defined meaning.** A ring in the shape of a bow tie is two triangles, since the middle is crossed twice. The usual definition of a valid polygon, the one the geometry libraries implement, leaves such a ring without an interior, which is why they refuse it or repair it first.
+- **An unclosed ring is closed** and a corridor walked twice cancels, because a segment traversed in both directions does not change the crossing parity.
+
+The result is always a valid polygon: clockwise shells and counter-clockwise holes, the order that [[area]] is positive for.
+
+## the grid, and the tolerance
+
+Every vertex of the input and every computed intersection is snapped to a grid, and that grid is the tolerance. Two vertices in the same cell become one vertex, and a sliver thinner than a cell collapses and is dropped: polygon in, polygon out, so a collapsed line or point is not part of the result.
+
+| form | the grid | use |
+|---|---|---|
+| two arguments, integer coordinates | the integer grid itself | no vertex is moved and every vertex of the result is an integer point |
+| two arguments, float coordinates | a power of two per element pair, the coarser of the last-place unit of the largest coordinate and the joint extent divided by 2^36 | far below the precision of geographic data, so the answer is the exact one |
+| three arguments | the given grid size in coordinate units | the tolerance at which near-coincident vertices merge and slivers disappear |
+
+The grid size of the three-argument form is a [[parameter]], one number for the whole attribute, so that two neighbours snap a shared boundary the same way. It must be positive, a whole number for integer coordinates, and coarse enough for the operands: at most 2^36 cells in either direction over their joint extent, which a finer grid is refused for by name.
+
+## what the result looks like
+
+- Rings carry no vertex that lies on the straight line between its neighbours, so a shared edge that disappears in a union takes its collinear corners with it.
+- Shells and holes start at their lexicographically first vertex and are written in that order, so the result does not depend on the order of the operands or on where the input rings started: `dms_union(A, B)` and `dms_union(B, A)` are the same sequence, and `dms_xor(A, A)` is empty.
+- An element whose result is empty is an empty sequence, not a zero-area remnant; an element with an undefined operand is undefined.
+
+## which family to use
+
+| | valid input required | coordinates | fault tolerance |
+|---|---|---|---|
+| dms_ | no | all six point types | the even-odd rule, plus a grid size as tolerance |
+| geos_ | yes, repaired with MakeValid when needed | dpoint | a repair pass before the operation |
+| bg_ | yes | all six point types | a repair pass through GEOS |
+| bp_ | yes | integer only, below 2^25 | none |
+| cgal_ | yes | all six point types | exact arithmetic, slow |
+
+For data that is already valid, the `geos_` operators remain the first choice; they are faster and carry the full OGC operation set. Reach for `dms_` when the source is not clean, or when a tolerance is what the model needs.
+
+## diagnostics
+
+At minor trace level each call reports how much snapping it did, for instance:
+
+```
+dms_union: 1240 sequences; 87 crossings snapped to the grid, 0 extra noding rounds, 0 undefined results
+```
+
+The crossing count is how many intersections were moved onto the grid, the noding rounds are the passes in which that snapping created a new incidence that had to be resolved, and the last number counts the elements that came out undefined.
+
+## still to come in this family
+
+The sweep is meant to carry the rest of the polygon operations as well; these do not exist yet, so use the library variants for now: dms_union_polygon (dissolve), dms_polygon (clean), dms_polygon_connectivity, dms_overlay_polygon, dms_minkowski_sum and dms_minkowski_difference. The infix operators `*`, `+`, `-` and `^` keep their boost polygon binding for integer coordinates ([[bp_intersect]] and its family) and their geos binding for float coordinates ([[geos_intersect]] and its family).
+
+## examples
+
+- [[Cleaning invalid polygons]] - *cleaning a source, reading a self-intersecting ring, closing slivers with a grid size, cutting a hole*
+- The configurations that pin these operators ship with GeoDMS in `examples\testcases`: `oper_dms_overlay.dms` (the areas of the four operations, the algebraic identities, agreement with the `bp_` and `geos_` results), `oper_dms_overlay_types.dms` (all six point types), `oper_dms_overlay_topology.dms` (the multi polygon layout: several shells, a hole, an island in a lake, rings that touch) and `oper_dms_overlay_neg1.dms` to `_neg5.dms` (the four grid refusals and the values unit check).
+
+## see also
+
+- [[polygon operators]] - *every polygon operator, by family*
+- [[Geos]], [[boost polygon]], [[cgal]] - *the library families*
+- [[Mul (polygon intersection)]], [[Add (union)]], [[sub (difference)]] - *the infix operators*
