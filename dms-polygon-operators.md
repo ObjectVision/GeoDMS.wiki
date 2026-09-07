@@ -57,10 +57,12 @@ Every vertex of the input and every computed intersection is snapped to a grid, 
 | form | the grid | use |
 |---|---|---|
 | two arguments, integer coordinates | the integer grid itself | no vertex is moved and every vertex of the result is an integer point |
-| two arguments, float coordinates | a power of two per element pair, the coarser of the last-place unit of the largest coordinate and the joint extent divided by 2^36 | far below the precision of geographic data, so the answer is the exact one |
+| two arguments, float coordinates | a power of two, the coarser of the last-place unit of the largest coordinate and the extent divided by 2^36: the extent of the element pair for the binary operators, and for a dissolve the declared range of the [[values unit]], or the extent of all the data when the unit declares none | far below the precision of geographic data, so the answer is the exact one |
 | three arguments | the given grid size in coordinate units | the tolerance at which near-coincident vertices merge and slivers disappear |
 
 The grid size of the three-argument form is a [[parameter]], one number for the whole attribute, so that two neighbours snap a shared boundary the same way. It must be positive, a whole number for integer coordinates, and coarse enough for the operands: at most 2^36 cells in either direction over their joint extent, which a finer grid is refused for by name.
+
+A dissolve, [[dms_union_polygon]] or [[dms_split_union_polygon]], derives its grid once for the whole call rather than per element pair: from the declared range of the values unit when it has one, and from the extent of all the elements otherwise. Every element and every intermediate then lands on one lattice, so the result depends neither on the order of the elements nor on how the attribute is tiled. A values unit ranged over the whole of the Netherlands in metres gives a cell of about 8 micrometres.
 
 ## what the result looks like
 
@@ -99,7 +101,7 @@ There are no `dms_` buffer or simplify operators; use the [[geos|Geos]] ones, wh
 ## examples
 
 - [[Cleaning invalid polygons]] - *cleaning a source, reading a self-intersecting ring, closing slivers with a grid size, cutting a hole*
-- The configurations that pin these operators ship with GeoDMS in `examples\testcases`: `oper_dms_overlay.dms` (the areas of the four operations, the algebraic identities, agreement with the `bp_` and `geos_` results), `oper_dms_overlay_types.dms` (all six point types), `oper_dms_overlay_topology.dms` (the multi polygon layout: several shells, a hole, an island in a lake, rings that touch) and `oper_dms_overlay_neg1.dms` to `_neg5.dms` (the four grid refusals and the values unit check).
+- The configurations that pin these operators ship with GeoDMS in `examples\testcases`: `oper_dms_overlay.dms` (the areas of the four operations, the algebraic identities, agreement with the `bp_` and `geos_` results), `oper_dms_overlay_types.dms` (all six point types), `oper_dms_overlay_topology.dms` (the multi polygon layout: several shells, a hole, an island in a lake, rings that touch) `oper_dms_overlay_neg1.dms` to `_neg5.dms` (the four grid refusals and the values unit check), `oper_dms_union_counts.dms` (the dissolve: overlap is union, a ring wound the wrong way adds, partitions, the grid from a ranged and from an unranged dpoint unit), `oper_dms_union_steep.dms` (a snapped steep edge, against the pairwise result) and `oper_dms_crossings.dms` (the crossing sweep on its degenerate cases: several edges through one crossing, crossings on lattice points, vertical edges, collinear edges, a self-crossing ring).
 
 ## see also
 

@@ -13,7 +13,7 @@ dms_union_polygon(*polygon_data_item*, *partition_attribute*) dissolves per grou
 
 Unlike the four library variants, **the elements do not have to be valid polygons**: each is read under the even-odd rule of the [[dms polygon operators]] family, so a source with self-intersecting rings, flipped holes or unclosed rings dissolves without a repair pass. A dissolve of an invalid element with a valid one is well defined, which is what the family exists for.
 
-The union is folded pairwise, so the work grows with the number of elements rather than with their square, and every reduction of one call snaps to the same grid, which keeps the answer independent of the order the fold happened to take.
+Every element is cleaned alone, and the cleaned rings are then noded together once, on one grid for the whole call: for float coordinates the grid is derived from the declared range of the [[values unit]] when it has one, and from the extent of all the elements otherwise, so the answer depends neither on the order of the elements nor on how the attribute is tiled. A face is inside the result when the number of elements covering it is not zero, so an element wound the wrong way round still adds to the union rather than cutting a hole. The work grows with the number of vertices and crossings rather than with the square of the number of elements.
 
 ## applies to
 
