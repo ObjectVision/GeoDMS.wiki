@@ -42,6 +42,7 @@ String [[functions|Operators and functions]] operate on [[data items|data item]]
 <!-- -->
 
 -   [[expand]] - *expand a placeholder*
+-   [[do]] - *expand a placeholder after the first argument has been calculated; nested, it runs independent calculations side by side*
 -   [[from_utf]] - *convert a UTF-8 formatted string to ASCII characters*
 -   [[to_utf]] - *convert a string from system encoding to UTF-8*
 -   [[AsItemName]] - *converts a string to a valid GeoDMS [[tree item name]]*

@@ -19,4 +19,4 @@ Metascript [[functions|Operators and functions]] are used to generate script (li
 - IntegrityCheck - *the operator behind the IntegrityCheck property: a failing check makes the item unreadable*
 - DataArray - *the compiled form of a [...] data literal*
 - SequenceArray - *the compiled form of a sequence data literal ('{n: ...}' entries)*
-- do - *alias of [[expand]]*
+- [[do]] - *[[expand]] after the first argument has been calculated; nested, it runs independent calculations side by side*

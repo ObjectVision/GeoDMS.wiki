@@ -45,7 +45,7 @@ parameter<string> generate_all := 'OK'
 
 No chaining between the drivers is needed. The suppliers of one item are updated one after another, each completely before the next is started, so independent drivers already give one supplier at a time.
 
-That also means ExplicitSuppliers is not a way to ask for concurrency: listing suppliers together makes them run in sequence, not side by side.
+That also means ExplicitSuppliers is not a way to ask for concurrency: listing suppliers together makes them run in sequence, not side by side. To run independent calculations side by side, chain them with [[do]] and name that chain before the storage in each driver; the [[Do]] page shows the file set example of this configuration.
 
 Measured on the BAG 2.0 import of [BAG-Tools](https://github.com/ObjectVision/BAG-Tools), configuration [BAG20_Xml2FSS](https://github.com/ObjectVision/BAG-Tools/blob/main/cfg/BAG20_Xml2FSS/Store.dms), over ten filesets of 169 MB of XML each: peak memory 3449 MB with one driver for all filesets against 556 MB with a driver per fileset, which is what a single fileset costs, at the same run time. On the full national extract the first form needs memory proportional to the whole extract and the second does not. See [ObjectVision/GeoDMS#1259](https://github.com/ObjectVision/GeoDMS/issues/1259).
 

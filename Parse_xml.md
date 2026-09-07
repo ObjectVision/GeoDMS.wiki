@@ -60,3 +60,7 @@ unit<uint32> gerelateerdeWoonplaats := ParsedXML/bag_LVC_OpenbareRuimte/bag_LVC_
 ```
 
 *This example parses two OpenbareRuimte files from the [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG) into a set of attributes for GeoDMS domain units.*
+
+## parsing several file sets concurrently
+
+A parse_xml runs on a worker thread, and several of them run side by side when they are demanded together. They are not demanded together when each parse feeds its own storage and the storages are listed as [[ExplicitSuppliers]]: those are written one after another, each parse waited for before the next is started. A chain of [[do]] calls over one parsed attribute per file set, named before the storage in each driver, demands the parses at once; see the example on the [[Do]] page.
