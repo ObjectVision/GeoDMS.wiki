@@ -151,6 +151,9 @@ With a right mouse click, a pop-up menu can be requested for actions on the acti
 - **[[Export primary data]]** : exports the contents of the active data item (or the subitems of a container) with the export dialog.
 - **Step up to FailReason**: if a data item is failed, this option activates the first failed supplier. 
 - **Run up to Causa Prima (i.e. repeated Step up)**: if a data item is failed, the GeoDMS tries to find the item for which the first error occurs.
+
+  **Since GeoDMS 20.20.0** both options are also available on an item that did not fail itself, but whose failure comes from a container above it: the search for the cause looks at the ancestors of the active item again. In a number of earlier releases both options stayed greyed out, and F2 did nothing, unless the active item had failed in its own right, so a failure inherited from a parent container could not be followed from the item where it was noticed.
+
 - **Open in Editor**: Opens the current item in the [[Configuration File Editor]] as configured in the Settings > Local machine options dialog, section Configuration File Editor.  
 - **Update TreeItem**: update the tree item, without showing the result in a view. The process is visualized with a process scheme. 
 - **Update SubTree**: update the tree item and all it's subitems, without showing the result in a view. The process is visualized with a process scheme. 
