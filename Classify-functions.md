@@ -10,3 +10,7 @@ Classify [[functions|operators and functions]] are used to classify the [[values
 - [[ClassifyNonzeroEqualCount]] - *[[ClassifyEqualCount]] on the nonzero values only*
 - [[ClassifyNonzeroEqualInterval]] - *[[ClassifyEqualInterval]] on the nonzero values only*
 - [[ClassifyLogInterval]]
+
+- [[weeded_counts]] - *the value-count table these functions classify*
+
+**Since GeoDMS 20.20.0** each of the classify functions also has a three argument form that takes such a value-count table, calculated once with [[weeded_counts]], instead of the data item itself. See [[weeded_counts]] for when that is useful and for how the two forms can differ.
