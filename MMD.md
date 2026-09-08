@@ -88,6 +88,8 @@ A reading configuration declares the storage and nothing else; see
 
 Next to the data files, an MMD folder holds a `0Dictionary.dms` describing what was written: the value type of each attribute and the [[range]] of each [[unit]] that is stored in the MMD. A domain that is stored in the MMD can only be read back when its range is recorded there, so this entry is what makes such a domain usable.
 
+The dictionary describes what the write actually produced, so it is written when there is a write. Requesting only part of a store writes only that part: the dictionary still declares the whole configured store, while the folder holds files for the attributes that were requested. **Before GeoDMS 20.20.0** a store could fail to appear altogether, with no folder and no `0Dictionary.dms` and a run that still exited 0, when every value it declared was already available elsewhere in the same run; such a store is now opened and written like any other.
+
 For a two-dimensional unit the range is written with tagged coordinates **since GeoDMS 20.14.0**:
 
 ```
@@ -130,31 +132,21 @@ container store:
 
 Units stored inside the MMD describe themselves and get no entry. Because the restriction sits on the root of the dictionary, it guards every attribute read through it, so a reading configuration that has changed one of these units fails loudly instead of reinterpreting the stored bytes.
 
-## two items that are the same content are stored once
+## every attribute the dictionary declares has a file of its own
 
 Two items of one store can resolve to the same thing: a whole table that is an alias of another
 (`unit<uint8> status_standplaats := status_ligplaats;`, because two object types share a code list),
 an attribute that repeats another one's source (`unit<uint32> adres := nummeraanduiding;`, so
 `adr/postcode` and `na/postcode` are one item), or simply two items carrying the same expression.
-**Since GeoDMS 20.20.0** the store holds such content once, and the dictionary declares the other
-items as references to the item that carries it:
 
-```
-unit<uint8> lig:   Range = "[0, 2) " { attribute<string> Label(.); }
-unit<uint8> stand: = lig
-{
-	attribute<string> Label(.): = ../lig/Label;
-}
-```
+**Since GeoDMS 20.20.0 each of them is written to a file of its own**, so the store never declares
+data it does not hold. An attribute whose calculation rule names anything outside the store is
+materialised; only a rule whose identifiers all name items inside the same store may be recorded as
+a rule for the reader to re-apply, which is not yet implemented (see [issue 1264](https://github.com/ObjectVision/GeoDMS/issues/1264)).
 
-Those references name only items inside the store, so a reader re-derives them from what it has just
-read. An aliased unit carries no `Range` of its own: it takes it from the item it refers to. Nothing
-else changes — an item whose rule merely *mentions* something outside the store keeps a file of its
-own, as before.
-
-Before this, the writer stored the content once and silently left the other items out while the
-dictionary went on declaring them. Writing exited 0 and reported nothing, and the store failed on
-the first use of a missing item, possibly on another machine and months later:
+Before this, such content was written once, under the name of whichever item claimed it first, while
+the dictionary went on declaring all of them. Writing exited 0 and reported nothing; the store failed
+on the first use of a missing item, possibly on another machine and months later:
 
 ```
 [E] [[/store/stand/Label]] Data not found in .MMD storage folder
@@ -162,36 +154,31 @@ the first use of a missing item, possibly on another machine and months later:
 
 Whole tables were affected as well as single attributes: an aliased table got no folder at all.
 **A store written by an older GeoDMS that contains such an alias is incomplete on disk and must be
-rewritten**; this change fixes the writer, not the stores it has already produced. Conversely, a
-store written by 20.20.0 or later is not readable by an older GeoDMS if it contains an alias,
-because older readers do not expect a calculation rule in the dictionary.
+rewritten**; this release fixes the writer, not the stores it has already produced. Stores written by
+20.20.0 stay readable by older versions, because they contain nothing an older reader does not
+understand -- only more files than it would have written itself.
 
-The reference is also what makes the two domains one. A dictionary that declared `adr` and `na` as
-two independent units of equal range gave them unrelated identities, so combining an aliased table
-with the table it aliases failed even where both had data:
+### an aliased table is a domain of its own once read back
+
+What a store does not preserve is the *relationship* between the two. `adr` and `na` above come from
+one unit in the writing configuration, but the store holds two tables and the dictionary declares two
+independent domains, so combining them elementwise after reading fails:
 
 ```
 Domain mismatch between Domain of first argument (/store/adr : uint32)
 and Domain of second argument (/store/na : uint32) (different CheckedKeyExpr)
 ```
 
-## the same content cannot be split over two stores
+That is by design: the store records what each table contains, not that they were once derived from
+the same unit. A reading configuration that needs them related must relate them itself, for instance
+by declaring one domain and reading both sets of attributes into it.
 
-Two `.mmd` stores fed from the same source item cannot both hold it: whichever is written first gets
-the file, and the second would declare an item it does not have, with no store-local reference able
-to reach the twin. **Since GeoDMS 20.20.0** that fails the write, naming both items:
+## the same content may be written to more than one store
 
-```
-[[/store2/na/postcode]] this item shares its data with /store1/na/postcode, which lies outside the
-MMD storage c:/.../c2.mmd that is being written, so the data is written there and this store would
-declare an item it does not hold. Two items that resolve to the same source can share one store,
-where the second is written as a reference to the first, but they cannot be written to two stores.
-Give this item a calculation rule of its own, or write it to only one store.
-```
-
-Before this the second store was written without complaint and read back short. Expect the refusal
-on the first write after upgrading for a configuration that feeds two stores from one source: write
-the item to one store, or give the second a rule that makes it content of its own.
+Two `.mmd` stores fed from the same source item each get their own copy. **Since GeoDMS 20.20.0** both
+are written; before, whichever store was written first got the file and the second declared an
+attribute it did not have. A store whose attributes were *all* aliases of items produced elsewhere was
+not created at all, with no folder and no dictionary, and the run still exited 0.
 
 ## the length of a stored array is checked against the domain
 
