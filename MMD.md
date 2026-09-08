@@ -42,6 +42,48 @@ When domains are stored in the MMD and then read back, they are unrelated to the
 
 Furthermore, the user is responsible for first producing MMD data before using it.
 
+## configuring a write
+
+The item that carries `StorageName` is the **storage holder**, and **everything below it is part of
+the store**. Two shapes are in use:
+
+* a **unit** as holder, the shape of the example above: one table, its stored attributes below it;
+* a **container** as holder, when the store is to hold several tables. Each table is a unit below
+  the holder, with its own attributes:
+
+```
+container store
+:	StorageName = "somestoragename.mmd"
+{
+	unit<uint8> status := src/status
+	{
+		attribute<string> Label := src/status/Label;
+	}
+	unit<uint32> nummeraanduiding := src/na
+	{
+		attribute<string> identificatie := src/na/identificatie;
+		attribute<string> postcode      := src/na/postcode;
+	}
+}
+```
+
+An attribute is written because it has a calculation rule and sits below the holder; it needs no
+property to say so. Its domain is the nearest unit above it, and it is written with the dotted
+domain `(.)` — see [[attribute]] and the dictionary section below. A grouping container may sit
+between a unit and its attributes.
+
+What follows from "everything below the holder is part of the store":
+
+* [[DisableStorage]] below a holder that is being written is **refused**, not honoured (see below);
+* an `IntegrityCheck` belongs on the **holder**, not on a stored item below it: on a stored item it
+  suppresses the dictionary and leaves an `.mmd` that cannot be read back;
+* an item that should not be stored is configured **outside** the holder, and referred to from
+  within it.
+
+Write the store by requesting the holder, for instance `GeoDmsRun.exe /Lrun.log config.dms /store`.
+A reading configuration declares the storage and nothing else; see
+[how a reader is expected to declare the storage](#how-a-reader-is-expected-to-declare-the-storage).
+
 ## the dictionary
 
 Next to the data files, an MMD folder holds a `0Dictionary.dms` describing what was written: the value type of each attribute and the [[range]] of each [[unit]] that is stored in the MMD. A domain that is stored in the MMD can only be read back when its range is recorded there, so this entry is what makes such a domain usable.
@@ -87,6 +129,69 @@ container store:
 * every unit declared **outside** the dictionary is named by its **absolute path**, in the restrictions and in the attribute declarations alike — **since GeoDMS 20.17.0**. A reader merges the dictionary into a container of its own naming, so any relative spelling resolves against the reader's tree rather than the writer's: a `../RegioUnit` cannot be resolved there at all (`Unknown identifier '../RegioUnit'`), the [[dots notation|Tree item]] `...` silently lands on whatever sits at that position (`LowerBound Error: … arg1 of type TreeItem`), and a bare name binds to whatever the reader declares under that name. Earlier versions wrote whichever spelling the writing configuration happened to use. Units **inside** the dictionary keep their relative form, which is the only one that survives the merge.
 
 Units stored inside the MMD describe themselves and get no entry. Because the restriction sits on the root of the dictionary, it guards every attribute read through it, so a reading configuration that has changed one of these units fails loudly instead of reinterpreting the stored bytes.
+
+## two items that are the same content are stored once
+
+Two items of one store can resolve to the same thing: a whole table that is an alias of another
+(`unit<uint8> status_standplaats := status_ligplaats;`, because two object types share a code list),
+an attribute that repeats another one's source (`unit<uint32> adres := nummeraanduiding;`, so
+`adr/postcode` and `na/postcode` are one item), or simply two items carrying the same expression.
+**Since GeoDMS 20.20.0** the store holds such content once, and the dictionary declares the other
+items as references to the item that carries it:
+
+```
+unit<uint8> lig:   Range = "[0, 2) " { attribute<string> Label(.); }
+unit<uint8> stand: = lig
+{
+	attribute<string> Label(.): = ../lig/Label;
+}
+```
+
+Those references name only items inside the store, so a reader re-derives them from what it has just
+read. An aliased unit carries no `Range` of its own: it takes it from the item it refers to. Nothing
+else changes — an item whose rule merely *mentions* something outside the store keeps a file of its
+own, as before.
+
+Before this, the writer stored the content once and silently left the other items out while the
+dictionary went on declaring them. Writing exited 0 and reported nothing, and the store failed on
+the first use of a missing item, possibly on another machine and months later:
+
+```
+[E] [[/store/stand/Label]] Data not found in .MMD storage folder
+```
+
+Whole tables were affected as well as single attributes: an aliased table got no folder at all.
+**A store written by an older GeoDMS that contains such an alias is incomplete on disk and must be
+rewritten**; this change fixes the writer, not the stores it has already produced. Conversely, a
+store written by 20.20.0 or later is not readable by an older GeoDMS if it contains an alias,
+because older readers do not expect a calculation rule in the dictionary.
+
+The reference is also what makes the two domains one. A dictionary that declared `adr` and `na` as
+two independent units of equal range gave them unrelated identities, so combining an aliased table
+with the table it aliases failed even where both had data:
+
+```
+Domain mismatch between Domain of first argument (/store/adr : uint32)
+and Domain of second argument (/store/na : uint32) (different CheckedKeyExpr)
+```
+
+## the same content cannot be split over two stores
+
+Two `.mmd` stores fed from the same source item cannot both hold it: whichever is written first gets
+the file, and the second would declare an item it does not have, with no store-local reference able
+to reach the twin. **Since GeoDMS 20.20.0** that fails the write, naming both items:
+
+```
+[[/store2/na/postcode]] this item shares its data with /store1/na/postcode, which lies outside the
+MMD storage c:/.../c2.mmd that is being written, so the data is written there and this store would
+declare an item it does not hold. Two items that resolve to the same source can share one store,
+where the second is written as a reference to the first, but they cannot be written to two stores.
+Give this item a calculation rule of its own, or write it to only one store.
+```
+
+Before this the second store was written without complaint and read back short. Expect the refusal
+on the first write after upgrading for a configuration that feeds two stores from one source: write
+the item to one store, or give the second a rule that makes it content of its own.
 
 ## the length of a stored array is checked against the domain
 
