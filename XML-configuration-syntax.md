@@ -28,14 +28,24 @@ The [[GeoDMS GUI]] offers only .dms files in its open dialog, so an XML configur
 A fragment starts with a version header and holds one outermost element:
 
 ```
+<?xml version="1.0"?>
+<TreeItem name="region">
+</TreeItem>
+```
+
+**Since GeoDMS 20.20.0** the markup is read character by character, so this is ordinary XML: spaces around `<`, `?`, `/`, `>` and `=` are optional, an attribute value may be quoted with `"` or with `'`, and a tag may close itself with `/>`.
+
+Before that release the reader split the markup on whitespace, so each of those characters had to stand on its own between spaces:
+
+```
 <? xml version = "1.0" ? >
 < TreeItem name = "region" >
 < / TreeItem >
 ```
 
-The reader splits the markup on whitespace, so `<`, `?`, `/`, `>`, `=`, element names and quoted values must each be separated by spaces. The compact spellings that other XML tools accept are rejected: `<TreeItem name="xz"/>` ends the read with `FormattedInpStream Error: expected '='`.
+The compact spelling ended the read with `FormattedInpStream Error: expected '='`. The spaced-out spelling is still accepted, so an existing fragment keeps working; a fragment written in the compact spelling does not load on an older GeoDMS.
 
-That rule is about the markup only. The text between an opening and a closing tag is read as it stands, so an [[expression]] inside an element needs no extra spaces.
+The text between an opening and a closing tag is read as text, not as markup, so an [[expression]] inside an element needs no extra spaces. Runs of whitespace in it are collapsed to a single space, which is why a multi-line expression comes back on one line.
 
 ## items
 
@@ -47,27 +57,59 @@ Three element names create a tree item. Any other element is read as a [[propert
 | `unit` | a [[unit]] | `name`, `ValueType` |
 | `DATAITEM` | a [[data item]] | `name`, `DomainUnit`, `ValuesUnit`, `ValueComposition` |
 
+`name` is required on all three, and `ValueType` on a `unit` and `ValuesUnit` on a `DATAITEM`. A `DATAITEM` without a `DomainUnit` is a [[parameter]]: its domain is the void unit, the same item that `parameter<uint32> x` configures in .dms syntax.
+
+**Since GeoDMS 20.20.0** a missing `name` or `ValuesUnit` is reported; a missing `ValueType` always was, as `Unknown ValueType ''`. And since that release a `DATAITEM` without a `DomainUnit` really is a parameter: before it, such an item was left with an unresolved domain instead of the void unit, and computing it took the process down with an access violation rather than producing a value. Every parameter of a written-out configuration was in that state, so a configuration that had been written as XML (see below) crashed on the first parameter it computed.
+
 ## properties
 
-Every [[property]] is written as a child element, never as an attribute. `< TreeItem name = "x" Descr = "..." >` is refused with `XML Element property Descr seen as attribute for x: TreeItem`, and the same holds for [[StorageName]] and [[StorageType]]:
+Every [[property]] is written as a child element, never as an attribute. `<TreeItem name="x" Descr="...">` is refused with `XML Element property Descr seen as attribute for x: TreeItem`, and the same holds for [[StorageName]] and [[StorageType]]:
 
 ```
-< TreeItem name = "region" >
-< Descr > the study area < / Descr >
-< StorageType > gdal.vect < / StorageType >
-< StorageName > %projDir%/data/region.gpkg < / StorageName >
-< / TreeItem >
+<TreeItem name="region">
+   <Descr>the study area</Descr>
+   <StorageType>gdal.vect</StorageType>
+   <StorageName>%projDir%/data/region.gpkg</StorageName>
+</TreeItem>
 ```
+
+The exception is the handful of properties that a tree item fixes when it is created: `name`, `ValueType`, `DomainUnit`, `ValuesUnit` and `ValueComposition`. Those are attributes of the opening tag, as the table above says, and never child elements.
+
+**Since GeoDMS 20.20.0** writing one of them as a child element is refused, with `names a property that cannot be set here: it is set at construction, from an attribute of the open tag`; the same holds for a read-only property such as `TableType`. Before that release such an element was dropped without a word, so `<name>other</name>` looked as if it renamed the item and in fact did nothing at all.
 
 ## entities
 
-The XML entities `&amp;` `&lt;` `&gt;` `&apos;` `&quot;` are decoded in element text. They are not decoded in attribute values: an entity in an attribute stays there literally, so `ValueType = "uint32&amp;"` is reported as `Unknown ValueType 'uint32&amp;'`.
+The XML entities `&amp;` `&lt;` `&gt;` `&apos;` `&quot;` are decoded in element text.
+
+**Since GeoDMS 20.20.0** they are decoded in attribute values as well, and an attribute value is otherwise taken as it stands. Before that release an attribute value was read by the reader for quoted strings of a .dms configuration, which decoded neither: an entity stayed there literally, so `ValueType = "uint32&amp;"` was reported as `Unknown ValueType 'uint32&amp;'`, and a backslash was taken for the start of a C escape, so a value containing a backslash lost it and kept only the character behind it.
 
 **Since GeoDMS 20.20.0** the character that follows an entity is kept. Before that release `< Descr > a &amp; b < / Descr >` gave `a &b`: the character right after the `;` was swallowed, so a text lost one character per entity it contained, and two entities in a row turned the second one into literal text (`x &amp;&amp; y` gave `x &amp; y`). A configuration that compensated for this, by doubling the character after an entity, now has one character too many.
+
+## writing a configuration as XML
+
+A loaded configuration can be written back out in this notation. `@dumpconfig` chooses the notation from the extension of the file name it is given, so
+
+```
+GeoDmsRun.exe /Lrun.log region.dms @dumpconfig C:/tmp/region.xml
+```
+
+writes the tree as XML, where `C:/tmp/region.dms` would have written it in [[configuration file]] syntax. The same happens through `DMS_TreeItem_Dump`. What is written is the compact spelling of the syntax section, with the construction attributes in the opening tag and every other property as a child element.
+
+**Since GeoDMS 20.20.0** that output can be read back. Before it, the reader rejected the writer's own spelling on the first line, so a configuration could be written as XML but not loaded again.
+
+What survives the round trip is the tree: the same items, expressions, properties and units. What does not survive is the layout of the source — whitespace inside an expression is collapsed, comments are not written at all, and an `#include` is written inline rather than as a directive. Writing the same tree twice gives the same bytes, so a dump can be compared with a later one.
 
 ## errors
 
 An error inside an included fragment is reported in the [[eventlog]] as an `[E]` line, but it does not fail the load by itself. The run fails later, at the point where something refers to an item the fragment did not create. So when a fragment does not do what you expect, read the eventlog rather than the exit code.
+
+**Since GeoDMS 20.20.0** an error in the markup names the file, the line and the column, and says what was expected:
+
+```
+[E] XML Error: .../region.xml(4, 14): the closing tag '</TreeItemm>' does not match the open tag '<TreeItem>'
+```
+
+Before that release six of these checks — the version header, a closing tag that does not match, a closing tag with an attribute, and the `>` after a `/` or a `?` — were internal checks rather than checks on the input. In a release build they gave a message without a position; in a debug build they stopped the program on an assertion before any message could be reported, and the run ended with exit code 3 and a misleading memory-leak report of the half-built tree.
 
 ## example
 
@@ -87,16 +129,16 @@ container region_data
 `example/region.xml`, the subfolder named after the configuration file:
 
 ```
-<? xml version = "1.0" ? >
-< TreeItem name = "region" >
-< Descr > read from an xml fragment < / Descr >
-< unit name = "id" ValueType = "uint32" >
-< Expr > range(uint32, 0, 3) < / Expr >
-< / unit >
-< DATAITEM name = "nr" DomainUnit = "id" ValuesUnit = "uint32" >
-< Expr > id(id) + 10 < / Expr >
-< / DATAITEM >
-< / TreeItem >
+<?xml version="1.0"?>
+<TreeItem name="region">
+   <Descr>read from an xml fragment</Descr>
+   <unit name="id" ValueType="uint32">
+      <Expr>range(uint32, 0, 3)</Expr>
+   </unit>
+   <DATAITEM name="nr" DomainUnit="id" ValuesUnit="uint32">
+      <Expr>id(id) + 10</Expr>
+   </DATAITEM>
+</TreeItem>
 ```
 
 This configures the same tree as:
