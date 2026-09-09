@@ -115,6 +115,52 @@ unit<uint32> store := src, StorageName = "store.mmd"
 
 A unit declared outside the dictionary keeps its absolute path, as below. A dictionary written by GeoDMS 21 that holds such a group is not readable by an older GeoDMS, which stops at the container and reports `Cannot find Domain unit .`.
 
+## a non-default tiling is recorded as a rule
+
+A [[range]] says how many elements a domain has, not how they were cut into [[tile|tiles]], and the
+stored files are laid out per tile: each tile starts at a new mapping boundary, so the size of a
+`.dat` file follows from the tiling and not from the element count alone. A reader that is given only
+a range therefore tiles it the way it tiles any range - 65,536 elements per tile - which is not the
+tiling the writer used.
+
+**Since GeoDMS 20.20.0** a tiling that a reader cannot arrive at by itself is recorded in the
+dictionary as a calculation rule instead of a `Range`:
+
+```
+unit<uint32> vbo:
+	 = TiledUnit(convert(uint32(1000000 ), cat_range(uint32(), uint32(0 ), uint32(9570537 ))))
+{
+	attribute<string> identificatie(.);
+}
+```
+
+The rule is printed from the tiling itself, so it is spelled the way the engine writes an expression
+rather than the way you would type it: `uint32()` is the [[value type]] unit, `cat_range` is the
+categorical `range`, and `convert(v, u)` is `v[u]`. An irregular tiling comes out as the two-argument
+`TiledUnit(lower_bounds, upper_bounds)` over `union_data` lists.
+
+The rule reproduces the range as well, so no `Range` is written beside it. A domain whose tiling *is*
+the one a reader derives from the range - the default tiling, and a small domain such as a `uint8`
+code list - keeps the `Range` entry it always had, so the ordinary store is unchanged.
+
+Before this, a store over a [[TiledUnit]] could not be read back at all. What a reader saw depended
+on how many tiles the writer had made:
+
+| tiles written | fixed-size attributes (`uint32`, `dpoint`, ...) | sequence attributes (`string`, polygons) |
+|---|---|---|
+| more than one | `FileTileArray Error`, a size mismatch | the same |
+| exactly one | read correctly | `Check Failed Error: orgFreeChunk.second >= chunk.second` |
+
+In a [[table view|Table View]] the columns were added and then failed one by one, leaving the cells empty; in a
+[[map view|Map View]] the layer was added, nothing was drawn and the layer was marked failed, which shows on
+the layer's coordinate-unit entry rather than on the coordinate unit itself.
+
+**A store written before 20.20.0 does not gain the entry by being read: it must be rewritten.** The
+tiling is not recoverable from the files, so the reader has nothing to restore it from and fails as
+it did before. Until such a store is rewritten, the alternative is to drop the `TiledUnit` from the
+writing configuration, since an untiled domain of the same size reads back correctly however the
+reader tiles it.
+
 ## what the dictionary records about units defined elsewhere
 
 A stored attribute may refer to a unit that is **not** stored in the MMD — a values unit such as `meter`, or a domain that the configuration declares itself. Such a unit is referenced by name, and that name is resolved again, in the reading configuration, against whatever is declared there under that name. When that declaration changed since the data was written, the reader used to bind the new element type to the old bytes silently: the case that produced garbage, or a crash, when an `fpoint` values unit had become `dpoint`.
@@ -267,6 +313,8 @@ Before that, a file holding **more** elements than the domain was accepted silen
 For attributes of variable-length values (strings, sequences) the check covers the index array; the accompanying `.seq` file has no length that follows from the domain.
 
 This check is independent of the dictionary restrictions above and does not rely on them, so it also guards stores whose dictionary carries no restriction — every `.mmd` written before 20.14.0. Expect it to fire on the first run after upgrading when a domain was changed after its `.mmd` was written: such a store must be rewritten.
+
+The same check is what a store over a [[TiledUnit]] written before 20.20.0 trips on, for a different reason: not a changed domain but a tiling the dictionary never recorded. See *a non-default tiling is recorded as a rule* above.
 
 ## how a reader is expected to declare the storage
 
