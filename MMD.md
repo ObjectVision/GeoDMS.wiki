@@ -210,10 +210,36 @@ Two things keep an attribute stored even though its rule is store-local:
 
 * an identifier that names a store item by an **absolute** path (`/project/store/own`). It is
   store-local, but it would resolve outside the store in a reader, where the store sits elsewhere;
-* **[[KeepData]] = "True"** on the attribute, or inherited by it. That says the data is worth
-  keeping, and a store is a place where it is kept. Note that `KeepData` propagates down the tree
-  from wherever it is set, **including from above the storage holder** -- so a `KeepData` set on an
-  ancestor of a store causes that whole store to be written out in full.
+* **[[KeepData|Property]] in effect on the attribute.** The rule is exactly that: if the flag is in
+  effect on the attribute, its values are stored, whatever its rule names. `KeepData` says this data
+  is worth keeping, and a store is a place where it is kept.
+
+  `KeepData` is not read per item in isolation, and this is the part worth being precise about. It
+  propagates **down** the tree from wherever it is set, and `KeepData = "False"` propagates down in
+  the same way, switching it off again for that subtree. "In effect on the attribute" therefore means
+  set on it, or inherited from an ancestor with no `"False"` in between.
+
+  **Where it came from does not matter, including from above the storage holder.** A `KeepData` set
+  on any ancestor of a store reaches every attribute in it, so the whole store is written out in
+  full and no rule is kept as a rule:
+
+```
+container project: KeepData = "True"          // set anywhere above the holder ...
+{
+	container store: StorageName = "store.mmd"
+	{
+		unit<uint32> dom := src
+		{
+			attribute<int32> own     := src/v * 2i;
+			attribute<int32> derived := own + 1i;   // ... so this is STORED too, not kept as a rule
+		}
+	}
+}
+```
+
+  To get the rule-only behaviour back under such an ancestor, set `KeepData = "False"` on the store
+  holder or on the attribute itself; that propagates down from there and switches the flag off for
+  the subtree below it.
 
 This saves disk, not time: an attribute that something has interest in is still calculated during
 the write, its values are simply not stored. And it changes what an older GeoDMS can do with the
