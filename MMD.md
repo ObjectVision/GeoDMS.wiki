@@ -141,8 +141,9 @@ an attribute that repeats another one's source (`unit<uint32> adres := nummeraan
 
 **Since GeoDMS 20.20.0 each of them is written to a file of its own**, so the store never declares
 data it does not hold. An attribute whose calculation rule names anything outside the store is
-materialised; only a rule whose identifiers all name items inside the same store may be recorded as
-a rule for the reader to re-apply, which is not yet implemented (see [issue 1264](https://github.com/ObjectVision/GeoDMS/issues/1264)).
+materialised. The one exception is a rule whose identifiers **all** name items inside the same
+store: that rule is recorded in the dictionary and the reader re-applies it, so the store holds no
+bytes for it. See [a store-local rule is kept as a rule](#a-store-local-rule-is-kept-as-a-rule) below.
 
 Before this, such content was written once, under the name of whichever item claimed it first, while
 the dictionary went on declaring all of them. Writing exited 0 and reported nothing; the store failed
@@ -172,6 +173,51 @@ and Domain of second argument (/store/na : uint32) (different CheckedKeyExpr)
 That is by design: the store records what each table contains, not that they were once derived from
 the same unit. A reading configuration that needs them related must relate them itself, for instance
 by declaring one domain and reading both sets of attributes into it.
+
+### a store-local rule is kept as a rule
+
+**Since GeoDMS 20.20.0**, an attribute whose rule names only items that are themselves in the store
+is written to the dictionary as that rule, and gets no file. The reader re-applies it over the
+attributes it has just read:
+
+```
+container store: StorageName = "store.mmd"
+{
+	unit<uint32> dom := src
+	{
+		attribute<int32> own     := src/v * 2i;        // names src, outside -> stored
+		attribute<int32> derived := own + 1i;          // names own only     -> rule, no file
+		attribute<int32> twice   := src/v * 2i + 1i;   // names src again    -> stored
+	}
+}
+```
+
+and the dictionary then reads:
+
+```
+attribute<int32> own(.);
+attribute<int32> derived(.):
+	 = own + 1i;
+attribute<int32> twice(.);
+```
+
+`derived` and `twice` compute the same values, and the store treats them differently: the test is on
+the identifiers a rule **names**, not on what it computes or resolves to. A rule naming anything
+outside the store is stored, even when an equivalent store-local formulation exists, because only
+the names can be re-resolved in a reader that does not have the writing configuration.
+
+Two things keep an attribute stored even though its rule is store-local:
+
+* an identifier that names a store item by an **absolute** path (`/project/store/own`). It is
+  store-local, but it would resolve outside the store in a reader, where the store sits elsewhere;
+* **[[KeepData]] = "True"** on the attribute, or inherited by it. That says the data is worth
+  keeping, and a store is a place where it is kept. Note that `KeepData` propagates down the tree
+  from wherever it is set, **including from above the storage holder** -- so a `KeepData` set on an
+  ancestor of a store causes that whole store to be written out in full.
+
+This saves disk, not time: an attribute that something has interest in is still calculated during
+the write, its values are simply not stored. And it changes what an older GeoDMS can do with the
+store: a dictionary carrying a calculation rule is not understood by a reader from before 20.20.0.
 
 ## the same content may be written to more than one store
 
