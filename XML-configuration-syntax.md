@@ -45,7 +45,9 @@ Before that release the reader split the markup on whitespace, so each of those 
 
 The compact spelling ended the read with `FormattedInpStream Error: expected '='`. The spaced-out spelling is still accepted, so an existing fragment keeps working; a fragment written in the compact spelling does not load on an older GeoDMS.
 
-The text between an opening and a closing tag is read as text, not as markup, so an [[expression]] inside an element needs no extra spaces. Runs of whitespace in it are collapsed to a single space, which is why a multi-line expression comes back on one line.
+The text between an opening and a closing tag is read as text, not as markup, so an [[expression]] inside an element needs no extra spaces.
+
+**Since GeoDMS 20.20.0** that text is kept as it stands, apart from the whitespace before its first and after its last non-blank character, which is dropped; line ends are read the way XML prescribes, so a CRLF and a lone CR each count as one line end. Before that release every run of whitespace was collapsed to a single space, which is invisible in a `Descr` but put a multi-line expression on one line and squeezed the alignment out of a value array.
 
 ## items
 
@@ -97,7 +99,11 @@ writes the tree as XML, where `C:/tmp/region.dms` would have written it in [[con
 
 **Since GeoDMS 20.20.0** that output can be read back. Before it, the reader rejected the writer's own spelling on the first line, so a configuration could be written as XML but not loaded again.
 
-What survives the round trip is the tree: the same items, expressions, properties and units. What does not survive is the layout of the source — whitespace inside an expression is collapsed, comments are not written at all, and an `#include` is written inline rather than as a directive. Writing the same tree twice gives the same bytes, so a dump can be compared with a later one.
+What survives the round trip is the tree: the same items, expressions, properties, units, [[templates|template]], [[functions|Function-definition]] and configured value arrays. What does not survive is what the writer never writes: comments, and an `#include`, which is written inline rather than as a directive. Writing the same tree twice gives the same bytes, so one dump can be compared with a later one.
+
+**Since GeoDMS 20.20.0** a `function` declaration survives it. The notation has no declaration grammar for the `function` keyword, so a function item is written as a container with an extra `FunctionSpec` element that carries what makes it a function: the parameter count, the designated result, the type variables, the signature references and the variant flags. Before that release a function came back as a plain container with `IsTemplate = "True"`, without its parameters or its result. A [[template]] always survived: `IsTemplate` is an ordinary property.
+
+**Since GeoDMS 20.20.0** a configured value array survives it as well, in a `DataBlock` element. Before that release it was written into the item element as text and dropped on reading, so a configuration written as XML came back with every value array gone, which shows as `No calculation rule or storage manager was specified` on the first item that had one.
 
 ## errors
 
