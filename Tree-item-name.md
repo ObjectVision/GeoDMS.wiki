@@ -40,6 +40,19 @@ it was silent before now reports a case mix-up once for each such name. The spel
 names remain case insensitive - but the lower-case form is the one the engine records, so it is the
 one to migrate to.
 
+**Since GeoDMS 20.20.0 the warning is raised wherever a name is resolved**, not only where a name is
+first registered. Before that it was raised on the one path that adds a name to the table, which in
+practice meant the names read while the configuration is parsed. A name that is only ever looked up -
+one built at run time, one that arrives through an [[indirect expression]], a member named by data,
+an item path resolved while a model runs - matched case insensitively and reported nothing,
+however it was spelled. It is now reported as well, once for each name, at the first sighting that
+differs from the recorded spelling.
+
+What you may notice: a configuration that was clean can start reporting mix-ups, and the ones that
+are new point at names that appear in expressions and in data rather than in declarations. Nothing
+about how a name resolves has changed, only whether the difference is said out loud; the event log
+filter and the `/CW` [[command line option|Command-line-options]] still switch the reports off.
+
 ### The canonical spelling is the one that gets written out
 
 The recorded spelling is not only what the [[event log|Eventlog]] and the GUI show: it is the name
