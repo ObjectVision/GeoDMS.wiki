@@ -49,6 +49,20 @@ The text between an opening and a closing tag is read as text, not as markup, so
 
 **Since GeoDMS 20.20.0** that text is kept as it stands, apart from the whitespace before its first and after its last non-blank character, which is dropped; line ends are read the way XML prescribes, so a CRLF and a lone CR each count as one line end. Before that release every run of whitespace was collapsed to a single space, which is invisible in a `Descr` but put a multi-line expression on one line and squeezed the alignment out of a value array.
 
+## comments
+
+**Since GeoDMS 20.20.0** a fragment may carry XML comments, wherever text or an element may stand:
+
+```
+<?xml version="1.0"?>
+<TreeItem name="region">
+   <!-- the study area, as delivered in 2026 -->
+   <Descr>the study area</Descr>
+</TreeItem>
+```
+
+They are skipped, not kept: a comment is gone from the tree, so writing the tree out again does not bring it back, exactly as in [[configuration file]] syntax. Before that release a comment was a parse error, because `<!--` was read as the start of a tag named `!--`.
+
 ## items
 
 Three element names create a tree item. Any other element is read as a [[property]] of the item that its enclosing element created.
@@ -104,6 +118,8 @@ What survives the round trip is the tree: the same items, expressions, propertie
 **Since GeoDMS 20.20.0** a `function` declaration survives it. The notation has no declaration grammar for the `function` keyword, so a function item is written as a container with an extra `FunctionSpec` element that carries what makes it a function: the parameter count, the designated result, the type variables, the signature references and the variant flags. Before that release a function came back as a plain container with `IsTemplate = "True"`, without its parameters or its result. A [[template]] always survived: `IsTemplate` is an ordinary property.
 
 **Since GeoDMS 20.20.0** a configured value array survives it as well, in a `DataBlock` element. Before that release it was written into the item element as text and dropped on reading, so a configuration written as XML came back with every value array gone, which shows as `No calculation rule or storage manager was specified` on the first item that had one.
+
+The same element now carries an item that holds its values without having a rule for them, which is what the [[GeoDMS GUI]] writes when it saves a desktop. Such an item is written as a value array, so it reads back as one: that is the conversion the [[configuration file]] syntax has always made on a dump, and the two notations agree on it again. Before that release it went into a `DATA` element that nothing read.
 
 ## errors
 
