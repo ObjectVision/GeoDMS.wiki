@@ -99,7 +99,7 @@ unit<ipoint> sub2d:
 
 Dictionaries written by older versions use the untagged `{row, col}` form and keep being read correctly; see [[XY-order]]. Note that a dictionary written by 20.14.0 or later is not readable by an older GeoDMS if it contains a two-dimensional unit.
 
-An attribute whose domain is the nearest unit above it is written with the dotted domain `(.)`. That was always so for a direct child of the store holder; **since GeoDMS 21** it also holds for an attribute in a grouping container below the holder, which earlier versions wrote as `(..)`, the form that is only right at the depth it was written at. On reading, `(.)` binds to the nearest unit above the attribute (see [[attribute]]), so such a group needs no domain in the writing configuration either:
+An attribute whose domain is the nearest unit above it is written with the dotted domain `(.)`. That was always so for a direct child of the store holder; **since GeoDMS 20.20.0** it also holds for an attribute in a grouping container below the holder, which earlier versions wrote as `(..)`, the form that is only right at the depth it was written at. On reading, `(.)` binds to the nearest unit above the attribute (see [[attribute]]), so such a group needs no domain in the writing configuration either:
 
 ```
 unit<uint32> store := src, StorageName = "store.mmd"
@@ -113,7 +113,7 @@ unit<uint32> store := src, StorageName = "store.mmd"
 }
 ```
 
-A unit declared outside the dictionary keeps its absolute path, as below. A dictionary written by GeoDMS 21 that holds such a group is not readable by an older GeoDMS, which stops at the container and reports `Cannot find Domain unit .`.
+A unit declared outside the dictionary keeps its absolute path, as below. A dictionary written by GeoDMS 20.20.0 or later that holds such a group is not readable by an older GeoDMS, which stops at the container and reports `Cannot find Domain unit .`.
 
 ## a non-default tiling is recorded as a rule
 
@@ -336,7 +336,7 @@ Everything below the storage holder is part of the store. **Since GeoDMS 20.19.3
 every item below its holder /store is part of the store. Move this item outside the holder or drop the property.
 ```
 
-Before that, such an item was silently left out of the dictionary, and any attribute declared on a DisableStorage'd unit was written against a domain the dictionary did not carry. A template's case parameter with `DisableStorage = "True"` fared worse: the property was lost on instantiation, so the parameter unit was written as a stored domain of its own, with a copy of the argument attribute beside it. The store read back without complaint; only an expression combining, say, `store/meta/UPPER` with the store itself failed, with a *Domain mismatch* naming `store/meta/domain`. Expect the refusal to fire on the first write after upgrading for a configuration that instantiates such a template below an MMD holder: put the instantiation outside the holder, or declare the group's attributes on the holder's own domain, `(..)`, which since GeoDMS 21 they take by themselves when they name no domain, and let the template do without a domain parameter.
+Before that, such an item was silently left out of the dictionary, and any attribute declared on a DisableStorage'd unit was written against a domain the dictionary did not carry. A template's case parameter with `DisableStorage = "True"` fared worse: the property was lost on instantiation, so the parameter unit was written as a stored domain of its own, with a copy of the argument attribute beside it. The store read back without complaint; only an expression combining, say, `store/meta/UPPER` with the store itself failed, with a *Domain mismatch* naming `store/meta/domain`. Expect the refusal to fire on the first write after upgrading for a configuration that instantiates such a template below an MMD holder: put the instantiation outside the holder, or declare the group's attributes on the holder's own domain, `(..)`, which since GeoDMS 20.20.0 they take by themselves when they name no domain, and let the template do without a domain parameter.
 
 The refusal concerns what a configuration declares. A unit whose calculation result carries sub-items of its own, such as `unit<uint32> sub := select_with_attr_by_org_rel(...)`, still shows the result's `org_rel` below `sub`; that inherited item is kept out of the store as before and does not trip the refusal.
 

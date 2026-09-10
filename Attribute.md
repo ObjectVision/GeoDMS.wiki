@@ -28,7 +28,7 @@ The attribute results are calculated with an expression, building is defined as 
 
 The domain unit between the brackets may be left out. The attribute then takes the nearest [[unit]] above it in the tree as its domain: its parent, when that is a unit, or else the first unit above the [[containers|container]] it is grouped in.
 
-**Since GeoDMS 21** the search continues above a container. Before, only the parent counted: an attribute in a container inside a unit failed with `Cannot find Domain unit .`, so every attribute in such a group had to name its domain, `(..)` or the name of the unit, or the group had to carry a unit of its own. A group of attributes on the domain of the unit can now be written as:
+**Since GeoDMS 20.20.0** the search continues above a container. Before, only the parent counted: an attribute in a container inside a unit failed with `Cannot find Domain unit .`, so every attribute in such a group had to name its domain, `(..)` or the name of the unit, or the group had to carry a unit of its own. A group of attributes on the domain of the unit can now be written as:
 
 ```
 unit<uint32> building: nrofrows = 1000
