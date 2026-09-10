@@ -228,9 +228,12 @@ measured at the cap. Two things to know when using it:
 - The cap counts *committed* memory: what the calculations hold in RAM. The tile files in the
   CalcCache and [[MMD]] stores are file-backed and do not count, so a run that leans on those
   needs less budget than its data volume suggests.
-- How the run ends at the cap depends on which allocation crosses it: as a
-  `memory allocation failed` error on the item, or as an access violation reported in a
-  `FATAL:` block. #1257 says why. Either way the run is contained, which is the point.
+- **Since GeoDMS 20.20.0** a run that reaches the cap ends as a `memory allocation failed`
+  error on the item, whichever allocation crosses it, and the exit code is 1. Up to 20.19.3
+  it depended on which allocation crossed the cap: the large ones failed the same way, but a
+  tile-sized one was handed out uncommitted and the run died of an access violation, one
+  `FATAL:` block per worker thread, exit code `-1073741571`; #1269 has the mechanism. Either
+  way the run is contained, which is the point of the cap; since 20.20.0 it also reports.
 
 ---
 
