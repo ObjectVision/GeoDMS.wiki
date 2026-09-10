@@ -47,6 +47,8 @@ Same rules: `/L` first, then the status flags, then the configuration, then the 
 
 Here `/L` does one thing more than in the GUI: it also switches on the *TraceLogFile* status flag for the run. The GUI has that flag as a separate setting, under Settings > Local machine options.
 
+There is no option that caps the memory of a run; that is done from the outside, by starting GeoDmsRun.exe inside a Windows Job Object with a memory limit. See *capping the memory of a batch run* in [[User Guide GeoDMS RUN|User-Guide-GeoDMS-Run]] and [#1257](https://github.com/ObjectVision/GeoDMS/issues/1257).
+
 ## the log file and fatal errors
 
 **Since GeoDMS 20.18.0** a `/L` log file survives a fatal error, and says what caused it. This applies to both executables.

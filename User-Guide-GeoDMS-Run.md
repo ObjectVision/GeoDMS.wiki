@@ -212,6 +212,26 @@ exit /b %ErrorLevel%
 :End
 ```
 
+## capping the memory of a batch run
+
+A run that needs more memory than the machine has does not fail on its own: Windows keeps
+handing out commit until the system itself becomes unstable, and unrelated programs go down
+with GeoDMS. A batch file can prevent that **without any cooperation from GeoDmsRun.exe**, by
+starting it inside a Windows *Job Object* that carries a `JOB_OBJECT_LIMIT_JOB_MEMORY` limit.
+Job membership is inherited, so the limit covers GeoDmsRun and every process it starts (an
+[[exec_ec|Exec_ec]] child, for instance): an allocation that would take the job past the cap
+fails inside that process, and the rest of the machine is untouched. A launcher that does this,
+a `.bat` around a PowerShell script that creates the job and then runs the command line you give
+it, is in [#1257](https://github.com/ObjectVision/GeoDMS/issues/1257), together with what was
+measured at the cap. Two things to know when using it:
+
+- The cap counts *committed* memory: what the calculations hold in RAM. The tile files in the
+  CalcCache and [[MMD]] stores are file-backed and do not count, so a run that leans on those
+  needs less budget than its data volume suggests.
+- How the run ends at the cap depends on which allocation crosses it: as a
+  `memory allocation failed` error on the item, or as an access violation reported in a
+  `FATAL:` block. #1257 says why. Either way the run is contained, which is the point.
+
 ---
 
 # Running from PowerShell
