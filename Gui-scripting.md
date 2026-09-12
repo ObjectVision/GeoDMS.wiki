@@ -134,8 +134,8 @@ The `SEND` keyword takes a numeric command code matching the `CommandCode` enum 
 | 8 | Expand | Payload `{1}` expand, `{0}` collapse. |
 | 9 | ShowDetailPage | Payload `{pageNumber}`. |
 | 10 | SaveDetailPage | Payload: zero-terminated path. |
-| 11 | miDatagridView | Datagrid-view menu action (stub). |
-| 12 | miHistogramView | Histogram-view menu action (stub). |
+| 11 | miDatagridView | Opens a Table View on the active item. |
+| 12 | miHistogramView | Opens a chart on the active item. An optional 4-byte payload selects the kind: `SEND 12 1 0` Histogram (also without payload), `1` Scatter, `2` Line, `3` Bar, `4` Pie (since GeoDMS 20.21.0). |
 | 13 | CascadeSubWindows | |
 | 14 | TileSubWindows | |
 | 15 | ExpandAll | |

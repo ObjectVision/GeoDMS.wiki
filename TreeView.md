@@ -146,7 +146,7 @@ The application controls when and how to update tree items. If a user requests a
 ## pop-up/context menu
 ![](images/GUI/popupmenu.png)
 
-With a right mouse click, a pop-up menu can be requested for actions on the active tree item. This menu contains the following options, some options are only available for data items or for items with the status: failed. In the screenshot the item right-clicked is a polygon attribute, so the four chart options are disabled: a chart needs numeric or boolean values.
+With a right mouse click, a pop-up menu can be requested for actions on the active tree item. This menu contains the following options, some options are only available for data items or for items with the status: failed. In the screenshot the item right-clicked is a polygon attribute, so the chart options are disabled: a chart needs numeric or boolean values.
 
 - **[[Export primary data]]** : exports the contents of the active data item (or the subitems of a container) with the export dialog.
 - **Step up to FailReason**: if a data item is failed, this option activates the first failed supplier. 
@@ -166,6 +166,6 @@ With a right mouse click, a pop-up menu can be requested for actions on the acti
 - **Table View**: calculate the results and present the results in a table view
 - **Map View**: calculate the results and present the results in a map view
 - **Statistics**: calculate the results and present the results in a statistics window
-- **Histogram Chart**, **Scatter Chart**, **Line Chart**, **Bar Chart**: calculate the results and present them as a chart. Each of the four has an icon of its own -- up to and including GeoDMS 20.17.x all four wore the Statistics icon -- and so does the window it opens; see [[Main menu]], section View, for what each of the four draws.
+- **Histogram Chart**, **Scatter Chart**, **Line Chart**, **Bar Chart**, **Pie Chart**: calculate the results and present them as a chart. Each has an icon of its own -- up to and including GeoDMS 20.17.x the four charts of that time wore the Statistics icon -- and so does the window it opens; see [[Main menu]], section View, for what each of them draws. The _Pie Chart_ entry, the parts of a total, is there **since GeoDMS 20.21.0**.
 
-The eight view entries above are the same menu entries as the View menu of the [[Main menu]] holds; they act on the tree item you right-click. **Since GeoDMS 20.18.0** they are named after the view they open: _Default View_, _Table View_ and _Map View_ were named _Default_, _Table_ and _Map_, and the four chart entries lost their leading _Create_.
+The nine view entries above are the same menu entries as the View menu of the [[Main menu]] holds; they act on the tree item you right-click. **Since GeoDMS 20.18.0** they are named after the view they open: _Default View_, _Table View_ and _Map View_ were named _Default_, _Table_ and _Map_, and the four chart entries lost their leading _Create_.
