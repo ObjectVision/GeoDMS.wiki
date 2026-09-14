@@ -31,6 +31,8 @@ In the example the colors are used to indicate each class. The two squares in ea
 
 **Since GeoDMS 20.16.0** the selected (active) layer is easier to pick out: its layer control is drawn on a background 20 shades darker than the default, in addition to the highlighted caption bar it already had, and layer controls are framed by a three-pixel 3D border instead of a two-pixel one. Table header controls keep their two-pixel border.
 
+**Since GeoDMS 20.21.0** a point, arc or polygon layer without a classification or palette, a geometry attribute opened as it is, shows one legend row with the colours the map draws it in: the default colours the map view assigned to the layer, or the constant [[BrushColor|Polygon visualisation]], PenColor or SymbolColor configured for it. Before, the legend of such a layer had one row per feature, every row the same swatch: up to GeoDMS 20.19.3 that legend was collapsed for a layer of more than 32 features, so the layer control showed the name and the values unit and nothing of the style, and 20.20.0 listed the rows instead, thousands of identical swatches for a large layer. Either way two such layers in one map, the ligplaatsen and standplaatsen of a BAG snapshot for instance, could not be told apart in the legend. The row carries no label and no column header, and the legend of a classified layer is as it was.
+
 With the right mouse click on a layer, a pop-up menu is activated:
 
 ### menu
