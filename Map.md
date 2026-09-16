@@ -26,7 +26,7 @@ container dbl := map(DoubleG, src);
 
 ### partial application
 
-When *F* takes more than one argument, supply a **partial application** as the first argument to map. Fix all arguments but one, and write `_` for the hole that each mapped child fills. The fixed argument may be an item reference or a [[literal|Expression]]. The hole may be last or first:
+When *F* takes more than one argument, supply a **partial application** as the first argument to map. Fix all arguments but one, and write `_` for the hole that each mapped child fills. The fixed argument may be an item reference or a [[literal|Literal]]. The hole may be last or first:
 
 ```
 container scaled  := map(Scale(k, _), src);    // hole LAST,  fixed arg = an item reference

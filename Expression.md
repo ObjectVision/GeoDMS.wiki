@@ -12,6 +12,8 @@ Although it is possible to execute external components with the GeoDMS, it is ad
 
 ## how to configure
 -   [[Expression syntax]]
+-   [[Expression elements|Expression-elements]]: literals, operator and function applications, item references
+-   [[Literals|Literal]]: numeric literals and their suffixes, string literals and their escape codes
 -   [[Indirect expressions|Indirect expression]]
 -   [[External components]]
 

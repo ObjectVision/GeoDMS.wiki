@@ -22,6 +22,8 @@
     * [[GeoDMS Default Tiling]]
     * [[Open Data]]
   * [[Expression]]
+    * [[Expression elements|Expression-elements]]
+    * [[Literal]]
   * [[Template]]
   * [[Function|Function-definition]] *(since 20.9.0)*
     * [[Type alias|Type-alias]]

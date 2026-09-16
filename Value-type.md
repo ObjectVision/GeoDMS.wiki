@@ -25,6 +25,8 @@ parameter<meter>   ScaledWagonLength := WagonScale * RealWagonLength;
 
 ### Available value types
 
+The last column gives the suffix that makes a numeric [[literal]] of that type, `1f` for a float32 value 1; see [[Literal]].
+
 <sup>Name</sup> | <sup>Description</sup> | <sup>Size</sup> | <sup>Min Value</sup> | <sup>Max Value</sup> | <sup>Missing Value</sup> | <sup>[[Can Be Domain Unit\|CanBeDomainUnit]]</sup> | <sup>Numeric Group</sup> | <sup>Signed Group</sup> | <sup>Point Group</sup> | <sup>Suffix</sup>
 :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :--
 <sup>[[bool]]</sup> | <sup>boolean</sup> | <sup>1 bit</sup> | <sup>false</sup> | <sup>true</sup> | <sup>n/a</sup> | <sup>X</sup> |   |   |   |  

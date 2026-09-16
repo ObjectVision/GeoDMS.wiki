@@ -39,3 +39,5 @@ Use brackets to overrule the precedence rules.
 |? : | then else (in an iif expression) | 8 | right to left | cond-expr? then-expr: else-expr | [[iif]]|
 
 
+
+See [[Expression elements|Expression-elements]] for the other elements of a calculation rule and [[Literal]] for the notation of the literals the operators are applied to.
