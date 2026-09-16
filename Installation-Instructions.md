@@ -13,6 +13,10 @@ The recent versions of the GeoDMS are 64 bits applications, built for Windows 10
 
 After downloading, activate the setup program and follow the instructions. The software will be installed by default in a %ProgramFiles%/ObjectVision/GeoDMS\<*versionnr*\> directory. The setups are code-signed to keep virus scanners from blocking the download/installation, see [[Certificate]].
 
+### Unattended installation
+
+The Windows setups are standard [NSIS](https://nsis.sourceforge.io/) installers, so they can be installed without dialogs from a script: run `GeoDms<version>.<flavour>-Setup-x64.exe /S` from an elevated (administrator) shell. The default target is `%ProgramFiles%\ObjectVision\GeoDms<version>.<flavour>`; an alternative target is given with `/D=<dir>` as the **last** argument, unquoted even when the path contains spaces (an NSIS convention). The `uninstaller.exe` in the installation directory accepts `/S` as well. A script should verify the Authenticode signature before installing (`Get-AuthenticodeSignature` in PowerShell should report the publisher **Object Vision B.V.**). This is the installation path for CI runs and for coding agents driving [[GeoDMSRun]], see the [[AI skills|GeoDMS-AI-skills]].
+
 ### Python binding
 
 **Since GeoDMS 20.18.0**, the regular Windows `.m` and `.c` build flavours provide ABI-tagged Python extensions for 64-bit **CPython 3.12, 3.13, and 3.14**:

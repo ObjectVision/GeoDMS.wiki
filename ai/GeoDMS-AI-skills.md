@@ -1,4 +1,4 @@
-GeoDMS AI skills guide desktop agents through polygon simplification, discrete land-use allocation, and network or timetable travel calculations using GeoDmsRun and the GeoDMS Academy examples.
+GeoDMS AI skills guide desktop agents through running GeoDMS headlessly with GeoDmsRun, polygon simplification, discrete land-use allocation, and network or timetable travel calculations using the GeoDMS Academy examples.
 
 # GeoDMS AI skills
 
@@ -6,6 +6,7 @@ These skills are instructions for an agent that can read files and run a local G
 
 ## Choose a skill
 
+- **Run GeoDMS headlessly** *(foundation)*: locate or unattended-install GeoDMS, drive `GeoDmsRun.exe`, force and verify calculation, dump configuration trees, explain single values, list storage dependencies, interpret exit codes. The task skills below assume this contract; it also stands alone for any other GeoDMS task. [Read or download SKILL.md](https://raw.githubusercontent.com/wiki/ObjectVision/GeoDMS/ai/.skills/geodms-run/SKILL.md).
 - **Simplify polygons and grid2poly:** simplify shared boundaries or turn categorical grid cells into polygons. Checks include holes, missing regions, area change and overlaps. [Read or download SKILL.md](https://raw.githubusercontent.com/wiki/ObjectVision/GeoDMS/ai/.skills/geodms-simplify-polygons/SKILL.md).
 - **Discrete land-use allocation:** assign one land-use class to each eligible land unit under regional minimum and maximum claims. Checks include feasibility, exclusions and allocated counts. [Read or download SKILL.md](https://raw.githubusercontent.com/wiki/ObjectVision/GeoDMS/ai/.skills/geodms-discrete-land-use-allocation/SKILL.md).
 - **Travel times, distances and timetables:** calculate road-network OD tables or scheduled public-transport journeys with explicit service dates, access and transfer costs. [Read or download SKILL.md](https://raw.githubusercontent.com/wiki/ObjectVision/GeoDMS/ai/.skills/geodms-travel-times-and-distances/SKILL.md).
@@ -20,6 +21,7 @@ The source is this wiki's Git working copy:
 ai/
   GeoDMS-AI-skills.md
   .skills/
+    geodms-run/SKILL.md
     geodms-simplify-polygons/SKILL.md
     geodms-discrete-land-use-allocation/SKILL.md
     geodms-travel-times-and-distances/SKILL.md
@@ -36,6 +38,8 @@ Use an existing compatible GeoDMS installation or obtain one from [official rele
 The skills link to [GeoDMS Academy](https://github.com/ObjectVision/GeoDMS_Academy) and its [wiki](https://github.com/ObjectVision/GeoDMS_Academy/wiki). Preserve example directory structures and inspect external data dependencies. Historical course examples are not current data products or a promise of compatibility with every GeoDMS release.
 
 Prepared on 2026-09-16 from Academy commit `15f57559ad5773247ad793524d5af9d45ab7e35c` and Academy wiki commit `a6c71e63737e2040f60e6a306bb57b7c3756e73d`, the current GeoDMS wiki, and the engine checkout's installed-library sources. Skill structure and references were reviewed; the geographic calculations were not executed as part of authoring these instructions. Future runs should record the actual runtime version and input snapshots used.
+
+The task-skill claims were verified against the engine checkout on 2026-09-16 — the `grid2poly` template signature, the shipped example's `/checks` item and include lines, the `discrete_alloc` argument order and status semantics, and the impedance option strings all match their references — and the `geodms-run` foundation skill was added, checked against `run/exe/src/MainRun.cpp` and the NSIS setup scripts.
 
 ## Publishing this directory
 
