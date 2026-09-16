@@ -9,7 +9,7 @@
 weeded_counts(*a*) results in a new [[domain unit]] with one entry per distinct value of [[data item]] *a*, in ascending order, with two [[subitem|sub items]]:
 
 - *Values*: the distinct values, with the [[values unit]] of *a*
-- *Count*: how often each occurs, as uint64
+- *count*: how often each occurs, as uint64 (spelled *Count* in 20.20.0; since 20.21.0 lower case, like the `count` aggregation function whose name it shares in the case-folded item namespace, so that the old spelling now reports a case mix-up)
 
 Null values are not counted. The number of entries is capped at 4096: above that, adjacent values are merged into one entry whose count is their total, so the result stays a summary of the distribution rather than a full frequency table.
 
@@ -38,10 +38,10 @@ unit<uint32> district_counts := weeded_counts(District/NrInh);
 
 unit<uint8>       classes     : nrofrows = 4;
 attribute<nrPersons> breaks (classes) :=
-    ClassifyNonzeroJenksFisher(district_counts/Values, district_counts/Count, classes);
+    ClassifyNonzeroJenksFisher(district_counts/Values, district_counts/count, classes);
 ```
 
-| **district_counts/Values** | **district_counts/Count** |
+| **district_counts/Values** | **district_counts/count** |
 |---------------------------:|--------------------------:|
 | 0                          | 1                         |
 | 2                          | 1                         |
