@@ -10,8 +10,6 @@ ExplicitSuppliers can be combined with a semicolon (;) delimiter.
 
 **Since GeoDMS 20.20.0** the ExplicitSuppliers of an item that is read from a [[gdal.vect]] or [[str]] storage are part of the identity of that read: the read waits for them like a calculation waits for its arguments, and a change in a supplier causes a new read. See [[StorageManager]].
 
-**Since GeoDMS 20.21.1** the producers of the listed suppliers start together. Before the suppliers are updated one after another, the engine prepares the production of every stored item below them and lets the worker pool run those side by side, so a driver that lists N independent stored targets no longer produces them one at a time. The suppliers are still committed, that is written, in the configured order, and an item that names ExplicitSuppliers of its own is left out of that start: its own suppliers are updated before it, as before. What no longer holds is that the production of a later supplier starts only after an earlier one has been written. A supplier that reads a file that another supplier in the same list writes must name that writer as its own ExplicitSupplier.
-
 ## The suppliers of one item are held until that item is finished
 
 The interest an item holds on its ExplicitSuppliers is supplier interest, and supplier interest lives until the declaring item itself reaches the Committed state. Everything an ExplicitSupplier needed in order to be produced therefore stays in memory until the *declaring* item is finished, not until that supplier is finished.
@@ -45,9 +43,9 @@ parameter<string> generate_all := 'OK'
 ,	ExplicitSuppliers = "= AsList('drivers/d_' + string(fileset/Values) + '/result', ';')";
 ```
 
-No chaining between the drivers is needed. Each driver's supplier is produced when the update reaches that driver, so independent drivers give one supplier at a time, and each driver releases its own supplier the moment it commits.
+No chaining between the drivers is needed. The suppliers of one item are updated one after another, each completely before the next is started, so independent drivers already give one supplier at a time.
 
-Before GeoDMS 20.21.1 a plain list behaved the same way: the suppliers of one item were updated one after another, each completely before the next was started, so ExplicitSuppliers was not a way to ask for concurrency. Since 20.21.1 the producers of a plain list start together (see above), which is the faster form for independent targets whose production fits in memory together, while the driver per supplier keeps them one at a time and bounds the peak by the largest supplier. To run independent calculations side by side within one driver, chain them with [[do]] and name that chain before the storage; the [[Do]] page shows the file set example of this configuration.
+That also means ExplicitSuppliers is not a way to ask for concurrency: listing suppliers together makes them run in sequence, not side by side. To run independent calculations side by side, chain them with [[do]] and name that chain before the storage in each driver; the [[Do]] page shows the file set example of this configuration.
 
 Measured on the BAG 2.0 import of [BAG-Tools](https://github.com/ObjectVision/BAG-Tools), configuration [BAG20_Xml2FSS](https://github.com/ObjectVision/BAG-Tools/blob/main/cfg/BAG20_Xml2FSS/Store.dms), over ten filesets of 169 MB of XML each: peak memory 3449 MB with one driver for all filesets against 556 MB with a driver per fileset, which is what a single fileset costs, at the same run time. On the full national extract the first form needs memory proportional to the whole extract and the second does not. See [ObjectVision/GeoDMS#1259](https://github.com/ObjectVision/GeoDMS/issues/1259).
 
