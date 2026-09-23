@@ -45,6 +45,7 @@ O(*n* + *m* + *r*), respectively O(*n* log *n* + *m* log *n* + *r*) for the inde
 ## see also
 
 - [[join_equal_values_uint8_16_32_64]]
+- [[pareto_optimal]] - *for the non-dominated elements per partition, instead of a self-join of the partition relation with itself*
 - https://en.wikipedia.org/wiki/Pullback_(category_theory)
 - [[Spatial joins and allocation]] - *the spatial counterparts of this join, and the SQL analogy*
 - https://www.w3schools.com/sql/sql_join_inner.asp
