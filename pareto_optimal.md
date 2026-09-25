@@ -6,12 +6,12 @@
 
 ## definition
 
-pareto_optimal(*partition_rel*, *crit1*, ..., *critN*) results in a boolean [[attribute]] with the [[domain unit]] of its [[argument|arguments]]: true for the elements that are Pareto-optimal within their partition on the criteria *crit1* to *critN*, all of which are minimised, false for the others.
+pareto_optimal(*partition_rel*, *crit1*, ..., *critN*) results in a boolean [[attribute]] with the [[domain unit]] of its [[arguments|argument]]: true for the elements that are Pareto-optimal within their partition on the criteria *crit1* to *critN*, all of which are minimised, false for the others.
 
-An element is dominated when another element of the same partition is less than or equal on every criterion and strictly less on at least one of them. Elements that are equal on all criteria are exact duplicates: the first of them (the lowest [[index number]]) is optimal and the others are not, so the true elements of a partition are its distinct Pareto front, one representative per combination of criterion values. An element with a [[null]] partition or a null criterion is never optimal and dominates nothing.
+An element is dominated when another element of the same partition is less than or equal on every criterion and strictly less on at least one of them. Elements that are equal on all criteria are exact duplicates: the first of them (the lowest [[index number|index numbers]]) is optimal and the others are not, so the true elements of a partition are its distinct Pareto front, one representative per combination of criterion values. An element with a [[null]] partition or a null criterion is never optimal and dominates nothing.
 
 - *partition_rel*: a [[relation]] to a domain unit, the partition within which elements are compared
-- *crit1* ... *critN*: one to eight numeric attributes, the criteria. They may have different [[value type|value types]]; they are compared as float64. A criterion that should be maximised is negated by the modeller.
+- *crit1* ... *critN*: one to eight numeric attributes, the criteria. They may have different [[value types|value type]]; they are compared as float64. A criterion that should be maximised is negated by the modeller.
 
 ## description
 
@@ -26,7 +26,7 @@ The subset itself follows with [[select_with_attr_by_cond]] or [[collect_by_cond
 ## applies to
 
 - *partition_rel* with a [[value type]] of the group CanBeDomainUnit
-- *crit1* ... *critN* with a Numeric value type and [[value composition]] Single
+- *crit1* ... *critN* with a Numeric value type and [[value composition|composition]] Single
 
 ## conditions
 

@@ -6,15 +6,15 @@
 
 ## definition
 
-pareto_optimal_eps(*partition_rel*, *crit1*, *eps1*, ..., *critN*, *epsN*) results in a boolean [[attribute]] with the [[domain unit]] of its [[argument|arguments]]: true for the elements that are Pareto-optimal within their partition under epsilon-dominance, false for the others. It is [[pareto_optimal]] with a bucket width per criterion.
+pareto_optimal_eps(*partition_rel*, *crit1*, *eps1*, ..., *critN*, *epsN*) results in a boolean [[attribute]] with the [[domain unit]] of its [[arguments|argument]]: true for the elements that are Pareto-optimal within their partition under epsilon-dominance, false for the others. It is [[pareto_optimal]] with a bucket width per criterion.
 
 Each criterion is compared in buckets of width *eps*: instead of the value *crit* itself, `floor(crit / eps)` is compared. An element is dominated when another element of the same partition lies in a lower or equal bucket on every criterion, so a partition keeps at most one element per box of buckets. An *eps* of 0 leaves that criterion exact; with all *eps* 0 the result equals that of [[pareto_optimal]].
 
-Which element of a box survives is decided by the order of the elements: the smallest raw values in criterion order, and among exact duplicates the lowest [[index number]]. So *eps1* decides which elements count as equal on the first criterion, among those the lowest bucket of the second criterion wins, and within that bucket the smallest raw first criterion.
+Which element of a box survives is decided by the order of the elements: the smallest raw values in criterion order, and among exact duplicates the lowest [[index number|index numbers]]. So *eps1* decides which elements count as equal on the first criterion, among those the lowest bucket of the second criterion wins, and within that bucket the smallest raw first criterion.
 
 - *partition_rel*: a [[relation]] to a domain unit, the partition within which elements are compared
-- *crit1* ... *critN*: one to eight numeric attributes, the criteria, all of which are minimised. They may have different [[value type|value types]]; they are compared as float64. A criterion that should be maximised is negated by the modeller.
-- *eps1* ... *epsN*: numeric [[parameter|parameters]], each directly after its criterion, the bucket width of that criterion in the unit of that criterion. Each must be defined and nonnegative. Their [[values unit|values units]] are not checked against the criteria, so a plain number such as `0.10` is accepted.
+- *crit1* ... *critN*: one to eight numeric attributes, the criteria, all of which are minimised. They may have different [[value types|value type]]; they are compared as float64. A criterion that should be maximised is negated by the modeller.
+- *eps1* ... *epsN*: numeric [[parameters|parameter]], each directly after its criterion, the bucket width of that criterion in the unit of that criterion. Each must be defined and nonnegative. Their [[values units|values unit]] are not checked against the criteria, so a plain number such as `0.10` is accepted.
 
 An element with a [[null]] partition or a null criterion is never optimal and dominates nothing.
 
@@ -36,7 +36,7 @@ This is the table form of the **imp2_epsilon** argument of the **pareto** sectio
 ## applies to
 
 - *partition_rel* with a [[value type]] of the group CanBeDomainUnit
-- *crit1* ... *critN* with a Numeric value type and [[value composition]] Single
+- *crit1* ... *critN* with a Numeric value type and [[value composition|composition]] Single
 - *eps1* ... *epsN* with a Numeric value type and the domain unit [[void]]
 
 ## conditions
