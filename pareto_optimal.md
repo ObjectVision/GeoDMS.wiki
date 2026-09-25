@@ -3,7 +3,6 @@
 ## syntax
 
 - pareto_optimal(*partition_rel*, *crit1*, ..., *critN*)
-- pareto_optimal_eps(*partition_rel*, *crit1*, *eps1*, ..., *critN*, *epsN*)
 
 ## definition
 
@@ -20,15 +19,7 @@ The function replaces the self-join idiom for a Pareto selection: a [[join_equal
 
 With one criterion the result marks the minimum per partition, the first occurrence on ties.
 
-### epsilon-dominance
-
-pareto_optimal_eps takes after each criterion a nonnegative [[parameter]] *eps* in the unit of that criterion, the width of the buckets in which the criterion is compared: the sweep works on `floor(crit / eps)` instead of on the value itself (0 keeps the criterion exact). An element is then dominated when an accepted element of its partition is less than or equal on every bucket, so a partition keeps at most one element per box, and the front on a criterion with *eps* holds at most range / *eps* elements. Which element of a box survives is settled by the order of the sweep: the smallest raw values in criterion order, so *eps1* decides which elements count as equal on the first criterion, and among those the lower bucket of the second criterion wins, then the smaller first criterion. The result is a subset of the exact result, and every exactly optimal element that drops out has a surviving element in its partition that is less than *eps* better or equal on every criterion. This is the offline form of the **imp2_epsilon** argument of the **pareto** section of [[impedance_matrix]] (see [[Impedance options]]), which buckets the second criterion only.
-
-```
-attribute<bool> is_optimal_10ct (Route) := pareto_optimal_eps(Route/OD_rel, Route/Duration, 0[s], Route/Cost, 0.10[Euro]);
-```
-
-On the example table below an *eps* of 0.10 on the cost changes nothing: the costs 5.0, 3.0 and 1.0 of OD pair 0 lie in the buckets 50, 30 and 10. With an *eps* of 5.0 they lie in the buckets 1, 0 and 0, and (40, 1.0) falls away because (20, 3.0) already occupies bucket 0.
+When an exact front is larger than needed, because every small step in one criterion paid for with a small step in another is a front member of its own, [[pareto_optimal_eps]] thins it: it compares each criterion in buckets of a width the modeller chooses.
 
 The subset itself follows with [[select_with_attr_by_cond]] or [[collect_by_cond]] on the result, or the result is kept as a condition on the original domain.
 
@@ -44,6 +35,10 @@ All arguments have the same domain unit.
 ## since version
 
 20.21.0
+
+## performance
+
+One sort of the elements on (partition, crit1, ..., critN, index number), n log n for n elements, and one sweep: with one or two criteria one comparison per element, with three or more one comparison per element of the partition's front accepted so far. The self-join it replaces compares k² pairs for a partition of k elements. On a table of 4.4 million routes in 78,717 origin-destination pairs, 56 per pair on average, the self-join formed 396 million pairs in 5 seconds, while pareto_optimal took a fraction of a second with the same result.
 
 ## example
 
@@ -71,6 +66,7 @@ In OD pair 0 the third route (30, 4.0) is dominated by (20, 3.0), the fourth is 
 
 ## see also
 
+- [[pareto_optimal_eps]] - *the same with a bucket width per criterion, to thin a front*
 - [[join_equal_values]]
 - [[min_index]]
 - [[impedance_matrix]] and the **pareto** section of [[Impedance options]]

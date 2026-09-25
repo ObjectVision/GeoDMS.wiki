@@ -47,6 +47,9 @@ The function uses a highly optimized parallel implementation that processes each
 | endPoint_imp | EndPoint | Float32/Float64 | Additional impedance at end points |
 | max_imp | void | Float32/Float64 | Maximum impedance cutoff |
 | od_max_imp | OrgZone×DstZone | Float32/Float64 | OD-specific maximum impedance |
+| link_imp2 | Link | Float32/Float64 | Alternative link impedance, `alternative(link_imp)`: accumulated along each route, and with **pareto** the second search criterion |
+| OrgZone_max_imp2 | OrgZone or void | as link_imp2 | Bound on the second criterion, `pareto(OrgZone_max_imp2)` |
+| imp2_epsilon | OrgZone or void | as link_imp2 | Bucket width of the second criterion for epsilon-dominance, `pareto(imp2_epsilon)`, since 20.21.0 |
 
 ## conditions
 
@@ -72,6 +75,8 @@ The function returns a `unit<uint32>` representing the set of OD pairs, with sub
 | **link_attr** | OD→Float64 | Link attribute sum along path (if requested) |
 
 With the **pareto** option (GeoDMS 20.18 and later), routes are searched on (impedance, alternative impedance) with Pareto-dominance pruning and the OD-pair set holds one row per Pareto-optimal route, so several rows per (origin zone, destination zone) combination can occur; the subitems then describe each row's route, and StartPoint_rel/EndPoint_rel tell which start and end point that route used. See [Impedance options](Impedance-options) for the specification and its requirements.
+
+**Since GeoDMS 20.21.0** the pareto section takes an optional **imp2_epsilon** argument, `pareto(imp2_epsilon)` or `pareto(OrgZone_max_imp2,imp2_epsilon)`: a bucket width for the second criterion, so that per node, and per (origin zone, destination zone), at most one route per bucket of alternative impedance is kept, the fastest one. That bounds the number of rows per pair when link costs are finely grained, at the price of an approximated front; the first row per pair remains the fastest route. The rows of several searches or modes are reduced to a front afterwards with [[pareto_optimal]], or to a thinned front with [[pareto_optimal_eps]].
 
 ## performance
 
@@ -140,7 +145,8 @@ unit<uint32> OD := impedance_matrix(
 
 * [[impedance_table|impedance_table(...)]] - for single-origin calculations
 * impedance_matrix_od64 - for very large OD matrices (>2³² pairs)
-* [Impedance options](Impedance-options) - detailed options documentation
+* [Impedance options](Impedance-options) - detailed options documentation, including the **pareto** section and its **imp2_epsilon** argument
+* [[pareto_optimal]] and [[pareto_optimal_eps]] - the Pareto front, exact or thinned, of any table of od rows
 * [Impedance general](Impedance-general) - algorithm description
 * [griddist](griddist) - for grid-based shortest paths
 * [[Spatial joins and allocation]] - the od-pair set as a spatial inner join, and the interaction model as its aggregation

@@ -18,6 +18,8 @@ The `impedance_matrix_od64` function performs the same origin-destination impeda
 
 Use this function when the resulting set of od-pairs may contain more than $2^{32} - 2$ elements, for example a dense od-matrix of 100,000 origin zones times 50,000 destination zones. For smaller od-sets, [[impedance_matrix]] is preferred, as uint32 od-pair attributes require less memory.
 
+With the **pareto** section of the [[Impedance options]] the result holds one row per Pareto-optimal route, several per (origin zone, destination zone) combination, so the od-set can outgrow uint32 where a single-criterion result would not. The optional **imp2_epsilon** argument of that section (since GeoDMS 20.21.0) bounds the number of rows per combination; see [[impedance_matrix]].
+
 ## arguments
 
 The arguments are identical to those of [[impedance_matrix]]:
