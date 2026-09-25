@@ -13,7 +13,7 @@ template Simplify
    unit<uint32> iter := range(uint32, 0, nrIterations)
    {
       attribute<string> name     := 'I' + string(id(.));
-      attribute<string> PrevName := MakeDefined(name[id(.)-1], 'StartingState');
+      attribute<string> PrevName := MakeDefined(name[sub_or_null(id(.), 1)], 'StartingState');
    }
 
    container StartingState 
@@ -21,8 +21,8 @@ template Simplify
       unit<uint32> NextValue := sequence2points(iter_domain/geometry_rd);
    }
 
-   container Iters     := for_each_ne(Iter/name, 'IterT('+Iter/PrevName+', iter_domain)');
-   container LastIterI := =last('Iters/'+Iter/name);
+   container Iters     := for_each_ne(iter/name, 'IterT('+iter/PrevName+', iter_domain)');
+   container LastIter  := =last('Iters/'+iter/name);
            
   template IterT 
   {
@@ -38,14 +38,14 @@ template Simplify
 
   container MakeFinal 
    {
-      unit <uint32> domain_with_endpoints := union_unit(iter_domain, LastIter/NextValue)
+      unit <uint32> domain_with_endpoints := union_unit(LastIter/NextValue, iter_domain)
       {
          attribute<geometries/rdc> point := 
            union_data(., LastIter/NextValue/point, first(LastIter/NextValue/point, LastIter/NextValue/sequence_rel));
-         attribute<uint32>         sequence_rel := union_data(., LastIter/NextValue/sequence_rel, id(Iteratie_domain));
+         attribute<uint32>         sequence_rel := union_data(., LastIter/NextValue/sequence_rel, id(iter_domain));
       }
       attribute<geometries/rdc> convex_hull (iter_domain, poly) := 
-         points2sequence(domain_with_endpoints /point, domain_with_endpoints /sequence_rel);
+         points2polygon(domain_with_endpoints/point, domain_with_endpoints/sequence_rel);
     }
    
   template MakeConvexHullT
@@ -65,18 +65,18 @@ template Simplify
 
            attribute<bool>            IsFirst  := id(.) == min_index[sequence_rel];
            attribute<bool>            IsLast   := id(.) == max_index[sequence_rel];
-           attribute<uint32>          prev_id  := IsFirst ? rjoin(sequence_rel, id(domain), max_index) : id(.)-1;
-           attribute<uint32>          next_id  := Islast  ? rjoin(sequence_rel, id(domain), min_index) : id(.)+1;
+           attribute<uint32>          prev_id  := IsFirst ? rjoin(sequence_rel, id(domain), max_index) : sub_or_null(id(.), 1);
+           attribute<uint32>          next_id  := IsLast  ? rjoin(sequence_rel, id(domain), min_index) : id(.)+1;
            attribute<geometries/rdc>  A        := point[prev_id];
            attribute<geometries/rdc>  B        := point;
            attribute<geometries/rdc>  C        := point[next_id];
            attribute<geometries/rdc>  p        := B - A;
            attribute<geometries/rdc>  q        := C - B;
 
-           attribute<float32>         Px       := pointcol(P);
-           attribute<float32>         Py       := pointrow(P);
-           attribute<float32>         Qx       := pointcol(Q);
-           attribute<float32>         Qy       := pointrow(Q);
+           attribute<float32>         Px       := pointcol(p);
+           attribute<float32>         Py       := pointrow(p);
+           attribute<float32>         Qx       := pointcol(q);
+           attribute<float32>         Qy       := pointrow(q);
            
            attribute<float32>         det      := Px*Qy - Py*Qx;
            
