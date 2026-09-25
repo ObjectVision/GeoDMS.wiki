@@ -127,7 +127,7 @@ container polygon_border
 
 		unit<uint32> points_nl := sequence2points(nl_ipoint);
 
-		attribute<bool> is_gemeente_at_border (cbs_gemeente_2022) := any(points_gemeente/isBorderPoint, points_gemeente/sequenceNr);
+		attribute<bool> is_gemeente_at_border (cbs_gemeente_2022) := any(points_gemeente/isBorderPoint, points_gemeente/sequence_rel);
 
 		unit<uint32> gemeente_border := select_with_org_rel(is_gemeente_at_border)
 		{

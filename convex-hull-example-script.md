@@ -41,11 +41,11 @@ template Simplify
       unit <uint32> domain_with_endpoints := union_unit(iter_domain, LastIter/NextValue)
       {
          attribute<geometries/rdc> point := 
-           union_data(., LastIter/NextValue/point, first(LastIter/NextValue/point, LastIter/NextValue/SequenceNr));
-         attribute<uint32>         SequenceNr := union_data(., LastIter/NextValue/SequenceNr, id(Iteratie_domain));
+           union_data(., LastIter/NextValue/point, first(LastIter/NextValue/point, LastIter/NextValue/sequence_rel));
+         attribute<uint32>         sequence_rel := union_data(., LastIter/NextValue/sequence_rel, id(Iteratie_domain));
       }
       attribute<geometries/rdc> convex_hull (iter_domain, poly) := 
-         points2sequence(domain_with_endpoints /point, domain_with_endpoints /SequenceNr);
+         points2sequence(domain_with_endpoints /point, domain_with_endpoints /sequence_rel);
     }
    
   template MakeConvexHullT
@@ -58,15 +58,15 @@ template Simplify
         unit<uint32> sequence := seq
         {
            attribute<geometries/rdc>  point              := seq/point;
-           attribute<uint32>          SequenceNr         := seq/SequenceNr;
+           attribute<uint32>          sequence_rel       := seq/sequence_rel;
 
-           attribute<uint32>          min_index (domain) := min_index(id(.), SequenceNr);
-           attribute<uint32>          max_index (domain) := max_index(id(.), SequenceNr);
+           attribute<uint32>          min_index (domain) := min_index(id(.), sequence_rel);
+           attribute<uint32>          max_index (domain) := max_index(id(.), sequence_rel);
 
-           attribute<bool>            IsFirst  := id(.) == min_index[SequenceNr];
-           attribute<bool>            IsLast   := id(.) == max_index[SequenceNr];
-           attribute<uint32>          prev_id  := IsFirst ? rjoin(SequenceNr, id(domain), max_index) : id(.)-1;
-           attribute<uint32>          next_id  := Islast  ? rjoin(SequenceNr, id(domain), min_index) : id(.)+1;
+           attribute<bool>            IsFirst  := id(.) == min_index[sequence_rel];
+           attribute<bool>            IsLast   := id(.) == max_index[sequence_rel];
+           attribute<uint32>          prev_id  := IsFirst ? rjoin(sequence_rel, id(domain), max_index) : id(.)-1;
+           attribute<uint32>          next_id  := Islast  ? rjoin(sequence_rel, id(domain), min_index) : id(.)+1;
            attribute<geometries/rdc>  A        := point[prev_id];
            attribute<geometries/rdc>  B        := point;
            attribute<geometries/rdc>  C        := point[next_id];
@@ -83,8 +83,8 @@ template Simplify
            unit<uint32> Convex_hull_points := 
               select_with_org_rel(det <= 0f && (point != rjoin(prev_id, id(.), point)))
            {
-              attribute<geometries/rdc> point       := ../point[org_rel];
-              attribute<uint32>         SequenceNr  := ../SequenceNr[org_rel];
+              attribute<geometries/rdc> point        := ../point[org_rel];
+              attribute<uint32>         sequence_rel := ../sequence_rel[org_rel];
            }
       }
    }

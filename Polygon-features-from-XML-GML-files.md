@@ -127,7 +127,7 @@ unit<uint32> impl := posList
    unit<uint32> p := 
       select_with_org_rel(
                coordinates/ordinal 
-             % posListunit/nrCoordPerPoint[coordinates/SequenceNr] == 0
+             % posListunit/nrCoordPerPoint[coordinates/sequence_rel] == 0
             )
    {
       attribute<float64>      x    := coordinates/point[org_rel];
@@ -135,7 +135,7 @@ unit<uint32> impl := posList
       attribute<rdc_mm>       p_mm := 
          point(Round(y * 1000.0), Round(x * 1000.0), rdc_mm);
       attribute<posListunit>  s    := 
-         coordinates/SequenceNr[org_rel];
+         coordinates/sequence_rel[org_rel];
       attribute<uint32>       fo   := 
            coordinates/ordinal[org_rel]
          / posListunit/nrCoordPerPoint[s];
