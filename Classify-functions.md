@@ -8,7 +8,7 @@ Classify [[functions|operators and functions]] are used to classify the [[values
 - [[ClassifyJenksFisher]]
 - [[ClassifyNonzeroJenksFisher]]
 - [[ClassifyNonzeroEqualCount]] - *[[ClassifyEqualCount]] with 0 as a compulsory class break, on the negative and the positive values separately*
-- [[ClassifyNonzeroEqualInterval]] - *[[ClassifyEqualInterval]] on the nonzero values only*
+- [[ClassifyNonzeroEqualInterval]] - *[[ClassifyEqualInterval]] with 0 as a compulsory class break, on the negative and the positive values separately*
 - [[ClassifyLogInterval]]
 
 - [[weeded_counts]] - *the value-count table these functions classify*
