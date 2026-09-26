@@ -12,7 +12,7 @@ The [[argument]] *radius* defines the neighbourhood size, in number of cells.
 
 The argument *square_or_circle* indicates if a square (value 0) or a circle (value 1) is used to define the shape of the neighbourhood. A square neighbourhood contains all cells with row and column offsets of at most *radius*, a circle neighbourhood contains all cells at a Euclidean distance of at most *radius* from the cell.
 
-The neighbourhood of a cell includes the cell itself. [[null]] values and cells outside the grid are not counted.
+The neighbourhood of a cell includes the cell itself. [[null]] values and cells outside the grid are not counted. Only values within the [[range]] of the [[values unit]] of the *grid_data_item* are counted, also when that range does not start at 0 *(since 20.21.0)*.
 
 The resulting item has the same [[domain unit]] as the *grid_data_item* and a uint8 or uint32 [[value type]] (based on the value type of the *grid_data_item*).
 
