@@ -21,12 +21,11 @@
 
 1. The values unit of the resulting [[data item]] is the cardinal type of the values unit of *a* unless specified by the operator suffix.
 2. The domain of [[argument]] *a* and *relation* must match.
+3. The values of *a* must lie within the range of its values unit: a value outside it is an error, as for [[modus]] *(since 20.21.0)*.
 
 ## performance
 
-- **Without relation**: O(n) where n = number of elements in the domain of *a*. Uses value tracking to count unique occurrences.
-- **With relation**: O(n) where n = number of elements in the domain of *a*. Tracks unique values per group.
-- Memory usage depends on the cardinality of the values unit.
+The implementation is shared with the [[modus]] function, see its performance section.
 
 ## example 1
 

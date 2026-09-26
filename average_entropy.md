@@ -38,6 +38,7 @@ The result is 0 when all observations have the same value (no uncertainty), or w
 ## conditions
 
 1. The domain of [[argument]] *a* and *relation* must match.
+2. Values of an integer [[value type]] must lie within the range of the values unit of *a*: a value outside it is an error, as for [[modus]] *(since 20.21.0)*.
 
 ## since version
 

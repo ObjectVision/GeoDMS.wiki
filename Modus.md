@@ -23,12 +23,12 @@ An attribute might contain multiple most occurring non null values. In these cas
 
 1. The values unit of the resulting [[data item]] should match with regard to value type and [[metric]] with the values unit of attribute *a*.
 2. The domain of [[argument]] *a* and *relation* must match.
+3. Values of an integer [[value type]] must lie within the range of the values unit of *a*: a value outside it is an error *(since 20.21.0)*. Null values are skipped. A values unit without a range of its own, such as uint8 or uint32 itself, admits every non-null value of its value type.
 
 ## performance
 
-- **Without relation**: O(n) where n = number of elements in the domain of *a*. Builds frequency count for each value.
-- **With relation**: O(n) where n = number of elements in the domain of *a*. Builds frequency count per group.
-- Memory usage depends on the cardinality of the values unit.
+- Values of an integer value type are counted in a table with a counter for each value in the range of the values unit of *a*, for each group with *relation*, when the table has no more counters than *a* has elements: O(n + v·p) time and O(v·p) memory, with n the number of elements of *a*, v the number of values in that range and p the number of groups (1 without *relation*). bool, uint2 and uint4 values are always counted in a table.
+- Other values, and integer values whose table would be larger, are counted per distinct value in sorted order: O(n·log(n)) time at most, with memory in proportion to the number of distinct values.
 
 ## example 1
 

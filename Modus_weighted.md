@@ -10,6 +10,10 @@
 - modus_weighted(*a*, *weight*) results in the [[parameter|parameter]] with the **value of attribute *a* for the maximum sum** of the values of the *weight* [[attribute]].
 - modus_weighted(a, *weight*, *relation*) results in an attribute with the **values of attribute *a* for the maximum sum** of the values of the *weight* attribute, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the relation.
 
+## description
+
+The weights are summed per value of *a*, and per group with *relation*, as floating point numbers, and the sums are compared as such. When several values share the largest sum, the lowest of them is the result. A group in which no value has a positive sum results in null (in 0 for bool, uint2 and uint4, which have no null).
+
 ## applies to
 
 - attribute *a* with uint2, uint4, uint8, uint16, uint32 or bool [[value type]] 
@@ -20,12 +24,12 @@
 
 1. The values unit of the resulting [[data item]] should match with regard to value type and [[metric]] with the values unit of attribute *a*.
 2. The domain unit of [[arguments|argument]] *a*, *weight* and *relation* must match.
+3. The values of *a* must lie within the range of its values unit: a value outside it is an error *(since 20.21.0)*. Null values are skipped. A values unit without a range of its own, such as uint8 or uint32 itself, admits every non-null value of its value type.
 
 ## performance
 
-- **Without relation**: O(n) where n = number of elements. Accumulates weighted sums for each unique value of *a*.
-- **With relation**: O(n) where n = number of elements. Accumulates weighted sums per group.
-- Memory usage depends on the cardinality of the values unit of *a*.
+- The weights are summed in a table with a sum for each value in the range of the values unit of *a*, for each group with *relation*, when the table has no more sums than *a* has elements: O(n + v·p) time and O(v·p) memory, with n the number of elements of *a*, v the number of values in that range and p the number of groups (1 without *relation*). bool, uint2 and uint4 values are always summed in a table.
+- Otherwise the sums are kept per distinct value in sorted order: O(n·log(k)) time, with k the number of distinct values (per group).
 
 ## example
 

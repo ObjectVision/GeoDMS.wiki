@@ -28,6 +28,7 @@ To include null values in the frequency table, use [[frequency_table_with_null]]
 ## conditions
 
 1. The domain of [[argument]] *a* and *relation* must match.
+2. Values of an integer [[value type]] must lie within the range of the values unit of *a*: a value outside it is an error, as for [[modus]] *(since 20.21.0)*.
 
 ## since version
 
