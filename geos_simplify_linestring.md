@@ -8,6 +8,8 @@
 
 geos_simplify_linestring(*arc_data_item, simplifyfactor*) results in a data item with the geometry of the *arc_data_item*, in which the geometric structure is simplified. Near points are combined into a single point. What is near is configured with the *simplifyfactor*, a [[parameter]] indicating for which distance points are combined. No metric needs to be configured for the *simplifyfactor*, it uses the [[metric]] of the [[coordinate system]].
 
+**Since GeoDMS 20.22.0** an arc without points, as a null shape record or a selection easily gives, results in an empty arc. Before, such an arc crashed the application with an access violation.
+
 The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
 ## applies to
