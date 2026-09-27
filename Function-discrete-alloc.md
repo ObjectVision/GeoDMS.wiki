@@ -103,6 +103,8 @@ container Disc_alloc :=
 - `Land Unit set had N elements, but total nr of elements in tiles is M. Use a land unit set with a completely covering tiling`
   - solution: the [[tiling|Tiled-Domain]] of the LandUnitDomain must cover the domain completely.
 
+**Since GeoDMS 20.22.0**, in a scaled round of a large allocation, a maximum claim that is null (no limit) on a region whose land units were all sampled keeps its meaning; before, it wrapped to a maximum of 0 for that round, which forced the region empty there and started the next round from distorted shadow prices. The search for the cheapest reallocation path now checks its shadow price sums for overflow as the rest of the algorithm does, and stops with the shadow price overflow error that the other sums already gave, instead of continuing with a wrapped value.
+
 ## discussion
 
 ### shadow prices as a splitter
