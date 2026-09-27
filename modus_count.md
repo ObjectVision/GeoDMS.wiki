@@ -14,6 +14,7 @@
 
 - The suffix of the function name determines the [[value type]] of the resulting [[data item]]: uint8, uint16, uint32 or uint64. There is no modus_count function without a suffix, so choose a variant that can contain the highest frequency that can occur.
 - If attribute *a* contains no non null values (for a group), the resulting count is 0, whereas the [[modus]] function results in null in that case.
+- Values of an integer [[value type]] outside the range of the values unit of *a* are counted like any other value, as for [[modus]] (*since 20.22.0* also with *relation* where the counts are kept in a table; before, that case left them out).
 
 ## applies to
 
@@ -23,7 +24,6 @@
 ## conditions
 
 1. The domain of [[argument]] *a* and *relation* must match.
-2. Values of an integer [[value type]] must lie within the range of the values unit of *a*: a value outside it is an error, as for [[modus]] *(since 20.21.0)*.
 
 ## performance
 
