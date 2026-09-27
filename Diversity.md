@@ -26,6 +26,8 @@ The resulting item has the same [[domain unit]] as the *grid_data_item* and a ui
 
 The domain unit of the *grid_data_item* argument must be a Point value type of the group CanBeDomainUnit.
 
+**Since GeoDMS 20.22.0** the *radius* must be a defined value of at most 32767; otherwise diversity stops with *diversity: the radius must be a defined value of at most 32767*. Before, a null radius, or one above 32767, made the operator run forever.
+
 ## example
 
 ```
