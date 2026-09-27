@@ -25,6 +25,8 @@
 1. The domain of [[argument]] *a* and *relation* must match.
 2. Values of an integer [[value type]] must lie within the range of the values unit of *a*: a value outside it is an error, as for [[modus]] *(since 20.21.0)*.
 
+**Since GeoDMS 20.22.0** a count that does not fit the value type of the result is an error, as it is for count_uint8 and count_uint16. Before, modus_count_uint8 of 300 equal values resulted in 44.
+
 ## performance
 
 The implementation is shared with the [[modus]] function, see its performance section.

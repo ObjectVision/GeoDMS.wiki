@@ -20,6 +20,8 @@ The weights are summed per value of *a*, and per group with *relation*, as float
 - attribute *weight* with Numeric value type
 - *relation* with value type of the group CanBeDomainUnit
 
+**Since GeoDMS 20.22.0** a [[null]] *weight* is skipped also in modus_weighted(*a*, *weight*) without *relation*, as it already was with one. Before, a null weight made the total of its value undefined, and the result was then decided by the order of the values: values [1, 1, 2] with weights [5, null, 1] resulted in 2 instead of 1. Results of such data calculated with an older version have to be recalculated.
+
 ## conditions
 
 1. The values unit of the resulting [[data item]] should match with regard to value type and [[metric]] with the values unit of attribute *a*.
