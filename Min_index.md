@@ -22,6 +22,8 @@ The min_index function is not defined for string [[data items|data item]].
 
 The [[values unit]] of the resulting data item should be the domain unit of [[argument]] *a*.
 
+**Since GeoDMS 20.22.0** min_index also finds a minimum that equals the largest value of the value type. Before, it took a value only when it was below that largest value, so for an attribute, or a group of the *relation*, whose values all equalled it, it resulted in [[null]] instead of the index of the first of them.
+
 ## since version
 
 7.184
