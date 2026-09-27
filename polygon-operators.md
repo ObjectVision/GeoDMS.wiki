@@ -112,6 +112,8 @@ To be potentially developed operators:
 - [[bg_union_polygon]] - *DO NOT USE: current implementation does not produce reliable results*
 - [[bg_xor]] - *element-wise symmetric difference of two polygon arrays*
 
+**Since GeoDMS 20.22.0** a polygon whose outer ring comes out of a `bg_` operation, or out of the repair of an invalid argument, in reverse order is kept, with that ring put in the right order. Before, such a polygon was removed right after its ring had been reversed, with only warnings about its rings in the log, so the result of the `bg_` set operations and unions and of the `bg_` variants of [[minkowski_sum]] and [[minkowski_difference]] could lack a polygon. Whether that happened depends on the input.
+
 _For examples, see [[here|Polygon processing example]]._
 
 #### Operators based on the [[cgal]] library:
