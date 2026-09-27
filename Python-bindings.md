@@ -225,6 +225,8 @@ value.set_values_from_float_list([1.0, 2.0, 3.0, 4.0, 5.0])
 value.set_values_from_int_list([1, 2, 3, 4, 5])
 ```
 
+**Since GeoDMS 20.22.0** the list must hold exactly one value per domain element: a list of another length is an error. The values are written tile by tile, so a domain of more than one tile is filled as well. Before, a longer list, or any domain of more than one tile, was written past the end of the first tile, which could crash the Python process, and a shorter list left the remaining values undefined.
+
 A data item also exposes its domain and values unit, and the unit its entity count / numeric range:
 
 ```python
