@@ -16,6 +16,8 @@ We test and support (options for) the following formats:
 
 **Since GeoDMS 20.22.0** a [[feature attribute]] with [[composition type|composition]] multipoint can be read from a layer that holds other geometry types as well, such as a GeoJSON file, a csv with a WKT column or a generic PostGIS geometry column. Each feature then gives the vertices of its own geometry as stored: a point its point, a line its vertices, a polygon the vertices of its rings including each closing vertex, a curve those of its linear approximation, and a collection those of its members. Before, a line or polygon in such a layer was taken for a multipoint, which crashed the application or produced garbage.
 
+**Since GeoDMS 20.22.0** a layer whose first feature has no geometry (a GeoJSON `"geometry": null`, an empty WKT) is read. When a layer holds more than one geometry type and no geometry [[attribute]] is configured, gdal.vect takes the [[composition type|composition]] of the geometry it creates from the first feature with a geometry. Before, it took it from the first feature, and a first feature without one crashed the application with an access violation.
+
 ## see also
 - [[gdalwrite.vect]]
 - [[gdal.grid]]
