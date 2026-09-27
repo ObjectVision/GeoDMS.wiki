@@ -267,6 +267,8 @@ to `stderr`, so failures are visible rather than silently yielding undefined val
 - `isDataItem()` / `asDataItem()` — test / cast to a `DataItem`
 - `isUnitItem()` / `asUnitItem()` — test / cast to a unit item
 
+**Since GeoDMS 20.22.0** `asDataItem()` and `asUnitItem()` raise an exception, on both the read-only and the mutable tree item, for an item of another kind and for the null item that `find()` returns for a name that does not exist. Before, the first returned a wrongly cast object and the first call on the second, such as `name()`, took the Python process down with an access violation. Test with `isDataItem()`, `isUnitItem()` or `is_null()` first where either can happen.
+
 `ConstTreeItem` additionally exposes `first_subitem()` and `next()` for tree traversal.
 `MutableTreeItem` additionally exposes (all building methods are 20.5.0+):
 - `set_expr(str)`, `set_descr(str)`, `asConst()`
