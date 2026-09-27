@@ -16,6 +16,7 @@ The result per partition is a string of the form `value1: count1; value2: count2
 
 - values are listed in ascending order (the order defined by the [[values unit]] of attribute *a*), with null **first**,
 - only values with a non-zero count are included,
+- values outside the range of the values unit of *a* are included like any other value, as for [[modus]],
 - null values in *a* are **included** in the frequency table and are shown as `<null>: count`.
 
 Null sorts before every defined value regardless of [[value type]]. Note that this is not the order of the underlying bit pattern for the unsigned int types, whose null is their maximum value.
@@ -30,7 +31,6 @@ This function is identical to [[frequency_table]] except that null values in *a*
 ## conditions
 
 1. The domain of [[argument]] *a* and *relation* must match.
-2. Values of an integer [[value type]] must lie within the range of the values unit of *a*: a value outside it is an error, as for [[modus]] *(since 20.21.0)*.
 
 ## since version
 

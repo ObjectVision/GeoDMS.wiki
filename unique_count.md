@@ -12,6 +12,10 @@
 - unique_count(*a*) results in a [[parameter]] with the **number of different** non [[null]] values of [[attribute]] *a*. 
 - unique_count(*a*, *relation*) results in an attribute with the **number of different** non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the [[relation]].
 
+## description
+
+Values outside the range of the values unit of *a* are counted like any other value, as for [[modus]] (*since 20.22.0* also with *relation* where the counts are kept in a table; before, that case left them out).
+
 ## applies to
 
 - attribute *a* with uint2, uint4, uint8, uint16, uint32 or bool [[value type]]
@@ -21,7 +25,6 @@
 
 1. The values unit of the resulting [[data item]] is the cardinal type of the values unit of *a* unless specified by the operator suffix.
 2. The domain of [[argument]] *a* and *relation* must match.
-3. The values of *a* must lie within the range of its values unit: a value outside it is an error, as for [[modus]] *(since 20.21.0)*.
 
 ## performance
 

@@ -16,6 +16,7 @@ The result per partition is a string of the form `value1: count1; value2: count2
 
 - values are listed in ascending order (the order defined by the [[values unit]] of attribute *a*),
 - only values with a non-zero count are included,
+- values outside the range of the values unit of *a* are included like any other value (*since 20.22.0* also with *relation* where the counts are kept in a table; before, that case left them out, see [[modus]]),
 - null values in *a* are **excluded** from the counts.
 
 To include null values in the frequency table, use [[frequency_table_with_null]] instead.
@@ -28,7 +29,6 @@ To include null values in the frequency table, use [[frequency_table_with_null]]
 ## conditions
 
 1. The domain of [[argument]] *a* and *relation* must match.
-2. Values of an integer [[value type]] must lie within the range of the values unit of *a*: a value outside it is an error, as for [[modus]] *(since 20.21.0)*.
 
 ## since version
 

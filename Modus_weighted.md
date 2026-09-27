@@ -12,7 +12,7 @@
 
 ## description
 
-The weights are summed per value of *a*, and per group with *relation*, as floating point numbers, and the sums are compared as such. When several values share the largest sum, the lowest of them is the result. A group in which no value has a positive sum results in null (in 0 for bool, uint2 and uint4, which have no null).
+The weights are summed per value of *a*, and per group with *relation*, as floating point numbers, and the sums are compared as such. When several values share the largest sum, the lowest of them is the result. A group in which no value has a positive sum results in null (in 0 for bool, uint2 and uint4, which have no null). Null values of *a* are skipped; values outside the range of the values unit of *a* are summed like any other value and can be the result, as for [[modus]].
 
 ## applies to
 
@@ -26,11 +26,10 @@ The weights are summed per value of *a*, and per group with *relation*, as float
 
 1. The values unit of the resulting [[data item]] should match with regard to value type and [[metric]] with the values unit of attribute *a*.
 2. The domain unit of [[arguments|argument]] *a*, *weight* and *relation* must match. **Since GeoDMS 20.22.0** this is also checked for modus_weighted(*a*, *weight*) without *relation*, as it already was with one: a configuration that pairs attributes of two different domain units now stops with an error. Before, *weight* was read element by element along *a*, beyond its end when its domain was smaller, and the result was meaningless.
-3. The values of *a* must lie within the range of its values unit: a value outside it is an error *(since 20.22.0)*. Null values are skipped. A values unit without a range of its own, such as uint8 or uint32 itself, admits every non-null value of its value type.
 
 ## performance
 
-- The weights are summed in a table with a sum for each value in the range of the values unit of *a*, for each group with *relation*, when the table has no more sums than *a* has elements: O(n + v·p) time and O(v·p) memory, with n the number of elements of *a*, v the number of values in that range and p the number of groups (1 without *relation*). bool, uint2 and uint4 values are always summed in a table.
+- The weights are summed in a table with a sum for each value in the range of the values unit of *a*, for each group with *relation*, when the table has no more sums than *a* has elements: O(n + v·p) time and O(v·p) memory, with n the number of elements of *a*, v the number of values in that range and p the number of groups (1 without *relation*). A values unit without a range of its own, such as uint8 or uint32 itself, has a sum for every non-null value of its value type. The weights of values outside the range are summed apart, per distinct value. bool, uint2 and uint4 values are always summed in a table.
 - Otherwise the sums are kept per distinct value in sorted order: O(n·log(k)) time, with k the number of distinct values (per group).
 
 ## example
