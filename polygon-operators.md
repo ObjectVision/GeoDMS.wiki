@@ -39,6 +39,8 @@ Two families of operators find the pairs of polygons that meet, one pair per row
 | [[polygon_connectivity]] | within one set, integer coordinates | the polygons overlap or touch | F1, F2 |
 | [[box_connectivity]] | within one set | the bounding boxes overlap or touch | F1, F2 |
 
+**Since GeoDMS 20.22.0** first_rel and second_rel of the `xxx_overlay_polygon` and `xxx_polygon_connectivity` operators are values of the [[domain unit]] of their argument. Before, an argument on a domain unit of another value type than uint32, such as a `unit<uint8>` of provinces, stopped these operators with the internal error *Check Failed Error: dynamic_cast<DerivedPtr>(basePtr) == basePtr*, and on a uint32 domain unit that does not start at 0 the relation held the row number instead of the value.
+
 #### Ring order (winding) operators:
 
 - [[reverse_polygon]] - *reverse the winding order of every ring, without changing the sequence layout*
