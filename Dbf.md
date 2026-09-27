@@ -10,6 +10,8 @@ The following value types can be used for dbf data:
 
 Other data/value types can not be read from (e.g. date) or written to (e.g. all Point Group types) dbf storages.
 
+**Since GeoDMS 20.22.0** the dbf StorageManager reads and writes int64 and uint64, the value types to use for ids of 16 to 18 digits. Before, it read every value of such an attribute as 0, without an error. The values are read as integers, so they stay exact above 2^53, where a float64 would round them. Where the dbf StorageManager derives the value type of a column itself, as with [[SyncMode]], a numeric column without decimals that is wider than 10 digits, N(11,0) to N(19,0), now becomes int64 instead of int32; N(10,0), the usual width of an ESRI long integer, stays int32.
+
 ## Read
 The GeoDMS supports two ways of reading dbf files:
 
@@ -46,6 +48,8 @@ unit<uint32> table: StorageName = "%projDir%/data/DBF.dbf"
    attribute<string>  StringAtt;
 }
 ```
+
+**Since GeoDMS 20.22.0** a numeric field that holds only blanks or `*` characters, the way dBase, ESRI and GDAL store a NULL, is read as [[null]]. Before, a single such field failed the whole column with the error *unexpected character in parsing '...' as numeric*.
 
 ## Write
 The GeoDMS supports two ways of writing dbf files:
