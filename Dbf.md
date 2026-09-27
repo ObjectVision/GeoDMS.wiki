@@ -51,6 +51,8 @@ unit<uint32> table: StorageName = "%projDir%/data/DBF.dbf"
 
 **Since GeoDMS 20.22.0** a numeric field that holds only blanks or `*` characters, the way dBase, ESRI and GDAL store a NULL, is read as [[null]]. Before, a single such field failed the whole column with the error *unexpected character in parsing '...' as numeric*.
 
+**Since GeoDMS 20.22.0** the dbf StorageManager reads a column a block of records at a time, where it used to seek to every single field. Reading a table of 200000 records with 10 numeric columns went from about 7 seconds to under half a second on one machine; the larger the table, the more this saves.
+
 ## Write
 The GeoDMS supports two ways of writing dbf files:
 - gdalwrite.vect: we advise to use the gdalwrite.vect StorageManager to write dbf files, see the next subparagraph.
