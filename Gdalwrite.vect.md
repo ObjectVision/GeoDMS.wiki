@@ -41,6 +41,10 @@ for consumers that read a column by its exact name.
 A geometry under another name, say `region (polygon)`, now gives its layer that geometry type
 and its features their shape.
 
+**Since GeoDMS 20.22.0** a column with [[composition]] `multipoint` is a geometry as well, written
+as a MultiPoint per feature. Before, it was not recognized as one: the write was refused as if the
+column were a field of a type the driver cannot store, whatever its name.
+
 **Before 20.19.2 it did not.** The layer was created without a geometry field, so its features had no
 shape and, for a shapefile, only the `.dbf` appeared next to the configured `.shp` — without an error.
 **20.19.1** turned that silence into a refusal:

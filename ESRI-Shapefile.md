@@ -251,6 +251,8 @@ The dbf file is configured as StorageName of the domain unit. The attributes (wi
 
 The feature attribute is written to the explicitly configured .shp file. An index file is also written together with it, with the same name but with the .shx extension.
 
+**Since GeoDMS 20.22.0** a feature attribute with [[composition]] multipoint is written as shape type MultiPoint (8), which this storage manager and [[gdal.vect]] read back as such. Before, it was written as a point shapefile without a single record while the write reported success, so the geometry was lost without a warning. A composition that a shapefile cannot hold is now refused instead of being written as points.
+
 **Since GeoDMS 17.0.0 the [[StorageType]] = "shp" is required here**; without it the run stops on the feature attribute and no .shp file is written. Before that, a StorageName ending in .shp selected this storage manager on its extension; the extension now maps to [[gdal.vect]], which cannot write, so the run stops on the feature attribute with _Item has both a Calculation Rule and a read-only storage spec_.
 
 Do not configure StorageType = "gdalwrite.vect" on the feature attribute instead. That writes a whole layer, .dbf included, over the .dbf that the domain unit writes, and which of the two survives depends on the order in which they run.
