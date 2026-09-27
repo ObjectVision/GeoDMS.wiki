@@ -28,6 +28,8 @@ The distance between the points is configured with the *distance* [[parameter]] 
 
 The dyna_segment_with_ends functions like the dyna_segment function, only the end coordinates are always added to the resulting [[attributes|attribute]].
 
+**Since GeoDMS 20.22.0** the first generated segment on an input segment that connects to the previous one starts at the end point that dyna_segment_with_ends added for that previous segment. Before, it started at the last point sampled before that end point, so it ran across the end point and was longer than the *distance*: for (0,0)-(0,10) followed by (0,10)-(0,20) with distance 3, the fifth segment ran from 9 to 13 instead of from 10 to 13. dyna_segment without ends, and input segments that do not connect, give the same result as before.
+
 ## applies to
 
 -   *startpoint* and *endpoint* data items with fpoint or dpoint [[value type]]
