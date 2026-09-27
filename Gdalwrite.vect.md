@@ -81,6 +81,10 @@ produced a file that [[gdal.vect]] refuses to read back, with _Check Failed Erro
 ring->getY(numPoints-1)_. See [[ESRI Shapefile]] for the message in full, for why only single-ring
 values can be affected, and for what to do with a file an older version wrote.
 
+## a layer is written in one transaction
+
+**Since GeoDMS 20.22.0** a layer is written in one transaction where the driver has them, such as GeoPackage, PostGIS and SQLite: when writing fails, none of the layer is kept. Before, a transaction was committed per [[tile]], also when writing failed, so a failed export left part of a layer, which the next run then updated in place. A layer written to a `.gdb` (OpenFileGDB, which emulates a transaction by backing up the layer's files) is backed up once instead of once per tile. A driver without transactions, such as ESRI Shapefile or CSV, writes every feature directly, as before.
+
 ## see also
 - [[gdal.vect]]
 - [[gdalwrite.grid]]
