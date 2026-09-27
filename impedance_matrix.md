@@ -78,6 +78,8 @@ With the **pareto** option (GeoDMS 20.18 and later), routes are searched on (imp
 
 **Since GeoDMS 20.21.0** the pareto section takes an optional **imp2_epsilon** argument, `pareto(imp2_epsilon)` or `pareto(OrgZone_max_imp2,imp2_epsilon)`: a bucket width for the second criterion, so that per node, and per (origin zone, destination zone), at most one route per bucket of alternative impedance is kept, the fastest one. That bounds the number of rows per pair when link costs are finely grained, at the price of an approximated front; the first row per pair remains the fastest route. The rows of several searches or modes are reduced to a front afterwards with [[pareto_optimal]], or to a thinned front with [[pareto_optimal_eps]].
 
+**Since GeoDMS 20.22.0** the products of the **interaction** section (D_i, M_ix, C_j, M_xj, Link_flow and the others) are also correct when a zone has several start points or end points, or when end points and destination zones are numbered differently. See the interaction section of [Impedance options](Impedance-options) for the cases in which results of an older version have to be recalculated.
+
 ## performance
 
 | aspect | indication |

@@ -208,6 +208,12 @@ Calculated products (at least one should be specified):
 
 </details>
 
+**Since GeoDMS 20.22.0** the interaction products are also correct for zones with several start points or end points. Results calculated with an older version in the following cases were wrong and have to be recalculated:
+
+- **Link_flow** of an origin zone with several startPoints, when one of them is reached through another or two of them lie on the same node: the flows of that zone were counted more than once.
+- **Link_flow** with **endPoint(Node_rel,DstZone_rel)** and several endPoints in one destination zone: the flows to that zone were multiplied by its number of endPoints, or taken from an earlier origin zone.
+- every interaction product, and the maximum impedance per origin zone of **startPoint(...):max_imp**, with an arrival **impedance** in **endPoint(...,impedance,DstZone_rel)**, whenever endPoints and destination zones are numbered differently: an endPoint was given the arrival impedance of another endPoint, or a value read beyond the end of that argument.
+
 ## traceback production
 
 <details><summary>options:</summary>
