@@ -38,6 +38,8 @@ This syntax is still valid, but the new syntax is advised since GeoDMS version 7
 
 Expressions consist of one or a combination of the following components:
 
-1.  other [[data items|data item]], see example 1
+1.  references to other [[tree items|tree item]], such as data items and units, see example 1
 2.  [[Operators and functions]], see example 1,2,4
-3.  constants, see example 3 and 4
+3.  [[literals|Literal]], see example 3 and 4
+
+Each of these is described on [[Expression elements|Expression-elements]].

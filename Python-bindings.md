@@ -1,8 +1,8 @@
-_The geodms bindings are a work in progress. Starting with GeoDMS 20.18.0, the Windows setups provide interfaces for 64-bit CPython 3.9, 3.12, 3.13, and 3.14._
+_The geodms bindings are a work in progress. Starting with GeoDMS 20.18.0, the Windows setups provide interfaces for 64-bit CPython 3.9, 3.12, 3.13, and 3.14; since 20.19.0 the regular setup carries 3.12, 3.13 and 3.14, and 3.9 only the GLOBIO (`.g`) one._
 
 > This page describes the **geodms module**, which embeds the GeoDMS engine inside Python (load a configuration, find items, update them). This is a different mechanism from exchanging **data files** between a GeoDMS configuration and a separate Python script: for that, write/read tabular data as [[parquet]] (or [[csv]]) and, if needed, let the GeoDMS run the script on demand via [[exec_ec]]. See [[GeoDMS through Python|GeoDMS-through-Python]] for an overview of all three integration architectures.
 
-The setup contains one ABI-tagged `geodms` extension per supported CPython minor. Python automatically selects its matching file. Release builders supply the development installations through `PYTHON39_ROOT`, `PYTHON312_ROOT`, `PYTHON313_ROOT`, and `PYTHON314_ROOT` (or the corresponding ABI-specific `*_INCLUDE_DIR` and `*_LIBRARIES` pairs); the setup does not bundle Python itself.
+The setup contains one ABI-tagged `geodms` extension per supported CPython minor. Python automatically selects its matching file. Release builders supply the development installations through `PYTHON312_ROOT`, `PYTHON313_ROOT`, and `PYTHON314_ROOT` (and `PYTHON39_ROOT` for the GLOBIO flavour), or the corresponding ABI-specific `*_INCLUDE_DIR` and `*_LIBRARIES` pairs; the setup does not bundle Python itself.
 
 GeoDMS [version 15.0.1](https://github.com/ObjectVision/GeoDMS/releases/tag/v15.0.1) introduces the **geodms** module for python. This document describes through code examples how to use the currently exposed set of geodms functionalities.
 
@@ -71,6 +71,48 @@ Inspecting an item that failed to calculate:
 ```python
 reason = some_item.fail_reason()   # empty string when the item is valid
 ```
+
+**Since GeoDMS 20.21.0** `fail_reason()` keeps that promise for an item that has *not* failed.
+Before 20.21.0 it read the failure reason of an item that has none, which dereferenced a null
+pointer: calling it on a valid item took the whole Python process down (exit 139), so the only
+safe use was on an item already known to be bad.
+
+## Listing the red items of a configuration
+
+_(GeoDMS 20.21.0 and later.)_ The GUI colours an item red once its **meta info** has been
+determined and that failed. `update_metainfo()` runs exactly that step and reports it:
+
+```python
+ok = some_item.update_metainfo()   # False when the item failed
+if not ok:
+    print(some_item.full_name(), some_item.fail_reason())
+```
+
+`update_metainfo()` resolves the calculation rule, the domain and values units, the storage and
+the sub-items the rule implies — everything a configuration error shows up in — and reads no
+primary data. `update()` does read primary data, of the item and of all of its suppliers, which
+for a raster attribute is a full calculation; that is why a configuration-wide check must use
+`update_metainfo()` and not `update()`.
+
+Template bodies are inert and are not meant to be updated at all, so a walker skips them with
+`in_template()` (true for a template and for everything inside one; `is_template()` is true for
+the template item itself):
+
+```python
+def red_items(item):
+    if item.in_template():
+        return
+    if not item.update_metainfo():
+        yield item.full_name(), item.fail_reason()
+    for child in item.sub_items():
+        yield from red_items(child)
+
+for name, reason in red_items(config.const_root()):
+    print(f"{name}: {reason}")
+```
+
+An item that failed an earlier *calculation* reports `False` here too, exactly as the tree-view
+colours it red: its meta info is fine, but the item is not valid.
 
 Change the expression of a found item:
 ```python
@@ -216,8 +258,10 @@ to `stderr`, so failures are visible rather than silently yielding undefined val
 - `is_null()` → `bool`
 - `find(item_path)` → tree item — look up an item by path
 - `name()` → `str`, `full_name()` → `str` _(20.5.0+)_, `expr()` → `str`, `descr()` → `str` _(20.5.0+)_
-- `sub_items()` → `list` _(20.5.0+)_, `parent()` → tree item _(20.5.0+)_, `fail_reason()` → `str` _(20.5.0+)_
+- `sub_items()` → `list` _(20.5.0+)_, `parent()` → tree item _(20.5.0+)_, `fail_reason()` → `str` _(20.5.0+; safe on a valid item since 20.21.0)_
 - `update()` — calculate/update the item (and its storage, if configured)
+- `update_metainfo()` → `bool` _(20.21.0+)_ — determine the meta info **without** calculating; `False` for a failed item, whose reason `fail_reason()` then gives
+- `in_template()` → `bool`, `is_template()` → `bool` _(20.21.0+)_ — `in_template()` is true for a template and for every item inside one
 - `isDataItem()` / `asDataItem()` — test / cast to a `DataItem`
 - `isUnitItem()` / `asUnitItem()` — test / cast to a unit item
 

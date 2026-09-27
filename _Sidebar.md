@@ -22,6 +22,8 @@
     * [[GeoDMS Default Tiling]]
     * [[Open Data]]
   * [[Expression]]
+    * [[Expression elements|Expression-elements]]
+    * [[Literal]]
   * [[Template]]
   * [[Function|Function-definition]] *(since 20.9.0)*
     * [[Type alias|Type-alias]]
@@ -64,6 +66,7 @@
    * [[GUI|User Guide GeoDMS GUI]]
    * [[RUN|User Guide GeoDMS RUN]] 
    * [[Command line options]]
+   * [[AI skills|GeoDMS-AI-skills]]
 - Annex
   * [[Gui scripting]]
   * [[Full test]]

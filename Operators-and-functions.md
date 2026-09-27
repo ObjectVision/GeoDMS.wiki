@@ -1,5 +1,5 @@
 [Operators](https://en.wikipedia.org/wiki/Operator_(mathematics)) and [functions](https://en.wikipedia.org/wiki/Function_(mathematics)) are
-used in expressions to calculate with [[data items|data item]] and/or [literals](https://en.wikipedia.org/wiki/Literal_(computer_programming)).
+used in expressions to calculate with [[data items|data item]] and/or [[literals|Literal]].
 
 ## operators
 

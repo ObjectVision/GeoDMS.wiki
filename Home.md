@@ -37,6 +37,8 @@ Most modellers who consider GeoDMS already know Python, and the real question is
 3. Explore the [[Configuration examples]] and the [[User Guide|User-Guide]].
 4. Go deeper with [[How To Model|How-To-Model]] and the reference of [[operators and functions|Operators and functions]].
 
+Use the [[AI skills|GeoDMS-AI-skills]] with Codex or Claude Code for polygon simplification and grid2poly, discrete land-use allocation, and travel-time, distance and timetable calculations.
+
 ## Who uses it
 
 GeoDMS is the engine behind models that national and European policy leans on: the RuimteScanner and Vesta at PBL, LUISA and CRISP at the Joint Research Centre, the spatial projections in the United Nations' World Urbanization Prospects 2025, and the WoonZorgWijzer used by Dutch provinces and municipalities.
