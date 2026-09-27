@@ -25,6 +25,8 @@
 1.  The [[values unit]] of the resulting [[data item]] should match with regard to value type and [[metric]] with  the values unit of attribute a.
 2.  The domain unit of [[arguments|argument]] a and relation must match.
 
+**Since GeoDMS 20.22.0** a partial sum that does not fit the value type of *a* is an error, as it is for [[sum]]. Before, it was stored without a check and wrapped: cumulate of a uint8 attribute [200, 100] gave [200, 44], an int32 sum past 2^31 turned negative, and a uint32 partial sum of 4294967295 became [[null]]. A configuration that cumulates into a narrow value type can therefore stop on its first run after upgrading; cumulate a wider value type instead.
+
 ## since version
 
 6.061
