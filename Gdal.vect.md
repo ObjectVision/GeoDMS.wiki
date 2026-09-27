@@ -18,6 +18,8 @@ We test and support (options for) the following formats:
 
 **Since GeoDMS 20.22.0** a layer whose first feature has no geometry (a GeoJSON `"geometry": null`, an empty WKT) is read. When a layer holds more than one geometry type and no geometry [[attribute]] is configured, gdal.vect takes the [[composition type|composition]] of the geometry it creates from the first feature with a geometry. Before, it took it from the first feature, and a first feature without one crashed the application with an access violation.
 
+**Since GeoDMS 20.22.0** a column that the [[value type]] of its [[attribute]] cannot take, such as a real column read into an int64 or bool attribute, fails only that attribute, as before 20.20.0. In 20.20.0 the one-pass read of a table failed all its other attributes and its geometry with it.
+
 ## see also
 - [[gdalwrite.vect]]
 - [[gdal.grid]]
