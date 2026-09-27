@@ -15,4 +15,6 @@ Projection information consists of the following set of parameters:
 - x-coordinate of the center of the upper left pixel
 - y-coordinate of the center of the upper left pixel
 
-A world file can also contain rotation information, this is at the moment not (yet) used in the GeoDMS.
+A world file can also contain rotation information. The tiff StorageManager does not use it; [[gdal.grid]] does. **Since GeoDMS 20.22.0** gdal.grid applies such a rotation in the right orientation. Before, it transposed every rotated georeference, so a rotated grid got the wrong world coordinates.
+
+**Since GeoDMS 20.22.0** a grid with a rotated or sheared georeference cannot be written, neither with [[gdalwrite.grid]] nor to the world file that the tiff and bmp StorageManagers write next to a grid: the write stops with the error *writing ...: a rotated or sheared grid georeference cannot be written yet*. Before, such a grid was written as if it were axis-aligned, with a wrong georeference and without an error.
