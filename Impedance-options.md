@@ -214,6 +214,8 @@ Calculated products (at least one should be specified):
 - **Link_flow** with **endPoint(Node_rel,DstZone_rel)** and several endPoints in one destination zone: the flows to that zone were multiplied by its number of endPoints, or taken from an earlier origin zone.
 - every interaction product, and the maximum impedance per origin zone of **startPoint(...):max_imp**, with an arrival **impedance** in **endPoint(...,impedance,DstZone_rel)**, whenever endPoints and destination zones are numbered differently: an endPoint was given the arrival impedance of another endPoint, or a value read beyond the end of that argument.
 
+**Since GeoDMS 20.22.0** **Link_flow** can also be produced without **v_i**, each origin zone then weighing 1, as for the other interaction products; before, that stopped the application with an access violation. And **startPoint(Node_rel,OrgZone_loc)** with the euclid filter is refused for [[impedance_table]], which has no origin zones, with a message instead of an access violation.
+
 ## traceback production
 
 <details><summary>options:</summary>
