@@ -24,7 +24,7 @@ The weights are summed per value of *a*, and per group with *relation*, as float
 
 1. The values unit of the resulting [[data item]] should match with regard to value type and [[metric]] with the values unit of attribute *a*.
 2. The domain unit of [[arguments|argument]] *a*, *weight* and *relation* must match. **Since GeoDMS 20.22.0** this is also checked for modus_weighted(*a*, *weight*) without *relation*, as it already was with one: a configuration that pairs attributes of two different domain units now stops with an error. Before, *weight* was read element by element along *a*, beyond its end when its domain was smaller, and the result was meaningless.
-3. The values of *a* must lie within the range of its values unit: a value outside it is an error *(since 20.21.0)*. Null values are skipped. A values unit without a range of its own, such as uint8 or uint32 itself, admits every non-null value of its value type.
+3. The values of *a* must lie within the range of its values unit: a value outside it is an error *(since 20.22.0)*. Null values are skipped. A values unit without a range of its own, such as uint8 or uint32 itself, admits every non-null value of its value type.
 
 ## performance
 

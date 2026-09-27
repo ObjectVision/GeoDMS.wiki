@@ -72,14 +72,14 @@ Inspecting an item that failed to calculate:
 reason = some_item.fail_reason()   # empty string when the item is valid
 ```
 
-**Since GeoDMS 20.21.0** `fail_reason()` keeps that promise for an item that has *not* failed.
-Before 20.21.0 it read the failure reason of an item that has none, which dereferenced a null
+**Since GeoDMS 20.22.0** `fail_reason()` keeps that promise for an item that has *not* failed.
+Before 20.22.0 it read the failure reason of an item that has none, which dereferenced a null
 pointer: calling it on a valid item took the whole Python process down (exit 139), so the only
 safe use was on an item already known to be bad.
 
 ## Listing the red items of a configuration
 
-_(GeoDMS 20.21.0 and later.)_ The GUI colours an item red once its **meta info** has been
+_(GeoDMS 20.22.0 and later.)_ The GUI colours an item red once its **meta info** has been
 determined and that failed. `update_metainfo()` runs exactly that step and reports it:
 
 ```python
@@ -260,10 +260,10 @@ to `stderr`, so failures are visible rather than silently yielding undefined val
 - `is_null()` → `bool`
 - `find(item_path)` → tree item — look up an item by path
 - `name()` → `str`, `full_name()` → `str` _(20.5.0+)_, `expr()` → `str`, `descr()` → `str` _(20.5.0+)_
-- `sub_items()` → `list` _(20.5.0+)_, `parent()` → tree item _(20.5.0+)_, `fail_reason()` → `str` _(20.5.0+; safe on a valid item since 20.21.0)_
+- `sub_items()` → `list` _(20.5.0+)_, `parent()` → tree item _(20.5.0+)_, `fail_reason()` → `str` _(20.5.0+; safe on a valid item since 20.22.0)_
 - `update()` — calculate/update the item (and its storage, if configured)
-- `update_metainfo()` → `bool` _(20.21.0+)_ — determine the meta info **without** calculating; `False` for a failed item, whose reason `fail_reason()` then gives
-- `in_template()` → `bool`, `is_template()` → `bool` _(20.21.0+)_ — `in_template()` is true for a template and for every item inside one
+- `update_metainfo()` → `bool` _(20.22.0+)_ — determine the meta info **without** calculating; `False` for a failed item, whose reason `fail_reason()` then gives
+- `in_template()` → `bool`, `is_template()` → `bool` _(20.22.0+)_ — `in_template()` is true for a template and for every item inside one
 - `isDataItem()` / `asDataItem()` — test / cast to a `DataItem`
 - `isUnitItem()` / `asUnitItem()` — test / cast to a unit item
 
