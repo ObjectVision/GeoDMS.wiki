@@ -25,6 +25,8 @@ The function uses [Tarjan's algorithm](https://en.wikipedia.org/wiki/Tarjan%27s_
 2. Both arguments must have the same values unit (the node domain V).
 3. Node indices must be valid (within the range of V) or null.
 
+An edge whose *from_node_rel* or *to_node_rel* is null or outside V is ignored. **Since GeoDMS 20.22.0** that holds for the to-node as well, as in [connected_parts](connected_parts); before, an edge with a null or out-of-range *to_node_rel* made the operator write outside its memory, which gave a corrupt result or a crash.
+
 ## result
 
 The function returns a new unit P representing the set of strongly connected components, with the following subitems:
