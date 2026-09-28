@@ -22,6 +22,8 @@ The connect function **connects nearby geometries**. It has three variants:
 
 Additionally, an optional maxSqrDist can be specified, with the squares of the maximum distance that each feature that is to be connected is allowed to look around: each point of the 2nd argument in variant 2, each arc of the 2nd argument in variant 3. Its domain unit is that of the feature it bounds, or void for a [[parameter|parameters]]. **Since GeoDMS 20.19.2** it can also be given to [[connect_eq]] and [[connect_ne]].
 
+**Since GeoDMS 20.22.0** a further argument after maxSqrDist, a minimum distance, is refused with *the minimum distance argument is not implemented*: it was accepted but never used, so the result was not filtered on it. Select the results by their distance afterwards instead. The same holds for [[connect_info]] and dist_info.
+
 The figure illustrates this second variant. The dark green houses represent the *point_dataitem*, the light green lines the *arc_polygon_dataitem*. The resulting UnionData subitem of the connect function is presented with the blue lines.
 
 ## description
