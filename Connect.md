@@ -24,6 +24,8 @@ Additionally, an optional maxSqrDist can be specified, with the squares of the m
 
 **Since GeoDMS 20.22.0** a further argument after maxSqrDist, a minimum distance, is refused with *the minimum distance argument is not implemented*: it was accepted but never used, so the result was not filtered on it. Select the results by their distance afterwards instead. The same holds for [[connect_info]] and dist_info.
 
+**Since GeoDMS 20.22.1** connect, [[connect_info]] and [[dist_info]] measure between points with unsigned coordinates (wpoint, upoint) from their signed difference. Before, the search around a point nearer to 0 than the search distance found no arc at all, and the projection onto an arc drawn towards smaller coordinates was wrong. An arc of unsigned points that lies exactly on the axis x = 0 or y = 0 is still not found.
+
 The figure illustrates this second variant. The dark green houses represent the *point_dataitem*, the light green lines the *arc_polygon_dataitem*. The resulting UnionData subitem of the connect function is presented with the blue lines.
 
 ## description

@@ -73,6 +73,8 @@ Optional **filters** can be applied to limit the resulting set.
 ## euclidean distance filter
 The optional **euclid(maxSqrDist)** specifies the maximum Euclidean search distance for destinations. The specified parameter is the maximum squared distance for an od-pair to be admittable. This option requires **startPoint(OrgZone_loc)** and **endPoint(DstZone_loc)**. 
 
+**Since GeoDMS 20.22.1** the squared distance between the OrgZone_loc and DstZone_loc of a pair is exact while it fits in 32 bits. The difference of the SPoint locations was taken in 16 bits, and wrapped for locations more than 32767 apart, so such a far pair was not pruned; results of such configurations may change.
+
 ## alternative impedance
 
 The optional **alternative(link_imp, link_attr):alt_imp,link_attr** specifies that an alternative link impedance is to be used to calculate an impedance per od-pair for further use in the interaction potential calculation and/or an alternative link_attr to be used as $e_l$ in interaction aggregation per origin.
