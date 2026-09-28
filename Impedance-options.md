@@ -216,6 +216,8 @@ Calculated products (at least one should be specified):
 
 **Since GeoDMS 20.22.0** **Link_flow** can also be produced without **v_i**, each origin zone then weighing 1, as for the other interaction products; before, that stopped the application with an access violation. And **startPoint(Node_rel,OrgZone_loc)** with the euclid filter is refused for [[impedance_table]], which has no origin zones, with a message instead of an access violation.
 
+**Since GeoDMS 20.22.1** **NrDstZones** counts the destination zones that an origin zone reaches, also without **cut** or **limit**. Without them every destination zone has a row among the od-pairs, and **OrgZone_NrDstZones** was that number of rows, the number of destination zones, for every origin zone, reached or not; results calculated with an older version without **cut** or **limit** have to be recalculated. Its values unit is now a count unit, UInt32, instead of the destination zone unit, in whose range the count of an origin zone that reaches every destination zone did not lie: an attribute that takes it over with the destination zone unit as its values unit has to be declared as uint32.
+
 ## traceback production
 
 <details><summary>options:</summary>
