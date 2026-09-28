@@ -50,3 +50,4 @@ These pages document what each function does and how to call it. For the methods
 - [[service_area]] - *the relation to the nearest destination node for each node in the node set.*
 
 - spatialIndex - *quadtree cell id per (lowerbound, upperbound) range; the level argument type selects the result type (uint4 level -> uint32 id, uint2 -> uint8, bool -> uint4)*
+  - **Since GeoDMS 20.22.1** the root box of the quadtree spans the bounds of the whole domain, so the ids of a tiled domain are cells of one quadtree; before, each tile had a root box of its own and the ids of two tiles could not be compared. Bounds given as parameters with the level as an attribute give every element an id, where only the first one was written, and a null bound gives null (0 for the uint4 ids of a bool level). Ids calculated with an older version on a tiled domain have to be recalculated.
