@@ -49,7 +49,7 @@ All criteria have the domain unit of *partition_rel*.
 
 ## performance
 
-As [[pareto_optimal]]: one sort of the elements on (partition, buckets, criteria, index number) and one sweep, n log n for n elements.
+As [[pareto_optimal]]: one sort of the elements on (partition, buckets, criteria, index number) and one sweep, n log n for n elements. **Since GeoDMS 20.22.1** the elements are first grouped per partition, and the partitions are sorted and swept in parallel, with the same result (see [[pareto_optimal]]).
 
 ## example
 

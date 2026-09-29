@@ -40,6 +40,10 @@ All arguments have the same domain unit.
 
 One sort of the elements on (partition, crit1, ..., critN, index number), n log n for n elements, and one sweep: with one or two criteria one comparison per element, with three or more one comparison per element of the partition's front accepted so far. The self-join it replaces compares k² pairs for a partition of k elements. On a table of 4.4 million routes in 78,717 origin-destination pairs, 56 per pair on average, the self-join formed 396 million pairs in 5 seconds, while pareto_optimal took a fraction of a second with the same result.
 
+**Since GeoDMS 20.22.1** the work is split by partition, and every step runs on all available threads. The elements are first brought together per partition value, by a radix sort on that value alone, which needs no pass at all when *partition_rel* is already ascending and fewer passes the closer together its values lie; then every partition is sorted and swept on its own. The result is the same as before; only the time changes. Before, only the one big sort ran in parallel and reading the arguments, the sweep and writing the result used one thread. In the chain joiner of NetworkModel_PBL, 29 calls with up to 105 million elements in partitions of about 100, all together took 7.2 seconds instead of 25.1; on 40 million elements in 400,000 partitions, 1.5 seconds instead of 6.7 (#1286).
+
+Working memory at its peak, during the radix sort: about 32 bytes per element plus 8 per criterion.
+
 ## example
 
 ```
