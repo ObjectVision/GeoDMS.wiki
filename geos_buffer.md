@@ -20,7 +20,7 @@ The *buffer_distance* is a [Float64](Float64) value that specifies the radius of
 
 The *nrPointsInCircle* is a [UInt8](UInt8) value that specifies the number of points used to approximate the circle. A higher value results in a smoother buffer but increases computation time. The minimum value is 3.
 
-**Since GeoDMS 20.22.0** *nrPointsInCircle* is the number of points of a full circle for a polygon argument as well, as it already was for points and arcs, so a rounded corner of a polygon gets a quarter of them. Before, the polygon buffer gave it to [geos](https://libgeos.org/) unconverted as the number of segments per quarter circle, so the corners had four times the points: a square buffered with 16 points per circle got 69 points instead of about 20. Buffered polygons are therefore coarser than before at the same *nrPointsInCircle*, and quicker to make; multiply it by 4 to get the old shape back.
+For a polygon, *nrPointsInCircle* is given to [geos](https://libgeos.org/) as it is, and geos takes it as the number of segments per quarter circle: each rounded corner of a polygon gets *nrPointsInCircle* segments, so a square buffered with 16 gets about 68 points. This differs from the point and arc buffers, where *nrPointsInCircle* is the number of points of a full circle, and from the `bg_` family. The difference is kept because existing models are calibrated on it; to get a polygon buffer with the corners of a point buffer of *n* points per circle, pass *n* / 4.
 
 The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 

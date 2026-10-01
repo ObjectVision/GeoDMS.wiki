@@ -23,7 +23,7 @@ The max_index function is not defined for string [[data items|data item]].
 
 The values unit of the resulting data item should be the domain unit of [[argument]] *a*.
 
-**Since GeoDMS 20.22.0** max_index also finds a maximum of 0 in unsigned or boolean data. Before, it took a value only when it exceeded the smallest value of the value type, which for such data is 0, so for an attribute, or a group of the *relation*, whose values were all 0 it resulted in [[null]] instead of the index of the first of them.
+A value is taken only when it exceeds the smallest value of its value type, which for unsigned and boolean data is 0. So for an attribute, or a group of the *relation*, whose values are all 0, max_index results in [[null]]: of boolean data it gives the index of the first `true`, and null where there is none, which configurations use to tell that nothing was selected.
 
 ## since version
 
