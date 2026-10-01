@@ -4,6 +4,8 @@
 
 - pareto_optimal_eps(*partition_rel*, *crit1*, *eps1*, ..., *critN*, *epsN*)
 
+where a bool criterion has no *eps* (since 20.22.1), as in `pareto_optimal_eps(part, Price, 10[Ct], TravelTime, 60[s], NeedsCar, NeedsBike)`.
+
 ## definition
 
 pareto_optimal_eps(*partition_rel*, *crit1*, *eps1*, ..., *critN*, *epsN*) results in a boolean [[attribute]] with the [[domain unit]] of its [[arguments|argument]]: true for the elements that are Pareto-optimal within their partition under epsilon-dominance, false for the others. It is [[pareto_optimal]] with a bucket width per criterion.
@@ -13,10 +15,14 @@ Each criterion is compared in buckets of width *eps*: instead of the value *crit
 Which element of a box survives is decided by the order of the elements: the smallest raw values in criterion order, and among exact duplicates the lowest [[index number|index numbers]]. So *eps1* decides which elements count as equal on the first criterion, among those the lowest bucket of the second criterion wins, and within that bucket the smallest raw first criterion.
 
 - *partition_rel*: a [[relation]] to a domain unit, the partition within which elements are compared
-- *crit1* ... *critN*: one to eight numeric attributes, the criteria, all of which are minimised. They may have different [[value types|value type]]; they are compared as float64. A criterion that should be maximised is negated by the modeller.
-- *eps1* ... *epsN*: numeric [[parameters|parameter]], each directly after its criterion, the bucket width of that criterion in the unit of that criterion. Each must be defined and nonnegative. Their [[values units|values unit]] are not checked against the criteria, so a plain number such as `0.10` is accepted.
+- *crit1* ... *critN*: one to eight numeric or bool attributes, the criteria, all of which are minimised. They may have different [[value types|value type]]; they are compared as float64. A criterion that should be maximised is negated by the modeller.
+- *eps1* ... *epsN*: numeric [[parameters|parameter]], each directly after its numeric criterion, the bucket width of that criterion in the unit of that criterion. Each must be defined and nonnegative. Their [[values units|values unit]] are not checked against the criteria, so a plain number such as `0.10` is accepted.
 
 An element with a [[null]] partition or a null criterion is never optimal and dominates nothing.
+
+**Since GeoDMS 20.22.1** a criterion may be [[bool]] (#1287), minimised as in [[pareto_optimal]]: false before true, and `not(x)` where true is the better value. A bool criterion has no *eps*, since a bucket of 0 and 1 has nothing to thin; it is compared exactly. The arguments are therefore read by their type: a numeric criterion is followed by its *eps*, a bool criterion directly by the next criterion. `pareto_optimal_eps(part, Price, 10[Ct], TravelTime, 60[s], NeedsCar, NeedsBike)` has four criteria, two of them in buckets and two bool. Before, a bool criterion gave *Cannot find operator for these arguments*, and the way around it was `uint8(x), 0`, which gives the same result and may stay.
+
+So the number of arguments no longer tells how many criteria there are, and a forgotten *eps* is caught by type: a numeric criterion takes the next argument as its *eps*, and when that is a bool or an attribute rather than a numeric parameter, or there is no next argument, the call is refused with a message that names the argument and the criterion. A [[uint2]] or [[uint4]] criterion is numeric and takes an *eps* like the others.
 
 ## description
 
@@ -36,8 +42,8 @@ This is the table form of the **imp2_epsilon** argument of the **pareto** sectio
 ## applies to
 
 - *partition_rel* with a [[value type]] of the group CanBeDomainUnit
-- *crit1* ... *critN* with a Numeric value type and [[value composition|composition]] Single
-- *eps1* ... *epsN* with a Numeric value type and the domain unit [[void]]
+- *crit1* ... *critN* with a Numeric value type or the value type bool, and [[value composition|composition]] Single
+- *eps1* ... *epsN* with a Numeric value type and the domain unit [[void]], one after each numeric criterion
 
 ## conditions
 
@@ -78,6 +84,24 @@ attribute<bool> eps_time   (Route) := pareto_optimal_eps(Route/OD_rel, Route/Dur
 - **eps_time**, duration in buckets of 30: in OD pair 0 the durations 10 and 20 count as equally fast, so the cheaper (20, 3.0) takes the place of (10, 5.0); in OD pair 1 all durations lie in bucket 0 and the cheapest (10, 1.0) takes the place of the fastest (5, 2.0).
 
 An *eps* of 0.10 on the cost changes nothing on this table: the costs 5.0, 3.0 and 1.0 lie in the buckets 50, 30 and 10.
+
+With a bool criterion, which takes no *eps* (since 20.22.1):
+
+```
+attribute<bool> exact    (Option) := pareto_optimal_eps(Option/OD_rel, Option/Price, 0, Option/NeedsCar);
+attribute<bool> eps_cost (Option) := pareto_optimal_eps(Option/OD_rel, Option/Price, 5, Option/NeedsCar);
+```
+
+| Option/OD_rel | Option/Price | Option/NeedsCar | **exact** | **eps_cost** |
+|--------------:|-------------:|:----------------|:----------|:-------------|
+| 0             | 1            | true            | **true**  | **false**    |
+| 0             | 2            | false           | **true**  | **true**     |
+| 0             | 3            | false           | **false** | **false**    |
+| 0             | 4            | true            | **false** | **false**    |
+
+*domain Option, nr of rows = 4*
+
+With the price exact, the cheapest option, which needs a car, and the cheapest without a car both stay. With the price in buckets of 5, all four count as equally expensive, and the cheapest option that needs no car is the only one left.
 
 ## see also
 

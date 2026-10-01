@@ -11,7 +11,9 @@ pareto_optimal(*partition_rel*, *crit1*, ..., *critN*) results in a boolean [[at
 An element is dominated when another element of the same partition is less than or equal on every criterion and strictly less on at least one of them. Elements that are equal on all criteria are exact duplicates: the first of them (the lowest [[index number|index numbers]]) is optimal and the others are not, so the true elements of a partition are its distinct Pareto front, one representative per combination of criterion values. An element with a [[null]] partition or a null criterion is never optimal and dominates nothing.
 
 - *partition_rel*: a [[relation]] to a domain unit, the partition within which elements are compared
-- *crit1* ... *critN*: one to eight numeric attributes, the criteria. They may have different [[value types|value type]]; they are compared as float64. A criterion that should be maximised is negated by the modeller.
+- *crit1* ... *critN*: one to eight numeric or bool attributes, the criteria. They may have different [[value types|value type]]; they are compared as float64. A criterion that should be maximised is negated by the modeller.
+
+**Since GeoDMS 20.22.1** a criterion may be [[bool]] (#1287), such as whether a route needs a car. It is minimised like the others, false before true, as the values 0 and 1: a route that needs no car is better on that criterion. Where true is the better value, write `not(x)`. Before, a bool criterion stopped with *criterion 2 must be numeric*, and `uint8(x)` was the way around it; that form gives the same result and may stay. A [[uint2]] or [[uint4]] criterion was accepted by the same check but then failed with an internal error; it now works like any other numeric criterion.
 
 ## description
 
@@ -26,7 +28,7 @@ The subset itself follows with [[select_with_attr_by_cond]] or [[collect_by_cond
 ## applies to
 
 - *partition_rel* with a [[value type]] of the group CanBeDomainUnit
-- *crit1* ... *critN* with a Numeric value type and [[value composition|composition]] Single
+- *crit1* ... *critN* with a Numeric value type or the value type bool, and [[value composition|composition]] Single
 
 ## conditions
 
@@ -68,9 +70,26 @@ unit<uint32> front := select_with_attr_by_cond(Route, Route/is_optimal);
 
 In OD pair 0 the third route (30, 4.0) is dominated by (20, 3.0), the fourth is a duplicate of the second and the sixth a duplicate of the fifth; in OD pair 1 the two routes (10, 1.0) and (5, 2.0) do not dominate each other and the duplicate falls away. The last route has a null duration and is never optimal.
 
+With a bool criterion (since 20.22.1), a public transport option that is more expensive than a car trip stays on the front because it needs no car:
+
+```
+attribute<bool> is_optimal (Option) := pareto_optimal(Option/OD_rel, Option/Price, Option/NeedsCar);
+```
+
+| Option/OD_rel | Option/Price | Option/NeedsCar | **is_optimal** |
+|--------------:|-------------:|:----------------|:---------------|
+| 0             | 1            | true            | **true**       |
+| 0             | 2            | false           | **true**       |
+| 0             | 3            | false           | **false**      |
+| 0             | 4            | true            | **false**      |
+
+*domain Option, nr of rows = 4*
+
+The first option is the cheapest and needs a car, the second is the cheapest without one; the third and the fourth are dominated by the second.
+
 ## see also
 
-- [[pareto_optimal_eps]] - *the same with a bucket width per criterion, to thin a front*
+- [[pareto_optimal_eps]] - *the same with a bucket width per numeric criterion, to thin a front*
 - [[join_equal_values]]
 - [[min_index]]
 - [[impedance_matrix]] and the **pareto** section of [[Impedance options]]
