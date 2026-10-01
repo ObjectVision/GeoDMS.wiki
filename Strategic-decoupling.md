@@ -25,4 +25,4 @@ Decoupling is deliberate, and so is refreshing it. There is no automatic invalid
 - Decouple only stable intermediates: data that changes rarely (source data integration, base layers), not the parts under active development.
 - Make the refresh step explicit in the project workflow, for instance one write-container per data layer, updated whenever that layer's inputs change.
 
-Within a session no bookkeeping is needed at all: the engine's [[calculation management|Calculation management]] tracks dependencies, calculates lazily and never computes the same result twice.
+Within a session no bookkeeping is needed at all: the engine's [[calculation management|Calculation management]] tracks dependencies, calculates lazily and shares a calculation that occurs in several places. A result stays in memory for as long as it is needed, or longer when marked with [[KeepData|Property]]; see [[calculation cache]].
