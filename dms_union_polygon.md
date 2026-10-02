@@ -25,6 +25,8 @@ Every element is cleaned alone, and the cleaned rings are then noded together on
 1. The [[composition type|composition]] of the *polygon_data_item* needs to be polygon.
 2. A *partition_attribute*, when given, must have the same domain as *polygon_data_item*.
 
+**Since GeoDMS 20.22.0** a dissolve of nothing returns nothing. Before, on a [[values unit]] that declares no range (plain dpoint, for instance), dms_union_polygon stopped with *no lattice can be derived for this dissolve* when the *polygon_data_item* had no elements or only empty polygons, such as the dissolve of an empty intersection, and also when any polygon held one null point.
+
 ## since version
 
 20.20.0

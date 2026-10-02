@@ -66,6 +66,10 @@ The configuration is quite similar to the [[gdal.grid]] variant, only the Storag
 
 As [[GDAL]] does not support [[Sub Byte Element]] GeoTiff files, we advise to use the Tiff StorageManager to read boolean, uint2 and uint4 data. 
 
+The tiff StorageManager cannot place a rotated grid. **Since GeoDMS 20.22.0** it refuses a rotated georeference instead of dropping the rotation; read such a file with gdal.grid (see [[Projection]]).
+
+**Since GeoDMS 20.22.0** a tile or strip that the tiff StorageManager cannot read or write is an error. Before, a damaged tile was read as nodata without a message, and a failed write was passed over.
+
 ### TrueColor
 
 Both the gdal.grid and the tiff StorageManager can read TrueColor (Geo)Tiff files.

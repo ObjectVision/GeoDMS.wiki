@@ -17,6 +17,8 @@ The resulting [[values unit]] is the values unit of data item *a*, the resulting
 
 This Nonzero version of this function classifies the positive and negative values separately. The value 0 is treated as a special value, it is a compulsory class break. The numbers of classes for the positive and the negative values, within the total number of classes, are chosen in a manner that minimizes the sum of the square deviations from the class means.
 
+With 2 classes and data that contain negative values and the value 0, the class breaks are the minimum and 0: the negative values form the first class, and 0 shares the second class with the positive values *(since 20.21.0)*.
+
 ## description
 
 The Jenks Fisher classification method is a fast algorithm that results in breaks that minimize the sum of the square deviations from the class means, also known as natural breaks. The self-contained code with an example usage is:

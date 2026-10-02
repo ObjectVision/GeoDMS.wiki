@@ -22,6 +22,8 @@ The [[value type]] of the resulting [[data item]] is float32 or float64.
 1. The value type of the [[arguments|argument]] *a* and *b* must match.
 2. The domain of arguments *a*, *b* and *relation* must match.
 
+**Since GeoDMS 20.22.0** condition 2 is also checked for cov(*a*, *b*) without *relation*, as it already was with one: a configuration that pairs attributes of two different domain units now stops with an error. Before, *b* was read element by element along *a*, beyond its end when its domain was smaller, and the result was meaningless. The same holds for [[correlation]] and [[modus_weighted]].
+
 ## example
 
 ```

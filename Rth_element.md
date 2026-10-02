@@ -27,6 +27,8 @@
 2.  The domain of [[arguments|argument]] *a* and *relation* must match
 3.  The domain of argument *r* must be the same as the result domain or *r* must be a parameter.
 
+**Since GeoDMS 20.22.0** a null *r*, or one outside [0, 1], gives null, as an empty partition does; before, the result of such an *r* was undefined. The counts of defined values are no longer limited to 2^32 per call, so a median per region of a raster of more than 4.29 billion defined cells no longer writes beyond its buffer.
+
 ## since version
 
 5.61

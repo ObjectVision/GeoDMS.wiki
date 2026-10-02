@@ -23,6 +23,8 @@ The max_index function is not defined for string [[data items|data item]].
 
 The values unit of the resulting data item should be the domain unit of [[argument]] *a*.
 
+A value is taken only when it exceeds the smallest value of its value type, which for unsigned and boolean data is 0. So for an attribute, or a group of the *relation*, whose values are all 0, max_index results in [[null]]: of boolean data it gives the index of the first `true`, and null where there is none, which configurations use to tell that nothing was selected.
+
 ## since version
 
 7.184

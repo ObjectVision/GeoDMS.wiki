@@ -1,24 +1,23 @@
 *[[Relational functions]] invertAll*
 
-The invertAll function creates an inverted relation with linked list navigation for one-to-many relationships.
-
 ## syntax
 
-```
-invertAll(relation: A->B) -> container with:
-    - attribute<A> (B): first element of A that maps to each B
-    - attribute<A> Next (A): next element of A with same B value
-```
+- invertAll(*relation*)
 
 ## definition
 
-Creates a linked list structure that enables efficient iteration over all elements in domain A that map to each element in domain B.
+invertAll(*relation*) inverts the *[[relation]]* [[argument]] as [[invert]] does, and adds the [[subitem]] *Next*, with which all elements that map onto the same value can be visited.
 
-For a relation A→B, invertAll produces:
-1. **Result attribute** (B→A): For each B, the first A that maps to it
-2. **Next attribute** (A→A): For each A, the next A with the same B value (or undefined if last)
+For a *relation* with [[domain unit]] A and [[values unit]] B, the result is an [[attribute]] with domain unit B and values unit A:
 
-This is more memory-efficient than [[invert]] when many A elements map to the same B, as it avoids creating a separate domain for all (B,A) pairs.
+- the result holds for each element of B the **last** element of A that maps onto it, or null when no element of A does. This equals invert(*relation*).
+- *Next*, an attribute with domain unit A and values unit A, holds for each element of A the **previous** element of A with the same *relation* value, or null when no earlier element has that value.
+
+*Last* and *previous* refer to the order of the elements of A, which for a [[grid domain]] is row by row.
+
+To visit all elements of A that map onto an element of B, start with the result for that element and follow *Next* until it is null. This visits them in descending order, from the last to the first.
+
+An element of A for which *relation* is null is not visited: neither the result nor *Next* refers to it, and its own *Next* is null.
 
 ## value info
 
@@ -27,34 +26,15 @@ attribute refers to this row*: nothing in the *relation* argument maps onto that
 row that does have a value, the dialog lists the elements of *relation* that map onto it. *(since
 20.16.0)*
 
-## arguments
+## applies to
 
-| argument | description                           | type       |
-|----------|---------------------------------------|------------|
-| relation | The relation to invert                | A->B       |
-
-## result
-
-A container with two attributes:
-- Main result: B→A (first element)
-- Next subitem: A→A (linked list navigation)
-
-To iterate over all A elements for a given B:
-1. Start with the result value for B
-2. Follow Next links until undefined
+- attribute *relation* with [[value type]] of the group CanBeDomainUnit
 
 ## performance
 
-Time complexity: **O(n)** where n = cardinality of A
+Time complexity: **O(n + m)**, where n is the number of elements of A and m the number of elements of B: the result is set to null and then filled in a single pass over *relation*.
 
-Space complexity: **O(n)** for the Next array, plus O(m) for the result where m = cardinality of B
-
-More efficient than [[invert]] when the relation has high fan-out (many A per B), as invert would create a large intermediate domain.
-
-## conditions
-
-- The values unit of the relation must be a domain unit
-- Domain A must be ordinal and zero-based
+Space complexity: **O(n + m)**: *Next* has n values and the result m values. When one element of A per element of B suffices, [[invert]] gives the same result without *Next*.
 
 ## example
 
@@ -62,21 +42,24 @@ More efficient than [[invert]] when the relation has high fan-out (many A per B)
 unit<uint32> Person: nrofrows = 5;
 unit<uint32> Household: nrofrows = 3;
 
-attribute<Household> household_rel (Person) := union_data(Person, 0, 0, 1, 2, 1);
+attribute<Household> household_rel (Person): [0, 0, 1, 2, 1];
 // Person 0,1 -> Household 0; Person 2,4 -> Household 1; Person 3 -> Household 2
 
-container inv := invertAll(household_rel);
-// inv (Household) = {0, 2, 3}  -- first person per household
-// inv/Next (Person) = {1, null, 4, null, null}  -- next person in same household
+attribute<Person> inv (Household) := invertAll(household_rel)
+{
+   attribute<Person> Next (Person);
+}
+// inv (Household) = {1, 4, 3}  -- last person per household
+// inv/Next (Person) = {null, 0, null, null, 2}  -- previous person in the same household
 
-// Iteration: Household 0 -> Person 0 -> Person 1 -> (null)
-//            Household 1 -> Person 2 -> Person 4 -> (null)
+// Iteration: Household 0 -> Person 1 -> Person 0 -> (null)
+//            Household 1 -> Person 4 -> Person 2 -> (null)
 //            Household 2 -> Person 3 -> (null)
 ```
 
 ## see also
 
-- [[invert]] - simple inversion without linked list
+- [[invert]] - the same result, without *Next*
 - [[rlookup]] - reverse lookup
 - [[Relational functions]]
 

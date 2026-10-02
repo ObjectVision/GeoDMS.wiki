@@ -22,6 +22,8 @@ The min_index function is not defined for string [[data items|data item]].
 
 The [[values unit]] of the resulting data item should be the domain unit of [[argument]] *a*.
 
+A value is taken only when it is below the largest value of its value type, so for an attribute, or a group of the *relation*, whose values all equal that largest value, min_index results in [[null]].
+
 ## since version
 
 7.184

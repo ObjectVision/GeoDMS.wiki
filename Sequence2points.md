@@ -10,9 +10,20 @@ sequence2points(*arc_polygon_data_item*) results in a new **[[domain unit]] with
 
 The function generates three [[subitems|subitem]]:
 
-1.  Point: a [[data item]] with the points of all arcs/polygons of the *arc_polygon_data_item*
-2.  SequenceNr: a [[relation]] towards the domain unit of the *arc_polygon_data_item*
-3.  Ordinal: a uint32 data item with the order of each point in the *arc_polygon_data_item*
+1.  point: a [[data item]] with the points of all arcs/polygons of the *arc_polygon_data_item*
+2.  sequence_rel: a [[relation]] towards the domain unit of the *arc_polygon_data_item*. It is not generated when that domain unit is void, as for a [[parameter]].
+3.  ordinal: a uint32 data item with the order of each point in the *arc_polygon_data_item*
+
+They are the arguments that [[points2sequence]] takes to build the arcs/polygons again:
+`points2sequence(RoadPointSet/point, RoadPointSet/sequence_rel, RoadPointSet/ordinal)` for the example below.
+
+**Since GeoDMS 18.0.2** the relation is only available as `sequence_rel`. Before GeoDMS 8.9.0 it was
+called `SequenceNr`, and up to 18.0.1 that name still worked next to `sequence_rel`. A configuration
+that refers to `.../SequenceNr` now fails with *Unknown identifier*; replace it with `sequence_rel`.
+
+Names are case insensitive, so `Point`, `Sequence_rel` and `Ordinal` resolve as well, but the engine
+records these three in lower case, so another spelling is reported as a
+[[case mix-up|Tree-item-name]] in the [[event log|Eventlog]].
 
 ## applies to
 
@@ -36,8 +47,8 @@ unit<uint32> RoadPointSet := sequence2points(road/geometry);
 
 *domain Road, nr of rows = 3*
 
-| **point**            | **SequenceNr** | **Ordinal** |
-|----------------------|---------------:|------------:|
+| **point**            | **sequence_rel** | **ordinal** |
+|----------------------|-----------------:|------------:|
 | **xy(112631; 399246)** | **0**          | **0**       |
 | **xy(111866; 398599)** | **0**          | **1**       |
 | **xy(111866; 398599)** | **1**          | **0**       |

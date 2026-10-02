@@ -9,7 +9,7 @@ The spatial reference of grid data is derived from the [[projection]] informatio
 ## read/write
 Grid data in GeoDMS projects can be read from and/or written to the following formats:
 - [[GeoTiff]] format (advised format)
-- BMP (undocumented)
+- BMP (undocumented; **since GeoDMS 20.22.0** a grid reads back as it was written, where 20.20.0 failed every read and older versions shifted the rows by one)
 - [[ASCII Grid]]
 - [[Arc Info Binary Grid]]
 - [[NetCDF]]

@@ -12,6 +12,10 @@
 - unique_count(*a*) results in a [[parameter]] with the **number of different** non [[null]] values of [[attribute]] *a*. 
 - unique_count(*a*, *relation*) results in an attribute with the **number of different** non null values of attribute *a*, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the [[values unit]] of the [[relation]].
 
+## description
+
+Values outside the range of the values unit of *a* are counted like any other value, as for [[modus]] (*since 20.22.0* also with *relation* where the counts are kept in a table; before, that case left them out).
+
 ## applies to
 
 - attribute *a* with uint2, uint4, uint8, uint16, uint32 or bool [[value type]]
@@ -24,9 +28,7 @@
 
 ## performance
 
-- **Without relation**: O(n) where n = number of elements in the domain of *a*. Uses value tracking to count unique occurrences.
-- **With relation**: O(n) where n = number of elements in the domain of *a*. Tracks unique values per group.
-- Memory usage depends on the cardinality of the values unit.
+The implementation is shared with the [[modus]] function, see its performance section.
 
 ## example 1
 

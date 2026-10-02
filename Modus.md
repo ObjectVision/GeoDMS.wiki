@@ -14,6 +14,8 @@
 
 An attribute might contain multiple most occurring non null values. In these cases, the modus function results in the lowest most occurring non null value, independent from the sequence of the values in the attribute, see also example 2.
 
+Values of an integer [[value type]] that lie outside the range of the values unit of *a* are counted like any other value, and can be the result. Such values occur, for instance, where a [[switch|Switchcase]] gives a sentinel value beyond the last class in its last case: the result takes the values unit of the first case, whose range does not contain the sentinel. *Since 20.22.0* this also holds for modus(*a*, *relation*) where the counts are kept in a table (see performance); before, that case left such values out, and counted them otherwise.
+
 ## applies to
 
 - attribute *a* with uint2, uint4, uint8, uint16, uint32 or bool [[value type]]
@@ -26,9 +28,8 @@ An attribute might contain multiple most occurring non null values. In these cas
 
 ## performance
 
-- **Without relation**: O(n) where n = number of elements in the domain of *a*. Builds frequency count for each value.
-- **With relation**: O(n) where n = number of elements in the domain of *a*. Builds frequency count per group.
-- Memory usage depends on the cardinality of the values unit.
+- Values of an integer value type are counted in a table with a counter for each value in the range of the values unit of *a*, for each group with *relation*, when the table has no more counters than *a* has elements: O(n + v·p) time and O(v·p) memory, with n the number of elements of *a*, v the number of values in that range and p the number of groups (1 without *relation*). A values unit without a range of its own, such as uint8 or uint32 itself, has a counter for every non-null value of its value type. Values outside the range are counted apart, per distinct value. bool, uint2 and uint4 values are always counted in a table.
+- Other values, and integer values whose table would be larger, are counted per distinct value in sorted order: O(n·log(n)) time at most, with memory in proportion to the number of distinct values.
 
 ## example 1
 

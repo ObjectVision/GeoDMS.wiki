@@ -19,6 +19,8 @@
 
 The domain units of the arguments *string_dataitem* and *relation* must match.
 
+**Since GeoDMS 20.22.1** **asItemList_with_null** writes a [[null]] value as `null_str`, where it left it out like asItemList, which still does.
+
 ## performance
 
 - **Without relation**: O(n) where n = number of elements. Single pass concatenating strings.

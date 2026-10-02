@@ -50,6 +50,8 @@ The attribute status is stored in a subfolder place.fss/meta. If data is stored 
 
 The [[value types|value type]] of the attribute read from the fss files need to match with the value type of the writing configuration script. Use this script to determine these value types and the hierarchy of the fss storage.
 
+**Since GeoDMS 20.22.0** a sequence attribute (polygons, arcs, strings) whose `.dmsdata` file points outside the values it holds, as a truncated or damaged file does, is refused with an error that says the stream is corrupt. Before, it was read as it stood, and every use of it read beyond its values.
+
 #### Reading FSS with a subfolder using a for each loop
 ```
 unit<uint32> place

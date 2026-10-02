@@ -102,6 +102,12 @@ container Disc_alloc :=
   - solution: configure all MinClaims and MaxClaims attributes with value type uint32.
 - `Land Unit set had N elements, but total nr of elements in tiles is M. Use a land unit set with a completely covering tiling`
   - solution: the [[tiling|Tiled-Domain]] of the LandUnitDomain must cover the domain completely.
+- `the atomic region unit must have a range that starts at 0, as its ids are used as indices, but its range is [1, 4)`
+- `the region unit of partitioning PA must have a range that starts at 0, as its ids are used as indices, but its range is [1, 3)`
+  - cause: the AtomicRegions unit, or the values unit of one of its partitioning attributes, is a unit of imported ids such as `range(uint16, 1, N+1)`. **Since GeoDMS 20.22.1** this is an error in discrete_alloc, greedy_alloc and needy_alloc; before, the land units were counted per atomic region from the start of its range but looked up by their id, so each was allocated against the next atomic region, and the claims of region v+1 bound the land units of region v, without a message. Allocations on such units calculated with an older version have to be recalculated.
+  - solution: number the atomic regions and the regions from 0, for instance with a unit `range(uint16, 0, N)` and a relation to it, as [[overlay]] does.
+
+**Since GeoDMS 20.22.0**, in a scaled round of a large allocation, a maximum claim that is null (no limit) on a region whose land units were all sampled keeps its meaning; before, it wrapped to a maximum of 0 for that round, which forced the region empty there and started the next round from distorted shadow prices. The search for the cheapest reallocation path now checks its shadow price sums for overflow as the rest of the algorithm does, and stops with the shadow price overflow error that the other sums already gave, instead of continuing with a wrapped value.
 
 ## discussion
 

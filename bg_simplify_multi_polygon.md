@@ -19,6 +19,8 @@ A variant _bg_simplify_single_polygon_ with the same signature can be used to si
 - [[attribute]] *multi_polygon_data_item* with a point [[value type]] 
 - parameter simplifyfactor with a [[float64]] value type
 
+**Since GeoDMS 20.22.0** *simplifyfactor* must be a parameter with a defined value of 0 or more. An attribute with a value per element was accepted and the value of the first element applied to every element; it now stops with *the tolerance must be a parameter*. A negative or null value stops with *the tolerance must be a defined value of 0 or more*; before, a negative value gave an error of the geos library for the geos_ operators, and a null an undefined result for the bg_ operators.
+
 ## conditions
 
 1. The [[composition type|composition]] type of the *multi_polygon_data_item* item needs to be polygon.

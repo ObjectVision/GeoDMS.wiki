@@ -16,6 +16,7 @@ The result per partition is a string of the form `value1; value2; ...`, where:
 
 - each distinct value occurs once, however often it occurs in *a*,
 - values are listed in ascending order, with null **first**,
+- values outside the range of the values unit of *a* are listed like any other value, as for [[modus]],
 - null values in *a* are **included** and are shown as `<null>`.
 
 This function is identical to [[as_unique_list|asUniqueList]] except that null values in *a* are listed as well. Elements mapped to a null partition (null *relation* value) are still excluded from all groups.
