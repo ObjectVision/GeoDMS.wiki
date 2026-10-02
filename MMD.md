@@ -191,8 +191,8 @@ an attribute that repeats another one's source (`unit<uint32> adres := nummeraan
 
 **Since GeoDMS 20.20.0 each of them is written to a file of its own**, so the store never declares
 data it does not hold. An attribute whose calculation rule names anything outside the store is
-materialised. The one exception is a rule whose identifiers **all** name items inside the same
-store: that rule is recorded in the dictionary and the reader re-applies it, so the store holds no
+materialised. The one exception is a rule whose identifiers **all** name items that the same store
+holds: that rule is recorded in the dictionary and the reader re-applies it, so the store holds no
 bytes for it. See [a store-local rule is kept as a rule](#a-store-local-rule-is-kept-as-a-rule) below.
 
 Before this, such content was written once, under the name of whichever item claimed it first, while
@@ -290,6 +290,37 @@ container project: KeepData = "True"          // set anywhere above the holder .
   To get the rule-only behaviour back under such an ancestor, set `KeepData = "False"` on the store
   holder or on the attribute itself; that propagates down from there and switches the flag off for
   the subtree below it.
+
+**Since GeoDMS 20.22.1, "in the store" means held by the store**, as data or as a rule, and every
+identifier of the rule counts, wherever it stands in it. 20.20.0 asked of a name only whether it
+lay below the storage holder, and missed some names altogether, so three kinds of rule were kept as
+rules that a reader cannot re-apply. They are stored now:
+
+* a rule that names the **`org_rel`** of a holder calculated by [[select_with_org_rel]] or
+  [[select_with_attr_by_org_rel]], or any other sub-item of the holder's own calculated result. It
+  sits below the holder, but the dictionary does not declare it, and the reader's holder has no
+  calculation rule that could produce it;
+* a name to the right of the **arrow** `->`, which is looked up in the values unit of the left
+  operand: in `v := org_rel -> v` the `v` that is read is `Src/v`, outside the store. An arrow into
+  a values unit that the store holds, `rel -> x` with `x` an attribute of a unit in the same store,
+  is still kept as a rule;
+* a name inside **`scope(..)`**, which is how the copied columns of [[select_with_attr_by_org_rel]]
+  and [[select_with_attr_by_cond]] refer to their source:
+  `collect_by_org_rel(org_rel, scope(.., Src/v))` and
+  `collect_by_cond(., scope(.., Src/sel), scope(.., Src/v))`. A holder calculated by either
+  operator therefore stores every copied column again, as GeoDMS did before 20.20.0.
+
+20.20.0 wrote such a store without complaint and exited 0, and reading it failed:
+
+```
+[E] [[/Read/v]] Calculation Rule Parser Error: reference 'org_rel' not found (as left operand of the arrow operator)
+[E] [[/Read/v]] Unknown identifier 'org_rel'
+```
+
+**A store written by 20.20.0 with such a rule has no data for that attribute and must be
+rewritten.** A store written by an earlier version holds the data and reads as before. Where a
+rule named `org_rel` only to avoid that, naming the source unit instead (`Src/v[org_rel]`) is no
+longer needed, though it does no harm.
 
 This saves disk, not time: an attribute that something has interest in is still calculated during
 the write, its values are simply not stored. And it changes what an older GeoDMS can do with the
