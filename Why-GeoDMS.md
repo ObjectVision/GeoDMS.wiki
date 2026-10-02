@@ -15,8 +15,8 @@ GeoDMS was designed, from the late 1990s on, for precisely this class of models.
 In GeoDMS you declare what every result is: each map, table or indicator is a [[data item]] with an [[expression]] over source data and other data items, anchored to explicit [[domain|domain unit]] and [[values|values unit]] units. You never specify how or in which order things are computed; the engine derives that from the dependencies. This has far-reaching consequences:
 
 - There is no run order to maintain, document or get wrong. The dependency tree is the model.
-- [[Calculation management]] is lazy: only results that are actually requested are calculated, and only invalidated results are ever recalculated.
-- Within a session, calculated results are kept and reused; nothing is computed twice. Stable intermediates can be decoupled: written once to storages declared in the configuration and read back in later runs, by every variant and every colleague (see [[Strategic decoupling]]). Because the decoupling is part of the model text rather than save-calls scattered through scripts, it stays visible, reviewable and versioned.
+- [[Calculation management]] is lazy: only results that are actually requested are calculated, and a result is calculated again only when it has been invalidated or is no longer in memory.
+- Within a session, a calculation that several results have in common is shared by them (see [[calculation cache]]), and results stay in memory for as long as they are needed, or longer when marked with [[KeepData|Property]]. Stable intermediates can be decoupled: written once to storages declared in the configuration and read back in later runs, by every variant and every colleague (see [[Strategic decoupling]]). Because the decoupling is part of the model text rather than save-calls scattered through scripts, it stays visible, reviewable and versioned.
 - Data items are [[immutable|Constant state of data items]]: results are never modified in place, so there is no hidden state and the same configuration always yields the same outcome.
 
 ## Performance and scale

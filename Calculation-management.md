@@ -8,12 +8,12 @@ Calculations are demand driven. Only the items that are actually requested (view
 
 ## incremental updates
 
-Within a session, calculated results are kept and reused; nothing is computed twice. Results are invalidated only by changes in:
+Within a session, a calculation that occurs in several places is shared by all of them (see [[calculation cache]]), and a calculated result is reused for as long as it stays in memory: while something still needs it, or longer when it is marked with [[KeepData|Property]]. Results are invalidated only by changes in:
 
 1. the direct or indirect [[expressions|expression]] used to calculate them;
 2. the [[source data|StorageManager]] they are derived from.
 
-After such a change, only the invalidated part of the tree is recalculated; everything else is reused. See [[Update Mechanism|Update-Mechanism]] for a description of this incremental update mechanism. Results that should persist between sessions can be written to disk explicitly, see [[Strategic decoupling]].
+After such a change, only the invalidated part of the tree is recalculated; other results are reused as far as they are still in memory. See [[Update Mechanism|Update-Mechanism]] for a description of this incremental update mechanism. Results that should persist between sessions can be written to disk explicitly, see [[Strategic decoupling]].
 
 ## optimization of the calculation process
 
