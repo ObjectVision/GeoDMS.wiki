@@ -9,7 +9,7 @@ box_connectivity(*lower_bound(polygon_data_item)*, *upper_bound(polygon_data_ite
 
 A 'connection' is a pair of bounding boxes that overlap or touch. The polygons themselves are not looked at, so a connection is a candidate pair, not a proof that the two polygons meet: [[polygon_connectivity]] and the [[xxx_polygon_connectivity|bp_polygon_connectivity]] operators test the geometry, at a higher cost.
 
-**Since GeoDMS 20.22.1** boxes that touch only along an edge or at a corner are connected too, as the definition above says (#1291). Before, only boxes that had an interior in common were reported: polygons that tile, such as grid cells or parcels made from a raster, had no connection with any of their neighbours, and [[connected_parts]] over the result made each of them a part of its own. Such a configuration now gets more connections and fewer, larger parts; a 10 by 10 grid of squares gets 342 connections where it got none.
+**Since GeoDMS 20.22.1** boxes that meet only along an edge or at a corner are connected too, as the definition above says (#1291). For float coordinates a box is closed, so such boxes have that edge or corner in common. For integer coordinates a box is half-open, it runs up to but not including its upper bound, so such boxes are adjacent: the upper bound of one is the lower bound of the other. Before, only boxes that had an interior in common were reported: polygons that tile, such as grid cells or parcels made from a raster, had no connection with any of their neighbours, and [[connected_parts]] over the result made each of them a part of its own. Such a configuration now gets more connections and fewer, larger parts; a 10 by 10 grid of squares gets 342 connections where it got none.
 
 ## description
 
