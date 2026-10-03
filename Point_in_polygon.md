@@ -12,7 +12,11 @@ point_in_polygon(*point_data_item*, *polygon_data_item*) results for each point 
 
 The resulting [[values unit]] is the domain unit of the *polygon_data_item*.
 
-If a point is not located in any polygon, the function results in a [[null]] value (the yellow point in the image). If a point is located in multiple polygons, the function results in the 'first' relation found. As the function uses a tile specific spatial index, the concept of what is first is dependent on the tile division. With the same tile division, the function is deterministic, but if the tile division is changed this can influence the results of this point_in_polygon function. If you want to explicitly configure the ranking of the polygons in these cases, use the [[point_in_ranked_polygon]] function.
+If a point is not located in any polygon, the function results in a [[null]] value (the yellow point in the image). If a point is located in multiple polygons, the function results in one of them, and which one is [[not specified|Deterministic-and-unspecified-results]]: it is the first one that the function's spatial index finds, which follows from how that index is built and can differ between versions of GeoDMS. A configuration, and a test, must not depend on which one it is. If you want to choose among overlapping polygons, use the [[point_in_ranked_polygon]] function; with a constant rank, that takes the polygon with the lowest index.
+
+The first one found is kept because it is fast: a search that stops at the first polygon containing the point does not have to look at the rest. Choosing the lowest index instead made this function about 7 times slower on polygons that do not overlap.
+
+**Since GeoDMS 20.22.1** the spatial index splits its nodes at another size (#1289), and that changed which of several overlapping polygons is found first: a point in 14 identical polygons (numbered 1 to 14) got polygon 14 where it got polygon 3. A configuration with overlapping polygons can therefore get other results for the points in the overlap after upgrading; a point in one polygon only gets the same result as before.
 
 ## description
 

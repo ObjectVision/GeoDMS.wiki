@@ -13,11 +13,13 @@ point_in_ranked_polygon(*point_data_item*, *polygon_data_item*, *rank_data_item*
 
 The resulting [[values unit]] is the [[domain unit]] of the *polygon_data_item*.
 
-If a point is not located in any polygon, the function results in a [[null]] value. If a point is located in multiple polygons (the red point in the image), the function results in the polygon with the lowest *rank_data_item* value.
+If a point is not located in any polygon, the function results in a [[null]] value. If a point is located in multiple polygons (the red point in the image), the function results in the polygon with the highest *rank_data_item* value, and of polygons with equal rank in the one with the lowest index. A polygon whose rank is [[null]] is not considered: a point that lies only in such polygons results in null.
+
+**Since GeoDMS 20.22.1** equal ranks go to the lowest index, and a null rank is skipped for every rank type (#1289). Before, of polygons with equal rank the function took the one its spatial index found first, which followed from how that index was built, and a null integer rank could make the result null for a point that also lay in polygons with a rank. Earlier versions of this page said that the lowest rank wins; the function has always taken the highest.
 
 ## description
 
-The *rank_data_item* argument is used to make an explicit choice for a polygon, if a point is located in multiple polygons. Therefore the rank values need to distinguish the different polygons. If a constant is used as rank value, the point_in_ranked_polygon results in the same values as the [[point_in_polygon]] function.
+The *rank_data_item* argument is used to make an explicit choice for a polygon, if a point is located in multiple polygons. Therefore the rank values need to distinguish the different polygons. If a constant is used as rank value, point_in_ranked_polygon results in the polygon with the lowest index of those that contain the point. For a point in one polygon only, that is the same value as the [[point_in_polygon]] function gives; for a point in several, point_in_polygon gives one of them, unspecified which.
 
 ## applies to
 

@@ -32,8 +32,9 @@ The figure illustrates this second variant. The dark green houses represent the 
 
 The second variant is often used to build a [network](https://mathinsight.org/network_introduction) typology. In this variant, typically an arc connection is made with the *point_dataitem* as first point and the cut point on the *arc_polygon_dataitem* as last point.
 
-If the distance in the precision of the [[value type]] to the nearest point/arc/polygon is similar for multiple features, points are connected to the
-point/arc/polygon with the lowest [[index number|index numbers]].
+If, in the precision of the [[value type]], several points/arcs/polygons are equally near, which of them is connected is [[not specified|Deterministic-and-unspecified-results]]: a configuration, and a test, must not depend on it, as it can differ between versions of GeoDMS. Where the choice matters, make the candidates differ, for instance by selecting them first. The same holds for [[connect_info]], [[dist_info]], [[connect_neighbour]] and [[capacitated_connect]]. (This page used to say that the lowest [[index number|index numbers]] were taken; the choice actually followed the order in which the spatial index of the operator found the candidates, and that order changed in GeoDMS 20.22.1 (#1289).)
+
+**Since GeoDMS 20.22.1** the search for the nearest arc no longer misses a nearer arc after it has found a farther one when the coordinates are integers (ipoint, spoint) (#1289). It narrowed its search box to the distance found, rounded down, so that connect connected to the farther arc and [[connect_info]] and [[dist_info]] reported it and its distance: an arc at 3.54 where one at 3 was nearer. Such a configuration gets other connections and distances after upgrading.
 
 In both variants, the first argument should contain unique [[geometries|geometry]]. Use the [[unique]] function to make a domain unit with unique geometries.
 

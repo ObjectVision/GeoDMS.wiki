@@ -21,6 +21,8 @@ The result contains the following attributes:
 -   InSegm: true if the CutPoint is not an (intermediate or final) point of the sequence of points;
 -   SegmID: the id of the segment in the arc to which the point is connected.
 
+Of several equally near arcs, or in the reversed order below of equally near points, which one is taken is [[not specified|Deterministic-and-unspecified-results]], as for [[connect]]: the dist is the same for each, but ArcID (or point_rel), CutPoint, InArc, InSegm and SegmID depend on the choice, and a configuration or a test must not depend on it.
+
 ## reversed arguments: the nearest point for each arc
 
 **Since GeoDMS 20.19.2** the two geometry arguments may be given in the other order:

@@ -13,7 +13,9 @@ A 'connection' is a pair of bounding boxes that overlap or touch. The polygons t
 
 The function results in an F1 and F2 [[attribute]] with [[relations|relation]] to the [[domain unit]] of the *polygon_data_item* attribute.
 
-The relations indicate which connections exist, each connection only occurs once (a connection between polygon 0 and 1 only occurs as F1: 0 and F2: 1 and not vice versa).
+The relations indicate which connections exist, each connection only occurs once (a connection between polygon 0 and 1 only occurs as F1: 0 and F2: 1 and not vice versa). The connections are ordered on F1 and, within one F1, on F2.
+
+**Since GeoDMS 20.22.1** that order holds within one F1 as well (#1289). Before, the F2 values of one F1 came in the order in which the spatial index found the boxes, which followed from how that index was built; the set of connections was the same.
 
 This could be very useful to speed up partitioned unions, where the result of this operator can serve as the approximate partition.
 
