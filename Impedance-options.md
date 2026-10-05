@@ -98,11 +98,11 @@ The optional **pareto**, **pareto(OrgZone_max_imp2)**, **pareto(imp2_epsilon)** 
 <details><summary>options:</summary>
 
 - the optional **OrgZone_max_imp2** indicates the presence of an additional argument: OrgZone → Impedance2, which can also be a single value ([[void]]), bounding the second criterion per origin zone: routes whose alternative impedance reaches this bound are discarded. Analogous to **cut(OrgZone_max_imp)**, which bounds the first criterion.
-- the optional **imp2_epsilon** (since GeoDMS 20.21.0) indicates a further argument, after OrgZone_max_imp2 when both are given: OrgZone → Impedance2, which can also be a single value ([[void]]), the bucket width of the second criterion for epsilon-dominance. A partial route is then only kept when its alternative impedance lies in a strictly lower bucket of that width, `floor(alt_imp / imp2_epsilon)`, than the cheapest route already kept at the node; the same test applies per destination zone to the result rows.
-  - a node keeps at most one route per bucket, the first one found and therefore the fastest one, so its front holds at most OrgZone_max_imp2 / imp2_epsilon routes, whatever the resolution of the link costs.
-  - the result approximates the exact front: every exactly Pareto-optimal route has a kept route at its node that is no slower and less than imp2_epsilon more expensive, but along a route these deviations can add up. The first row per (OrgZone, DstZone) still carries the minimum impedance, as without imp2_epsilon.
-  - the argument has the value type of the alternative impedance and its values unit or none, for instance `0.10[Euro]` or `0.10f` for float32 costs in Euro; a float64 value on a float32 search is refused with a values mismatch. It must be nonnegative, and 0 is the exact search.
-  - use it when quantising the alternative link impedance is not enough to keep the fronts small. The table function [[pareto_optimal_eps]] applies the same idea afterwards to any table, with a bucket width per criterion.
+- the optional **imp2_epsilon** (since GeoDMS 20.21.0, relative since 20.22.1) indicates a further argument, after OrgZone_max_imp2 when both are given: OrgZone → fraction, which can also be a single value ([[void]]), the relative tolerance of the second criterion for epsilon-dominance. Routes are found in the order of the first criterion, the fastest first; a slower partial route is then only kept when its alternative impedance lies more than that fraction below that of the cheapest route already kept at the node, `alt_imp < (1 - imp2_epsilon) * kept`; the same test applies per destination zone to the result rows. With 0.01 a slower route must be more than 1% cheaper to stay.
+  - there are no buckets: whether a route stays depends only on how much cheaper it is than the routes kept before it, not on where a bucket edge falls. A node keeps at most about log(max / min) / -log(1 - imp2_epsilon) routes, whatever the resolution of the link costs.
+  - the result approximates the exact front: every exactly Pareto-optimal route has a kept route at its node that is no slower and at most a factor 1 / (1 - imp2_epsilon) more expensive, but along a route these factors can compound. The first row per (OrgZone, DstZone) still carries the minimum impedance, as without imp2_epsilon.
+  - the argument is a dimensionless fraction from 0 to 1, of the float type that a division of the impedance gives: `0.01f` for a float32 search, `0.01` for a float64 one or for integer impedances. 0 is the exact search, and 1 keeps only the fastest route per node and zone. An argument with a [[metric]], or above 1, is refused: the interim builds 20.21.0 to 20.22.0, and builds of 20.22.1 from before 5 October 2026, took it as a bucket width in the unit of the second criterion, `floor(alt_imp / imp2_epsilon)`, such as `0.10[Euro]`, and a configuration written for those builds now stops with a message instead of having its width read as a fraction.
+  - use it when quantising the alternative link impedance is not enough to keep the fronts small. The table function [[pareto_optimal_eps]] applies the same rule afterwards to any table, with a relative tolerance per criterion.
 - this section requires the **od** result form (**impedance_matrix** or **impedance_matrix_od64**; not **impedance_table**), the **alternative(link_imp)** argument as the second criterion, and **cut(OrgZone_max_imp)**: a bound on the first criterion is what keeps the set of Pareto-optimal routes bounded.
 - the produced od-pair entity holds the Pareto-optimal routes per OrgZone, ordered per OrgZone by increasing **impedance** and, within one DstZone, decreasing **alt_imp**. The FIRST row per (OrgZone, DstZone) carries the same impedance as a run without the **pareto** section: the minimum-impedance route is always part of the front.
 - the od-pair products keep their meaning, now per route: **impedance** and **alt_imp** are the two criteria of the row's route, and **OrgZone_rel**, **DstZone_rel**, **StartPoint_rel** and **EndPoint_rel** are attributes of that route -- which zones it connects and which startPoint and endPoint it used. **LinkSet** is not (yet) supported in this mode, and neither are the **interaction** section, **limit(OrgZone_max_mass,DstZone_mass)**, **alternative(link_attr)** and **precalculated_NrDstZones**. The **euclid(maxSqrDist)** filter, **bidirectional** variants and startPoint/endPoint impedances (which apply to the first criterion) combine normally.
@@ -110,7 +110,7 @@ The optional **pareto**, **pareto(OrgZone_max_imp2)**, **pareto(imp2_epsilon)** 
 - after the search: when the rows of several searches or of other modes are put together per (OrgZone, DstZone) combination, [[pareto_optimal]] reduces such a union to its front again, with the same dominance rule as the search, and [[pareto_optimal_eps]] to a thinned front (since 20.21.0).
 - performance: without **imp2_epsilon** the number of Pareto-optimal routes per node is bounded by the number of DISTINCT alternative-impedance totals below the **OrgZone_max_imp2** bound. Supply the alternative impedance in coarse units (for instance integer cents or tenths of euros rather than fractional euros) to keep the fronts, and thereby computation time and result size, small; the cut on the first criterion and **OrgZone_max_imp2** are the other two controls, and the calculation remains exact for the impedances as given. When lumpy link costs still produce long fronts of routes that differ only a few cents and seconds, **imp2_epsilon** bounds the front directly at the price of the approximation described above.
 
-Example: the cheapest-within-the-time-budget question for car trips, with the cost per link as the second criterion and a front resolution of 10 cent.
+Example: the cheapest-within-the-time-budget question for car trips, with the cost per link as the second criterion and a front resolution of 1%.
 
 ```
 unit<uint64> od := impedance_matrix_od64(
@@ -123,7 +123,7 @@ unit<uint64> od := impedance_matrix_od64(
     , EndPoint/Node_rel, EndPoint/DstZone_rel
     , 90[min_f]                                  // cut(OrgZone_max_imp): the time budget
     , Link/cost                                  // alternative(link_imp): Link → Euro, the second criterion
-    , 0.10[Euro]                                 // pareto(imp2_epsilon): the bucket width of the cost
+    , 0.01f                                      // pareto(imp2_epsilon): a slower route must be more than 1% cheaper
 )
 {
    attribute<min_f>   impedance;   // travel time of the row's route
@@ -133,7 +133,7 @@ unit<uint64> od := impedance_matrix_od64(
 }
 ```
 
-Per (OrgZone, DstZone) the first row is the fastest route and each next row is slower and at least one 10 cent bucket cheaper.
+Per (OrgZone, DstZone) the first row is the fastest route and each next row is slower and more than 1% cheaper than the row before it.
 
 </details>
 

@@ -18,7 +18,7 @@ Selection functions can be found on the separate page: [[Selection functions]].
 - join_equal_values_uint64 - *is the [[join_equal_values]] variant with a uint64 result domain*
 - [[join_equal_values_uint8_16_32_64]] - *find all combinations of A and B where A.x_rel is equal to B.x_rel, resulting in a domain unit with the explicit value type*
 - [[pareto_optimal]] - *the elements that are Pareto-optimal within their partition on one or more minimised criteria: the front per group by a sort and a sweep, instead of a self-join of the partition with itself*
-- [[pareto_optimal_eps]] - *as [[pareto_optimal]], with a bucket width per criterion (epsilon-dominance): at most one element per box, to thin a front*
+- [[pareto_optimal_eps]] - *as [[pareto_optimal]], with a relative tolerance per criterion (epsilon-dominance), to thin a front*
 - [[join_near_values]] - *creates a new unit with points nearby other points*
 - join_near_values_uint8, join_near_values_uint16, join_near_values_uint32, join_near_values_uint64 - *[[join_near_values]] variants with a typed result domain*
 <!-- -->

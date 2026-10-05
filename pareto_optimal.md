@@ -21,7 +21,7 @@ The function replaces the self-join idiom for a Pareto selection: a [[join_equal
 
 With one criterion the result marks the minimum per partition, the first occurrence on ties.
 
-When an exact front is larger than needed, because every small step in one criterion paid for with a small step in another is a front member of its own, [[pareto_optimal_eps]] thins it: it compares each criterion in buckets of a width the modeller chooses.
+When an exact front is larger than needed, because every small step in one criterion paid for with a small step in another is a front member of its own, [[pareto_optimal_eps]] thins it: a later element stays only when it is more than a fraction the modeller chooses better on some criterion than every element kept before it.
 
 The subset itself follows with [[select_with_attr_by_cond]] or [[collect_by_cond]] on the result, or the result is kept as a condition on the original domain.
 
@@ -89,7 +89,7 @@ The first option is the cheapest and needs a car, the second is the cheapest wit
 
 ## see also
 
-- [[pareto_optimal_eps]] - *the same with a bucket width per numeric criterion, to thin a front*
+- [[pareto_optimal_eps]] - *the same with a relative tolerance per numeric criterion, to thin a front*
 - [[join_equal_values]]
 - [[min_index]]
 - [[impedance_matrix]] and the **pareto** section of [[Impedance options]]
