@@ -117,6 +117,8 @@ The property DialogType = "BrushColor" is configured for the palette subitem of 
 
 Other palettes (not directly read from the Tiff file) can also be used, e.g. defined explicitly in the GeoDMS configuration.
 
+**Since GeoDMS 20.22.1** [[gdal.grid]] reads the PaletteData of a raster without a colour table as 0 for every entry, where it crashed, and reads a colour table with more entries than the domain of PaletteData up to that domain, where it wrote past it; entries the table lacks are 0, as with the tiff StorageManager.
+
 ### SqlString
 
 The SqlString [[property]] is in use for (Geo)Tiff files for 2 purposes:
@@ -139,6 +141,8 @@ unit<uint32> grid_uint8_nth_band
    attribute<uint8> Magenta : SqlString="BANDS=4";
 }
 ```
+
+**Since GeoDMS 20.22.1** a band number may be followed by other characters, as in `BANDS=(1)`, which failed with an exception that did not say what it had read, and a band that the file does not have is an error that names the band and the number of bands in the file, where it failed an internal check.
 
 ## Write
 

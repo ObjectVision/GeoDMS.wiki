@@ -101,6 +101,8 @@ The XML entities `&amp;` `&lt;` `&gt;` `&apos;` `&quot;` are decoded in element 
 
 **Since GeoDMS 20.22.0** an attribute value with an entity loads as described. In 20.20.0 an entity in an attribute value was not recognised and loading the configuration hung, also for the `&amp;` and `&quot;` that the XML writer itself produces. An unknown entity in an attribute value, such as `&foo;`, is kept as it stands.
 
+**Since GeoDMS 20.22.1** element text decodes a numeric character reference, decimal `&#65;` or hexadecimal `&#x42;`, to the UTF-8 bytes of its character, and keeps an unknown entity such as `&foo;` as it stands, as an attribute value does. Before, either one became a NUL character at which the text ended: `< Descr > x&#65;y < / Descr >` gave `x`.
+
 **Since GeoDMS 20.20.0** the character that follows an entity is kept. Before that release `< Descr > a &amp; b < / Descr >` gave `a &b`: the character right after the `;` was swallowed, so a text lost one character per entity it contained, and two entities in a row turned the second one into literal text (`x &amp;&amp; y` gave `x &amp; y`). A configuration that compensated for this, by doubling the character after an entity, now has one character too many.
 
 ## writing a configuration as XML

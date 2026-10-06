@@ -103,6 +103,8 @@ The feature attribute with the coordinates is configured as subitem of the domai
 
 A shapefile the GeoDMS itself wrote **before 20.19.2** can be exactly such a file, because both writers stored the rings of a polygon as the value held them — see _polygon rings are closed on write_ under Write below. Reading such an older file back needs `StorageType = "shp"`, or rewriting it with 20.19.2 or later.
 
+**Since GeoDMS 20.22.1** a point shapefile with a null-shape record (shape type 0, a feature without geometry, as shapelib and GDAL write it) is read, that record as a [[null]] point. Before, such a file could not be read at all: the record was rejected for being shorter than a point. A record that is neither a point nor a null shape is reported as a corrupt file, with its record number.
+
 The difference between the configuration of points, arcs and polygons is the configured [[composition type|composition]].
 </details>
 
@@ -250,6 +252,8 @@ container export
 The dbf file is configured as StorageName of the domain unit. The attributes (with supported .[[dbf]] [[value types|value type]]) are written to the .dbf file with this filename.
 
 The feature attribute is written to the explicitly configured .shp file. An index file is also written together with it, with the same name but with the .shx extension.
+
+**Since GeoDMS 20.22.1** a write that fails, on a full disk or a share that went away, is an error; it left a truncated .shp, .shx or .prj that was reported as written. A shapefile holds at most 4 GB, since its header counts the length in 16-bit words in 32 bits; a feature attribute that needs more is refused before anything is written, where it was written with a wrapped length. Write such data in parts.
 
 **Since GeoDMS 20.22.0** a feature attribute with [[composition]] multipoint is written as shape type MultiPoint (8), which this storage manager and [[gdal.vect]] read back as such. Before, it was written as a point shapefile without a single record while the write reported success, so the geometry was lost without a warning. A composition that a shapefile cannot hold is now refused instead of being written as points.
 

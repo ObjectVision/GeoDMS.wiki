@@ -53,6 +53,8 @@ unit<uint32> table: StorageName = "%projDir%/data/DBF.dbf"
 
 **Since GeoDMS 20.22.0** the dbf StorageManager reads a column a block of records at a time, where it used to seek to every single field. Reading a table of 200000 records with 10 numeric columns went from about 7 seconds to under half a second on one machine; the larger the table, the more this saves.
 
+**Since GeoDMS 20.22.1** the dbf StorageManager reads and writes a .dbf above 2 GB at the right records. Before, a record beyond 2 GB was not reached, and the read went on from wherever the file was.
+
 ## Write
 The GeoDMS supports two ways of writing dbf files:
 - gdalwrite.vect: we advise to use the gdalwrite.vect StorageManager to write dbf files, see the next subparagraph.
@@ -94,3 +96,5 @@ unit <uint32> pc6_export := src/pc6
    attribute<bool>    BoolAtt    := const(true, .);
 }
 ```
+
+**Since GeoDMS 20.22.1** a write that fails, on a full disk or a share that went away, is an error, where it left a truncated .dbf that was reported as written. The header of a .dbf stores its own size and the record size in 16 bits, so a .dbf holds at most 2046 columns and records of at most 65535 bytes, the sum of the column widths; more is refused before anything is written, where it was written with a header that no reader takes. The written copy replaces the existing file in one step, also for a path with characters outside the Windows code page in the Python module; when it cannot, the existing file stays as it was, where it used to be removed first.
