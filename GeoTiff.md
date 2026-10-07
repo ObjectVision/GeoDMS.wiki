@@ -66,9 +66,9 @@ The configuration is quite similar to the [[gdal.grid]] variant, only the Storag
 
 As [[GDAL]] does not support [[Sub Byte Element]] GeoTiff files, we advise to use the Tiff StorageManager to read boolean, uint2 and uint4 data. 
 
-The tiff StorageManager cannot place a rotated grid. **Since GeoDMS 20.22.0** it refuses a rotated georeference instead of dropping the rotation; read such a file with gdal.grid (see [[Projection]]).
+The tiff StorageManager cannot place a rotated grid. **Since GeoDMS 20.23.1** it refuses a rotated georeference instead of dropping the rotation; read such a file with gdal.grid (see [[Projection]]).
 
-**Since GeoDMS 20.22.0** a tile or strip that the tiff StorageManager cannot read or write is an error. Before, a damaged tile was read as nodata without a message, and a failed write was passed over.
+**Since GeoDMS 20.23.1** a tile or strip that the tiff StorageManager cannot read or write is an error. Before, a damaged tile was read as nodata without a message, and a failed write was passed over.
 
 ### TrueColor
 
@@ -117,7 +117,7 @@ The property DialogType = "BrushColor" is configured for the palette subitem of 
 
 Other palettes (not directly read from the Tiff file) can also be used, e.g. defined explicitly in the GeoDMS configuration.
 
-**Since GeoDMS 20.22.1** [[gdal.grid]] reads the PaletteData of a raster without a colour table as 0 for every entry, where it crashed, and reads a colour table with more entries than the domain of PaletteData up to that domain, where it wrote past it; entries the table lacks are 0, as with the tiff StorageManager.
+**Since GeoDMS 20.23.1** [[gdal.grid]] reads the PaletteData of a raster without a colour table as 0 for every entry, where it crashed, and reads a colour table with more entries than the domain of PaletteData up to that domain, where it wrote past it; entries the table lacks are 0, as with the tiff StorageManager.
 
 ### SqlString
 
@@ -142,7 +142,7 @@ unit<uint32> grid_uint8_nth_band
 }
 ```
 
-**Since GeoDMS 20.22.1** a band number may be followed by other characters, as in `BANDS=(1)`, which failed with an exception that did not say what it had read, and a band that the file does not have is an error that names the band and the number of bands in the file, where it failed an internal check.
+**Since GeoDMS 20.23.1** a band number may be followed by other characters, as in `BANDS=(1)`, which failed with an exception that did not say what it had read, and a band that the file does not have is an error that names the band and the number of bands in the file, where it failed an internal check.
 
 ## Write
 

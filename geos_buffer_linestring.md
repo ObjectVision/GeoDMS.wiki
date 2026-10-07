@@ -12,7 +12,7 @@ The *buffer_distance* is a [Float64](Float64) value that specifies the width of 
 
 The *nrPointsInCircle* is a [UInt8](UInt8) value that specifies the number of points used to approximate rounded end-caps and corner joins. A higher value results in a smoother buffer but increases computation time. The minimum value is 3.
 
-**Since GeoDMS 20.22.0** an arc without points, as a null shape record or a selection easily gives, results in an empty polygon. Before, such an arc crashed the application with an access violation.
+**Since GeoDMS 20.23.1** an arc without points, as a null shape record or a selection easily gives, results in an empty polygon. Before, such an arc crashed the application with an access violation.
 
 The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 

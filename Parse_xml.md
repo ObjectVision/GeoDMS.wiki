@@ -17,7 +17,7 @@ parse_xml(*string_dataitem*, *xml_scheme*) **parses** the contents of the [[argu
 
 The template used as second argument of the parse_xml function may not contain any [[expression]]. If calculations are needed, configure them outside the scope of the template.
 
-**Since GeoDMS 20.22.0** an entity in which an XML attribute does not occur gets [[null]] for that attribute. Before, it got null only when a later entity of the same element had the attribute, and 0 (for a string attribute an empty string) after the last occurrence, or throughout when the attribute never occurred.
+**Since GeoDMS 20.23.1** an entity in which an XML attribute does not occur gets [[null]] for that attribute. Before, it got null only when a later entity of the same element had the attribute, and 0 (for a string attribute an empty string) after the last occurrence, or throughout when the attribute never occurred.
 
 ## example
 

@@ -14,7 +14,7 @@ endPoint: a set of combinations of destinations and nodes (thus allowing multipl
 
 Depending on the given arguments, it may well be that these entities are not distinctive, for example, OrgZone may be equal to DstZone.
 
-**Since GeoDMS 20.22.0** Node, OrgZone and DstZone must have a range that starts at 0, as their values are used as indices; the impedance functions stop with *the node unit must have a range that starts at 0* (or origin zone unit, destination zone unit). Before, on a unit of imported ids such as range(uint32, 1, N+1), a node or zone id of N passed the range check and was used one past the end of the arrays.
+**Since GeoDMS 20.23.1** Node, OrgZone and DstZone must have a range that starts at 0, as their values are used as indices; the impedance functions stop with *the node unit must have a range that starts at 0* (or origin zone unit, destination zone unit). Before, on a unit of imported ids such as range(uint32, 1, N+1), a node or zone id of N passed the range check and was used one past the end of the arrays.
 
 Relevant [[values units|values unit]] are:
 

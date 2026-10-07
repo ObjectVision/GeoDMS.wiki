@@ -20,9 +20,9 @@ Variants with explicit result type:
 
 Performs a spatial join between two point sets based on proximity. Returns all pairs (a, b) where the Euclidean distance between point a and point b is less than or equal to maxDist.
 
-**Since GeoDMS 20.22.0** that includes a pair at exactly maxDist along an axis, which was missed when the point of the second argument lay at the larger coordinate (A=(0,0), B=(10,0) with maxDist 10 gave no pair, swapped it did), and for integer points a pair within a fractional maxDist diagonally: maxDist 1.5 between (5,5) and (6,6) gave no pair. Such pairs are added to the result on upgrade.
+**Since GeoDMS 20.23.1** that includes a pair at exactly maxDist along an axis, which was missed when the point of the second argument lay at the larger coordinate (A=(0,0), B=(10,0) with maxDist 10 gave no pair, swapped it did), and for integer points a pair within a fractional maxDist diagonally: maxDist 1.5 between (5,5) and (6,6) gave no pair. Such pairs are added to the result on upgrade.
 
-**Since GeoDMS 20.22.1** the distance between two points with unsigned coordinates (wpoint, upoint) is taken from their signed difference. It was taken in the coordinate type, where 9 - 10 is 65535, so A=(10,10) and B=(9,10) with maxDist 2 gave no pair, while the other argument order did.
+**Since GeoDMS 20.23.1** the distance between two points with unsigned coordinates (wpoint, upoint) is taken from their signed difference. It was taken in the coordinate type, where 9 - 10 is 65535, so A=(10,10) and B=(9,10) with maxDist 2 gave no pair, while the other argument order did.
 
 The result is a new unit (domain) with:
 - **first_rel**: relation to domain A (the first point in each pair)

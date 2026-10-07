@@ -39,7 +39,7 @@ Two families of operators find the pairs of polygons that meet, one pair per row
 | [[polygon_connectivity]] | within one set, integer coordinates | the polygons overlap or touch | F1, F2 |
 | [[box_connectivity]] | within one set | the bounding boxes overlap or touch | F1, F2 |
 
-**Since GeoDMS 20.22.0** first_rel and second_rel of the `xxx_overlay_polygon` and `xxx_polygon_connectivity` operators are values of the [[domain unit]] of their argument. Before, an argument on a domain unit of another value type than uint32, such as a `unit<uint8>` of provinces, stopped these operators with the internal error *Check Failed Error: dynamic_cast<DerivedPtr>(basePtr) == basePtr*, and on a uint32 domain unit that does not start at 0 the relation held the row number instead of the value.
+**Since GeoDMS 20.23.1** first_rel and second_rel of the `xxx_overlay_polygon` and `xxx_polygon_connectivity` operators are values of the [[domain unit]] of their argument. Before, an argument on a domain unit of another value type than uint32, such as a `unit<uint8>` of provinces, stopped these operators with the internal error *Check Failed Error: dynamic_cast<DerivedPtr>(basePtr) == basePtr*, and on a uint32 domain unit that does not start at 0 the relation held the row number instead of the value.
 
 #### Ring order (winding) operators:
 
@@ -114,7 +114,7 @@ To be potentially developed operators:
 - [[bg_union_polygon]] - *DO NOT USE: current implementation does not produce reliable results*
 - [[bg_xor]] - *element-wise symmetric difference of two polygon arrays*
 
-**Since GeoDMS 20.22.0** a polygon whose outer ring comes out of a `bg_` operation, or out of the repair of an invalid argument, in reverse order is kept, with that ring put in the right order. Before, such a polygon was removed right after its ring had been reversed, with only warnings about its rings in the log, so the result of the `bg_` set operations and unions and of the `bg_` variants of [[minkowski_sum]] and [[minkowski_difference]] could lack a polygon. Whether that happened depends on the input.
+**Since GeoDMS 20.23.1** a polygon whose outer ring comes out of a `bg_` operation, or out of the repair of an invalid argument, in reverse order is kept, with that ring put in the right order. Before, such a polygon was removed right after its ring had been reversed, with only warnings about its rings in the log, so the result of the `bg_` set operations and unions and of the `bg_` variants of [[minkowski_sum]] and [[minkowski_difference]] could lack a polygon. Whether that happened depends on the input.
 
 _For examples, see [[here|Polygon processing example]]._
 

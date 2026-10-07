@@ -30,7 +30,7 @@ For a uniform distribution over k distinct values, `average_entropy(a)` equals `
 
 The result is 0 when all observations have the same value (no uncertainty), or when N = 0 (empty partition).
 
-Values of an integer [[value type]] outside the range of the values unit of *a* are counted like any other value, as for [[modus]] (*since 20.22.0* also with *relation* where the counts are kept in a table; before, that case left them out).
+Values of an integer [[value type]] outside the range of the values unit of *a* are counted like any other value, as for [[modus]] (*since 20.23.1* also with *relation* where the counts are kept in a table; before, that case left them out).
 
 ## applies to
 

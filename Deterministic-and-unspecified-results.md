@@ -15,7 +15,7 @@ A result is **specified** when the page of the operator says exactly which value
 
 A result is **unspecified** where the page names the values it may take but not which one of them it is. For instance, for a point in several overlapping polygons, [[point_in_polygon]] gives one of those polygons. An unspecified result is still deterministic. But which of the allowed values it is:
 
-- can differ between versions of GeoDMS. In 20.22.1 it did, for a point in several identical polygons, when the spatial index that point_in_polygon uses started to split its nodes at another size (#1289);
+- can differ between versions of GeoDMS. In 20.23.1 it did, for a point in several identical polygons, when the spatial index that point_in_polygon uses started to split its nodes at another size (#1289);
 - can differ within one version when other parts of the input change (see above).
 
 So a configuration, a test, or a comparison between the results of two versions must accept each of the allowed values. Where the choice matters, make it explicit: use [[point_in_ranked_polygon]] instead of [[point_in_polygon]], make the candidates differ, select them before the operator, or use the filter of [[connect_eq]] or [[connect_ne]].

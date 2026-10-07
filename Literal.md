@@ -16,7 +16,7 @@ An integer literal must fit the uint32 range. Up to 4294967295 is accepted, but 
 
 A suffix is written directly after the digits, without a space, and gives the literal another value type. It is shorthand for the conversion function of that type: `1000f` is `float32(1000)`, and because it is a conversion, `2.7u` is `uint32(2.7)`, which is 2.
 
-**Since GeoDMS 20.21.0 the suffixes in the table below are case sensitive** and are written in lower case: `4.5f` is a float32, `4.5F` is not. Up to 20.20.0 they were case insensitive, and the letters `d`, `f`, `u`, `i`, `w`, `s`, `b` and `c` were registered as names in the same case-folded namespace as every item name, so a configuration that named a unit `W`, a container `C` or a function type parameter `D` reported a case mix-up against the suffix letter on every run. A suffix is now recognised as text and is not a name at all; those item names are free. An upper-case suffix is read the way any other name after a number is, as a [[values unit]] (see below), and fails as an unknown identifier when no such unit exists: `60D` used to be `60d`, write `60d`.
+**Since GeoDMS 20.23.1 the suffixes in the table below are case sensitive** and are written in lower case: `4.5f` is a float32, `4.5F` is not. Up to 20.20.0 they were case insensitive, and the letters `d`, `f`, `u`, `i`, `w`, `s`, `b` and `c` were registered as names in the same case-folded namespace as every item name, so a configuration that named a unit `W`, a container `C` or a function type parameter `D` reported a case mix-up against the suffix letter on every run. A suffix is now recognised as text and is not a name at all; those item names are free. An upper-case suffix is read the way any other name after a number is, as a [[values unit]] (see below), and fails as an unknown identifier when no such unit exists: `60D` used to be `60d`, write `60d`.
 
 | value type | suffix | also | example |
 |---|---|---|---|
@@ -35,7 +35,7 @@ A suffix is written directly after the digits, without a space, and gives the li
 
 The full name of any value type is accepted as a suffix as well: `3float32` is `3f`. The one-letter suffixes `b`, `w`, `u`, `c`, `s`, `i`, `f` and `d` have been available since GeoDMS 7.105.
 
-Any other name directly after a number is taken as the name of a [[values unit]]: `5m` means `5[m]`, that is `value(5, m)`, the value 5 expressed in the unit `m` (see [[value]]). This makes the suffix letters above unavailable as unit suffixes: with a unit named `s` for seconds, `5s` is the int16 value 5, not five seconds; write `5[s]`. The bracket form is unambiguous and works for any unit path, as in `10[Units/m]`. Since 20.21.0 the upper-case letter is a unit suffix like any other name, so `5W` with a unit `W` for watt is five watt, while `5w` is a uint16.
+Any other name directly after a number is taken as the name of a [[values unit]]: `5m` means `5[m]`, that is `value(5, m)`, the value 5 expressed in the unit `m` (see [[value]]). This makes the suffix letters above unavailable as unit suffixes: with a unit named `s` for seconds, `5s` is the int16 value 5, not five seconds; write `5[s]`. The bracket form is unambiguous and works for any unit path, as in `10[Units/m]`. Since 20.23.1 the upper-case letter is a unit suffix like any other name, so `5W` with a unit `W` for watt is five watt, while `5w` is a uint16.
 
 ### the literal must match the item
 

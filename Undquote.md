@@ -8,7 +8,7 @@
 
 undquote(*string_dataitem*) **removes double quotes** from the values of [[data item]] *string_dataitem*.
 
-A value that does not begin and end with a double quote results in [[null]]. **Since GeoDMS 20.22.0** that includes a value of one double quote character and nothing else. Before, such a value was read on beyond its end, into the values that follow it, and gave an unpredictable result.
+A value that does not begin and end with a double quote results in [[null]]. **Since GeoDMS 20.23.1** that includes a value of one double quote character and nothing else. Before, such a value was read on beyond its end, into the values that follow it, and gave an unpredictable result.
 
 ## applies to
 

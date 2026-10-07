@@ -72,7 +72,7 @@ The exposed API (from `python/dll/src/Bindings.cpp`), in brief:
 
 **class `ConstTreeItem` / `MutableTreeItem`** — `is_null()`, `find(path)`, `name()`, `expr()`,
 `update()`, `isDataItem()`/`asDataItem()`, `isUnitItem()`/`asUnitItem()`; and _(20.5.0+)_
-`full_name()`, `descr()`, `sub_items()`, `parent()`, `fail_reason()`, and _(20.21.0+)_
+`full_name()`, `descr()`, `sub_items()`, `parent()`, `fail_reason()`, and _(20.23.1+)_
 `update_metainfo()` — determine an item's meta info without calculating it, which is how a
 script lists the red items of a whole configuration — plus `in_template()` / `is_template()`.
 `MutableTreeItem` adds `set_expr(str)`, `asConst()` and the configuration-building methods

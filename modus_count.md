@@ -14,7 +14,7 @@
 
 - The suffix of the function name determines the [[value type]] of the resulting [[data item]]: uint8, uint16, uint32 or uint64. There is no modus_count function without a suffix, so choose a variant that can contain the highest frequency that can occur.
 - If attribute *a* contains no non null values (for a group), the resulting count is 0, whereas the [[modus]] function results in null in that case.
-- Values of an integer [[value type]] outside the range of the values unit of *a* are counted like any other value, as for [[modus]] (*since 20.22.0* also with *relation* where the counts are kept in a table; before, that case left them out).
+- Values of an integer [[value type]] outside the range of the values unit of *a* are counted like any other value, as for [[modus]] (*since 20.23.1* also with *relation* where the counts are kept in a table; before, that case left them out).
 
 ## applies to
 
@@ -25,7 +25,7 @@
 
 1. The domain of [[argument]] *a* and *relation* must match.
 
-**Since GeoDMS 20.22.0** a count that does not fit the value type of the result is an error, as it is for count_uint8 and count_uint16. Before, modus_count_uint8 of 300 equal values resulted in 44.
+**Since GeoDMS 20.23.1** a count that does not fit the value type of the result is an error, as it is for count_uint8 and count_uint16. Before, modus_count_uint8 of 300 equal values resulted in 44.
 
 ## performance
 

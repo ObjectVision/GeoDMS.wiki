@@ -18,7 +18,7 @@ The Districts [[attribute]] has the same domain unit as the *grid_data_item* and
 
 In earlier versions of the GeoDMS adjacency was also defined in diagonal directions, the [[district_8]] function defines adjacent also in diagonal directions.
 
-The variants district_uint8 and district_uint16 (and district_4_ and district_8_ with the same suffixes) result in a uint8 or uint16 domain unit, for at most 255 or 65535 districts. **Since GeoDMS 20.22.0** one district more is an error. Before, exactly 256 (65536) districts resulted in a domain unit without elements, while the cells referred to districts 0 to 255, and only one district more was reported.
+The variants district_uint8 and district_uint16 (and district_4_ and district_8_ with the same suffixes) result in a uint8 or uint16 domain unit, for at most 255 or 65535 districts. **Since GeoDMS 20.23.1** one district more is an error. Before, exactly 256 (65536) districts resulted in a domain unit without elements, while the cells referred to districts 0 to 255, and only one district more was reported.
 
 ## applies to
 

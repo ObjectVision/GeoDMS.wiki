@@ -18,7 +18,7 @@ The connect_neighbour is a special variant of the first variant of the [[connect
 
 The connect(*point_dataitem*, *point_dataitem*) function results in a relation to the nearest point, usually the same point. The connect_neighbour function results in the relation to the nearest point, not being the same point.
 
-Of several equally near points, which one is taken is [[not specified|Deterministic-and-unspecified-results]], as for [[connect]]: a configuration or a test must not depend on it. A point with several neighbours at the same distance, as on a regular grid, got another one of them in GeoDMS 20.22.1 than before (#1289).
+Of several equally near points, which one is taken is [[not specified|Deterministic-and-unspecified-results]], as for [[connect]]: a configuration or a test must not depend on it. A point with several neighbours at the same distance, as on a regular grid, got another one of them in GeoDMS 20.23.1 than before (#1289).
 
 ## applies to
 

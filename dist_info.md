@@ -7,7 +7,7 @@
 
 ## definition
 
-The dist_info(*arcs*, *points*) function is used to get the distance between the point from the *points* and the CutPoint on the arc/polygon outline from the *arcs*. This is the same as the dist attribute from the [[connect_info]] function. **Since GeoDMS 20.22.1** the distance to the nearest arc is also found for integer coordinates (ipoint, spoint) where, before, a farther arc found first could hide a nearer one, and its distance was reported (#1289; see [[connect]]).
+The dist_info(*arcs*, *points*) function is used to get the distance between the point from the *points* and the CutPoint on the arc/polygon outline from the *arcs*. This is the same as the dist attribute from the [[connect_info]] function. **Since GeoDMS 20.23.1** the distance to the nearest arc is also found for integer coordinates (ipoint, spoint) where, before, a farther arc found first could hide a nearer one, and its distance was reported (#1289; see [[connect]]).
 
 **Since GeoDMS 20.19.2** the two geometry arguments may be given in the other order: dist_info(*points*, *arcs*) results in an [[attribute]] of the domain unit of the *arcs*, holding for each arc the distance to the nearest of the *points*. This is the same as the dist attribute of the reversed [[connect_info]]; see that page for what the reversed order means and for the domain unit of the optional *maxSqrDist*. An arc for which no point qualifies gets the maximum float value.
 

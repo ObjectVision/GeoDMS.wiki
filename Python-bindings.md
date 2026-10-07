@@ -72,14 +72,14 @@ Inspecting an item that failed to calculate:
 reason = some_item.fail_reason()   # empty string when the item is valid
 ```
 
-**Since GeoDMS 20.22.0** `fail_reason()` keeps that promise for an item that has *not* failed.
-Before 20.22.0 it read the failure reason of an item that has none, which dereferenced a null
+**Since GeoDMS 20.23.1** `fail_reason()` keeps that promise for an item that has *not* failed.
+Before 20.23.1 it read the failure reason of an item that has none, which dereferenced a null
 pointer: calling it on a valid item took the whole Python process down (exit 139), so the only
 safe use was on an item already known to be bad.
 
 ## Listing the red items of a configuration
 
-_(GeoDMS 20.22.0 and later.)_ The GUI colours an item red once its **meta info** has been
+_(GeoDMS 20.23.1 and later.)_ The GUI colours an item red once its **meta info** has been
 determined and that failed. `update_metainfo()` runs exactly that step and reports it:
 
 ```python
@@ -225,7 +225,7 @@ value.set_values_from_float_list([1.0, 2.0, 3.0, 4.0, 5.0])
 value.set_values_from_int_list([1, 2, 3, 4, 5])
 ```
 
-**Since GeoDMS 20.22.0** the list must hold exactly one value per domain element: a list of another length is an error. The values are written tile by tile, so a domain of more than one tile is filled as well. Before, a longer list, or any domain of more than one tile, was written past the end of the first tile, which could crash the Python process, and a shorter list left the remaining values undefined.
+**Since GeoDMS 20.23.1** the list must hold exactly one value per domain element: a list of another length is an error. The values are written tile by tile, so a domain of more than one tile is filled as well. Before, a longer list, or any domain of more than one tile, was written past the end of the first tile, which could crash the Python process, and a shorter list left the remaining values undefined.
 
 A data item also exposes its domain and values unit, and the unit its entity count / numeric range:
 
@@ -260,14 +260,14 @@ to `stderr`, so failures are visible rather than silently yielding undefined val
 - `is_null()` → `bool`
 - `find(item_path)` → tree item — look up an item by path
 - `name()` → `str`, `full_name()` → `str` _(20.5.0+)_, `expr()` → `str`, `descr()` → `str` _(20.5.0+)_
-- `sub_items()` → `list` _(20.5.0+)_, `parent()` → tree item _(20.5.0+)_, `fail_reason()` → `str` _(20.5.0+; safe on a valid item since 20.22.0)_
+- `sub_items()` → `list` _(20.5.0+)_, `parent()` → tree item _(20.5.0+)_, `fail_reason()` → `str` _(20.5.0+; safe on a valid item since 20.23.1)_
 - `update()` — calculate/update the item (and its storage, if configured)
-- `update_metainfo()` → `bool` _(20.22.0+)_ — determine the meta info **without** calculating; `False` for a failed item, whose reason `fail_reason()` then gives
-- `in_template()` → `bool`, `is_template()` → `bool` _(20.22.0+)_ — `in_template()` is true for a template and for every item inside one
+- `update_metainfo()` → `bool` _(20.23.1+)_ — determine the meta info **without** calculating; `False` for a failed item, whose reason `fail_reason()` then gives
+- `in_template()` → `bool`, `is_template()` → `bool` _(20.23.1+)_ — `in_template()` is true for a template and for every item inside one
 - `isDataItem()` / `asDataItem()` — test / cast to a `DataItem`
 - `isUnitItem()` / `asUnitItem()` — test / cast to a unit item
 
-**Since GeoDMS 20.22.0** `asDataItem()` and `asUnitItem()` raise an exception, on both the read-only and the mutable tree item, for an item of another kind and for the null item that `find()` returns for a name that does not exist. Before, the first returned a wrongly cast object and the first call on the second, such as `name()`, took the Python process down with an access violation. Test with `isDataItem()`, `isUnitItem()` or `is_null()` first where either can happen.
+**Since GeoDMS 20.23.1** `asDataItem()` and `asUnitItem()` raise an exception, on both the read-only and the mutable tree item, for an item of another kind and for the null item that `find()` returns for a name that does not exist. Before, the first returned a wrongly cast object and the first call on the second, such as `name()`, took the Python process down with an access violation. Test with `isDataItem()`, `isUnitItem()` or `is_null()` first where either can happen.
 
 `ConstTreeItem` additionally exposes `first_subitem()` and `next()` for tree traversal.
 `MutableTreeItem` additionally exposes (all building methods are 20.5.0+):

@@ -27,7 +27,7 @@ The modifiers are available on every member of the polygon family: the plain `po
 
 As for the other Boost Polygon modifiers, coordinate values must stay below 2^25 (≈ 33 [km] when coordinates are in mm) after the first point is translated to (0, 0); convert to a coarser unit (cm/dm) for large extents.
 
-In the `bp_` variants *minArea*, and likewise the size argument of `_inflated` and `_deflated`, may also be an [[attribute]] of the domain of *polygon_data_item*, with a value per polygon. **Since GeoDMS 20.22.0** the split and union forms read such an attribute correctly on a domain of more than one [[tile]]. Before, they read it from a tile that does not exist, with an undefined result or a crash.
+In the `bp_` variants *minArea*, and likewise the size argument of `_inflated` and `_deflated`, may also be an [[attribute]] of the domain of *polygon_data_item*, with a value per polygon. **Since GeoDMS 20.23.1** the split and union forms read such an attribute correctly on a domain of more than one [[tile]]. Before, they read it from a tile that does not exist, with an undefined result or a crash.
 
 ## combining suffixes
 

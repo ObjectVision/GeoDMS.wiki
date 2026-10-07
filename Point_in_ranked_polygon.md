@@ -15,7 +15,7 @@ The resulting [[values unit]] is the [[domain unit]] of the *polygon_data_item*.
 
 If a point is not located in any polygon, the function results in a [[null]] value. If a point is located in multiple polygons (the red point in the image), the function results in the polygon with the highest *rank_data_item* value, and of polygons with equal rank in the one with the lowest index. A polygon whose rank is [[null]] is not considered: a point that lies only in such polygons results in null.
 
-**Since GeoDMS 20.22.1** equal ranks go to the lowest index, and a null rank is skipped for every rank type (#1289). Before, of polygons with equal rank the function took the one its spatial index found first, which followed from how that index was built, and a null integer rank could make the result null for a point that also lay in polygons with a rank. Earlier versions of this page said that the lowest rank wins; the function has always taken the highest.
+**Since GeoDMS 20.23.1** equal ranks go to the lowest index, and a null rank is skipped for every rank type (#1289). Before, of polygons with equal rank the function took the one its spatial index found first, which followed from how that index was built, and a null integer rank could make the result null for a point that also lay in polygons with a rank. Earlier versions of this page said that the lowest rank wins; the function has always taken the highest.
 
 ## description
 

@@ -9,7 +9,7 @@
 
 ## definition
 
-ClassifyNonzeroEqualCount(*a*, *domain unit*) results in a [[data item]] with class breaks based on an equal count distribution of classes, as [[ClassifyEqualCount]] does, but treats the value 0 as a special value, as [[ClassifyNonzeroJenksFisher]] does *(since 20.21.0)*:
+ClassifyNonzeroEqualCount(*a*, *domain unit*) results in a [[data item]] with class breaks based on an equal count distribution of classes, as [[ClassifyEqualCount]] does, but treats the value 0 as a special value, as [[ClassifyNonzeroJenksFisher]] does *(since 20.23.1)*:
 
 - 0 is a compulsory class break, and the class that starts at 0 contains only the zeros.
 - The negative and the positive values are classified separately, each with an equal count distribution over its own values.
@@ -23,7 +23,7 @@ With only positive or only negative values, with 1 class, or with no more distin
 
 ## description
 
-The same function can also be applied from the [[GUI|GeoDMS GUI]], by requesting the Palette Editor of a map layer and activating the Classify > Equal Counts non-zero classification *(since 20.21.0)*.
+The same function can also be applied from the [[GUI|GeoDMS GUI]], by requesting the Palette Editor of a map layer and activating the Classify > Equal Counts non-zero classification *(since 20.23.1)*.
 
 The ClassifyNonzeroEqualCount results in a set of ClassBreaks that can be used in the [[classify]] function to classify a data item.
 

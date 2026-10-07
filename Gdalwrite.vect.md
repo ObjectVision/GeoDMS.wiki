@@ -41,7 +41,7 @@ for consumers that read a column by its exact name.
 A geometry under another name, say `region (polygon)`, now gives its layer that geometry type
 and its features their shape.
 
-**Since GeoDMS 20.22.0** a column with [[composition]] `multipoint` is a geometry as well, written
+**Since GeoDMS 20.23.1** a column with [[composition]] `multipoint` is a geometry as well, written
 as a MultiPoint per feature. Before, it was not recognized as one: the write was refused as if the
 column were a field of a type the driver cannot store, whatever its name.
 
@@ -83,7 +83,7 @@ values can be affected, and for what to do with a file an older version wrote.
 
 ## a layer is written in one transaction
 
-**Since GeoDMS 20.22.0** a layer is written in one transaction where the driver has them, such as GeoPackage, PostGIS and SQLite: when writing fails, none of the layer is kept. Before, a transaction was committed per [[tile]], also when writing failed, so a failed export left part of a layer, which the next run then updated in place. A layer written to a `.gdb` (OpenFileGDB, which emulates a transaction by backing up the layer's files) is backed up once instead of once per tile. A driver without transactions, such as ESRI Shapefile or CSV, writes every feature directly, as before.
+**Since GeoDMS 20.23.1** a layer is written in one transaction where the driver has them, such as GeoPackage, PostGIS and SQLite: when writing fails, none of the layer is kept. Before, a transaction was committed per [[tile]], also when writing failed, so a failed export left part of a layer, which the next run then updated in place. A layer written to a `.gdb` (OpenFileGDB, which emulates a transaction by backing up the layer's files) is backed up once instead of once per tile. A driver without transactions, such as ESRI Shapefile or CSV, writes every feature directly, as before.
 
 ## see also
 - [[gdal.vect]]

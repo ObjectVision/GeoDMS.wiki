@@ -4,7 +4,7 @@
 
 - pareto_optimal_eps(*partition_rel*, *crit1*, *crit2*, *eps2*, ..., *critN*, *epsN*)
 
-where the first criterion and a bool criterion have no *eps* (since 20.22.1), as in `pareto_optimal_eps(part, Price, TravelTime, 0.01, NeedsCar, NeedsBike)`.
+where the first criterion and a bool criterion have no *eps* (since 20.23.1), as in `pareto_optimal_eps(part, Price, TravelTime, 0.01, NeedsCar, NeedsBike)`.
 
 ## definition
 
@@ -22,9 +22,9 @@ The first criterion only orders: the element with the smallest first criterion a
 
 An element with a [[null]] partition or a null criterion is never optimal and dominates nothing.
 
-**Since GeoDMS 20.22.1** the *eps* is relative. The interim builds 20.21.0 to 20.22.0, and builds of 20.22.1 from before 5 October 2026, took it as a bucket width in the unit of its criterion and compared `floor(crit / eps)`: whether two nearly equal elements both survived then depended on where a bucket edge fell. With buckets of 0.10, a cost of 9.95 survived next to a faster 10.00, because they fall in the buckets 99 and 100, while 10.01 next to a faster 10.09 did not, both lying in bucket 100. Those builds also wanted an *eps1* after the first criterion, which had no effect under the relative rule. A configuration written for those builds now stops with a message instead of having its widths read as fractions: an *eps* above 1, or with a metric such as `10[Ct]` or `60[s]`, is refused, and so is a parameter after the first criterion, with a message that the first criterion takes no epsilon. Write the call as `pareto_optimal_eps(part, crit1, crit2, 0.01, ...)`.
+**Since GeoDMS 20.23.1** the *eps* is relative. The interim builds 20.21.0 to 20.22.0, and builds of 20.22.1 from before 5 October 2026, took it as a bucket width in the unit of its criterion and compared `floor(crit / eps)`: whether two nearly equal elements both survived then depended on where a bucket edge fell. With buckets of 0.10, a cost of 9.95 survived next to a faster 10.00, because they fall in the buckets 99 and 100, while 10.01 next to a faster 10.09 did not, both lying in bucket 100. Those builds also wanted an *eps1* after the first criterion, which had no effect under the relative rule. A configuration written for those builds now stops with a message instead of having its widths read as fractions: an *eps* above 1, or with a metric such as `10[Ct]` or `60[s]`, is refused, and so is a parameter after the first criterion, with a message that the first criterion takes no epsilon. Write the call as `pareto_optimal_eps(part, crit1, crit2, 0.01, ...)`.
 
-**Since GeoDMS 20.22.1** a criterion may be [[bool]] (#1287), minimised as in [[pareto_optimal]]: false before true, and `not(x)` where true is the better value. A bool criterion has no *eps*; it is compared exactly. The arguments are therefore read by their type: a numeric criterion after the first is followed by its *eps*; the first criterion and a bool criterion are followed directly by the next criterion. `pareto_optimal_eps(part, Price, TravelTime, 0.01, NeedsCar, NeedsBike)` has four criteria: the price, which orders, the travel time with a tolerance, and two bool. Before, a bool criterion gave *Cannot find operator for these arguments*, and the way around it was `uint8(x), 0`, which gives the same result and may stay.
+**Since GeoDMS 20.23.1** a criterion may be [[bool]] (#1287), minimised as in [[pareto_optimal]]: false before true, and `not(x)` where true is the better value. A bool criterion has no *eps*; it is compared exactly. The arguments are therefore read by their type: a numeric criterion after the first is followed by its *eps*; the first criterion and a bool criterion are followed directly by the next criterion. `pareto_optimal_eps(part, Price, TravelTime, 0.01, NeedsCar, NeedsBike)` has four criteria: the price, which orders, the travel time with a tolerance, and two bool. Before, a bool criterion gave *Cannot find operator for these arguments*, and the way around it was `uint8(x), 0`, which gives the same result and may stay.
 
 So the number of arguments no longer tells how many criteria there are, and a forgotten *eps* is caught by type: a numeric criterion after the first takes the next argument as its *eps*, and when that is a bool or an attribute rather than a numeric parameter, or there is no next argument, the call is refused with a message that names the argument and the criterion. A [[uint2]] or [[uint4]] criterion is numeric and takes an *eps* like the others.
 
@@ -53,11 +53,11 @@ All criteria have the domain unit of *partition_rel*. Each *eps* lies from 0 to 
 
 ## since version
 
-20.21.0; relative since 20.22.1
+20.23.1
 
 ## performance
 
-As [[pareto_optimal]]: one sort of the elements on (partition, criteria, index number) and one sweep, n log n for n elements; with three or more criteria each element is compared with the elements kept so far in its partition. **Since GeoDMS 20.22.1** the elements are first grouped per partition, and the partitions are sorted and swept in parallel, with the same result (see [[pareto_optimal]]).
+As [[pareto_optimal]]: one sort of the elements on (partition, criteria, index number) and one sweep, n log n for n elements; with three or more criteria each element is compared with the elements kept so far in its partition. **Since GeoDMS 20.23.1** the elements are first grouped per partition, and the partitions are sorted and swept in parallel, with the same result (see [[pareto_optimal]]).
 
 ## example
 
@@ -85,7 +85,7 @@ attribute<bool> eps_30     (Route) := pareto_optimal_eps(Route/OD_rel, Route/Dur
 - **eps_50**, the cost relative 50%: in OD pair 0 the fastest route (10, 5.0) is kept; (20, 3.0) is 40% cheaper, not more than 50%, and falls; (40, 1.0) is 80% cheaper and stays. In OD pair 1 (10, 1.0) is exactly 50% cheaper than the faster (5, 2.0), not more, and falls.
 - **eps_30**, the cost relative 30%: every route of the exact front is more than 30% cheaper than the routes kept before it, so nothing more drops out.
 
-With a bool criterion, which takes no *eps* (since 20.22.1):
+With a bool criterion, which takes no *eps* (since 20.23.1):
 
 ```
 attribute<bool> exact  (Option) := pareto_optimal_eps(Option/OD_rel, Option/NeedsCar, Option/Price, 0);

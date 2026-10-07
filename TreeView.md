@@ -166,6 +166,6 @@ With a right mouse click, a pop-up menu can be requested for actions on the acti
 - **Table View**: calculate the results and present the results in a table view
 - **Map View**: calculate the results and present the results in a map view
 - **Statistics**: calculate the results and present the results in a statistics window
-- **Histogram Chart**, **Scatter Chart**, **Line Chart**, **Bar Chart**, **Pie Chart**: calculate the results and present them as a chart. Each has an icon of its own -- up to and including GeoDMS 20.17.x the four charts of that time wore the Statistics icon -- and so does the window it opens; see [[Main menu]], section View, for what each of them draws. The _Pie Chart_ entry, the parts of a total, is there **since GeoDMS 20.21.0**.
+- **Histogram Chart**, **Scatter Chart**, **Line Chart**, **Bar Chart**, **Pie Chart**: calculate the results and present them as a chart. Each has an icon of its own -- up to and including GeoDMS 20.17.x the four charts of that time wore the Statistics icon -- and so does the window it opens; see [[Main menu]], section View, for what each of them draws. The _Pie Chart_ entry, the parts of a total, is there **since GeoDMS 20.23.1**.
 
 The nine view entries above are the same menu entries as the View menu of the [[Main menu]] holds; they act on the tree item you right-click. **Since GeoDMS 20.18.0** they are named after the view they open: _Default View_, _Table View_ and _Map View_ were named _Default_, _Table_ and _Map_, and the four chart entries lost their leading _Create_.
