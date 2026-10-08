@@ -12,9 +12,13 @@ The digits are read as an unsigned number. There is no negative literal: `-1` is
 
 An integer literal must fit the uint32 range. Up to 4294967295 is accepted, but note that 4294967295 is the [[null]] value of uint32, so `uint64(4294967295)` is null. From 4294967296 on the parser reports *Cannot convert 4294967296 to UInt32, consider adding the suffix u64 or i64*, and with that suffix the full 64 bits range is available (since the GeoDMS 9.0 series; before, such a literal was rejected whatever its suffix).
 
+**Since GeoDMS 20.24.0** a real literal is read exactly: `0.3` is the float64 nearest to 0.3, the same value as `float64('0.3')`. Up to 20.23.1 the parser built the value digit by digit, which missed by one bit for many literals: `0.3` was 0.30000000000000004, so `0.1 + 0.2 == 0.3` held, and `0.7` was 0.7000000000000001, so a `0.7` in a calculation rule or a [[data block|Configuration Basics]] differed from the text `'0.7'` converted to a number. A real literal outside the float64 range, such as `1e400`, is an error.
+
 ### suffixes
 
 A suffix is written directly after the digits, without a space, and gives the literal another value type. It is shorthand for the conversion function of that type: `1000f` is `float32(1000)`, and because it is a conversion, `2.7u` is `uint32(2.7)`, which is 2.
+
+**Since GeoDMS 20.24.0** the value must fit the type of the suffix: `300b` is refused with *the literal 300b is outside the range of uint8, which holds at most 255*, and so are `5000000000u` and `1e40f`. Up to 20.23.1 such a literal was the conversion to that type, which gives [[null]] for a value outside its range, without a message.
 
 **Since GeoDMS 20.23.1 the suffixes in the table below are case sensitive** and are written in lower case: `4.5f` is a float32, `4.5F` is not. Up to 20.20.0 they were case insensitive, and the letters `d`, `f`, `u`, `i`, `w`, `s`, `b` and `c` were registered as names in the same case-folded namespace as every item name, so a configuration that named a unit `W`, a container `C` or a function type parameter `D` reported a case mix-up against the suffix letter on every run. A suffix is now recognised as text and is not a name at all; those item names are free. An upper-case suffix is read the way any other name after a number is, as a [[values unit]] (see below), and fails as an unknown identifier when no such unit exists: `60D` used to be `60d`, write `60d`.
 
@@ -48,6 +52,8 @@ The operands of an arithmetic operator must have the same value type as well; th
 - `true` and `false` are [[constant functions|Constant functions]], as are `pi()` and the typed null values `null_b`, `null_u`, `null_f`, ...; there is no boolean or null literal.
 - Point values are constructed with functions such as [[point_xy]].
 - A whole array of values is not written in an expression; that is what a [[data block|Configuration Basics]] (`attribute<int32> a : [1, 2, 3]`) is for.
+
+  **Since GeoDMS 20.24.0** a value in a data block that the type of the attribute cannot hold is an error that names the element: a point coordinate outside the range of the point type, such as `(40000, 1)` in an spoint attribute, and a text such as `'300'` in a uint8 attribute. Both became [[null]] without a message, while a number outside the range, `300` in a uint8 attribute, was an error already. A negative integer below -2^63 in a float64 data block has its value; it was null.
 
 ## string literals
 

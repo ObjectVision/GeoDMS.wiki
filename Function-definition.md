@@ -24,6 +24,8 @@ Rd: unit<uint32>;
 c1, c2: parameter<float64> := 1.0;
 ```
 
+**Since GeoDMS 20.24.0** every name of such a declaration also gets its [[data block|Configuration Basics]], its properties and its `nrofrows`: after `a, b: attribute<int32> (D) : [1, 2, 3];` both `a` and `b` hold the three values. Up to 20.23.1 only the last name got them, and `a` was left without data.
+
 ## the result — after `->`
 
 The result specification follows `->`. It gives an optional result name, the result type, and — after `:=` — a **result expression** that relates the result to the body:
