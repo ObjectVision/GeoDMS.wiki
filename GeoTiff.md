@@ -66,6 +66,8 @@ The configuration is quite similar to the [[gdal.grid]] variant, only the Storag
 
 As [[GDAL]] does not support [[Sub Byte Element]] GeoTiff files, we advise to use the Tiff StorageManager to read boolean, uint2 and uint4 data. 
 
+**Since GeoDMS 20.24.0** an 8-bit (Geo)Tiff, such as a mask, can be read into a boolean attribute with either StorageManager; every value but 0 is true. The tiff StorageManager refused this before, with "Mismatch in number of bits". [[gdal.grid]] read it, but took the lowest bit of each value, so that 2 or 200 became false, and read the last pixels of each strip or tile as false when the width of the grid is no multiple of 8.
+
 The tiff StorageManager cannot place a rotated grid. **Since GeoDMS 20.23.1** it refuses a rotated georeference instead of dropping the rotation; read such a file with gdal.grid (see [[Projection]]).
 
 **Since GeoDMS 20.23.1** a tile or strip that the tiff StorageManager cannot read or write is an error. Before, a damaged tile was read as nodata without a message, and a failed write was passed over.
@@ -75,6 +77,8 @@ The tiff StorageManager cannot place a rotated grid. **Since GeoDMS 20.23.1** it
 Both the gdal.grid and the tiff StorageManager can read TrueColor (Geo)Tiff files.
 
 The essence of a TrueColor Tiff is that the GridData contains a color value (rgb code) for each grid cell. The GeoDMS supports TrueColor Bitmap/GeoTiff images with 24 bits per pixel (1 byte for red, green and blue values). The [[value type]] for the grid data values in the GeoDMS needs to be: uint32.
+
+**Since GeoDMS 20.24.0** the tiff StorageManager reads such a 24-bit file into uint32 again. From GeoDMS 14.1.1 until 20.23.1 it refused it with "unsupported TIFF pixel type".
 
 #### example:
 
@@ -94,6 +98,8 @@ The property DialogType = "BrushColor" is configured to inform the GeoDMS the gr
 In this variant the GridData [[attribute]] contains index numbers for each grid cell. These index numbers are related to colors in a palette. The palette is also stored in the GeoTiff file. Based on the number of entries in the palette (related to the number of different colors in the file), the griddata of a palette based GeoTiff is usually configured with value type uint4 (for 16 colors) or uint8 (for a maximum of 255 colors).
 
 Palette based can at the moment only be read with the tiff StorageManager.
+
+**Since GeoDMS 20.24.0** the tiff StorageManager also reads a palette file of 4 bits into a uint8 GridData, for instance to share a colorindex domain with 8-bit files. Before, that was refused with "Mismatch in number of bits", and only a uint4 GridData could read such a file.
 
 #### example:
 
