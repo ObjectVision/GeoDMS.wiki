@@ -345,7 +345,17 @@ domain; recreate the storage or restore the domain it was written with.
 
 Before that, a file holding **more** elements than the domain was accepted silently: the surplus was dropped and the remaining values were handed out as if they belonged to the current domain. Every value could then be attached to the wrong element while all totals stayed plausible, so nothing downstream looked wrong. A file holding **fewer** elements did fail, but as a Windows error from the memory mapping (`CreateFileMapping ... ErrorCode 5: Access is denied`) that named neither the domain nor the sizes.
 
-For attributes of variable-length values (strings, sequences) the check covers the index array; the accompanying `.seq` file has no length that follows from the domain.
+For attributes of variable-length values (strings, sequences) the check covers the index array; the accompanying `.seq` file has no length that follows from the domain. Its size is the subject of the next section.
+
+## the size of a string or geometry attribute on disk
+
+An attribute of variable-length values, a string, an arc or a polygon, is stored in two files: the index, with the begin and end of each element, and `<attribute>.seq`, with the values themselves. **Since GeoDMS 20.24.0** the `.seq` file holds what its elements use and nothing more. When the writing left room unused, which is the usual case, the file is written afresh at the end of the write, with the tiles in their order, so two writes of the same values then give the same file, byte for byte.
+
+Before, the `.seq` file kept the room that the writing did not use. The values of an attribute grow in steps while it is written, each step doubling the room, and the file kept the room of the last step: up to twice the size of the values. In a domain of more than one tile, a tile whose values outgrew their place also moved to a new place in the file and left the old one behind, with the bytes it held. Which tile moved where depended on the order in which the tiles were written, so two stores with equal values differed in size and in content, and could only be compared by reading them. The values themselves were never affected.
+
+What remains is the index: each element takes 16 bytes there, against 8 in [[fss]], so a variable-length attribute in an MMD store is still 8 bytes per element larger than in fss. Attributes of fixed-size values (`uint32`, `dpoint`, ...) take the same space in both.
+
+A store written by an older version reads as before and keeps its size until it is written again. An older version reads a store written since 20.24.0: the layout of the files is the same. If the `.seq` file cannot be cut back at the end of a write, for instance because another program holds it open, the write succeeds with a warning and the file keeps the size it had.
 
 This check is independent of the dictionary restrictions above and does not rely on them, so it also guards stores whose dictionary carries no restriction — every `.mmd` written before 20.14.0. Expect it to fire on the first run after upgrading when a domain was changed after its `.mmd` was written: such a store must be rewritten.
 
