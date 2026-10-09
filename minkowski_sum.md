@@ -6,7 +6,7 @@
 - bp_minkowski_sum(*polygon_data_item*, *size*, *variant*)
 
 and the same two forms for **bg_minkowski_sum**, **cgal_minkowski_sum** and **geos_minkowski_sum**.
-**Since GeoDMS 20.20.0** also **dms_minkowski_sum**, on the sweep GeoDMS implements itself, which is the one that accepts a geometry argument that is not a valid polygon; see [[dms polygon operators]].
+**Since GeoDMS 20.20.0** also **dms_minkowski_sum**, on the sweep GeoDMS implements itself, which is the one that accepts a geometry argument that is not a valid polygon; see [[dms polygon operators]]. **Since GeoDMS 20.24.0** it takes **convex kernels only** and computes each element in one sweep, or for a convex element without any; see the conditions below.
 
 See [[minkowski_difference]] for the eroding counterpart.
 
@@ -60,11 +60,20 @@ bit-for-bit:
 | `cgal_minkowski_sum` | CGAL | all point types | `CGAL::minkowski_sum_2`, exact reduced convolution |
 | `bg_minkowski_sum`   | [[boost geometry\|boost-polygon]] | all point types | union of convex cells (see below) |
 | `geos_minkowski_sum` | [[GEOS\|Geos]] | dpoint only | union of convex cells, one cascaded union |
+| `dms_minkowski_sum`  | GeoDMS itself | all point types | per element one sweep over a piece per edge and per corner; convex kernels only |
 
 boost.geometry and GEOS have no Minkowski primitive, so for those the kernel is split into convex
 parts and the sum is assembled as the union of the geometry shifted to each part, together with the
 cell each part sweeps along each boundary edge. Every cell is convex, which is what makes an
 ordinary union exact here.
+
+`dms_minkowski_sum` assembles the sum, **since GeoDMS 20.24.0**, from the element itself, one piece
+per edge (the edge shifted outward by the kernel point furthest in that direction) and one piece per
+convex corner (the arc of the kernel between the two edge directions), unioned in a single sweep per
+element. A convex element, such as a rectangular building, needs no sweep at all, and the elements
+of a tile are computed in parallel. Before, it unioned one cell per edge with a sweep each, which on
+building outlines took about fifteen times as long; it is now about as fast as
+[[geos_buffer_multi_polygon]].
 
 ## applies to
 
@@ -91,7 +100,16 @@ ordinary union exact here.
 6. A Minkowski sum multiplies vertices: a geometry with *n* vertices and a kernel with *m* produces
    on the order of *n·m* cells before they collapse. On large dissolved geometry this is slow, in
    the same way [[bg_overlay_polygon]] is; prefer a coarse kernel (`'4HV'`,
-   `'4D'`) where the rounding does not matter.
+   `'4D'`) where the rounding does not matter. `dms_minkowski_sum` does not build those cells; its
+   cost per element grows with *n* + *m*.
+7. **Since GeoDMS 20.24.0** `dms_minkowski_sum` accepts **convex kernels only**: the variants `'4HV'`,
+   `'4D'`, `'8D'` and `'16D'`, or a kernel polygon that is convex, in either orientation and with or
+   without the origin inside it. The star-shaped `'XHV'` and `'XD'` and a kernel polygon that is not
+   convex are refused with an error that names the other backends. Before 20.24.0 they were
+   accepted, so a configuration that called `dms_minkowski_sum` with one of them stops on the first
+   run after upgrading; use the `bg_`, `geos_`, `cgal_` or `bp_` form, or split the kernel into
+   convex parts and unite the sums, since the sum with a union of kernels is the union of the sums.
+   A kernel or a size per element is accepted as before.
 
 ## since version
 
@@ -131,6 +149,6 @@ That is the case the variant form cannot express: a kernel that is not one of th
 - [[minkowski_difference]] - *the eroding counterpart*
 - [[Boost polygon functions]] - *the depreciated name-suffixed operators and what to write instead*
 - [[polygon inflated|polygon-inflated]], [[polygon deflated|polygon-deflated]]
-- [[geos_buffer]], [[bg_buffer_multi_polygon]] - *a true round buffer; use these when you want a
-  circle, and minkowski_sum when you want a specific or anisotropic kernel*
+- [[geos_buffer]], [[bg_buffer_multi_polygon]], [[dms_buffer_multi_polygon]] - *a true round buffer;
+  use these when you want a circle, and minkowski_sum when you want a specific or anisotropic kernel*
 - [[Point order in polygons]]

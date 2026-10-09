@@ -21,8 +21,11 @@ It is computed as
     A (-) K  =  A \ ( (R \ A) (+) -K )
 
 with *R* a box containing *A* with room to spare and *-K* the kernel reflected through the origin:
-eroding *A* is dilating everything outside it. All four backends use this identity, on top of their
-own [[minkowski_sum]].
+eroding *A* is dilating everything outside it. The four library backends use this identity, on top
+of their own [[minkowski_sum]]. **Since GeoDMS 20.24.0** `dms_minkowski_difference` computes the same
+set without the box: per element one sweep that keeps what *A* covers and no piece of the dilated
+outside covers, the pieces being those along the edges and at the corners of *A* that
+[[minkowski_sum]] describes. Like `dms_minkowski_sum` it takes convex kernels only.
 
 **Since GeoDMS 20.18.0.** See [[minkowski_sum]] for why the kernel became an argument, and
 [[Boost polygon functions]] for the migration table from the depreciated `_d4HV` … `_dXD` operators.
@@ -53,6 +56,10 @@ As [[minkowski_sum]].
 As [[minkowski_sum]]. In addition, the erosion works within a bounding box grown past the kernel's
 reach, so a geometry whose coordinates already sit near the `bp_` integer limit (2^25) has less
 headroom here than under [[minkowski_sum]].
+
+**Since GeoDMS 20.24.0** `dms_minkowski_difference` refuses the variants `'XHV'` and `'XD'` (also as
+`'dXHV'` and `'dXD'`) and a kernel polygon that is not convex, as `dms_minkowski_sum` does; see
+condition 7 there for what to use instead.
 
 ## since version
 

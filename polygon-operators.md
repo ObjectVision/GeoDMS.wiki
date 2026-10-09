@@ -147,5 +147,6 @@ A snap-rounding sweep of GeoDMS's own, the fifth family next to the four librari
 - [[dms_split_union_polygon]] - *dissolve, then split into single polygons*
 - [[dms_overlay_polygon]] - *all intersecting pairs of two polygon sets, or within one, with their intersection geometry*
 - [[dms_polygon_connectivity]] - *the same pairs, as relations only*
-- [[dms_minkowski_sum|minkowski_sum]] - *grow each geometry by a kernel*
-- [[dms_minkowski_difference|minkowski_difference]] - *shrink each geometry by a kernel*
+- [[dms_buffer_multi_polygon]] - *grow or shrink each geometry by a distance with rounded corners, as [[geos_buffer_multi_polygon]] does (since 20.24.0)*
+- [[dms_minkowski_sum|minkowski_sum]] - *grow each geometry by a convex kernel*
+- [[dms_minkowski_difference|minkowski_difference]] - *shrink each geometry by a convex kernel*
