@@ -153,11 +153,12 @@ Per (OrgZone, DstZone) the first row is the fastest route and each next row is s
 - the profiles repeat, as a daily profile does: a route that is still underway after the last time slot continues in the first.
 - the alternative impedance, link attribute, interaction products, **LinkSet**, **Link_flow** and the traceback are those of the routes found with the time-dependent impedances. **cut(OrgZone_max_imp)** and the **impedance** of the od-pairs are travel times: arrival minus departure.
 - with the **pareto** section the time-dependent impedance is the first criterion; the alternative impedance, the second criterion, does not depend on the time. The search stays exact, as a route that arrives at a node no later and no more expensive than another also stays so on every extension.
+- **timedependent_alt(link_profile_rel,profile_slot_factor,slot_duration,departure_time)**, with the same four arguments in the same place, applies the profiles to the alternative link impedance instead: the second criterion of the **pareto** section, which it requires. A search on distance first, with the distance as Impedance and the travel time at factor 1 as **alternative(link_imp)**, then finds the shortest route exactly and keeps the faster routes with time-dependent travel times; **alt_imp** is that travel time, **pareto(OrgZone_max_imp2)** bounds it and **imp2_epsilon** applies to it. slot_duration and departure_time are then in the unit of the alternative impedance. The two sections cannot be combined.
 - with integer impedances the time on a link is rounded to a whole unit.
 - a profile with one factor throughout gives exactly the Impedance divided by that factor, so profiles of 1 everywhere give the same result as a run without this section.
 - **bidirectional** links ride the same profile in both directions; give each direction its own link and profile when they differ.
 - [[impedance_table]] accepts the section as well, with departure_time as a parameter.
-- cost: one search per departure time, as before, with per link that a route enters one look-up of its time slot and factor.
+- cost: one search per departure time, as before, with per link that a route enters one look-up of its time slot and factor. The factors are read as they are given, without a copy, so a profile per link costs the memory of the factor table itself: 4 bytes per profile and time slot in float32.
 
 Example: car trips departing at 07:45, with TomTom speed profiles per road element and direction.
 
