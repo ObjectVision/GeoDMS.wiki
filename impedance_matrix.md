@@ -50,6 +50,10 @@ The function uses a highly optimized parallel implementation that processes each
 | link_imp2 | Link | Float32/Float64 | Alternative link impedance, `alternative(link_imp)`: accumulated along each route, and with **pareto** the second search criterion |
 | OrgZone_max_imp2 | OrgZone or void | as link_imp2 | Bound on the second criterion, `pareto(OrgZone_max_imp2)` |
 | imp2_epsilon | OrgZone or void | float, dimensionless | Relative tolerance of the second criterion for epsilon-dominance, a fraction from 0 to 1, `pareto(imp2_epsilon)`, since 20.23.1 |
+| link_profile_rel | Link | Profile | Speed profile of each link, null for a fixed impedance, `timedependent(...)`, since 20.24.0 |
+| profile_slot_factor | Profile × TimeSlot | Float32/Float64, dimensionless | Speed relative to free flow per profile and time slot, `timedependent(...)`, since 20.24.0 |
+| slot_duration | void | as link_imp | Duration of a time slot, `timedependent(...)`, since 20.24.0 |
+| departure_time | OrgZone or void | as link_imp | Time of departure, `timedependent(...)`, since 20.24.0 |
 
 ## conditions
 
@@ -77,6 +81,8 @@ The function returns a `unit<uint32>` representing the set of OD pairs, with sub
 With the **pareto** option (GeoDMS 20.18 and later), routes are searched on (impedance, alternative impedance) with Pareto-dominance pruning and the OD-pair set holds one row per Pareto-optimal route, so several rows per (origin zone, destination zone) combination can occur; the subitems then describe each row's route, and StartPoint_rel/EndPoint_rel tell which start and end point that route used. See [Impedance options](Impedance-options) for the specification and its requirements.
 
 **Since GeoDMS 20.23.1** the pareto section takes an optional **imp2_epsilon** argument, `pareto(imp2_epsilon)` or `pareto(OrgZone_max_imp2,imp2_epsilon)`: a relative tolerance for the second criterion, so that per node, and per (origin zone, destination zone), a slower route is only kept when its alternative impedance is more than that fraction below that of the cheapest route kept before it: with 0.01, more than 1% cheaper. That bounds the number of rows per pair when link costs are finely grained, at the price of an approximated front; the first row per pair remains the fastest route. Since 20.23.1 the tolerance is relative; before it was a bucket width in the unit of the second criterion, which is now refused (see [[Impedance options]]). The rows of several searches or modes are reduced to a front afterwards with [[pareto_optimal]], or to a thinned front with [[pareto_optimal_eps]].
+
+**Since GeoDMS 20.24.0** the **timedependent(link_profile_rel,profile_slot_factor,slot_duration,departure_time)** section makes the impedance of a link depend on the time at which a route enters it, the departure time plus the impedance so far: link_imp is then the impedance at free flow, and a link with a speed profile is ridden at the relative speed of the time slots it is ridden in, such as the 5-minute speed profiles of TomTom. The time on a link is an integral over its time slots, so a route that enters a link later never leaves it earlier, and the search, also with **pareto**, stays exact. See the timedependent section of [Impedance options](Impedance-options).
 
 **Since GeoDMS 20.23.1** the products of the **interaction** section (D_i, M_ix, C_j, M_xj, Link_flow and the others) are also correct when a zone has several start points or end points, or when end points and destination zones are numbered differently. See the interaction section of [Impedance options](Impedance-options) for the cases in which results of an older version have to be recalculated.
 
@@ -147,7 +153,7 @@ unit<uint32> OD := impedance_matrix(
 
 * [[impedance_table|impedance_table(...)]] - for single-origin calculations
 * impedance_matrix_od64 - for very large OD matrices (>2³² pairs)
-* [Impedance options](Impedance-options) - detailed options documentation, including the **pareto** section and its **imp2_epsilon** argument
+* [Impedance options](Impedance-options) - detailed options documentation, including the **pareto** section and its **imp2_epsilon** argument, and the **timedependent** section
 * [[pareto_optimal]] and [[pareto_optimal_eps]] - the Pareto front, exact or thinned, of any table of od rows
 * [Impedance general](Impedance-general) - algorithm description
 * [griddist](griddist) - for grid-based shortest paths
