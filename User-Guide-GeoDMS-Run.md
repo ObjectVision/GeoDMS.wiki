@@ -336,7 +336,9 @@ $dmsArgs = @(
 
 `cmd /c "... 2>&1"` merges **stderr** into stdout *inside cmd*. That avoids Windows PowerShell 5.1
 wrapping every native stderr line as a red `NativeCommandError`. `Tee-Object` then shows the output
-live and writes it to a file you can grep afterwards:
+live and writes it to a file you can grep afterwards. **Since GeoDMS 20.24.0** the progress lines appear
+while an item is being computed, also with parallel processing off; before, a long item could show
+nothing until it was done (see *log lines while a run computes* in [[Command line options|Command-line-options]]):
 
 ```powershell
 Select-String -Path 'D:\log\run.log' -Pattern 'Error|Failure|Warning'
@@ -464,6 +466,8 @@ Invoke-GeoDmsRun -ConfigFile 'C:\prj\test\cfg\main.dms' `
   *Tools > Options* in the [[GeoDMS GUI]]. GeoDmsRun prints the value it uses as the first line of its
   output.
 - **Logging.** The GUI's logging settings saved in the registry are **ignored** by GeoDmsRun — use the
-  `/L` option to enable logging.
+  `/L` option to enable logging. **Since GeoDMS 20.24.0** the log file and standard output receive each
+  line within about a second of the time it carries, while the run computes; see *log lines while a run
+  computes* in [[Command line options|Command-line-options]].
 - **The GUI equivalent.** For an interactive session, see [[User Guide GeoDMS GUI|User-Guide-GeoDMS-GUI]];
   for scripting the GUI itself, see [[Gui scripting]].
