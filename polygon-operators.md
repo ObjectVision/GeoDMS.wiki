@@ -146,8 +146,10 @@ A snap-rounding sweep of GeoDMS's own, the fifth family next to the four librari
 - [[dms_split_polygon]] - *split multi-polygons into their single polygons*
 - [[dms_split_union_polygon]] - *dissolve, then split into single polygons*
 - [[dms_split_convex_polygon]] - *split each polygon, holes included, into strictly convex parts (since 20.24.0)*
+- [[dms_split_convex_polygon_keilsnoeyink]] - *the same, with the minimum number of parts for polygons without holes; slower (since 20.24.0)*
 - [[dms_overlay_polygon]] - *all intersecting pairs of two polygon sets, or within one, with their intersection geometry*
-- [[dms_polygon_connectivity]] - *the same pairs, as relations only*
+- [[dms_polygon_connectivity]] - *the same pairs, as relations only; with groups, one pair per pair of groups (since 20.24.0)*
+- [[dms_convex_polygon_connectivity]] - *the same for convex polygons, each pair decided by an exact test instead of the sweep (since 20.24.0)*
 - [[dms_buffer_multi_polygon]] - *grow or shrink each geometry by a distance with rounded corners, as [[geos_buffer_multi_polygon]] does (since 20.24.0)*
 - [[dms_minkowski_sum|minkowski_sum]] - *grow each geometry by a convex kernel*
 - [[dms_minkowski_difference|minkowski_difference]] - *shrink each geometry by a convex kernel*

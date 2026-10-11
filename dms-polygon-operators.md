@@ -24,11 +24,13 @@ Cleaning, dissolving and splitting:
 - [[dms_split_polygon]] - *split multi-polygons into their single polygons, each a separate domain entry*
 - [[dms_split_union_polygon]] - *dissolve, then split into single polygons*
 - [[dms_split_convex_polygon]] - *split each polygon, holes included, into strictly convex parts without holes (since 20.24.0)*
+- [[dms_split_convex_polygon_keilsnoeyink]] - *the same, with the minimum number of parts for polygons without holes; slower (since 20.24.0)*
 
 Overlay and connectivity:
 
 - [[dms_overlay_polygon]] - *all pairs of two polygon sets, or within one, with the intersection geometry of each pair*
-- [[dms_polygon_connectivity]] - *the same pairs, as relations only*
+- [[dms_polygon_connectivity]] - *the same pairs, as relations only; with groups, one pair per pair of groups (since 20.24.0)*
+- [[dms_convex_polygon_connectivity]] - *the same for convex polygons, each pair decided by an exact test instead of the sweep (since 20.24.0)*
 
 Growing and shrinking:
 
@@ -105,7 +107,7 @@ There is no `dms_` simplify operator, and the only `dms_` buffer is [[dms_buffer
 ## examples
 
 - [[Cleaning invalid polygons]] - *cleaning a source, reading a self-intersecting ring, closing slivers with a grid size, cutting a hole*
-- The configurations that pin these operators ship with GeoDMS in `examples\testcases`: `oper_dms_overlay.dms` (the areas of the four operations, the algebraic identities, agreement with the `bp_` and `geos_` results), `oper_dms_overlay_types.dms` (all six point types), `oper_dms_overlay_topology.dms` (the multi polygon layout: several shells, a hole, an island in a lake, rings that touch) `oper_dms_overlay_neg1.dms` to `_neg5.dms` (the four grid refusals and the values unit check), `oper_dms_union_counts.dms` (the dissolve: overlap is union, a ring wound the wrong way adds, partitions, the grid from a ranged and from an unranged dpoint unit), `oper_dms_union_steep.dms` (a snapped steep edge, against the pairwise result), `oper_dms_crossings.dms` (the crossing sweep on its degenerate cases: several edges through one crossing, crossings on lattice points, vertical edges, collinear edges, a self-crossing ring), `oper_dms_minkowski.dms` (exact sums and erosions, a hole smaller than the kernel, kernels per element and off the origin, agreement with the `geos_` and `cgal_` results) with `oper_dms_minkowski_neg1.dms` to `_neg3.dms` (the refused kernels), `oper_dms_buffer.dms` (agreement with [[geos_buffer_multi_polygon]], vertex counts included), and `oper_dms_split_convex.dms` (the convex parts: their counts, their union, strict convexity of every corner, a hole that touches the shell, a thousand elements over three tiles).
+- The configurations that pin these operators ship with GeoDMS in `examples\testcases`: `oper_dms_overlay.dms` (the areas of the four operations, the algebraic identities, agreement with the `bp_` and `geos_` results), `oper_dms_overlay_types.dms` (all six point types), `oper_dms_overlay_topology.dms` (the multi polygon layout: several shells, a hole, an island in a lake, rings that touch) `oper_dms_overlay_neg1.dms` to `_neg5.dms` (the four grid refusals and the values unit check), `oper_dms_union_counts.dms` (the dissolve: overlap is union, a ring wound the wrong way adds, partitions, the grid from a ranged and from an unranged dpoint unit), `oper_dms_union_steep.dms` (a snapped steep edge, against the pairwise result), `oper_dms_crossings.dms` (the crossing sweep on its degenerate cases: several edges through one crossing, crossings on lattice points, vertical edges, collinear edges, a self-crossing ring), `oper_dms_minkowski.dms` (exact sums and erosions, a hole smaller than the kernel, kernels per element and off the origin, agreement with the `geos_` and `cgal_` results) with `oper_dms_minkowski_neg1.dms` to `_neg3.dms` (the refused kernels), `oper_dms_buffer.dms` (agreement with [[geos_buffer_multi_polygon]], vertex counts included), and `oper_dms_split_convex.dms` (the convex parts of both split operators: their counts, the minimum of the Keil-Snoeyink variant, their union, strict convexity of every corner, a hole that touches the shell, a thousand elements over three tiles).
 
 ## see also
 
