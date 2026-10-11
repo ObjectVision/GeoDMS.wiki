@@ -30,7 +30,7 @@ attribute<pand> pand1 (pairs) := parts/polygon_rel[pairs/first_rel];
 attribute<pand> pand2 (pairs) := parts/polygon_rel[pairs/second_rel];
 ```
 
-Every pair of panden then occurs once. When only those pairs are needed, `dms_minkowski_sum` on the whole panden followed by the one-argument form is faster still, 2.6 to 3.1 times on building outlines and CBS buurten, since the split alone costs more than that whole route; the split pays when the parts are needed anyway. For convex polygons, [[dms_convex_polygon_connectivity]] decides each pair without the sweep, which made the connectivity 5 to 20% faster on those data: finding the candidate pairs takes most of the time.
+Every pair of panden then occurs once. When only those pairs are needed, `dms_minkowski_sum` on the whole panden followed by the one-argument form is faster still, 1.2 to 1.8 times on building outlines and CBS buurten; the split pays when the parts are needed anyway. For convex polygons, [[dms_convex_polygon_connectivity]] decides each pair without the sweep, which made the connectivity 5 to 20% faster on those data: finding the candidate pairs takes most of the time.
 
 Unlike the four library variants, **neither argument has to be a valid polygon**: the pairs are decided by the even-odd reading of the [[dms polygon operators]] family. Two polygons form a pair when their intersection encloses an area; polygons that only touch are not a pair, as with [[bp_polygon_connectivity]] and unlike [[geos_polygon_connectivity]].
 

@@ -26,6 +26,8 @@ Cleaning, dissolving and splitting:
 - [[dms_split_convex_polygon]] - *split each polygon, holes included, into strictly convex parts without holes (since 20.24.0)*
 - [[dms_split_convex_polygon_keilsnoeyink]] - *the same, with the minimum number of parts for polygons without holes; slower (since 20.24.0)*
 
+**Since GeoDMS 20.24.0** [[dms_polygon]], [[dms_split_polygon]] and the two convex splits compute the polygons of a tile in parallel. Before, they used one thread per tile, so a domain of one tile, such as a table read from a GeoPackage, was cleaned or split on one thread: the 14,729 CBS buurten took 3.2 s to split into convex parts, and take 0.63 s now on 32 logical processors.
+
 Overlay and connectivity:
 
 - [[dms_overlay_polygon]] - *all pairs of two polygon sets, or within one, with the intersection geometry of each pair*
