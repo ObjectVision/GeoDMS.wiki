@@ -361,6 +361,19 @@ This check is independent of the dictionary restrictions above and does not rely
 
 The same check is what a store over a [[TiledUnit]] written before 20.20.0 trips on, for a different reason: not a changed domain but a tiling the dictionary never recorded. See *a non-default tiling is recorded as a rule* above.
 
+## the Linux build
+
+**Since GeoDMS 20.24.0** the Linux build (`.l`) writes and reads an MMD store as the Windows build does, and the two write the same files. Up to 20.23.1 the Linux build could not write a string or geometry attribute to an MMD store at all, whatever the tiling of its domain. Every such write failed with
+
+```
+mmap(.../s.seq, offset=10, size=20):
+ErrorCode 22: Invalid argument
+```
+
+and left an incomplete index and `.seq` file behind. Reading a store written on Windows went wrong as soon as a tile started at a place in its file that is not a multiple of 4,096 bytes. A fixed-size attribute, such as a `dpoint` of a [[TiledUnit]], failed with the same error. A string or geometry attribute of a domain of more than one tile read back wrong values without any error, and some of these reads ended the program.
+
+Since 20.24.0 a store written on Windows reads correctly on Linux. A store that a Linux build of 20.23.1 or earlier tried to write is incomplete and must be written again.
+
 ## how a reader is expected to declare the storage
 
 A reading configuration names the storage and nothing else: the sub-items come from the dictionary. The reading container may be named freely: the dictionary carries the name of the container that *wrote* the store, and in the usual decoupling pattern the two differ — the writing project may not even be the same project. **Since GeoDMS 20.17.0** that difference is no longer reported as a warning; it is a minor trace naming both, so the event log of a normal run stays clean.
