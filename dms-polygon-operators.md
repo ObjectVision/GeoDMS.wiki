@@ -23,16 +23,24 @@ Cleaning, dissolving and splitting:
 - [[dms_union_polygon]] - *dissolve all polygons into one, optionally grouped by a partition attribute*
 - [[dms_split_polygon]] - *split multi-polygons into their single polygons, each a separate domain entry*
 - [[dms_split_union_polygon]] - *dissolve, then split into single polygons*
+- [[dms_split_convex_polygon]] - *split each polygon, holes included, into strictly convex parts without holes (since 20.24.0)*
+- [[dms_split_convex_polygon_keilsnoeyink]] - *the same, with the minimum number of parts for polygons without holes; slower (since 20.24.0)*
+
+**Since GeoDMS 20.24.0** [[dms_polygon]], [[dms_split_polygon]] and the two convex splits compute the polygons of a tile in parallel. Before, they used one thread per tile, so a domain of one tile, such as a table read from a GeoPackage, was cleaned or split on one thread: the 14,729 CBS buurten took 3.2 s to split into convex parts, and take 0.63 s now on 32 logical processors.
 
 Overlay and connectivity:
 
 - [[dms_overlay_polygon]] - *all pairs of two polygon sets, or within one, with the intersection geometry of each pair*
-- [[dms_polygon_connectivity]] - *the same pairs, as relations only*
+- [[dms_polygon_connectivity]] - *the same pairs, as relations only; with groups, one pair per pair of groups (since 20.24.0)*
+- [[dms_convex_polygon_connectivity]] - *the same for convex polygons, each pair decided by an exact test instead of the sweep (since 20.24.0)*
 
 Growing and shrinking:
 
-- [[dms_minkowski_sum|minkowski_sum]] - *grow each geometry by a kernel: the kernel as a polygon argument, or one of six named shapes at a given size*
-- [[dms_minkowski_difference|minkowski_difference]] - *shrink each geometry by a kernel; the eroding counterpart*
+- [[dms_buffer_multi_polygon]] - *grow or shrink each geometry by a distance with rounded corners, with the arguments of [[geos_buffer_multi_polygon]] and points where GEOS puts them (since 20.24.0)*
+- [[dms_minkowski_sum|minkowski_sum]] - *grow each geometry by a convex kernel: the kernel as a polygon argument, or one of the four convex named shapes at a given size*
+- [[dms_minkowski_difference|minkowski_difference]] - *shrink each geometry by a convex kernel; the eroding counterpart*
+
+**Since GeoDMS 20.24.0** these three compute each element in one sweep, or a convex element without any, and the elements of a tile in parallel. The two Minkowski operators accept convex kernels only since then; the star-shaped variants `'XHV'` and `'XD'` and a kernel polygon that is not convex are refused, see condition 7 of [[minkowski_sum]].
 
 All six polygon value types are supported throughout: [[spoint]], [[ipoint]], [[wpoint]], [[upoint]], [[fpoint]] and [[dpoint]]. That is wider than any of the libraries, where geos is dpoint-only and boost polygon integer-only.
 
@@ -96,12 +104,12 @@ The crossing count is how many intersections were moved onto the grid, the nodin
 
 The infix operators `*`, `+`, `-` and `^` keep their boost polygon binding for integer coordinates ([[bp_intersect]] and its family) and their geos binding for float coordinates ([[geos_intersect]] and its family). To get the fault-tolerant reading, call the operator by name.
 
-There are no `dms_` buffer or simplify operators; use the [[geos|Geos]] ones, which need valid input, or clean first with [[dms_polygon]].
+There is no `dms_` simplify operator, and the only `dms_` buffer is [[dms_buffer_multi_polygon]], for polygons; for points and arcs use the [[geos|Geos]] buffers, and to simplify, use the geos one, which needs valid input, after cleaning with [[dms_polygon]].
 
 ## examples
 
 - [[Cleaning invalid polygons]] - *cleaning a source, reading a self-intersecting ring, closing slivers with a grid size, cutting a hole*
-- The configurations that pin these operators ship with GeoDMS in `examples\testcases`: `oper_dms_overlay.dms` (the areas of the four operations, the algebraic identities, agreement with the `bp_` and `geos_` results), `oper_dms_overlay_types.dms` (all six point types), `oper_dms_overlay_topology.dms` (the multi polygon layout: several shells, a hole, an island in a lake, rings that touch) `oper_dms_overlay_neg1.dms` to `_neg5.dms` (the four grid refusals and the values unit check), `oper_dms_union_counts.dms` (the dissolve: overlap is union, a ring wound the wrong way adds, partitions, the grid from a ranged and from an unranged dpoint unit), `oper_dms_union_steep.dms` (a snapped steep edge, against the pairwise result) and `oper_dms_crossings.dms` (the crossing sweep on its degenerate cases: several edges through one crossing, crossings on lattice points, vertical edges, collinear edges, a self-crossing ring).
+- The configurations that pin these operators ship with GeoDMS in `examples\testcases`: `oper_dms_overlay.dms` (the areas of the four operations, the algebraic identities, agreement with the `bp_` and `geos_` results), `oper_dms_overlay_types.dms` (all six point types), `oper_dms_overlay_topology.dms` (the multi polygon layout: several shells, a hole, an island in a lake, rings that touch) `oper_dms_overlay_neg1.dms` to `_neg5.dms` (the four grid refusals and the values unit check), `oper_dms_union_counts.dms` (the dissolve: overlap is union, a ring wound the wrong way adds, partitions, the grid from a ranged and from an unranged dpoint unit), `oper_dms_union_steep.dms` (a snapped steep edge, against the pairwise result), `oper_dms_crossings.dms` (the crossing sweep on its degenerate cases: several edges through one crossing, crossings on lattice points, vertical edges, collinear edges, a self-crossing ring), `oper_dms_minkowski.dms` (exact sums and erosions, a hole smaller than the kernel, kernels per element and off the origin, agreement with the `geos_` and `cgal_` results) with `oper_dms_minkowski_neg1.dms` to `_neg3.dms` (the refused kernels), `oper_dms_buffer.dms` (agreement with [[geos_buffer_multi_polygon]], vertex counts included), and `oper_dms_split_convex.dms` (the convex parts of both split operators: their counts, the minimum of the Keil-Snoeyink variant, their union, strict convexity of every corner, a hole that touches the shell, a thousand elements over three tiles).
 
 ## see also
 

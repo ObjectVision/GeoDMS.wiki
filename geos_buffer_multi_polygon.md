@@ -49,4 +49,5 @@ attribute<fpoint> contracted_geometry (district) := geos_buffer_multi_polygon(di
 * [geos_buffer_multi_point](geos_buffer_multi_point)
 * [geos_buffer_linestring](geos_buffer_linestring)
 * [bg_buffer_multi_polygon](Bg_buffer_multi_polygon)
+* [dms_buffer_multi_polygon](dms_buffer_multi_polygon) - the same arguments and point placement on the `dms_` sweep, which accepts polygons that are not valid (since 20.24.0)
 

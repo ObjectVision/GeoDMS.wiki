@@ -41,5 +41,6 @@ unit<uint32> parts := dms_split_polygon(district/geometry)
 
 * [[dms polygon operators]] - *the family: the even-odd rule, the grid and what the result looks like*
 * [[dms_split_union_polygon]] - *dissolve first, then split*
+* [[dms_split_convex_polygon]] - *split further, into strictly convex parts without holes*
 * [[geos_split_polygon]], [[bp_split_polygon]], [[bg_split_polygon]], [[cgal_split_polygon]] - *the same operator on the geometry libraries*
 * [[dms_polygon]] - *the clean-up, without splitting*

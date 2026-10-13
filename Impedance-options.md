@@ -138,6 +138,58 @@ Per (OrgZone, DstZone) the first row is the fastest route and each next row is s
 
 </details>
 
+## timedependent
+
+**Since GeoDMS 20.24.0** the optional **timedependent(link_profile_rel,profile_slot_factor,slot_duration,departure_time)** makes the impedance of a link depend on the time at which a route enters it: the departure time plus the impedance of the route up to the start of the link. The Impedance argument is then the impedance at free flow, and a link with a profile is ridden at a speed relative to free flow that changes per time slot, as speed profiles such as those of TomTom give per road element and direction: one relative speed per 5 minutes of a day. A trip that reaches a busy road at 08:10 then rides it at the speed of 08:10, not at that of its departure.
+
+<details><summary>options:</summary>
+
+- the section requires four additional arguments, in this order:
+  - **link_profile_rel**: Links → Profile, the profile of each link, a row in the profile table. Profile is a unit of uint8, uint16 or uint32 with a range that starts at 0. A link without a profile ([[null]]) keeps its Impedance whatever the time.
+  - **profile_slot_factor**: ProfileSlot → factor, per profile and time slot the speed relative to free flow: 1 is free flow, 0.5 half that speed. A float32 or float64 without a [[metric]], positive, also when the impedances are integers. ProfileSlot holds one element per profile and time slot, profile by profile, the order of [[combine]](Profile, TimeSlot); the number of time slots follows from its count, which must be a multiple of the number of profiles.
+  - **slot_duration**: a parameter, the duration of a time slot in the unit of the Impedance, such as 300[s] for slots of 5 minutes.
+  - **departure_time**: OrgZone → Impedance or a single parameter, the time of departure in the unit of the Impedance, counted from the start of the first time slot. Not negative.
+- the time on a link is an integral over the time slots, not the speed of the slot of entry for the whole link: a route that enters a link of 10 minutes at free flow 2 minutes before a slot of half the speed covers 2 minutes of it at free flow and the remaining 8 at half the speed, 18 minutes in all. So a route that enters a link later never leaves it earlier, and the search stays exact for the earliest arrival. With the speed of the slot of entry for the whole link, a route entering just before the end of a slow slot would leave the link later than one entering just after it, and a route could gain by waiting.
+- the profiles repeat, as a daily profile does: a route that is still underway after the last time slot continues in the first.
+- the alternative impedance, link attribute, interaction products, **LinkSet**, **Link_flow** and the traceback are those of the routes found with the time-dependent impedances. **cut(OrgZone_max_imp)** and the **impedance** of the od-pairs are travel times: arrival minus departure.
+- with the **pareto** section the time-dependent impedance is the first criterion; the alternative impedance, the second criterion, does not depend on the time. The search stays exact, as a route that arrives at a node no later and no more expensive than another also stays so on every extension.
+- **timedependent_alt(link_profile_rel,profile_slot_factor,slot_duration,departure_time)**, with the same four arguments in the same place, applies the profiles to the alternative link impedance instead: the second criterion of the **pareto** section, which it requires. A search on distance first, with the distance as Impedance and the travel time at factor 1 as **alternative(link_imp)**, then finds the shortest route exactly and keeps the faster routes with time-dependent travel times; **alt_imp** is that travel time, **pareto(OrgZone_max_imp2)** bounds it and **imp2_epsilon** applies to it. slot_duration and departure_time are then in the unit of the alternative impedance. The two sections cannot be combined.
+- with integer impedances the time on a link is rounded to a whole unit.
+- a profile with one factor throughout gives exactly the Impedance divided by that factor, so profiles of 1 everywhere give the same result as a run without this section.
+- **bidirectional** links ride the same profile in both directions; give each direction its own link and profile when they differ.
+- [[impedance_table]] accepts the section as well, with departure_time as a parameter.
+- cost: one search per departure time, as before, with per link that a route enters one look-up of its time slot and factor. The factors are read as they are given, without a copy, so a profile per link costs the memory of the factor table itself: 4 bytes per profile and time slot in float32.
+
+Example: car trips departing at 07:45, with TomTom speed profiles per road element and direction.
+
+```
+unit<uint32> Profile;                                    // a profile per region and profile id of the day
+unit<uint32> TimeSlot : nrofrows = 288;                  // 5 minutes
+unit<uint32> ProfileSlot := combine(Profile, TimeSlot)
+{
+   attribute<float32> rel_speed := ...;                  // the speed relative to free flow, 1 = free flow
+}
+
+unit<uint32> od := impedance_matrix(
+      'directed;startPoint(Node_rel);endPoint(Node_rel)'
+      ';cut(OrgZone_max_imp)'
+      ';timedependent(link_profile_rel,profile_slot_factor,slot_duration,departure_time)'
+      ';od:impedance,OrgZone_rel,DstZone_rel'
+    , Link/freeflow_time                                 // Link → s, the impedance at free flow
+    , Link/F1, Link/F2                                   // Link → Node
+    , StartPoint/Node_rel, EndPoint/Node_rel
+    , 5400[s]                                            // cut(OrgZone_max_imp): 90 minutes
+    , Link/Profile_rel                                   // link_profile_rel: Link → Profile, null without one
+    , ProfileSlot/rel_speed                              // profile_slot_factor
+    , 300[s]                                             // slot_duration
+    , 27900[s]                                           // departure_time: 07:45
+);
+```
+
+The **impedance** per od-pair is the travel time of a departure at 07:45 through the traffic that the route meets on its way.
+
+</details>
+
 ## interaction
 
 The optional **interaction(OrgZone_min,DstZone_min,v_i,w_j,dist_decay,dist_logit(alpha,beta,gamma),OrgZone_alpha):NrDstZones,D_i,M_ix,SumImp,SumLinkAttr,C_j,M_xj,Link_flow** indicates the application of a free or origin constrained interaction model following the thoughts and notation of Alonso's General Theory of Movement (GTM) with a fixed supply elasticity per destination of 1 (thus *β*<sub>*j*</sub> = 1.0; no constraint on the destination side). Based on [De Vries, Nijkamp & Rietveld (2000)](https://econpapers.repec.org/scripts/redir.pf?u=https%3A%2F%2Fpapers.tinbergen.nl%2F00062.pdf;h=repec:tin:wpaper:20000062).

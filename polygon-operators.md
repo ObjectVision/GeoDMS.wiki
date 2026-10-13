@@ -41,6 +41,21 @@ Two families of operators find the pairs of polygons that meet, one pair per row
 
 **Since GeoDMS 20.23.1** first_rel and second_rel of the `xxx_overlay_polygon` and `xxx_polygon_connectivity` operators are values of the [[domain unit]] of their argument. Before, an argument on a domain unit of another value type than uint32, such as a `unit<uint8>` of provinces, stopped these operators with the internal error *Check Failed Error: dynamic_cast<DerivedPtr>(basePtr) == basePtr*, and on a uint32 domain unit that does not start at 0 the relation held the row number instead of the value.
 
+**Which argument first.** The `xxx_overlay_polygon` and `xxx_polygon_connectivity` operators divide their work by the polygons of the first argument:
+
+- Each polygon of the first argument is compared on one thread with all the polygons of the second argument that its bounding box meets.
+- The polygons of the first argument are spread over the threads, and the tiles of the second argument are handled one after another.
+- **Since GeoDMS 20.22.1** the polygons within one tile of the first argument are spread over the threads too; before, a tile ran on one thread.
+- **Since GeoDMS 20.24.0** that also holds for a tile of only a few polygons.
+- A single polygon is never divided.
+
+So put the argument with the most, and the smallest, polygons first. With a few very large polygons as the first argument, those few comparisons do nearly all the work, each on one thread.
+
+- On the 342 CBS gemeenten against the 14,729 CBS buurten, [[dms_polygon_connectivity]] took 16 to 17 s with the gemeenten first and 6 s with the buurten first (GeoDMS 20.24.0, 32 logical processors).
+- In a country-wide overlay on GeoDMS 20.12.0, a dissolved rural area of a few hundred very large polygons as the first argument did not finish in 10 hours. With the separate source polygons first, dissolved afterwards, it took 5.5 minutes.
+
+Swapping the arguments gives the same pairs, with first_rel and second_rel swapped. To spread one very large polygon over the threads, split it first, for instance with [[dms_split_convex_polygon]], and take the parts together again through its polygon_rel.
+
 #### Ring order (winding) operators:
 
 - [[reverse_polygon]] - *reverse the winding order of every ring, without changing the sequence layout*
@@ -145,7 +160,11 @@ A snap-rounding sweep of GeoDMS's own, the fifth family next to the four librari
 - [[dms_union_polygon]] - *dissolve all polygons into one, optionally grouped by a partition attribute*
 - [[dms_split_polygon]] - *split multi-polygons into their single polygons*
 - [[dms_split_union_polygon]] - *dissolve, then split into single polygons*
+- [[dms_split_convex_polygon]] - *split each polygon, holes included, into strictly convex parts (since 20.24.0)*
+- [[dms_split_convex_polygon_keilsnoeyink]] - *the same, with the minimum number of parts for polygons without holes; slower (since 20.24.0)*
 - [[dms_overlay_polygon]] - *all intersecting pairs of two polygon sets, or within one, with their intersection geometry*
-- [[dms_polygon_connectivity]] - *the same pairs, as relations only*
-- [[dms_minkowski_sum|minkowski_sum]] - *grow each geometry by a kernel*
-- [[dms_minkowski_difference|minkowski_difference]] - *shrink each geometry by a kernel*
+- [[dms_polygon_connectivity]] - *the same pairs, as relations only; with groups, one pair per pair of groups (since 20.24.0)*
+- [[dms_convex_polygon_connectivity]] - *the same for convex polygons, each pair decided by an exact test instead of the sweep (since 20.24.0)*
+- [[dms_buffer_multi_polygon]] - *grow or shrink each geometry by a distance with rounded corners, as [[geos_buffer_multi_polygon]] does (since 20.24.0)*
+- [[dms_minkowski_sum|minkowski_sum]] - *grow each geometry by a convex kernel*
+- [[dms_minkowski_difference|minkowski_difference]] - *shrink each geometry by a convex kernel*
