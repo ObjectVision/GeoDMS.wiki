@@ -57,6 +57,10 @@ Note the names: the unprefixed [[polygon_connectivity]] and [[box_connectivity]]
 
 20.20.0; the grouped forms since 20.24.0
 
+## performance
+
+The work is spread over the threads by the polygons of the first argument, so put the argument with the most, and the smallest, polygons first; see **Which argument first** under [[polygon operators]].
+
 ## example
 
 ```
