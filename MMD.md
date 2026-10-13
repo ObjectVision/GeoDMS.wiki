@@ -122,8 +122,10 @@ A unit declared outside the dictionary keeps its absolute path, as below. A dict
 ## a non-default tiling is recorded as a rule
 
 A [[range]] says how many elements a domain has, not how they were cut into [[tile|tiles]], and the
-stored files are laid out per tile: each tile starts at a new mapping boundary, so the size of a
-`.dat` file follows from the tiling and not from the element count alone. A reader that is given only
+stored files are laid out per tile: an array file holds the tiles one after another, which in a grid
+decides where each cell lies, and the `.seq` file of a string or geometry attribute keeps a table with
+an entry per tile. Before 20.24.0 the size of an array file depended on the tiling as well (see *the
+length of a stored array is checked against the domain* below). A reader that is given only
 a range therefore tiles it the way it tiles any range - 65,536 elements per tile - which is not the
 tiling the writer used.
 
@@ -344,6 +346,10 @@ domain; recreate the storage or restore the domain it was written with.
 ```
 
 Before that, a file holding **more** elements than the domain was accepted silently: the surplus was dropped and the remaining values were handed out as if they belonged to the current domain. Every value could then be attached to the wrong element while all totals stayed plausible, so nothing downstream looked wrong. A file holding **fewer** elements did fail, but as a Windows error from the memory mapping (`CreateFileMapping ... ErrorCode 5: Access is denied`) that named neither the domain nor the sizes.
+
+**Since GeoDMS 20.24.0** a stored array holds exactly the bytes of its values, the tiles one after another. Before, its file was sized as if every tile but the last started on a memory page of 4,096 bytes of its own, so the file ended in zeros wherever a tile does not fill whole pages. That happens in a grid whose tiles at the right and bottom edges are cut off (3.7 percent on top of the values for a 1000 × 1000 grid), and in a domain with a [[TiledUnit]] or an irregular tiling, up to 4 KB per tile. The values themselves were never affected: they always lay back to back. A one-dimensional domain with the default tiling has only whole tiles before its last, and its files are the same in both versions.
+
+A store written before 20.24.0 reads as before: the reader accepts the padded size as well. GeoDMS 20.16.0 up to 20.23.1 refuse a store with padding that 20.24.0 or later wrote, with the message above. Write such a store with the oldest version that has to read it.
 
 For attributes of variable-length values (strings, sequences) the check covers the index array; the accompanying `.seq` file has no length that follows from the domain. Its size is the subject of the next section.
 
