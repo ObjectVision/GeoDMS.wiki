@@ -12,9 +12,13 @@ The number of elements of the new domain unit is the multiplication of the numbe
 
 ## description
 
-The combine function generates [[subitems|subitem]], relations to the individual original domains. In the example *first_rel* for NHDomain and *second_rel* for YearDomain. N.B. when combining large domains, using these relations can explode memory usage. It is advised to prevent using those in those situations. It can therefore be useful to use the combine variant that doesn't create the subitems: [[combine_unit_uint8_16_32_64]].
+The combine function generates [[subitems|subitem]], relations to the individual original domains: *first_rel*, *second_rel*, *third_rel* and so on up to *sixteenth_rel*, one per argument. In the example *first_rel* for NHCity and *second_rel* for YearDomain. The elements are numbered with the last argument varying fastest: element ((a × #B) + b) × #C + c of combine(A, B, C) is the combination of the elements a, b and c.
 
 These [[data items|data item]] contain [[relations|relation]] to the original [[domain unit]] and can be used in a [[lookup]] function to relate [[attributes|attribute]] to the new [[domain unit]], see the example.
+
+N.B. the subitems are attributes over the whole of the new domain unit, so when combining large domains, using them can explode memory usage, even to look up a few elements. It can therefore be useful to use the combine variant that doesn't create the subitems: [[combine_unit_uint8_16_32_64]]. **Since GeoDMS 20.24.0**, for a relation *x_rel* to the combined unit, use first_rel(*x_rel*), second_rel(*x_rel*) and on, or [[combine_rel]](*x_rel*, *position*), instead of `first_rel[x_rel]`: they give the relation to a factor per element of *x_rel*, without data over the combined unit, and work for the variants without subitems too.
+
+**Since GeoDMS 20.24.0** the twelfth subitem is called *twelfth_rel*. Up to 20.23.1 it was spelled *twelveth_rel*; a configuration that refers to that name must be changed.
 
 Use the [[combine_data]] function to combine values of data items, resulting in a data item with the [[unit]] resulting from the combine-function as  [[values unit]].
 
@@ -26,7 +30,7 @@ Use a [[combine_uint8_16_32_64]] function to configure a domain unit for another
 
 ## conditions
 
-The combine-functions combine a maximum of six domain units. Use a combine in a combine if more domain units need to be combined.
+The combine-functions combine a maximum of sixteen domain units. Use a combine in a combine if more domain units need to be combined.
 
 ## performance
 
@@ -46,4 +50,5 @@ unit<uint32> NHCityYear := combine(NHCity, YearDomain)
 
 - [[combine_uint8_16_32_64]]
 - [[combine_data]]
+- [[combine_rel]]
 - [[combine_unit_uint8_16_32_64]]

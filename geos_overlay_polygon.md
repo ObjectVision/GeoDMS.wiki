@@ -38,6 +38,10 @@ The result is a container (new domain unit of type uint32) with:
 
 14.0
 
+## performance
+
+The work is spread over the threads by the polygons of the first argument, so put the argument with the most, and the smallest, polygons first; see **Which argument first** under [[polygon operators]].
+
 ## example
 
 ```

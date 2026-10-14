@@ -49,6 +49,19 @@ Here `/L` does one thing more than in the GUI: it also switches on the *TraceLog
 
 There is no option that caps the memory of a run; that is done from the outside, by starting GeoDmsRun.exe inside a Windows Job Object with a memory limit. See *capping the memory of a batch run* in [[User Guide GeoDMS RUN|User-Guide-GeoDMS-Run]] and [#1257](https://github.com/ObjectVision/GeoDMS/issues/1257).
 
+## log lines while a run computes
+
+**Since GeoDMS 20.24.0** GeoDmsRun writes its log lines while it computes, to standard output and, with `/L`, to the log file, each within about a second of the time it carries. The log file is pushed to disk as the lines come in, so following it with `Get-Content -Wait` or `tail -f` shows the progress of a run as it happens.
+
+Before 20.24.0 a log line was only written when the main thread of GeoDmsRun found time for it, which it does while it waits for other threads. When the main thread did the work itself, nothing was written until that work was done, and then everything at once, each line with its original time. That was always the case with parallel processing switched off (`/C1 /C2 /C3`), and it could happen with parallel processing on as well, in a long step that the main thread runs itself. Such a run looked hung while it was computing: [BAG-Tools#7](https://github.com/ObjectVision/BAG-Tools/issues/7) was an item of 81 minutes whose log stayed silent from its start to its end. A log file also reached the disk only in blocks of about 4 KB, which a progress line every few seconds takes minutes to fill.
+
+What a script that reads the output may notice:
+
+- GeoDmsRun's own lines on standard output and standard error (`Update …`, `Failure: …`, the `@statistics` table) are no longer in strict time order with the log lines around them: a log line produced just before such a line can appear a fraction of a second after it. Every line is still written whole. To order lines by time, use the time each log line carries.
+- A standard output that is redirected to a pipe that nobody reads no longer stops the computation; before 20.24.0 the run stood still until the pipe was read. GeoDmsRun still cannot end before its output is read, and while standard output is blocked the log file receives no new lines either.
+
+The GUI is unchanged: its event log is filled by the GUI thread, as before. See [#1303](https://github.com/ObjectVision/GeoDMS/issues/1303).
+
 ## the log file and fatal errors
 
 **Since GeoDMS 20.18.0** a `/L` log file survives a fatal error, and says what caused it. This applies to both executables.

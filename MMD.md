@@ -122,8 +122,10 @@ A unit declared outside the dictionary keeps its absolute path, as below. A dict
 ## a non-default tiling is recorded as a rule
 
 A [[range]] says how many elements a domain has, not how they were cut into [[tile|tiles]], and the
-stored files are laid out per tile: each tile starts at a new mapping boundary, so the size of a
-`.dat` file follows from the tiling and not from the element count alone. A reader that is given only
+stored files are laid out per tile: an array file holds the tiles one after another, which in a grid
+decides where each cell lies, and the `.seq` file of a string or geometry attribute keeps a table with
+an entry per tile. Before 20.24.0 the size of an array file depended on the tiling as well (see *the
+length of a stored array is checked against the domain* below). A reader that is given only
 a range therefore tiles it the way it tiles any range - 65,536 elements per tile - which is not the
 tiling the writer used.
 
@@ -345,6 +347,10 @@ domain; recreate the storage or restore the domain it was written with.
 
 Before that, a file holding **more** elements than the domain was accepted silently: the surplus was dropped and the remaining values were handed out as if they belonged to the current domain. Every value could then be attached to the wrong element while all totals stayed plausible, so nothing downstream looked wrong. A file holding **fewer** elements did fail, but as a Windows error from the memory mapping (`CreateFileMapping ... ErrorCode 5: Access is denied`) that named neither the domain nor the sizes.
 
+**Since GeoDMS 20.24.0** a stored array holds exactly the bytes of its values, the tiles one after another. Before, its file was sized as if every tile but the last started on a memory page of 4,096 bytes of its own, so the file ended in zeros wherever a tile does not fill whole pages. That happens in a grid whose tiles at the right and bottom edges are cut off (3.7 percent on top of the values for a 1000 × 1000 grid), and in a domain with a [[TiledUnit]] or an irregular tiling, up to 4 KB per tile. The values themselves were never affected: they always lay back to back. A one-dimensional domain with the default tiling has only whole tiles before its last, and its files are the same in both versions.
+
+A store written before 20.24.0 reads as before: the reader accepts the padded size as well. GeoDMS 20.16.0 up to 20.23.1 refuse a store with padding that 20.24.0 or later wrote, with the message above. Write such a store with the oldest version that has to read it.
+
 For attributes of variable-length values (strings, sequences) the check covers the index array; the accompanying `.seq` file has no length that follows from the domain. Its size is the subject of the next section.
 
 ## the size of a string or geometry attribute on disk
@@ -360,6 +366,44 @@ A store written by an older version reads as before and keeps its size until it 
 This check is independent of the dictionary restrictions above and does not rely on them, so it also guards stores whose dictionary carries no restriction — every `.mmd` written before 20.14.0. Expect it to fire on the first run after upgrading when a domain was changed after its `.mmd` was written: such a store must be rewritten.
 
 The same check is what a store over a [[TiledUnit]] written before 20.20.0 trips on, for a different reason: not a changed domain but a tiling the dictionary never recorded. See *a non-default tiling is recorded as a rule* above.
+
+## a write that does not finish leaves no data
+
+**Since GeoDMS 20.24.0** an attribute gets its file in the store only when its write has finished. While it is written, its files have a temporary name with `.~` in it, and the files of the previous version are removed when the new write begins. So a write that does not finish leaves no file for that attribute: an operator that fails halfway, a full disk, a run that is stopped or killed. A reader then fails on that attribute and names the store and the missing file:
+
+```
+MMD storage C:/.../store.mmd has no data for m: the file C:/.../store.mmd/m is missing.
+The write of this attribute did not finish, or never started; write the storage again.
+```
+
+Before, the files of an attribute were created at their full size when its write began, and the dictionary was written before any data, so a store whose write stopped halfway looked complete. A reader read it without any message and got zeros, empty strings or `false` wherever the write had not come. A rewrite that failed did the same to a store that had been complete. **A store that an older version left incomplete still reads without a message**: when a run that wrote a store failed or was stopped, write that store again.
+
+What else changes:
+
+* The previous values of an attribute are gone as soon as its rewrite begins, also when that rewrite fails. A reader then gets the error above, not the old values under a dictionary that no longer describes them.
+* A store holds a file `0Lock`. The process that writes a store holds a lock on it until it ends or closes its configuration, and a second process that starts writing the same store fails at once:
+  ```
+  MMD Error: storage C:/.../store.mmd is being written by another process, which holds C:/.../store.mmd/0Lock.
+  A store is written by one process at a time; try again when that process has finished or closed its configuration.
+  ```
+  A process that has just been stopped can hold the lock for a moment longer, until Windows has finished ending it.
+  Before, two runs could write one store at the same time; on Windows that ended in sharing violations, on Linux in a store that mixed the two. A GeoDMS that only reads the store does not take this lock, and an older version neither reads nor writes `0Lock`.
+* A file with `.~` in its name is what a stopped write left behind. The next write of the store removes it; it is never read.
+* On Windows, a rewrite still waits, with retries, while another program reads the previous version of an attribute, as it did before. The GeoDMS that writes the store may itself still use the previous version, for a computation it started before the rewrite: it keeps reading the old data until it is done, and the rewrite does not wait for that.
+* The dictionary is replaced as a whole when it is updated, so a reader never reads half of one.
+
+## the Linux build
+
+**Since GeoDMS 20.24.0** the Linux build (`.l`) writes and reads an MMD store as the Windows build does, and the two write the same files. Up to 20.23.1 the Linux build could not write a string or geometry attribute to an MMD store at all, whatever the tiling of its domain. Every such write failed with
+
+```
+mmap(.../s.seq, offset=10, size=20):
+ErrorCode 22: Invalid argument
+```
+
+and left an incomplete index and `.seq` file behind. Reading a store written on Windows went wrong as soon as a tile started at a place in its file that is not a multiple of 4,096 bytes. A fixed-size attribute, such as a `dpoint` of a [[TiledUnit]], failed with the same error. A string or geometry attribute of a domain of more than one tile read back wrong values without any error, and some of these reads ended the program.
+
+Since 20.24.0 a store written on Windows reads correctly on Linux. A store that a Linux build of 20.23.1 or earlier tried to write is incomplete and must be written again.
 
 ## how a reader is expected to declare the storage
 
