@@ -73,6 +73,7 @@ Selection functions can be found on the separate page: [[Selection functions]].
 - [[combine_unit_uint8_16_32_64]] - *configures a new unit, without subitems, based on the Cartesian product of other units, with a uint8_16_32_64 values unit*
 - [[combine_uint8_16_32_64]] - *configures a new unit, based on the Cartesian product of other units, with a uint8_16_32_64 values unit*
 - [[combine_data]] - *configures a new attribute, based on the Cartesian product of other data items*
+- [[combine_rel]] - *the relation to one factor of a combined unit, per element: combine_rel(x_rel, position), or first_rel(x_rel) to sixteenth_rel(x_rel)*
 
 <!-- -->
 
