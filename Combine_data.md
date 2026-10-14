@@ -18,7 +18,7 @@ The last relation varies fastest, as in the numbering of [[combine]]: for *combi
 
 **Since GeoDMS 20.24.0** combine_data is an operator that knows the factors of the combine that made *combined_domain*, and uses them:
 
-- Each relation is checked against the factor at its position: its values unit must have the value type, metric, projection and spatial reference of that factor. A literal, such as the 0 in `combine_data(X, 0, id(P))`, passes.
+- Each relation is checked against the factor it stands for: its values unit must have the value type, metric, projection and spatial reference of that factor. A literal, such as the 0 in `combine_data(X, 0, id(P))`, passes. Which factor a relation stands for when combines are nested is described under *combining multiple indices* below.
 - That check compares value types, not which unit it is. Two factors of the same value type, such as two uint32 domains without a metric, can still be swapped without notice, so keep the relations in the order of the factors.
 - The index numbers are taken within the ranges of the factors, so `first_rel(combine_data(X, a_rel, b_rel))` is `a_rel` again.
 - A null in any relation gives null, and so does a value outside the range of its factor.
@@ -35,8 +35,8 @@ When *combined_domain* is not made by a combine function, for instance a unit re
 ## conditions
 
 - The domain units of the relations must match (or be [[void]], as that of a [[parameter]]).
-- One relation per factor of *combined_domain*. When some of the factors are themselves combines, one relation per factor of those is also accepted, see below.
-- The values unit of each relation must match the factor at its position in the combine with which *combined_domain* has been defined.
+- One relation per factor of *combined_domain*. A factor that is itself a combine may instead get one relation per factor of its own, and a relation to a combine of consecutive factors may take the place of those factors, see below.
+- The values unit of each relation must match the factor, or the factors, that it stands for in the combine with which *combined_domain* has been defined.
 
 ## since version
 
@@ -63,6 +63,22 @@ unit<uint32>    A_BC              := combine_unit(A, BC);
 attribute<A_BC> A_BC_rel (domain) := combine_data(A_BC, domain/A_rel, combine_data(BC, domain/B_rel, domain/C_rel));
 attribute<A_BC> same_rel (domain) := combine_data(A_BC, domain/A_rel, domain/B_rel, domain/C_rel);
 ```
+
+**Since GeoDMS 20.24.2** a relation to a combine may also take the place of the factors of that combine, on either side, since (AB)C, A(BC) and ABC number their elements alike:
+
+```
+unit<uint32>    AB                := combine_unit(A, B);
+unit<uint32>    ABC               := combine_unit(A, B, C);
+attribute<AB>   AB_rel   (domain) := combine_data(AB, domain/A_rel, domain/B_rel);
+attribute<ABC>  ABC_rel  (domain) := combine_data(ABC, AB_rel, domain/C_rel);  // the same as combine_data(ABC, domain/A_rel, domain/B_rel, domain/C_rel)
+attribute<A_BC> A_BC_from_AB (domain) := combine_data(A_BC, AB_rel, domain/C_rel); // (AB)C for A(BC)
+```
+
+combine_data pairs the factors of *combined_domain* with the values units of the relations, from the left. Two units that are the same are a pair. Where they are not, a combine on either side stands for its own factors. Two units that are neither the same nor a combine must match as values, as described above. The relations must cover the factors exactly: a relation to combine(A, B, C) for a *combined_domain* of A and B alone is an error, and so is a relation to combine(A, D) in the place of A and B when D does not have as many elements as B.
+
+In 20.24.0 and 20.24.1 only one relation per factor was accepted, or one per factor after unfolding the combines among the factors, and a relation to a combine of some of the factors stopped with *is a combine of 3 factors, but 2 relations were given*. The prelude function before 20.24.0 computed the same index from it without a check.
+
+A one-dimensional index into a grid factor, such as row × number of columns + column in a uint32 relation, does not stand for the grid: the grid is a two-dimensional unit with its own value type and projection. Either give the relation to the grid itself, or combine with a one-dimensional unit of as many elements as the grid, such as `range(uint32, 0, #Grid)`, and give the index to that.
 
 ## example
 
