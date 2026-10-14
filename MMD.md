@@ -367,6 +367,31 @@ This check is independent of the dictionary restrictions above and does not rely
 
 The same check is what a store over a [[TiledUnit]] written before 20.20.0 trips on, for a different reason: not a changed domain but a tiling the dictionary never recorded. See *a non-default tiling is recorded as a rule* above.
 
+## a write that does not finish leaves no data
+
+**Since GeoDMS 20.24.0** an attribute gets its file in the store only when its write has finished. While it is written, its files have a temporary name with `.~` in it, and the files of the previous version are removed when the new write begins. So a write that does not finish leaves no file for that attribute: an operator that fails halfway, a full disk, a run that is stopped or killed. A reader then fails on that attribute and names the store and the missing file:
+
+```
+MMD storage C:/.../store.mmd has no data for m: the file C:/.../store.mmd/m is missing.
+The write of this attribute did not finish, or never started; write the storage again.
+```
+
+Before, the files of an attribute were created at their full size when its write began, and the dictionary was written before any data, so a store whose write stopped halfway looked complete. A reader read it without any message and got zeros, empty strings or `false` wherever the write had not come. A rewrite that failed did the same to a store that had been complete. **A store that an older version left incomplete still reads without a message**: when a run that wrote a store failed or was stopped, write that store again.
+
+What else changes:
+
+* The previous values of an attribute are gone as soon as its rewrite begins, also when that rewrite fails. A reader then gets the error above, not the old values under a dictionary that no longer describes them.
+* A store holds a file `0Lock`. The process that writes a store holds a lock on it until it ends or closes its configuration, and a second process that starts writing the same store fails at once:
+  ```
+  MMD Error: storage C:/.../store.mmd is being written by another process, which holds C:/.../store.mmd/0Lock.
+  A store is written by one process at a time; try again when that process has finished or closed its configuration.
+  ```
+  A process that has just been stopped can hold the lock for a moment longer, until Windows has finished ending it.
+  Before, two runs could write one store at the same time; on Windows that ended in sharing violations, on Linux in a store that mixed the two. A GeoDMS that only reads the store does not take this lock, and an older version neither reads nor writes `0Lock`.
+* A file with `.~` in its name is what a stopped write left behind. The next write of the store removes it; it is never read.
+* On Windows, a rewrite still waits, with retries, while another program reads the previous version of an attribute, as it did before. The GeoDMS that writes the store may itself still use the previous version, for a computation it started before the rewrite: it keeps reading the old data until it is done, and the rewrite does not wait for that.
+* The dictionary is replaced as a whole when it is updated, so a reader never reads half of one.
+
 ## the Linux build
 
 **Since GeoDMS 20.24.0** the Linux build (`.l`) writes and reads an MMD store as the Windows build does, and the two write the same files. Up to 20.23.1 the Linux build could not write a string or geometry attribute to an MMD store at all, whatever the tiling of its domain. Every such write failed with
