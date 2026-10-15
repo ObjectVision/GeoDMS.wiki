@@ -55,6 +55,16 @@ chart stand apart.
 ![](images/GUI/horizontal_line.png)
 * **Toggle _component_**: Toggles the component on or off. 
 
+### labels along the horizontal axis of a chart
+
+**Since GeoDMS 20.19.0** the horizontal axis of a Scatter, Line or Bar Chart is labelled with the names of the rows instead of with their [[index numbers]]: the _label_ attribute configured as [[subitem]] of the [[domain unit]], see [[Domain unit example]], the same attribute that the [[Table View]] shows after the index number and that the Pie Chart lists in its legend. An attribute named _LabelText_ is read as well. Nothing has to be configured beyond that subitem; the axis of a domain without one keeps showing the index numbers, and so does the axis of a domain of more than 4096 rows, which cannot show a label per row anyway. A _label_ that fails to calculate costs the names, not the plot.
+
+**Since GeoDMS 20.20.0** each name is centred under the bar, the point or the category it belongs to. Up to and including GeoDMS 20.19.x the name started at that position and ran to the right, so it stood between its own bar and the next one and could be read as naming the wrong bar. The outermost name is kept inside the band rather than cut off at the edge, so the first and the last one can sit slightly off centre.
+
+Every row keeps its tick mark, but a name that would overprint the one before it is left out, so a chart over many rows shows only part of the names. Which names fit follows from the width of the window: widening it, or zooming in on part of the axis, brings more of them back.
+
+The names appear on the default axis, the one that plots the values against the row number. Choosing an attribute in **Use as X axis ...** in the pop-up menu of the layer control replaces them: a numeric attribute gives a numeric axis, and a non numeric one, a string or a [[relation]], puts its distinct values side by side in order of first appearance and labels those positions with the values themselves. The vertical axis is numeric in every chart, as is the horizontal axis of a Histogram Chart, which plots class boundaries rather than rows. **Since GeoDMS 20.19.0** a numeric axis writes its tick values with the thousand separator when _Show thousand separator_ is activated in Settings > [[GUI options|GUI Options dialog]].
+
 ## Tools
 
 ![](images/GUI/main_menu_tools.png)

@@ -22,6 +22,8 @@ In this example the domain unit direction is configured with 4 entries (rows).
 - The attribute *name* is used to name each entry in the table (it is advised to use name for an attribute, of which the values can be used as [[tree item]] names, see also [[naming conventions]]).
 - An attribute with as name: *label* is configured. This is advised, as these labels are presented every time the id of the domain or a [[relation]] towards this domain is requested in a table. The label is presented after each [[index number|index numbers]] between normal brackets. The labels are not copied to the clipboard or exported.
 
+  The same attribute names the rows elsewhere in the GUI: **since GeoDMS 20.19.0** along the horizontal axis of a Scatter, Line or Bar Chart, and **since GeoDMS 20.23.1** in the legend of a Pie Chart. See [[Main menu]], section View. An attribute named *LabelText* is read where *label* is absent.
+
 For domain units with a small number of elements, this way of configuring is fine. If the number of entries/rows and/or attributes increases, a configuration for a more user friendly way of editing the data is presented in the tabular data paragraph of the [[configuration file]] page, used as [[data source]].
 
 ### deriving the [[cardinality]] and order with an [[expression]]
