@@ -14,9 +14,11 @@ The resulting [[values unit]] is the domain unit of the *polygon_data_item*.
 
 If a point is not located in any polygon, the function results in a [[null]] value (the yellow point in the image). If a point is located in multiple polygons, the function results in one of them, and which one is [[not specified|Deterministic-and-unspecified-results]]: it is the first one that the function's spatial index finds, which follows from how that index is built and can differ between versions of GeoDMS. A configuration, and a test, must not depend on which one it is. If you want to choose among overlapping polygons, use the [[point_in_ranked_polygon]] function; with a constant rank, that takes the polygon with the lowest index.
 
-The first one found is kept because it is fast: a search that stops at the first polygon containing the point does not have to look at the rest. Choosing the lowest index instead made this function about 7 times slower on polygons that do not overlap.
+The first one found is kept because it is fast: a search that stops at the first polygon containing the point does not have to look at the rest. Choosing the lowest index instead made this function about 7 times slower on polygons that do not overlap; since GeoDMS 20.25.0, with the spatial index described below, the search to the end costs much less, but which polygon is found first remains unspecified.
 
 **Since GeoDMS 20.23.1** the spatial index splits its nodes at another size (#1289), and that changed which of several overlapping polygons is found first: a point in 14 identical polygons (numbered 1 to 14) got polygon 14 where it got polygon 3. A configuration with overlapping polygons can therefore get other results for the points in the overlap after upgrading; a point in one polygon only gets the same result as before.
+
+**Since GeoDMS 20.25.0** the spatial index keeps each polygon at a depth that follows from its size (a loose quadtree, #1292). Before, a polygon that crossed or touched one of the lines along which the index divides its area stayed at the top of the index, and every point whose search passed there was tested against it: in a dense set of small polygons, such as parcels or grid cells, thousands of them. A point in one polygon only gets the same result as before. For a point in several overlapping polygons, which one is found first changes again, so such a configuration can get other results for the points in the overlap after upgrading, as in 20.23.1.
 
 ## description
 

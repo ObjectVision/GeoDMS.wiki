@@ -19,6 +19,8 @@ The relations indicate which connections exist, each connection only occurs once
 
 **Since GeoDMS 20.23.1** that order holds within one F1 as well (#1289). Before, the F2 values of one F1 came in the order in which the spatial index found the boxes, which followed from how that index was built; the set of connections was the same.
 
+**Since GeoDMS 20.25.0** the spatial index keeps each box at a depth that follows from its size (a loose quadtree, #1292), which makes this function much faster on many small boxes, such as grid cells or parcels, and its time no longer depends on where they lie. Before, every box was compared with all boxes that crossed or touched a line along which the index divides its area, often a whole row and a whole column of a grid, and one box more or less could change the time several times over. The connections and their order are the same.
+
 This could be very useful to speed up partitioned unions, where the result of this operator can serve as the approximate partition.
 
 <details><summary>see example</summary>
@@ -37,7 +39,7 @@ unit<uint32> SplitUnionedSet := bp_split_union_polygon(SomePolygonSet/geometry[r
 
 ## conditions
 
-1.  The [[composition type|composition]] type of the *polygon_data_item* [[argument]] needs to be polygon with an ipoint, spoint, fpoint, or dpoint [[value type]].
+1.  The [[composition type|composition]] type of the *polygon_data_item* [[argument]] needs to be polygon with an spoint, wpoint, ipoint, upoint, fpoint, or dpoint [[value type]].
 2.  The order of the points in *polygon_data_item* needs to be clockwise for exterior bounds and counter clockwise for holes in polygons (right-hand-rule).
 
 ## since version

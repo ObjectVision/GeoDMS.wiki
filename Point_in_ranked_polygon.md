@@ -35,6 +35,8 @@ The *rank_data_item* argument is used to make an explicit choice for a polygon, 
 
 O(n log p + n * k) where n = number of points, p = number of polygons, and k = average polygon complexity. Similar to [[point_in_polygon]], but additionally considers ranking when multiple polygons contain a point.
 
+**Since GeoDMS 20.25.0** this function is much faster on a dense set of small polygons, such as parcels or grid cells (#1292). It looks at every polygon that may contain a point, not only until it finds one, and the spatial index kept each polygon that crossed or touched one of the lines along which it divides its area at the top, where every point's search tested it. The index now keeps each polygon at a depth that follows from its size; see [[point_in_polygon]]. The results are the same.
+
 ## example
 
 ```
