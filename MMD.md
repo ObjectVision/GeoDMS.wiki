@@ -267,6 +267,12 @@ the identifiers a rule **names**, not on what it computes or resolves to. A rule
 outside the store is stored, even when an equivalent store-local formulation exists, because only
 the names can be re-resolved in a reader that does not have the writing configuration.
 
+**Before GeoDMS 20.25.0** a store-local rule could end up with neither its rule in the dictionary
+nor a file, when another item of the same run had already computed the same expression: an
+attribute `waarde := id(.)` of a unit with the same range as `src`, written after an attribute that
+uses `id(src)`. A store holding nothing else was not created at all. The run exited 0, and the
+reader stopped with `has no data for ...`. Such a store has to be written again.
+
 Two things keep an attribute stored even though its rule is store-local:
 
 * an identifier that names a store item by an **absolute** path (`/project/store/own`). It is
