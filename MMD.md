@@ -206,6 +206,12 @@ materialised. The one exception is a rule whose identifiers **all** name items t
 holds: that rule is recorded in the dictionary and the reader re-applies it, so the store holds no
 bytes for it. See [a store-local rule is kept as a rule](#a-store-local-rule-is-kept-as-a-rule) below.
 
+**Before GeoDMS 20.25.0** an attribute whose values were not produced as an array got no file, while
+the dictionary declared it as data: a value from `const(x, .)` with `x` outside the store, or from
+`id()`, which compute a tile only when it is asked for, and an expression that comes down to one of
+them, such as `union_data(., id(src))` on a holder with the same range as `src`. The run exited 0 and
+the reader failed on that attribute. Such a store has to be written again.
+
 Before this, such content was written once, under the name of whichever item claimed it first, while
 the dictionary went on declaring all of them. Writing exited 0 and reported nothing; the store failed
 on the first use of a missing item, possibly on another machine and months later:
