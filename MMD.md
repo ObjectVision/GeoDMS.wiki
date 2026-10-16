@@ -207,10 +207,12 @@ holds: that rule is recorded in the dictionary and the reader re-applies it, so 
 bytes for it. See [a store-local rule is kept as a rule](#a-store-local-rule-is-kept-as-a-rule) below.
 
 **Before GeoDMS 20.25.0** an attribute whose values were not produced as an array got no file, while
-the dictionary declared it as data: a value from `const(x, .)` with `x` outside the store, or from
-`id()`, which compute a tile only when it is asked for, and an expression that comes down to one of
-them, such as `union_data(., id(src))` on a holder with the same range as `src`. The run exited 0 and
-the reader failed on that attribute. Such a store has to be written again.
+the dictionary declared it as data: a value from `const()` or `id()`, which compute a tile only when it
+is asked for, or an expression that comes down to one of them, such as `union_data(., id(src))` on a
+holder with the same range as `src`. The run exited 0 and the reader failed on that attribute. Such a
+store has to be written again. Since 20.25.0 such an attribute is kept as a rule when its rule names
+only items of the store and units (see below), and gets its file when it depends on data outside the
+store, as `const(x, .)` does for a parameter `x` outside it.
 
 Before this, such content was written once, under the name of whichever item claimed it first, while
 the dictionary went on declaring all of them. Writing exited 0 and reported nothing; the store failed
@@ -269,9 +271,31 @@ attribute<int32> twice(.);
 ```
 
 `derived` and `twice` compute the same values, and the store treats them differently: the test is on
-the identifiers a rule **names**, not on what it computes or resolves to. A rule naming anything
+the identifiers a rule **names**, not on what it computes or resolves to. A rule naming data
 outside the store is stored, even when an equivalent store-local formulation exists, because only
 the names can be re-resolved in a reader that does not have the writing configuration.
+
+A [[unit]] outside the store is not data in this sense. **Since GeoDMS 20.25.0** a unit outside the
+store that a rule names counts as the domain or values unit of an attribute outside the store always
+did: the dictionary writes it by its path, the holder gets an `IntegrityCheck` on its extent (see
+[what the dictionary records about units defined elsewhere](#what-the-dictionary-records-about-units-defined-elsewhere)),
+and declaring it is the reader's responsibility. With `sourcedata/pand` outside the store:
+
+```
+attribute<uint32> nr_verdiepingen (sourcedata/pand) := uint32(sourcedata/pand/hoogte * 0.4f); // data: names an outside attribute
+attribute<bool>   is_hoogbouw     (sourcedata/pand) := nr_verdiepingen > 4;                   // rule
+attribute<uint32> c_lit           (sourcedata/pand) := const(7, sourcedata/pand);              // rule
+attribute<sourcedata/pand> i_pand (sourcedata/pand) := id(sourcedata/pand);                    // rule
+attribute<uint32> c_seven         (sourcedata/pand) := const(seven, sourcedata/pand);          // data: seven is outside
+```
+
+A [[parameter]] outside the store is data like any other attribute, so `c_seven` gets a file. Define
+the parameter inside the store instead and it is stored as a single value, after which
+`const(seven, sourcedata/pand)` is kept as a rule. Before 20.25.0 `c_lit` and `i_pand` were stored as
+data. **What this changes for a reader:** a store written by 20.25.0 or later can name, in its rules
+and in the holder's `IntegrityCheck`, an outside unit that no attribute has as domain or values unit,
+`const(1, None)` with `None` declared outside the store for instance; the reader then has to declare
+that unit as well, or every item of the store fails on the check.
 
 **Before GeoDMS 20.25.0** a store-local rule could end up with neither its rule in the dictionary
 nor a file, when another item of the same run had already computed the same expression: an
