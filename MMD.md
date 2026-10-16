@@ -149,6 +149,13 @@ The rule reproduces the range as well, so no `Range` is written beside it. A dom
 the one a reader derives from the range - the default tiling, and a small domain such as a `uint8`
 code list - keeps the `Range` entry it always had, so the ordinary store is unchanged.
 
+When the holder of the store is itself such a unit, the reader's holder gets the rule:
+`unit<uint32> lees : StorageName = "...", StorageReadOnly = "True";` becomes the `TiledUnit`.
+**Before GeoDMS 20.25.0** the reader did not evaluate that rule in time for a reference to the holder
+itself: its attributes read correctly, but `id(lees)` and `const(x, lees)` failed with
+`Check Failed Error: trd`, and `range(lees, ...)` and `poly2allgrids` over its polygons stopped
+GeoDMS. A tiled unit below a container holder was never affected.
+
 Before this, a store over a [[TiledUnit]] could not be read back at all. What a reader saw depended
 on how many tiles the writer had made:
 
