@@ -70,15 +70,18 @@ The function returns a `unit<uint32>` representing the set of OD pairs, with sub
 
 | subitem | type | description |
 |---------|------|-------------|
-| **org_rel** | OD→OrgZone | Origin zone for each OD pair |
-| **dst_rel** | OD→DstZone | Destination zone for each OD pair |
-| **impedance** | OD→Float64 | Shortest path impedance for each OD pair |
-| **od_org_node** | OD→Node | Entry node for each OD pair (if requested) |
-| **od_dst_node** | OD→Node | Exit node for each OD pair (if requested) |
-| **alt_imp** | OD→Float64 | Alternative impedance sum (if requested) |
-| **link_attr** | OD→Float64 | Link attribute sum along path (if requested) |
+| **OrgZone_rel** | OD→OrgZone | Origin zone of each OD pair (`od:...,OrgZone_rel`) |
+| **DstZone_rel** | OD→DstZone | Destination zone of each OD pair (`od:...,DstZone_rel`) |
+| **impedance** | OD→Impedance | Impedance of the route of each OD pair (`od:impedance`) |
+| **StartPoint_rel** | OD→StartPoint | Start point the route departed from (`od:...,StartPoint_rel`) |
+| **EndPoint_rel** | OD→EndPoint | End point the route arrived at (`od:...,EndPoint_rel`) |
+| **LinkSet** | OD→sequence of Link | Links of the route, from the destination back to the origin (`od:...,LinkSet`); with **pareto** since GeoDMS 20.26.0 |
+| **alt_imp** | OD→alternative Impedance | Alternative impedance summed along the route (`alternative(link_imp):alt_imp`) |
+| **LinkAttr** | OD→link attribute | Link attribute summed along the route (`alternative(link_imp,link_attr):alt_imp,link_attr`); not with **pareto** |
 
 With the **pareto** option (GeoDMS 20.18 and later), routes are searched on (impedance, alternative impedance) with Pareto-dominance pruning and the OD-pair set holds one row per Pareto-optimal route, so several rows per (origin zone, destination zone) combination can occur; the subitems then describe each row's route, and StartPoint_rel/EndPoint_rel tell which start and end point that route used. See [Impedance options](Impedance-options) for the specification and its requirements.
+
+**Since GeoDMS 20.26.0** the **LinkSet** can be asked for with **pareto** as well (issue #1325): each row of the front gets the links of its own route, so a map can show every option for an (origin zone, destination zone) combination, the fastest and the cheapest route and those in between. The rows themselves are the same as without **LinkSet**. Up to 20.25.0 the combination stopped with an error. See the pareto section of [Impedance options](Impedance-options).
 
 **Since GeoDMS 20.23.1** the pareto section takes an optional **imp2_epsilon** argument, `pareto(imp2_epsilon)` or `pareto(OrgZone_max_imp2,imp2_epsilon)`: a relative tolerance for the second criterion, so that per node, and per (origin zone, destination zone), a slower route is only kept when its alternative impedance is more than that fraction below that of the cheapest route kept before it: with 0.01, more than 1% cheaper. That bounds the number of rows per pair when link costs are finely grained, at the price of an approximated front; the first row per pair remains the fastest route. Since 20.23.1 the tolerance is relative; before it was a bucket width in the unit of the second criterion, which is now refused (see [[Impedance options]]). The rows of several searches or modes are reduced to a front afterwards with [[pareto_optimal]], or to a thinned front with [[pareto_optimal_eps]].
 
