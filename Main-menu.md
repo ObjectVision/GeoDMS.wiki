@@ -43,7 +43,7 @@ icons apart is what tells the two charts apart: the bins of a histogram touch, t
 chart stand apart.
 
 * **Histogram Chart**: Activate a chart with a histogram of the active data item's (classified) values.
-* **Scatter Chart**: Activate a chart that plots the active data item's values against their row number.
+* **Scatter Chart**: Activate a chart that plots the active data item's values against their row number, or against the X axis that their domain names (see below).
 * **Line Chart**: Activate a chart that connects the active data item's values, in row order, with a line.
 * **Bar Chart**: Activate a chart that draws the active data item's values as vertical bars.
 * **Pie Chart**: Activate a chart that draws every row of the active data item as a slice of its total. **Since GeoDMS 20.23.1.** The total is the sum of the values; each slice is sized by its share, drawn clockwise from twelve o'clock in row order, with its percentage inside when there is room. The legend on the right lists every row with its colour, its name (the _label_ attribute configured as [[subitem]] of the [[domain unit]], see [[Domain unit example]], or the row number when there is none), its value and its percentage. Right-click the layer in the legend and choose _Show chart as ... Donut_ to draw the slices as a ring with the total in its hole; the window title follows the choice. A null value is not a part, and a negative value cannot be part of a total: neither is drawn or counted, and the event log says how many values were left out. A boolean attribute counts every _true_ as one. Selecting slices works as in the other charts, with the selection tools of the toolbar, and a selection made in a [[Table View]] or [[Map View]] of the same domain colours the slices here. The chart is enabled for the same items as the other four charts: a data item with numeric or boolean values.
@@ -64,6 +64,21 @@ chart stand apart.
 Every row keeps its tick mark, but a name that would overprint the one before it is left out, so a chart over many rows shows only part of the names. Which names fit follows from the width of the window: widening it, or zooming in on part of the axis, brings more of them back.
 
 The names appear on the default axis, the one that plots the values against the row number. Choosing an attribute in **Use as X axis ...** in the pop-up menu of the layer control replaces them: a numeric attribute gives a numeric axis, and a non numeric one, a string or a [[relation]], puts its distinct values side by side in order of first appearance and labels those positions with the values themselves. The vertical axis is numeric in every chart, as is the horizontal axis of a Histogram Chart, which plots class boundaries rather than rows. **Since GeoDMS 20.19.0** a numeric axis writes its tick values with the thousand separator when _Show thousand separator_ is activated in Settings > [[GUI options|GUI Options dialog]].
+
+### the X axis that a domain names
+
+**Since GeoDMS 20.26.0** a [[domain unit]] can name the X axis of its charts: the attribute of the domain with [[DialogType]] _XAxis_. A Scatter, Line or Bar Chart of another attribute of that domain then opens with that attribute on the horizontal axis, as if it had been chosen in **Use as X axis ...**, which shows it checked; _Row number (default)_ there goes back to the row numbers. For example, with
+
+```
+unit<uint32> Option: nrofrows = 3
+{
+   attribute<float32> Price      : [2.5, 4.0, 7.5];
+   attribute<float32> TravelTime : [55, 40, 30], DialogType = "XAxis";
+   attribute<string>  Label      : ['bus', 'train', 'car'];
+}
+```
+
+the Scatter Chart of _Option/Price_ plots price against travel time. A domain unit that refers to another one, `unit<uint32> D := Option`, takes the X axis of _Option_, as it takes its _label_. The chart of the XAxis attribute itself, and a chart over a domain without one, plot against the row number as before, and so did every chart up to and including GeoDMS 20.25.0. The X axis is taken when the chart opens, or when an attribute is dropped onto a chart window; changing it afterwards with **Use as X axis ...** works as before.
 
 ## Tools
 

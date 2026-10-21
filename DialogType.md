@@ -23,3 +23,4 @@ Together with the [[DialogData]] property, this property defines how data is vis
 -   ***LabelFont***: Defines the font for labels in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Label visualisation|Label visualisation]].
 -   ***MinPixSize***: Defines the lower limit of the scale range to visualise a layer. See [[Scale dependent visualisation]].
 -   ***MaxPixSize***: Defines the upper limit of the scale range to visualise a layer. See [[Scale dependent visualisation]].
+-   ***XAxis***: Configure this option for an attribute of a [[domain unit]] to name it as the X axis of the charts of that domain: since GeoDMS 20.26.0 a Scatter, Line or Bar Chart of another attribute of the domain opens with it on the horizontal axis instead of the row number. See [[Main menu]], section View, and [[Domain unit example]].
