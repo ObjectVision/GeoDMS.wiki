@@ -94,3 +94,4 @@ The first option is the cheapest and needs a car, the second is the cheapest wit
 - [[min_index]]
 - [[impedance_matrix]] and the **pareto** section of [[Impedance options]]
 - [[select_with_attr_by_cond]]
+- [[Spatial joins and allocation]] - where this fits among the other join and selection functions

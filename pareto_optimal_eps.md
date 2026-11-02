@@ -108,3 +108,4 @@ The options without a car come first. With the price exact, the cheapest of them
 - [[pareto_optimal]]
 - [[impedance_matrix]] and the **pareto** section of [[Impedance options]]
 - [[select_with_attr_by_cond]]
+- [[Spatial joins and allocation]] - where this fits among the other join and selection functions

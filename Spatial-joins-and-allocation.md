@@ -60,6 +60,16 @@ attribute<turbine> nearest_turbine (dwelling) := dwelling2turbine/point_rel[min_
 
 The pair domain is the inner join; the three attributes are the left join grouped by dwelling. A dwelling with no turbine within reach has no pair, so it gets 0, null and null.
 
+## thinning a pair domain to its Pareto front
+
+A pair domain built from more than one criterion does not always have a single best match: the cheapest shop is not the nearest one, the fastest route is not the cheapest. Keeping only the candidates that nothing else beats on every criterion, instead of every candidate or one picked by a single rule, is itself a selection, and [[pareto_optimal]] is the function for it: a boolean attribute of the pair domain, true for the pairs that no other pair of the same partition dominates (equal or better on every criterion, better on at least one).
+
+Computed directly, that selection is a self-join: every pair of a partition compared with every other pair of the same partition, k² comparisons for a partition of k candidates, the `A CROSS JOIN B WHERE cond` idiom of the first table on this page, applied here to a domain and itself. pareto_optimal sorts the rows once per partition and sweeps that order instead, at roughly k log k. [[pareto_optimal_eps]] applies the same rule with a tolerance per criterion, to thin a front further when many near ties are not worth keeping apart as separate options.
+
+The `pareto` section of [[impedance_matrix]] runs the identical dominance test inline, during the route search itself (see [[Impedance options]]): there the partition is the origin destination pair and the criteria are a route's impedance and its alternative impedance, so the search already returns only the Pareto-optimal routes, several rows per origin destination pair instead of one. pareto_optimal is for the same selection applied afterwards, to the routes of several such searches or several modes put together, or to any other pair domain whose rows were not already reduced while it was built.
+
+Where the functions of the previous section each choose for a row by one rule (nearest, containing, shortest), pareto_optimal chooses nothing on its own: it discards the pairs that a remaining pair of the same partition is clearly at least as good as, and leaves the choice among what is left to the modeller, by a further rule or by keeping the whole front.
+
 ## left joins, already aggregated
 
 When only the nearest match per row is wanted, a function that decides it internally is cheaper than a pair domain followed by an aggregation, and is the only option where the pairs would not fit. Each of these results in one value per row of the left domain:
@@ -91,7 +101,7 @@ A spatial model has customers with a location and shops with a location, and no 
 
 2. **A derived set of candidates.** Which pairs are *possible*: within 500 m, inside the service area, reachable within 30 minutes. This is what the spatial pre-selection functions compute, and their pair domain is a candidate table: it says what could be, not what is. The cutoff that bounds it is a modelling assumption — the distance beyond which a customer is assumed not to shop — and it is the first thing that has no counterpart in the order table.
 
-3. **A chosen relation, by a rule.** Each customer goes to the nearest shop; each point lies in one polygon; each origin uses its shortest route. [[connect]], [[point_in_polygon]] and [[impedance_table|impedance_table(...)]] decide by such a rule and produce a relation, with a null for the rows for which the rule finds nothing. The decision is still row by row: what one customer does has no effect on the others, and that is as far as a left join reaches. Service areas and catchments are these relations, aggregated. Location-allocation analysis — where to site the facilities so that the resulting assignment is best — evaluates candidate sitings by the assignment each of them induces: the assignment is computed by these functions, the search over sitings is a model built on top of them, not a function.
+3. **A chosen relation, by a rule.** Each customer goes to the nearest shop; each point lies in one polygon; each origin uses its shortest route. [[connect]], [[point_in_polygon]] and [[impedance_table|impedance_table(...)]] decide by such a rule and produce a relation, with a null for the rows for which the rule finds nothing. The decision is still row by row: what one customer does has no effect on the others, and that is as far as a left join reaches. When the rule needs more than one criterion and no single candidate wins on all of them, the row-by-row decision can keep a short list instead of one choice, with [[pareto_optimal]], still without effect between rows. Service areas and catchments are these relations, aggregated. Location-allocation analysis — where to site the facilities so that the resulting assignment is best — evaluates candidate sitings by the assignment each of them induces: the assignment is computed by these functions, the search over sitings is a model built on top of them, not a function.
 
 4. **A distributed relation.** No single shop is chosen; a customer's demand is spread over all shops within reach, more to the attractive ones and less to the far ones. The join table acquires a *weight*, $M_{ij}$, and a customer's row is split fractionally over many products, which no order table does. This is the spatial interaction model of the `interaction(…)` section of [[impedance_matrix]], following Alonso's theory of movement, with the distance decay and the elasticity $α$ as its parameters, see [[Impedance options]]. The flows summed per destination are what a shop attracts; summed over the links that carry them, they are the traffic.
 
@@ -104,4 +114,5 @@ The steps compose. The candidate pairs of step 2 are what keep steps 3 to 5 trac
 - [[Relational model versus Semantic arrays]] and [[Relational functions]]
 - [[Network functions]], [[Impedance functions]] and [[Allocation functions]]
 - [[point-polygon operators]]
+- [[pareto_optimal]] and [[pareto_optimal_eps]], for thinning a pair domain to its non-dominated rows
 - the [Accessibility Modelling wiki](https://github.com/ObjectVision/AccessibilityModelling/wiki) for the methods behind steps 3 and 4, and the [Land Use Modelling wiki](https://github.com/ObjectVision/LandUseModelling/wiki) for step 5
