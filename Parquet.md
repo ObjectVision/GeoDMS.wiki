@@ -64,6 +64,34 @@ attribute<startgebouwopties_python> py_rel (results) := rlookup(results/externe_
 attribute<Classifications/GebouwOptie> GebouwOptie_rel (results) := py_rel -> GebouwOptie;
 ```
 
+### GeoParquet written by geopandas or pyarrow
+
+**Since GeoDMS 20.29.0** a GeoParquet file whose geometry column carries the `geoarrow.wkb` extension type, as files written by geopandas with pyarrow do, is read as fast as one written by GDAL. For such a column the Parquet driver of GDAL determines the geometry type of the layer by reading every geometry when the file is opened, and the GeoDMS opens a file more than once during a read, so these files took about twice as long. The GeoDMS now sets the [[GDAL configuration option|GDAL-Options]] `OGR_PARQUET_COMPUTE_GEOMETRY_TYPE=NO` on every read with [[gdal.vect]], and GDAL then reports the geometry type of such a layer as unknown. Files written by GDAL, such as those of [[gdalwrite.vect]] and ogr2ogr, are not affected: GDAL takes their type from the GeoParquet metadata.
+
+For a file with the `geoarrow.wkb` column this means:
+
+- a geometry that is not configured gets its [[composition]] from the first feature that has a geometry;
+- a configured geometry is no longer compared with the geometry type in the file, so a configured composition that does not match the file is not reported when the file is opened;
+- the attributes _geometry_z_ and _geometry_m_ are no longer added for coordinates with Z or M values.
+
+Setting the option yourself brings back the earlier behaviour, at the earlier cost:
+
+```
+container Percelen
+:  StorageName     = "%SourceDataDir%/BRP/brp_2025.parquet"
+,  StorageType     = "gdal.vect"
+,  StorageReadOnly = "True"
+{
+   parameter<string> GDAL_ConfigurationOptions := 'OGR_PARQUET_COMPUTE_GEOMETRY_TYPE=YES';
+   unit<uint32> brp_2025
+   {
+      attribute<rdc_meter> geometry (poly);
+   }
+}
+```
+
+A value for this option set as an environment variable is also respected.
+
 ## Write
 
 The following example shows how to write a _.parquet_ file with the [[gdalwrite.vect]] StorageManager.

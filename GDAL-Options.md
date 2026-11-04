@@ -39,6 +39,8 @@ For instance setting SQLite journal file to 'OFF':
 1. parameter<string> GDAL_ConfigurationOptions: ['OGR_SQLITE_JOURNAL=OFF'];
 ```
 
+**Since GeoDMS 20.29.0** every read with [[gdal.vect]] sets `OGR_PARQUET_COMPUTE_GEOMETRY_TYPE=NO`, unless _GDAL_ConfigurationOptions_ or an environment variable sets that option; see [[Parquet]] for why and what it changes.
+
 ## combining options
 Options can be combined, for multiple options always use an [[attribute]]. The following example shows the configuration of reading a geoTiff with LZW compression, predictor level 2 and multithreading:
 
