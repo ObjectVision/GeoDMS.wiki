@@ -11,6 +11,8 @@ The GeoDMS supports two ways of reading (Geo)Tiff files:
     - palette based (Geo)Tiff files
 - tiff StorageManager
 
+**Since GeoDMS 20.29.0** both read (Geo)Tiff files compressed with ZSTD, which GDAL writes with `COMPRESS=ZSTD`, such as the water depth maps of the Klimaateffectatlas. Before, such a file did not open, with "ZSTD compression support is not configured" and "Cannot open TIFF file due to missing codec ZSTD", in every build but the GLOBIO one (`.g`), whose libtiff comes from conda and had the codec already.
+
 ### gdal.grid
 The following example shows how to read a (Geo)Tiff file with [[gdal.grid]]. 
 
