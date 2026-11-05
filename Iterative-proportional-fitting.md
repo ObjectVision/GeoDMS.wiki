@@ -28,3 +28,4 @@ as proxy.
 and [here](https://www.rivm.nl/bibliotheek/rapporten/711931004.pdf)
 - [LAND USE SCANNER: An integrated GIS based model for long term projections of land use in urban and rural areas, Maarten Hilferink and Piet    Rietveld](http://www.springerlink.com/content/25ejd7vyu6vbbcej/) Article on SpringerLink describing the Continuous Allocation in the Land Use Scanner
 - [video on the number type of exact solutions](https://www.youtube.com/watch?v=-uIwboK4nwE) and related [paper of Eric Rowland and Jason Wu](https://arxiv.org/abs/2409.02789)
+- [[Spatial joins and allocation]], step 4, for where this fitting sits among the other join and allocation functions
