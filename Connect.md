@@ -52,7 +52,9 @@ The value type of all arguments must match.
 ## performance
 
 - **Variant 1 (point-to-point)**: O(n log m) where n = number of origin points and m = number of destination points. Builds spatial index on destinations.
-- **Variant 2 (point-to-arc/polygon)**: O(n * k + m * log m) where n = number of points, m = number of arc/polygon segments, and k = average segments per geometry. Creates cut points and new connections.
+- **Variant 2 (point-to-arc/polygon)**: O(n log m + n * c + m log m) where n = number of points, m = number of arcs or polygons, and c = the cost of finding the nearest segment of an arc that the search yields for a point. Creates cut points and new connections.
+
+**Since GeoDMS 20.29.0** c no longer grows with the number of vertices of a long arc or polygon (#1334). Before, the search read every segment of each arc it considered for a point, so a point cost about the number of vertices of those arcs: on one machine, connecting 1 million points to 400 square rings took 18 s when each ring had 10 001 vertices and 0.3 s when it had 5. Now an arc or polygon of at least 32 vertices gets the bounding boxes of runs of consecutive segments, about the square root of its number of segments per run, and the search passes over the runs that lie too far away to hold the nearest segment. The same points take 1 s. The results are exactly the same as before, including which of equally near segments is taken. The boxes are built once per call, when there are at least as many points as such arcs, at one box per run. [[connect_info]], [[dist_info]], [[connect_eq]] and [[connect_ne]] use them too; the reversed argument order (variant 3) and [[connect_matrix]] do not yet.
 
 ## example
 

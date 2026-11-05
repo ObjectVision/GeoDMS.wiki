@@ -11,6 +11,8 @@ The dist_info(*arcs*, *points*) function is used to get the distance between the
 
 **Since GeoDMS 20.19.2** the two geometry arguments may be given in the other order: dist_info(*points*, *arcs*) results in an [[attribute]] of the domain unit of the *arcs*, holding for each arc the distance to the nearest of the *points*. This is the same as the dist attribute of the reversed [[connect_info]]; see that page for what the reversed order means and for the domain unit of the optional *maxSqrDist*. An arc for which no point qualifies gets the maximum float value.
 
+**Since GeoDMS 20.29.0** dist_info(*arcs*, *points*) finds the nearest segment of a long arc or polygon without reading all its segments (#1334): on one machine, 1 million points to 400 rings of 10 001 vertices take 0.7 s instead of 16 s. See the performance section of [[connect]]. The results are the same.
+
 ## description
 
 The *arcs* should contain unique geometries. Use the [[unique]] function to make a domain unit with unique geometries.

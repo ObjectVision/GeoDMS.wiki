@@ -68,7 +68,9 @@ The value type of *arcs* and *points* must match.
 
 ## performance
 
-O(n * log m + n * k) where n = number of points, m = number of arc segments, and k = average segments per geometry. Same complexity as [[connect]] variant 2, but returns detailed connection information instead of new geometry.
+O(n * log m + n * c) where n = number of points, m = number of arcs or polygons, and c = the cost of finding the nearest segment of an arc that the search yields for a point. Same complexity as [[connect]] variant 2, but returns detailed connection information instead of new geometry.
+
+**Since GeoDMS 20.29.0** a long arc or polygon no longer costs a point in proportion to its number of vertices, for connect_info, [[connect_info_eq]], [[connect_info_ne]] and [[dist_info]] in the order *arcs*, *points* (#1334): 1 million points to 400 rings of 10 001 vertices take 0.7 s instead of 16 s on one machine. See the performance section of [[connect]] for how. The results are the same.
 
 ## example
 ```
