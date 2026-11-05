@@ -27,7 +27,11 @@ The point_in_polygon function was used in earlier versions of the GeoDMS to rast
 
 ## performance
 
-O(n log p + n * k) where n = number of points, p = number of polygons, and k = average polygon complexity. Builds a spatial index on polygons for efficient lookup. For large-scale rasterization, prefer [[poly2grid]].
+The function builds a spatial index over the polygons and tests each point against the polygons whose bounding box holds it: O(n log p + n * c), where n = number of points, p = number of polygons, and c = the cost of testing a point against such a polygon. For large-scale rasterization, prefer [[poly2grid]].
+
+**Since GeoDMS 20.29.0** a point that is tested against a polygon of many vertices reads a small part of them (#1320). Before, the test walked all vertices of the polygon, so c grew with the number of vertices: on one machine, 10 million points over 400 squares took 11.3 s when each square had 10 001 vertices on its boundary and 0.2 s when it had 5. Now a polygon of at least 32 vertices gets an edge index: its height is cut into horizontal slabs, about one per 8 vertices, each with the edges that reach into it, and a point tests only the edges of its own slab. The same 10 million points take 0.36 s. The results are exactly the same as before.
+
+The edge index is built only where it pays off: for the polygons whose bounding box touches the bounding box of all the points, and only when there are at least 4 points per such polygon. So the addresses of one village tested against all neighbourhoods of a country index only the neighbourhoods around the village, and a few points tested against many detailed polygons use no index. The index takes at most 4 edge numbers of 4 bytes per vertex of an indexed polygon, as much as the coordinates of a dpoint polygon, and is released when the function is done. [[point_in_ranked_polygon]] and [[point_in_all_polygons]] use the same index.
 
 ## applies to
 

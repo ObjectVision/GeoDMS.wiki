@@ -37,6 +37,8 @@ O(n log p + n * k) where n = number of points, p = number of polygons, and k = a
 
 **Since GeoDMS 20.25.0** this function is much faster on a dense set of small polygons, such as parcels or grid cells (#1292). It looks at every polygon that may contain a point, not only until it finds one, and the spatial index kept each polygon that crossed or touched one of the lines along which it divides its area at the top, where every point's search tested it. The index now keeps each polygon at a depth that follows from its size; see [[point_in_polygon]]. The results are the same.
 
+**Since GeoDMS 20.29.0** a point tested against a polygon of many vertices reads only the edges near its own row, through an edge index per polygon of at least 32 vertices, built when there are at least 4 points per such polygon (#1320). With polygons of thousands of vertices, such as municipalities or countries, the function is many times faster; see [[point_in_polygon]] for how it works and what it costs. The results are the same.
+
 ## example
 
 ```
