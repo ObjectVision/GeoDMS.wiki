@@ -41,6 +41,12 @@ For instance setting SQLite journal file to 'OFF':
 
 **Since GeoDMS 20.29.0** every read with [[gdal.vect]] sets `OGR_PARQUET_COMPUTE_GEOMETRY_TYPE=NO`, unless _GDAL_ConfigurationOptions_ or an environment variable sets that option; see [[Parquet]] for why and what it changes.
 
+## where to configure the options
+
+The GeoDMS looks the option items up by name from the item with the [[StorageName]]: first among its own [[subitems|subitem]], then in the containers around it, as for any other name. So they can be configured in the storage item itself or next to it, as the examples on [[csv]] and [[ESRI Shapefile]] do.
+
+**Since GeoDMS 20.29.0** an option item that is a subitem of a storage being written with [[gdalwrite.vect]] or [[gdalwrite.grid]] is no longer written to that storage itself. Before, the write took it for a column: [[gdalwrite.vect]] ended with *Domain mismatch between Domain of attribute (...) and layerDomain ( : void)*, [[gdalwrite.grid]] with *Failure during Writing*, and a layer [[unit]] that was itself the storage lost its geometry. Configured next to the storage, the options always worked.
+
 ## combining options
 Options can be combined, for multiple options always use an [[attribute]]. The following example shows the configuration of reading a geoTiff with LZW compression, predictor level 2 and multithreading:
 
