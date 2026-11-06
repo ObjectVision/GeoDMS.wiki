@@ -1,8 +1,8 @@
 *Allocation [[functions|Operators and functions]] discrete_alloc*
 
-[Land-use allocation](https://github.com/ObjectVision/LandUseModelling/wiki) is the process of the assignment of land resources for various usage purposes. It is used to find the allocation of land use to land units that maximize total suitability, given a set of claims, when endogenous interactions are disregarded. The following two allocation processes are distinguished:
+[Land-use allocation](https://github.com/ObjectVision/LandUseModelling/wiki/Allocation) is the process of the assignment of land resources for various usage purposes. It is used to find the allocation of land use to land units that maximize total suitability, given a set of claims, when endogenous interactions are disregarded. The following two allocation processes are distinguished:
 
-1.  *continuous*: each unit of land is allocated to a percentage, indicating the expected value of each land use type for this land unit. The continuous allocation (aka probabilistic allocation) can be configured with the [[loop]] operator; see, for example, the Land Use Scanner Student Edition configuration.
+1.  *continuous*: each unit of land is allocated to a percentage, indicating the expected value of each land use type for this land unit. The continuous allocation (aka probabilistic allocation) can be configured with the [[loop]] operator; see, for example, the configuration of the [Land Use Scanner demo](https://github.com/ObjectVision/LandUseModelling/wiki/Land-Use-Scanner---demo-version), and [Continuous Allocation](https://github.com/ObjectVision/LandUseModelling/wiki/Continuous-Allocation) for a description of this concept.
 2.  *discrete*: each unit of land is allocated to one out of a limited set of land use types, see [[Discrete Allocation|Discrete-Allocation]] for a description of this concept. Use the discrete_alloc function, described on this page, for this allocation process.
 
 ## syntax

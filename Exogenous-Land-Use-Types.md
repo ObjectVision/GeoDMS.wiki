@@ -1,4 +1,4 @@
-[[Exogenous Land Use Types]] are types of
+Exogenous [land use types](https://github.com/ObjectVision/LandUseModelling/wiki/Land-use#land-use-types) are types of
 land use that are not allocated by an
 allocation model, in contrast to [[Endogenous Land Use Types]].
 

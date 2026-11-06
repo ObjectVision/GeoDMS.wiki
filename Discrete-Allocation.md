@@ -4,7 +4,7 @@
 
 Discrete allocation is the assignment of each land unit (usually a [[grid]] cell) to exactly one land use type out of a limited set of competing types, such that the total suitability of the resulting land use pattern is maximized while regional minimum and maximum claims per land use type are respected.
 
-This optimization problem is a variant of the Hitchcock transportation problem, see [Tokuyama, T. and Nakano, J. (1995) Efficient algorithms for the Hitchcock transportation problem. SIAM Journal on Computing 24(3): 563-578](http://dl.acm.org/citation.cfm?id=139440). Its application to land use modelling is described in [Koomen, E., Hilferink, M. and Borsboom-van Beurden, J. (2011) Introducing Land Use Scanner](https://link.springer.com/chapter/10.1007/978-94-007-1667-4_1), paragraph 1.3.3.
+This optimization problem is a variant of the Hitchcock transportation problem, see [Tokuyama, T. and Nakano, J. (1995) Efficient algorithms for the Hitchcock transportation problem. SIAM Journal on Computing 24(3): 563-578](http://dl.acm.org/citation.cfm?id=139440). Its application to land use modelling is described in [Koomen, E., Hilferink, M. and Borsboom-van Beurden, J. (2011) Introducing Land Use Scanner](https://doi.org/10.1007/978-94-007-1822-7_1), paragraph 1.3.3.
 
 In the GeoDMS, discrete allocation is performed by the [[discrete_alloc|Function-discrete-alloc]] function and its variants, see [[Allocation functions|Allocation-functions]]. A worked-out configuration can be found in the [[Discrete Allocation Example|Discrete-Allocation-Example]].
 
@@ -38,3 +38,4 @@ The GeoDMS implementation finds the shadow prices by sampling and scaling: it st
 - [[AtomicRegions]]
 - [[FeasibilityTest]]
 - [[Tile By Tile Heuristic|Tile-By-Tile-Heuristic]] for allocation problems larger than what fits in memory
+- [discrete allocation in land use modelling](https://github.com/ObjectVision/LandUseModelling/wiki/Discrete-Allocation) on the Land Use Modelling wiki, with the mathematical formulation and its relation to the semi assignment problem

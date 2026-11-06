@@ -1,6 +1,6 @@
 *[[Allocation functions]] full script example*
 
-The discrete [allocation](https://github.com/ObjectVision/LandUseModelling/wiki/Allocation) is used to allocate [land use types](https://github.com/ObjectVision/LandUseModelling/wiki/Land-Use-Types) to [[grid]] cells with the [[allocation functions]].
+The discrete [allocation](https://github.com/ObjectVision/LandUseModelling/wiki/Allocation) is used to allocate [land use types](https://github.com/ObjectVision/LandUseModelling/wiki/Land-use#land-use-types) to [[grid]] cells with the [[allocation functions]].
 
 The example presents how to configure all [[arguments|argument]] and the function itself.
 
