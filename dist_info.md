@@ -13,6 +13,8 @@ The dist_info(*arcs*, *points*) function is used to get the distance between the
 
 **Since GeoDMS 20.29.0** dist_info(*arcs*, *points*) finds the nearest segment of a long arc or polygon without reading all its segments (#1334): on one machine, 1 million points to 400 rings of 10 001 vertices take 0.7 s instead of 16 s. See the performance section of [[connect]]. The results are the same.
 
+**Since GeoDMS 20.29.0** it also takes the candidate arcs nearest first (#1334), which matters among many short arcs: on a laptop, 1 million points to the same rings cut into 4 million arcs of two points take 7 to 9 s instead of 118 to 240 s. The results are the same.
+
 ## description
 
 The *arcs* should contain unique geometries. Use the [[unique]] function to make a domain unit with unique geometries.

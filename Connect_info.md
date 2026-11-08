@@ -72,6 +72,8 @@ O(n * log m + n * c) where n = number of points, m = number of arcs or polygons,
 
 **Since GeoDMS 20.29.0** a long arc or polygon no longer costs a point in proportion to its number of vertices, for connect_info, [[connect_info_eq]], [[connect_info_ne]] and [[dist_info]] in the order *arcs*, *points* (#1334): 1 million points to 400 rings of 10 001 vertices take 0.7 s instead of 16 s on one machine. See the performance section of [[connect]] for how. The results are the same.
 
+**Since GeoDMS 20.29.0** these operators also take the candidate arcs nearest first (#1334), so that many short arcs, such as roads cut into segments, cost a point about as much as a few long ones: on a laptop, 1 million points to the same rings cut into 4 million arcs of two points take 8 s instead of 141 to 222 s. See [[connect]]. The dist and the arc that is taken are the same as before. Of equally near segments of one polygon with several rings, or of one arc with several linestrings, the one that gives CutPoint, InArc, InSegm and SegmID can differ from 20.28.0: it no longer depends on the other arcs.
+
 ## example
 ```
 container location2road := connect_info(road/geometry, location/geometry);
