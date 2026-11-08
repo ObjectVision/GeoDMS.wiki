@@ -109,6 +109,17 @@ unit<uint32> input_export := src/woningen
 
 Attributes of all value types, except for value types of the point group, are written. The value types are stored in the file, so a reading process gets correctly typed columns without an accompanying `.csvt`.
 
+A Parquet file holds one table. A container with several [[domain units|domain unit]] under one
+_gdalwrite.vect_ storage writes the first and fails on the second, with
+_gdal Error: error(6): CreateLayer() not supported by this dataset_. Give each domain unit a
+storage of its own, or use a [[GeoPackage|Geopackage]], which holds a layer per domain unit.
+
+### export from the GUI
+
+**Since GeoDMS 20.29.0** GeoParquet is one of the formats of the [[Export primary data|Export-primary-data]]
+dialog, and the one it proposes for an item with geometry. A container of several tables is
+exported as a folder with a `.parquet` file per table.
+
 ## use for data exchange with Python
 
 A typical pattern is to let the GeoDMS write a Parquet input file, run a Python script on it, and read the Parquet output back. Running the script and reading its output are ordered automatically by using the [ExitCode](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-) of [[exec_ec]] in the [[StorageName]] of the output; writing the input, however, has to be a [[GeoDmsRun|User-Guide-GeoDMS-Run]] call of its own, because *exec_ec* runs at meta-information time and a GeoDMS write happens later. See [[exec_ec]] for the mechanism and a worked end-to-end example.

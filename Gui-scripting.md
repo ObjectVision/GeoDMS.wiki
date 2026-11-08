@@ -78,13 +78,23 @@ code was 0 whatever the script had reported.
 **Since GeoDMS 20.19.0.** The verb is the scripted equivalent of right-clicking a tree item,
 choosing Export Primary Data and pressing Export without touching the dialog: it takes no
 arguments, and driver, folder and file name are the ones the dialog fills in for the active item.
-For a mappable item that is the native ESRI Shapefile writer, into
-`%localDataProjDir%/<parent item path>/<item name>.shp`; for an item that is not mappable it is
-CSV. The export writes one line to the event log naming the item, the resulting file and the
-driver, so a script that redirects the log with `/L` can assert on where the export went:
+For a mappable item that is [[GeoParquet|Parquet]], into
+`%localDataProjDir%/<parent item path>/<item name>.parquet`; for an item that is not mappable it
+is CSV. **Since GeoDMS 20.29.0**: before, a mappable item was written with the native ESRI
+Shapefile writer, to `<item name>.shp`, so a script that checks for that file has to look for the
+`.parquet` now (see [[Export primary data|Export-primary-data]]). The export writes one line to
+the event log naming the item, the resulting file and the driver, so a script that redirects the
+log with `/L` can assert on where the export went:
 
 ```text
-Export /Output_PerProvincie to C:/LocalData/scratch/Output_PerProvincie.shp with driver ESRI Shapefile, native
+Export /Output_PerProvincie to C:/LocalData/scratch/Output_PerProvincie.parquet with driver GeoParquet (*.parquet)
+```
+
+A container of several tables in a format that holds one table per file is written to a folder
+with a file per table, and the line then names that folder:
+
+```text
+Export /db to C:/LocalData/scratch/db with driver GeoParquet (*.parquet), one file per table
 ```
 
 Two things to know when scripting it:
