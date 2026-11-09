@@ -57,4 +57,11 @@ Note what this means when upgrading: an export that has always appeared to succe
 reporting an error on the first run after the upgrade. Nothing became more fragile — the failure
 was there before and was being swallowed. The [[eventlog]] shows which item failed and why.
 
+**Since GeoDMS 20.29.0** this also holds for a CSV export with **Use native driver** ticked of a
+table, or a container of tables, in which an attribute cannot be computed. Before, the GUI closed
+at once with exit code 3 and a *std::terminate* message in the log, and the file of that table was
+left empty (#1340). The file of a table is now created only after all its attributes have been
+computed, so a table that fails leaves an earlier export of it as it was. In a container of
+tables, the tables before the failing one have been written and the ones after it have not.
+
  
