@@ -12,14 +12,14 @@ bg_simplify_multi_polygon(*multi_polygon_data_item, simplifyfactor*) results in 
 The *bg_* prefix of the function name indicates that the implementation of the operator uses the [boost geometry](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/index.html) library, more specifically, the
 [simplify](https://www.boost.org/doc/libs/1_80_0/libs/geometry/doc/html/geometry/reference/algorithms/simplify/simplify_3.html) function.
 
-A variant _bg_simplify_single_polygon_ with the same signature can be used to simplify single polygons.
+[[bg_simplify_polygon]], with the same signature, simplifies the rings of single polygons one by one.
 
 ## applies to
 
 - [[attribute]] *multi_polygon_data_item* with a point [[value type]] 
 - parameter simplifyfactor with a [[float64]] value type
 
-**Since GeoDMS 20.23.1** *simplifyfactor* must be a parameter with a defined value of 0 or more. An attribute with a value per element was accepted and the value of the first element applied to every element; it now stops with *the tolerance must be a parameter*. A negative or null value stops with *the tolerance must be a defined value of 0 or more*; before, a negative value gave an error of the geos library for the geos_ operators, and a null an undefined result for the bg_ operators.
+*simplifyfactor* must be a parameter with a defined value of 0 or more. An attribute is refused with *the tolerance must be a parameter*, and a negative or null value with *the tolerance must be a defined value of 0 or more*.
 
 ## conditions
 

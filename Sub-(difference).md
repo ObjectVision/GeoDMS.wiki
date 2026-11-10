@@ -16,7 +16,7 @@ The sub-function can, for example, be used to create a mask polygon.
 
 ## applies to
 
-data items *polygon_data_itemA* and *polygon_data_itemB* with an ipoint or spoint [[value type]]. A dpoint or fpoint is also allowed since version 15.6.0.
+data items *polygon_data_itemA* and *polygon_data_itemB* with an ipoint or spoint [[value type]], for which [[bp_difference]] is applied, or an fpoint or dpoint value type, for which [[geos_difference]] is applied. For other point types, or for the reading of the [[dms polygon operators]], call a difference operator by its name; see [[polygon operators]].
 
 ## conditions
 

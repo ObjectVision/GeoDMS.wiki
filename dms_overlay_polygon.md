@@ -11,7 +11,7 @@ dms_overlay_polygon finds the pairs of polygons that overlap and computes the in
 
 With two arguments the pairs run between two polygon sets: every polygon of the first with every polygon of the second that it overlaps. With one argument the pairs are those within a single set; each pair occurs once, with first_rel < second_rel, and a polygon is never paired with itself.
 
-Unlike the four library variants, **neither argument has to be a valid polygon**: each pair is read under the even-odd rule of the [[dms polygon operators]] family, which is what makes an overlay possible on a source that self-intersects or has flipped rings without repairing it first.
+Unlike the four library variants, neither argument has to be a valid polygon: each pair is read under the even-odd rule of the [[dms polygon operators]] family, which is what makes an overlay possible on a source that self-intersects or has flipped rings without repairing it first.
 
 Two polygons form a pair when their intersection encloses an area. Polygons that only touch, along a shared edge or in one point, are not a pair, as with [[bp_overlay_polygon]] and unlike [[geos_overlay_polygon]].
 
@@ -40,7 +40,7 @@ A relation is absent when its argument is a [[parameter]] (a [[void]] domain).
 
 ## performance
 
-The work is spread over the threads by the polygons of the first argument, so put the argument with the most, and the smallest, polygons first; see **Which argument first** under [[polygon operators]].
+The work is spread over the threads by the polygons of the first argument, so put the argument with the most, and the smallest, polygons first; see which argument first under [[polygon operators]].
 
 ## example
 

@@ -17,7 +17,7 @@ Only [dpoint](Dpoint) (double precision) coordinates are supported. For [fpoint]
 * [attribute](Attribute) *polygon_data_item* with a polygon [value type](Value-type)
 * [parameter](Parameter) *simplifyfactor* with a [float64](Float64) value type
 
-**Since GeoDMS 20.23.1** *simplifyfactor* must be a parameter with a defined value of 0 or more. An attribute with a value per element was accepted and the value of the first element applied to every element; it now stops with *the tolerance must be a parameter*. A negative or null value stops with *the tolerance must be a defined value of 0 or more*; before, a negative value gave an error of the geos library for the geos_ operators, and a null an undefined result for the bg_ operators.
+*simplifyfactor* must be a parameter with a defined value of 0 or more. An attribute is refused with *the tolerance must be a parameter*, and a negative or null value with *the tolerance must be a defined value of 0 or more*.
 
 ## conditions
 

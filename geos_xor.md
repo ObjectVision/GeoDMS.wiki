@@ -12,7 +12,7 @@ The operator is applied element-by-element. Both domains need to match, or one o
 
 The *geos_* prefix of the function name indicates that the implementation of the operator uses GEOS.
 
-This operator is also automatically invoked by the `^` operator when used with [fpoint](Fpoint) or [dpoint](Dpoint) polygon data items.
+The `^` operator does not apply this operator: on fpoint and dpoint polygon data items it is refused, so call geos_xor by its name. On spoint and ipoint polygons `^` applies [[bp_xor]].
 
 ## applies to
 
@@ -44,6 +44,6 @@ attribute<fpoint> geometry_xor (district) := geometry_A ^ geometry_B;
 * [geos_union](geos_union)
 * [geos_difference](geos_difference)
 * [bg_xor](bg_xor)
-* [[dms_xor]] - *GeoDMS's own implementation, for input that is not valid, with an optional grid size as tolerance*
+* [[dms_xor]], the implementation of GeoDMS itself, for input that is not valid, with an optional grid size as tolerance
 
 

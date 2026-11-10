@@ -4,8 +4,8 @@
 
 ## syntax
 
-- bp_overlay_polygon (*first_polygon_data_item*, *second_polygon_data_item*) (formerly known as [[overlay_polygon]], a name that was removed in GeoDMS 18.0.0)
-- bp_overlay_polygon (*polygon_data_item*): the pairs within one polygon set, each pair once (first_rel < second_rel), with their intersection geometry. **Since GeoDMS 15.7.0.**
+- bp_overlay_polygon (*first_polygon_data_item*, *second_polygon_data_item*)
+- bp_overlay_polygon (*polygon_data_item*): the pairs within one polygon set, each pair once (first_rel < second_rel), with their intersection geometry.
 
 ## description
 

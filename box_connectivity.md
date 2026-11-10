@@ -5,11 +5,11 @@
 
 ## definition
 
-box_connectivity(*lower_bound(polygon_data_item)*, *upper_bound(polygon_data_item)*) results in a new uint32 [[domain unit]] with **one entry for each 'connection'** in the *polygon_data_item* [[argument]].
+box_connectivity(*lower_bound(polygon_data_item)*, *upper_bound(polygon_data_item)*) results in a new uint32 [[domain unit]] with one entry for each 'connection' in the *polygon_data_item* [[argument]].
 
 A 'connection' is a pair of bounding boxes that overlap or touch. The polygons themselves are not looked at, so a connection is a candidate pair, not a proof that the two polygons meet: [[polygon_connectivity]] and the [[xxx_polygon_connectivity|bp_polygon_connectivity]] operators test the geometry, at a higher cost.
 
-**Since GeoDMS 20.23.1** boxes that meet only along an edge or at a corner are connected too, as the definition above says (#1291). For float coordinates a box is closed, so such boxes have that edge or corner in common. For integer coordinates a box is half-open, it runs up to but not including its upper bound, so such boxes are adjacent: the upper bound of one is the lower bound of the other. Before, only boxes that had an interior in common were reported: polygons that tile, such as grid cells or parcels made from a raster, had no connection with any of their neighbours, and [[connected_parts]] over the result made each of them a part of its own. Such a configuration now gets more connections and fewer, larger parts; a 10 by 10 grid of squares gets 342 connections where it got none.
+Boxes that meet only along an edge or at a corner are connected too. For float coordinates a box is closed, so such boxes have that edge or corner in common. For integer coordinates a box is half-open: it runs up to but not including its upper bound, so such boxes are adjacent, the upper bound of one being the lower bound of the other. So polygons that tile, such as grid cells or parcels made from a raster, are connected to their neighbours, and [[connected_parts]] over the result joins them: a 10 by 10 grid of squares gives 342 connections.
 
 ## description
 
@@ -17,9 +17,7 @@ The function results in an F1 and F2 [[attribute]] with [[relations|relation]] t
 
 The relations indicate which connections exist, each connection only occurs once (a connection between polygon 0 and 1 only occurs as F1: 0 and F2: 1 and not vice versa). The connections are ordered on F1 and, within one F1, on F2.
 
-**Since GeoDMS 20.23.1** that order holds within one F1 as well (#1289). Before, the F2 values of one F1 came in the order in which the spatial index found the boxes, which followed from how that index was built; the set of connections was the same.
-
-**Since GeoDMS 20.25.0** the spatial index keeps each box at a depth that follows from its size (a loose quadtree, #1292), which makes this function much faster on many small boxes, such as grid cells or parcels, and its time no longer depends on where they lie. Before, every box was compared with all boxes that crossed or touched a line along which the index divides its area, often a whole row and a whole column of a grid, and one box more or less could change the time several times over. The connections and their order are the same.
+The spatial index keeps each box at a depth that follows from its size, a loose quadtree. That keeps the function fast on many small boxes, such as grid cells or parcels, and makes its time independent of where they lie.
 
 This could be very useful to speed up partitioned unions, where the result of this operator can serve as the approximate partition.
 

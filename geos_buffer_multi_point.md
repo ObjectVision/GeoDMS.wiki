@@ -20,13 +20,13 @@ The *geos_* prefix of the function name indicates that the implementation of the
 * [parameter](Parameter) *buffer_distance* with a [Float64](Float64) value type
 * [parameter](Parameter) *nrPointsInCircle* with a [UInt8](UInt8) value type
 
-## changed restriction
+## arc or polygon geometry as first argument
 
-Since version 20.2.0 the first argument is expected to have **multipoint** [composition](Composition). Passing an **arc** or **polygon** attribute is deprecated: it still works but produces a deprecation warning, and from GeoDMS 21 it is an error. Construct genuine multipoint geometry with [points2multi_point](Points2sequence). Before 20.2.0 this operator accepted arc or polygon geometry (their coordinates were treated as a set of points).
+The first argument has multipoint [composition](Composition). An arc or polygon attribute as first argument is deprecated: it works, with a deprecation warning, and GeoDMS 21 will refuse it. Make multipoint geometry with [[points2multi_point]].
 
 ## buffering the vertices of arc or polygon geometry
 
-If you want to buffer the **vertices** of an existing **arc** or **polygon** attribute as a set of points, first convert that geometry to **multipoint** composition. Decompose it into its vertices with [sequence2points](Sequence2points) and rebuild a multipoint with [points2multi_point](Points2sequence), grouping by the relation back to the original geometry:
+To buffer the vertices of an arc or polygon attribute as a set of points, first convert that geometry to multipoint composition. Decompose it into its vertices with [sequence2points](Sequence2points) and rebuild a multipoint with [points2multi_point](Points2sequence), grouping by the relation back to the original geometry:
 
 ```
 // geom is an (arc) or (polygon) attribute on domain district
@@ -35,7 +35,7 @@ attribute<fpoint> mpoints (district, multipoint) := points2multi_point(vertices/
 attribute<fpoint> buffer_geometry (district)     := geos_buffer_multi_point(mpoints, 50.0, 8b);
 ```
 
-The buffered result is the same as it was when arc or polygon geometry was passed directly before 20.2.0; the conversion only makes the multipoint composition explicit, so no deprecation warning is issued.
+The result is the same as when the arc or polygon attribute is passed directly. The conversion only makes the multipoint composition explicit, so there is no deprecation warning.
 
 ## conditions
 
@@ -55,13 +55,13 @@ attribute<fpoint> buffer_geometry (road)             := geos_buffer_multi_point(
 
 ## see also
 
-* [geos_buffer](geos_buffer) - picks the buffer variant by composition
+* [geos_buffer](geos_buffer), which picks the buffer variant by composition
 * [geos_buffer_point](geos_buffer_point)
 * [geos_buffer_linestring](geos_buffer_linestring)
 * [geos_buffer_multi_polygon](geos_buffer_multi_polygon)
 * [bg_buffer_multi_point](Bg_buffer_multi_point)
 * [bp_buffer_multi_point](bp_buffer_multi_point)
 * [cgal_buffer_multi_point](cgal_buffer_multi_point)
-* [points2multi_point](Points2sequence) - construct multipoint geometry
+* [points2multi_point](Points2sequence), which makes multipoint geometry
 
 *GeoDMS ©[Object Vision BV](https://objectvision.nl/). Source code distributed under [GNU GPL-3](https://github.com/ObjectVision/GeoDMS/blob/v14/license.txt). Documentation distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).*

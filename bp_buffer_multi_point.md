@@ -29,9 +29,9 @@ The *bp_* prefix of the function name indicates that the implementation of the o
 
 This function results in problems for (integer) coordinates larger than 2^25 (after translation where the first point is moved to (0, 0)). If your integer coordinates, for instance, represent mm, 2^25[mm] = about 33 [km]. We advise you to keep the size of your integer coordinates limited.
 
-## changed restriction
+## arc or polygon geometry as first argument
 
-Since version 20.2.0 the first argument is expected to have **multipoint** [composition type](Composition). Passing an **arc** or **polygon** attribute is deprecated: it still works but produces a deprecation warning, and from GeoDMS 21 it is an error. Construct genuine multipoint geometry with [points2multi_point](Points2sequence). Before 20.2.0 this operator accepted arc or polygon geometry (their coordinates were treated as a set of points).
+The first argument has multipoint [composition type](Composition). An arc or polygon attribute as first argument is deprecated: it works, with a deprecation warning, and GeoDMS 21 will refuse it. Make multipoint geometry with [[points2multi_point]].
 
 ## since version
 

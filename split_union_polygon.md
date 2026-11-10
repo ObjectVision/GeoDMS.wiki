@@ -1,5 +1,7 @@
 *[[Geometric functions]] split_union_polygon*
 
+The unprefixed name split_union_polygon is not an operator: an expression that uses it fails with an unknown-operator error. The [[boost polygon]] implementation is [[bp_split_union_polygon]], with the same argument, so adding the `bp_` prefix repairs such an expression. For double precision coordinates, use [[geos_split_union_polygon]]; see [[polygon operators]] for the other implementations.
+
 ## syntax
 
 - split_union_polygon(*polygon_data_item*)
@@ -32,14 +34,12 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 
 ## since version
 
-7.042
-
-Since GeoDMS 20 this operator name is no longer available. Use [[bp_split_union_polygon]] for integer coordinates or [[geos_split_union_polygon]] for double precision coordinates instead.
+7.042; removed in 20.7.0
 
 ## example
 
 ```
-unit<uint32> split_union := split_union_polygon(multipolygon/geometry);
+unit<uint32> split_union := bp_split_union_polygon(multipolygon/geometry);
 ```
 
 ## see also

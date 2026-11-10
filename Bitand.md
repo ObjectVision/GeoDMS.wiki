@@ -12,7 +12,7 @@ The [[values unit]] of the resulting data item is the values unit of data item *
 
 ## description
 
-bitand is a bitwise operation.
+bitand is a bitwise operation. On two polygon attributes it gives their intersection element by element, as the `*` operator does: [[bp_intersect]] for spoint and ipoint coordinates, [[geos_intersect]] for fpoint and dpoint coordinates.
 
 ## applies to
 

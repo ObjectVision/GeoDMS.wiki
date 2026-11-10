@@ -6,7 +6,7 @@
 
 ## description
 
-dms_split_polygon(*polygon_data_item*) splits every multi-polygon of the argument into its single polygons and results in a new uint32 [[domain unit]] with one entry per part. Each element is first read under the even-odd rule of the [[dms polygon operators]] family, so **the argument does not have to be a valid polygon**.
+dms_split_polygon(*polygon_data_item*) splits every multi-polygon of the argument into its single polygons and results in a new uint32 [[domain unit]] with one entry per part. Each element is first read under the even-odd rule of the [[dms polygon operators]] family, so the argument does not have to be a valid polygon.
 
 The result carries two [[subitems|subitem]]:
 

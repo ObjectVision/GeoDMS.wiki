@@ -1,5 +1,7 @@
 *[[Geometric functions]] split_partitioned_union_polygon*
 
+The name split_partitioned_union_polygon is not an operator: an expression that uses it fails with an unknown-operator error. Dissolving per group and then splitting is [[bp_split_union_polygon]](*polygon_data_item*, *relation*) in the [[boost polygon]] implementation, so writing `bp_split_union_polygon` for `split_partitioned_union_polygon` repairs such an expression. For double precision coordinates, use [[geos_split_union_polygon]]; see [[polygon operators]] for the other implementations.
+
 ## syntax
 
 - split_partitioned_union_polygon(*polygon_data_item*, *relation*)
@@ -19,12 +21,12 @@ attribute *polygon_data_item* with an ipoint or spoint [[value type]]
 
 ## since version
 
-7.042
+7.042; removed in 20.7.0
 
 ## example
 
 ```
-unit<uint32> split_dissolve := split_partitioned_union_polygon(multipolygon/geometry, id(multipolygon));
+unit<uint32> split_dissolve := bp_split_union_polygon(multipolygon/geometry, id(multipolygon));
 ```
 
 ## see also

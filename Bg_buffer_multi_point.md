@@ -21,12 +21,12 @@ function.
 ## applies to
 
 - [[attribute]] *multipoint_data_item* with a point [[value type]] and [[composition type|composition]] multipoint
-- [[data item]] *size* with a [[float64]] value type (until version 14.11.2 argument *size* could only be a parameter)
-- [[data item]] *nr_angles* with a [[uint8]] value type (until version 14.11.2 argument *nr_angles* could only be a parameter)
+- [[data item]] *size* with a [[float64]] value type: a parameter, or an attribute with one value per element
+- [[data item]] *nr_angles* with a [[uint8]] value type: a parameter, or an attribute with one value per element
 
-## changed restriction
+## arc or polygon geometry as first argument
 
-Since version 20.2.0 the first argument is expected to have [[composition type|composition]] **multipoint**. Passing an **arc** or **polygon** attribute is deprecated: it still works but produces a deprecation warning, and from GeoDMS 21 it is an error. Construct genuine multipoint geometry with [[points2sequence|points2multi_point]]. Before 20.2.0 this operator accepted arc or polygon geometry (their coordinates were treated as a set of points).
+The first argument has [[composition type|composition]] multipoint. An arc or polygon attribute as first argument is deprecated: it works, with a deprecation warning, and GeoDMS 21 will refuse it. Make multipoint geometry with [[points2multi_point]].
 
 ## since version
 
@@ -39,7 +39,7 @@ attribute<fpoint> points   (district, multipoint) := points2multi_point(point, S
 attribute<fpoint> buffer_circles (district, polygon) := bg_buffer_multi_point(points, 10.0, 16b);
 ```
 
-more examples of buffer functions can be found here: [[Buffer processing|buffer processing example]]
+More examples of buffer functions are on the page [[Buffer processing|buffer processing example]].
 
 ## see also
 
@@ -49,4 +49,4 @@ more examples of buffer functions can be found here: [[Buffer processing|buffer 
 - [[geos_buffer_multi_point]]
 - [[bp_buffer_multi_point]]
 - [[cgal_buffer_multi_point]]
-- [[points2sequence|points2multi_point]] - construct multipoint geometry
+- [[points2sequence|points2multi_point]], which makes multipoint geometry

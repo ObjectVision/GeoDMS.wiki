@@ -12,7 +12,7 @@ The [[values unit]] of the resulting data item is the values unit of data item *
 
 ## description
 
-bitor is a bitwise operation.
+bitor is a bitwise operation. On two polygon attributes it gives their union element by element, as the `+` operator does: [[bp_union]] for spoint and ipoint coordinates, [[geos_union]] for fpoint and dpoint coordinates.
 
 ## applies to
 

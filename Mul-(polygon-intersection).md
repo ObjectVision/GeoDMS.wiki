@@ -19,7 +19,7 @@ Use the [[area]] function on the results of the multiplied polygons to find out 
 
 ## applies to
 
-data items *polygon_data_itemA* and *polygon_data_itemB* with an ipoint or spoint [[value type]].
+data items *polygon_data_itemA* and *polygon_data_itemB* with an ipoint or spoint [[value type]], for which [[bp_intersect]] is applied, or an fpoint or dpoint value type, for which [[geos_intersect]] is applied. For other point types, or for the reading of the [[dms polygon operators]], call an intersect operator by its name; see [[polygon operators]].
 
 ## conditions
 

@@ -8,8 +8,6 @@ dms_buffer_multi_polygon grows or shrinks every polygon by a distance, with roun
 
 ## description
 
-**Since GeoDMS 20.24.0.**
-
 dms_buffer_multi_polygon(*polygon_data_item*, *buffer_distance*, *quadrantSegments*) results in a polygon data item with, per element, the area within *buffer_distance* of the element: every edge shifted outward by exactly *buffer_distance*, and every convex corner rounded. A negative *buffer_distance* shrinks the element instead; distance 0 gives the element cleaned.
 
 *quadrantSegments* is the number of segments per quarter circle, as [[geos_buffer_multi_polygon]] takes its third argument: a corner of 90 degrees gets that many segments, a sharper or blunter corner proportionally more or fewer (the corner's turn divided by a quarter turn, times *quadrantSegments*, rounded), each of equal angle. 0 cuts a corner off straight. This is where GEOS puts the points too, so a configuration can switch between the `geos_` and the `dms_` buffer with the same arguments and get results that agree to far below a millimetre:

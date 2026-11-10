@@ -13,14 +13,14 @@ dms_polygon_connectivity finds the pairs of polygons that overlap and returns th
 
 With one argument the pairs are those within a single set, each once, with first_rel < second_rel. With two arguments they run between two sets.
 
-**Since GeoDMS 20.24.0** a group can be given to every polygon: a uint32 attribute on the domain of each polygon argument, both groups with the same [[values unit]]. The grouped forms answer which *groups* overlap, through their polygons:
+A group can be given to every polygon: a uint32 attribute on the domain of each polygon argument, both groups with the same [[values unit]]. The grouped forms answer which *groups* overlap, through their polygons:
 
-* **Two polygons of the same group are never a pair.**
-* **One pair per pair of groups.** Of all overlapping pairs between two groups, only the first in the order of (`first_rel`, `second_rel`) is returned. As soon as such a pair is known, the later candidates between those two groups are not compared at all, which is where the time is saved.
-* **Direction.** With one set, `dms_polygon_connectivity(polygons, group)`, the pairs run forward and a pair of groups has no direction: groups a and b give one pair. With two sets the pair of groups has a direction: a in the first set with b in the second is another pair of groups than b in the first set with a in the second.
-* **Undefined groups** are never equal, and every pair of a polygon without a group is returned.
+* Two polygons of the same group are never a pair.
+* There is one pair per pair of groups. Of all overlapping pairs between two groups, only the first in the order of (`first_rel`, `second_rel`) is returned. As soon as such a pair is known, the later candidates between those two groups are not compared at all, which is where the time is saved.
+* With one set, `dms_polygon_connectivity(polygons, group)`, the pairs run forward and a pair of groups has no direction: groups a and b give one pair. With two sets the pair of groups has a direction: a in the first set with b in the second is another pair of groups than b in the first set with a in the second.
+* Undefined groups are never equal, and every pair of a polygon without a group is returned.
 
-The typical use is the parts of a split, such as [[dms_split_convex_polygon]], to find which original polygons overlap after a [[dms_minkowski_sum]] of their parts:
+The typical use is the parts of a split, such as [[dms_split_convex_polygon]], to find which original polygons overlap after a [[dms_minkowski_sum|minkowski_sum]] of their parts:
 
 ```
 unit<uint32>   parts := dms_split_convex_polygon(pand/geometry);
@@ -32,7 +32,7 @@ attribute<pand> pand2 (pairs) := parts/polygon_rel[pairs/second_rel];
 
 Every pair of panden then occurs once. When only those pairs are needed, `dms_minkowski_sum` on the whole panden followed by the one-argument form is faster still, 1.2 to 1.8 times on building outlines and CBS buurten; the split pays when the parts are needed anyway. For convex polygons, [[dms_convex_polygon_connectivity]] decides each pair without the sweep, which made the connectivity 5 to 20% faster on those data: finding the candidate pairs takes most of the time.
 
-Unlike the four library variants, **neither argument has to be a valid polygon**: the pairs are decided by the even-odd reading of the [[dms polygon operators]] family. Two polygons form a pair when their intersection encloses an area; polygons that only touch are not a pair, as with [[bp_polygon_connectivity]] and unlike [[geos_polygon_connectivity]].
+Unlike the four library variants, neither argument has to be a valid polygon: the pairs are decided by the even-odd reading of the [[dms polygon operators]] family. Two polygons form a pair when their intersection encloses an area; polygons that only touch are not a pair, as with [[bp_polygon_connectivity]] and unlike [[geos_polygon_connectivity]].
 
 ## result
 
@@ -59,7 +59,7 @@ Note the names: the unprefixed [[polygon_connectivity]] and [[box_connectivity]]
 
 ## performance
 
-The work is spread over the threads by the polygons of the first argument, so put the argument with the most, and the smallest, polygons first; see **Which argument first** under [[polygon operators]].
+The work is spread over the threads by the polygons of the first argument, so put the argument with the most, and the smallest, polygons first; see which argument first under [[polygon operators]].
 
 ## example
 

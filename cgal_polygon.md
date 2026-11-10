@@ -17,7 +17,7 @@ The *cgal_* prefix of the function name indicates that the implementation of the
 ## conditions
 
 1. The [composition type](Composition) of the *polygon_data_item* needs to be polygon.
-2. The order of points in the *polygon_data_item* needs to be clockwise for exterior bounds and counterclockwise for holes (right-hand-rule). **Since GeoDMS 20.19.0** a feature whose rings are *all* flipped is read correctly anyway and comes back correctly wound; before that its outer ring was silently dropped and a lake was promoted to outer ring. A feature that is only *partly* flipped still needs [fix_winding_order](fix_winding_order). See [Point order in polygons](Point-order-in-polygons#what-the-readers-accept).
+2. The order of points in the *polygon_data_item* needs to be clockwise for exterior bounds and counterclockwise for holes (right-hand-rule). A feature whose rings are *all* reversed is read correctly anyway and comes back correctly wound. A feature that is only *partly* flipped still needs [fix_winding_order](fix_winding_order). See [Point order in polygons](Point-order-in-polygons#what-the-readers-accept).
 
 ## since version
 
