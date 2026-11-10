@@ -1,47 +1,52 @@
 _[[User Guide GeoDMS GUI]]_ - Local machine Options dialog
 
-The Local machine Options dialog can be activated from the Settings main menu option.
+You open the Local machine Options dialog from the Settings main menu option.
 
 ## dialog
 
-The settings in this dialog are related to the interface between the GeoDMS and the local machine/computer. 
+The settings in this dialog concern the interface between the GeoDMS and the local machine (computer).
 
 ![](images/GUI/local_machine_options.png)
 
-The following options can be set:
+You can set the following options.
 
-**Paths**
-* **Local Data**: The folder configured here is used as the base folder for (temporary) results. See [[Folders and Placeholders]] for more information on directories and placeholders in the GeoDMS. The default setting for the Local Data is C:\LocalData. This default setting can be overruled here.
-* **Source Data**: The folder configured here is used as the base folder for source data that is often used in multiple projects. See [[Folders and Placeholders]] for more information on directories and placeholders in the GeoDMS. The default setting for the Source Dir is C:\SourceData. This default setting can be overruled here.
+Paths:
 
-**Configuration File Editor**
-* **Application**: The path to an external text editor, used to view or edit configuration files. This [[Configuration File Editor]] is opened with the Edit > Open in Editor menu option. In order to open the editor with the relevant configuration file on the relevant line, set the Parameters option
-* **Parameters**: Parameters are needed to open the Configuration File Editor with the relevant configuration file on the relevant line. The following 
-parameters can be set (see also the blue button with the i):
-   - %F: file, "" are needed for paths with spaces
+* Local Data: the base folder for (temporary) results. The default is C:\LocalData, and you can change it here. See [[Folders and Placeholders]] for more information on folders and placeholders in the GeoDMS.
+* Source Data: the base folder for source data, which is often used in more than one project. The default for the Source Dir is C:\SourceData, and you can change it here. See [[Folders and Placeholders]] for more information on folders and placeholders in the GeoDMS.
+
+Configuration File Editor:
+
+* Application: the path to an external text editor, used to view or edit configuration files. The Edit > Open in Editor menu option opens this [[Configuration File Editor]]. To open the editor with the relevant configuration file on the relevant line, set the Parameters option.
+* Parameters: these are needed to open the Configuration File Editor with the relevant configuration file on the relevant line. You can set the following parameters (see also the blue button with the i):
+   - %F: file; paths with spaces need "" around them
    - -n%L: line number in the file
-* **Set default parameters for the editor**: For Notepad ++ and Crimson Editor we have an advised set of parameters that can be set with this button. Based on the chosen application the correct set of parameters is chosen. 
+* Set default parameters for the editor: for Notepad ++ and Crimson Editor, this button sets a recommended set of parameters. It chooses the correct set based on the selected application.
 
-**Parallel Processing**<br>
-Parallel processing is a type of computation in which many calculations are carried out simultaneously by using multiple cores that perform tasks in separate threads. The current options are:
-* **Suspend view update to favor gui**: keeps the GUI responsive by suspending further calculation steps whenever user events are queued, and resume these when idle.
-* **Data-segment production as separate tasks**: split up operations into separate tasks per data-segment.
-* **Multiple operations simultaneously**: performs multiple operations simultaneously.
-* **Pipelined operations**: pipeline data-segment processing by delaying data-segment production to the tasks that request such segments.
+Parallel Processing:
 
-It is advised to use the default settings in most cases. For specific configurations/machines it might be useful to deviate from these settings.
+In parallel processing, many calculations are carried out at the same time. Multiple cores perform the tasks, in separate threads. The current options are:
 
-The next row of options is about how memory is managed while calculating, rather than about how many tasks run at the same time. Each of these is stored as a registry setting of its own, not as part of the StatusFlags value that holds the four options above.
-* **F: Free-store drainage**: hands freed memory blocks back to the operating system once memory use passes the threshold set below, instead of keeping them in the free store for re-use. This lowers the memory a long calculation holds, at the cost of some extra allocation work. On by default. Stored as **MemoryDrainage**, see [[(Registry) Settings]].
-* **q: Resource-aware scheduling (shadow)**: predicts the memory footprint of each operation and logs which operations *would* be postponed, without actually postponing any. Use this to see what the feature would do, at no risk to the calculation.
-* **Q: Resource-aware scheduling (enforce)**: actually postpones an operation whose predicted footprint does not fit the remaining memory budget, until running operations have released memory.
+* Suspend view update to favor gui: keeps the GUI responsive. Further calculation steps are suspended whenever user events are queued, and resumed when the GUI is idle.
+* Data-segment production as separate tasks: splits operations into separate tasks per data segment.
+* Multiple operations simultaneously: performs multiple operations at the same time.
+* Pipelined operations: pipelines the processing of data segments. The production of a data segment is delayed until a task requests that segment.
 
-The **q** and **Q** options are two modes of one setting, so ticking one clears the other; with neither ticked, resource-aware scheduling is off, which is the default. Both are stored as **ResourceAwareScheduling**; see [[Resource-aware-scheduling]] for what the feature does, how the budget is determined and its current limitations.
+In most cases we advise you to use the default settings. For specific configurations or machines it can be useful to change them.
 
-**Threshold for memory flushing wait procedure**<br>
-If your machine is using (almost) all its memory, it becomes less responsive. With this threshold you can set a percentage of the total memory used at which the GeoDMS starts flushing the memory to stay responsive. In general if you increase the value, the GeoDMS calculates faster, but becomes less responsive for calculations with large datasets. In most cases we advise to use a value between 80% and 90%.
+The next row of options is about how memory is managed during a calculation, not about how many tasks run at the same time. Each of these options is stored as a separate registry setting. They are not part of the StatusFlags value, which holds the four options above.
 
-**Logging**<br>
-* **Write TraceLog file**:
-This option activates the generation of a log file (called trace.log) by the GeoDMS. The trace.log file logs information about the calculation processes and can be used for debugging purposes. The log file is saved in the project specific subfolder of the configured Local Data placeholder.
+* F: Free-store drainage: hands freed memory blocks back to the operating system once memory use passes the threshold set below. Without it, they are kept in the free store for re-use. This lowers the memory that a long calculation holds, at the cost of some extra allocation work. On by default. Stored as MemoryDrainage; see [[(Registry) Settings]].
+* q: Resource-aware scheduling (shadow): predicts the memory footprint of each operation and logs which operations *would* be postponed. It does not actually postpone any. Use this to see what the feature would do, without any risk to the calculation.
+* Q: Resource-aware scheduling (enforce): actually postpones an operation if its predicted footprint does not fit in the remaining memory budget. The operation waits until running operations have released memory.
+
+The q and Q options are two modes of one setting, so ticking one clears the other. With neither ticked, resource-aware scheduling is off, which is the default. Both are stored as ResourceAwareScheduling. See [[Resource-aware-scheduling]] for what the feature does, how the budget is determined, and its current limitations.
+
+Threshold for memory flushing wait procedure:
+
+If your machine uses (almost) all its memory, it becomes less responsive. With this threshold you set the percentage of total memory in use at which the GeoDMS starts flushing memory to stay responsive. In general, a higher value makes the GeoDMS calculate faster, but less responsive for calculations with large datasets. In most cases we advise a value between 80% and 90%.
+
+Logging:
+
+* Write TraceLog file: the GeoDMS generates a log file, called trace.log. This file logs information about the calculation processes, and you can use it for debugging. The log file is saved in the project-specific subfolder of the configured Local Data placeholder.
 

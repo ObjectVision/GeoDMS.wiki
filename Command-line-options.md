@@ -1,6 +1,6 @@
-Both GeoDMS executables — the interactive [[GeoDMS GUI|User Guide GeoDMS GUI]] (`GeoDmsGuiQt.exe`) and the headless [[GeoDMSRun]] (`GeoDmsRun.exe`) — are driven from the same small command-line grammar and share one set of **status flags**. This page is the reference for both.
+GeoDMS has two executables: the interactive [[GeoDMS GUI|User Guide GeoDMS GUI]] (`GeoDmsGuiQt.exe`) and the headless [[GeoDMSRun]] (`GeoDmsRun.exe`). Both use the same small command-line grammar and share one set of status flags. This page is the reference for both.
 
-For task-oriented guidance, including shell quoting, batch files, exit codes and the `@…` action commands of GeoDmsRun, see [[User Guide GeoDMS RUN|User-Guide-GeoDMS-Run]].
+For task-oriented guidance, see [[User Guide GeoDMS RUN|User-Guide-GeoDMS-Run]]. It covers shell quoting, batch files, exit codes and the `@…` action commands of GeoDmsRun.
 
 ## GeoDmsGuiQt.exe
 
@@ -8,7 +8,10 @@ For task-oriented guidance, including shell quoting, batch files, exit codes and
 GeoDmsGuiQt.exe [/L<LogFile>] [/T<TestScript>] [/S<X> /C<X> …] [/noconfig] [<ConfigFile.dms> [<Item>]]
 ```
 
-Arguments are processed strictly left to right, and **the order shown above is the order the parser expects**. An option that arrives out of turn stops being an option: before the configuration file name it is rejected as unknown, and *after* it, it is silently swallowed as an item name.
+The parser processes the arguments strictly from left to right, and it expects them in the order shown above. An option in the wrong place is no longer treated as an option:
+
+- before the configuration file name, it is rejected as unknown;
+- *after* the configuration file name, it is silently taken as an item name.
 
 | Argument | Description |
 |---|---|
@@ -19,19 +22,19 @@ Arguments are processed strictly left to right, and **the order shown above is t
 | `<ConfigFile.dms>` | The configuration to open at startup. When it is omitted, the GUI starts empty — unless *Reopen last configuration at startup* is on, in which case the last configuration is reopened. |
 | `<Item>` | The [[tree item\|tree item]] to select as current item once the configuration is loaded. |
 
-Anything else that starts with `/` (on Linux: with `-`) before the configuration file name is rejected with *"Unknown command-line option …"*, in an error dialog and on standard output, and the GUI exits with code 9.
+Any other argument that starts with `/` (on Linux: with `-`) before the configuration file name is rejected with *"Unknown command-line option …"*. The message appears in an error dialog and on standard output, and the GUI exits with code 9.
 
-`/F<message>` is reserved for internal use: the crash reporter re-invokes the executable with it to show a fatal-error box. Do not use it interactively.
+`/F<message>` is reserved for internal use. The crash reporter starts the executable again with it to show a fatal-error box. Do not use it interactively.
 
 ### item paths are resolved from the configuration root
 
-The outermost container of the configuration file **is** the root, so it is not part of the path. For `container foo { container export { … } }` in `foo.dms` you write `export` or `/export` — both work — but not `foo/export`, which silently leaves the root selected.
+The outermost container of the configuration file is the root, so it is not part of the path. Take `container foo { container export { … } }` in `foo.dms`: you write `export` or `/export`, and both work. Do not write `foo/export`: it silently leaves the root selected.
 
-More than one item may be given, but **only the last one is used**; the earlier ones are ignored.
+You can give more than one item, but only the last one is used. The earlier ones are ignored.
 
 ### a hidden item needs `/SA`
 
-Selecting an item that is hidden (or that lives inside a hidden container) fails while admin mode is off — the event log then says *"cannot set '…' as Current Item, as it is a hidden sub-item of '…'"*. Prefix the command line with `/SA` to open the configuration with hidden items visible:
+While admin mode is off, you cannot select an item that is hidden or that lives inside a hidden container. The event log then says *"cannot set '…' as Current Item, as it is a hidden sub-item of '…'"*. Put `/SA` at the start of the command line to open the configuration with hidden items visible:
 
 ```
 GeoDmsGuiQt.exe /SA C:\prj\cfg\main.dms /diagnostics/hidden_stuff
@@ -43,30 +46,30 @@ GeoDmsGuiQt.exe /SA C:\prj\cfg\main.dms /diagnostics/hidden_stuff
 GeoDmsRun.exe [/L<LogFile>] [/S<X> /C<X> …] <ConfigFileName> [<ItemOrCommand> …]
 ```
 
-Same rules: `/L` first, then the status flags, then the configuration, then the items and `@…` action commands. Unknown options are rejected with exit code 2. The full description — action commands, exit codes, `cmd` and PowerShell examples — is in [[User Guide GeoDMS RUN|User-Guide-GeoDMS-Run]].
+The same rules apply: `/L` first, then the status flags, then the configuration, then the items and `@…` action commands. Unknown options are rejected with exit code 2. [[User Guide GeoDMS RUN|User-Guide-GeoDMS-Run]] has the full description: action commands, exit codes, and `cmd` and PowerShell examples.
 
-Here `/L` does one thing more than in the GUI: it also switches on the *TraceLogFile* status flag for the run. The GUI has that flag as a separate setting, under Settings > Local machine options.
+Here `/L` does one more thing than in the GUI: it also switches on the *TraceLogFile* status flag for the run. In the GUI that flag is a separate setting, under Settings > Local machine options.
 
-There is no option that caps the memory of a run; that is done from the outside, by starting GeoDmsRun.exe inside a Windows Job Object with a memory limit. See *capping the memory of a batch run* in [[User Guide GeoDMS RUN|User-Guide-GeoDMS-Run]] and [#1257](https://github.com/ObjectVision/GeoDMS/issues/1257).
+No option limits the memory of a run. You do that from the outside: start GeoDmsRun.exe inside a Windows Job Object with a memory limit. See *capping the memory of a batch run* in [[User Guide GeoDMS RUN|User-Guide-GeoDMS-Run]] and [#1257](https://github.com/ObjectVision/GeoDMS/issues/1257).
 
 ## log lines while a run computes
 
-GeoDmsRun writes its log lines while it computes, to standard output and, with `/L`, to the log file, each within about a second of the time it carries. The log file is pushed to disk as the lines come in, so following it with `Get-Content -Wait` or `tail -f` shows the progress of a run as it happens.
+GeoDmsRun writes its log lines while it computes. They go to standard output and, with `/L`, to the log file. Each line is written within about a second of the time it carries. The log file is written to disk as the lines come in, so you can follow the progress of a run with `Get-Content -Wait` or `tail -f`.
 
 A script that reads the output should take two things into account:
 
-- GeoDmsRun's own lines on standard output and standard error (`Update …`, `Failure: …`, the `@statistics` table) are not in strict time order with the log lines around them: a log line produced just before such a line can appear a fraction of a second after it. Every line is written whole. To order lines by time, use the time that each log line carries.
-- A standard output that is redirected to a pipe that nobody reads does not stop the computation. GeoDmsRun cannot end before its output is read, however, and while standard output is blocked, the log file receives no new lines either.
+- GeoDmsRun's own lines on standard output and standard error (`Update …`, `Failure: …`, the `@statistics` table) are not in strict time order with the log lines around them. A log line produced just before such a line can appear a fraction of a second after it. Every line is written whole. To order lines by time, use the time that each log line carries.
+- If standard output is redirected to a pipe that nobody reads, the computation does not stop. However, GeoDmsRun cannot end before its output is read. And while standard output is blocked, the log file receives no new lines either.
 
-In the GUI, the event log is filled by the GUI thread.
+In the GUI, the GUI thread fills the event log.
 
 ## the log file and fatal errors
 
-A `/L` log file survives a fatal error, and says what caused it. This applies to both executables.
+A `/L` log file survives a fatal error, and it says what caused the error. This applies to both executables.
 
-Log lines are buffered before they are written to disk. A *fatal* error, an error that reaches a point in the program where nothing can handle it, still gets that buffer written, so the log keeps the last messages before the failure, which are the ones worth reading.
+Log lines are buffered before they are written to disk. A *fatal* error is an error that reaches a point in the program where nothing can handle it. Even then, the buffer is written. So the log keeps the last messages before the failure, and those are the ones worth reading.
 
-Such a run ends with a block like this, written to the log and to standard error, and flushed immediately:
+Such a run ends with a block like this. It is written to the log and to standard error, and flushed immediately:
 
 ```
 FATAL: ==================================================================
@@ -79,15 +82,15 @@ FATAL: see GeoDMS issue #1191; report this log.
 FATAL: ==================================================================
 ```
 
-The context chain names what the failing thread was working on, which for a calculation thread is the item and operation being computed. **When reporting a problem, send this block**: it is the part that identifies where the failure happened.
+The context chain names what the failing thread was working on. For a calculation thread, that is the item and the operation being computed. When you report a problem, send this block: it is the part that shows where the failure happened.
 
-The process then ends with exit code `3`, the same code that a failed assertion in a Debug build gives; see the exit-code table in [[User Guide GeoDMS RUN|User-Guide-GeoDMS-Run]]. An automated run thus sees an ordinary non-zero exit code, which a batch file can check with `%ErrorLevel%` or `$LASTEXITCODE`.
+The process then ends with exit code `3`. A failed assertion in a Debug build gives the same code; see the exit-code table in [[User Guide GeoDMS RUN|User-Guide-GeoDMS-Run]]. So an automated run sees an ordinary non-zero exit code, which a batch file can check with `%ErrorLevel%` or `$LASTEXITCODE`.
 
 A fatal error is a defect in GeoDMS, not a configuration error. Errors in a configuration are reported as ordinary errors, in the [[Eventlog]] and with exit code 1 or 2.
 
 ## status flags
 
-A status flag is a single character, switched on with `/S` and off with `/C`. They are the command-line face of the **StatusFlags** registry value (see [[(Registry) Settings]]), which is also what the checkboxes in the GUI's options dialogs write.
+A status flag is a single character. You switch it on with `/S` and off with `/C`. The flags are the command-line form of the StatusFlags registry value (see [[(Registry) Settings]]). The checkboxes in the GUI's options dialogs write that same value.
 
 ### in force
 
@@ -107,22 +110,30 @@ A status flag is a single character, switched on with `/S` and off with `/C`. Th
 
 ### unrecognised letters
 
-A letter that is not in the list above does **not** abort the run: it is reported as *"Unrecognised command line Set option /S…"* and parsing continues with the next argument. Check the event log or console output if a flag seems to have no effect — a typo is silent apart from that one line.
+A letter that is not in the list above does not stop the run. It is reported as *"Unrecognised command line Set option /S…"*, and parsing continues with the next argument. If a flag seems to have no effect, check the event log or the console output: apart from that one line, a typo gives no sign.
 
 ## these flags apply to one run, not to the user
 
-`/S…` and `/C…` set an override for the running process only; the registry is not touched. Two consequences worth knowing:
+`/S…` and `/C…` set an override for the running process only. The registry is not changed. This has two consequences:
 
-- A flag on the command line always wins over the registry, whatever the user last configured. This is what makes it usable in a shortcut or a batch file.
-- But it is **not** a read-only override. During the session the user can flip the same switch in the GUI, and if they open *Settings > GUI Options* and press OK, all of that dialog's checkboxes — including the value that came from the command line — are written to the registry, and thus become the new default for that user. The same holds for the parallel-processing options.
+- A flag on the command line always wins over the registry, whatever the user last configured. That is why you can use it in a shortcut or a batch file.
+- But the override is not read-only. During the session the user can change the same switch in the GUI. If they then open *Settings > GUI Options* and press OK, all checkboxes of that dialog are written to the registry. This includes the value that came from the command line, which then becomes the new default for that user. The same holds for the parallel-processing options.
 
-The value does not travel with the configuration. Opening the same configuration by double-clicking a `.dms` file, through the recent-files list, or through *Reopen last configuration at startup* uses the registry setting, not the flags of some earlier command line. For *Show hidden items* there is a way around that: a configuration can carry the setting itself as `ConfigSettings/Overridable/ShowHiddenItems`, which is applied on every load of that configuration and overruled by `/SA` or `/CA`. See [[Config Options dialog]].
+The value does not travel with the configuration. You can open the same configuration by double-clicking a `.dms` file, through the recent-files list, or through *Reopen last configuration at startup*. In all these cases the registry setting is used, not the flags of an earlier command line.
+
+For *Show hidden items* there is a way around this. A configuration can carry the setting itself, as `ConfigSettings/Overridable/ShowHiddenItems`. It is applied every time that configuration is loaded, and `/SA` or `/CA` overrule it. See [[Config Options dialog]].
 
 ## seeing which flags are active
 
-The GUI appends markers to its window caption: `[Hiding]` when admin mode is **off**, `[HSC]` when state colours are off, `[TL]` when the trace log is on, `[C0]` … `[C3]` for each multi-threading level that is off, and `[,]` when the thousand separator is on.
+The GUI adds markers to its window caption:
 
-For the complete picture, the *System info* section of the [[detail pages|Detail-pages]] reports the `StatusFlags` value together with the names of the flags that are set.
+- `[Hiding]` when admin mode is off;
+- `[HSC]` when state colours are off;
+- `[TL]` when the trace log is on;
+- `[C0]` … `[C3]` for each multi-threading level that is off;
+- `[,]` when the thousand separator is on.
+
+For the complete picture, see the *System info* section of the [[detail pages|Detail-pages]]. It reports the `StatusFlags` value together with the names of the flags that are set.
 
 ## source
 

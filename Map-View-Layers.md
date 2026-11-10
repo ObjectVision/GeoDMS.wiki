@@ -1,49 +1,57 @@
 _[[User Guide GeoDMS GUI]]_ - [[map view|Map View]] layers
 
 ## layers
-A map view consists of one or multiple layers, with coordinates expressed in the same coordinate system.
+A map view consists of one or more layers. Their coordinates are expressed in the same coordinate system.
 
-In the GeoDMS a distinction can be made in the following layer types:
+The GeoDMS distinguishes the following layer types:
 
 ## geodms data layers
 
-Layers used to present data related to a [[geographic domain|geographic grid domain]]. Such a domain can be visualised in a map view with [[grid cells|grid]] (for [[grid domains|Grid Domain]]), [[polygons|polygon]], [[arcs|arc]] or [[points|point]]  (for [[one-dimensional domains|One dimensional domain]]) as in the following example:
+These layers show data related to a [[geographic domain|geographic grid domain]]. A map view can show such a domain with:
+
+- [[grid cells|grid]] (for [[grid domains|Grid Domain]]);
+- [[polygons|polygon]], [[arcs|arc]] or [[points|point]]  (for [[one-dimensional domains|One dimensional domain]]).
+
+See the following example:
 
 ![](images/GUI/layer_types.png)<br>
 _examples of data layers with grid, polygons, arcs and points data_
 
-In these layers, the grid cell, polygons, arcs and/or points are visualized with one or multiple [[visualization styles|Visualisation Style]] (colors, symbols, size etc.). The possible styles are dependent on the layer type.
+These layers draw the grid cells, polygons, arcs and/or points with one or more [[visualization styles|Visualisation Style]] (colors, symbols, size etc.). The possible styles depend on the layer type.
 
-The following data layers can be distinguished:
+There are the following kinds of data layers:
 
 ### geographic layers
-[[Feature attributes|Feature attribute]] of [[one dimensional domains|One dimensional domain]] can be directly drawn in a mapview, with a default or preconfigured [[visualisation style]].  
+A map view can directly draw [[Feature attributes|Feature attribute]] of [[one dimensional domains|One dimensional domain]], with a default or preconfigured [[visualisation style]].  
 
 ### thematic layers 
-Thematic layers present a theme, usually a numeric data item, in a map. For [[numeric|Numeric data type]] data, a distinction needs to be made in [[numerical]] and [[categorical]] data. Categorical data can often be directly visualised, with a [[visualisation style]] for each category/class (default or preconfigured). Numerical data need to be classified first in a limited set of classes. Such a classification, and its visualisation styles, can also be a preconfigured or a default [[classification scheme|Default classification scheme]]. 
+Thematic layers show a theme in a map, usually a numeric data item. For [[numeric|Numeric data type]] data, there is a difference between [[numerical]] and [[categorical]] data:
 
-More information on how to configure a classification scheme can be found in the [[Classification]] section. 
+- Categorical data can often be shown directly, with a [[visualisation style]] for each category/class (default or preconfigured).
+- Numerical data first needs to be classified into a limited set of classes. This classification, and its visualisation styles, can also be preconfigured, or a default [[classification scheme|Default classification scheme]]. 
+
+The [[Classification]] section explains how to configure a classification scheme. 
 
 The GUI also contains a [[Classification and Palette editor]] to edit class breaks and color visualisation styles.
 
 ### label layers
-[[String]] data items, with as feature type [[point]] or [[polygon]], are by default visualised as **label layer**, see example 
+[[String]] data items with [[point]] or [[polygon]] as feature type are shown as a label layer by default. See the example:
 
 ![](images/GUI/layer_label.png)<br>
 _examples of label data layers for polygon and point data_
 
-Also numeric values for these feature types can be visualized as label layer, from the legend menu on the numeric layer, option Select Sublayer > Label > Visible. 
+You can also show numeric values for these feature types as a label layer. Use the legend menu of the numeric layer, option Select Sublayer > Label > Visible. 
 
-For [[arc]] and [[grid]] layers, label layers are not (yet) implemented. String data items of an arc layer are presented as geographic layer. 
+Label layers are not (yet) implemented for [[arc]] and [[grid]] layers. String data items of an arc layer are shown as a geographic layer. 
 
 ## background layers
 
-A [[background layer]] is visualized automatically when a view for the coordinate system for which this layer is configured is created. The background layer is used as a reference and is usually a WMTS layer. 
+When you create a view for a coordinate system, the [[background layer]] configured for that coordinate system is shown automatically. The background layer serves as a reference and is usually a WMTS layer. 
 
 ## active layer
 
 ![](images/GUI/layer_active.png)<br>
 
-Each map view has one active layer, shown in the title of the map view. The active layer is the layer on which the layer-specific (toolbar) functions are executed. A layer can be activated from the legend. In this legend the active layer is indicated by a blue background color in the title as in the figure.
+Each map view has one active layer, shown in the title of the map view. The layer-specific (toolbar) functions work on the active layer. You can activate a layer from the legend. In the legend, a blue background color in the title marks the active layer, as in the figure.
 
-The user can switch between active layers by clicking on the layer title. By default, the last layer added to the map view becomes the active layer.
+To switch to another active layer, click on its layer title. By default, the last layer added to the map view becomes the active layer.
