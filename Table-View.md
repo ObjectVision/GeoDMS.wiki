@@ -34,7 +34,7 @@ To change the width of a column, move the mouse to the header row, on the border
 
 To change the order of the columns, drag and drop a column header. Click on a header with the left mouse button, keep the button pressed and move the mouse to the new position.
 
-In the table, a cell or a column can get the focus. Click on a cell or a column header to set the focus. You can also use a focus rectangle to set the focus to multiple cells. First set the focus to one cell, then use a left mouse-click or the arrow keys to enlarge the focus rectangle (colored black). Inside a focus rectangle, one cell is always the focus cell (colored blue). 
+In the table, a cell or a column can get the focus. Click on a cell or a column header to set the focus. You can also use a focus rectangle to set the focus to multiple cells. First set the focus to one cell, then hold Shift and click another cell, or use Shift with the arrow keys or the mouse wheel, to enlarge the focus rectangle (colored black). A click without Shift starts a new focus. Inside a focus rectangle, one cell is always the focus cell (colored blue). 
 
 Double click on a cell to open a [[ValueInfo]] window.
 

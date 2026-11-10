@@ -15,7 +15,7 @@ This page briefly describes all the menu options.
 * Quit: Exits the application.<br>
 ![](images/GUI/horizontal_line.png)
 * _Recent configurations_: The recently opened configurations are shown as separate menu items. Select a configuration with the mouse, or by pressing its number on the keyboard. The number of configurations in this list is not limited. A right mouse click opens a pop-up menu with the following two options:
-  - _pin_ (in the future it will become possible to pin a configuration, not yet implemented)
+  - _pin_ or _unpin_: a pinned configuration stays at the top of the list, in a block of its own above the other recent configurations, and is marked with an icon. The pins are kept for the next session.
   - _remove_: removes the configuration from the _Recent configurations_ menu options.      
 
 ## Edit
@@ -33,7 +33,7 @@ The icons in this menu, in the Window menu below and on the title bar of every v
 
 The [[TreeView]] offers the same entries in its pop-up menu. There they act on the tree item that you right-click.
 
-* _Default View_: Activates the default viewer for the active [[data item]] (the option is only enabled for data items).
+* _Default View_: Activates the default viewer for the active [[data item]] (the option is enabled for an item that can be shown in a table or a map: a data item, or a container with data items as direct subitems; it is disabled in a template).
   - For all data that can be visualized in a map, the default viewer is the map view. For all other data items, the default viewer is the Table view.
   - The entry carries the icon of the viewer that it opens on the active item. So it shows the same icon as the _Map View_ or the _Table View_ entry below it.
   - For data items and containers, the icon in the [[TreeView]] also tells which of the two it will be. That icon says what an item *is*, not which viewer opens on it. So the icon of a unit does not indicate a viewer.

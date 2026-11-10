@@ -13,15 +13,17 @@ You can set the following options.
 Paths:
 
 * Local Data: the base folder for (temporary) results. The default is C:\LocalData, and you can change it here. See [[Folders and Placeholders]] for more information on folders and placeholders in the GeoDMS.
-* Source Data: the base folder for source data, which is often used in more than one project. The default for the Source Dir is C:\SourceData, and you can change it here. See [[Folders and Placeholders]] for more information on folders and placeholders in the GeoDMS.
+* Source Data: the base folder for source data, which is often used in more than one project. The default is C:\SourceData, and you can change it here. See [[Folders and Placeholders]] for more information on folders and placeholders in the GeoDMS.
 
 Configuration File Editor:
 
 * Application: the path to an external text editor, used to view or edit configuration files. The Edit > Open in Editor menu option opens this [[Configuration File Editor]]. To open the editor with the relevant configuration file on the relevant line, set the Parameters option.
 * Parameters: these are needed to open the Configuration File Editor with the relevant configuration file on the relevant line. You can set the following parameters (see also the blue button with the i):
    - %F: file; paths with spaces need "" around them
-   - -n%L: line number in the file
-* Set default parameters for the editor: for Notepad ++ and Crimson Editor, this button sets a recommended set of parameters. It chooses the correct set based on the selected application.
+   - %L: the line number in the file; Notepad++, for instance, takes it as -n%L
+   - %C: the column number
+   - %projDir%: the project folder, which Visual Studio Code opens as its workspace
+* Set default parameters for the editor: this button opens a menu of Visual Studio, Visual Studio Code and Notepad++ (and Notepad when Notepad++ is not installed). An editor that is not installed on the machine is shown but disabled. Choosing one fills in both Application and Parameters, which you can still change.
 
 Parallel Processing:
 
@@ -32,7 +34,7 @@ In parallel processing, many calculations are carried out at the same time. Mult
 * Multiple operations simultaneously: performs multiple operations at the same time.
 * Pipelined operations: pipelines the processing of data segments. The production of a data segment is delayed until a task requests that segment.
 
-In most cases we advise you to use the default settings. For specific configurations or machines it can be useful to change them.
+For background, see [[Multi Tasking|Multi-Tasking]]. In most cases we advise you to use the default settings. For specific configurations or machines it can be useful to change them.
 
 The next row of options is about how memory is managed during a calculation, not about how many tasks run at the same time. Each of these options is stored as a separate registry setting. They are not part of the StatusFlags value, which holds the four options above.
 

@@ -15,7 +15,7 @@ TreeView:
    - You can set it for a single session with the `/SA` or `/CA` [[command line option|Command-line-options]]. That is the way to start one project with hidden items visible, without changing the setting for every other project.
    - A configuration can also carry its own value, as `ConfigSettings/Overridable/ShowHiddenItems` (see [[Config Options dialog]]). That value is applied every time the configuration is opened, on top of whatever is ticked here.
    - Note that pressing OK in this dialog writes all of its checkboxes to the registry, including a value that came from the command line.
-* Show state colors: with this option on, the TreeView uses colors to show the status of a tree item. You can select a color for each of the three mentioned statuses.
+* Show state colors: with this option on, the TreeView uses colors to show the status of a tree item. You can select the color of each of the five states: idle, scheduled (pending), data ready, standby and failed; see [[TreeView]], section _colours_.
 
 Map View:
 

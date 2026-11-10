@@ -52,6 +52,6 @@ When you create a view for a coordinate system, the [[background layer]] configu
 
 ![](images/GUI/layer_active.png)<br>
 
-Each map view has one active layer, shown in the title of the map view. The layer-specific (toolbar) functions work on the active layer. You can activate a layer from the legend. In the legend, a blue background color in the title marks the active layer, as in the figure.
+Each map view has one active layer, shown in the title of the map view. The layer-specific (toolbar) functions work on the active layer. You can activate a layer from the legend. In the legend, the title bar of the active layer has the highlight color of the desktop (blue under the default Windows theme), and the part below it is drawn a little darker; see the figure and [[Map View Legend]].
 
 To switch to another active layer, click on its layer title. By default, the last layer added to the map view becomes the active layer.

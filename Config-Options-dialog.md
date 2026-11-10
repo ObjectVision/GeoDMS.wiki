@@ -28,5 +28,3 @@ A `/SA` or `/CA` on the [[command line|Command-line-options]] is an explicit cho
 
 A value that is neither true nor false is ignored, with a warning in the [[Eventlog]]. The same holds for a value that cannot be calculated at all. The setting only decides whether a tree item is visible, and that is never a reason to refuse to open the configuration.
 
-For background on the Multi Tasking (MT1/MT2) options, see [[Multi Tasking|Multi-Tasking]].
-

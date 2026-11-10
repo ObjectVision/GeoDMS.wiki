@@ -27,7 +27,7 @@ The left side groups the check boxes per subject:
 * _Calculation Progress_: _minor_ and _major_ progress messages.
 * _Storage_: messages on reading from (_read_) and writing to (_write_) a storage.
 * _Background Layer_: messages on the _connection_ to a background layer server and on the individual tile _request_s.
-* The row below these three blocks selects on severity, not on subject: _Case mix-up warnings_, _other warnings_ and _error_. Case mix-up warnings are warnings on deprecated mix-ups of upper and lower case in item and function names. You can also switch them for a single run with the `/SW` or `/CW` [[command line option|Command-line-options]].
+* The row below these three blocks selects on severity, not on subject: _Case mix-up warnings_, _other warnings_ and _error_. Case mix-up warnings are warnings on deprecated mix-ups of upper and lower case in item and function names. You can also switch them for a single run with the `/SW` (show) or `/CW` (hide) [[command line option|Command-line-options]].
 * The column to the right of the blocks selects the remaining message categories: _commands_, _memory_ and _other_.
 
 One kind of message never appears here: the report that GeoDMS writes when it ends on a *fatal* error. GeoDMS writes that report straight to the session log file and to standard error. It bypasses the eventlog on purpose, because the eventlog goes down with the rest of the application.

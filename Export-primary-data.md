@@ -16,9 +16,9 @@ The dialog has two tabs, Vector and Raster. The dialog shows the tab that fits t
 Both tabs work in a similar way.
 
 You can set the following options:
-- Foldername: the folder to which the data is exported, in one or multiple files. Use the button to select a folder, or type its name in the text box. By default the folder name is the name of your LocalDataDir [[placeholder|Folders and Placeholders]] plus the path of the exported item.
+- Foldername: the folder to which the data is exported, in one or multiple files. Use the button to select a folder, or type its name in the text box. By default the folder is the LocalData folder of the project (the `%localDataProjDir%` [[placeholder|Folders and Placeholders]]) followed by the path of the exported item.
 - Filename (no extension): the part of the filename without the file extension. Some formats (e.g. [[ESRI Shapefile]]) write multiple actual files in one export, which is why you set the name without extension here. The _Resulting filename(s)_ box in the dialog shows the actual files that will be written.     
-- Format: select the format from a combobox. The choice is based on the characteristics of the data. New formats can be added in the future.   
+- Format: select the format from a combobox. The choice is based on the characteristics of the data.   
 - Use native driver: for some formats, both a native GeoDMS [[StorageManager]] and a [[GDAL]] driver can export the data. Check the box to use the native driver, or uncheck it to use the GDAL driver. In some cases only one option is available, and you cannot change the setting. The checkbox starts ticked for every format that has a native driver. Once you tick or untick it for a format, it stays that way for the rest of the GUI session.
 
 Press the Export button to export the data. 
