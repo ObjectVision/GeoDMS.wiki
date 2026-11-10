@@ -69,4 +69,4 @@ container LastIter := = last('Iters/' + Iter/name);
 
 Iter/PrevName names, for each iteration, the state it starts from: the ResultingState of the previous iteration, and for the first one, where [[sub_or_null]] yields [[null]] and the lookup with it too, the value that [[MakeDefined]] substitutes, StartingState. The for_each_ne then instantiates TimeStep once per iteration, with that state as its case parameter, and LastIter refers to the last instantiation through an [[indirect expression]]. The template carries over whatever ResultingState contains, here one attribute, and as many items as the model needs.
 
-A worked example of this pattern, with a second case parameter and a template call inside the iteration, is the [[convex hull example script|convex-hull-example-script]].
+The [[convex hull example script|convex-hull-example-script]] configures this pattern with a [[function|Function-definition]] for the step instead of a template: each iteration is `instantiate` of that function, and the result of one iteration is the argument of the next.

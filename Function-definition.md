@@ -175,6 +175,30 @@ container cr := instantiate CongestionRatio(Road, Road/flow, Road/cap);
 attribute<float64> congestion (Road) := cr/result;
 ```
 
+## repeating a step
+
+A function body holds a fixed set of items, which the definition check sees. It therefore cannot contain a meta function such as [[for_each]], nor an [[indirect expression]]: GeoDMS refuses them with *'for_each_nedv': meta function call is not supported inside function bodies* and *leading-'=' string indirection is not supported inside function bodies*. So a function cannot apply a step a number of times that one of its parameters gives.
+
+To repeat a step that is a function, unroll the chain where it is used: [[for_each_ne|for_each]] creates one instantiation of the step per iteration, each started from the result of the one before, and an indirect expression reaches the last one.
+
+```
+function Halve(unit<uint32> D; attribute<float64> v (D)) -> attribute<float64> (D) := r
+{
+    attribute<float64> r (D) := v * 0.5;
+}
+
+unit<uint32> iter := range(uint32, 0, nrIterations)
+{
+    attribute<string> name     := 'I' + string(id(.));
+    attribute<string> PrevName := MakeDefined('Iters/' + name[sub_or_null(id(.), 1)] + '/r', 'v');
+}
+container Iters    := for_each_ne(iter/name, 'instantiate Halve(R, ' + iter/PrevName + ')');
+container LastIter := = 'Iters/' + last(iter/name);
+attribute<float64> result (R) := LastIter/r;
+```
+
+The [[convex hull example script|convex-hull-example-script]] repeats its step this way. The operators [[loop]] and [[iterate]] repeat a [[Template]].
+
 ## function versus template
 
 A [[Template]] and a function both package reusable model logic, but differ in what is checked and when.
@@ -185,6 +209,7 @@ A [[Template]] and a function both package reusable model logic, but differ in w
 | checking | body checked per instantiation, at every call site | type-checked once, at the definition |
 | composability | cannot be used as a sub-expression | `F(args)` is an expression of the result type, nestable |
 | scope | definition scope first, with the instantiation site as fallback | lexical definition scope; the call site is never visible |
+| [[for_each]] and [[indirect expression]]s in the body | allowed: the body is worked out per instantiation | refused: the body is fixed at the definition |
 | result | some subitem, by convention; untyped | a typed, named result (default `result`) |
 
 ## see also
