@@ -7,7 +7,7 @@ If a StorageManager is configured, data is
 
 Requesting data in a view triggers the GeoDMS to update items, as well as the submenu items Update Treeitem and Update Subtree in the [[GeoDMS GUI]].
 
-Since 6.045 (read) and 7.408 (write) we use the [[GDAL]] library to read data from and write data to multiple formats, additional to the GeoDMS StorageManagers that are also still useful in specific cases.
+GeoDMS uses the [[GDAL]] library to read data from and write data to many formats, in addition to its own StorageManagers, which remain useful in specific cases.
 
 ## example
 
@@ -54,7 +54,7 @@ A StorageManager is configured by setting [[properties|Property]] to a data item
 
 ## reading as a calculation
 
-**Since GeoDMS 20.20.0** a [[gdal.vect]] table and a [[str]] parameter are read as an operator application: the table unit gets a key expression `storage_read_table(...)` that names the storage, the sql string, the layer and every stored attribute, and each stored attribute is a member of that result. The consequences a modeller can notice:
+A [[gdal.vect]] table and a [[str]] parameter are read as an operator application: the table unit gets a key expression `storage_read_table(...)` that names the storage, the sql string, the layer and every stored attribute, and each stored attribute is a member of that result. The consequences a modeller can notice:
 
 - Only the attributes that are actually requested are read; the other columns of the table are left alone, also when [[SyncMode]] declared them. The attributes of a [[gdal.vect]] table that are requested together are read in one pass over its features.
 - A read is scheduled like any calculation, so an [[IntegrityCheck]] on the table unit guards every attribute read from it, and a check may refer to the item it is configured on (see [[IntegrityCheck]]).
@@ -63,4 +63,4 @@ A StorageManager is configured by setting [[properties|Property]] to a data item
 - An item read from a storage is never written back to that storage, also when the storage is not [[StorageReadOnly]].
 - Two configured items that read the same table with the same attributes (and the same [[SqlString]], [[ExplicitSuppliers]] and [[GDAL-Options|GDAL options]]) share one read and one result, wherever they are configured; their domains unify, so their attributes combine without an [[rjoin]].
 
-The same holds for every other storage manager. [[dbf]], [[shp|ESRI Shapefile]], odbc, xyz and [[FSS]]/cfs read a table unit and its stored attributes as one read (`storage_read_table`); an attribute that is not below its domain unit (the geometry of a shapefile, an [[FSS]] attribute over a unit defined elsewhere), a grid ([[GeoTiff]], bmp, [[gdal.grid]]) and a [[strfiles]] or [[MMD]] attribute are read as one attribute over their configured domain (`storage_read_attr`), which for MMD means mapping the attribute's file as before. A unit of an MMD store keeps the range its dictionary declares and is not read.
+The same holds for every other storage manager. [[dbf]], [[shp|ESRI Shapefile]], odbc, xyz and [[FSS]]/cfs read a table unit and its stored attributes as one read (`storage_read_table`); an attribute that is not below its domain unit (the geometry of a shapefile, an [[FSS]] attribute over a unit defined elsewhere), a grid ([[GeoTiff]], bmp, [[gdal.grid]]) and a [[strfiles]] or [[MMD]] attribute are read as one attribute over their configured domain (`storage_read_attr`), which for MMD means mapping the attribute's file. A unit of an MMD store keeps the range its dictionary declares and is not read.

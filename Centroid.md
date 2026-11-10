@@ -14,7 +14,7 @@ centroid(*polygon_data_item*) results in a [[point]] [[data item]] with the **ce
 
 The [centroid](https://en.wikipedia.org/wiki/Centroid) of a [[polygon]] does not have to be located within the polygon. Use the [[centroid_or_mid]] function to find a point always located within or at the border of that polygon such that [[point_in_polygon]] would return true.
 
-A polygon with a null vertex results in a null point, as it does for [[area]]; since GeoDMS 20.25.0 [[centroid_or_mid]] and [[mid]] do the same.
+A polygon with a null vertex results in a null point, as it does for [[area]], [[centroid_or_mid]] and [[mid]].
 
 ## applies to
 

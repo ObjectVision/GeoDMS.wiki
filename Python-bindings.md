@@ -1,12 +1,10 @@
-_The geodms bindings are a work in progress. Starting with GeoDMS 20.18.0, the Windows setups provide interfaces for 64-bit CPython 3.9, 3.12, 3.13, and 3.14; since 20.19.0 the regular setup carries 3.12, 3.13 and 3.14, and 3.9 only the GLOBIO (`.g`) one._
+_The geodms bindings are a work in progress. The Windows setups provide interfaces for 64-bit CPython 3.12, 3.13 and 3.14; 3.9 is provided only by the GLOBIO (`.g`) setup._
 
 > This page describes the **geodms module**, which embeds the GeoDMS engine inside Python (load a configuration, find items, update them). This is a different mechanism from exchanging **data files** between a GeoDMS configuration and a separate Python script: for that, write/read tabular data as [[parquet]] (or [[csv]]) and, if needed, let the GeoDMS run the script on demand via [[exec_ec]]. See [[GeoDMS through Python|GeoDMS-through-Python]] for an overview of all three integration architectures.
 
 The setup contains one ABI-tagged `geodms` extension per supported CPython minor. Python automatically selects its matching file. Release builders supply the development installations through `PYTHON312_ROOT`, `PYTHON313_ROOT`, and `PYTHON314_ROOT` (and `PYTHON39_ROOT` for the GLOBIO flavour), or the corresponding ABI-specific `*_INCLUDE_DIR` and `*_LIBRARIES` pairs; the setup does not bundle Python itself.
 
-GeoDMS [version 15.0.1](https://github.com/ObjectVision/GeoDMS/releases/tag/v15.0.1) introduces the **geodms** module for python. This document describes through code examples how to use the currently exposed set of geodms functionalities.
-
-> **Version note.** The configuration-*building* and *primary data access* bindings — creating containers, units, attributes and parameters in memory (without a model script), setting parameter and attribute values, and reading results back — described in the sections [Building a configuration in memory](#building-a-configuration-in-memory), [Setting parameter values](#setting-parameter-values) and [Querying results (Primary Data Access)](#querying-results-primary-data-access) below are available in **GeoDMS version 20.5.0 and later**. The basic load-and-query bindings are available since 15.0.1.
+The code examples below show how to use the functions that the geodms module exposes: loading a configuration and querying it, [building a configuration in memory](#building-a-configuration-in-memory), [setting parameter values](#setting-parameter-values) and [reading results back](#querying-results-primary-data-access).
 
 In order to import the geodms module in python make sure the installation folder is added to your path so that the module can be found:
 ```python
@@ -72,15 +70,10 @@ Inspecting an item that failed to calculate:
 reason = some_item.fail_reason()   # empty string when the item is valid
 ```
 
-**Since GeoDMS 20.23.1** `fail_reason()` keeps that promise for an item that has *not* failed.
-Before 20.23.1 it read the failure reason of an item that has none, which dereferenced a null
-pointer: calling it on a valid item took the whole Python process down (exit 139), so the only
-safe use was on an item already known to be bad.
-
 ## Listing the red items of a configuration
 
-_(GeoDMS 20.23.1 and later.)_ The GUI colours an item red once its **meta info** has been
-determined and that failed. `update_metainfo()` runs exactly that step and reports it:
+The GUI colours an item red when determining its meta info has failed. `update_metainfo()` runs
+exactly that step and reports its outcome:
 
 ```python
 ok = some_item.update_metainfo()   # False when the item failed
@@ -132,7 +125,7 @@ target_item.update()
 
 ## Building a configuration in memory
 
-_(GeoDMS 20.5.0 and later.)_ Instead of loading a `.dms` model script, a configuration can be built from scratch in Python. Start from an empty configuration root:
+Instead of loading a `.dms` model script, a configuration can be built from scratch in Python. Start from an empty configuration root:
 
 ```python
 engine = Engine()
@@ -189,7 +182,7 @@ void = engine.void_unit()
 
 ## Setting parameter values
 
-_(GeoDMS 20.5.0 and later.)_ Parameters (items with a `Void` domain) can be assigned a value directly:
+Parameters (items with a `Void` domain) can be assigned a value directly:
 
 ```python
 nr_entries.set_param_int(5)
@@ -201,7 +194,7 @@ print(pi.get_param_float())   # 3.14159
 
 ## Querying results (Primary Data Access)
 
-_(GeoDMS 20.5.0 and later.)_ After updating an item, its values can be read back through the Primary Data Access functions. Cast a tree item to a `DataItem` (or use a `MutableDataItem` returned by the builders) and read scalar or bulk values:
+After updating an item, its values can be read back through the Primary Data Access functions. Cast a tree item to a `DataItem` (or use a `MutableDataItem` returned by the builders) and read scalar or bulk values:
 
 ```python
 result = root.find('/data/doubled')
@@ -225,7 +218,7 @@ value.set_values_from_float_list([1.0, 2.0, 3.0, 4.0, 5.0])
 value.set_values_from_int_list([1, 2, 3, 4, 5])
 ```
 
-**Since GeoDMS 20.23.1** the list must hold exactly one value per domain element: a list of another length is an error. The values are written tile by tile, so a domain of more than one tile is filled as well. Before, a longer list, or any domain of more than one tile, was written past the end of the first tile, which could crash the Python process, and a shorter list left the remaining values undefined.
+The list must hold exactly one value per domain element: a list of another length is an error. The values are written tile by tile, so a domain of more than one tile is filled as well.
 
 A data item also exposes its domain and values unit, and the unit its entity count / numeric range:
 
@@ -239,38 +232,38 @@ print(di.values_unit().value_type_id().name)  # 'Float64'
 ## API reference
 
 **module `geodms`**
-- `version()` → `str` — the GeoDMS version string
-- `ValueComposition` — enum: `Single`, `Polygon`, `Sequence`, `MultiPoint`
-- `ValueTypeId` _(20.5.0+)_ — enum of value types: `Float64`, `Float32`, `UInt32`, `Int32`, `UInt16`, `Int16`, `UInt8`, `Int8`, `UInt64`, `Int64`, `Bool`, `UInt4`, `SPoint`, `WPoint`, `IPoint`, `UPoint`, `FPoint`, `DPoint`, `String`, `Void`, `Unknown`
+- `version()` → `str`: the GeoDMS version string
+- `ValueComposition`, an enum: `Single`, `Polygon`, `Sequence`, `MultiPoint`
+- `ValueTypeId`, an enum of value types: `Float64`, `Float32`, `UInt32`, `Int32`, `UInt16`, `Int16`, `UInt8`, `Int8`, `UInt64`, `Int64`, `Bool`, `UInt4`, `SPoint`, `WPoint`, `IPoint`, `UPoint`, `FPoint`, `DPoint`, `String`, `Void`, `Unknown`
 
 **class `Engine`** — the single engine instance for the process. Constructing it also
 registers a message callback that prints GeoDMS diagnostics (warnings, calculation errors)
 to `stderr`, so failures are visible rather than silently yielding undefined values.
-- `Engine()` — construct (only once per process)
-- `load_config(config_file_name)` → `Config` — load a `.dms` configuration
-- `create_config_root(name)` → `Config` _(20.5.0+)_ — create an empty in-memory configuration
-- `default_unit(value_type)` → `UnitItem` _(20.5.0+)_ — shared default unit of a basic value type
-- `void_unit()` → `UnitItem` _(20.5.0+)_ — the `Void` unit (domain of parameters)
+- `Engine()`: construct (only once per process)
+- `load_config(config_file_name)` → `Config`: load a `.dms` configuration
+- `create_config_root(name)` → `Config`: create an empty in-memory configuration
+- `default_unit(value_type)` → `UnitItem`: the shared default unit of a basic value type
+- `void_unit()` → `UnitItem`: the `Void` unit (domain of parameters)
 
 **class `Config`**
-- `root()` → `MutableTreeItem` — the (mutable) root item
-- `const_root()` → `ConstTreeItem` _(20.5.0+)_ — a read-only root item
+- `root()` → `MutableTreeItem`: the (mutable) root item
+- `const_root()` → `ConstTreeItem`: a read-only root item
 
 **class `ConstTreeItem` / `MutableTreeItem`** — an item in the tree
 - `is_null()` → `bool`
-- `find(item_path)` → tree item — look up an item by path
-- `name()` → `str`, `full_name()` → `str` _(20.5.0+)_, `expr()` → `str`, `descr()` → `str` _(20.5.0+)_
-- `sub_items()` → `list` _(20.5.0+)_, `parent()` → tree item _(20.5.0+)_, `fail_reason()` → `str` _(20.5.0+; safe on a valid item since 20.23.1)_
-- `update()` — calculate/update the item (and its storage, if configured)
-- `update_metainfo()` → `bool` _(20.23.1+)_ — determine the meta info **without** calculating; `False` for a failed item, whose reason `fail_reason()` then gives
-- `in_template()` → `bool`, `is_template()` → `bool` _(20.23.1+)_ — `in_template()` is true for a template and for every item inside one
-- `isDataItem()` / `asDataItem()` — test / cast to a `DataItem`
-- `isUnitItem()` / `asUnitItem()` — test / cast to a unit item
+- `find(item_path)` → tree item: look up an item by path
+- `name()` → `str`, `full_name()` → `str`, `expr()` → `str`, `descr()` → `str`
+- `sub_items()` → `list`, `parent()` → tree item, `fail_reason()` → `str`
+- `update()`: calculate/update the item (and its storage, if configured)
+- `update_metainfo()` → `bool`: determine the meta info without calculating; `False` for a failed item, whose reason `fail_reason()` then gives
+- `in_template()` → `bool`, `is_template()` → `bool`: `in_template()` is true for a template and for every item inside one
+- `isDataItem()` / `asDataItem()`: test / cast to a `DataItem`
+- `isUnitItem()` / `asUnitItem()`: test / cast to a unit item
 
-**Since GeoDMS 20.23.1** `asDataItem()` and `asUnitItem()` raise an exception, on both the read-only and the mutable tree item, for an item of another kind and for the null item that `find()` returns for a name that does not exist. Before, the first returned a wrongly cast object and the first call on the second, such as `name()`, took the Python process down with an access violation. Test with `isDataItem()`, `isUnitItem()` or `is_null()` first where either can happen.
+`asDataItem()` and `asUnitItem()` raise an exception, on both the read-only and the mutable tree item, for an item of another kind and for the null item that `find()` returns for a name that does not exist. Test with `isDataItem()`, `isUnitItem()` or `is_null()` first where either can happen.
 
 `ConstTreeItem` additionally exposes `first_subitem()` and `next()` for tree traversal.
-`MutableTreeItem` additionally exposes (all building methods are 20.5.0+):
+`MutableTreeItem` additionally exposes:
 - `set_expr(str)`, `set_descr(str)`, `asConst()`
 - `add_container(name)` → `MutableTreeItem`
 - `create_unit(name, value_type)` → `MutableUnitItem`
@@ -279,23 +272,23 @@ to `stderr`, so failures are visible rather than silently yielding undefined val
 - `add_param(name, values_value_type)` → `MutableDataItem`
 - `set_storage_manager(storage_name, storage_type, read_only=True)`, `disable_storage()`
 
-**class `UnitItem` / `MutableUnitItem`** _(20.5.0+)_
+**class `UnitItem` / `MutableUnitItem`**
 - `is_null()`, `name()`, `full_name()`, `value_type_id()` → `ValueTypeId`
 - `count()` → `int`, `get_range()` → `(begin, end)`
 - `MutableUnitItem`: `set_expr(str)` (e.g. `'range(uint32, 0, n)'` to size a domain), `set_count(n)`, `set_range(begin, end)`, `asConst()`
 
 **class `DataItem`**
 - `is_null()` → `bool`
-- `name()`, `full_name()` _(20.5.0+)_
-- `domain_unit()` / `values_unit()` → `UnitItem` _(20.5.0+)_, `value_composition()` _(20.5.0+)_
-- `size()` → `int` _(20.5.0+)_, `update()` _(20.5.0+)_
-- `get_value_as_float(i)`, `get_value_as_int(i)`, `get_value_as_str(i)` _(20.5.0+)_
-- `get_values_as_float_list()`, `get_values_as_int_list()` _(20.5.0+)_
-- `LockAndGetStringValue(i)` → `str` — read the value at index `i` as a string
+- `name()`, `full_name()`
+- `domain_unit()` / `values_unit()` → `UnitItem`, `value_composition()`
+- `size()` → `int`, `update()`
+- `get_value_as_float(i)`, `get_value_as_int(i)`, `get_value_as_str(i)`
+- `get_values_as_float_list()`, `get_values_as_int_list()`
+- `LockAndGetStringValue(i)` → `str`: read the value at index `i` as a string
 
-**class `MutableDataItem`** _(20.5.0+)_
-- `asDataItem()` — read-only view; `domain_unit()`, `values_unit()`, `value_composition()`, `size()`, `name()`, `full_name()`, `update()`, `set_expr(str)`
-- `set_values_from_float_list(list)`, `set_values_from_int_list(list)` — write primary data (list length = domain element count)
+**class `MutableDataItem`**
+- `asDataItem()`: read-only view; `domain_unit()`, `values_unit()`, `value_composition()`, `size()`, `name()`, `full_name()`, `update()`, `set_expr(str)`
+- `set_values_from_float_list(list)`, `set_values_from_int_list(list)`: write primary data (list length = domain element count)
 - `set_param_float(v)`, `set_param_int(v)`, `set_param_str(v)`, `get_param_float()`
 
 ### example usage
@@ -330,3 +323,9 @@ result_item.update()            # updates the item and writes its storage, if co
 
 A complete in-memory example (build a configuration without a model script and read
 results back) is available in `python/tst/InMemoryConfig.py`.
+
+## since version
+
+- [15.0.1](https://github.com/ObjectVision/GeoDMS/releases/tag/v15.0.1): the geodms module, with the bindings that load a configuration and query it.
+- 20.5.0: building a configuration in memory, setting parameter values and Primary Data Access, with `ValueTypeId`, `create_config_root()`, `default_unit()`, `void_unit()`, `const_root()`, `full_name()`, `descr()`, `sub_items()`, `parent()`, `fail_reason()`, the building methods of `MutableTreeItem`, the classes `UnitItem`, `MutableUnitItem` and `MutableDataItem`, and the members of `DataItem` other than `is_null()`, `name()` and `LockAndGetStringValue()`.
+- 20.23.1: `update_metainfo()`, `in_template()` and `is_template()`; `fail_reason()` on an item that has not failed; the exception of `asDataItem()` and `asUnitItem()` for an item of another kind or a null item; and `set_values_from_float_list()` and `set_values_from_int_list()` on a domain of more than one tile.

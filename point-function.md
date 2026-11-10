@@ -1,53 +1,43 @@
 *[[Geometric functions]] point function*
 
-**The point function is deprecated and will be phased out. Use the [[point_xy]] or [[point_yx]] functions instead.**
+The point function is obsolete: a call to point is an error, *'point': unknown operator and no template or function was found with this name*. Use [[point_xy]] or [[point_yx]] instead, which state the order of the two coordinates in their name; see [[XY-order]].
 
 ![](images/point_function.png)
 
 ## syntax
 
--  point(*column*, *row*, *pointunit*)
+-  point(*first*, *second*, *pointunit*)
 
-## definition
+## converting a configuration
 
-point(*column*, *row*, *pointunit*) results in a two-dimensional **[[point]] [[data item]]**.
+point did not state the order of its coordinates in its name. The setting `ConfigPointColRow` in the config.ini of the project stated it, and GeoDMS ignores that setting. Replace every call to point:
 
-The coordinates are derived from the one-dimensional *column* and *row* data items.
+- by [[point_yx]] with the same arguments where config.ini has `ConfigPointColRow=0` or no such setting: the first argument is the Y coordinate (the row), the second the X coordinate (the column);
+- by [[point_xy]] with the same arguments where config.ini has `ConfigPointColRow=1`: the first argument is the X coordinate, the second the Y coordinate.
 
-The third [[argument]] is the resulting point [[values unit]].
-
-## description
-
-The default order of column, row can be overruled in the config.ini with the rule:
-
-*ConfigPointColRow=1*
-
-If this setting is configured, the order in all point functions of the configuration becomes row, column. This row, column order is more common in graphs and geographic coordinate systems.
+The third argument stays the resulting point [[values unit]].
 
 ## applies to
 
-- *column* and *row* [[data items|data item]] with (u)int16, (u)int32, float32 or float64 [[value type]]
+- *first* and *second* [[data items|data item]] with (u)int16, (u)int32, float32 or float64 [[value type]]
 - *pointunit* with wpoint, spoint, upoint, ipoint, fpoint or dpoint value type
 
-## conditions
-
-1. The value type of the *column* and *row* data items must match with each other and with the pointunit:
-   - uint16 data items for wpoint [[units|unit]];
-   - int16 data items for spoint units;
-   - uint32 data items for upoint units;
-   - int32 data items for ipoint units;
-   - float32 data items for fpoint units;
-   - float64 data items for dpoint units.
-2. The [[domain units|domain unit]] of the *column*, *row* and resulting data items must match.
+The value types of the two coordinates match each other and the point unit: uint16 for wpoint, int16 for spoint, uint32 for upoint, int32 for ipoint, float32 for fpoint and float64 for dpoint.
 
 ## since version
 
-5.15
+5.15; removed in 18.1.0
 
 ## example
 
 ```
 attribute<fpoint> pointXY (ADomain) := point(Ycoord, Xcoord, fpoint);
+```
+
+This call, with no `ConfigPointColRow` setting, becomes:
+
+```
+attribute<fpoint> pointXY (ADomain) := point_yx(Ycoord, Xcoord, fpoint);
 ```
 
 | Ycoord | Xcoord | **pointXY**          |

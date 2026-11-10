@@ -14,6 +14,10 @@ If two values are identical in attribute *a*, the first occurring value receives
 
 - attribute *a* with Numeric, Point, uint2, uint4, bool or string [[value type]]
 
+## since version
+
+The prelude functions `sort_index_raw`, `sort_index`, `sort_index_spec` and `sort_index_with_attr` since 20.18.0.
+
 ## examples
 
 ### _1. defining the index_
@@ -83,7 +87,7 @@ unit<uint32> Region_sorted := unique(Region/indexTemp)
 
 ## sorted tables with attributes
 
-**Since GeoDMS 20.18.0**, the standard prelude supplies `sort_index_raw`, `sort_index`,
+The standard prelude supplies `sort_index_raw`, `sort_index`,
 `sort_index_spec`, and `sort_index_with_attr`. `sort_index_raw` accepts one or more attributes and
 returns the stable lexicographic permutation attribute; the first argument is the primary
 criterion. Equal values retain their earlier order, so later criteria can be sorted first and

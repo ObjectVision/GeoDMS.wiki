@@ -9,7 +9,7 @@
 weeded_counts(*a*) results in a new [[domain unit]] with one entry per distinct value of [[data item]] *a*, in ascending order, with two [[subitem|sub items]]:
 
 - *Values*: the distinct values, with the [[values unit]] of *a*
-- *count*: how often each occurs, as uint64 (spelled *Count* in 20.20.0; since 20.23.1 lower case, like the `count` aggregation function whose name it shares in the case-folded item namespace, so that the old spelling now reports a case mix-up)
+- *count*: how often each occurs, as uint64. The name is in lower case, like the `count` aggregation function whose name it shares in the case-folded item namespace, so the spelling *Count* reports a case mix-up.
 
 Null values are not counted. The number of entries is capped at 4096: above that, adjacent values are merged into one entry whose count is their total, so the result stays a summary of the distribution rather than a full frequency table.
 
@@ -29,7 +29,7 @@ Below 4096 distinct values the two forms of a classify function give the same cl
 
 ## since version
 
-20.20.0
+20.20.0; the subitem *count* in lower case since 20.23.1
 
 ## example
 

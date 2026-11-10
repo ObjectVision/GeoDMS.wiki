@@ -29,10 +29,6 @@ somewhere downstream, often as a wrong area rather than as a message.
 **A feature with one ring may be left open.** Every polygon reader closes its own working copy, so
 `points2polygon` output with *n* corner points and no repeated start point is valid input.
 
-*Before GeoDMS 20.18.0 that was not true in a Debug build*: the readers asserted that incoming rings
-were closed, and aborted on an open one, while a Release build of the same version computed the
-correct answer. If you hit that, see [issue #1219](https://github.com/ObjectVision/GeoDMS/issues/1219).
-
 **A feature with more than one ring must close each ring.** Rings inside one sequence are delimited
 by **the repeat of the ring's own start point** — that repeat is the only thing that marks where one
 ring ends and the next begins. Leave it out and the whole sequence is read as a single ring, silently.

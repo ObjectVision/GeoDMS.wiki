@@ -1,5 +1,3 @@
-> **Note:** the syntax described on this page is available from GeoDMS version 20.9.0 and later.
-
 A **type alias** gives a name to a type, so that the same type can be reused wherever a type is expected. It is written with a single equals sign:
 
 *A type alias is declared as `alias = type;`.*

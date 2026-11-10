@@ -15,26 +15,24 @@ The connect function **connects nearby geometries**. It has three variants:
 1. Both [[arguments|argument]] are single [[point]] [[data items|data item]] (syntax 1). This variant is used to find the nearest     *point_dataitem_dest* for each *point_dataitem_org*. The function results in a [[relation]] for the [[domain unit]] of *point_dataitem_org* towards the
  domain unit of *point_dataitem_dest*.
 2. The first argument is an [[arc]] or [[polygon]], the second argument is a point data item (syntax 2). The points of *point_dataitem* are connected to the nearest arc/polygon outline of the *arc_polygon_dataitem*. Cut points are added as (intermediate) points to the *arc_polygon_dataitem*. The function results in a new domain unit with:
-    - a geometry [[subitem]] (previously named UnionData) containing a new [[geometry]], combining the original geometry of the *arc_polygon_dataitem* and the new connections to the *point_dataitem*.
-    - an arc_rel [[subitem]] (previously named Nr_OrgEntity) with a [[relation]] to the domain of the *arc_polygon_dataitem* ([[null]] for the new connections).
+    - a geometry [[subitem]] containing a new [[geometry]], combining the original geometry of the *arc_polygon_dataitem* and the new connections to the *point_dataitem*.
+    - an arc_rel [[subitem]] with a [[relation]] to the domain of the *arc_polygon_dataitem* ([[null]] for the new connections).
 
-3. **Since GeoDMS 20.19.2** the same two arguments may be given in the other order (syntax 3): a point data item first, an arc or polygon data item second. The *point_dataitem* is then a **choice set**: one connection is made per **arc**, to the nearest of the points, instead of one connection per point to the nearest arc. The result has the same shape as variant 2 — a new domain unit with a geometry and an arc_rel subitem — but a different set of connections: the point nearest to an arc need not have that arc as its own nearest arc, and a point may serve several arcs or none.
+3. The first argument is a point data item, the second an arc or polygon data item (syntax 3): the arguments of variant 2 in the other order. The *point_dataitem* is then a choice set: one connection is made per arc, to the nearest of the points, instead of one connection per point to the nearest arc. The result has the same shape as in variant 2, a new domain unit with a geometry and an arc_rel subitem, but a different set of connections: the point nearest to an arc need not have that arc as its own nearest arc, and a point may serve several arcs or none.
 
-Additionally, an optional maxSqrDist can be specified, with the squares of the maximum distance that each feature that is to be connected is allowed to look around: each point of the 2nd argument in variant 2, each arc of the 2nd argument in variant 3. Its domain unit is that of the feature it bounds, or void for a [[parameter|parameters]]. **Since GeoDMS 20.19.2** it can also be given to [[connect_eq]] and [[connect_ne]].
+Additionally, an optional maxSqrDist can be specified, with the squares of the maximum distance that each feature that is to be connected is allowed to look around: each point of the 2nd argument in variant 2, each arc of the 2nd argument in variant 3. Its domain unit is that of the feature it bounds, or void for a [[parameter|parameters]]. [[connect_eq]] and [[connect_ne]] take it as well.
 
-**Since GeoDMS 20.23.1** a further argument after maxSqrDist, a minimum distance, is refused with *the minimum distance argument is not implemented*: it was accepted but never used, so the result was not filtered on it. Select the results by their distance afterwards instead. The same holds for [[connect_info]] and dist_info.
+A further argument after maxSqrDist, a minimum distance, is refused with *the minimum distance argument is not implemented*. To keep only connections beyond a minimum distance, select the results by their distance afterwards. The same holds for [[connect_info]] and [[dist_info]].
 
-**Since GeoDMS 20.23.1** connect, [[connect_info]] and [[dist_info]] measure between points with unsigned coordinates (wpoint, upoint) from their signed difference. Before, the search around a point nearer to 0 than the search distance found no arc at all, and the projection onto an arc drawn towards smaller coordinates was wrong. An arc of unsigned points that lies exactly on the axis x = 0 or y = 0 is still not found.
+For points with unsigned coordinates (wpoint, upoint), connect, [[connect_info]] and [[dist_info]] measure the distance from the signed difference of the coordinates. An arc of unsigned points that lies exactly on the axis x = 0 or y = 0 is not found.
 
-The figure illustrates this second variant. The dark green houses represent the *point_dataitem*, the light green lines the *arc_polygon_dataitem*. The resulting UnionData subitem of the connect function is presented with the blue lines.
+The figure illustrates the second variant. The dark green houses represent the *point_dataitem*, the light green lines the *arc_polygon_dataitem*. The resulting geometry subitem of the connect function is presented with the blue lines.
 
 ## description
 
 The second variant is often used to build a [network](https://mathinsight.org/network_introduction) typology. In this variant, typically an arc connection is made with the *point_dataitem* as first point and the cut point on the *arc_polygon_dataitem* as last point.
 
-If, in the precision of the [[value type]], several points/arcs/polygons are equally near, which of them is connected is [[not specified|Deterministic-and-unspecified-results]]: a configuration, and a test, must not depend on it, as it can differ between versions of GeoDMS. Where the choice matters, make the candidates differ, for instance by selecting them first. The same holds for [[connect_info]], [[dist_info]], [[connect_neighbour]] and [[capacitated_connect]]. (This page used to say that the lowest [[index number|index numbers]] were taken; the choice actually followed the order in which the spatial index of the operator found the candidates, and that order changed in GeoDMS 20.23.1 (#1289).)
-
-**Since GeoDMS 20.23.1** the search for the nearest arc no longer misses a nearer arc after it has found a farther one when the coordinates are integers (ipoint, spoint) (#1289). It narrowed its search box to the distance found, rounded down, so that connect connected to the farther arc and [[connect_info]] and [[dist_info]] reported it and its distance: an arc at 3.54 where one at 3 was nearer. Such a configuration gets other connections and distances after upgrading.
+If, in the precision of the [[value type]], several points/arcs/polygons are equally near, which of them is connected is [[not specified|Deterministic-and-unspecified-results]]: a configuration, and a test, must not depend on it, as it can differ between versions of GeoDMS. It is not necessarily the candidate with the lowest [[index number|index numbers]]: the choice follows the order in which the spatial index of the operator finds the candidates. Where the choice matters, make the candidates differ, for instance by selecting them first. The same holds for [[connect_info]], [[dist_info]], [[connect_neighbour]] and [[capacitated_connect]].
 
 In both variants, the first argument should contain unique [[geometries|geometry]]. Use the [[unique]] function to make a domain unit with unique geometries.
 
@@ -54,7 +52,11 @@ The value type of all arguments must match.
 - **Variant 1 (point-to-point)**: O(n log m) where n = number of origin points and m = number of destination points. Builds spatial index on destinations.
 - **Variant 2 (point-to-arc/polygon)**: O(n log m + n * c + m log m) where n = number of points, m = number of arcs or polygons, and c = the cost of finding the nearest segment of an arc that the search yields for a point. Creates cut points and new connections.
 
-**Since GeoDMS 20.29.0** c no longer grows with the number of vertices of a long arc or polygon (#1334). Before, the search read every segment of each arc it considered for a point, so a point cost about the number of vertices of those arcs: on one machine, connecting 1 million points to 400 square rings took 18 s when each ring had 10 001 vertices and 0.3 s when it had 5. Now an arc or polygon of at least 32 vertices gets the bounding boxes of runs of consecutive segments, about the square root of its number of segments per run, and the search passes over the runs that lie too far away to hold the nearest segment. The same points take 1 s. The results are exactly the same as before, including which of equally near segments is taken. The boxes are built once per call, when there are at least as many points as such arcs, at one box per run. [[connect_info]], [[dist_info]], [[connect_eq]] and [[connect_ne]] use them too; the reversed argument order (variant 3) and [[connect_matrix]] do not yet.
+An arc or polygon of at least 32 vertices gets the bounding boxes of runs of consecutive segments, with about the square root of its number of segments per run, and the search passes over the runs that lie too far away to hold the nearest segment, so that c does not grow in proportion to the number of vertices. On one machine, connecting 1 million points to 400 square rings takes 1 s when each ring has 10 001 vertices, and 0.3 s when it has 5. The boxes only skip work: the result, including which of equally near segments is taken, is the same as that of a search through every segment. They are built once per call, at one box per run, when there are at least as many points as such arcs. [[connect_info]], [[dist_info]], [[connect_eq]] and [[connect_ne]] use them too; the reversed argument order (variant 3) and [[connect_matrix]] do not.
+
+## since version
+
+The reversed argument order, syntax 3, since 20.19.2.
 
 ## example
 
@@ -110,7 +112,7 @@ unit<uint32> location2road := connect(road/geometry, location/geometry);
 
 *domain location, nr of rows = 8*
 
-| **Location2Road/UnionData**                                 |
+| **location2road/geometry**                                  |
 |-------------------------------------------------------------|
 | **{2: xy(112631; 399246) xy(112560; 399186)}**                  |
 | **{2: xy(111866; 398599) xy(111872; 398688)}**                  |

@@ -1,5 +1,3 @@
-> **Note:** the syntax described on this page is available from GeoDMS version 20.9.0 and later.
-
 A *function signature* describes the **type** of a [[function|Function-definition]] — its parameters and its result — without giving a body. It answers "what shape of function goes here?" rather than "what does the function compute?".
 
 *A function signature is written `(params) -> resultType;`: a parameter list and a result type, with no result expression and no body.*
@@ -38,17 +36,15 @@ When `ApplyTwiceT` is applied, the function passed for `f` (here `lib/Halve`) is
 
 Unit *relationships* between signature positions (the dependent part, such as "the result shares the domain of the argument") are not yet compared; only the item classes are checked.
 
-**Since GeoDMS 20.20.0** a declared signature is the only way to type a function-valued parameter or result. The keyword `function` on its own is not a type: it says "some function" and constrains nothing, so it is now rejected in both positions, with a message naming the spelling to use. A configuration that wrote `f: function` or `-> function` declares a signature and refers to it by name; that has to be changed on upgrade, and the shipped `examples/function.dms` shows the typed form.
+A declared signature is the only way to type a function-valued parameter or result. The keyword `function` on its own is not a type: it says "some function" and constrains nothing, so it is rejected in both positions, with a message naming the spelling to use. Instead of `f: function` or `-> function`, declare a signature and refer to it by name; the shipped `examples/function.dms` shows the typed form.
 
 ## naming the signature
 
-**Since GeoDMS 20.20.0** the signature may be named by a path as well as by a plain name. A path is read against the namespace the declaration sits in, which for a parameter is the function itself, the same base an item's calculation rule is read against:
+The signature may be named by a path as well as by a plain name. A path is read against the namespace the declaration sits in, which for a parameter is the function itself, the same base an item's calculation rule is read against:
 
 - `unary_fn` — the nearest `unary_fn`, looked for in the function itself and then in each enclosing container
 - `../unary_fn` — dots as elsewhere in the configuration: one dot is that namespace, each further dot one level up, so `..` is the container holding the function and `...` the one above that
 - `/lib/unary_fn` — from the configuration root
-
-Before that version only the plain name resolved, and a path was silently accepted and then ignored, which left the parameter an untyped container without a word about it.
 
 A signature declared **further down** the configuration is legal: the reference is kept as written and resolved when the whole configuration is in place. One that resolves to nothing then fails that function declaration, naming the parameter; on a function `/lib/Apply` the failure reads:
 
@@ -97,4 +93,4 @@ function twice(h: nuf) -> nuf1
 
 ## since version
 
-20.9.0
+20.9.0; a signature named by a path since 20.20.0

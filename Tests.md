@@ -13,4 +13,4 @@ A setup can already be made available on the releases page before the test resul
 
 ## test results
 
-Since GeoDMS 8.6.2, the test results are published with each [release](https://github.com/ObjectVision/GeoDMS/releases).
+The test results are published with each [release](https://github.com/ObjectVision/GeoDMS/releases).

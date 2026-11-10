@@ -16,16 +16,16 @@ The combine_data function results in an attribute with an index to *combined_dom
 
 The last relation varies fastest, as in the numbering of [[combine]]: for *combined_domain* := combine(A, B, C), relations with the index numbers a, b and c give ((a × #B) + b) × #C + c. [[combine_rel]] and first_rel(*x_rel*) to sixteenth_rel(*x_rel*) compute the relations back.
 
-**Since GeoDMS 20.24.0** combine_data is an operator that knows the factors of the combine that made *combined_domain*, and uses them:
+combine_data knows the factors of the combine that made *combined_domain*, and uses them:
 
 - Each relation is checked against the factor it stands for: its values unit must have the value type, metric, projection and spatial reference of that factor. A literal, such as the 0 in `combine_data(X, 0, id(P))`, passes. Which factor a relation stands for when combines are nested is described under *combining multiple indices* below.
 - That check compares value types, not which unit it is. Two factors of the same value type, such as two uint32 domains without a metric, can still be swapped without notice, so keep the relations in the order of the factors.
 - The index numbers are taken within the ranges of the factors, so `first_rel(combine_data(X, a_rel, b_rel))` is `a_rel` again.
 - A null in any relation gives null, and so does a value outside the range of its factor.
 
-Until then combine_data was a function in the prelude that computed the index from the values units of its arguments alone, without looking at the factors of *combined_domain*. A relation of another value type than its factor was accepted, and so was a number of relations that differed from the number of factors; both now stop with an error at the item that calls combine_data. A value outside the range of its factor gave the index of another combination, and now gives null.
+A relation of another value type than its factor is an error, and so are relations that do not cover the factors exactly; the error is reported at the item that calls combine_data.
 
-When *combined_domain* is not made by a combine function, for instance a unit read from a storage, combine_data still computes as before, from the values units of the relations, without a check.
+When *combined_domain* is not made by a combine function, for instance a unit read from a storage, combine_data computes the index from the values units of the relations, without a check.
 
 ## applies to
 
@@ -40,7 +40,7 @@ When *combined_domain* is not made by a combine function, for instance a unit re
 
 ## since version
 
-7.131
+7.131; a relation to a combine in the place of the factors of that combine since 20.24.2.
 
 ## performance
 
@@ -48,7 +48,7 @@ O(n) where n = number of elements in the domain of the relations. Single pass co
 
 ## combining multiple indices
 
-**Since GeoDMS 20.24.0** combine_data takes one relation per factor directly:
+combine_data takes one relation per factor:
 
 ```
 unit<uint32>   ABC              := combine_unit(A, B, C);
@@ -64,7 +64,7 @@ attribute<A_BC> A_BC_rel (domain) := combine_data(A_BC, domain/A_rel, combine_da
 attribute<A_BC> same_rel (domain) := combine_data(A_BC, domain/A_rel, domain/B_rel, domain/C_rel);
 ```
 
-**Since GeoDMS 20.24.2** a relation to a combine may also take the place of the factors of that combine, on either side, since (AB)C, A(BC) and ABC number their elements alike:
+A relation to a combine may also take the place of the factors of that combine, on either side, since (AB)C, A(BC) and ABC number their elements alike:
 
 ```
 unit<uint32>    AB                := combine_unit(A, B);
@@ -76,7 +76,7 @@ attribute<A_BC> A_BC_from_AB (domain) := combine_data(A_BC, AB_rel, domain/C_rel
 
 combine_data pairs the factors of *combined_domain* with the values units of the relations, from the left. Two units that are the same are a pair. Where they are not, a combine on either side stands for its own factors. Two units that are neither the same nor a combine must match as values, as described above. The relations must cover the factors exactly: a relation to combine(A, B, C) for a *combined_domain* of A and B alone is an error, and so is a relation to combine(A, D) in the place of A and B when D does not have as many elements as B.
 
-In 20.24.0 and 20.24.1 only one relation per factor was accepted, or one per factor after unfolding the combines among the factors, and a relation to a combine of some of the factors stopped with *is a combine of 3 factors, but 2 relations were given*. The prelude function before 20.24.0 computed the same index from it without a check.
+Relations that do not cover the factors stop with an error such as *is a combine of 3 factors, but 2 relations were given*, followed by the factor or the relation that is left without a partner.
 
 A one-dimensional index into a grid factor, such as row × number of columns + column in a uint32 relation, does not stand for the grid: the grid is a two-dimensional unit with its own value type and projection. Either give the relation to the grid itself, or combine with a one-dimensional unit of as many elements as the grid, such as `range(uint32, 0, #Grid)`, and give the index to that.
 
@@ -123,7 +123,7 @@ attribute<NHCityYear> NHCityYear_rel (Adomain) := combine_data(NHCityYear, NHCit
 
 *Yeardomain, nr of rows = 2*
 
-Until October 2026 the column NHCityYear_rel of the first table read 0, 3, 4, 2, 5, a numbering in which the first factor varies fastest. combine_data has the last factor varying fastest, as the table of NHCityYear shows.
+combine_data has the last factor varying fastest, here YearDomain, as the table of NHCityYear shows.
 
 ## see also
 

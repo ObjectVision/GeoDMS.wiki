@@ -48,7 +48,7 @@ If a template is ONLY used to configure the domain and values unit for the resul
 
 The attribute used for naming the new items should contain values that are allowed as item names. If not, an error is generated. Use the [[AsItemName]] function if your item names do not meet this condition. 
 
-Starting from 7.163 the [[for_each]] function is in a process of being substituted by this for_each_ind function, more variants of the for_each function group will become obsolete with the new GeoDMS versions.
+for_each_ind supersedes the variants of the [[for_each]] function group; use it in new configurations.
 
 ## since version
 

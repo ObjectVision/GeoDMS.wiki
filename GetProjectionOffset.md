@@ -10,9 +10,7 @@ GetProjectionOffset(*gridunit*) results in a [[parameter]] with a dpoint [[value
 
 ## description
 
-The GetProjectionOffset function, in combination with [[GetProjectionFactor]] was used to calculate [[grid]] [[relations|relation]] for a point [[vector|vector data]] domain.
-
-Since GeoDMS version 7.015 this is done with the [[value]] function, see [[Configuration examples]] Grid.
+The GetProjectionOffset function can be combined with [[GetProjectionFactor]] to calculate [[grid]] [[relations|relation]] for a point [[vector|vector data]] domain, but the [[value]] function does that directly, see [[Configuration examples]] Grid.
 
 ## applies to
 

@@ -14,7 +14,7 @@ The *number* [[argument]] is a uint16 [[parameter]]. All *number* iterations are
 
 Iteration *i* instantiates the *template* with two case parameters, bound in the order in which they are configured in the template: the iteration number, as a uint16 value, and the nextValue container of iteration *i* − 1. The first iteration receives only the iteration number. So the *template* needs a uint16 parameter, a currValue container as the second case parameter, and a nextValue container that holds what the next iteration starts from.
 
-Earlier versions of this page described an optional stop condition, a boolean parameter that would end the loop early. The engine has never had one: a parameter with that name is an ordinary item of the iteration, and every iteration up to *number* is instantiated.
+The loop has no stop condition: a boolean parameter that is meant to end the loop early is an ordinary item of the iteration, and every iteration up to *number* is instantiated.
 
 The loop function is used for dynamic modelling. See also [[iterate]], which chains one instantiation per name of a string attribute and takes the first iteration's input as an argument.
 

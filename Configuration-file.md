@@ -36,7 +36,7 @@ unit<uint32> ClassUnit : nrofrows = 4
 }
 ```
 
-_Since version 7.199, it is also possible to configure data in such a way for domains with 0 entries, see [[empty domain]]_
+_Data can also be configured in this way for a domain with 0 entries, see [[empty domain]]._
 
 Primary data for [[data items|data item]] is configured between square brackets [], comma separated. String values need to be single quoted. Configure a value for each entry of the domain unit.
 

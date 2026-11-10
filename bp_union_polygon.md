@@ -4,8 +4,10 @@
 
 ## syntax
 
-- bp_union_polygon(*polygon_data_item*) (formerly known as [[union_polygon (dissolve)]])
-- bp_union_polygon(*polygon_data_item*, *relation*) (formerly known as [[Partitioned_union_polygon (dissolve by attribute)]])
+- bp_union_polygon(*polygon_data_item*)
+- bp_union_polygon(*polygon_data_item*, *relation*)
+
+The unprefixed names of these two forms, [[union_polygon|union_polygon (dissolve)]] and [[partitioned_union_polygon|Partitioned_union_polygon (dissolve by attribute)]], are obsolete.
 
 ## description
 

@@ -1,4 +1,4 @@
-Strategic decoupling is the practice of explicitly writing stable intermediate results of a model to disk, and letting subsequent runs read those results instead of recalculating them. It is the current answer to a need that the former CalcCache (an automatic disk cache, retired since the GeoDMS 8 series) used to address, but with a deliberate design difference: you choose what persists, and that choice is part of the configuration.
+Strategic decoupling is the practice of explicitly writing stable intermediate results of a model to disk, and letting subsequent runs read those results instead of recalculating them. GeoDMS does not keep results between runs by itself; strategic decoupling meets the need that an automatic disk cache would meet, with a deliberate difference: you choose what persists, and that choice is part of the configuration.
 
 ## Why decouple
 

@@ -18,7 +18,7 @@ The legend never becomes wider than its contents need, nor wider than the map vi
 
 The same two actions are also in the pop-up menu of the map view, as **Widen LayerControl** and **Narrow LayerControl**, together with **Copy LayerControl to Clipboard** (**Ctrl-G**), which puts a bitmap of the legend on the clipboard. Right click on an empty area of the legend, below the layer controls, or anywhere in the map, to get them.
 
-**Since GeoDMS 20.18.0** these menu options name what they do and which keys work. From GeoDMS 17.9.5, when the width control was added, they were called **Drag LayerControl Left (Ctrl-S)** and **Drag LayerControl Right (Ctrl-D)**. The keys changed in **GeoDMS 18.2.1**: **Ctrl-D** had become the shortcut for opening a [[table view|Table View]], so pressing it in a map view opened a table instead of resizing the legend, and both **Ctrl-S** and **Ctrl-D** were then replaced by the **Ctrl-Shift-Left**/**Ctrl-Shift-Right** pair above. The menu captions were not corrected at the time and kept naming the two keys that no longer did anything, which is what made the options look broken.
+Each of these menu options shows the keys that do the same.
 
 ## legend
 ![](images/GUI/legend.png)<br>
@@ -29,9 +29,9 @@ The legend of the map view has two functions:
 In the example the colors are used to indicate each class. The two squares in each colored box indicate the layer is a [[grid]] layer. For [[polygon]] layers, two circles are used. For [[arc]] layers, a line symbol and for [[point]] layer the configured or default symbol (house) is used.  
 - to activate layer specific functionality of the layers in the map view.
 
-**Since GeoDMS 20.16.0** the selected (active) layer is easier to pick out: its layer control is drawn on a background 20 shades darker than the default, in addition to the highlighted caption bar it already had, and layer controls are framed by a three-pixel 3D border instead of a two-pixel one. Table header controls keep their two-pixel border.
+The layer control of the selected (active) layer has a highlighted caption bar and is drawn on a background 20 shades darker than the default, so that it is easy to pick out. Layer controls are framed by a three-pixel 3D border; table header controls have a two-pixel border.
 
-**Since GeoDMS 20.23.1** a point, arc or polygon layer without a classification or palette, a geometry attribute opened as it is, shows one legend row with the colours the map draws it in: the default colours the map view assigned to the layer, or the constant [[BrushColor|Polygon visualisation]], PenColor or SymbolColor configured for it. Before, the legend of such a layer had one row per feature, every row the same swatch: up to GeoDMS 20.19.3 that legend was collapsed for a layer of more than 32 features, so the layer control showed the name and the values unit and nothing of the style, and 20.20.0 listed the rows instead, thousands of identical swatches for a large layer. Either way two such layers in one map, the ligplaatsen and standplaatsen of a BAG snapshot for instance, could not be told apart in the legend. The row carries no label and no column header, and the legend of a classified layer is as it was.
+A point, arc or polygon layer without a classification or palette, such as a geometry attribute opened as it is, shows one legend row with the colours that the map draws it in: the default colours that the map view assigned to the layer, or the constant [[BrushColor|Polygon visualisation]], PenColor or SymbolColor configured for it. Two such layers in one map, for instance the ligplaatsen and standplaatsen of a BAG snapshot, can therefore be told apart in the legend. The row carries no label and no column header.
 
 With the right mouse click on a layer, a pop-up menu is activated:
 
@@ -57,17 +57,15 @@ Based on the type of layer some additional layer specific options are available:
 - **Zoom 1 Grid to 1 Pixel** (only for grid layers): The layer is zoomed to the level at which each grid cell corresponds to one pixel. This is often the most elegant level to present a grid. For [[background layers|background layer]] this option can be used to zoom to the level at which the layer is rendered.   
 - **Show Palette** (only in case a palette item is used for visualization): This option toggles between showing and hiding the palette and label information in the legend of the classification scheme used for the data item. A checkmark before the menu option indicates the information is shown. 
 - **Edit Palette** This option activates the [[Classification and Palette editor]] to edit the classification/palette used to draw the layer.
-- **Copy Classbreaks** (**since GeoDMS 20.18.0**, only for a classified layer): copies the class breaks of the layer to the clipboard, together with the color and the label of each class. The option is disabled for a layer that is drawn per unique value rather than per class.
-- **Paste Classbreaks** (**since GeoDMS 20.18.0**): applies the class breaks on the clipboard to this layer, so that a classification made in one map view can be reused in another. Colors and labels are applied when the clipboard carries them; otherwise the standard color ramp and range labels are derived from the pasted breaks. The option is disabled when the clipboard holds no class breaks.
+- _Copy Classbreaks_ (only for a classified layer): copies the class breaks of the layer to the clipboard, together with the color and the label of each class. The option is disabled for a layer that is drawn per unique value rather than per class.
+- _Paste Classbreaks_: applies the class breaks on the clipboard to this layer, so that a classification made in one map view can be reused in another. Colors and labels are applied when the clipboard carries them; otherwise the standard color ramp and range labels are derived from the pasted breaks. The option is disabled when the clipboard holds no class breaks.
    - The class attributes that the GeoDMS generated for a view (under `/Desktops/...`) are overwritten in place. A **configured** or **calculated** classification is never overwritten, since it is shared with every other view that uses it: an editable copy is generated instead and the layer is re-themed onto it, with a message in the event log saying so.
    - A paste is refused when a class break cannot be represented by the [[value type]] of the thematic values, for instance a negative break on a uint32 attribute. Nothing is changed in that case.
    - The clipboard format is one class per line, `ClassBreak;Color;Label`, preceded by comment lines that record the source. It is read back tolerantly, so a table of class breaks pasted from a spreadsheet or from another GIS also lands: tab, semicolon and comma all work as separator, a header line is optional, colors are read as `rgb(r,g,b)`, `#RRGGBB` or `0x00BBGGRR`, and a bare column of numbers is a valid list of class breaks.
 
 ## editing a color, a label or a class break that a calculation rule configures
 
-**Since GeoDMS 20.18.0** a cell of the legend, and of the [[Classification and Palette editor]], can be edited even when the [[data item]] behind it has a [[calculation rule]]. Before, the color dialogue and the label editor simply did not open for such an item, and ramping reported _Cannot change derived data; try to copy the attribute and change the copied data_.
-
-That copy is now made for you, on the first edit:
+A cell of the legend, and of the [[Classification and Palette editor]], can be edited even when the [[data item]] behind it has a [[calculation rule]]. The edits go to a copy that GeoDMS makes at the first edit:
 
 - The configured item itself is **never written**. It belongs to the configuration and is shared with every other view that uses the same classification, so editing it would silently change those views too.
 - Instead, the values the rule currently computes are copied into a new item under `/Desktops/<desktop>/ViewData/`, the layer is re-themed onto that copy, and the edit is applied there. The event log names both items.
@@ -76,4 +74,4 @@ That copy is now made for you, on the first edit:
 
 What this does **not** cover is the **number of classes**: adding or removing a class resizes the class unit itself rather than one of its attributes, and no copy is made for that. Use **Copy Classbreaks** / **Paste Classbreaks** above to move to a differently sized classification, which generates a whole new one for the view.
 
-A calculation rule that is a plain reference to another item, such as `PenColor := BrushColor`, is not copied: the edit reaches the referred item directly, exactly as it did before.
+A calculation rule that is a plain reference to another item, such as `PenColor := BrushColor`, is not copied: the edit reaches the referred item directly.

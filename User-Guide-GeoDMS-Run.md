@@ -17,7 +17,7 @@ The arguments are processed strictly left to right.
 
 | Argument | Required | Description |
 |---|---|---|
-| `/L<LogFileName>` | optional | Write a log file. **Must be the very first argument.** No space between `/L` and the path (`/LC:\tmp\log.txt`). Available since version 5.55. |
+| `/L<LogFileName>` | optional | Write a log file. Must be the very first argument. No space between `/L` and the path (`/LC:\tmp\log.txt`). |
 | `/S<X>` / `/C<X>` | optional | **S**et or **C**lear a status flag `<X>`. Any number of them, in any order, but they must come **before** the configuration file name. See [status flags](#status-flags). |
 | `<ConfigFileName>` | **required** | The `.dms` configuration to load. |
 | `<ItemOrCommand>` | zero or more | [[Tree item\|tree item]] paths to calculate, and/or `@…` [action commands](#item-action-commands). Results are written to the storages configured for those items. |
@@ -37,10 +37,10 @@ The complete, authoritative table of `/S<X>` / `/C<X>` flags — for both execut
 | `/SW` / `/CW` | Show / hide warnings about deprecated case mix-ups in tokens (item and function names). |
 | `/SM` / `/CM` | Set / clear debug mode. |
 | `/SH` / `/CH` | Show / hide the thousand separator in reported numbers. |
-| `/Sq` / `/SQ` | Enable [[resource-aware scheduling\|Resource-aware-scheduling]] for this run in shadow (log-only) resp. enforce mode; `/Cq` or `/CQ` switch it off. Off by default. *(since 20.10.0)* |
-| `/SB<MB>` | Cap the admission memory budget of resource-aware scheduling at `<MB>` megabytes, e.g. `/SB65536` for 64 GB. No space before the number, like `/L`. `/CB` restores the budget derived from the machine. *(since 20.10.0)* |
-| `/SF` / `/CF` | Switch free-store drainage on (the default) / off. With drainage on, freed memory blocks are handed back to the operating system once memory use passes the `MemoryFlushThreshold` percentage, instead of being kept in the free store for re-use. See **MemoryDrainage** in [[(Registry) Settings]]. *(since 20.11.0)* |
-| `/SP` / `/CP` | Switch performance logging on / off (off by default). With `/SP`, each operation and storage read logs a timing and memory-estimate line under the `[performance]` tag. *(since 20.10.0)* **Since GeoDMS 20.14.0** the memory diagnostic lines — the per-allocation `huge alloc N[MB]; live now M[MB]` line, the periodic `census:` line and the end-of-run `alloc histogram` — also appear only with this flag on; in 20.11.0–20.13.x they were always logged. The end-of-run memory summary and `vmcalls` line remain unconditional. |
+| `/Sq` / `/SQ` | Enable [[resource-aware scheduling\|Resource-aware-scheduling]] for this run: `/Sq` in shadow mode, which only logs, and `/SQ` in enforce mode; `/Cq` or `/CQ` switch it off. Off by default. |
+| `/SB<MB>` | Cap the admission memory budget of resource-aware scheduling at `<MB>` megabytes, e.g. `/SB65536` for 64 GB. As with `/L`, there is no space before the number. `/CB` restores the budget derived from the machine. |
+| `/SF` / `/CF` | Switch free-store drainage on (the default) / off. With drainage on, freed memory blocks are handed back to the operating system once memory use passes the `MemoryFlushThreshold` percentage, instead of being kept in the free store for re-use. See MemoryDrainage in [[(Registry) Settings]]. |
+| `/SP` / `/CP` | Switch performance logging on / off (off by default). With `/SP`, each operation and storage read logs a timing and memory-estimate line under the `[performance]` tag. The memory diagnostic lines also appear only with this flag on: the per-allocation `huge alloc N[MB]; live now M[MB]` line, the periodic `census:` line and the end-of-run `alloc histogram`. The end-of-run memory summary and the `vmcalls` line are always logged. |
 
 The remaining flags (`/SA`, `/SC`, `/SS`) address the GUI and
 have no effect in GeoDmsRun. If no threading flags are given, the settings from the registry are used —
@@ -69,12 +69,12 @@ action is `@commit`.
 | Command | Effect |
 |---|---|
 | `@commit` | *(default)* Update the item; if it has a writable storage configured, write the data there. |
-| `@statistics` | Update the item, then print the numeric statistics also shown on the GUI's *Statistics* detail page (count, min, max, sum, mean, variance, stddev, #nulls, plus a value/count breakdown for boolean/categorical items). Since 20.20.0 an item that fails to compute raises the exit code to 1, with the reason on stderr; see *exit codes* below. |
-| `@file <path>` | Redirect *subsequent* `@statistics` / `@valueinfo` / `@histogram` / `@list` output to `<path>` instead of stdout. Takes the next argument as the file name. Only one output file at a time. **Since GeoDMS 20.23.1** a file that cannot be opened, for instance in a folder that does not exist, stops the run with exit code 1, and so does a write that fails; before, the output was discarded and the run exited 0. |
-| `@checkfunctions` | Type-check **every** [[function definition\|Function-definition]] in the configuration, including never-referenced ones that the ordinary application-triggered checker never reaches. Reports one line per definition and raises the exit code to 1 if any definition fails. Acts immediately, on the configuration as a whole; it is not tied to the items around it. *(since 20.9.0)* |
-| `@dumpconfig <path>` | Write the loaded configuration back out. The notation follows the extension of `<path>`: `.dms` gives DMS syntax — the same serialization the GUI's *Configuration* detail page shows — and `.xml` gives the [[XML configuration syntax]], which since 20.20.0 the reader can read back, so an XML dump round-trips. Useful for round-trip checks and for inspecting how items (functions in particular) are represented. Takes the next argument as the file name. *(since 20.9.0)* |
-| `@valueinfo <row>` | Update the item, then print the [[value info\|ValueInfo]] page for element `<row>` — the same explanation the GUI shows, as HTML. Takes the next argument as the row number, which then applies to every item that follows. Use it to inspect *why* a value is what it is — in particular why it is null — from a script or a log, without starting the GUI. *(since 20.16.0; since 20.20.0 an item that fails to compute raises the exit code to 1, as for `@statistics`)* |
-| `@sourcedescr <item>` | Print the [[Source Description\|Detail-pages]] of `<item>` — which storages it is read from or written to — in all four modes of that detail page, without starting the GUI. Takes the next argument as the item path and reports it immediately; unlike the item arguments, that item is described, not updated. Use it to find out which files a result depends on, e.g. before deploying a configuration. *(since 20.17.0)* |
+| `@statistics` | Update the item, then print the numeric statistics also shown on the GUI's *Statistics* detail page (count, min, max, sum, mean, variance, stddev, #nulls, plus a value/count breakdown for boolean/categorical items). An item that fails to compute raises the exit code to 1, with the reason on stderr; see *exit codes* below. |
+| `@file <path>` | Redirect *subsequent* `@statistics` / `@valueinfo` / `@histogram` / `@list` output to `<path>` instead of stdout. Takes the next argument as the file name. Only one output file at a time. A file that cannot be opened, for instance in a folder that does not exist, stops the run with exit code 1, and so does a write that fails. |
+| `@checkfunctions` | Type-check every [[function definition\|Function-definition]] in the configuration, including those that nothing references and that the ordinary checker, which runs when a function is applied, therefore never reaches. Reports one line per definition and raises the exit code to 1 if any definition fails. Acts immediately, on the configuration as a whole; it is not tied to the items around it. |
+| `@dumpconfig <path>` | Write the loaded configuration back out. The notation follows the extension of `<path>`: `.dms` gives DMS syntax, the same serialization that the GUI's *Configuration* detail page shows, and `.xml` gives the [[XML configuration syntax]], which the reader can read back, so an XML dump round-trips. Useful for round-trip checks and for inspecting how items (functions in particular) are represented. Takes the next argument as the file name. |
+| `@valueinfo <row>` | Update the item, then print the [[value info\|ValueInfo]] page for element `<row>`, the same explanation that the GUI shows, as HTML. Takes the next argument as the row number, which then applies to every item that follows. Use it to inspect *why* a value is what it is, in particular why it is null, from a script or a log, without starting the GUI. An item that fails to compute raises the exit code to 1, as for `@statistics`. |
+| `@sourcedescr <item>` | Print the [[Source Description\|Detail-pages]] of `<item>`, which says from which storages it is read and to which it is written, in all four modes of that detail page, without starting the GUI. Takes the next argument as the item path and reports it immediately; unlike the item arguments, that item is described, not updated. Use it to find out which files a result depends on, e.g. before deploying a configuration. |
 | `@histogram` | *(reserved — not yet implemented; currently prints a placeholder line)* |
 | `@list` | *(reserved — under construction; currently prints a placeholder line)* |
 
@@ -89,11 +89,11 @@ GeoDmsRun communicates its result through the process exit code — `%ErrorLevel
 | Code | Meaning |
 |---|---|
 | `0` | Success. |
-| `1` | One or more items were not found or failed to update (or a `@checkfunctions` definition failed). The configuration itself loaded fine. **Since GeoDMS 20.20.0** this includes the item of a `@statistics` or `@valueinfo` request that fails to compute: its failure is reported on stderr as `Failure: …`, as for a failed `@commit`. Before, such a run exited 0 and only the statistics table or the value-info page on stdout carried the failure text, so a script that checked the exit code after `@statistics` never saw it; on upgrading, such a script fails where it silently passed. |
+| `1` | One or more items were not found or failed to update (or a `@checkfunctions` definition failed). The configuration itself loaded fine. This includes the item of a `@statistics` or `@valueinfo` request that fails to compute: its failure is reported on stderr as `Failure: …`, as for a failed `@commit`. |
 | `2` | The configuration could not be read, no arguments were given, an unknown option was passed, or an exception was caught while updating. |
-| `3` | Unexpected termination: a failed assertion in a Debug build, and **since GeoDMS 20.18.0** also a fatal error in a Release build — an error that reached a point in the program where it could no longer be handled. The log file then ends with a `FATAL:` block; see *the log file and fatal errors* in [[Command line options\|Command-line-options]]. |
+| `3` | Unexpected termination: a failed assertion in a Debug build, or a fatal error in a Release build, which is an error that reached a point in the program where it cannot be handled. The log file then ends with a `FATAL:` block; see *the log file and fatal errors* in [[Command line options\|Command-line-options]]. |
 | `-1073741819` | Access violation (`0xC0000005`). Contact Object Vision for support. |
-| `-1073740791` | Fatal error (`0xC0000409`). Up to and including 20.17 this is how a Release-build fatal error ended, without writing anything to the log. Since 20.18.0 it should no longer occur; if it does, report it — it means the failure happened somewhere the new handler does not cover. |
+| `-1073740791` | Fatal error (`0xC0000409`). A fatal error that GeoDmsRun handles ends with exit code 3 and a `FATAL:` block in the log, so this code means that the failure happened somewhere that handler does not cover. Report it. |
 
 ---
 
@@ -228,12 +228,8 @@ measured at the cap. Two things to know when using it:
 - The cap counts *committed* memory: what the calculations hold in RAM. The tile files in the
   CalcCache and [[MMD]] stores are file-backed and do not count, so a run that leans on those
   needs less budget than its data volume suggests.
-- **Since GeoDMS 20.20.0** a run that reaches the cap ends as a `memory allocation failed`
-  error on the item, whichever allocation crosses it, and the exit code is 1. Up to 20.19.3
-  it depended on which allocation crossed the cap: the large ones failed the same way, but a
-  tile-sized one was handed out uncommitted and the run died of an access violation, one
-  `FATAL:` block per worker thread, exit code `-1073741571`; #1269 has the mechanism. Either
-  way the run is contained, which is the point of the cap; since 20.20.0 it also reports.
+- A run that reaches the cap ends with a `memory allocation failed` error on the item,
+  whichever allocation crosses it, and the exit code is 1.
 
 ---
 
@@ -336,9 +332,9 @@ $dmsArgs = @(
 
 `cmd /c "... 2>&1"` merges **stderr** into stdout *inside cmd*. That avoids Windows PowerShell 5.1
 wrapping every native stderr line as a red `NativeCommandError`. `Tee-Object` then shows the output
-live and writes it to a file you can grep afterwards. **Since GeoDMS 20.24.0** the progress lines appear
-while an item is being computed, also with parallel processing off; before, a long item could show
-nothing until it was done (see *log lines while a run computes* in [[Command line options|Command-line-options]]):
+live and writes it to a file you can grep afterwards. The progress lines appear while an item is being
+computed, also with parallel processing off (see *log lines while a run computes* in
+[[Command line options|Command-line-options]]):
 
 ```powershell
 Select-String -Path 'D:\log\run.log' -Pattern 'Error|Failure|Warning'
@@ -364,7 +360,7 @@ foreach ($item in $items) {
 }
 ```
 
-**9 — Type-check all function definitions in a configuration** *(since 20.9.0)*
+**9 — Type-check all function definitions in a configuration**
 
 Handy as a CI / pre-commit gate: it fails on any [[function definition|Function-definition]] that does
 not type-check, including ones nothing in the configuration references yet.
@@ -374,7 +370,7 @@ not type-check, including ones nothing in the configuration references yet.
 if ($LASTEXITCODE -ne 0) { throw "function definition check failed" }
 ```
 
-**10 — Ask why one element is null** *(since 20.16.0)*
+**10 — Ask why one element is null**
 
 Prints the [[value info|ValueInfo]] page for row 181569 of `/JFS_rel` — the trace of arguments and
 values behind that one element, including the reason a relational function found nothing to relate.
@@ -450,7 +446,7 @@ Invoke-GeoDmsRun -ConfigFile 'C:\prj\test\cfg\main.dms' `
   stderr and argument quoting more predictably; 5.1 is what is preinstalled on every Windows machine.
 - **Make failures terminating.** Setting both `$PSNativeCommandUseErrorActionPreference = $true` and
   `$ErrorActionPreference = 'Stop'` (PowerShell 7.3 and later) turns a non-zero exit code from
-  GeoDmsRun into a terminating error, so you no longer have to test `$LASTEXITCODE` after every call.
+  GeoDmsRun into a terminating error, so you need not test `$LASTEXITCODE` after every call.
 - **Execution policy.** A downloaded `.ps1` may be blocked. Run it once with
   `powershell -ExecutionPolicy Bypass -File .\run.ps1`, or unblock the file with
   `Unblock-File .\run.ps1`.
@@ -466,8 +462,8 @@ Invoke-GeoDmsRun -ConfigFile 'C:\prj\test\cfg\main.dms' `
   *Tools > Options* in the [[GeoDMS GUI]]. GeoDmsRun prints the value it uses as the first line of its
   output.
 - **Logging.** The GUI's logging settings saved in the registry are **ignored** by GeoDmsRun — use the
-  `/L` option to enable logging. **Since GeoDMS 20.24.0** the log file and standard output receive each
-  line within about a second of the time it carries, while the run computes; see *log lines while a run
-  computes* in [[Command line options|Command-line-options]].
+  `/L` option to enable logging. The log file and standard output receive each line within about a
+  second of the time it carries, while the run computes; see *log lines while a run computes* in
+  [[Command line options|Command-line-options]].
 - **The GUI equivalent.** For an interactive session, see [[User Guide GeoDMS GUI|User-Guide-GeoDMS-GUI]];
   for scripting the GUI itself, see [[Gui scripting]].

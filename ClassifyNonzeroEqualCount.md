@@ -5,11 +5,11 @@
 - ClassifyNonzeroEqualCount(*a*, *domain_unit*)
 - ClassifyNonzeroEqualCount(*values*, *count*, *[[domain unit]]*)
 
-**Since GeoDMS 20.20.0** the second form classifies a value-count table that was calculated before, with *values* and *count* the two [[subitem|sub items]] of a [[weeded_counts]] result. Use it when more than one result is derived from the same scan of *a*, since the [[calculation cache]] then calculates that scan once; the [[GeoDMS GUI]] uses this form of [[ClassifyNonzeroJenksFisher]] for the classification it generates for a map layer without a configured [[Classification]]. Below 4096 distinct values it gives the same class breaks as the two argument form; above it they can differ, because weeded_counts merges values that the two argument form counts separately.
+The second form classifies a value-count table that was calculated before, with *values* and *count* the two [[subitem|sub items]] of a [[weeded_counts]] result. Use it when more than one result is derived from the same scan of *a*, since the [[calculation cache]] then calculates that scan once; the [[GeoDMS GUI]] uses this form of [[ClassifyNonzeroJenksFisher]] for the classification it generates for a map layer without a configured [[Classification]]. Below 4096 distinct values it gives the same class breaks as the two argument form; above it they can differ, because weeded_counts merges values that the two argument form counts separately.
 
 ## definition
 
-ClassifyNonzeroEqualCount(*a*, *domain unit*) results in a [[data item]] with class breaks based on an equal count distribution of classes, as [[ClassifyEqualCount]] does, but treats the value 0 as a special value, as [[ClassifyNonzeroJenksFisher]] does *(since 20.23.1)*:
+ClassifyNonzeroEqualCount(*a*, *domain unit*) results in a [[data item]] with class breaks based on an equal count distribution of classes, as [[ClassifyEqualCount]] does, but treats the value 0 as a special value, as [[ClassifyNonzeroJenksFisher]] does:
 
 - 0 is a compulsory class break, and the class that starts at 0 contains only the zeros.
 - The negative and the positive values are classified separately, each with an equal count distribution over its own values.
@@ -23,9 +23,13 @@ With only positive or only negative values, with 1 class, or with no more distin
 
 ## description
 
-The same function can also be applied from the [[GUI|GeoDMS GUI]], by requesting the Palette Editor of a map layer and activating the Classify > Equal Counts non-zero classification *(since 20.23.1)*.
+The same function can also be applied from the [[GUI|GeoDMS GUI]], by requesting the Palette Editor of a map layer and activating the Classify > Equal Counts non-zero classification.
 
 The ClassifyNonzeroEqualCount results in a set of ClassBreaks that can be used in the [[classify]] function to classify a data item.
+
+## since version
+
+The form with *values* and *count* since 20.20.0; 0 as a compulsory class break with a class of its own, and the Equal Counts non-zero classification of the Palette Editor, since 20.23.1
 
 ## example
 

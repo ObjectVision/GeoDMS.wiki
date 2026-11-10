@@ -5,7 +5,7 @@
 - ClassifyNonzeroJenksFisher(*a*, *[[domain unit]]*)
 - ClassifyNonzeroJenksFisher(*values*, *count*, *[[domain unit]]*)
 
-**Since GeoDMS 20.20.0** the second form classifies a value-count table that was calculated before, with *values* and *count* the two [[subitem|sub items]] of a [[weeded_counts]] result. Use it when more than one result is derived from the same scan of *a*, since the [[calculation cache]] then calculates that scan once; the [[GeoDMS GUI]] uses it for the classification it generates for a map layer without a configured [[Classification]]. Below 4096 distinct values it gives the same class breaks as the two argument form; above it they can differ, because weeded_counts merges values that the two argument form counts separately.
+The second form classifies a value-count table that was calculated before, with *values* and *count* the two [[subitem|sub items]] of a [[weeded_counts]] result. Use it when more than one result is derived from the same scan of *a*, since the [[calculation cache]] then calculates that scan once; the [[GeoDMS GUI]] uses it for the classification it generates for a map layer without a configured [[Classification]]. Below 4096 distinct values it gives the same class breaks as the two argument form; above it they can differ, because weeded_counts merges values that the two argument form counts separately.
 
 ## definition
 
@@ -17,7 +17,7 @@ The resulting [[values unit]] is the values unit of data item *a*, the resulting
 
 This Nonzero version of this function classifies the positive and negative values separately. The value 0 is treated as a special value, it is a compulsory class break. The numbers of classes for the positive and the negative values, within the total number of classes, are chosen in a manner that minimizes the sum of the square deviations from the class means.
 
-With 2 classes and data that contain negative values and the value 0, the class breaks are the minimum and 0: the negative values form the first class, and 0 shares the second class with the positive values *(since 20.23.1)*.
+With 2 classes and data that contain negative values and the value 0, the class breaks are the minimum and 0: the negative values form the first class, and 0 shares the second class with the positive values.
 
 ## description
 
@@ -35,7 +35,7 @@ The ClassifyNonzeroJenksFisher results in a set of ClassBreaks that can be used 
 
 ## since version
 
-7.019
+7.019; the form with *values* and *count* since 20.20.0
 
 ## example
 

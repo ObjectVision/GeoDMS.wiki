@@ -21,10 +21,9 @@ An element is True when all of the following hold:
 Anything else gives False, so `has_correct_winding(g) == false` never *under*-selects the features
 that need attention.
 
-This is the test that `area(g) < 0` used to stand in for. The area test only catches a feature
-whose rings are *all* flipped; a feature where only the lake is flipped has an area that is too
-large rather than negative, and passes it unnoticed. That is exactly the case has_correct_winding
-was added for.
+The test `area(g) < 0` is a weaker substitute: it only catches a feature whose rings are *all*
+flipped. A feature where only the lake is flipped has an area that is too large rather than
+negative, and passes that test unnoticed; has_correct_winding finds it.
 
 An undefined or empty geometry has no rings and therefore no winding to get wrong: it answers True,
 so selecting on the negation does not drag in every null row.

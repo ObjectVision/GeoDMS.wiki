@@ -1,12 +1,12 @@
 *[[File, Folder and Read functions]] exec(ute)*
 
-> **REMOVED**: this operator is no longer present in GeoDMS 20.x (it does not appear in the operator registry anymore).
+> exec is not an operator of the GeoDMS: it does not appear in the operator registry, so an expression that calls it is an error.
 
 ## syntax
 
 - exec(*command*)
 
-Note: this function is withdrawn since GeoDms 18.0.0. Use the exec_ec function and check its resulting error code at the point of usage of the result that the command is supposed to generate.
+Use the [[exec_ec]] function instead, and check its resulting error code where the result that the command is supposed to generate is used.
 
 ## definition
 

@@ -11,7 +11,7 @@ The GeoDMS supports two ways of reading (Geo)Tiff files:
     - palette based (Geo)Tiff files
 - tiff StorageManager
 
-**Since GeoDMS 20.29.0** both read (Geo)Tiff files compressed with ZSTD, which GDAL writes with `COMPRESS=ZSTD`, such as the water depth maps of the Klimaateffectatlas. Before, such a file did not open, with "ZSTD compression support is not configured" and "Cannot open TIFF file due to missing codec ZSTD", in every build but the GLOBIO one (`.g`), whose libtiff comes from conda and had the codec already.
+Both read (Geo)Tiff files compressed with ZSTD, which GDAL writes with `COMPRESS=ZSTD`, such as the water depth maps of the Klimaateffectatlas.
 
 ### gdal.grid
 The following example shows how to read a (Geo)Tiff file with [[gdal.grid]]. 
@@ -39,7 +39,7 @@ The _GridData_ [[attribute]] has this AHNTile as [[domain unit]] and is read for
 
 The _ReadData_ attribute reads a subset of the data for another domain unit, in the example subdomain. This geographic domain unit needs to be configured and can be used to read for example the AHN data for a building or the land use for a country from a European land use file. If only a (small) selection of a GeoTiff file is needed, using such a _ReadData_ attribute is much faster than reading the GridData and making the selection afterwards.
 
-Data read from a GeoTiff is automatically [[tiled|tile]] in the GeoDMS. Since GeoDMS 20.1.0, a grid-domain that is left unbound and read from the file adopts the file's *native* block/strip tiling, so even striped GeoTiffs (such as AHN, stored as `10000x1` strips) are read efficiently without retiling — see [[GeoDMS Default Tiling]].
+Data read from a GeoTiff is automatically [[tiled|tile]] in the GeoDMS. A grid domain that is left unbound and read from the file adopts the file's *native* block or strip tiling, so even striped GeoTiffs (such as AHN, stored as `10000x1` strips) are read efficiently without retiling; see [[GeoDMS Default Tiling]].
 
 #### options
 
@@ -68,19 +68,17 @@ The configuration is quite similar to the [[gdal.grid]] variant, only the Storag
 
 As [[GDAL]] does not support [[Sub Byte Element]] GeoTiff files, we advise to use the Tiff StorageManager to read boolean, uint2 and uint4 data. 
 
-**Since GeoDMS 20.24.0** an 8-bit (Geo)Tiff, such as a mask, can be read into a boolean attribute with either StorageManager; every value but 0 is true. The tiff StorageManager refused this before, with "Mismatch in number of bits". [[gdal.grid]] read it, but took the lowest bit of each value, so that 2 or 200 became false, and read the last pixels of each strip or tile as false when the width of the grid is no multiple of 8.
+An 8-bit (Geo)Tiff, such as a mask, can be read into a boolean attribute with either StorageManager; every value but 0 is true.
 
-The tiff StorageManager cannot place a rotated grid. **Since GeoDMS 20.23.1** it refuses a rotated georeference instead of dropping the rotation; read such a file with gdal.grid (see [[Projection]]).
+The tiff StorageManager cannot place a rotated grid, so it refuses a rotated georeference; read such a file with gdal.grid (see [[Projection]]).
 
-**Since GeoDMS 20.23.1** a tile or strip that the tiff StorageManager cannot read or write is an error. Before, a damaged tile was read as nodata without a message, and a failed write was passed over.
+A tile or strip that the tiff StorageManager cannot read or write is an error.
 
 ### TrueColor
 
 Both the gdal.grid and the tiff StorageManager can read TrueColor (Geo)Tiff files.
 
 The essence of a TrueColor Tiff is that the GridData contains a color value (rgb code) for each grid cell. The GeoDMS supports TrueColor Bitmap/GeoTiff images with 24 bits per pixel (1 byte for red, green and blue values). The [[value type]] for the grid data values in the GeoDMS needs to be: uint32.
-
-**Since GeoDMS 20.24.0** the tiff StorageManager reads such a 24-bit file into uint32 again. From GeoDMS 14.1.1 until 20.23.1 it refused it with "unsupported TIFF pixel type".
 
 #### example:
 
@@ -101,7 +99,7 @@ In this variant the GridData [[attribute]] contains index numbers for each grid 
 
 Palette based can at the moment only be read with the tiff StorageManager.
 
-**Since GeoDMS 20.24.0** the tiff StorageManager also reads a palette file of 4 bits into a uint8 GridData, for instance to share a colorindex domain with 8-bit files. Before, that was refused with "Mismatch in number of bits", and only a uint4 GridData could read such a file.
+The tiff StorageManager also reads a palette file of 4 bits into a uint8 GridData, for instance to share a colorindex domain with 8-bit files.
 
 #### example:
 
@@ -125,7 +123,7 @@ The property DialogType = "BrushColor" is configured for the palette subitem of 
 
 Other palettes (not directly read from the Tiff file) can also be used, e.g. defined explicitly in the GeoDMS configuration.
 
-**Since GeoDMS 20.23.1** [[gdal.grid]] reads the PaletteData of a raster without a colour table as 0 for every entry, where it crashed, and reads a colour table with more entries than the domain of PaletteData up to that domain, where it wrote past it; entries the table lacks are 0, as with the tiff StorageManager.
+[[gdal.grid]] reads the PaletteData of a raster without a colour table as 0 for every entry, and reads a colour table with more entries than the domain of PaletteData up to that domain; entries that the table lacks are 0, as with the tiff StorageManager.
 
 ### SqlString
 
@@ -150,7 +148,7 @@ unit<uint32> grid_uint8_nth_band
 }
 ```
 
-**Since GeoDMS 20.23.1** a band number may be followed by other characters, as in `BANDS=(1)`, which failed with an exception that did not say what it had read, and a band that the file does not have is an error that names the band and the number of bands in the file, where it failed an internal check.
+A band number may be followed by other characters, as in `BANDS=(1)`. A band that the file does not have is an error that names the band and the number of bands in the file.
 
 ## Write
 
@@ -226,4 +224,17 @@ container Write: StorageName = "%localDataProjDir%/regr_results/tiff_pa.tif", Ex
    attribute<units/color> PaletteData (colorindex) := Grid/PaletteData;
 }
 ```
+
+## files written by older versions
+
+Older versions differ from the description above in these respects:
+
+- A (Geo)Tiff that the tiff StorageManager of a version before 20.23.1 wrote can lack a tile or strip, as those versions pass over a failed write without a message. They also read a damaged tile as nodata, without a message.
+- A version before 20.29.0 cannot open a (Geo)Tiff compressed with ZSTD, and reports "ZSTD compression support is not configured" and "Cannot open TIFF file due to missing codec ZSTD". Only the GLOBIO build (`.g`) of such a version, whose libtiff comes from conda, has the codec.
+- Before 20.24.0, the tiff StorageManager refuses an 8-bit (Geo)Tiff for a boolean attribute with "Mismatch in number of bits", and [[gdal.grid]] reads it but takes the lowest bit of each value, so that 2 or 200 become false, and reads the last pixels of each strip or tile as false when the width of the grid is not a multiple of 8.
+- Before 20.23.1, the tiff StorageManager drops the rotation of a rotated georeference without a message.
+- Versions 14.1.1 up to and including 20.23.1 refuse a 24-bit TrueColor file in the tiff StorageManager with "unsupported TIFF pixel type".
+- Before 20.24.0, the tiff StorageManager refuses a palette file of 4 bits for a uint8 GridData with "Mismatch in number of bits"; only a uint4 GridData reads such a file.
+- Before 20.23.1, gdal.grid crashes on the PaletteData of a raster without a colour table, and writes past the domain of PaletteData when the colour table has more entries.
+- Before 20.23.1, `BANDS=(1)` fails with an exception that does not say what it read, and a band that the file does not have fails an internal check.
 

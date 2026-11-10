@@ -72,7 +72,7 @@ unit<spoint> GridDomain := cat_range(spoint, point(10s, 14s), point(15s, 19s))
 }
 ```
 
-GridDomain/id, as rendered since GeoDMS 20.14.0 (before that: `{10, 14}` for the first cell, see [[XY-order]])
+GridDomain/id, rendered with tagged coordinates (see [[XY-order]])
 
 |            |            |            |            |            |
 |-----------:|-----------:|-----------:|-----------:|-----------:|

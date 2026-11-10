@@ -29,14 +29,13 @@ Placeholder | Description | Default Value | Expanded Value (example)
 %LocalDataProjDir% | The folder used for the project-specific (intermediate) results and exports. Views are exported to this folder unless otherwise configured in an ExportSettings container of a view definition. | %localDataDir%/%projName% | C:/LocalData/nl_later
 %[sourcedatadir](sourcedatadir)% |   | c:/SourceData |  
 %sourceDataProjDir% |   | %sourceDataDir%/%projName% |  
-%DateTime% | Resolves %DateTime% placeholder to current time in local system time using the format: YYYY-m-D_H-M-S (available since GeoDMS 8.044) | non-overridable
+%DateTime% | Resolves %DateTime% placeholder to current time in local system time using the format: YYYY-m-D_H-M-S | non-overridable
 
 When a configuration is opened, the GeoDMS considers the folder that contains the root configuration file as currDir. The physical paths for the other logical folders in the configuration are derived from this path but can be overruled by entries in the ConfigSettings container. 
 
-> **The placeholder is `%currDir%`, not `%currentDir%`.** This page spelled it
-> `%currentDir%` until August 2026; that spelling has never been a placeholder. A
-> configuration that uses it is not rejected — it warns and writes to a literal
-> `currentDir` folder, as described at the end of this page.
+> The placeholder is `%currDir%`, not `%currentDir%`. A configuration that uses
+> `%currentDir%` is not rejected: it warns and writes to a literal `currentDir` folder,
+> as described at the end of this page.
 >
 > `%currDir%` is also a different thing from the [[CurrentDir]] **operator**, which
 > returns the process working directory. The GeoDMS GUI sets that to the folder of
@@ -70,11 +69,10 @@ literal `XXX/file.fss` relative to the config directory. A misspelled placeholde
 shows up as data written to an unexpected folder rather than as an error, and the warning is
 the thing to look for.
 
-One placeholder was removed this way: **%calcCacheDir%** pointed at the CalcCache directory
-of the GeoDMS 7 series and was dropped in GeoDMS 20.17.0, since that cache has not existed
-since the 8 series (see [[Strategic decoupling]]). A configuration still using it keeps
-working, warns as above, and writes to a literal `calcCacheDir` folder instead of the former
-`%localDataProjDir%/CalcCache<platform>.v<major>.<minor>`.
+`%calcCacheDir%` is not a placeholder either: the [[calculation cache]] exists only in
+memory, so there is no folder for it to name, and results are reused between sessions by
+writing them to a storage (see [[Strategic decoupling]]). A configuration that uses
+`%calcCacheDir%` warns as above and writes to a literal `calcCacheDir` folder.
 
 
 

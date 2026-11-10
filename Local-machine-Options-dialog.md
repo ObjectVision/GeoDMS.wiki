@@ -31,7 +31,7 @@ Parallel processing is a type of computation in which many calculations are carr
 
 It is advised to use the default settings in most cases. For specific configurations/machines it might be useful to deviate from these settings.
 
-The next row of options (GeoDMS 20.11.1 and later) is about how memory is managed while calculating, rather than about how many tasks run at the same time. Each of these is stored as a registry setting of its own, not as part of the StatusFlags value that holds the four options above.
+The next row of options is about how memory is managed while calculating, rather than about how many tasks run at the same time. Each of these is stored as a registry setting of its own, not as part of the StatusFlags value that holds the four options above.
 * **F: Free-store drainage**: hands freed memory blocks back to the operating system once memory use passes the threshold set below, instead of keeping them in the free store for re-use. This lowers the memory a long calculation holds, at the cost of some extra allocation work. On by default. Stored as **MemoryDrainage**, see [[(Registry) Settings]].
 * **q: Resource-aware scheduling (shadow)**: predicts the memory footprint of each operation and logs which operations *would* be postponed, without actually postponing any. Use this to see what the feature would do, at no risk to the calculation.
 * **Q: Resource-aware scheduling (enforce)**: actually postpones an operation whose predicted footprint does not fit the remaining memory budget, until running operations have released memory.

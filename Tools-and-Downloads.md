@@ -10,7 +10,7 @@ For GeoParaat we work together with [Baasgeo](https://www.baasgeo.com). Download
 
 The GeoPackages can easily be used in QGis or ArcGIS and can be imported in PostgreSQL/PostGIS.
 
-Since April 2021, the GeoPackage will contain the BAG 2.0.
+The GeoPackage contains the BAG 2.0.
 
 ### OD PC4 to PC4 matrix
 
@@ -22,7 +22,7 @@ With our [BAG Toolkit](https://github.com/ObjectVision/BAG-Tools/wiki) you can p
 
 ### BRK Toolkit
 
-The BRK Extract tool (2018), used to convert downloaded [[BRK]] .gml files from PDOK into .fss files, is no longer maintained.
+The BRK Extract tool (2018), which converts downloaded [[BRK]] .gml files from PDOK into .fss files, is not maintained.
 
 ## learning the GeoDMS
 

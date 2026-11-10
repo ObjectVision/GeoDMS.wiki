@@ -10,7 +10,9 @@ CrsUnit(*spatial_reference*, *unit*) results in a [[unit]] that expresses exactl
 
 It makes the CRS a first-class component of a unit instead of a packed part of a base-unit symbol. The GeoDMS engine itself emits this operator in unit key expressions; in configurations it can be used to stamp a CRS onto a constructed point unit.
 
-Available since GeoDMS 20.13.
+## since version
+
+20.13
 
 ## example
 

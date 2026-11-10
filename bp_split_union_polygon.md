@@ -2,8 +2,10 @@
 
 ## syntax
 
-- bp_split_union_polygon(*polygon_data_item*) (formerly known as *split_union_polygon*)
-- bp_split_union_polygon(*polygon_data_item*, *relation*) (formerly known as [[split_partitioned_union_polygon]])
+- bp_split_union_polygon(*polygon_data_item*)
+- bp_split_union_polygon(*polygon_data_item*, *relation*)
+
+The names *split_union_polygon* and [[split_partitioned_union_polygon]] of these two forms are obsolete.
 
 ## description
 

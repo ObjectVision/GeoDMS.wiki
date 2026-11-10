@@ -9,8 +9,8 @@
 
 ## definition
 
-**Since GeoDMS 20.19.2.** dist_matrix is the variant of [[connect_matrix]] that reports only
-the distance of each (feature, point) pair within the cutoff.
+dist_matrix is the variant of [[connect_matrix]] that reports only the distance of each (feature,
+point) pair within the cutoff.
 
 Its result is the same new [[domain unit]] of pairs, with **arc_rel**, **point_rel** and
 **dist**, but without CutPoint, InArc, InSegm and SegmID. Note that — unlike [[dist_info]],
@@ -19,6 +19,10 @@ pair domain is new, so without them the distances could not be related to anythi
 
 See [[connect_matrix]] for the two cutoffs, for *max_nr_matches*, for the order of the result
 and for the _eq / _ne rule.
+
+## since version
+
+20.19.2
 
 ## example
 

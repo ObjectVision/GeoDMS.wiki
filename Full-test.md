@@ -4,7 +4,7 @@ Geodms release candidates go through multiple stages of testing where the full t
 # How the testing works
 Regression testing is performed using the following profiler: https://github.com/ObjectVision/GeoDMS/tree/v17/profiler, written in python. This profiler samples a user defined process every second until the process ends. Key variables for each sample are: cpu-usage, commit charge, number of threads, total-read and total-write.
 
-The entrypoint of testing a new geodms release candidate is full.py which can be found [here](https://github.com/ObjectVision/GeoDMS-Test/tree/main/batch). Parameterization of full.py is similar to the previously used full.bat: full.py -version [version] -MT1 [S1 or C1] -MT2 [S2 or C2] -MT3 [S3 or C3]. Testing version 17.4.6 under S1 S2 and S3 is invoked through:
+The entrypoint of testing a new geodms release candidate is full.py which can be found [here](https://github.com/ObjectVision/GeoDMS-Test/tree/main/batch). It is called as `full.py -version [version] -MT1 [S1 or C1] -MT2 [S2 or C2] -MT3 [S3 or C3]`. Testing version 17.4.6 under S1 S2 and S3 is invoked through:
 ```shell
 full.py -version 17.4.6 -MT1 S1 -MT2 S2 -MT3 S3
 ``` 

@@ -22,12 +22,12 @@ function.
 ## applies to
 
 - [[attribute]] *arc_data_item* with a point [[value type]] and a composition type arc. Composition type polygon might also work but is not yet tested.
-- [[data item]] *size* with a [[float64]] value type (until version 14.11.2 argument *size* could only be a parameter)
-- [[data item]] *nr_angles* with a [[uint8]] value type (until version 14.11.2 argument *nr_angles* could only be a parameter)
+- [[data item]] *size* with a [[float64]] value type: a parameter, or an attribute with one value per arc
+- [[data item]] *nr_angles* with a [[uint8]] value type: a parameter, or an attribute with one value per arc
 
 ## since version
 
-8.031
+8.031; *size* and *nr_angles* as attributes since 14.11.2
 
 ## performance
 

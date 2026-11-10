@@ -22,8 +22,8 @@ In this example the domain unit direction is configured with 4 entries (rows).
 - The attribute *name* is used to name each entry in the table (it is advised to use name for an attribute, of which the values can be used as [[tree item]] names, see also [[naming conventions]]).
 - An attribute with as name: *label* is configured. This is advised, as these labels are presented every time the id of the domain or a [[relation]] towards this domain is requested in a table. The label is presented after each [[index number|index numbers]] between normal brackets. The labels are not copied to the clipboard or exported.
 
-  The same attribute names the rows elsewhere in the GUI: **since GeoDMS 20.19.0** along the horizontal axis of a Scatter, Line or Bar Chart, and **since GeoDMS 20.23.1** in the legend of a Pie Chart. See [[Main menu]], section View. An attribute named *LabelText* is read where *label* is absent.
-- An attribute with the [[DialogType]] *XAxis* names the X axis of the charts of this domain. **Since GeoDMS 20.26.0** a Scatter, Line or Bar Chart of another attribute of the domain opens with that attribute on the horizontal axis instead of the row number; **Use as X axis ...** in the pop-up menu of the layer control still changes it. For a table of travel options, for instance:
+  The same attribute names the rows elsewhere in the GUI: along the horizontal axis of a Scatter, Line or Bar Chart, and in the legend of a Pie Chart. See [[Main menu]], section View. An attribute named *LabelText* is read where *label* is absent.
+- An attribute with the [[DialogType]] *XAxis* names the X axis of the charts of this domain: a Scatter, Line or Bar Chart of another attribute of the domain opens with that attribute on the horizontal axis instead of the row number, and _Use as X axis ..._ in the pop-up menu of the layer control changes the axis. For a table of travel options, for instance:
 
   ```
   unit<uint32> Option: nrofrows = 3

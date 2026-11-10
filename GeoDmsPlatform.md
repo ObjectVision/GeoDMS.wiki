@@ -1,6 +1,6 @@
 *[[Miscellaneous functions]] GeoDmsPlatform*
 
-**This function is Obsolete since v8.7.0.**
+This function is obsolete.
 
 ## syntax
 

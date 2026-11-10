@@ -20,7 +20,7 @@ unit<uint32> house
 
 In this example the name location is used as feature attribute. As this is not the default name geometry, the configuration with the [[DialogType]] and DialogData properties is necessary.
 
-If the feature attribute is called (G)(g)eometry, the properties: DialogType and DialogData do not have to be configured (since version 7.206).
+If the feature attribute is called geometry or Geometry, the properties DialogType and DialogData do not have to be configured.
 
 ## composition type
 

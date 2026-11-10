@@ -1,5 +1,3 @@
-> **Note:** the syntax described on this page is available from GeoDMS version 20.9.0 and later.
-
 A `function` is a typed, reusable unit of model logic. Like a [[Template]], it packages calculation rules so the same logic can be applied to different [[arguments|Argument]]. Unlike a template, a function declares the [[value type|Value type]] and domain of every parameter and of its result, and is type-checked **once, at its definition** — not re-checked separately at each call site.
 
 Because a function has a declared result type, an application `F(args)` is an [[expression|Expression]] of that type, and so it nests inside larger expressions like any [[operator or function|Operators and functions]] call.
@@ -24,7 +22,7 @@ Rd: unit<uint32>;
 c1, c2: parameter<float64> := 1.0;
 ```
 
-**Since GeoDMS 20.24.0** every name of such a declaration also gets its [[data block|Configuration Basics]], its properties and its `nrofrows`: after `a, b: attribute<int32> (D) : [1, 2, 3];` both `a` and `b` hold the three values. Up to 20.23.1 only the last name got them, and `a` was left without data.
+Every name of such a declaration also gets its [[data block|Configuration Basics]], its properties and its `nrofrows`: after `a, b: attribute<int32> (D) : [1, 2, 3];` both `a` and `b` hold the three values.
 
 ## the result — after `->`
 
@@ -77,8 +75,8 @@ function CongestionRatio2(
 
 ## subitems of a typed result
 
-**Since GeoDMS 20.18.0**, direct subitems declared beneath a typed result body item are retained
-when the function is applied. This allows a function to return a fresh domain together with its
+Direct subitems declared beneath a typed result body item are retained when the function is
+applied. This allows a function to return a fresh domain together with its
 relations or other attributes:
 
 ```
@@ -203,4 +201,4 @@ A [[Template]] and a function both package reusable model logic, but differ in w
 
 ## since version
 
-20.9.0
+20.9.0; the subitems of a typed result since 20.18.0, and the data block, properties and `nrofrows` for every name of a declaration with several names since 20.24.0.

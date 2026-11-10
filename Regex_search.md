@@ -19,8 +19,6 @@ The third, *optionalflag* argument is optional. More information on this argumen
 
 In the GeoDMS this argument is passed as a uint32 [[parameter]], see the [enumeration](https://en.wikipedia.org/wiki/Enumeration) of [[regex flags]].
 
-**Since GeoDMS 20.23.1** the *optionalflag* argument is used. Before, regex_search ignored it and every call ran with the default flags, so a configuration that passed a flag got the result of the default.
-
 ## applies to
 
 - data items *source* and *searchsyntax* with string [[value type]]
@@ -28,7 +26,7 @@ In the GeoDMS this argument is passed as a uint32 [[parameter]], see the [enumer
 
 ## since version
 
-7.011
+7.011; the *optionalflag* argument is applied since 20.23.1
 
 ## example
 ````

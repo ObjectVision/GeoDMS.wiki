@@ -26,6 +26,22 @@ them on geodms.nl, and two pages on two domains competing for one search do both
 A record of who commissioned what is evidence about the company, not documentation of the
 software. If you are asked to add such a list here, link instead.
 
+## How a page is written
+
+A page is reference, not a log. It describes how GeoDMS works now, in the present tense, as if
+it had always worked that way. It does not say when something changed ("Since GeoDMS 20.19.2
+...", "before 20.14 ...", "no longer ..."), what the old behaviour was, what was wrong with it or
+how it was found: that history is in the GitHub issues and the release notes. A change rewrites
+the paragraph it affects instead of adding a dated paragraph beside it.
+
+A version appears in one place: the `## since version` section of an operator or property page,
+which names the release in which the operator, or a form of it, first appears, for instance
+"15.6.0; the partitioned form since 20.24.0".
+
+The language is English at C1 level: full sentences, plain words, and the names of operators,
+properties and GUI elements exactly as GeoDMS spells them. No bold inside running text, also not
+as a label at the start of a list item, and no em or en dashes as punctuation.
+
 ## How page names work
 
 A GitHub wiki derives the page name from the file name, and a dash means a space. So

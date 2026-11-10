@@ -10,4 +10,4 @@ Point-polygon operators relate [[point]] geometries to [[polygon]] geometries, a
 * [[sequence2points]] - *decompose each arc or polygon into its individual vertex points, one row per vertex*
 * [[points2sequence]] - *construct arcs from an ordered sequence of vertices (alias: points2arc)*
 * [[points2polygon]] - *construct polygons from an ordered sequence of vertices*
-* [[points2multi_point]] - *construct multipoints from a set of vertices (since 20.2.0)*
+* [[points2multi_point]] - *construct multipoints from a set of vertices*

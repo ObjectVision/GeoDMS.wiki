@@ -9,7 +9,7 @@
 
 cgal_overlay_polygon computes the spatial overlay between polygon sets, resulting in a new domain containing all intersecting polygon pairs with their combined geometry.
 
-With one argument, cgal_overlay_polygon(*polygon_data_item*) computes a self-overlay: all pairs of polygons within the dataset that spatially overlap are found and their intersection geometries are computed. Each pair occurs once, with first_rel < second_rel, and a polygon is never paired with itself. **Since GeoDMS 15.7.0.**
+With one argument, cgal_overlay_polygon(*polygon_data_item*) computes a self-overlay: all pairs of polygons within the dataset that spatially overlap are found and their intersection geometries are computed. Each pair occurs once, with first_rel < second_rel, and a polygon is never paired with itself.
 
 With two arguments, cgal_overlay_polygon(*polygon_data_item1*, *polygon_data_item2*) computes an overlay between two polygon datasets. All pairs of polygons from the two datasets that spatially overlap are found and their intersection geometries are computed.
 
@@ -36,7 +36,7 @@ The result is a container (new domain unit of type uint32) with:
 
 ## since version
 
-14.0
+14.0; the one-argument form since 15.7.0
 
 ## example
 

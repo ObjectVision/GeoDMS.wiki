@@ -33,7 +33,7 @@ Here the join condition is geometric — within a distance, inside, overlapping,
 | between | function | pair measure | cutoff |
 |---|---|---|---|
 | points and points | [[join_near_values]](A/geometry, B/geometry, maxDist) | none; compute [[dist]] through first_rel and second_rel | maxDist, a distance |
-| points and arcs or polygons | [[connect_matrix]] and [[dist_matrix]], since GeoDMS 20.19.2 | dist, and for connect_matrix the CutPoint on the feature | a squared distance per point and one per feature, both required; optionally the number of nearest points kept per feature |
+| points and arcs or polygons | [[connect_matrix]] and [[dist_matrix]] | dist, and for connect_matrix the CutPoint on the feature | a squared distance per point and one per feature, both required; optionally the number of nearest points kept per feature |
 | points inside polygons | [[point_in_all_polygons]](points, polygons) | none; containment is the condition | none needed, containment bounds itself |
 | polygons and polygons | [[geos_overlay_polygon]](A/geometry, B/geometry) | the intersection geometry, hence its [[area]] | none; only the pairs that overlap or touch are found, and a touching pair has an empty geometry |
 | origins and destinations over a network | [[impedance_matrix]] with `od:impedance,OrgZone_rel,DstZone_rel` | the impedance of the shortest route, optionally an alternative impedance and the link sequence | `cut(OrgZone_max_imp)` on the impedance, `limit(OrgZone_max_mass,DstZone_mass)` on the destination mass reached, `euclid(maxSqrDist)` on the straight-line distance; see [[Impedance options]] |
@@ -82,7 +82,7 @@ When only the nearest match per row is wanted, a function that decides it intern
 | the nearest point of B for each point of A | [[connect]](B/geometry, A/geometry), its first variant | relation A → B |
 | the nearest other point in the same set | [[connect_neighbour]] | relation A → A |
 | the nearest arc or polygon outline for each point, and where on it | [[connect_info]], or [[dist_info]] for the distance alone | container, resp. attribute, of the points: arc_rel, dist, CutPoint |
-| the nearest point for each arc | connect_info(points, arcs), the reversed order, since GeoDMS 20.19.2 | container of the arcs: point_rel, dist |
+| the nearest point for each arc | connect_info(points, arcs), the reversed order | container of the arcs: point_rel, dist |
 | the polygon each point lies in | [[point_in_polygon]], or [[point_in_ranked_polygon]] where polygons overlap | relation points → polygons, null outside all of them |
 | the impedance to the nearest destination, over a network | [[impedance_table\|impedance_table(...)]] with the destinations as start points | attribute of the nodes, see [[Impedance example origin to nearest destination]] |
 | the nearest destination whose capacity admits the origin's weight | [[capacitated_connect]] | relation origins → destinations; the capacity is a condition per pair, like the key of [[connect_eq]], not a budget the earlier origins use up |
@@ -112,7 +112,7 @@ A spatial model has customers with a location and shops with a location, and no 
 
 The steps compose. The candidate pairs of step 2 are what keep steps 3 to 5 tractable, since a shop out of reach need not be priced. The row-by-row rules of step 3 are the cheap approximation to use when competition is negligible, and the distributed and allocated relations of steps 4 and 5 are what to reach for when it is not: when the question is not *where would each customer go* but *what happens to all of them at once*.
 
-Two more questions about this step are worth answering directly. Is discrete_alloc a right join rather than a left one, since the claims it must satisfy are fixed and few while the land units are many? No: its result is one row per land unit, the same shape every left join on this page has, with the land unit as the side enumerated in full. The mirrored view, one row per claim with the land units assigned to it, is a `GROUP BY` of that same relation, a count or a collect per claim, not a different kind of join. And is there still an ipf_alloc to place in this step? No: that operator once did iterative proportional fitting towards a continuous rather than a discrete allocation, and was removed in GeoDMS 20.16.0 because its entire algorithm had been commented out, silently returning an all-zero landuse grid with no warning (#1177). Its method did not disappear, only its name: it is step 4's `interaction(…)` fitting, solved by two simultaneous `GROUP BY` constraints instead of discrete_alloc's one, a row total per origin and a column total per destination that the weights $M_{ij}$ must satisfy at once. See [[Iterative proportional fitting]] for the method and [[Estimate a cross table from a series of row and columntotals|Estimate-a-cross-table-from-a-series-of-row--and-columntotals]] for a configuration.
+Two more questions about this step are worth answering directly. Is discrete_alloc a right join rather than a left one, since the claims it must satisfy are fixed and few while the land units are many? No: its result is one row per land unit, the same shape every left join on this page has, with the land unit as the side enumerated in full. The mirrored view, one row per claim with the land units assigned to it, is a `GROUP BY` of that same relation, a count or a collect per claim, not a different kind of join. And where does iterative proportional fitting belong, an allocation that is continuous rather than discrete? Not in this step but in step 4: it is the `interaction(…)` fitting, solved by two simultaneous `GROUP BY` constraints instead of discrete_alloc's one, a row total per origin and a column total per destination that the weights $M_{ij}$ must satisfy at once. See [[Iterative proportional fitting]] for the method and [[Estimate a cross table from a series of row and columntotals|Estimate-a-cross-table-from-a-series-of-row--and-columntotals]] for a configuration.
 
 ## see also
 
@@ -120,5 +120,5 @@ Two more questions about this step are worth answering directly. Is discrete_all
 - [[Network functions]], [[Impedance functions]] and [[Allocation functions]]
 - [[point-polygon operators]]
 - [[pareto_optimal]] and [[pareto_optimal_eps]], for thinning a pair domain to its non-dominated rows
-- [[Iterative proportional fitting]], the method behind step 4's `interaction(…)` fitting and, before it was removed, behind ipf_alloc
+- [[Iterative proportional fitting]], the method behind step 4's `interaction(…)` fitting
 - the [Accessibility Modelling wiki](https://github.com/ObjectVision/AccessibilityModelling/wiki) for the methods behind steps 3 and 4, and the [Land Use Modelling wiki](https://github.com/ObjectVision/LandUseModelling/wiki) for step 5

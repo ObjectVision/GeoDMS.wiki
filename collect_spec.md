@@ -28,11 +28,10 @@ Collection is intrinsically catch-all: every matching item in the requested scop
 update dependency. `ref` and especially `sub` broaden that scan, so use them only when those extra
 dependencies are intended and cannot create a recursion.
 
-**Since GeoDMS 20.18.0**, the collector excludes a source attribute whose calculation is downstream
-from the item that holds the `collect_spec` call. This prevents a generated result from trying to
-collect an attribute that refers back to that result. The same rule applies to
-`collect_attr_by_org_rel` and `collect_attr_by_cond`. Earlier versions tried to collect such
-attributes and could report an invalid recursion. A warning identifies each excluded attribute.
+The collector excludes a source attribute whose calculation is downstream from the item that holds
+the `collect_spec` call. This prevents a generated result from trying to collect an attribute that
+refers back to that result, which would be an invalid recursion. The same rule applies to
+`collect_attr_by_org_rel` and `collect_attr_by_cond`. A warning identifies each excluded attribute.
 
 ## equivalences
 

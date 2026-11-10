@@ -1,6 +1,6 @@
 To make configurations clear (also for non-developers), maintainable, and transferable, it is strongly recommended that you follow the conventions when naming your [[tree items|tree item]]. Clear, meaningful, and unambiguous naming of items in your model is essential for understanding the logic and maintainability of your model. Therefore, we advise you to consider your tree item names; avoid using abstract variable names like 'a', 'b', 'c', or 'var1', 'var2', or 'var3'.
 
-Tree item names are case-insensitive with regard to the normal (i.e. A..Z) letters; however, names are case-sensitive for other characters, like the Greek alphabet (allowed since version 7.315). Use lower case for keywords like [[container]], [[attribute]] and [[unit]]. Since GeoDMS 20.19.0 the engine's own names are lower case as well, so writing `unit`, `value`, `nrofrows` or a [[value type]] in mixed case now raises a [[case mix-up warning|Tree-item-name]] in the event log.
+Tree item names are case-insensitive with regard to the normal letters (A to Z); however, names are case-sensitive for other characters, such as the letters of the Greek alphabet, which a name may contain as well. Use lower case for keywords like [[container]], [[attribute]] and [[unit]]. The engine's own names are lower case as well, so writing `unit`, `value`, `nrofrows` or a [[value type]] in mixed case raises a [[case mix-up warning|Tree-item-name]] in the event log.
 
 The conventions are often not binding, and the GeoDMS will not generate syntax errors if the conventions are not complied with. See [[tree item name]] for the allowed syntax for tree item names.
 
@@ -65,7 +65,7 @@ The abbreviation lu means land use and is redundant with the parent container na
 - **Limit tree item names to the most relevant information**, e.g.: heather instead of heathland
 - **In conjunctions, name first the generic, followed by more specific information**, e.g.: agr_cattle, lu_labour_office. The data after the underscore _ indicates a further specification or limiting condition. In the absence of alternatives, a liberal approach is permitted, e.g., wet_highpeatsoil or wet_peatsoil_high. As an alternative, the conjunction can also be composed with the first elements in lower-case letters and the following elements starting with a capital, e.g. luModel, luLumos
 - **Combinations of concepts can be combined in one name**, e.g. SocCultural.
-- **Don't use keywords like attribute, parameter, container, template, or unit for tree item names**. A name that only begins with one is fine: **since GeoDMS 20.23.1** `Templates`, `ContainerCount` or `entityTypes` declared as `name : type` is read as a name. Before, the keyword was split off and the declaration failed with a parse error.
+- **Don't use keywords like attribute, parameter, container, template, or unit for tree item names**. A name that only begins with one is fine: `Templates`, `ContainerCount` or `entityTypes` declared as `name : type` is read as a name.
 - **Write [[operator names|Operators and functions]] the way the engine registers them**. Most are lower case, but not all: `BaseUnit`, `IsDefined`, `IsNull`, `LowerBound`, `UpperBound`, `SubItem`, `PropValue`, `Round`, `RoundUp`, `LowerCase`, `AsHex` and `EXEC_EC` keep their capitals, while `asList`, `isPositive`, `currentDir`, `makeDir`, `spatialIndex`, `get_x` and `pointrow` do not. Each operator page shows the registered spelling; another capitalisation still calls the same operator but raises a [[case mix-up warning|Tree-item-name]].
 - **Don't use [[composition type|composition]] names: poly, polygon, arc for domain units**. 
 - **Don't use [[operators and functions|Operators and functions]] names for [[templates|template]]**.
@@ -141,7 +141,7 @@ The [[values unit]] of this class item (in the example km) should correspond wit
 
 For classified data, no class item needs to be configured (e.g. region keys).
 
-* A **Label** item with the labels used for the classes (in the legend of the map view and in the table view). The DialogType property for this attribute can be configured with the value *LabelText*. It is however not necessary anymore in recent versions if the attribute is named label. Example:
+* A Label item with the labels used for the classes (in the legend of the map view and in the table view). The DialogType property for this attribute can be configured with the value *LabelText*, which is not necessary when the attribute is named Label. Example:
 
 ```
 attribute<string> Label : ['0 - 200','200 - 400','400 - 800','> 800'], DialogType = "LabelText"; 

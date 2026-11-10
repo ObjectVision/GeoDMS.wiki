@@ -9,7 +9,7 @@ The resulting attribute will contain the [[index numbers]] of the related grid d
 ## example
 ```
 // coordinate system 
-unit<fpoint> rdc_base : format = "EPSG:28992";
+unit<fpoint> rdc_base : SpatialReference = "EPSG:28992";
 unit<fpoint> rdc      := range(rdc_base, point(300000f,0f), point(625000f,280000f));
 
 // configuration of grid domain, related to the rdc
@@ -36,9 +36,9 @@ A grid and vector domain unit are configured, both with rdc as coordinate unit. 
 
 The value function can also be applied to calculate coordinate transformations, if the format strings of the coordinate systems are known. These strings need to be configured in the format [[property]] of these base units for the [[coordinate systems|How to configure a coordinate system]].
 
-## backward incompatibility
+## an expression per GeoDMS version
 
-To make your configuration work both in versions before and after 7.015, you need to configure an expression in which the [[GeoDMSVersion]] function is used to determine the running GeoDMS version.
+A configuration that must also work in GeoDMS versions without this conversion can choose its expression with the [[GeoDMSVersion]] function, which gives the version of the running GeoDMS.
 
 ### example
 ```
@@ -47,4 +47,4 @@ attribute<griddomain> grid_rel (vectordomain) := = GeoDmsVersion() > 7.015
    : 'value((vectordomain/point - projOffset) / projFactor, griddomain)';
 ```
 
-The expression in the example with the double == is an [[indirect expression]]. Based on the GeoDMSVersion the grid_rel is calculated in a different way.
+The `=` after `:=` makes the expression in the example an [[indirect expression]]: depending on the result of GeoDmsVersion, grid_rel is calculated in a different way.

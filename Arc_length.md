@@ -9,19 +9,9 @@
 
 arc_length(*arc_poly_dataitem*, *valuesunit*) calculates the **length** of an [[arc]] or the **outline** of a [[polygon]] [[data item]] *arc_poly_dataitem*.
 
-The resulting [[values unit]] is configured as second [[argument]]. **Since GeoDMS 20.3.0** it also
-converts: coordinates in metres read out as arc_length(*road/geometry*, km) give kilometres, where
-before 20.3.0 the second argument only relabelled the metres and you had to divide by 1000 yourself.
-A values unit whose [[metric]] does not match the metric of the coordinates at all is reported as a
-warning and still accepted as a label, which is deprecated behaviour.
+The resulting [[values unit]] is configured as second [[argument]], and the length is converted to it: coordinates in metres read out as arc_length(*road/geometry*, km) give kilometres. A values unit whose [[metric]] does not match the metric of the coordinates at all is deprecated: it is accepted as a label, with a warning.
 
-**Since GeoDMS 20.3.0** the second argument may also be left out. arc_length(*arc_poly_dataitem*)
-derives the resulting [[values unit]] from the coordinates themselves, so m for a
-[[coordinate system]] in metres.
-
-**Since GeoDMS 20.19.2** that single-argument form also works on coordinates that have a metric,
-which is the normal case for a projected [[SpatialReference]]. Before 20.19.2 it crashed the GeoDMS
-GUI on exactly those coordinates; see [[area]], where the same derivation is described.
+The second argument may also be left out. arc_length(*arc_poly_dataitem*) derives the resulting [[values unit]] from the coordinates themselves, so m for a [[coordinate system]] in metres. This also works on coordinates that have a metric, which is the normal case for a projected [[SpatialReference]]; see [[area]], where the same derivation is described.
 
 Furthermore, note that multi-linestrings are sequences of points that contain <null> values as separators between linestrings and that arc-length returns <null> for any point sequence that contains one or more <null> values. For multi-linestrings, use the function [[mls_length]].
 
@@ -36,6 +26,10 @@ If you want to calculate the [[perimeter]], use a [[split_polygon]] function fir
 ## applies to
 
 - arc or polygon data item *arc_poly_dataitem* with fpoint or dpoint [[value type]] and [[composition type|composition]] arc or polygon.
+
+## since version
+
+The conversion to the values unit of the second argument, and the form without that argument, since 20.3.0; the form without a values unit on coordinates that have a metric since 20.19.2.
 
 ## example
 

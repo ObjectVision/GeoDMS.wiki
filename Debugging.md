@@ -46,7 +46,7 @@ or
 
 ## Crash dumps
 
-A structured exception in a released build no longer disappears without trace. The exception filter writes a minidump to the **CrashDumps** folder of the [[LocalDataDir]], and it does so in the filter, before the stack is unwound, so the dump shows the frames that faulted rather than the handler that caught it. Open the `.dmp` in Visual Studio (File > Open > File) or in the debugger of the Windows SDK:
+A structured exception in a released build leaves a trace: the exception filter writes a minidump to the `CrashDumps` folder of the [[LocalDataDir]], and it does so in the filter, before the stack is unwound, so the dump shows the frames that faulted rather than the handler that caught it. Open the `.dmp` in Visual Studio (File > Open > File) or in the debugger of the Windows SDK:
 
 ```
 cdb.exe -z C:\LocalData\CrashDumps\GeoDms_1234_20260904_111257.dmp -c ".ecxr; kn; ~*kn; q"
@@ -54,4 +54,4 @@ cdb.exe -z C:\LocalData\CrashDumps\GeoDms_1234_20260904_111257.dmp -c ".ecxr; kn
 
 Point the symbol path at the build the dump came from (`_NT_SYMBOL_PATH`), otherwise the stack is a list of addresses. `.ecxr` switches to the context of the exception; without it the stack shown is the one the dump was written on.
 
-A dedicated writer thread, created at startup and parked on an event, does the actual write, so a stack overflow is dumpable too: the faulting thread hands over the request and the writer runs on a stack of its own. A `SetUnhandledExceptionFilter` backstop catches a fault on a thread inside no `__try`, a tile worker for instance, which before produced nothing; it writes the same dump and then lets termination proceed as before. One dump is written per process, and a code that is not a crash (a C++ or Delphi throw travelling as a structured exception, a failed delay-load) does not spend it. Dumps are `MiniDumpNormal` plus the memory the stacks reference, never full memory, so a process holding tens of gigabytes still writes tens of megabytes; the setup lives in `InitCrashDumpSupport` in `rtc/dll/src/xct/DmsException.cpp`.
+A dedicated writer thread, created at startup and parked on an event, does the actual write, so a stack overflow is dumpable too: the faulting thread hands over the request and the writer runs on a stack of its own. A `SetUnhandledExceptionFilter` backstop catches a fault on a thread inside no `__try`, a tile worker for instance; it writes the same dump and then lets the process terminate. One dump is written per process, and a code that is not a crash (a C++ or Delphi throw travelling as a structured exception, a failed delay-load) does not spend it. Dumps are `MiniDumpNormal` plus the memory the stacks reference, never full memory, so a process holding tens of gigabytes still writes tens of megabytes; the setup lives in `InitCrashDumpSupport` in `rtc/dll/src/xct/DmsException.cpp`.

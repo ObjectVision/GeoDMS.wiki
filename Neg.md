@@ -13,7 +13,7 @@ neg(*a*) or - *a* results in the **negative** values of [[data item]] *a*.
 
 Data item or [[unit]] with Numeric [[value type]]
 
-**Since GeoDMS 20.23.1** the negation of an unsigned value that is larger than the largest signed value of the same width, the value type of the result, is an error. Before, it wrapped around: neg(uint8(200)) resulted in 56. A [[null]] remains null.
+The negation of an unsigned value that is larger than the largest signed value of the same width, the value type of the result, is an error: neg(uint8(200)) fails, since the largest int8 value is 127. A [[null]] remains null.
 
 ## example
 

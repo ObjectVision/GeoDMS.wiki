@@ -16,7 +16,7 @@ Most entries under _ConfigSettings_ > _Overridable_ are read by the configuratio
 
 | Name | Effect |
 |---|---|
-| `ShowHiddenItems` | `'True'` or `'False'`: whether items configured with `IsHidden = "True"` are shown in the [[TreeView]] when this configuration is opened. Lets a project — a demo, a delivered model — keep its scaffolding out of sight on whoever's machine it is opened, instead of depending on the setting that user happens to have. *(since 20.18.0)* |
+| `ShowHiddenItems` | `'True'` or `'False'`: whether items configured with `IsHidden = "True"` are shown in the [[TreeView]] when this configuration is opened. Lets a project, such as a demo or a delivered model, keep its scaffolding out of sight on whatever machine it is opened, instead of depending on the setting that the user happens to have. |
 
 Such a setting is applied to the session, not written to the registry: the user's own preference in the [[GUI Options dialog]] stays as it was, the checkbox there still works for the rest of the session, and reopening the configuration applies its value again. A `/SA` or `/CA` on the [[command line|Command-line-options]] was an explicit choice for that one session and wins over the configuration.
 

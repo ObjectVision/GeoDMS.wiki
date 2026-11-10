@@ -30,9 +30,9 @@ nothing matched. There the function states the reason next to the value itself:
 | [[rlookup]], [[rlookup_with_null]] | *no row of the searched attribute has this value* |
 
 The reason is left out when the trace already shows the cause — for [[rlookup]] a null
-*foreign_key* value, which the dialog displays as a null anyway. *(since 20.16.0)*
+*foreign_key* value, which the dialog displays as a null anyway.
 
 ## outside the GUI
 
 `GeoDmsRun.exe <config> @valueinfo <row> <item>` writes the same page to stdout, for inspecting a
-value from a script or a log. See [[User Guide GeoDMS Run|User-Guide-GeoDMS-Run]]. *(since 20.16.0)*
+value from a script or a log. See [[User Guide GeoDMS Run|User-Guide-GeoDMS-Run]].

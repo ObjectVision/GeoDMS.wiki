@@ -38,10 +38,9 @@ may return `table_spec(...)`, provided that call is the whole reduced function r
 attribute and an update dependency of the result. `ref` and especially `sub` broaden that scope,
 so use them only when the additional dependencies are intended and cannot create a recursion.
 
-**Since GeoDMS 20.18.0**, the collector excludes a source attribute whose calculation is downstream
-from the item that holds the `table_spec` call. This prevents the generated table from trying to
-collect an attribute that refers back to that table. Earlier versions tried to collect such
-attributes and could report an invalid recursion. A warning identifies each excluded attribute.
+The collector excludes a source attribute whose calculation is downstream from the item that holds
+the `table_spec` call, so that the generated table does not try to collect an attribute that refers
+back to that table, which would be an invalid recursion. A warning identifies each excluded attribute.
 
 ## example
 

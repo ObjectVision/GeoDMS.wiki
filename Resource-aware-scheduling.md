@@ -1,4 +1,4 @@
-> **Note:** the functionality described on this page will be available in GeoDMS 20.10.0 or later. It is experimental and **off by default**.
+> Resource-aware scheduling is experimental and off by default.
 
 When a configuration requests many results at once, the GeoDMS starts as many calculation operations in parallel as the multi-threading settings allow. Each running operation claims memory for the [[arguments|argument]] it materialises, for its working data and for its results. On wide workloads, starting many large operations together can drive the combined claim past the available physical memory, causing paging or memory-allocation failures.
 
@@ -14,7 +14,7 @@ When a configuration requests many results at once, the GeoDMS starts as many ca
 
 The mode is set in one of three ways:
 
-- with the [[GUI|GeoDMS GUI]] (GeoDMS 20.11.1 and later): Settings > Local machine options > Parallel Processing, the **q** (shadow) and **Q** (enforce) check boxes. The two are modes of one setting, so ticking one clears the other; with neither ticked the feature is off. See [[Local machine Options dialog]];
+- with the [[GUI|GeoDMS GUI]]: Settings > Local machine options > Parallel Processing, the _q_ (shadow) and _Q_ (enforce) check boxes. The two are modes of one setting, so ticking one clears the other; with neither ticked the feature is off. See [[Local machine Options dialog]];
 - with the registry value **ResourceAwareScheduling**, see [[(Registry) Settings]];
 - per run with the command-line options **/Sq** (shadow) and **/SQ** (enforce); /Cq or /CQ switch it off. These are accepted like the existing /S1../S3 multi-threading options, see [[User Guide GeoDMS RUN|User-Guide-GeoDMS-RUN]].
 
@@ -27,7 +27,7 @@ Enforce mode is not yet a reliable way to lower the peak memory of a calculation
 - **Not all memory is visible to the gate.** The prediction covers the memory the GeoDMS allocates itself. Memory that a geometry library allocates internally — for instance while buffering polygons or determining polygon connectivity — is not part of it, so on geometry-heavy configurations the gate can underestimate what the process really holds.
 - **Postponing only helps for memory the postponed operation itself would claim.** Much of the memory of a large model is claimed by chains of operations that have already started, tile by tile. Refusing to start one more operation does not release that memory, and once the budget is already exceeded the gate has to let work through anyway, since otherwise the calculation could not finish at all.
 
-On a large land-use model, enforce mode therefore postponed a very large number of operation starts while the peak memory stayed the same as without it. On configurations built from many independent, comparably sized operations the effect is better. Measure with shadow mode first, and treat a lower peak as something to verify per configuration rather than to expect.
+On a large land-use model, enforce mode therefore postpones a very large number of operation starts while the peak memory stays the same as without it. On configurations built from many independent, comparably sized operations the effect is better. Measure with shadow mode first, and treat a lower peak as something to verify per configuration rather than to expect.
 
 ## the budget
 

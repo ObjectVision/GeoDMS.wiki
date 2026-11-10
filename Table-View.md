@@ -10,7 +10,7 @@ All [[data items|data item]] can be visualized in table view. One table presents
 ![](images/GUI/tableview.png)<br>
 _example of a table for a selection of municipalities in a region_
 
-This table presents 4 columns ([[attributes|attribute]]) for the [[domain unit]]: cbs_gemeente (a selection of 13 municipalities). The name and [[cardinality]] of this domain is presented in the title of the view. **Since GeoDMS 20.19.2** that title starts with the name of the view, as the [[Map View]] title does: _TableView #cbs_gemeente = 13_.
+This table presents 4 columns ([[attributes|attribute]]) for the [[domain unit]]: cbs_gemeente (a selection of 13 municipalities). The name and [[cardinality]] of this domain are presented in the title of the view, after the name of the view, as in the title of a [[Map View]]: _TableView #cbs_gemeente = 13_.
 
 For tables with attributes a first column is always automatically added, called _id_. This column presents the [[index numbers]] of the domain (for [[parameters|parameter]], such a column is not added). In this table, after the index number a name of the municipality is presented, between brackets. This can be achieved by configuring a label string attribute as [[subitem]] of the domain unit. In tables where [[relations|relation]] to this domain are presented, these labels are also shown. 
 

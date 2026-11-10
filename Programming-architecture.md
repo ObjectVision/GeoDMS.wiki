@@ -15,6 +15,6 @@
 Under Study:
 
 -   C++ AMP for deploying GPU's see <http://wiki.objectvision.nl/index.php/Parallel_Processing_and_GPU_Acceleration>
-    and <https://docs.microsoft.com/en-us/cpp/parallel/amp/cpp-amp-overview?view=vs-2019> GeoDMS is now compiled with VS 2017.
+    and <https://docs.microsoft.com/en-us/cpp/parallel/amp/cpp-amp-overview?view=vs-2019>
 -   virtual data segments with segment level ownership and lifetime, aka MT3
 -   a RUST like unique write and shared read owners of intermediate results, value based calculating.

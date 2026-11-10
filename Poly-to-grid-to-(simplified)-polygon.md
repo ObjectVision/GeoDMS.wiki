@@ -12,8 +12,8 @@ A standalone configuration that demonstrates both use cases on its own data:
 
 [poly_2_grid_2_simplified_poly.zip](https://github.com/user-attachments/files/23337371/poly_2_grid_2_simplified_poly_20251104.zip)
 
-It carries its own copy of the template, dated before the filled-lakes fix described below. For new
-work, use the template that ships with the GeoDMS rather than the one in this zip.
+It carries its own copy of the template, an older one in which a zone with a hole in it comes out
+filled. For new work, use the template that ships with the GeoDMS rather than the one in this zip.
 
 ## examples
 
@@ -39,8 +39,7 @@ examples/simplify_size_/d_size_i_s_point/SimplifiedPolygons/Results/geometry.
 
 ## the template ships with the GeoDMS
 
-**Since GeoDMS 20.16.0** this page no longer carries a copy of the template. The one to use is
-installed with the GeoDMS, as
+The template is installed with the GeoDMS, as
 
 ```
 <install>/library/geometry/Grid2Poly.dms
@@ -52,16 +51,10 @@ and is included the way any library script is:
 #include <%exeDir%/library/geometry/Grid2Poly.dms>
 ```
 
-Pointing at the installed file rather than repeating it here is deliberate. The copy this page used
-to show was an older variant, `template grid2poly_ipoint`, and it had drifted: its `Results/geometry`
-was a plain `geos_union_polygon` over all rings, **without the islands-minus-lakes split**, so a zone
-with a hole in it came out filled. That was fixed in the installed template (*"fixed filled lakes
-caused by geos ignoring inverted rings unlike boost geometry"*, 13-11-2025) and never in the copy
-shown here. The `poly_2_grid_2_simplified_poly_20251104.zip` above is dated before that fix as well.
-
-The same older variant used to be installed alongside the current one by the CMake-built setup
-(`.c`), as `library/geometry/Grid2Poly_ipoint.dms` with `examples/grid_to_vector.dms` calling it.
-Both are gone as of 20.16.0; the `.m` and `.c` setups now install the same library.
+This page deliberately points at the installed file instead of repeating it: a copy here would not
+get the corrections that the installed template gets. The `Results/geometry` of the installed
+template makes the islands-minus-lakes split, so a zone with a hole in it keeps its hole. The `.m`
+and `.c` setups install the same library.
 
 ## calling it
 
@@ -78,8 +71,7 @@ Both are gone as of 20.16.0; the `.m` and `.c` setups now install the same libra
 The result is `Results/geometry`, a polygon attribute of `Zone`. `Results/overlap_check` is the
 template's own assertion that the resulting polygons do not overlap.
 
-Note the fourth parameter: the installed template takes the coordinate system as an argument, where
-the older variant shown here had `geography/point_rd` and `units/meter2` wired into it.
+Note the fourth parameter: the template takes the coordinate system of the result as an argument.
 
 ## a worked example, and how to run it
 

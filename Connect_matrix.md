@@ -9,8 +9,8 @@
 
 ## definition
 
-**Since GeoDMS 20.19.2.** Where [[connect_info]] gives each feature its *nearest* point,
-connect_matrix gives **every** point within a maximum distance — a sparse distance matrix.
+Where [[connect_info]] gives each feature its *nearest* point, connect_matrix gives every
+point within a maximum distance: a sparse distance matrix.
 
 The result is a new [[domain unit]] of (feature, point) **pairs**, so it is keyed by neither
 argument. It carries:
@@ -80,6 +80,10 @@ it once, at its nearest location.
 For _eq only points whose key **equals** the feature's key are matched, for _ne only those
 whose key **differs** — the same rule as [[connect_eq]] and [[connect_ne]], including that a
 [[null]] *pointKey* waives the comparison, while a null *featureKey* is not a wildcard.
+
+## since version
+
+20.19.2
 
 ## example
 

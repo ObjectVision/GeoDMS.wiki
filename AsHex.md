@@ -10,10 +10,13 @@ AsHex(*a*) results in a string [[data item]] with the **hexadecimal representati
 
 ## applies to
 
-- since version 7.408: data item with uint4, uint8, uint16, uint32, uint64, or string [[value type]] 
+- data item with uint4, uint8, uint16, uint32, uint64, or string [[value type]] 
    - for integers, the resulting strings always have a size based on the number of bits in the argument divided by 4 
    - for strings, the resulting string size is always the input size in bytes times 2.
-- since version 5.40: data item with uint32 or string value type
+
+## since version
+
+5.40, for uint32 and string; uint4, uint8, uint16 and uint64, and a result with a fixed number of digits for integers, since 7.408
 
 ## example
 
@@ -25,12 +28,12 @@ attribute<string> AsHexA (ADomain) := AsHex(A32);
 attribute<string> AsHexB (ADomain) := AsHex(A8);
 ```
 
-| A8  | AsHexA (prior to 7.408) | AsHexA (since 7.408) | AsHexB (since 7.408) |
-|----:|-------------------------|----------------------|----------------------|
-| 0   | **'0'**                 | **'00000000'**       | **'00'**             |
-| 1   | **'1'**                 | **'00000001'**       | **'01'**             |
-| 11  | **'B'**                 | **'0000000B'**       | **'0B'**             |
-| 100 | **'64'**                | **'00000064'**       | **'64'**             |
-| 255 | **'FFFFFFFF'**          | **'FFFFFFFF'**       | **'FF'**             |
+| A8  | AsHexA               | AsHexB               |
+|----:|----------------------|----------------------|
+| 0   | **'00000000'**       | **'00'**             |
+| 1   | **'00000001'**       | **'01'**             |
+| 11  | **'0000000B'**       | **'0B'**             |
+| 100 | **'00000064'**       | **'64'**             |
+| 255 | **'FFFFFFFF'**       | **'FF'**             |
 
 *ADomain, nr of rows = 5*

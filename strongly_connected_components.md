@@ -24,9 +24,9 @@ The function uses [Tarjan's algorithm](https://en.wikipedia.org/wiki/Tarjan%27s_
 1. Both arguments must have the same domain unit (the edge domain E).
 2. Both arguments must have the same values unit (the node domain V).
 3. Node indices must be valid (within the range of V) or null.
-4. **Since GeoDMS 20.23.1** V must have a range that starts at 0, as node values are used as indices; otherwise the operator stops with *the node unit, the values unit of the node relations, must have a range that starts at 0*.
+4. V must have a range that starts at 0, as node values are used as indices; otherwise the operator stops with *the node unit, the values unit of the node relations, must have a range that starts at 0*.
 
-An edge whose *from_node_rel* or *to_node_rel* is null or outside V is ignored. **Since GeoDMS 20.23.1** that holds for the to-node as well, as in [connected_parts](connected_parts); before, an edge with a null or out-of-range *to_node_rel* made the operator write outside its memory, which gave a corrupt result or a crash.
+An edge whose *from_node_rel* or *to_node_rel* is null or outside V is ignored, as in [connected_parts](connected_parts).
 
 ## result
 

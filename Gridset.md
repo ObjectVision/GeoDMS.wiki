@@ -13,7 +13,7 @@ The gridset function has the following arguments:
 - the *baseunit* in which the [[coordinates of the coordinatesystem|how to configure a coordinate system]] are expressed;
 - the *size* of the grid cells in both X and Y directions, expressed in the [[base unit]];
 - the *offset*, the coordinates of the top left coordinate, expressed in the base unit;
-- the *[[value type]]* of the resulting [[domain unit]] (in earlier versions the value type was configured as string, this is not supported anymore).
+- the *[[value type]]* of the resulting [[domain unit]]; a value type given as a string is not supported.
 
 ## applies to
 

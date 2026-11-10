@@ -1,7 +1,5 @@
 *[[Aggregation functions]] minimum alldefined*
 
-> **Note:** this function will be available in GeoDMS 20.10.0 or later.
-
 ## syntax
 
 - min_alldefined(*a*)
@@ -25,6 +23,10 @@ Where no null value is involved, min_alldefined equals [[min]]. It is the aggreg
 
 1. The values unit of the resulting data item should match with regard to value type and [[metric]] with the values unit of attribute *a*.
 2. The domain of [[argument]] *a* and *relation* must match.
+
+## since version
+
+20.10.0
 
 ## example
 

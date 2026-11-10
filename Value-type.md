@@ -10,8 +10,8 @@ The engine registers the names of the value types in lower case: `bool`, `uint8`
 `int32`, `float32`, `float64`, `spoint`, `dpoint`, `string`, `void` and their siblings. Names are
 case insensitive, so `Float32` and `UInt32` still resolve to the same type, but a spelling that
 differs only in case from the registered one is reported in the event log as a
-[[case mix-up warning|Tree-item-name]]. **Since GeoDMS 20.19.0** the files the engine itself ships
-agree with that spelling, so such a warning now points at the configuration; the examples on this
+[[case mix-up warning|Tree-item-name]]. The files that the engine itself ships
+agree with that spelling, so such a warning points at the configuration; the examples on this
 wiki are written the way the engine records the names.
 
 ## examples of the usage of the value type float32
@@ -38,10 +38,10 @@ The last column gives the suffix that makes a numeric [[literal]] of that type, 
 <sup>[[uint64]]</sup> | <sup>unsigned long integer</sup> | <sup>8 bytes</sup> | <sup>0x00000000 00000000</sup> | <sup>0xFFFFFFFF FFFFFFFE</sup> | <sup>0xFFFFFFFF FFFFFFFF</sup> | <sup>X</sup> | <sup>X</sup> | <sup>X</sup> |   | <sup>u64</sup>
 <sup>[[int8]]</sup> | <sup>signed integer</sup> | <sup>1 byte</sup> | <sup>0x81 (-127)</sup> | <sup>0x7F (127)</sup> | <sup>0x80 (-128)</sup> | <sup>X</sup> | <sup>X</sup> | <sup>X</sup> |   | <sup>c</sup>
 <sup>[[int16]]</sup> | <sup>signed integer</sup> | <sup>2 bytes</sup> | <sup>0x8001 (-32767)</sup> | <sup>0x7FFF (32767)</sup> | <sup>0x8000 (-32768)</sup> | <sup>X</sup> | <sup>X</sup> | <sup>X</sup> |   | <sup>s</sup>
-<sup>[[int32]]</sup> | <sup>signed integer</sup> | <sup>4 bytes</sup> | <sup>-2147483647 (0x80000001)</sup> | <sup>2147483647 (0x7FFFFFFF)</sup> | <sup>-2147483648 (0x80000000)(-9999 before version 7.126)</sup> | <sup>X</sup> | <sup>X</sup> | <sup>X</sup> |   | <sup>i</sup>
+<sup>[[int32]]</sup> | <sup>signed integer</sup> | <sup>4 bytes</sup> | <sup>-2147483647 (0x80000001)</sup> | <sup>2147483647 (0x7FFFFFFF)</sup> | <sup>-2147483648 (0x80000000)</sup> | <sup>X</sup> | <sup>X</sup> | <sup>X</sup> |   | <sup>i</sup>
 <sup>[[int64]]</sup> | <sup>signed long integer</sup> | <sup>8 bytes</sup> | <sup>0x80000000 00000001</sup> | <sup>0x7FFFFFFF FFFFFFFF</sup> | <sup>0x80000000 00000000</sup> | <sup>X</sup> | <sup>X</sup> | <sup>X</sup> |   | <sup>i64</sup>
-<sup>[[float32]]</sup> | <sup>floating point</sup> | <sup>4 bytes</sup> | <sup>-3.4E+38 (7 digits)</sup> | <sup>3.4E+38 (7 digits)</sup> | <sup>[QNaN](https://en.wikipedia.org/wiki/NaN#Quiet_NaN) (-9999.0f before version 7.126)</sup> |   | <sup>X</sup> | <sup>X</sup> |   | <sup>f</sup>
-<sup>[[float64]]</sup> | <sup>floating point</sup> | <sup>8 bytes</sup> | <sup>-1.7E+308 (15 digits)</sup> | <sup>1.7E+308 (15 digits)</sup> | <sup>[QNaN](https://en.wikipedia.org/wiki/NaN#Quiet_NaN) (-9999.0 before version 7.126)</sup> |   | <sup>X</sup> | <sup>X</sup> |   | <sup>d</sup>
+<sup>[[float32]]</sup> | <sup>floating point</sup> | <sup>4 bytes</sup> | <sup>-3.4E+38 (7 digits)</sup> | <sup>3.4E+38 (7 digits)</sup> | <sup>[QNaN](https://en.wikipedia.org/wiki/NaN#Quiet_NaN)</sup> |   | <sup>X</sup> | <sup>X</sup> |   | <sup>f</sup>
+<sup>[[float64]]</sup> | <sup>floating point</sup> | <sup>8 bytes</sup> | <sup>-1.7E+308 (15 digits)</sup> | <sup>1.7E+308 (15 digits)</sup> | <sup>[QNaN](https://en.wikipedia.org/wiki/NaN#Quiet_NaN)</sup> |   | <sup>X</sup> | <sup>X</sup> |   | <sup>d</sup>
 <sup>[[spoint]]</sup> | <sup>two int16 coördinates (row, col)</sup> | <sup>4 bytes</sup> | <sup>(MinValue of int16)^2</sup> | <sup>(MaxValue of int16)^2</sup> | <sup>(MissingValue of int16)^2</sup> | <sup>X</sup> |   |   | <sup>X</sup> |  
 <sup>[[wpoint]]</sup> | <sup>two uint16 coördinates (row, col)</sup> | <sup>8 bytes</sup> | <sup>(MinValue of uint16)^2</sup> | <sup>(MaxValue of uint16)^2</sup> | <sup>(MissingValue of uint16)^2</sup> | <sup>X</sup> |   |   | <sup>X</sup> |  
 <sup>[[ipoint]]</sup> | <sup>two int32 coördinates (row, col)</sup> | <sup>8 bytes</sup> | <sup>(MinValue of int32)^2</sup> | <sup>(MaxValue of int32)^2</sup> | <sup>(MissingValue of int32)^2</sup> | <sup>X</sup> |   |   | <sup>X</sup> |  

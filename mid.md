@@ -14,7 +14,7 @@ The middle of a [[polygon]] is determined by selecting a horizontal scan-line th
 
 If the scan-line does not contain any points within the polygon (for example on an hourglass-shaped polygon with a zero-sided waist), other scan-lines are tried until a point is found for which point_in_polygon would result in true.
 
-**Since GeoDMS 20.25.0** a polygon with a null vertex results in a null point, as it does for [[area]], [[centroid]] and [[centroid_or_mid]]: it has no area to divide. Such vertices arise, for instance, when a dpoint polygon with a coordinate outside the int32 range is converted to an ipoint unit in millimetres. Before, mid ended the process with an access violation (0xC0000005) when every vertex of a polygon was null, and resulted in the first vertex of the polygon when only some were.
+A polygon with a null vertex results in a null point, as it does for [[area]], [[centroid]] and [[centroid_or_mid]]: it has no area to divide. Such vertices arise, for instance, when a dpoint polygon with a coordinate outside the int32 range is converted to an ipoint unit in millimetres.
 
 ## applies to
 

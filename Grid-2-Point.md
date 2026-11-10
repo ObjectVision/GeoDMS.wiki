@@ -1,13 +1,17 @@
 *[[Configuration examples]] Grid 2 Point*
 
-## since version 7.015
+## description
 
-Since GeoDMS 7.015 the [[value]] function (see example) can be used to convert the [[index numbers]] of a [[grid domain]] to world coordinates.
+The [[value]] function (see example) converts the [[index numbers]] of a [[grid domain]] to world coordinates.
+
+## since version
+
+7.015
 
 ## example
 ```
 // coordinate system 
-unit<fpoint> rdc_base : format = "EPSG:28992";
+unit<fpoint> rdc_base : SpatialReference = "EPSG:28992";
 unit<fpoint> rdc      := range(rdc_base, point(300000f,0f), point(625000f,280000f));
 
 // configuration of grid domain, related to the rdc

@@ -28,7 +28,7 @@ The *reg_count_uint16*/*reg_count_uint8* versions can be used in the same manner
 3. The values of attribute *d* need to refer to [[subitem]] attributes in container *c*.
 4. The value type of the attribute in container *c* must be of the group CanBeDomainUnit.
 
-**Since GeoDMS 20.23.1** reg_count_uint8 and reg_count_uint16 report an error when a count reaches the [[null]] value of their value type: 255 cells of one class in one region for reg_count_uint8, 65535 for reg_count_uint16. Before, such a count was stored as null without an error, and only one cell more was reported.
+reg_count_uint8 and reg_count_uint16 report an error when a count reaches the [[null]] value of their value type: 255 cells of one class in one region for reg_count_uint8, 65535 for reg_count_uint16.
 
 ## since version
 

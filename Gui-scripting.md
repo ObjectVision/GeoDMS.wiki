@@ -24,7 +24,7 @@ Scripts are plain text, parsed one line at a time:
 | comment | `//` starts a comment; the rest of the line is ignored. There is no block-comment syntax. |
 | empty line | skipped. |
 | token separator | any whitespace (`isspace`) between tokens. |
-| encoding | bytes. A UTF-8 byte order mark at the start of the file is skipped, and a byte outside ASCII is an ordinary token character (**since GeoDMS 20.19.2**; before, any such byte, a byte order mark included, aborted the run of a Debug build in the tokenizer, and what a Release build did with it was not defined, see #1239). |
+| encoding | bytes. A UTF-8 byte order mark at the start of the file is skipped, and a byte outside ASCII is an ordinary token character. |
 | quoted token | `"..."` keeps a single token together up to the next `"`; the surrounding quotes are stripped. Use this for paths or names that contain spaces. |
 | max tokens per line | 20 (`MAX_ARG_COUNT`). Excess tokens on a line are silently ignored. |
 
@@ -55,29 +55,25 @@ Token matching is case-sensitive. Where two names appear, both are accepted.
 
 ## errors in a script
 
-**Since GeoDMS 20.19.2** an error in a script is written to the session log (`/L`) and to the event
-log, as an error under the `commands` category, and the run goes on. When the script has run,
-`GeoDmsGuiQt` exits with code 1 instead of 0 if at least one script error was reported, so a test
-runner notices without reading the log; the log still says which line. Before 20.19.2 the exit
-code was 0 whatever the script had reported.
+An error in a script is written to the session log (`/L`) and to the event log, as an error under
+the `commands` category, and the run goes on. When the script has run, `GeoDmsGuiQt` exits with
+code 1 instead of 0 if at least one script error was reported, so a test runner notices without
+reading the log; the log says which line.
 
 * An unrecognised token is reported as `TestScript: Unrecognized keyword: <token>` and skipped; the
-  script continues with the next token on the line. Before 20.19.2 the message went to stderr only,
-  which a GUI process does not show, and the token still sent an uninitialised message to the main
-  window.
+  script continues with the next token on the line.
 * A line whose number does not parse, such as `WAIT abc`, is reported as
   `TestScript: line <n> "<line>" skipped: <reason>` and skipped; the script continues with the next
-  line. Before 20.19.2 such a line hung the run: the script thread waited for a result that never
-  came, the GUI stayed open, and the log never got its `Logging ended` marker.
+  line.
 * A `SEND` menu path that names a pop-up menu item which is not there is reported as
   `TestScript: no menu item starts with '<name>'`, with the items at that level, and nothing is
   fired for that path.
 
 ### ExportPrimaryData
 
-**Since GeoDMS 20.19.0.** The verb is the scripted equivalent of right-clicking a tree item,
-choosing Export Primary Data and pressing Export without touching the dialog: it takes no
-arguments, and driver, folder and file name are the ones the dialog fills in for the active item.
+The verb is the scripted equivalent of right-clicking a tree item, choosing Export Primary Data and
+pressing Export without touching the dialog: it takes no arguments, and driver, folder and file
+name are the ones the dialog fills in for the active item.
 For a mappable item that is the native ESRI Shapefile writer, into
 `%localDataProjDir%/<parent item path>/<item name>.shp`; for an item that is not mappable it is
 CSV. The export writes one line to the event log naming the item, the resulting file and the
@@ -92,10 +88,6 @@ Two things to know when scripting it:
 * **Follow it with a `WAIT`.** The verb queues the dialog and the export on the event loop rather
   than running them inside the message handler, so the script has to give the GUI its turn. A few
   seconds is enough for a small table; an export that has to calculate first needs more.
-* **Open a view on the item first** (`DefaultView` plus a `WAIT`) when the item is a unit defined
-  as an alias of another unit that carries a calculated attribute. Opening the export dialog on
-  such an item cold parks the GUI in the view-style query the dialog does while filling in its
-  driver list. See #1226.
 * **An export that fails leaves a modal box** saying so, and a modal box swallows the `WM_CLOSE`
   that ends the script, so the process stays alive and the run looks like a hang. Dismiss the box
   with `SEND 2 3 256 13 0` (a Return to the focused window) before closing, and the script ends
@@ -135,7 +127,7 @@ The `SEND` keyword takes a numeric command code matching the `CommandCode` enum 
 | 9 | ShowDetailPage | Payload `{pageNumber}`. |
 | 10 | SaveDetailPage | Payload: zero-terminated path. |
 | 11 | miDatagridView | Opens a Table View on the active item. |
-| 12 | miHistogramView | Opens a chart on the active item. An optional 4-byte payload selects the kind: `SEND 12 1 0` Histogram (also without payload), `1` Scatter, `2` Line, `3` Bar, `4` Pie (since GeoDMS 20.23.1). |
+| 12 | miHistogramView | Opens a chart on the active item. An optional 4-byte payload selects the kind: `SEND 12 1 0` Histogram (also without payload), `1` Scatter, `2` Line, `3` Bar, `4` Pie. |
 | 13 | CascadeSubWindows | |
 | 14 | TileSubWindows | |
 | 15 | ExpandAll | |
@@ -148,9 +140,7 @@ The `SEND` keyword takes a numeric command code matching the `CommandCode` enum 
 On non-Windows builds, the same command vocabulary works, but commands are invoked by direct method calls on the main window rather than through `WM_COPYDATA`. Most `SEND` codes are not implemented on Linux; only `WM_CLOSE` (via `SendMain` with message `16`), `WM_KEYDOWN` (`256`), `WM_CHAR` (`258`), and `WM_COMMAND` (`273`) are dispatched, plus `WmCopyActiveDmsControl` data forwarded to `DataView::OnCopyData`.
 
 The keywords are two hand-written lists, one per platform, so a keyword can be present on one and
-missing on the other. `SaveValueInfo` is dispatched on Linux **since GeoDMS 20.19.2**: the Linux
-list, written in April 2026, had left it out, so a Linux run of a script with it reported an
-unrecognised keyword and wrote no file (#1239).
+missing on the other. `SaveValueInfo` is in both.
 
 ## example
 
@@ -171,7 +161,7 @@ WAIT          3000
 
 ## requested / not yet implemented
 
-Items previously listed as desired GUI-scripting capabilities, not yet wired up:
+Desired GUI-scripting capabilities that are not yet available:
 
 * Goto cell in table
 * Activate ValueInfo (for active cell in table)

@@ -13,7 +13,7 @@ An element is dominated when another element of the same partition is less than 
 - *partition_rel*: a [[relation]] to a domain unit, the partition within which elements are compared
 - *crit1* ... *critN*: one to eight numeric or bool attributes, the criteria. They may have different [[value types|value type]]; they are compared as float64. A criterion that should be maximised is negated by the modeller.
 
-**Since GeoDMS 20.23.1** a criterion may be [[bool]] (#1287), such as whether a route needs a car. It is minimised like the others, false before true, as the values 0 and 1: a route that needs no car is better on that criterion. Where true is the better value, write `not(x)`. Before, a bool criterion stopped with *criterion 2 must be numeric*, and `uint8(x)` was the way around it; that form gives the same result and may stay. A [[uint2]] or [[uint4]] criterion was accepted by the same check but then failed with an internal error; it now works like any other numeric criterion.
+A criterion may be [[bool]], such as whether a route needs a car. It is minimised like the others, false before true, as the values 0 and 1: a route that needs no car is better on that criterion. Where true is the better value, write `not(x)`. Writing `uint8(x)` for a bool criterion gives the same result. A [[uint2]] or [[uint4]] criterion works like any other numeric criterion.
 
 ## description
 
@@ -42,7 +42,7 @@ All arguments have the same domain unit.
 
 One sort of the elements on (partition, crit1, ..., critN, index number), n log n for n elements, and one sweep: with one or two criteria one comparison per element, with three or more one comparison per element of the partition's front accepted so far. The self-join it replaces compares k² pairs for a partition of k elements. On a table of 4.4 million routes in 78,717 origin-destination pairs, 56 per pair on average, the self-join formed 396 million pairs in 5 seconds, while pareto_optimal took a fraction of a second with the same result.
 
-**Since GeoDMS 20.23.1** the work is split by partition, and every step runs on all available threads. The elements are first brought together per partition value, by a radix sort on that value alone, which needs no pass at all when *partition_rel* is already ascending and fewer passes the closer together its values lie; then every partition is sorted and swept on its own. The result is the same as before; only the time changes. Before, only the one big sort ran in parallel and reading the arguments, the sweep and writing the result used one thread. In the chain joiner of NetworkModel_PBL, 29 calls with up to 105 million elements in partitions of about 100, all together took 7.2 seconds instead of 25.1; on 40 million elements in 400,000 partitions, 1.5 seconds instead of 6.7 (#1286).
+The work is split by partition, and every step runs on all available threads. The elements are first brought together per partition value, by a radix sort on that value alone, which needs no pass at all when *partition_rel* is already ascending and fewer passes the closer together its values lie; then every partition is sorted and swept on its own. In the chain joiner of NetworkModel_PBL, 29 calls with up to 105 million elements in partitions of about 100 took 7.2 seconds all together; 40 million elements in 400,000 partitions took 1.5 seconds.
 
 Working memory at its peak, during the radix sort: about 32 bytes per element plus 8 per criterion.
 
@@ -70,7 +70,7 @@ unit<uint32> front := select_with_attr_by_cond(Route, Route/is_optimal);
 
 In OD pair 0 the third route (30, 4.0) is dominated by (20, 3.0), the fourth is a duplicate of the second and the sixth a duplicate of the fifth; in OD pair 1 the two routes (10, 1.0) and (5, 2.0) do not dominate each other and the duplicate falls away. The last route has a null duration and is never optimal.
 
-With a bool criterion (since 20.23.1), a public transport option that is more expensive than a car trip stays on the front because it needs no car:
+With a bool criterion, a public transport option that is more expensive than a car trip stays on the front because it needs no car:
 
 ```
 attribute<bool> is_optimal (Option) := pareto_optimal(Option/OD_rel, Option/Price, Option/NeedsCar);

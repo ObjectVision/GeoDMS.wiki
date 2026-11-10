@@ -10,7 +10,7 @@
 
 get_y(*point data item*) results in a [[data item]] with the **Y coordinates** of the [[argument]] *point data item*.
 
-**Since GeoDMS 20.23.1** a [[null]] point results in a null y-coordinate. Before, a null point of an integer point type (ipoint, spoint, wpoint, upoint) resulted in a number, -2147483648 for an ipoint; a null float point already resulted in null.
+A [[null]] point results in a null y-coordinate, for the integer point types (ipoint, spoint, wpoint, upoint) as well as for the float point types.
 
 ## applies to
 

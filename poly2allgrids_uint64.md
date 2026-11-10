@@ -16,5 +16,4 @@ unit<uint64> _ {
 Note that the attribute `polygon_rel` is only created when polyDomain is non-void.
 
 # See also 
-- [#295](https://github.com/ObjectVision/GeoDMS/issues/295)
 - [[poly2allgrids]]

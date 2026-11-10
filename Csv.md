@@ -32,8 +32,6 @@ attributes will be string. Use [[conversion functions]] to cast the data to requ
 
 In case a [.csvt](https://gdal.org/drivers/vector/csv.html) file is available, values that match the value types of the data can be directly configured. A .csvt can be written with [[gdal.vect|gdal.vect]], see the write examples.
 
-In earlier GeoDMS versions a _geometry_ attribute was added, usually containing null values. This attribute can be ignored.
-
 Gdal.vect supports comma and semicolon separated csv files, for reading data no separator has to be configured.
 
 #### options
@@ -82,7 +80,7 @@ We advise to use different containers for configuring csv files with different o
 
 The GeoDMS supports two ways of writing csv files:
 
-- gdalwrite.vect: since GeoDMS version 7408, we advise to use the gdalwrite.vect to write most csv files, see next subparagraph.
+- gdalwrite.vect: we advise using gdalwrite.vect to write most csv files, see the next subparagraph.
 - [[TableComposer|TableComposer (write ascii file)]]: we advise to use the TableComposer to write csv files.
     - If you need more flexibility in the contents of the header line(s) and/or body text, or
     - If you want another separator as semicolon or comma, or 

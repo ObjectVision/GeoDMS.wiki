@@ -14,7 +14,7 @@
 
 The max function is not defined for boolean [[data items|data item]], use the [[all]] function instead.
 
-If there are no values to be aggregated for a group, the resulting value will be the minimum value for the [[value type]] of attribute *a* (in the example: 0, the minimum value for the value type: uint32). In GeoDMS 20.10.0 and later, the [[max_ifdefined]] variant results in [[null]] for such groups, and [[max_alldefined]] results in null for every group in which any null value is aggregated.
+If there are no values to be aggregated for a group, the resulting value will be the minimum value for the [[value type]] of attribute *a* (in the example: 0, the minimum value for the value type: uint32). The [[max_ifdefined]] variant results in [[null]] for such groups, and [[max_alldefined]] results in null for every group in which any null value is aggregated.
 
 ## applies to
 

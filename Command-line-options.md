@@ -51,24 +51,22 @@ There is no option that caps the memory of a run; that is done from the outside,
 
 ## log lines while a run computes
 
-**Since GeoDMS 20.24.0** GeoDmsRun writes its log lines while it computes, to standard output and, with `/L`, to the log file, each within about a second of the time it carries. The log file is pushed to disk as the lines come in, so following it with `Get-Content -Wait` or `tail -f` shows the progress of a run as it happens.
+GeoDmsRun writes its log lines while it computes, to standard output and, with `/L`, to the log file, each within about a second of the time it carries. The log file is pushed to disk as the lines come in, so following it with `Get-Content -Wait` or `tail -f` shows the progress of a run as it happens.
 
-Before 20.24.0 a log line was only written when the main thread of GeoDmsRun found time for it, which it does while it waits for other threads. When the main thread did the work itself, nothing was written until that work was done, and then everything at once, each line with its original time. That was always the case with parallel processing switched off (`/C1 /C2 /C3`), and it could happen with parallel processing on as well, in a long step that the main thread runs itself. Such a run looked hung while it was computing: [BAG-Tools#7](https://github.com/ObjectVision/BAG-Tools/issues/7) was an item of 81 minutes whose log stayed silent from its start to its end. A log file also reached the disk only in blocks of about 4 KB, which a progress line every few seconds takes minutes to fill.
+A script that reads the output should take two things into account:
 
-What a script that reads the output may notice:
+- GeoDmsRun's own lines on standard output and standard error (`Update …`, `Failure: …`, the `@statistics` table) are not in strict time order with the log lines around them: a log line produced just before such a line can appear a fraction of a second after it. Every line is written whole. To order lines by time, use the time that each log line carries.
+- A standard output that is redirected to a pipe that nobody reads does not stop the computation. GeoDmsRun cannot end before its output is read, however, and while standard output is blocked, the log file receives no new lines either.
 
-- GeoDmsRun's own lines on standard output and standard error (`Update …`, `Failure: …`, the `@statistics` table) are no longer in strict time order with the log lines around them: a log line produced just before such a line can appear a fraction of a second after it. Every line is still written whole. To order lines by time, use the time each log line carries.
-- A standard output that is redirected to a pipe that nobody reads no longer stops the computation; before 20.24.0 the run stood still until the pipe was read. GeoDmsRun still cannot end before its output is read, and while standard output is blocked the log file receives no new lines either.
-
-The GUI is unchanged: its event log is filled by the GUI thread, as before. See [#1303](https://github.com/ObjectVision/GeoDMS/issues/1303).
+In the GUI, the event log is filled by the GUI thread.
 
 ## the log file and fatal errors
 
-**Since GeoDMS 20.18.0** a `/L` log file survives a fatal error, and says what caused it. This applies to both executables.
+A `/L` log file survives a fatal error, and says what caused it. This applies to both executables.
 
-Log lines are buffered before they are written to disk. Until 20.18.0 that buffer was only emptied when the log was closed in an orderly shutdown, so a run that ended in a *fatal* error — an error reaching a point in the program where it could no longer be handled — lost everything still in the buffer. In practice that meant the log of a crashing run stopped well before the crash, and the last messages before the failure, the ones worth reading, were exactly the ones thrown away.
+Log lines are buffered before they are written to disk. A *fatal* error, an error that reaches a point in the program where nothing can handle it, still gets that buffer written, so the log keeps the last messages before the failure, which are the ones worth reading.
 
-Such a run now ends with a block like this, written to the log **and** to standard error, and flushed immediately:
+Such a run ends with a block like this, written to the log and to standard error, and flushed immediately:
 
 ```
 FATAL: ==================================================================
@@ -83,7 +81,7 @@ FATAL: ==================================================================
 
 The context chain names what the failing thread was working on, which for a calculation thread is the item and operation being computed. **When reporting a problem, send this block**: it is the part that identifies where the failure happened.
 
-The process then ends with exit code `3` — see the exit-code table in [[User Guide GeoDMS RUN|User-Guide-GeoDMS-Run]] — the same code a failed assertion in a Debug build gives. Before 20.18.0 it ended with `-1073740791` (`0xC0000409`) and no message at all — so an automated run saw a crash where it now sees an ordinary non-zero exit code, and a batch file that checks `%ErrorLevel%` or `$LASTEXITCODE` keeps working unchanged.
+The process then ends with exit code `3`, the same code that a failed assertion in a Debug build gives; see the exit-code table in [[User Guide GeoDMS RUN|User-Guide-GeoDMS-Run]]. An automated run thus sees an ordinary non-zero exit code, which a batch file can check with `%ErrorLevel%` or `$LASTEXITCODE`.
 
 A fatal error is a defect in GeoDMS, not a configuration error. Errors in a configuration are reported as ordinary errors, in the [[Eventlog]] and with exit code 1 or 2.
 
@@ -102,10 +100,10 @@ A status flag is a single character, switched on with `/S` and off with `/C`. Th
 | `/SW` / `/CW` | **Show** / hide warnings about deprecated case mix-ups in tokens (item and function names). Note the direction: the stored flag is *HideDepreciated*, so `/SW` **shows** them and `/CW` hides them. | GUI, Run |
 | `/SS` `/S0` / `/CS` `/C0` | Multi-threading level 0: let a running calculation be interrupted by the main thread, so the window keeps responding. | GUI |
 | `/S1` `/S2` `/S3` / `/C1` `/C2` `/C3` | Multi-threading levels 1, 2 and 3. For a reproducible batch run, always set these explicitly, so the run does not depend on whatever the interactive user last configured. | GUI, Run |
-| `/SP` / `/CP` | Switch performance logging on / off (off by default). With `/SP`, each operation and storage read logs a timing and memory-estimate line under the `[performance]` tag, and the memory diagnostics (`huge alloc`, `census:`, `alloc histogram`) are logged as well. *(since 20.10.0)* | GUI, Run |
-| `/SQ` / `/Sq` / `/CQ` `/Cq` | Enable [[resource-aware scheduling\|Resource-aware-scheduling]] for this run in enforce (`/SQ`) resp. shadow, log-only (`/Sq`) mode; `/CQ` or `/Cq` switch it off. Off by default. *(since 20.10.0)* | GUI, Run |
-| `/SB<MB>` / `/CB` | Cap the admission memory budget of resource-aware scheduling at `<MB>` megabytes, e.g. `/SB65536` for 64 GB. No space before the number, like `/L`. `/CB` restores the budget derived from the machine. *(since 20.10.0)* | GUI, Run |
-| `/SF` / `/CF` | Switch free-store drainage on (the default) / off. With drainage on, freed memory blocks are handed back to the operating system once memory use passes the `MemoryFlushThreshold` percentage, instead of being kept in the free store for re-use. See **MemoryDrainage** in [[(Registry) Settings]]. *(since 20.11.0)* | GUI, Run |
+| `/SP` / `/CP` | Switch performance logging on / off (off by default). With `/SP`, each operation and storage read logs a timing and memory-estimate line under the `[performance]` tag, and the memory diagnostics (`huge alloc`, `census:`, `alloc histogram`) are logged as well. | GUI, Run |
+| `/SQ` / `/Sq` / `/CQ` `/Cq` | Enable [[resource-aware scheduling\|Resource-aware-scheduling]] for this run, in enforce mode (`/SQ`) or in shadow, log-only mode (`/Sq`); `/CQ` or `/Cq` switch it off. Off by default. | GUI, Run |
+| `/SB<MB>` / `/CB` | Cap the admission memory budget of resource-aware scheduling at `<MB>` megabytes, e.g. `/SB65536` for 64 GB. No space before the number, like `/L`. `/CB` restores the budget derived from the machine. | GUI, Run |
+| `/SF` / `/CF` | Switch free-store drainage on (the default) / off. With drainage on, freed memory blocks are handed back to the operating system once memory use passes the `MemoryFlushThreshold` percentage, instead of being kept in the free store for re-use. See MemoryDrainage in [[(Registry) Settings]]. | GUI, Run |
 
 ### unrecognised letters
 

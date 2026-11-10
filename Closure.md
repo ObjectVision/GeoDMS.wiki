@@ -1,5 +1,3 @@
-> **Note:** the syntax described on this page is available from GeoDMS version 20.9.0 and later.
-
 A [[function|Function-definition]] may not only return data or a [[unit]]; it may return *another function*. When it does, the returned function carries the values that were supplied to its producing call. Such a captured function value is a **closure**.
 
 *A closure is a function value produced by another function, carrying the enclosing function's [[arguments|argument]], captured by value at the point of the producing call.*
@@ -19,7 +17,7 @@ function adder(parameter<float64> a) -> f64un
 }
 ```
 
-**Since GeoDMS 20.20.0** the result type has to be such a signature. Older configurations wrote `-> function`, which said only "some function" and constrained nothing; that spelling is now rejected, and so is `f: function` on a parameter. Declaring the signature and referring to it by name is the replacement, and it is what makes the closure below checkable at all.
+The result type has to be such a signature. `-> function`, which says only "some function" and constrains nothing, is an error, and so is `f: function` on a parameter. Declaring the signature and referring to it by name is what makes the closure below checkable at all.
 
 `adder(10.0)` does not compute anything — it yields a function value in which the parameter `a` has been fixed to `10.0`. That value is then *applied* to data by chaining a second argument list:
 
@@ -111,4 +109,4 @@ Application of a result is always written explicitly, and over-application (supp
 
 ## since version
 
-20.9.0
+20.9.0; the refusal of `-> function` as a result type, and of `f: function` on a parameter, since 20.20.0

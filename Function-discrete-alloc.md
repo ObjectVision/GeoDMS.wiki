@@ -73,6 +73,7 @@ In future versions of the GeoDMS, the total_allocated sub-container could be rem
 
 ## since version
 
+
 ## example
 
 ```
@@ -104,10 +105,10 @@ container Disc_alloc :=
   - solution: the [[tiling|Tiled-Domain]] of the LandUnitDomain must cover the domain completely.
 - `the atomic region unit must have a range that starts at 0, as its ids are used as indices, but its range is [1, 4)`
 - `the region unit of partitioning PA must have a range that starts at 0, as its ids are used as indices, but its range is [1, 3)`
-  - cause: the AtomicRegions unit, or the values unit of one of its partitioning attributes, is a unit of imported ids such as `range(uint16, 1, N+1)`. **Since GeoDMS 20.23.1** this is an error in discrete_alloc, greedy_alloc and needy_alloc; before, the land units were counted per atomic region from the start of its range but looked up by their id, so each was allocated against the next atomic region, and the claims of region v+1 bound the land units of region v, without a message. Allocations on such units calculated with an older version have to be recalculated.
+  - cause: the AtomicRegions unit, or the values unit of one of its partitioning attributes, is a unit of imported ids such as `range(uint16, 1, N+1)`. This is an error in discrete_alloc, greedy_alloc and needy_alloc.
   - solution: number the atomic regions and the regions from 0, for instance with a unit `range(uint16, 0, N)` and a relation to it, as [[overlay]] does.
 
-**Since GeoDMS 20.23.1**, in a scaled round of a large allocation, a maximum claim that is null (no limit) on a region whose land units were all sampled keeps its meaning; before, it wrapped to a maximum of 0 for that round, which forced the region empty there and started the next round from distorted shadow prices. The search for the cheapest reallocation path now checks its shadow price sums for overflow as the rest of the algorithm does, and stops with the shadow price overflow error that the other sums already gave, instead of continuing with a wrapped value.
+In a scaled round of a large allocation, a maximum claim that is null (no limit) on a region whose land units were all sampled keeps its meaning. The search for the cheapest reallocation path checks its shadow price sums for overflow, as the rest of the algorithm does, and stops with the shadow price overflow error rather than continuing with a wrapped value.
 
 ## discussion
 
@@ -155,7 +156,7 @@ The usage of RAM or Virtual Address Space by the discrete_alloc function for all
 
 This totals $(4K+7)*N$ bytes distributed over $K+3$ memory-mapped page files and up to 2 times $(4K-4)*N$ bytes for the ordered heaps.
 
-Historical note: in a Win32 process, where approximately 1.5 GiB was available as heap addresses, the discrete_allocation without selective threshold was safe as long as $(4K+3)*N + 2*(4K-4)*N = (12K-5)*N < 1.5$ GiB. With $K=13$ as in the [EuClueScanner](http://www.objectvision.nl/products/eucluescanner), this simplified to $151N < 1.5$ GiB or roughly $N < 10$ million allocatable land units. Current GeoDMS builds are 64-bit, so the address space no longer imposes a practical limit; the amounts of available RAM and page file remain relevant for performance.
+GeoDMS is a 64-bit program, so the address space imposes no practical limit; the amounts of available RAM and page file remain relevant for performance.
 
 #### memory usage of the ordered heaps
 
@@ -169,9 +170,9 @@ A strict threshold will reduce the amount of (re)allocation options and, therefo
 
 ### Support for tiled data
 
-The domain of the suitability maps and the atomicRegionMap may be [[tiled|Tiled-Domain]] (also known as segmented), provided that the tiling covers the domain completely. The current implementation reads the data of all tiles and solves the allocation for the entire domain in one run; the systematic sample of the scaling method spans all tiles.
+The domain of the suitability maps and the atomicRegionMap may be [[tiled|Tiled-Domain]] (also known as segmented), provided that the tiling covers the domain completely. The implementation reads the data of all tiles and solves the allocation for the entire domain in one run; the systematic sample of the scaling method spans all tiles.
 
-Previous (GeoDMS 7) versions processed a tiled domain tile by tile, keeping only the data of one tile at a time in memory, with claims scaled per tile and the allocations of earlier tiles frozen: the [[Tile By Tile Heuristic]]. An unfortunate permutation of the domain could then result in choices in the first tile(s) that are not optimal or even result in an [[Infeasible Solution]] when taking the alternatives of later tiles into account. This heuristic is no longer applied (at least since GeoDMS 8.035); some status texts still refer to (numbers of) tiles.
+So discrete_alloc does not apply the [[Tile By Tile Heuristic]], which keeps only the data of one tile at a time in memory, scales the claims per tile and freezes the allocations of earlier tiles. With that heuristic, an unfortunate permutation of the domain can result in choices in the first tiles that are not optimal, or even in an [[Infeasible Solution]], when the alternatives of later tiles are taken into account. Some status texts refer to (numbers of) tiles.
 
 ## see also
 

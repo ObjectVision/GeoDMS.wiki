@@ -64,27 +64,25 @@ The term `string(exitcode - exitcode)` always evaluates to the string `"0"`, so 
 
 ### what the child process writes to stdout and stderr
 
-**Since GeoDMS 20.16.0** the GeoDMS gives the child one pipe for both its *stdout* and
-its *stderr* and copies what arrives into the message log, line by line, as
-`exec: <line>` under the *commands* message category. Before that release the child
-simply inherited the GeoDms std handles: under [[GeoDMS GUI]], which has no console,
-a failing *Rscript* or *python* left nothing behind but its ExitCode, which made a
-broken script very hard to diagnose.
+The GeoDMS gives the child one pipe for both its *stdout* and its *stderr* and copies
+what arrives into the message log, line by line, as `exec: <line>` under the *commands*
+message category. So a failing *Rscript* or *python* leaves its messages behind, also
+under the [[GeoDMS GUI]], which has no console.
 
 Two details worth knowing:
 
-- A redirection inside the command itself still wins, as it always did. In
+- A redirection inside the command itself wins. In
   `cmd /c dir *.shp > dirinfo.str` the listing goes to the file and only what is *not*
   redirected reaches the message log.
 - At most 1 MB of child output is copied into the log. Beyond that the output is still
-  read - not reading it would block the child once the pipe buffer fills - but no longer
-  reported, and a warning says so once.
+  read, since not reading it would block the child once the pipe buffer fills, but it is
+  not reported, and a warning says so once.
 
-**Also since GeoDMS 20.16.0**, a child that runs for a long time reports
+A child that runs for a long time reports
 `exec: still waiting for <program> after <n> seconds` every ten seconds, so that a
-multi-minute model run is not a silent black box. Note that *exec_ec* still occupies the
+multi-minute model run is not a silent black box. Note that *exec_ec* occupies the
 main thread for the duration of the child: the operator has external effects, which keeps
-it off the worker pool, so the GeoDms user interface does not repaint while a child runs.
+it off the worker pool, so the GeoDMS user interface does not repaint while a child runs.
 
 ## when does *exec_ec* run?
 
@@ -97,8 +95,8 @@ moment**:
   is known, so the child runs first and the file is read afterwards.
 - Consumed as an **ordinary supplier** - via [[ExplicitSuppliers]] on the item that must
   wait for it - the child runs at calculation time, when the demand reaches it through
-  the supplier chain. **Since GeoDMS 20.16.0** this is a fully supported ordering for
-  *reading* storages too; see the next sections.
+  the supplier chain. This is a fully supported ordering for *reading* storages too; see
+  the next sections.
 
 In both cases the operator's *calc_requires_metainfo* policy keeps the child on the main
 thread for the duration of the run.
@@ -110,14 +108,13 @@ The meta-scripting form sets a hard limit in the other direction.
 **When *exec_ec* runs at meta-information time** - that is, when its result is consumed by
 meta-scripting such as an indirect StorageName - **a storage that the GeoDMS itself writes
 cannot be forced to happen before it within a single run**, because writing happens when
-data is calculated, which is *after* meta-information. Each of the following was tried and
-does **not** force the write first:
+data is calculated, which is *after* meta-information. None of the following forces the
+write first:
 
 - `PropValue(input, 'StorageName')`. PropValue only reads the property text; its first
   argument carries the *calc_never* argument policy, so the named item is never
-  calculated. An earlier version of this page claimed that this construction forces the
-  input to be written first - **that was wrong**, and a configuration relying on it runs
-  the child against a missing or stale input file.
+  calculated, and a configuration that relies on this construction runs the child against
+  a missing or stale input file.
 - [[ExplicitSuppliers]] on the *exec_ec* parameter, naming either the write unit or one
   of its attributes.
 - A data dependency such as `sum(input/id)` woven into the command line.
@@ -138,9 +135,9 @@ parameter<string> RevisionInfo
 ,  ExplicitSuppliers = "SvnImpl/Writer";
 ```
 
-## since GeoDMS 20.16.0: the whole round trip as ordinary suppliers, in one run
+## the whole round trip as ordinary suppliers, in one run
 
-**Since GeoDMS 20.16.0** a full **write &rarr; run &rarr; read** round trip can run inside
+A full write &rarr; run &rarr; read round trip can run inside
 a single GeoDmsRun call, with every step an ordinary supplier of the next. The reader
 declares its layout, defers all file access past meta-information, and names the *exec_ec*
 result as its explicit supplier:
@@ -186,16 +183,11 @@ The elements that make this work, each indispensable:
 - **`ExplicitSuppliers` on the reader unit and on each declared attribute**, naming the
   *exec_ec* result. Each attribute read then waits for the child to complete. No
   [[PhaseContainer]] fence is needed for this: the ExplicitSuppliers become prerequisites of
-  the read itself, which holds with the parallel scheduler on - the very case in which an
-  unfenced read used to run ahead of the child.
+  the read itself, which holds also with the parallel scheduler on, where a read without
+  them could run ahead of the child.
 - The *exec_ec* item's own `ExplicitSuppliers` naming the written input: at calculation
   time this DOES order the GeoDMS write before the child - the limitation of the previous
   section applies to the meta-time form only.
-
-**On releases before 20.16.0 this construction silently fails**: the read of a stored
-item was scheduled without honouring its ExplicitSuppliers, so the read races ahead of the
-still-running child and finds a missing or half-written file. On those releases, use the
-meta-scripting patterns above or the batch-file round trip below.
 
 Why go through this trouble: in a model that steps through years (or other chained
 periods) with one external call per step, the meta-scripting form runs each call in its
@@ -209,9 +201,9 @@ linear. Measured on a 13-step national model: constant 13-16 s per step instead 
 
 ## writing, running and reading: drive the steps from a batch file
 
-On releases before 20.16.0 - or when the extra robustness of process isolation is worth
-two extra process starts - a full round trip **write &rarr; run &rarr; read** can be driven
-from outside the GeoDMS, with one [[GeoDmsRun|User-Guide-GeoDMS-Run]] call per step. Each call is a separate
+When the extra robustness of process isolation is worth two extra process starts, a full
+round trip write &rarr; run &rarr; read can be driven from outside the GeoDMS, with one
+[[GeoDmsRun|User-Guide-GeoDMS-Run]] call per step. Each call is a separate
 process, so step *n+1* starts only after step *n* has finished and closed its files -
 which settles the synchronisation question completely, and is a good deal easier to debug
 than one long dependency chain.
@@ -286,3 +278,7 @@ production pipeline that does exactly this across many study areas.
 - [[parquet]]
 - [[R]]
 - [[Julia]]
+
+## since version
+
+7.314; the round trip as ordinary suppliers, in one run, since 20.16.0

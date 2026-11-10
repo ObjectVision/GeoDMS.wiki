@@ -42,7 +42,7 @@ Be aware that not all properties apply to all item types.
 -   **[[DomainUnit]]**: The domain unit of a data item indicates the entity for which the data item is available. This domain unit is configured between () brackets for all attributes (not for [[parameters|parameter]]). A domain unit is usually configured in a Units container.
 -   **[[ExplicitSuppliers]]**: This item creates a dependency relation towards another item that must be updated before the current item is updated.
 -   **Expr**: The [[expression]] property is used to configure a calculation rule for a tree item.
--   **FreeData**: GeoDMS 7 and earlier only. This Boolean property determined if calculated results were kept in the (now retired) CalcCache or released after their interest count went down to zero. Since the GeoDMS 8 series, results are kept in memory only for as long as they are needed within a session; stable intermediates can be written explicitly to configured storages, see [[Strategic decoupling]].
+-   FreeData: obsolete. Calculated results are kept in memory only for as long as they are needed within a session; stable intermediates can be written explicitly to configured storages, see [[Strategic decoupling]].
 -   *FullName*: This property is derived from the name of the tree item and its hierarchical structure (all parent container item names). The property is not meant to be configured.
 -   *HasCalculator*: Read-only property indicating if the data item has an expression configured or the item results from an expression configured to the [[parent item]].
 -   *InHidden*: The property inHidden is derived from the configured isHidden = "True" property for the item itself or to any parent of the item. The inHidden property indicates if an item is visible (false) or not visible (true) if the option Show hidden items in the GUI Options dialogue is set to false.
@@ -68,8 +68,8 @@ Be aware that not all properties apply to all item types.
     -   ExprList: a combo box is shown to select from the options resulting from the expression, comma separated (expressions for this property are usually configured with the asexprList operator).
     -   SimilarList: a combo box is shown to select from the containers that match the configured container for the ParamData property. The match must be based on the number of items, values units, and domain units of the items. If the "$AllValues" condition is configured in the ParamData property (; separated), the condition about matching values units does not apply. This also applies to the condition "$AllDomains" with regard to the configured domain units. Default cases are not expanded, so SimilarList does not result in matches within the not yet expanded case. By adding the condition "$ExpandCases" all configured cases are first expanded and searched through.
 -   **Password**: Password that needs to be specified for a connection string towards an ODBC source
--   **[[SizeExpectation]]**: (GeoDMS 20.10.0 and later) a cheap calculation rule declaring the expected number of elements of a [[domain unit]] whose count is not yet known; informs cost estimates and work ordering in [[resource-aware scheduling|Resource-aware-scheduling]].
--   **[[SizeUpperbound]]**: (GeoDMS 20.10.0 and later) a cheap calculation rule declaring a sound upper bound on the number of elements of a [[domain unit]] whose count is not yet known; [[resource-aware scheduling|Resource-aware-scheduling]] may reserve memory based on it.
+-   **[[SizeExpectation]]**: a cheap calculation rule declaring the expected number of elements of a [[domain unit]] whose count is not yet known; informs cost estimates and work ordering in [[resource-aware scheduling|Resource-aware-scheduling]].
+-   **[[SizeUpperbound]]**: a cheap calculation rule declaring a sound upper bound on the number of elements of a [[domain unit]] whose count is not yet known; [[resource-aware scheduling|Resource-aware-scheduling]] may reserve memory based on it.
 -   **[[SpatialReference]]**: This property is used to configure the EPSG code for the geographical coordinate system to the [[coordinate unit|How to configure a coordinate system]]
 -   *SortByName*: Property used to indicate if the GeoDMS GUI  should present all subitems in an alphabetic sequence instead of the sequence of the items in the configuration file. The default value = false (no alphabetic order).
 -   **[[Source]]**: This property configures descriptive information for the source data used in a GeoDMS configuration. Source descriptions can be relevant for reporting purposes. The configured source property is presented in the Source Description tab for each data item in which this source item is used (based on the derived dependencies).
@@ -145,7 +145,7 @@ unit<uint32> Natura2000
 ```
 
 ```
-unit<dpoint> LatLong_Base: Format = "EPSG:4326", DialogData = "wms_layer_llh"
+unit<dpoint> LatLong_Base: SpatialReference = "EPSG:4326", DialogData = "wms_layer_llh"
 {
 	parameter<float32> ViewPortMinSize := 100f / 3600f;
 	parameter<float32> PenWorldWidth   := 10f / 3600f, DialogType = "PenWorldWidth";

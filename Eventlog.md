@@ -30,8 +30,6 @@ The left side groups the check boxes per subject:
 * the row underneath these three blocks selects on severity rather than on subject: **Case mix-up warnings** (warnings on deprecated mix-ups of upper and lower case in item and function names, which can also be switched for a single run with the `/SW` resp. `/CW` [[command line option|Command-line-options]]), **other warnings** and **error**.
 * the column to the right of the blocks selects the remaining message categories: **commands**, **memory** and **other**.
 
-**Since GeoDMS 20.18.0** the panel shows all of these check boxes in full. In earlier versions its bottom row could be drawn clipped, because the panel was laid out slightly smaller than its contents; the check boxes were still there and still worked, but their text was cut off.
-
 One kind of message never appears here: the report written when GeoDMS ends on a *fatal* error. That report is written straight to the session log file and to standard error, bypassing the eventlog on purpose, because the eventlog goes down with the rest of the application. So when the GUI disappears without an error message, the session log — started with the `/L` [[command line option|Command-line-options]] — is where the explanation is. See *the log file and fatal errors* on that page.
 
 The _Filter on text part_ of the eventlog is used to filter messages on text parts (case insensitive). The **Filter** button becomes active if a (new) text is typed into the textbox. With the button the filter is applied in the text box. The **Clear** button can be used to clear the contents of the textbox (if the box contains characters).

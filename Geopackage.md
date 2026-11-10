@@ -1,6 +1,6 @@
 A [geopackage (GPKG)](https://en.wikipedia.org/wiki/GeoPackage) is an open, non-proprietary, platform-independent and standards-based data format for geographic information systems implemented as a [SQLite database](https://en.wikipedia.org/wiki/SQLite) container.
 
-The format has become popular lately and is for instance used for basisregistraties such as the [BRT](https://www.pdok.nl/downloads/-/article/basisregistratie-topografie-brt-topnl).
+The format is widely used, for instance for basisregistraties such as the [BRT](https://www.pdok.nl/downloads/-/article/basisregistratie-topografie-brt-topnl).
 
 Geopackages can be read and written to with the GeoDMS, an example is the snapshot from the [BAG](https://github.com/ObjectVision/BAG-Tools/wiki/BAG) that we make available as geopackage for the <https://geoparaat.nl> project.
 
@@ -8,7 +8,7 @@ See https://gdal.org/drivers/vector/gpkg.html#vector-gpkg for a full list of all
 
 ## Read
 
-Since GeoDMS version 7408, [[gdal.vect]] can be used to read geopackages.
+Geopackages are read with [[gdal.vect]].
 
 #### example:
 ```
@@ -26,7 +26,7 @@ The configuration of the [[DialogData]] [[property]] informs the GeoDMS that the
 
 ## Write
 
-Since GeoDMS version 7408, [[gdalwrite.vect]] can be used to write geopackages.
+Geopackages are written with [[gdalwrite.vect]].
 
 #### examples:
 ```

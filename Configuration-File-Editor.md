@@ -9,10 +9,10 @@ For intensive users, we recommend using Visual Studio Code (https://code.visuals
 
 There are two places to get the GeoDMS language extension, and they are kept in step with the release:
 
-- **Packaged, and always the newest:** [github.com/ObjectVision/GeoDMS_Languages/releases/latest](https://github.com/ObjectVision/GeoDMS_Languages/releases/latest) publishes a `.vsix` for Visual Studio Code and one for Visual Studio 2022/2026. In VS Code install it from the Extensions panel (ctrl+shift+x) with the `...` menu > *Install from VSIX...*; in Visual Studio, double-click the `.vsix`.
-- **Bundled with your GeoDMS:** **since GeoDMS 20.19.0** the setup also installs the extension into `%programfiles%/ObjectVision/GeoDms<version>/VSCode/geodms-language`, with a `README-vscode-extension.txt` beside it. That copy matches the engine you have. The setup additionally copies it into the `.vscode\extensions` folder of the account that ran the setup - which, because the setup runs elevated, need not be the account you edit with; if the extension does not show up, copy the folder from the installation yourself.
+- Packaged, and always the newest: [github.com/ObjectVision/GeoDMS_Languages/releases/latest](https://github.com/ObjectVision/GeoDMS_Languages/releases/latest) publishes a `.vsix` for Visual Studio Code and one for Visual Studio 2022/2026. In VS Code install it from the Extensions panel (ctrl+shift+x) with the `...` menu > *Install from VSIX...*; in Visual Studio, double-click the `.vsix`.
+- Bundled with your GeoDMS: the setup also installs the extension into `%programfiles%/ObjectVision/GeoDms<version>/VSCode/geodms-language`, with a `README-vscode-extension.txt` beside it. That copy matches the engine you have. The setup additionally copies it into the `.vscode\extensions` folder of the account that ran the setup, which need not be the account you edit with, because the setup runs elevated; if the extension does not show up, copy the folder from the installation yourself.
 
-Use an extension that is not older than your GeoDMS. Before 20.19.0 the extension completed the value types as `UInt32`, `Float64`, `SPoint` and the literals as `TRUE`/`FALSE`, and *inserted* those spellings into your configuration; the engine has registered them in lower case since 20.9, so each one reports a [[case mix-up warning|Tree-item-name]].
+Use an extension that is not older than your GeoDMS. An older extension can complete the value types as `UInt32`, `Float64`, `SPoint` and the literals as `TRUE`/`FALSE`, and insert those spellings into your configuration; the engine registers them in lower case, so each one reports a [[case mix-up warning|Tree-item-name]].
 
 
 In the GeoDMS GUI, configure the Local Machine Option to enable jumping to the editor. By setting up the application field to:
@@ -30,7 +30,7 @@ And the parameters field:
 
 We recommend using the text editor [Notepad++](https://notepad-plus-plus.org/downloads). A language file for each software release is available in the same folder as the installed GeoDMS software (%programfiles%/ObjectVision/GeoDmsVersion).  
 
-For instructions on how to import the language file into Notepad++ see [[Setup GeoDMS language file in Notepad|Setup-GeoDMS-language-file-in-Notepad]]. Take the one that ships with your GeoDMS version: **since 20.19.0** it spells operators and [[value types|value type]] the way the engine registers them, so a config written with its completions raises no [[case mix-up warnings|Tree-item-name]].
+For instructions on how to import the language file into Notepad++ see [[Setup GeoDMS language file in Notepad|Setup-GeoDMS-language-file-in-Notepad]]. Take the one that ships with your GeoDMS version: it spells operators and [[value types|value type]] the way the engine registers them, so a configuration written with its completions raises no [[case mix-up warnings|Tree-item-name]].
 
 To make sure GeoDMS understands where Notepad++ is installed, select your application with the folder button next to the application. 
 The application control shows the path of the editor, e.g.: 

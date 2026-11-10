@@ -18,7 +18,7 @@ parameter<rdc_base>    rdc_point   := point(390390, 111612, rdc_base);
 parameter<wgs84_base> wgs84_point := convert(rdc_point, wgs84_base);
 ```
 
-_Until 8.7.0 the format property was used instead of SpatialReference._
+_The unit property Format is not recognised: a configuration that uses it stops with Unknown property 'Format'. Write SpatialReference instead._
 
 ## conversions within a coordinate system
 

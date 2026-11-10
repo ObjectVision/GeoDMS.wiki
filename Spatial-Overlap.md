@@ -11,7 +11,7 @@ It can be useful, before working with a polygon layer, to first find out if in t
 ```
 container SpatialOverlap
 {
-   unit<fpoint>  point_rd_wms : format = "EPSG:28992";
+   unit<fpoint>  point_rd_wms : SpatialReference = "EPSG:28992";
    unit<fpoint>  point_rd     := range(point_rd_wms, point(300000f,0f), point(625000f,280000f)); 
 
  // the polygon set that might contain overlap is configured here

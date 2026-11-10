@@ -12,9 +12,7 @@ The grid size is expressed in the [[unit]] of the [[coordinate system|Grid Domai
 
 ## description
 
-The GetProjectionFactor function in combination with the [[GetProjectionOffset]] function was used to calculate [[grid]] [[relations|relation]] for a set of points.
-
-Since GeoDMS version 7.015 this is done with the [[value]] function, see [[Configuration examples]] Grid.
+To calculate [[grid]] [[relations|relation]] for a set of points, use the [[value]] function rather than GetProjectionFactor in combination with the [[GetProjectionOffset]] function; see [[Configuration examples]] Grid.
 
 ## applies to
 

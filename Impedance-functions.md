@@ -23,7 +23,7 @@ Note that Impedance functions can run different OrgZones in parallel, up to the 
 
 ## obsolete variants
 
-The following functions are **deprecated** in GeoDMS 19.x and **obsolete** in GeoDMS 20.x. They will be **removed** in GeoDMS 21.x:
+The following functions are obsolete: a call to one of them is an error that names the function to use instead, and GeoDMS 21 removes them.
 
 | Obsolete function | Use instead |
 |-------------------|-------------|

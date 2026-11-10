@@ -1,12 +1,12 @@
 *[[Geometric functions]] overlay_polygon*
 
-**Since GeoDMS 18.0.0 the unprefixed name overlay_polygon no longer exists.** It was the [[boost polygon]] implementation, which lives on as [[bp_overlay_polygon]] with the same arguments; a configuration that still uses the old name fails with an unknown-operator error and is repaired by adding the `bp_` prefix. The other implementations are [[bg_overlay_polygon]], [[cgal_overlay_polygon]] and [[geos_overlay_polygon]]; see [[polygon operators]] for the choice between them, and for the [[polygon_connectivity]] family that finds the same pairs without the intersection geometry.
+The unprefixed name overlay_polygon is not an operator: an expression that uses it fails with an unknown-operator error. The [[boost polygon]] implementation of the overlay is [[bp_overlay_polygon]], with the same arguments, so adding the `bp_` prefix repairs such an expression. The other implementations are [[bg_overlay_polygon]], [[cgal_overlay_polygon]] and [[geos_overlay_polygon]]; see [[polygon operators]] for the choice between them, and for the [[polygon_connectivity]] family that finds the same pairs without the intersection geometry.
 
 ![](images/Intersect_w320.png)
 
 ## syntax
 
-- overlay_polygon (*first_polygon_data_item*, *second_polygon_data_item*), until GeoDMS 18.0.0; now [[bp_overlay_polygon]] for integer coordinates, using the [[boost polygon]] library
+- [[bp_overlay_polygon]] (*first_polygon_data_item*, *second_polygon_data_item*) for integer coordinates, using the [[boost polygon]] library
 - [[bg_overlay_polygon]] (*first_polygon_data_item*, *second_polygon_data_item*) works also on floating point coordinates, using the [[boost geometry|boost-polygon]] library.   
 
 ## description

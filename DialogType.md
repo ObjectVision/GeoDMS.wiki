@@ -4,7 +4,7 @@ Together with the [[DialogData]] property, this property defines how data is vis
     Classification and Palette editor in the GeoDMS GUI. See ClassBreaks item in a classification scheme for more information on ClassBreaks items.
 -   ***Palette***: Defines a palette item of a classification scheme. Configure this option for palette items, to inform the GeoDMS the attribute is used for the definition of colors in classifications and can be viewed/modified  with the (Classification and) Palette editor in the GeoDMS GUI. See Visualisation style items in a classification scheme for more information on palette items.
 -   ***Labels***: Defines a labels item of a classification scheme. Configure this option for labels items, to inform the GeoDMS the attribute is used for the labels in  classifications and can be viewed/modified with the (Classification and) Palette editor in the GeoDMS GUI. See Labels item in a classification scheme for more information on labels items.
--   ***Map***: This option is configured for domain units, to inform the GeoDMS that all data items with this domain unit can be visualised in a map view. The DialogData property should refer to the attribute with the geographical data configured. If the [[feature attribute]] is called (G)(g)eometry, this property does not have to be configured (since version 7.206).
+-   ***Map***: This option is configured for domain units, to inform the GeoDMS that all data items with this domain unit can be visualised in a map view. The DialogData property should refer to the attribute with the geographical data configured. If the [[feature attribute]] is called geometry or Geometry, this property does not have to be configured.
 -   ***SymbolSize***: Defines the size in pixels for point data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Point visualisation|Point visualisation]].
 -   ***SymbolWorldSize***: Defines the worldsize in the coordinate system unit for point data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Point visualisation|Point visualisation]].
 -   ***SymbolColor***: Defines the color in rgb values for point data in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Point visualisation|Point visualisation]].
@@ -23,4 +23,8 @@ Together with the [[DialogData]] property, this property defines how data is vis
 -   ***LabelFont***: Defines the font for labels in the GeoDMS map view. See [[Visualisation Style]] or [[Visualisation Style for Label visualisation|Label visualisation]].
 -   ***MinPixSize***: Defines the lower limit of the scale range to visualise a layer. See [[Scale dependent visualisation]].
 -   ***MaxPixSize***: Defines the upper limit of the scale range to visualise a layer. See [[Scale dependent visualisation]].
--   ***XAxis***: Configure this option for an attribute of a [[domain unit]] to name it as the X axis of the charts of that domain: since GeoDMS 20.26.0 a Scatter, Line or Bar Chart of another attribute of the domain opens with it on the horizontal axis instead of the row number. See [[Main menu]], section View, and [[Domain unit example]].
+-   ***XAxis***: Configure this option for an attribute of a [[domain unit]] to name it as the X axis of the charts of that domain: a Scatter, Line or Bar Chart of another attribute of the domain opens with it on the horizontal axis instead of the row number. See [[Main menu]], section View, and [[Domain unit example]].
+
+## since version
+
+The value XAxis since 20.26.0; a feature attribute called geometry needs no value Map since 7.206

@@ -23,12 +23,11 @@ Points with [[null]] values for the *point_match_dataitem* will always be connec
 
 To arcs/polygons with null values for the *arc_polygon_match_dataitem*, no points will be connected (except for points that are nearest to these roads and have a null value as *point_match_dataitem*).
 
-**Since GeoDMS 20.19.2** the geometry arguments may be given in the other order, each with
-its own match data item: the points come first and become a **choice set**, so that one
-connection is made per arc, to the nearest qualifying point. It is then the **arc** whose
-null match value waives the comparison, mirroring the rule above. See [[connect_info]] for
-what the reversed order means, and for the domain unit of the optional maxSqrDist, which
-this function accepts since the same version.
+The geometry arguments may also be given in the other order, each with its own match data
+item: the points come first and become a choice set, so that one connection is made per
+arc, to the nearest qualifying point. It is then the arc whose null match value waives the
+comparison, mirroring the rule above. See [[connect_info]] for what the reversed order
+means, and for the domain unit of the optional maxSqrDist.
 
 ## applies to
 
@@ -44,7 +43,7 @@ this function accepts since the same version.
 
 ## since version
 
-7.131
+7.131; the reversed order of the geometry arguments and the optional maxSqrDist since 20.19.2
 
 ## example
 

@@ -10,37 +10,37 @@ If an IntegrityCheck fails, the data of the resulting items can usually still be
 
 ## A check guards the items below it
 
-**Since GeoDMS 20.14.0** an IntegrityCheck is enforced for every item below the item carrying it: requesting a nested item also validates the checks of its ancestors, and a failing ancestor check fails the requested item. In older versions such a check only fired when the checked item was itself requested; reading an item underneath it delivered the data without any validation. A configuration that relied on that silence can start failing on the first run after upgrading — which is the intended effect: the check was configured to gate exactly that data. A typical example is the version guard shown under *Recent version* below, which now actually protects every item of the configuration.
+An IntegrityCheck is enforced for every item below the item carrying it: requesting a nested item also validates the checks of its ancestors, and a failing ancestor check fails the requested item. A typical example is the version guard shown under *Recent version* below, which protects every item of the configuration.
 
 What counts as "below" is tree position, not item kind. A [[container]] and a [[domain unit|unit]] are the usual carriers, but an [[attribute]] can have sub-items too — a total broken up into its components, or a categorical attribute with further categorisations underneath it — and a check on such an attribute guards those sub-items in exactly the same way.
 
-**Since GeoDMS 20.18** this also covers items **read from a storage**. An item with a StorageName and no calculation rule used to escape the weaving: a check on it or on its ancestors was only evaluated in the validation phase, after the data had been read. The guard now travels with every use of the imported data, so a calculation or table that consumes such an item fails when the check fails, exactly as for calculated items. Requesting the imported item itself still validates in the validation phase after reading — the data of a failed item can then still be inspected, as described above.
+This also covers items read from a storage, that is, items with a StorageName and no calculation rule. The guard travels with every use of the imported data, so a calculation or table that consumes such an item fails when the check fails, exactly as for calculated items. Requesting the imported item itself validates it in the validation phase, after reading, so that the data of a failed item can still be inspected, as described above.
 
-**Since GeoDMS 20.20.0** a check on an item read from a storage may also refer to that item itself, by name or as `this`, just as a check on a calculated item may:
+A check on an item read from a storage may also refer to that item itself, by name or as `this`, just as a check on a calculated item may:
 
 ```
 parameter<string> x : StorageName = "%SourceDataDir%/x.txt", StorageType = "str"
 , IntegrityCheck = "strlen(x) > 0";
 ```
 
-In older versions such a check failed while it was being built, with `SubstitutionError` reported on the checked item, whichever item was requested: the checker was handed the item's own calculation rule to refer to, and an item read from a storage has none. Placing the same check on a sibling did work. The stored item is read once; the check is evaluated on the data read.
+The stored item is read once, and the check is evaluated on the data read.
 
 ## A check travels along ExplicitSuppliers
 
-**Since GeoDMS 20.18** a check also guards the items that declare the checked item — or an item below it — as an [[ExplicitSuppliers|ExplicitSupplier]]. Declaring a supplier means "evaluate this first", and the checks that apply to that supplier — its own, its ancestors', and, transitively, those of its own ExplicitSuppliers — now apply to the declaring item as well: they are woven into its calculation like ancestor checks, and a failing one fails the declaring item and everything computed from it.
+A check also guards the items that declare the checked item, or an item below it, as an [[ExplicitSuppliers|ExplicitSupplier]]. Declaring a supplier means "evaluate this first", and the checks that apply to that supplier (its own, its ancestors', and, transitively, those of its own ExplicitSuppliers) apply to the declaring item as well: they are woven into its calculation like ancestor checks, and a failing one fails the declaring item and everything computed from it.
 
 ```
 parameter<uint32> run_step := ..., IntegrityCheck = "this == 0";
 parameter<string> result   : StorageName = "...", ExplicitSuppliers = "run_step";
 ```
 
-Here a failing `run_step` check fails `result` in every use, even though `result`'s own definition never mentions `run_step`. In older versions such a check was only evaluated beside the declaring item, in the validation phase: a table view of the declaring item did report the failure, but the check was not scheduled as part of its calculation and did not travel to its consumers. Each guard is deduplicated: an item that also references the supplier in its expression already carries the guard through that reference and is not wrapped again.
+Here a failing `run_step` check fails `result` in every use, even though `result`'s own definition never mentions `run_step`. Each guard is deduplicated: an item that also references the supplier in its expression already carries the guard through that reference and is not wrapped again.
 
-Note what this does **not** change: the check gates the *delivery* of the declaring item's result, not the start of its calculation — the condition and the item's own expression are still evaluated as sibling suppliers.
+The check gates the *delivery* of the declaring item's result, not the start of its calculation: the condition and the item's own expression are evaluated as sibling suppliers.
 
 Two rules to keep in mind when writing such a check:
 
-- The check may not refer to items **inside** the subtree it guards: that closes a cycle through the guarded items and is reported as a circular dependency. Let it refer to items outside the guarded subtree, for instance a parameter configured next to it. This is what makes the break-up case awkward: `total` with sub-items `comp1` and `comp2` cannot carry `IntegrityCheck = "total == total/comp1 + total/comp2"`, because the components would have to be calculated in order to check them and carry that same check themselves. Since 20.14.0 this is refused whichever item is requested, where before it was refused only when `total` itself was requested. Moving it up to the parent does not help — that parent contains the same items. Express such a cross-item assertion as a separate boolean item that carries the check on itself:
+- The check may not refer to items *inside* the subtree it guards: that closes a cycle through the guarded items and is reported as a circular dependency. Let it refer to items outside the guarded subtree, for instance a parameter configured next to it. This is what makes the break-up case awkward: `total` with sub-items `comp1` and `comp2` cannot carry `IntegrityCheck = "total == total/comp1 + total/comp2"`, because the components would have to be calculated in order to check them and carry that same check themselves. This is refused whichever item is requested. Moving the check up to the parent does not help, since that parent contains the same items. Express such a cross-item assertion as a separate boolean item that carries the check on itself:
 
   ```
   parameter<bool> total_adds_up := total == total/comp1 + total/comp2
@@ -86,7 +86,7 @@ container root: IntegrityCheck = "GeoDmsVersion() >= 7.123"
 
 This IntegrityCheck at the root container of the configuration checks if the configuration is opened in a GeoDMS version 7.123 or later.
 
-Since 20.14.0 this guard actually protects the whole configuration: every item under the root carries it, so an older version is refused whatever item is requested. Before 20.14.0 it only fired when the root container itself was requested, which a model run never does.
+This guard protects the whole configuration: every item under the root carries it, so a version older than the one required is refused whatever item is requested. That works only in a version that weaves a check into the items below the checked item. A version older than 20.14.0 evaluates the guard only when the root container itself is requested, which a model run never does, so the guard does not keep it out.
 
 ## not on an item stored in an MMD
 

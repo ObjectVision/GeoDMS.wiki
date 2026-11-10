@@ -2,7 +2,7 @@ An ***O(k × n × log(n))*** algorithm is presented here, with proof of its vali
 values into *k* classes such that the sum of the squared deviations from the class means is minimal, known as Fisher's Natural Breaks Classification. This algorithm is an improvement of [Jenks' Natural Breaks Classification Method](http://en.wikipedia.org/wiki/Jenks_natural_breaks_optimization),
 which is a (re)implementation of the algorithm described by Fisher within the context of [choropleth maps](http://en.wikipedia.org/wiki/Choropleth_map), which has time complexity ***O(k × n <sup>2</sup>)***.
 
-Finding breaks for 15 classes for a data array of 7 million unique values now takes 20 seconds on a desktop PC.
+With this algorithm, finding breaks for 15 classes for a data array of 7 million unique values takes 20 seconds on a desktop PC.
 
 # definitions
 
