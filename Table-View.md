@@ -47,7 +47,50 @@ With a right mouse click on the label a pop-up menu for the column is activated,
 - **Value info for row _x_ of _layer_**: activate the value info for the cell with the focus.
 - **Remove _layer_**: remove the column from the table.
 - **Ramp Values**: ramp the values of a distribution, mainly relevant in classifications. This option is only available for not derived, numeric data items with more than one entry.
+- Aggregate by ...: in a grouped table, choose how the values of this column are aggregated per group; see [group by and aggregation](#group-by-and-aggregation).
+- Also group by null values, or Stop group by null values: whether the rows with a null key form a group of their own; see [group by and aggregation](#group-by-and-aggregation).
 
+## group by and aggregation
+
+A table can be grouped by one or more of its columns. It then shows one row per distinct key, and every other column is aggregated per group. This is the table view counterpart of [[Select ... From ... Group By ...|Select-...-From-...-Group-By-...]] in a configuration, meant for a quick look at the data: the grouped and aggregated columns are calculated items of the view, not part of the configuration.
+
+To group, set a focus rectangle over the key columns, as described in [working with tables](#working-with-tables): from a cell of the first key column to a cell of the last one. Then press the group-by tool ![](images/GUI/tools/groupby.png). The tool is available when the table has more than one row; pressing it again returns to the ungrouped table. The title of the view then reads _#domain = n, grouped to m rows by expression_, with n the number of rows of the domain, m the number of groups, and the expression that defines the key.
+
+The key columns get a green background, a darker shade for each further key column. With one key column the groups are its distinct values. With more than one they are the distinct combinations, formed by joining the values as text: `String(a) + '_' + String(b)`. For the grouped table the view creates a unit _GroupBy_ with the expression [[unique]](*key*) and, as its subitem, the relation _per_Row_ from the domain of the table to it, [[rlookup]](*key*, values). The aggregations use this relation.
+
+By default a row whose key is [[null]] belongs to no group. The option Also group by null values in the pop-up menu of the table uses `unique_with_null` and [[rlookup_with_null]] instead, so that those rows form a group of their own; Stop group by null values switches back.
+
+The other columns show one aggregated value per group. Their header names the method, as in _sum(population)_, and their cells cannot be edited. Each column starts with a default method that fits its values:
+
+|values of the column|default method|
+|----|----|
+| polygons, arcs and points | bounds |
+| bool | all |
+| uint2 and uint4 | modus |
+| other numbers | sum |
+| the _id_ column | count |
+| text | nr_undefined_values |
+
+The submenu Aggregate by ... in the pop-up menu of a column lists the methods that apply to it, under the name of the operator they use. Each method writes a calculation rule with the column as first argument and _per_Row_ as relation:
+
+|method|what it gives per group|offered for|
+|----|----|----|
+| [[sum]] | the sum, as float64: sum(float64(*a*), per_Row) | numbers |
+| [[min]], [[max]] | the lowest or highest value; for polygons and arcs the lowest corner of their bounds, min([[lower_bound]](*a*), per_Row), or the highest corner | all values except bool, uint2 and uint4 |
+| [[first]], [[last]] | the value of the first or last row of the group | all values |
+| [[asItemList]] | the values as one comma-separated text | values that are not polygons or arcs |
+| [[dms_union_polygon]] | the dissolve of the polygons of the group | polygons |
+| [[mean]] | the mean; for polygons and arcs the mean of their [[centroid]]s | numbers, points, polygons and arcs |
+| [[sd]] | the standard deviation | numbers |
+| [[count]] | the number of non-null values | integers and points |
+| nr_undefined_values | the number of null values: sum(not(IsDefined(*a*)), per_Row) | values that are not polygons or arcs |
+| [[modus]], [[modus_count]], [[unique_count]] | the most frequent value, how often it occurs, the number of distinct values | integers |
+| [[entropy]], [[average_entropy]] | the entropy of the values | integers |
+| bounds | the lowest and the highest value as text, '[min...max]'; for polygons and arcs the corners of their bounds | all values except bool, uint2 and uint4 |
+| [[any]], [[all]] | whether one or all of the values are true | bool |
+| [[frequency_table]], [[frequency_table_with_null]] | the distinct values with their number of occurrences, as text; the second also counts the nulls | values that are not polygons or arcs; the second only for a value type that has null |
+
+Integers here include integer points such as ipoint. A count is written as count_uint8 ... count_uint64, and likewise for the other counting methods, whichever is wide enough for the number of rows of the table.
 
 ## tools
 
