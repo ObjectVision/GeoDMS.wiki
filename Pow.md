@@ -17,6 +17,10 @@ The power operator can not (yet) be used associatively, [[expressions|expression
 
 Data items with float32 or float64 [[value type]]
 
+## polygons
+
+On two polygon attributes, `^` gives their symmetric difference element by element: [[bp_xor]] for spoint and ipoint coordinates, [[geos_xor]] for fpoint and dpoint coordinates. See [[polygon operators]].
+
 ## conditions
 
 1.  [[Domain|domain unit]] of the [[arguments|argument]] must match or be [[void]] ([literals](https://en.wikipedia.org/wiki/Literal_(mathematical_logic)) or [[parameters|parameter]] can be calculated with data items of any domain).
@@ -39,3 +43,7 @@ Data items with float32 or float64 [[value type]]
 | -5  | -2  | **0.04** |
 
 *ADomain, nr of rows = 5*
+
+## since version
+
+`^` on fpoint and dpoint polygons since 20.29.0

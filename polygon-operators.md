@@ -43,7 +43,7 @@ The operators [[outer_multi_polygon]] and [[outer_single_polygon]], without a pr
 | bp_ | spoint and ipoint; the buffers every integer point type | valid polygons, with coordinates below 2^25 | integer data, and the `_filtered`, `_inflated` and `_deflated` variants |
 | cgal_ | every point type | valid polygons | exact arithmetic, where precision matters more than speed |
 
-The infix operators `*` (intersection), `+` (union) and `-` (difference) apply the `bp_` operator to spoint and ipoint polygons and the `geos_` operator to fpoint and dpoint polygons, see [[Mul (polygon intersection)]], [[Add (union)]] and [[Sub (difference)]]. The infix operator `^` gives the symmetric difference of spoint and ipoint polygons only. For any other combination, and for the reading of the `dms_` family, call the operator by its name.
+The infix operators `*` (intersection), `+` (union), `-` (difference) and `^` (symmetric difference) apply the `bp_` operator to spoint and ipoint polygons and the `geos_` operator to fpoint and dpoint polygons, see [[Mul (polygon intersection)]], [[Add (union)]] and [[Sub (difference)]]. The functions [[bitand]], [[bitor]] and bitxor do the same as `*`, `+` and `^`. For wpoint and upoint polygons, and for the reading of the `dms_` family, call the operator by its name.
 
 ## element by element
 

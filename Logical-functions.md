@@ -10,5 +10,5 @@ Logical [[functions|operators and functions]] are used to provide basic comparis
 
 - [[bitand]] - *bitwise and operator*
 - [[bitor]] - *bitwise or operator*
-- bitxor - *bitwise xor of two integer data items*
+- bitxor - *bitwise xor of two integer data items; on two polygon data items the symmetric difference, as [[bp_xor]] or [[geos_xor]]*
 - [[complement]] - *bitwise not operator*

@@ -9,7 +9,7 @@ Element-by-element set operations on two polygon data items:
 - [[geos_intersect]] - *element-wise intersection of two polygon arrays; also applied by the `*` operator to fpoint and dpoint polygons*
 - [[geos_union]] - *element-wise union of two polygon arrays; also applied by the `+` operator to fpoint and dpoint polygons*
 - [[geos_difference]] - *element-wise difference of two polygon arrays (A minus B); also applied by the `-` operator to fpoint and dpoint polygons*
-- [[geos_xor]] - *element-wise symmetric difference of two polygon arrays*
+- [[geos_xor]] - *element-wise symmetric difference of two polygon arrays; also applied by the `^` operator to fpoint and dpoint polygons*
 
 Cleaning, dissolving and splitting:
 
@@ -50,7 +50,7 @@ For new model configurations the *geos_* operators are advised over their *bg_* 
 
 ## since version
 
-Most *geos_* operators since 14.0; [[geos_buffer_multi_polygon]] since 18 and [[geos_buffer]] since 20.2.0.
+Most *geos_* operators since 14.0; [[geos_buffer_multi_polygon]] since 18, [[geos_buffer]] since 20.2.0, and the `^` operator on fpoint and dpoint polygons since 20.29.0.
 
 ## see also
 

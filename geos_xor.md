@@ -12,7 +12,7 @@ The operator is applied element-by-element. Both domains need to match, or one o
 
 The *geos_* prefix of the function name indicates that the implementation of the operator uses GEOS.
 
-The `^` operator does not apply this operator: on fpoint and dpoint polygon data items it is refused, so call geos_xor by its name. On spoint and ipoint polygons `^` applies [[bp_xor]].
+The `^` operator and the function bitxor apply this operator to fpoint and dpoint polygon data items; on spoint and ipoint polygons they apply [[bp_xor]].
 
 ## applies to
 
@@ -28,7 +28,7 @@ The value types of both arguments must be compatible (same point type).
 
 ## since version
 
-14.0
+14.0; the `^` operator on fpoint and dpoint polygons since 20.29.0
 
 ## example
 

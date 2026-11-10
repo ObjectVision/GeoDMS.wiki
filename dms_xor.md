@@ -53,5 +53,5 @@ See [[Cleaning invalid polygons]] for a worked example, including the use of a z
 * [[dms polygon operators]], the family: the even-odd rule, the grid, and what the result looks like
 * [[Cleaning invalid polygons]], the worked example
 * [[dms_intersect]], [[dms_union]] and [[dms_difference]], the other three operations of the family
-* [[geos_xor]], [[bp_xor]], [[bg_xor]] and [[cgal_xor]], the same operation in the geometry libraries, for valid input; the `^` operator applies bp_xor to spoint and ipoint polygons
+* [[geos_xor]], [[bp_xor]], [[bg_xor]] and [[cgal_xor]], the same operation in the geometry libraries, for valid input; the `^` operator applies bp_xor to spoint and ipoint polygons and geos_xor to fpoint and dpoint polygons
 * [[polygon operators]], the operator families side by side
