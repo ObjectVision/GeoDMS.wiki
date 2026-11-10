@@ -14,7 +14,7 @@ There are two options to convert [[vector data]] between different coordinate sy
 unit<upoint> rdc_base   : SpatialReference = "EPSG:28992";
 unit<dpoint> wgs84_base : SpatialReference = "EPSG:4326";
 
-parameter<rdc_base>    rdc_point   := point(390390, 111612, rdc_base);
+parameter<rdc_base>    rdc_point   := point_yx(390390, 111612, rdc_base);
 parameter<wgs84_base> wgs84_point := convert(rdc_point, wgs84_base);
 ```
 
@@ -33,14 +33,14 @@ conversions within a coordinate system, for instance to integer coordinates or f
 1) configure the new [[values unit]] with an [[expression]] relating to the original values unit.
 2) relate the coordinates with the [[value]] function
 
-See the following example (default order of Y, X in point functions, see [[XY order]]):
+See the following example (point_yx takes the Y coordinate first, see [[XY order]]):
 ```
 unit<float32> m               := BaseUnit('m', float32), label = "meter";
 unit<fpoint>  point_rd_base   : SpatialReference = "EPSG:28992";
-unit<fpoint>  point_rd        := range(point_rd_base, point(300000[m],0[m]), point(625000[m],280000[m]));
+unit<fpoint>  point_rd        := range(point_rd_base, point_yx(300000[m],0[m]), point_yx(625000[m],280000[m]));
 unit<ipoint>  point_rd_ipoint := ipoint(point_rd);
 unit<ipoint>  point_rd_hectom := //values unit for rijksdriehoek coordinates in hectometers
-  gridset(point_rd, point(100f, 100f, point_rd), point(0f, 0f, point_rd), ipoint);
+  gridset(point_rd, point_yx(100f, 100f, point_rd), point_yx(0f, 0f, point_rd), ipoint);
 
 attribute<point_rd>        geometry        (DomainUnit, polygon);
 attribute<point_rd_ipoint> geometry_ipoint (DomainUnit, polygon) := geometry[point_rd_ipoint];

@@ -12,9 +12,9 @@ container allocation
   unit<fpoint> TestCoords: range = "[xy(0; 300000), xy(280000; 625000))";
 
   unit<spoint> DomainGrid := range(
-        gridset(TestCoords, point(  -500f, 500f, TestCoords), point(625000f, 10000f, TestCoords), spoint)
-      , point(0s, 0s)
-      , point(6s, 6s)
+        gridset(TestCoords, point_yx(  -500f, 500f, TestCoords), point_yx(625000f, 10000f, TestCoords), spoint)
+      , point_yx(0s, 0s)
+      , point_yx(6s, 6s)
     )
     ,   DialogType = "Map";
   

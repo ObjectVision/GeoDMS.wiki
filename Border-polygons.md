@@ -41,7 +41,7 @@ container polygon_border
 		unit<fpoint>  point_rd_base : //baseunit('m', fpoint)
 			DialogData = "wmts_layer" 
 		,	SpatialReference = "EPSG:28992";
-		unit<fpoint> point_rd := range(point_rd_base, point(0[m],300000[m]), point(280000[m],625000[m]));
+		unit<fpoint> point_rd := range(point_rd_base, point_xy(0[m],300000[m]), point_xy(280000[m],625000[m]));
 	}
 
 	unit<uint32> cbs_gemeente_2022_with_water:

@@ -66,7 +66,7 @@ unit<uint32> Province := cat_range(1, 13)
 2. spoint domain unit
 
 ```
-unit<spoint> GridDomain := cat_range(spoint, point(10s, 14s), point(15s, 19s))
+unit<spoint> GridDomain := cat_range(spoint, point_yx(10s, 14s), point_yx(15s, 19s))
 { 
    attribute<.> id := id(.);
 }

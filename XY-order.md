@@ -55,14 +55,14 @@ Whole numbers are written in plain notation whenever the value permits it, and a
 
 ## examples
 
-The following three examples configure the same geographic [[Grid Domain]]. Examples I and II call the obsolete point function, for the default order Y, X and for the order overruled to X, Y, and are therefore an error; they show what to look for when converting a configuration. Example III is the form to use, with point_xy.
+The following two examples configure the same geographic [[Grid Domain]], example I with point_yx and example II with point_xy. The two examples pass the same coordinates, each call in the order that the name of its function states.
 
-I (point, default order Y, X):
+I (point_yx, order Y, X):
 
 ```
 unit<fpoint> rdc_meter: range = "[{300000, 0}, {625000, 280000})";
 
-parameter<rdc_meter> TopLeftCoord := point(float32(625000), float32(10000), rdc_meter);
+parameter<rdc_meter> TopLeftCoord := point_yx(float32(625000), float32(10000), rdc_meter);
 
 parameter<int16> nrofrows := int16(3250);
 parameter<int16> nrofcols := int16(2700);
@@ -71,44 +71,20 @@ unit<spoint> rdc_100m
 :=  range(
       gridset(
          rdc_meter
-        ,point(float32(-100), float32(100), rdc_meter)
+        ,point_yx(float32(-100), float32(100), rdc_meter)
         ,TopLeftCoord
         ,spoint
       )
-      ,point(int16(0), int16(0))
-      ,point(nrofrows, nrofcols)
+      ,point_yx(int16(0), int16(0))
+      ,point_yx(nrofrows, nrofcols)
    )
 ,  Descr = "rdCoords/100m van NW naar SE (3250 rows, 2700 cols)";
 ```
 
-II (point, order overruled to X, Y):
+II (point_xy, order X, Y):
 
 ```
-unit<point> rdc_meter: range = "[{0, 300000}, {280000, 625000})";
-
-parameter<rdc_meter> TopLeftCoord := point(float32(10000), float32(625000), rdc_meter);
-
-parameter<int16> nrofrows := int16(3250);
-parameter<int16> nrofcols := int16(2700);
-
-unit<spoint> rdc_100m
- :=  range(
-       gridset(
-          rdc_meter
-         ,point(float32(100), float32(-100), rdc_meter)
-         ,TopLeftCoord
-         ,spoint
-       )
-       ,point(int16(0), int16(0))
-       ,point(nrofcols, nrofrows)
-   )
-,  Descr = "rdCoords/100m van NW naar SE (3250 rows, 2700 cols)";
-```
-
-III (point_xy, the form to use):
-
-```
-unit<fpoint> rdc_meter := range(fpoint, point_xy(0, 300000), point_xy(280000, 625000));
+unit<fpoint> rdc_meter := range(fpoint, point_xy(0f, 300000f), point_xy(280000f, 625000f));
 
 parameter<rdc_meter> TopLeftCoord := point_xy(float32(10000), float32(625000), rdc_meter);
 

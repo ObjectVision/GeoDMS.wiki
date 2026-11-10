@@ -133,7 +133,7 @@ unit<uint32> impl := posList
       attribute<float64>      x    := coordinates/point[org_rel];
       attribute<float64>      y    := coordinates/point[org_rel + 1];
       attribute<rdc_mm>       p_mm := 
-         point(Round(y * 1000.0), Round(x * 1000.0), rdc_mm);
+         point_yx(Round(y * 1000.0), Round(x * 1000.0), rdc_mm);
       attribute<posListunit>  s    := 
          coordinates/sequence_rel[org_rel];
       attribute<uint32>       fo   := 

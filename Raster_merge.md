@@ -56,10 +56,10 @@ attribute<uint16> indexmap (DomainM) :=
 
 container SubGrids
 {
-   unit<spoint> DomainA := range(DomainM, point(0s,0s), point(2s,2s));
-   unit<spoint> DomainB := range(DomainM, point(2s,0s), point(5s,2s));
-   unit<spoint> DomainC := range(DomainM, point(3s,2s), point(5s,5s));
-   unit<spoint> DomainD := range(DomainM, point(0s,2s), point(3s,5s));
+   unit<spoint> DomainA := range(DomainM, point_yx(0s,0s), point_yx(2s,2s));
+   unit<spoint> DomainB := range(DomainM, point_yx(2s,0s), point_yx(5s,2s));
+   unit<spoint> DomainC := range(DomainM, point_yx(3s,2s), point_yx(5s,5s));
+   unit<spoint> DomainD := range(DomainM, point_yx(0s,2s), point_yx(3s,5s));
 }
 
 unit<uint8> codes;

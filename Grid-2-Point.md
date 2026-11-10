@@ -12,13 +12,13 @@ The [[value]] function (see example) converts the [[index numbers]] of a [[grid 
 ```
 // coordinate system 
 unit<fpoint> rdc_base : SpatialReference = "EPSG:28992";
-unit<fpoint> rdc      := range(rdc_base, point(300000f,0f), point(625000f,280000f));
+unit<fpoint> rdc      := range(rdc_base, point_yx(300000f,0f), point_yx(625000f,280000f));
 
 // configuration of grid domain, related to the rdc
 unit<spoint> griddomain := range(
-      gridset(rdc, point(-100f, 100f, rdc), point(625000f, 10000f, rdc) ,'spoint')
-     ,point(   0s,    0s)
-     ,point(3250s, 2700s)
+      gridset(rdc, point_yx(-100f, 100f, rdc), point_yx(625000f, 10000f, rdc) ,'spoint')
+     ,point_yx(   0s,    0s)
+     ,point_yx(3250s, 2700s)
   );
 
 attribute<rdc> point_7015_and_later_rel (griddomain) := id(griddomain)[rdc];

@@ -24,7 +24,7 @@ The dist2 function is mainly used in the configuration of a [[kernel]], used for
 ```
 unit<spoint> pot3Range: range = "[xy(-1; -1), xy(2; 2))"
 {
-   attribute<uint32> distMatr := dist2(point(0s, 0s, pot3Range), uint32);
+   attribute<uint32> distMatr := dist2(point_xy(0s, 0s, pot3Range), uint32);
 };
 ```
 **pot3Range/distMatr**

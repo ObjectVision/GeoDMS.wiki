@@ -41,7 +41,7 @@ In two cases it is needed to configure the projection information and cardinalit
 The following examples present the configuration of the geographic grid domain for the example.
 
 <details><summary>
-example (default order of Y, X in point functions, see [[XY order]]):
+example with point_yx, Y before X (see [[XY order]]):
 </summary>
 
 ```
@@ -52,7 +52,7 @@ container grid
    unit<fpoint>  rdc_meter_base
       : DialogData = "ngr_layer" 
       , SpatialReference = "EPSG:28992"; // before version 8.70, use the property Format instead of SpatialReference
-   unit<fpoint> rdc_meter := range(rdc_meter_base, point(300000[m], 0[m]), point(625000[m],280000[m]));
+   unit<fpoint> rdc_meter := range(rdc_meter_base, point_yx(300000[m], 0[m]), point_yx(625000[m],280000[m]));
 
    // configure the cardinality for the grid domain
    parameter<int16> nrofrows := int16(3250);
@@ -63,19 +63,19 @@ container grid
    := range(
          gridset(
             rdc_meter
-           ,point(float32(-100), float32(100), rdc_meter)
-           ,point(float32(625000), float32(10000), rdc_meter)
+           ,point_yx(float32(-100), float32(100), rdc_meter)
+           ,point_yx(float32(625000), float32(10000), rdc_meter)
            ,spoint
          )
-         ,point(int16(0), int16(0))
-         ,point(nrofrows, nrofcols)
+         ,point_yx(int16(0), int16(0))
+         ,point_yx(nrofrows, nrofcols)
       );
 }
 ```
 </details>
 
 <details><summary>
-example (X, Y order in point functions, see [[XY order]]):
+example with point_xy, X before Y (see [[XY order]]):
 </summary>
 
 ```
@@ -86,7 +86,7 @@ container grid
    unit<fpoint>  rdc_meter_base
       : DialogData = "ngr_layer" 
       , SpatialReference = "EPSG:28992"; // before version 8.70, use the property Format instead of SpatialReference
-   unit<fpoint> rdc_meter := range(rdc_meter_base, point(0[m], 300000[m]), point(280000[m],625000[m]));
+   unit<fpoint> rdc_meter := range(rdc_meter_base, point_xy(0[m], 300000[m]), point_xy(280000[m],625000[m]));
 
    // configure the cardinality for the grid domain
    parameter<int16> nrofrows := int16(3250);
@@ -97,12 +97,12 @@ container grid
    := range(
          gridset(
             rdc_meter
-           ,point(float32(100), float32(-100), rdc_meter)
-           ,point(float32(10000), float32(625000), rdc_meter)
+           ,point_xy(float32(100), float32(-100), rdc_meter)
+           ,point_xy(float32(10000), float32(625000), rdc_meter)
            ,spoint
          )
-         ,point(int16(0), int16(0))
-         ,point(nrofcols, nrofrows)
+         ,point_xy(int16(0), int16(0))
+         ,point_xy(nrofcols, nrofrows)
       );
 }
 ```
@@ -120,7 +120,7 @@ container grid
 2. a [[gridset]] function, defining the relation from the geographic coordinates to the local grid coordinates. This function has four arguments:
     1. the unit of the coordinate system, in this example rdc_meter. 
     2. the gridsize, in this case 100 meter in both X and Y directions.
-       The gridsize in both directions is configured with a point function in the values type of the rdc_meter coordinates.
+       The gridsize in both directions is configured with point_yx or point_xy in the values type of the rdc_meter coordinates.
         1. In X direction, the coordinate values are increasing so a positive value of 100 is configured in this direction.
         2. In Y direction, the coordinate values are decreasing so a negative value of -100 is configured in this direction.
     3. the LeftTop (origin) coordinate in the values type of the rdc_meter.

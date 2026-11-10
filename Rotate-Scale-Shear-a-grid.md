@@ -31,9 +31,9 @@ container parameters
 
 unit<fpoint> domain; 
 unit<spoint> rotated_grid_domain := 
-   range(domain, point(0s, 0s), point(parameters/aantalkolommen[int16], parameters/aantalrijen[int16]));
+   range(domain, point_yx(0s, 0s), point_yx(parameters/aantalkolommen[int16], parameters/aantalrijen[int16]));
 
-unit<spoint> conversion_matrix := range(spoint, point(0s,0s), point(2s,2s))
+unit<spoint> conversion_matrix := range(spoint, point_yx(0s,0s), point_yx(2s,2s))
 ,  Using = "parameters"
 {
     attribute<float32> A_stretch  := union_data(., Y_stretch_factor, 0f, 0f, X_stretch_factor);
@@ -45,7 +45,7 @@ unit<spoint> conversion_matrix := range(spoint, point(0s,0s), point(2s,2s))
     attribute<float32> Result     := AxBxC;
 }
 
-unit<upoint> grid_coords := range(upoint, point(0,0), point(2, #rotated_grid_domain))
+unit<upoint> grid_coords := range(upoint, point_yx(0,0), point_yx(2, #rotated_grid_domain))
 {
    attribute<float32> rotated_grid := 
       union_data(., pointcol(id(rotated_grid_domain))[float32], pointrow(id(rotated_grid_domain))[float32]);
@@ -58,7 +58,7 @@ unit<uint32> grid_domain := range(uint32, 0, #rotated_grid_domain)
 ,  DialogType = "map"
 { 
    attribute<Geography/rdc_meter> rotated_grid_rd  := 
-     point( first(grid_coords/rd, pointcol(id(grid_coords))[.]) + Y_org
+     point_yx( first(grid_coords/rd, pointcol(id(grid_coords))[.]) + Y_org
 	   , last(grid_coords/rd, pointcol(id(grid_coords))[.]) + X_org
      , geography/rdc_meter);
 }

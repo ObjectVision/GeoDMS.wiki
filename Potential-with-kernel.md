@@ -29,9 +29,9 @@ container contest
    container Kernel
    {
       unit<uint32> Dist2Range;
-      unit<spoint> pot50km := range(spoint, point(-50s, -50s), point(51s, 51s))
+      unit<spoint> pot50km := range(spoint, point_xy(-50s, -50s), point_xy(51s, 51s))
       {
-         attribute<Dist2Range> distMatr  := dist2(point(0s, 0s, .), Dist2Range);
+         attribute<Dist2Range> distMatr  := dist2(point_xy(0s, 0s, .), Dist2Range);
          attribute<Potentiaal> AbsWeight := distMatr <= 2500 ? 1f : 0f;
       }
    }
@@ -44,7 +44,7 @@ container contest
       ,   DialogData      = "WorldBaseUnit"
       ,   StorageReadOnly = "True"
       {
-          unit<wpoint>     World1kmGrid := TiledUnit(point(1024w, 1024w,.));
+          unit<wpoint>     World1kmGrid := TiledUnit(point_xy(1024w, 1024w,.));
           attribute<uint8> ReadData  (World1kmGrid);
           attribute<bool>  IsWetLand (World1kmGrid) := ReadData == 1b;
       }
