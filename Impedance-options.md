@@ -27,7 +27,7 @@ The optional **startPoint(Node_rel,impedance,OrgZone_rel,OrgZone_loc):max_imp** 
 
 - the **OrgZone_loc** is only allowed and required in combination with the **euclid(maxSqrDist)** option and indicates the presence of an additional argument: OrgZone → SPoint, indicating the location of each OrgZone for which the Euclidean distance to DstZones is calculated in order to filter out od-pairs that have a squared Euclidian distance of more than maxSqrDist.
 
-- the optional `max_imp` indicates the production of a [[subitem]] OrgZone → Imp, an Imp attribute of OrgZone named `MaxImp`, that contains the maximum impedance for each OrgZone over all connected DstZones. This is especially useful in combination with the `limit(OrgZone_max_mass,DstZone_mass)` option, with which one can produce the distance to the n-th unit of a quantity per DstZone. When all Nodes are considered as separate OrgZones, one can specify `startPoints:max_imp`.
+- the optional `max_imp` indicates the production of a [[subitem]] OrgZone → Imp, an Imp attribute of OrgZone named `OrgZone_MaxImp`, that contains the maximum impedance for each OrgZone over all connected DstZones. This is especially useful in combination with the `limit(OrgZone_max_mass,DstZone_mass)` option, with which one can produce the distance to the n-th unit of a quantity per DstZone. When all Nodes are considered as separate OrgZones, one can specify `startPoint(Node_rel):max_imp`.
 
 - when no additional arguments are indicated, this section should be omitted; **startPoint()** is a non-allowed syntax.
 

@@ -13,7 +13,7 @@ Read the [discrete_alloc reference](https://github.com/ObjectVision/GeoDMS/wiki/
 
 Use [Academy Module 7](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-7,-Allocating-land-use) and the [allocation project](https://github.com/ObjectVision/GeoDMS_Academy/tree/main/allocation) for an end-to-end example. Load `allocation/cfg/allocatie.dms`; inspect `allocation/cfg/allocatie/results.dms`, specifically `Results/Discrete`. The same project also contains a continuous model: do not substitute that for the requested discrete allocation. Its data directory contains historical land-use rasters and COROP boundaries, not a current scenario forecast.
 
-The [small discrete-allocation example](https://github.com/ObjectVision/GeoDMS/wiki/Discrete-Allocation-Example) illustrates the argument relationships. Older examples can contain old relation names or comments. Check them against the installed release before execution. In particular, the Academy comment that its threshold is unused is not a general rule: the current operator uses it to determine eligible alternatives.
+The [small discrete-allocation example](https://github.com/ObjectVision/GeoDMS/wiki/Discrete-Allocation-Example) illustrates the argument relationships. Older examples can contain old relation names or comments. Check them against the installed release before execution.
 
 ## Establish the scenario
 

@@ -107,7 +107,9 @@ unit<uint32> input_export := src/woningen
 }
 ```
 
-Attributes of all value types, except for value types of the point group, are written. The value types are stored in the file, so a reading process gets correctly typed columns without an accompanying `.csvt`.
+Attributes of all value types are written. The value types are stored in the file, so a reading process gets correctly typed columns without an accompanying `.csvt`.
+
+One attribute with a value type of the point group, a point, arc or polygon geometry, becomes the geometry column of the file, which GDAL writes as GeoParquet: the geometries as WKB, the coordinate system in the metadata of the file, and an extra column *geometry_bbox* with the bounding box of each row. A unit with a second such attribute is not written; gdalwrite.vect then fails with *multiple geometry fields are unsupported in GeoDMS*.
 
 ## use for data exchange with Python
 
