@@ -41,8 +41,8 @@ container SpatialOverlap
        // only with the geometries in reverse order 
        unit<uint32> reverse_poly := range(uint32, 0, #src_poly)
       {
-         attribute<point_rd> geometry   (poly)  := src_poly/geometry[#reverse_poly - (id(reverse_poly) + 1)];
-         attribute<src_poly> src_poly_rel       := #. - (id(.) + 1);
+         attribute<point_rd> geometry   (poly)  := src_poly/geometry[src_poly_rel];
+         attribute<src_poly> src_poly_rel       := value(#. - (id(.) + 1), src_poly);
       }
 
       // for both the source polygon domain and the reverse domain the poly2grid function is applied,
@@ -85,3 +85,4 @@ container SpatialOverlap
       }
    }
 }
+```

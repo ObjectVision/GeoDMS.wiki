@@ -20,7 +20,7 @@ container allocation
   
   container source
   {
-     unit<int32> EurM2:   range    = "[int32, 0, 20)";
+     unit<int32> EurM2:   range    = "[0, 20)";
      unit<uint8> lu_type: nrofrows = 3
      {
         attribute<string>  Name:           ['Living', 'Working', 'Nature'];
@@ -132,11 +132,11 @@ container allocation
  
          container SuitabilityMaps
          {
-            attribute<EurM2> Living  (ADomain) := source/Suitability/Living[ADomain/nr_orgEntity];
-            attribute<EurM2> Working (ADomain) := source/Suitability/Working[ADomain/nr_orgEntity];
-            attribute<EurM2> Nature  (ADomain) := source/Suitability/Nature[ADomain/nr_orgEntity];
+            attribute<EurM2> Living  (ADomain) := source/Suitability/Living[ADomain/org_rel];
+            attribute<EurM2> Working (ADomain) := source/Suitability/Working[ADomain/org_rel];
+            attribute<EurM2> Nature  (ADomain) := source/Suitability/Nature[ADomain/org_rel];
          }
-         attribute<AtomicRegions> AtomicRegionMap (ADomain) := AtomicRegions/UnionData[ADomain/nr_orgEntity];
+         attribute<AtomicRegions> AtomicRegionMap (ADomain) := AtomicRegions/UnionData[ADomain/org_rel];
       }
       parameter<EurM2> treshold := 0[EurM2];
       container FeasibleSolution;

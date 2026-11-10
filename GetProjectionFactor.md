@@ -41,7 +41,7 @@ unit<spoint> rdc_100 :=
 parameter<dpoint> projFactor := GetProjectionFactor(rdc_100);
 ```
 
-*result: projFactor = [(-100.0, 100.0)]*.
+*result: projFactor = xy(100; -100)*.
 
 ## see also
 

@@ -39,7 +39,7 @@ unit<spoint> rdc_100 :=
 parameter<dpoint> projOffset := GetProjectionOffset(rdc_100);
 ```
 
-*result: projOffset = [(625000.0, 10000.0)]*.
+*result: projOffset = xy(10000; 625000)*.
 
 ## see also
 

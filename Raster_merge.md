@@ -48,10 +48,10 @@ O(n) where n = total number of cells in target grid. For each cell, determines s
 ```
 attribute<uint16> indexmap (DomainM) :=
   switch(
-     case(pointrow(id(DomainM)) <  2s && pointcol(id(DomainM)) <  2s, 0)
-    ,case(pointrow(id(DomainM)) >= 2s && pointcol(id(DomainM)) <  2s, 1)
-    ,case(pointrow(id(DomainM)) >= 2s && pointcol(id(DomainM)) >= 2s, 2)
-    ,3
+     case(pointrow(id(DomainM)) <  2s && pointcol(id(DomainM)) <  2s, 0w)
+    ,case(pointrow(id(DomainM)) >= 2s && pointcol(id(DomainM)) <  2s, 1w)
+    ,case(pointrow(id(DomainM)) >= 3s && pointcol(id(DomainM)) >= 2s, 2w)
+    ,3w
   );
 
 container SubGrids

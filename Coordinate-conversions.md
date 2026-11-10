@@ -35,10 +35,11 @@ conversions within a coordinate system, for instance to integer coordinates or f
 
 See the following example (point_yx takes the Y coordinate first, see [[XY order]]):
 ```
-unit<float32> m               := BaseUnit('m', float32), label = "meter";
+unit<float32> m               := BaseUnit('m', float32), Label = "meter";
 unit<fpoint>  point_rd_base   : SpatialReference = "EPSG:28992";
 unit<fpoint>  point_rd        := range(point_rd_base, point_yx(300000[m],0[m]), point_yx(625000[m],280000[m]));
-unit<ipoint>  point_rd_ipoint := ipoint(point_rd);
+unit<ipoint>  point_rd_ipoint := //values unit for rijksdriehoek coordinates in whole meters
+  gridset(point_rd, point_yx(1f, 1f, point_rd), point_yx(0f, 0f, point_rd), ipoint);
 unit<ipoint>  point_rd_hectom := //values unit for rijksdriehoek coordinates in hectometers
   gridset(point_rd, point_yx(100f, 100f, point_rd), point_yx(0f, 0f, point_rd), ipoint);
 
@@ -47,7 +48,7 @@ attribute<point_rd_ipoint> geometry_ipoint (DomainUnit, polygon) := geometry[poi
 attribute<point_rd_hectom> geometry_hectom (DomainUnit, polygon) := geometry[point_rd_hectom];
 ```
 
-The point_rd_ipoint and point_rd_hectom values units are configured based on the base unit of this coordinate system: point_rd (in meters).
+The point_rd_ipoint and point_rd_hectom values units are configured based on the base unit of this coordinate system: point_rd (in meters). Both are made with [[gridset]] from point_rd with offset 0: a cell size of 1 meter gives coordinates in whole meters, and a cell size of 100 meters gives coordinates in hectometers.
 
 The geometry_ipoint [[attribute]] results in an integer variant of the geometry coordinates. The geometry_hectom attribute results in coordinates in hectometer.
 

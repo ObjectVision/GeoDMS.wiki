@@ -31,8 +31,8 @@ The settings for the export need to be configured in the ExportSettings containe
 container ExportSettings
 { 
    parameter<string>  FileNameBase := "'resultfolder/resultfile'";
-   parameter<float64> width  := 24; 
-   parameter<float64> height := 18;
+   parameter<float64> width  := 24.0; 
+   parameter<float64> height := 18.0;
 
    parameter<dpoint>  PaperSize := point_yx(height / 100.0, width / 100.0)
    ,  url = "about: papersize is defined as height * width";
@@ -42,11 +42,11 @@ container ExportSettings
    parameter<float64> dwsc : [null];
    parameter<dpoint>  DotWorldSize := point_yx(dwsc, dwsc);
    
-   parameter<float64> dpi := 600;
+   parameter<float64> dpi := 600.0;
    parameter<dpoint>  DotSize := point_yx(0.0254 / dpi,0.0254 / dpi);
    
    parameter<float64> ViewFactor := 1.0;
-   parameter<ipoint>  MaxNrSubDotsPerTile: [(4096, 4096)];
+   parameter<ipoint>  MaxNrSubDotsPerTile: [xy(4096, 4096)];
 
    parameter<uint32>  NrSubDotsPerDot := 1;
 }

@@ -60,7 +60,7 @@ The following two examples configure the same geographic [[Grid Domain]], exampl
 I (point_yx, order Y, X):
 
 ```
-unit<fpoint> rdc_meter: range = "[{300000, 0}, {625000, 280000})";
+unit<fpoint> rdc_meter := range(fpoint, point_yx(300000f, 0f), point_yx(625000f, 280000f));
 
 parameter<rdc_meter> TopLeftCoord := point_yx(float32(625000), float32(10000), rdc_meter);
 
