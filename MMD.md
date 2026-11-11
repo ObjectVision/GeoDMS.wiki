@@ -334,6 +334,14 @@ A stored array holds exactly the bytes of its values, the tiles one after anothe
 
 For attributes of variable-length values (strings, sequences) the check covers the index array; the accompanying `.seq` file has no length that follows from the domain. Its size is the subject of the next section.
 
+## the names of the files in a store
+
+The data file of an item is named after its path relative to the holder, with the extension `.mmddata`, and each unit or container below the holder is a folder: the attribute `nummeraanduiding/postcode` of the example above is the file `nummeraanduiding\postcode.mmddata`, and the values of a string or geometry attribute are in a second file with `.seq` added, `nummeraanduiding\postcode.mmddata.seq`. The holder itself, when it is an attribute or parameter, has the file `@main.mmddata`.
+
+No item name contains a dot, so an item can change between attribute and container from one write to the next: the file `dom\a.mmddata` of the attribute `dom/a` and the folder `dom\a` of a container `dom/a` can be in the store side by side. The file or folder of the earlier form stays, as everything does that a write does not write itself, and is not read.
+
+A store written by a version before 20.29.0 has data files without extension; see [files written by older versions](#files-written-by-older-versions).
+
 ## the size of a string or geometry attribute on disk
 
 An attribute of variable-length values, a string, an arc or a polygon, is stored in two files: the index, with the begin and end of each element, and `<attribute>.seq`, with the values themselves. The `.seq` file holds what its elements use and nothing more. When the writing left room unused, which is the usual case, the file is written afresh at the end of the write, with the tiles in their order, so two writes of the same values give the same file, byte for byte.
@@ -450,6 +458,22 @@ and leaves an incomplete index and `.seq` file behind, so a store that such a bu
 
 A store written in parts, over several runs, before 20.25.0 has a dictionary that describes only what the last run calculated. A reader fails on the units of the earlier runs with `FileTileArray Error: stored array ... requires exactly 0 bytes (4294967294 elements in 0 tile(s))`, or on a store-local rule with `has no data for ...`. A store written before 20.25.0 can also lack the file of an attribute whose values were not produced as an array, while its dictionary declares it as data; and it can lack both the rule and the file of a store-local rule whose expression another item of the same run had already computed, such as an attribute `waarde := id(.)` of a unit with the same range as `src`, written after an attribute that uses `id(src)`. A reader fails on both kinds of attribute, on the second with `has no data for ...`. Such a store must be written again.
 
+A store written before 20.29.0 names a data file after its item, without extension: the attribute `dom/w` is the file `dom\w`, and its values, for a string, `dom\w.seq`. Such a store is still read. A reader looks for `dom\w.mmddata` first and takes `dom\w` when that is not there, with this warning, once per store and session:
+
+```
+Deprecated: MMD storage C:/.../store.mmd was written by GeoDMS 20.28 or earlier, which named a data file after its item without an extension; dom/w is read from C:/.../store.mmd/dom/w instead of C:/.../store.mmd/dom/w.mmddata. Write the storage again to convert it: a write gives each data file the extension .mmddata and removes the file without it. GeoDms 21 will not read data files without the extension. This warning is given once per storage per session.
+```
+
+GeoDMS 21 will not read data files without extension. Writing the store again converts it attribute by attribute: each attribute that is written gets its file with the extension, and its file without, with its `.seq`, is removed. An attribute that a partial write does not write keeps its old file and is read from there.
+
+One change cannot be written into such a store. When the attribute `dom/a` has become a container, its old file `dom\a` is in the way of the folder `dom\a` that the items of the container need, and the write fails:
+
+```
+MMD Error: the file C:/.../store.mmd/dom/a is in the way of the folder that C:/.../store.mmd/dom/a/b.mmddata needs. It holds the data of an attribute that GeoDMS 20.28 or earlier wrote, and that attribute is a container now; remove that file, or the whole store, and write the storage again.
+```
+
+The dictionary has been replaced by then, so until the store is written again a reader fails on the attributes of the container with the message for a missing file.
+
 ### reading a store with an older version
 
 A version before 20.14.0 cannot read a dictionary that contains a two-dimensional unit. A version before 20.16.0 does not check the length of a stored array, and reads a file with more elements than its domain without a message. GeoDMS 20.16.0 up to 20.23.1 expect the padding described above, and refuse a store that 20.24.0 or later wrote for a domain whose tiles do not fill whole pages, with the length error; write such a store with the oldest version that has to read it. A version before 20.19.3 fails to read the values of an attribute of a domain with zero elements, on the file mapping, while the count of the domain, which comes from the dictionary, reads normally:
@@ -459,6 +483,14 @@ FileMapHandle('<store>.mmd/sub/s') ErrorCode 1006: The volume for a file has bee
 ```
 
 Such a store is correct, and reads back with a later version without being written again.
+
+A version before 20.29.0 looks for the data file of an attribute without extension, and so cannot read a store, or an attribute of a store, that 20.29.0 or later wrote. It fails on each such attribute with a message that takes the store for an unfinished write:
+
+```
+MMD storage C:/.../store.mmd has no data for dom/w: the file C:/.../store.mmd/dom/w is missing. The write of this attribute did not finish, or never started; write the storage again.
+```
+
+To give a store to such a version, write it with that version.
 
 A version before 20.20.0 does not understand a dictionary that carries a calculation rule, and stops at a grouping container whose attributes have the domain `(.)`, reporting `Cannot find Domain unit .`. The extra files that 20.20.0 and later write for items that resolve to the same content do not hinder an older version: it only finds more files than it would have written itself. A version before 20.23.1 reads the properties that say how an item is shown as it reads any configuration. A version before 20.24.0 reads the `.seq` files of a later version, since the layout of the files is the same, and neither reads nor writes `0Lock`. A Linux build of 20.23.1 or earlier misreads a store written on Windows as soon as a tile starts at a place in its file that is not a multiple of 4,096 bytes: a fixed-size attribute, such as a `dpoint` of a [[TiledUnit]], fails with the mmap error above, and a string or geometry attribute of a domain of more than one tile reads back wrong values without any error, and some of these reads end the program. A version before 20.25.0 reads the attributes of a store whose holder is a tiled unit, but not a reference to the holder itself: `id(lees)` and `const(x, lees)` fail with `Check Failed Error: trd`, and `range(lees, ...)` and `poly2allgrids` over its polygons stop GeoDMS. A tiled unit below a container holder is read correctly.
 
