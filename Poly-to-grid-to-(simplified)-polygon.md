@@ -82,7 +82,9 @@ Note the fourth parameter: the template takes the coordinate system of the resul
 builds a simplified CBS buurt map: it rasterises the CBS Buurt polygons onto the 25 m rijksdriehoek
 grid from `library/basedata_nl/grids.dms`, runs `grid2poly` over that with a 50 m simplification
 factor, and results in `resulting_polygons`. The CBS Gebiedsindelingen geopackage is downloaded on
-first use, so the example needs an internet connection once.
+first use, with `curl`, into the folder `RegionalUnits/cbs` of the [[SourceDataDir]], so the example
+needs an internet connection once. Current versions of Windows 10 and 11 and the common Linux
+distributions include `curl`.
 
 It carries its own checks, so it can be run headless:
 
