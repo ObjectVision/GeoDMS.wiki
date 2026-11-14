@@ -76,6 +76,7 @@ attribute<float64> out_b (Road) := out/b;
 - [[Function-definition]]
 - [[Closure]]
 - [[Generic-function]]
+- [[Fold]]
 - [[Container]]
 - [[MetaScript functions]] (the older `for_each` approach)
 

@@ -177,27 +177,21 @@ attribute<float64> congestion (Road) := cr/result;
 
 ## repeating a step
 
-A function body holds a fixed set of items, which the definition check sees. It therefore cannot contain a meta function such as [[for_each]], nor an [[indirect expression]]: GeoDMS refuses them with *'for_each_nedv': meta function call is not supported inside function bodies* and *leading-'=' string indirection is not supported inside function bodies*. So a function cannot apply a step a number of times that one of its parameters gives.
+A function body holds a fixed set of items, which the definition check sees. It therefore cannot contain a meta function such as [[for_each]], nor an [[indirect expression]]: GeoDMS refuses them with *'for_each_nedv': meta function call is not supported inside function bodies* and *leading-'=' string indirection is not supported inside function bodies*.
 
-To repeat a step that is a function, unroll the chain where it is used: [[for_each_ne|for_each]] creates one instantiation of the step per iteration, each started from the result of the one before, and an indirect expression reaches the last one.
+To repeat a step, write [[fold]]. fold(*D*, *step*, *x0*) applies the function *step* once for each element of the unit *D*, each time to the state that the application before it returned, starting from *x0*, and yields the state that the last application returns. *D* may be a parameter, so the number of repetitions can be an argument of the function:
 
 ```
-function Halve(unit<uint32> D; attribute<float64> v (D)) -> attribute<float64> (D) := r
-{
-    attribute<float64> r (D) := v * 0.5;
-}
+function Halve(unit<uint32> dom; parameter<uint32> i; attribute<float64> x (dom)) -> attribute<float64> (dom) := x * 0.5;
+function HalveN(unit<uint32> dom; unit<uint32> iterations; attribute<float64> x (dom)) -> attribute<float64> (dom) := fold(iterations, Halve(dom, _, _), x);
 
-unit<uint32> iter := range(uint32, 0, nrIterations)
-{
-    attribute<string> name     := 'I' + string(id(.));
-    attribute<string> PrevName := MakeDefined('Iters/' + name[sub_or_null(id(.), 1)] + '/r', 'v');
-}
-container Iters    := for_each_ne(iter/name, 'instantiate Halve(R, ' + iter/PrevName + ')');
-container LastIter := = 'Iters/' + last(iter/name);
-attribute<float64> result (R) := LastIter/r;
+unit<uint32> iter := range(uint32, 0, nrIterations);
+attribute<float64> result (R) := HalveN(R, iter, R/v);
 ```
 
-The [[convex hull example script|convex-hull-example-script]] repeats its step this way. The operators [[loop]] and [[iterate]] repeat a [[Template]].
+To repeat a step until a condition fails, write [[fold_c]]: fold_c(*step*, *condition*, *maxN*, *x0*) applies *step* for as long as *condition* is true for the state, at most *maxN* times. A body may also hold `container trace := instantiate fold(...)`, whose items, one per step, appear in a copy of the function made with `instantiate F(args)`.
+
+The definition check types the step twice, first for the state *x0* and then for the state that the step returns, so it finds a step whose result does not fit its own input without knowing how many elements *D* has. The [[convex hull example script|convex-hull-example-script]] repeats its step this way. The operators [[loop]] and [[iterate]] repeat a [[Template]].
 
 ## function versus template
 
@@ -209,7 +203,7 @@ A [[Template]] and a function both package reusable model logic, but differ in w
 | checking | body checked per instantiation, at every call site | type-checked once, at the definition |
 | composability | cannot be used as a sub-expression | `F(args)` is an expression of the result type, nestable |
 | scope | definition scope first, with the instantiation site as fallback | lexical definition scope; the call site is never visible |
-| [[for_each]] and [[indirect expression]]s in the body | allowed: the body is worked out per instantiation | refused: the body is fixed at the definition |
+| [[for_each]] and [[indirect expression]]s in the body | allowed: the body is worked out per instantiation | refused: the body is fixed at the definition; [[fold]] and [[fold_c]] repeat a step |
 | result | some subitem, by convention; untyped | a typed, named result (default `result`) |
 
 ## see also
@@ -222,6 +216,8 @@ A [[Template]] and a function both package reusable model logic, but differ in w
 - [[Closure]]
 - [[Variadic-parameters]]
 - [[Map]]
+- [[Fold]]
+- [[Fold_c]]
 - [[Operators and functions]]
 
 ## since version

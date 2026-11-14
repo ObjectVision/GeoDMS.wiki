@@ -33,6 +33,8 @@
     * [[Closure]]
     * [[Variadic parameters|Variadic-parameters]]
     * [[map|Map]]
+    * [[fold|Fold]]
+    * [[fold_c|Fold_c]]
   * [[Visualisation Style]]
   * [[Property]]
 - [[Value Type|Value type]]

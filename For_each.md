@@ -70,6 +70,8 @@ The [[attribute]] used for naming the new items should contain values that are a
 
 The evaluation of a for_each is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes time consuming. Expanding tree items in the treeview becomes slow. Therefore we advise to use the contents of large primary data files (or complex calculations) as little as possible in the arguments of a for_each function.
 
+A for_each cannot be part of the body of a [[function|Function-definition]]. To apply a function step a number of times, there or anywhere else, use [[fold]], or [[fold_c]] to repeat it until a condition fails.
+
 ## examples
 
 
