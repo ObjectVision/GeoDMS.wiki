@@ -6,10 +6,13 @@ The setup contains one ABI-tagged `geodms` extension per supported CPython minor
 
 The code examples below show how to use the functions that the geodms module exposes: loading a configuration and querying it, [building a configuration in memory](#building-a-configuration-in-memory), [setting parameter values](#setting-parameter-values) and [reading results back](#querying-results-primary-data-access).
 
-In order to import the geodms module in python make sure the installation folder is added to your path so that the module can be found:
+To import the geodms module from a GeoDMS setup, add the installation folder to `sys.path`, so that Python finds the module, and put it at the front of `PATH`, so that the engine finds GDAL, which it loads only at its first use:
 ```python
+import os
 import sys
-sys.path.append('C:/"Program Files"/ObjectVision/GeoDms14.15.2')
+geodms_dir = r'C:\Program Files\ObjectVision\GeoDms20.26.0.m'  # the folder of the installed version
+sys.path.append(geodms_dir)
+os.environ['PATH'] = geodms_dir + os.pathsep + os.environ['PATH']
 from geodms import *
 ```
 
