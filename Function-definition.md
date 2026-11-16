@@ -218,7 +218,12 @@ attribute<float64> congestion (Road) := cr/result;
 
 ## repeating a step
 
-A function body holds a fixed set of items, which the definition check sees. It therefore cannot contain a meta function such as [[for_each]], nor an [[indirect expression]]: GeoDMS refuses them with *'for_each_nedv': meta function call is not supported inside function bodies* and *leading-'=' string indirection is not supported inside function bodies*.
+A function body holds a fixed set of items, which the definition check sees. When the function is applied as a value, in an expression `F(args)`, its body therefore cannot contain a meta function such as [[for_each]], [[loop]] or [[iterate]], which makes items from its arguments, nor an [[indirect expression]]: GeoDMS refuses them with *'for_each_nedv': meta function call is not supported inside function bodies when the function is applied in an expression* and *leading-'=' string indirection is not supported inside function bodies*. The message of a meta function call goes on with what can be done instead:
+
+- When an argument of the call depends on a parameter of the function, the message names the argument and the parameter, as *Argument 3 of for_each_nedv depends on the parameter 'dom'*. Such a call can then only be made in a copy of the function made with `instantiate F(args)`, the third point below. In a function defined inside another function, an argument can also depend on a parameter or a body item of the enclosing function, which the message names with that function.
+- When no argument depends on a parameter, the call makes the same items each time the function is applied. Move it into the container that holds the function, which the message names, and refer to the items it makes from the body.
+- A copy of the function made with `container c := instantiate F(args)` accepts the call, as an instance of a [[Template]] does, and the items that the call makes are in that copy.
+- For [[loop]] and [[iterate]], the message points at [[fold]] and [[fold_c]], which repeat a step inside a function body, as below.
 
 To repeat a step, write [[fold]]. fold(*D*, *step*, *x0*) applies the function *step* once for each element of the unit *D*, each time to the state that the application before it returned, starting from *x0*, and yields the state that the last application returns. *D* may be a parameter, so the number of repetitions can be an argument of the function:
 
@@ -244,7 +249,7 @@ A [[Template]] and a function both package reusable model logic, but differ in w
 | checking | body checked per instantiation, at every call site | type-checked once, at the definition |
 | composability | cannot be used as a sub-expression | `F(args)` is an expression of the result type, nestable |
 | scope | definition scope first, with the instantiation site as fallback | lexical definition scope; the call site is never visible |
-| [[for_each]] and [[indirect expression]]s in the body | allowed: the body is worked out per instantiation | refused: the body is fixed at the definition; [[fold]] and [[fold_c]] repeat a step |
+| [[for_each]] and [[indirect expression]]s in the body | allowed: the body is worked out per instantiation | refused when the function is applied as a value, as the body is fixed at the definition; a copy made with `instantiate F(args)` accepts a meta function, and [[fold]] and [[fold_c]] repeat a step |
 | result | some subitem, by convention; untyped | a typed, named result (default `result`) |
 
 ## see also
