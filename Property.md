@@ -79,10 +79,10 @@ Be aware that not all properties apply to all item types.
 -   **[[StorageReadOnly]]**: The StorageReadOnly property is used to indicate if a storage is only configured to read from (not to write to).
 -   **[[StorageType]]**: This property indicates the StorageManager used to read and write the data, e.g. ASCII grid, BMP, DBF, ODBC. The StorageType property must only be configured if it cannot be derived from the file extension.
 -   **StoreData**: This property configured to the value True explicitly stores the calculated results of a data item on disk, see [[Strategic decoupling]].
--   **[[SyncMode]]**: This property indicates which sources are read from a storage with multiple tables/attributes. The SyncMode property can be configured in three different modes:
-    -   All: all tables and queries are read from the database, independent of what is configured in the GeoDMS configuration.
-    -   Attr: only tables configured are read from the database, but from these tables all attributes
-    -   None: only tables and attributes configured are read from the database
+-   **[[SyncMode]]**: This property indicates how much GeoDMS adds from the structure of a storage with several tables to the configured items while it builds the tree. It has three values:
+    -   AllTables, the default: every table of the storage becomes a domain unit and every column of it an attribute, also when they are not configured.
+    -   AttrOnly: only the configured tables are taken, each with all its columns as attributes.
+    -   None: nothing is added; only the configured tables and attributes exist.
 -   *TableType*: Read only property derived from the ODBC storage manager indicating if the source is a table or query
     -   TCalculationShemaCalculator: property used by the GeoDMS to store lay out information on the saved lay out of a calculation scheme.
     -   TSubitemShemaCalculator: property used by the GeoDMS to store lay out information on the saved lay out of a subitem scheme.
@@ -136,7 +136,7 @@ unit<uint32> Natura2000
 ,	DialogType      = "Map"
 ,	Source          = "Nationaal georegister download shp-formaat op 20201013"
 ,	url             = "http://geodata.nationaalgeoregister.nl/natura2000/atom/natura2000.xml PS_Natura2000_as_is"
-,	SyncMode        = "Attr"
+,	SyncMode        = "AttrOnly"
 ,	SqlString       = "SELECT * FROM Natura2000_20200524_RD_reproject WHERE KADASTER <> 'niet van toepassing'" 	
 {
 	attribute<rdc_meter> Geometry (poly);

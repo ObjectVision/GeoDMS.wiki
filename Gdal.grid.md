@@ -11,7 +11,7 @@ A grid domain unit that is the storage holder gets a _GridData_ [[attribute]] wh
 attribute<uint8> landuse (grid): StorageName = "%SourceDataDir%/landuse.tif", StorageType = "gdal.grid";
 ```
 
-Such an attribute is the grid data. It gets no sub-items, as with the tiff StorageManager (see [[GeoTiff]]), and its [[domain unit]] is mapped onto the raster of the file by their georeferences, as for a _ReadData_ attribute.
+Such an attribute is the grid data. It gets no sub-items, as with the tiff StorageManager (see [[GeoTiff]]), and its [[domain unit]] is mapped onto the raster of the file by their georeferences, as for a _ReadData_ attribute (see [[projection]]).
 
 A georeference with rotation terms, in the file or in its world file, is read with its rotation, applied in the right orientation. Writing such a grid is refused, see [[projection]].
 

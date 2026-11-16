@@ -42,7 +42,7 @@ unit<uint32> Read_Utrecht_gpkg_org
 container Import := for_each_nxs(rest_red/naam_underscore, uint32, rest_red/SqlString)
 ,	StorageName     = "%RSLDataDir%/Energie/RES/Analysekaarten/3_elektriciteit_aanbod_potentieel/wind/merge_wnd_hard_wt56_nat_ana_v3.gdb"
 ,	StorageReadOnly = "True"
-,	SyncMode        = "Attr"
+,	SyncMode        = "AttrOnly"
 ,	StorageType     = "gdal.vect"
 ,	SqlString       = "=rest_red/SqlString"
 {
