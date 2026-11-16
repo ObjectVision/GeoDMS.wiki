@@ -40,6 +40,8 @@ unit<uint32> Twice : nrofrows = 2;
 unit<uint32> left := fold(Twice, DropMax, Vals); // the rows of Vals without its two largest values: left/v is [3, 1, 4]
 ```
 
+A body item that fold defines, in the body of a function, has those subitems as well, also when the function is applied as a value, and a function defined inside that function reads them as `st/v`, where `st` is the body item; see the section scope of [[Function-definition]] for an example.
+
 ### the number of applications
 
 At meta-information time, when GeoDMS determines the item that fold defines and before any data is calculated, fold calculates *domain*, and with it the parameters that its number of elements depends on, and expands into one application of *step* per element; the data of the applications is calculated after that, as for any other expression. fold makes no item per application: the item that fold defines holds the final state. To view the intermediate states, write `instantiate fold(...)` (see below). *domain* may be a parameter of the function in which fold is used, so the number of applications can be an argument:

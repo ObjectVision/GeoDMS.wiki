@@ -101,6 +101,35 @@ attribute<uint32> original_row (Sorted) := Sorted/org_rel;
 This remains a value-returning function application: only the result item and its subitems are
 materialized. Other intermediate body items are still retained only by `instantiate`.
 
+The same holds inside a body. A body item that is the result of another function has the
+subitems that the function declares for its result, a body item defined by [[fold]] those that
+its step declares, and the body refers to them by path:
+
+```
+function DropMax(parameter<uint32> e; unit<uint32> s { attribute<float64> v; }) -> unit<uint32> := kept
+{
+    unit<uint32> kept := select_with_org_rel(s/v < max(s/v))
+    {
+        attribute<float64> v := s/v[kept/org_rel];
+    }
+}
+function SumAfterDrop(unit<uint32> s { attribute<float64> v; }) -> parameter<float64> := sum(h/v)
+{
+    unit<uint32> h := DropMax(0u, s);
+}
+```
+
+Here `h/v` is the attribute `v` that DropMax declares beneath its result `kept`. The subitems
+that the operator of that result makes itself, such as the `org_rel` of
+[[select_with_org_rel]], are there as well. A path to a subitem that is in neither is an error
+that names the body item, the function and the subitems that are declared; with `h/w` in
+SumAfterDrop it reads *'h/w': Cannot find 'w' from '/SumAfterDrop/h', a body item of function
+'/SumAfterDrop'; the function or fold whose result it is declares 'v'*.
+
+A body item defined as `instantiate G(args)` makes items, which exist only in a copy of the
+function made with `instantiate F(args)`. In a function that is applied as a value it is
+refused.
+
 ## structured unit parameters
 
 A `unit` parameter may carry a member block declaring the attributes the argument table must supply. This is a declared interface only: the body reaches the members *through* the parameter, as `Rd/flow`.
@@ -132,6 +161,18 @@ parameter<float64> outside := 42.0;
 function F(unit<uint32> Rd; attribute<float64> x (Rd))
 -> attribute<float64> (Rd) := x * outside;
 ```
+
+A function defined in the body of another function also sees the parameters and the body items of that enclosing function, with their subitems. When the enclosing function is applied as a value, these are its arguments and the body items that it calculates. In the example below, DropMax from above is the step of a [[fold]] over `Twice`, a unit of two elements, and the inner function reads the state `st` that the fold yields, and its subitem `st/v`. A path such as `s/v` to a parameter of the enclosing function works the same way.
+
+```
+function OuterFold(unit<uint32> s { attribute<float64> v; }) -> parameter<float64> := Inner(1.0)
+{
+    unit<uint32> st := fold(Twice, DropMax, s);
+    function Inner(parameter<float64> k) -> parameter<float64> := sum(st/v) + k;
+}
+```
+
+With the values 5, 3, 8, 1 and 4 for `s/v`, the fold drops the two largest values, and `OuterFold` gives 3 + 1 + 4 + 1 = 9.
 
 What a function never sees is the **call site**. The only channel from the caller is the argument list, and argument expressions are resolved in the *caller's* scope. This call-site isolation is the crucial difference from a [[Template]], whose instantiated body also keeps names at the instantiation point reachable as a fallback.
 
