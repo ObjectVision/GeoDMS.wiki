@@ -1,6 +1,7 @@
 [[GeoDMS|Home]]
 
 - [[Why GeoDMS?|Why GeoDMS]]
+- [[Project wikis]]
 - [[Software|Software]]
   * [Releases](https://github.com/ObjectVision/GeoDMS/releases)
      * [[Older versions]]
