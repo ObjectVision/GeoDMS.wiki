@@ -126,9 +126,36 @@ that names the body item, the function and the subitems that are declared; with 
 SumAfterDrop it reads *'h/w': Cannot find 'w' from '/SumAfterDrop/h', a body item of function
 '/SumAfterDrop'; the function or fold whose result it is declares 'v'*.
 
-A body item defined as `instantiate G(args)` makes items, which exist only in a copy of the
-function made with `instantiate F(args)`. In a function that is applied as a value it is
-refused.
+A body item defined as `instantiate G(args)` is a copy of the function G with those arguments.
+In a copy of F made with `instantiate F(args)` it is a container with the items of G. In a
+function that is applied as a value, the body refers to the items of the copy by their path, as
+it would to the items of that container:
+
+```
+function G(unit<uint32> s { attribute<float64> v; }) -> parameter<float64> := total
+{
+    parameter<float64> total := sum(s/v);
+    unit<uint32> kept := select_with_org_rel(s/v < max(s/v))
+    {
+        attribute<float64> v := s/v[kept/org_rel];
+    }
+}
+function F(unit<uint32> s { attribute<float64> v; }) -> parameter<float64> := c/total + sum(c/kept/v)
+{
+    container c := instantiate G(s);
+}
+```
+
+A path can lead to a body item of G, as `c/total`, to a subitem of one, as `c/kept/v`, to a
+parameter of G, as `c/s/v`, which is the argument that the copy was made with, and through a copy
+that G itself makes, as `c/inner/total`. A function defined inside F refers to them in the same
+way. Applying F makes no items: of the items of G, only the ones that the body refers to are
+calculated, with the arguments of the copy, so an item of G that nothing refers to costs nothing,
+also when calculating it would fail. The copy itself has no value: `c + 1.0`, or `c` as the
+result of F, is an error that names an item of G to refer to instead, and a path to an item that
+G does not have is an error that lists the items it does have. A function that G defines serves
+the items of G: an item of G may apply it, and F may refer to that item, but F cannot apply the
+function through the copy, as `c/Plus(1.0)`.
 
 ## structured unit parameters
 
