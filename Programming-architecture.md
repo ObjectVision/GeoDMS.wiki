@@ -1,5 +1,7 @@
 *[[Expression]] fast calculations: Programming Architecture*
 
+The GeoDMS is written in C++, and the following choices in its programming architecture keep calculations fast.
+
 ## programming architecture
 
 -   All data is managed in arrays and data operations are vectorized.

@@ -78,8 +78,13 @@ url and it is in the search index, but to put it in the left column someone has 
   The converter inserts the missing blank line, so both work.
 - Inline math between single dollars is rendered by MathJax.
 - The first real paragraph of a page becomes its meta description, the snippet in search
-  results. A page that opens with a table or an image falls back to the site description, so
-  opening with a sentence is worth it.
+  results; a breadcrumb line above it, such as `*[[Relational functions]] union_data*`, and
+  lists are skipped. A page without a paragraph, with only tables, images, lists or code,
+  falls back to the site description, so opening with a sentence is worth it. A page with a
+  `## syntax` section and no paragraph above its first heading gets the first sentence of
+  `## definition` instead, or of `## description` when there is no definition. The entry of
+  such a page in www.geodms.nl/llms.txt is its syntax followed by that sentence, or by the
+  first sentence of the paragraph above the first heading when the page has one.
 
 ## Git
 

@@ -1,5 +1,7 @@
 *[[Expression]] fast calculations: Algorithmic techniques*
 
+The GeoDMS uses the following algorithmic techniques to keep calculations fast, also on large data sets.
+
 ## algorithmic techniques
 
 -   [Sampling](http://en.wikipedia.org/wiki/Sampling_(statistics)) and Scaling: used to speed-up [[Discrete Allocation|Discrete-Allocation]]

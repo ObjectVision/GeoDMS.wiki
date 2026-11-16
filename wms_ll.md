@@ -1,5 +1,7 @@
 _[[Background layer]]_
 
+This script configures a background layer in WGS84 latitude and longitude (EPSG:4326) from the WMTS service at tiles.geoservice.dlr.de, with its eoc:basemap layer.
+
 ## script
 
 ```

@@ -1,5 +1,7 @@
 _[[Background layer]]_
 
+This script configures a background layer in Lambert Equal Area (EPSG:3035) from the WMTS service at tiles.geoservice.dlr.de, with its eoc:basemap layer.
+
 ## script
 
 ```

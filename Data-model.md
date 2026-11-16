@@ -1,5 +1,7 @@
 *[[Expression]] fast calculations: Data model*
 
+The data model of the GeoDMS, the way it holds data in memory and on disk, is designed for fast calculations on large data sets.
+
 ## datamodel
 
 -   [Memory](http://en.wikipedia.org/wiki/Random-access_memory) [Array](http://en.wikipedia.org/wiki/Array) based processing (as with [R](http://en.wikipedia.org/wiki/R_(programming_language)) and [IDL](http://en.wikipedia.org/wiki/IDL_(programming_language))). Computers are fast in calculating with arrays in internal memory. The GeoDMS uses this strength by calculating in this manner.

@@ -1,4 +1,4 @@
-[[Allocation-functions]]
+*[[Allocation functions]] discrete_alloc*
 
 ## syntax
 

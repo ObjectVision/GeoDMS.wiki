@@ -1,5 +1,7 @@
 *[[Configuration examples]] Dijkstra examples*
 
+The examples below calculate impedances over a road network with the dijkstra functions. They show a cut-off at a maximum impedance, a full origin-destination matrix, a limit on the destination mass reached and the distance from each node to the nearest destination.
+
 > **Note**: The examples below use `dijkstra_m64` and `dijkstra_s` which are **deprecated** in GeoDMS 19.x and **obsolete** in GeoDMS 20.x.
 >
 > **Use instead**:

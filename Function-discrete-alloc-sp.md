@@ -1,3 +1,5 @@
+*[[Allocation functions]] discrete_alloc_sp*
+
 Another simple version of the [[allocation functions]].
 This function specifies a single partitioning for defining minimum and maximum claims.
 
