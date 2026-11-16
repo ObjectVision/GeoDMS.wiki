@@ -49,6 +49,27 @@ Whether to take another step depends on data, so GeoDMS calculates the condition
 
 The definition check of a function does not depend on that data. It checks the types of the step twice, first for *initial state* and then for the state that the step returns, and those of the condition on both, so a step whose result does not fit its own input, or a condition that does not return a `parameter<bool>`, is reported when the function is defined. This holds for a function and for a partial application of one, as in Below(20u, _) above.
 
+### a step or condition with variants
+
+The step and the condition may be functions that hold [[variants|Generic-function]], as with [[fold]]. fold_c chooses the variant of the condition on *initial state*, before it tests it the first time, and the variant of the step on the step number 0 and *initial state*, before the first step; every later test and step uses the same variant:
+
+```
+function AddV
+{
+    variant u32(parameter<uint32> k; parameter<uint32> acc) -> parameter<uint32> := acc + k + 1u;
+    variant f64(parameter<uint32> k; parameter<float64> acc) -> parameter<float64> := acc + float64(k) + 1.0;
+}
+function BelowV
+{
+    variant u32(parameter<uint32> acc) -> parameter<bool> := acc < 6u;
+    variant f64(parameter<float64> acc) -> parameter<bool> := acc < 6.0;
+}
+
+parameter<float64> total := fold_c(AddV, BelowV, 10u, 0.0); // both use the variant f64; the states are 0, 1, 3 and 6, so total is 6
+```
+
+When a later state would choose another variant, or none, fold_c reports an error that names the chosen variant and the value type of that state; it does not switch variants on the way. The definition check of a function in which fold_c is used does not check a step or condition that holds variants; the chosen variant is checked when it is chosen.
+
 ### instantiate fold_c
 
 `container trace := instantiate fold_c(...)` makes an item for each step that is taken, as `instantiate fold(...)` does ([[fold]]): `step0`, `step1`, ..., each holding the state after that step, and `result`, the state that fold_c yields. How many items there are depends on the data, so the items appear once the states have been calculated. In a function body it works as `instantiate fold(...)` does there: a copy of the function made with `instantiate F(args)` gets the items, and the result of a function that is applied as a value can refer to `trace/result` and to the steps.
@@ -59,8 +80,8 @@ container trace := instantiate fold_c(DropMax, Longer(2u, _), 10u, Vals5); // st
 
 ## applies to
 
--   *step*: a [[function|Function-definition]] of two parameters, or a partial application with two `_` holes; not a function that holds [[variants|Generic-function]].
--   *condition*: a function of one parameter that returns a `parameter<bool>`, or a partial application with one `_` hole.
+-   *step*: a [[function|Function-definition]] of two parameters, a function whose [[variants|Generic-function]] each take two parameters, or a partial application with two `_` holes of a function without variants.
+-   *condition*: a function of one parameter that returns a `parameter<bool>`, a function whose variants each take one parameter and return a `parameter<bool>`, or a partial application with one `_` hole of a function without variants.
 -   *maxN*: a [[parameter]] with an integer value type, such as `parameter<uint32>`.
 -   *initial state*: a [[parameter]], an [[attribute]] or a [[unit]], not a function.
 

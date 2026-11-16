@@ -51,7 +51,7 @@ function Halve(unit<uint32> dom; parameter<uint32> i; attribute<float64> x (dom)
 function HalveN(unit<uint32> dom; unit<uint32> iterations; attribute<float64> x (dom)) -> attribute<float64> (dom) := fold(iterations, Halve(dom, _, _), x);
 ```
 
-The definition check of a function does not know how many elements *domain* will have. It checks the types of the step twice, first for *initial state* and then for the state that the step returns, so a step whose result does not fit its own input is reported when the function is defined. This holds for a function and for a partial application of one, as in HalveN above; a step that holds [[variants|Generic-function]] is refused at meta-information time.
+The definition check of a function does not know how many elements *domain* will have. It checks the types of the step twice, first for *initial state* and then for the state that the step returns, so a step whose result does not fit its own input is reported when the function is defined. This holds for a function and for a partial application of one, as in HalveN above. A step that holds [[variants|Generic-function]] is not checked there, because which variant applies depends on the types at the application (see below).
 
 ### partial application
 
@@ -63,7 +63,26 @@ function AddScaled(parameter<uint32> factor; parameter<uint32> e; parameter<uint
 parameter<uint32> total2 := fold(D, AddScaled(2u, _, _), 0u); // 2 * (0 + 1 + 2 + 3 + 4) = 20
 ```
 
-A step with another number of open parameters is refused.
+A step with another number of open parameters is refused. A partial application of a function that holds variants is refused as well, with *no variant matches the argument types*.
+
+### a step with variants
+
+The step may be a function that holds [[variants|Generic-function]]. fold chooses the variant once, for the first application, on the value types of an element of *domain* and of *initial state*, and every application uses that variant:
+
+```
+function AddV
+{
+    variant u32(parameter<uint32> k; parameter<uint32> acc) -> parameter<uint32> := acc + k + 1u;
+    variant f64(parameter<uint32> k; parameter<float64> acc) -> parameter<float64> := acc + float64(k) + 1.0;
+}
+
+unit<uint32> D3 : nrofrows = 3;
+
+parameter<uint32>  total_u32 := fold(D3, AddV, 0u);  // the variant u32; the states are 0, 1, 3 and 6, so total_u32 is 6
+parameter<float64> total_f64 := fold(D3, AddV, 0.0); // the variant f64, with the same states: total_f64 is 6.0
+```
+
+fold does not switch variants on the way. When the state that a step returns would choose another variant, or none, fold reports an error that names the chosen variant and the value type of that state. When no variant matches the first application, or two match and neither is more specific, fold reports that with the value type of *initial state*. The chosen variant gets the definition check of a function when it is chosen.
 
 ### instantiate fold
 
@@ -96,7 +115,7 @@ How many steps there are is known only at the meta-information time of the item 
 ## applies to
 
 -   *domain*: a [[unit]] with one dimension and an integer value type, such as `unit<uint32>`. A number is not accepted: write a unit with that number of elements, for instance `range(uint32, 0, n)`.
--   *step*: a [[function|Function-definition]] of two parameters, or a partial application with two `_` holes; not a function that holds [[variants|Generic-function]].
+-   *step*: a [[function|Function-definition]] of two parameters, a function whose [[variants|Generic-function]] each take two parameters, or a partial application with two `_` holes of a function without variants.
 -   *initial state*: a [[parameter]], an [[attribute]] or a [[unit]], not a function.
 
 ## example
