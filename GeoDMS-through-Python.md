@@ -50,56 +50,13 @@ Relevant pages:
 
 ## 3. Use the GeoDMS Python bindings (in-process)
 
-The GeoDMS ships a `geodms` Python module (`PyDms.pyd`) that embeds the GeoDMS engine **inside** the Python process. Python can then load a configuration, navigate the item tree, change expressions, update items and read values back without starting a separate process. See [[Python Bindings|Python-bindings]] for installation and version notes.
-
-> The bindings are a work in progress. Since **GeoDMS 20.5.0** the exposed set has grown
-> beyond orchestrating and inspecting a configuration: a configuration can also be **built
-> in memory** (containers, units, attributes, parameters — no model script), **parameter
-> and attribute values can be set**, and **results can be read back** through the Primary
-> Data Access functions. See [[Python Bindings|Python-bindings]] for the full, version-annotated
-> API reference and worked examples.
-
-### exposed module, classes and functions
-
-The exposed API (from `python/dll/src/Bindings.cpp`), in brief:
-
-**module `geodms`** — `version()`, and the `ValueComposition` and `ValueTypeId` enums _(20.5.0+)_.
-
-**class `Engine`** — `Engine()`, `load_config(file)` → `Config`, and _(20.5.0+)_
-`create_config_root(name)` → `Config`, `default_unit(value_type)`, `void_unit()`.
-
-**class `Config`** — `root()` → `MutableTreeItem`, `const_root()` → `ConstTreeItem` _(20.5.0+)_.
-
-**class `ConstTreeItem` / `MutableTreeItem`** — `is_null()`, `find(path)`, `name()`, `expr()`,
-`update()`, `isDataItem()`/`asDataItem()`, `isUnitItem()`/`asUnitItem()`; and _(20.5.0+)_
-`full_name()`, `descr()`, `sub_items()`, `parent()`, `fail_reason()`, and _(20.23.1+)_
-`update_metainfo()` — determine an item's meta info without calculating it, which is how a
-script lists the red items of a whole configuration — plus `in_template()` / `is_template()`.
-`MutableTreeItem` adds `set_expr(str)`, `asConst()` and the configuration-building methods
-`add_container`, `create_unit`, `add_data_item`, `add_attribute`, `add_param`,
-`set_storage_manager`, `disable_storage` _(all 20.5.0+)_.
-
-**class `UnitItem` / `MutableUnitItem`** _(20.5.0+)_ — `value_type_id()` (a `ValueTypeId` enum),
-`count()`, `get_range()`, and `set_count(n)` / `set_range(b, e)` on the mutable variant.
-
-**class `DataItem` / `MutableDataItem`** — read values with `LockAndGetStringValue(i)` and _(20.5.0+)_
-`get_value_as_float/int/str(i)`, `get_values_as_float_list()`, `size()`, `domain_unit()`,
-`values_unit()`; write values with `set_value_as_float/int`, `set_values_from_float_list`,
-and the parameter helpers `set_param_float/int/str`, `get_param_float`.
+The `geodms` Python module embeds the GeoDMS engine inside the Python process. Python can then load a configuration, navigate the item tree, change expressions, update items and read values back without starting a separate process. It can also build a configuration in memory, without a model script, and set parameter and attribute values. The module is installed with `pip install geodms`, and the GeoDMS setups contain it as well; [[Python Bindings|Python-bindings]] describes both ways and the full API, with examples.
 
 ### example usage
 
-Adapted from `python/tst/UnitTests.py`:
+Adapted from `python/tst/UnitTests.py`, after `pip install geodms`:
 
 ```python
-import os
-import sys
-
-# make the geodms module and its dependencies (e.g. gdal.dll) findable
-geodms_path = os.path.abspath('../../bin/Release/x64')
-sys.path.append(geodms_path)
-os.environ['PATH'] += os.pathsep + geodms_path
-
 from geodms import *
 
 # initialise the engine and load a configuration

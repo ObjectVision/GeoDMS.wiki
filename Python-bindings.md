@@ -1,18 +1,57 @@
-_The geodms bindings are a work in progress. The Windows setups provide interfaces for 64-bit CPython 3.12, 3.13 and 3.14; 3.9 is provided only by the GLOBIO (`.g`) setup._
+The geodms module embeds the GeoDMS engine in Python: a script loads a configuration, finds its items, changes an expression and reads the calculated values back, in the same process. It is installed from PyPI:
 
-> This page describes the **geodms module**, which embeds the GeoDMS engine inside Python (load a configuration, find items, update them). This is a different mechanism from exchanging **data files** between a GeoDMS configuration and a separate Python script: for that, write/read tabular data as [[parquet]] (or [[csv]]) and, if needed, let the GeoDMS run the script on demand via [[exec_ec]]. See [[GeoDMS through Python|GeoDMS-through-Python]] for an overview of all three integration architectures.
+```
+pip install geodms
+```
 
-The setup contains one ABI-tagged `geodms` extension per supported CPython minor. Python automatically selects its matching file. Release builders supply the development installations through `PYTHON312_ROOT`, `PYTHON313_ROOT`, and `PYTHON314_ROOT` (and `PYTHON39_ROOT` for the GLOBIO flavour), or the corresponding ABI-specific `*_INCLUDE_DIR` and `*_LIBRARIES` pairs; the setup does not bundle Python itself.
+```python
+import geodms
 
-The code examples below show how to use the functions that the geodms module exposes: loading a configuration and querying it, [building a configuration in memory](#building-a-configuration-in-memory), [setting parameter values](#setting-parameter-values) and [reading results back](#querying-results-primary-data-access).
+engine = geodms.Engine()                         # one per process
+config = engine.load_config("model.dms")         # keep this object: the items live as long as it does
+item = config.const_root().find("/results/total").asDataItem()
+item.update()                                    # calculates the item and what it depends on
+print(item.get_value_as_float(0))
+```
 
-To import the geodms module from a GeoDMS setup, add the installation folder to `sys.path`, so that Python finds the module, and put it at the front of `PATH`, so that the engine finds GDAL, which it loads only at its first use:
+A process has one `Engine` and one loaded configuration at a time. The item path is relative to the root of the configuration, so for a `model.dms` that holds `container model { container results { parameter<float64> total := 1.5 + 2.0; } }` the script prints 3.5.
+
+> The geodms module runs the engine inside the Python process. Exchanging data files between a GeoDMS configuration and a separate Python script is another way to combine the two: write and read tabular data as [[parquet]] (or [[csv]]) and, if needed, let GeoDMS run the script on demand with [[exec_ec]]. [[GeoDMS through Python|GeoDMS-through-Python]] compares the three ways.
+
+## Installation
+
+The package `geodms` on PyPI has wheels for 64-bit Windows and CPython 3.12, 3.13 and 3.14, and pip picks the one that matches the Python that runs it. A wheel holds the engine and the libraries it uses, such as GDAL, PROJ, GEOS and Arrow, together with the GDAL and PROJ data and the GeoDMS library folder, so `import geodms` needs no GeoDMS setup and no change to `sys.path` or `PATH`. The libraries carry names of their own, so that the module can share a process with the GDAL, PROJ and SQLite of QGIS, of another Python package or of a GeoDMS setup, whichever was loaded first. The licence texts of the bundled libraries are in the `.dist-info/licenses` folder of the wheel.
+
+The version of the package is the GeoDMS version, and PyPI has the full releases only. To use the engine of a particular release, for a configuration written for it, pin the version:
+
+```
+pip install geodms==20.26.0
+```
+
+There are no wheels for Linux.
+
+### From a GeoDMS setup
+
+The Windows setups also contain the module, for 64-bit CPython 3.12, 3.13 and 3.14; 3.9 is provided only by the GLOBIO (`.g`) setup. A setup holds one ABI-tagged `geodms` extension per CPython minor, and Python selects the matching file. To import it, add the installation folder to `sys.path`, so that Python finds the module, and put it at the front of `PATH`, so that the engine finds GDAL, which it loads only at its first use:
+
 ```python
 import os
 import sys
 geodms_dir = r'C:\Program Files\ObjectVision\GeoDms20.26.0.m'  # the folder of the installed version
 sys.path.append(geodms_dir)
 os.environ['PATH'] = geodms_dir + os.pathsep + os.environ['PATH']
+from geodms import *
+```
+
+Imported this way, the engine uses the `gdal.dll` of the setup, and `import geodms` stops with an error when a `gdal.dll` from another folder is already loaded in the process, because the engine would bind to that copy. Import geodms before anything that loads another GDAL, or use the wheel.
+
+The setup does not bundle Python itself. Release builders supply the development installations through `PYTHON312_ROOT`, `PYTHON313_ROOT` and `PYTHON314_ROOT` (and `PYTHON39_ROOT` for the GLOBIO flavour), or the corresponding ABI-specific `*_INCLUDE_DIR` and `*_LIBRARIES` pairs.
+
+## Getting started
+
+The code examples below show how to use the functions of the module: loading a configuration and querying it, [building a configuration in memory](#building-a-configuration-in-memory), [setting parameter values](#setting-parameter-values) and [reading results back](#querying-results-primary-data-access). They use the names of the module without prefix, after:
+
+```python
 from geodms import *
 ```
 
@@ -85,7 +124,7 @@ if not ok:
 ```
 
 `update_metainfo()` resolves the calculation rule, the domain and values units, the storage and
-the sub-items the rule implies — everything a configuration error shows up in — and reads no
+the sub-items the rule implies, which is everything a configuration error shows up in, and reads no
 primary data. `update()` does read primary data, of the item and of all of its suppliers, which
 for a raster attribute is a full calculation; that is why a configuration-wide check must use
 `update_metainfo()` and not `update()`.
@@ -173,7 +212,7 @@ doubled = data.add_attribute('doubled', entities.asConst(), 'float64')
 doubled.set_expr('value * 2.0')
 
 total = root.add_param('total', 'float64')
-total.set_expr('sum(value)')
+total.set_expr('sum(data/value)')   # names resolve as in a model script, here from the root
 ```
 
 The `Engine` also exposes the shared default unit of a basic value type (handy as a values unit) and the `Void` unit (the domain of every parameter):
@@ -190,28 +229,30 @@ Parameters (items with a `Void` domain) can be assigned a value directly:
 ```python
 nr_entries.set_param_int(5)
 pi    = root.add_param('pi', 'float64');  pi.set_param_float(3.14159)
-label = root.add_param('label', 'string'); label.set_param_str('hello from python')
+greeting = root.add_param('greeting', 'string'); greeting.set_param_str('hello from python')
 
 print(pi.get_param_float())   # 3.14159
 ```
 
 ## Querying results (Primary Data Access)
 
-After updating an item, its values can be read back through the Primary Data Access functions. Cast a tree item to a `DataItem` (or use a `MutableDataItem` returned by the builders) and read scalar or bulk values:
+After updating an item, its values can be read back through the Primary Data Access functions of a `DataItem`. The read-only tree gives one directly: `asDataItem()` on an item of `config.const_root()` returns a `DataItem`.
 
 ```python
-result = root.find('/data/doubled')
+result = config.const_root().find('/data/doubled')
 result.update()                       # (re)calculate first
 
 di = result.asDataItem()
 print(di.size())                      # number of values (= domain unit count)
 print(di.get_value_as_float(0))       # a single value, by index
 print(di.get_values_as_float_list())  # all values as a python list
+print(di.get_values_as_int_list())    # all values, converted to int
 
-# the same for integers and strings
-print(di.get_values_as_int_list())
-print(di.get_value_as_str(0))
+# a value of a string attribute
+print(config.const_root().find('/greeting').asDataItem().get_value_as_str(0))
 ```
+
+On an item of the mutable tree of `config.root()`, `asDataItem()` returns a `MutableDataItem`, which writes values; its own `asDataItem()` gives the `DataItem` that reads them, as in `root.find('/data/doubled').asDataItem().asDataItem()`. The builders, such as `add_attribute()`, also return a `MutableDataItem`.
 
 Writing primary data into a fresh in-memory attribute is done in bulk; the list length
 should equal the domain element count:
@@ -234,12 +275,13 @@ print(di.values_unit().value_type_id().name)  # 'Float64'
 
 ## API reference
 
-**module `geodms`**
+### module geodms
 - `version()` → `str`: the GeoDMS version string
 - `ValueComposition`, an enum: `Single`, `Polygon`, `Sequence`, `MultiPoint`
 - `ValueTypeId`, an enum of value types: `Float64`, `Float32`, `UInt32`, `Int32`, `UInt16`, `Int16`, `UInt8`, `Int8`, `UInt64`, `Int64`, `Bool`, `UInt4`, `SPoint`, `WPoint`, `IPoint`, `UPoint`, `FPoint`, `DPoint`, `String`, `Void`, `Unknown`
 
-**class `Engine`** — the single engine instance for the process. Constructing it also
+### class Engine
+The single engine instance for the process. Constructing it also
 registers a message callback that prints GeoDMS diagnostics (warnings, calculation errors)
 to `stderr`, so failures are visible rather than silently yielding undefined values.
 - `Engine()`: construct (only once per process)
@@ -248,11 +290,12 @@ to `stderr`, so failures are visible rather than silently yielding undefined val
 - `default_unit(value_type)` → `UnitItem`: the shared default unit of a basic value type
 - `void_unit()` → `UnitItem`: the `Void` unit (domain of parameters)
 
-**class `Config`**
+### class Config
 - `root()` → `MutableTreeItem`: the (mutable) root item
 - `const_root()` → `ConstTreeItem`: a read-only root item
 
-**class `ConstTreeItem` / `MutableTreeItem`** — an item in the tree
+### class ConstTreeItem and MutableTreeItem
+An item in the tree.
 - `is_null()` → `bool`
 - `find(item_path)` → tree item: look up an item by path
 - `name()` → `str`, `full_name()` → `str`, `expr()` → `str`, `descr()` → `str`
@@ -260,7 +303,7 @@ to `stderr`, so failures are visible rather than silently yielding undefined val
 - `update()`: calculate/update the item (and its storage, if configured)
 - `update_metainfo()` → `bool`: determine the meta info without calculating; `False` for a failed item, whose reason `fail_reason()` then gives
 - `in_template()` → `bool`, `is_template()` → `bool`: `in_template()` is true for a template and for every item inside one
-- `isDataItem()` / `asDataItem()`: test / cast to a `DataItem`
+- `isDataItem()` / `asDataItem()`: test / cast to a data item, a `DataItem` from a `ConstTreeItem` and a `MutableDataItem` from a `MutableTreeItem`
 - `isUnitItem()` / `asUnitItem()`: test / cast to a unit item
 
 `asDataItem()` and `asUnitItem()` raise an exception, on both the read-only and the mutable tree item, for an item of another kind and for the null item that `find()` returns for a name that does not exist. Test with `isDataItem()`, `isUnitItem()` or `is_null()` first where either can happen.
@@ -275,38 +318,30 @@ to `stderr`, so failures are visible rather than silently yielding undefined val
 - `add_param(name, values_value_type)` → `MutableDataItem`
 - `set_storage_manager(storage_name, storage_type, read_only=True)`, `disable_storage()`
 
-**class `UnitItem` / `MutableUnitItem`**
+### class UnitItem and MutableUnitItem
 - `is_null()`, `name()`, `full_name()`, `value_type_id()` → `ValueTypeId`
 - `count()` → `int`, `get_range()` → `(begin, end)`
 - `MutableUnitItem`: `set_expr(str)` (e.g. `'range(uint32, 0, n)'` to size a domain), `set_count(n)`, `set_range(begin, end)`, `asConst()`
 
-**class `DataItem`**
+### class DataItem
 - `is_null()` → `bool`
 - `name()`, `full_name()`
 - `domain_unit()` / `values_unit()` → `UnitItem`, `value_composition()`
 - `size()` → `int`, `update()`
-- `get_value_as_float(i)`, `get_value_as_int(i)`, `get_value_as_str(i)`
-- `get_values_as_float_list()`, `get_values_as_int_list()`
-- `LockAndGetStringValue(i)` → `str`: read the value at index `i` as a string
+- `get_value_as_float(i)`, `get_value_as_int(i)`: the value at index `i`, converted to `float` or `int`
+- `get_values_as_float_list()`, `get_values_as_int_list()`: all values, converted
+- `get_value_as_str(i)` → `str`: the value at index `i` of a string attribute; it does not convert, and raises for an attribute of another value type. `LockAndGetStringValue(i)` is the same function under its older name.
 
-**class `MutableDataItem`**
-- `asDataItem()`: read-only view; `domain_unit()`, `values_unit()`, `value_composition()`, `size()`, `name()`, `full_name()`, `update()`, `set_expr(str)`
+### class MutableDataItem
+- `asDataItem()` → `DataItem`: the read-only view, which reads the values; `domain_unit()`, `values_unit()`, `value_composition()`, `size()`, `name()`, `full_name()`, `update()`, `set_expr(str)`
 - `set_values_from_float_list(list)`, `set_values_from_int_list(list)`: write primary data (list length = domain element count)
 - `set_param_float(v)`, `set_param_int(v)`, `set_param_str(v)`, `get_param_float()`
 
 ### example usage
 
-Adapted from `python/tst/UnitTests.py`:
+Adapted from `python/tst/UnitTests.py`, which with the option `--installed` tests the module installed by pip, and otherwise the module in the build folder `bin\Release\x64`, which it adds to `sys.path` and `PATH` as for a setup:
 
 ```python
-import os
-import sys
-
-# make the geodms module and its dependencies (e.g. gdal.dll) findable
-geodms_path = os.path.abspath('../../bin/Release/x64')
-sys.path.append(geodms_path)
-os.environ['PATH'] += os.pathsep + geodms_path
-
 from geodms import *
 
 # initialise the engine and load a configuration
@@ -332,3 +367,5 @@ results back) is available in `python/tst/InMemoryConfig.py`.
 - [15.0.1](https://github.com/ObjectVision/GeoDMS/releases/tag/v15.0.1): the geodms module, with the bindings that load a configuration and query it.
 - 20.5.0: building a configuration in memory, setting parameter values and Primary Data Access, with `ValueTypeId`, `create_config_root()`, `default_unit()`, `void_unit()`, `const_root()`, `full_name()`, `descr()`, `sub_items()`, `parent()`, `fail_reason()`, the building methods of `MutableTreeItem`, the classes `UnitItem`, `MutableUnitItem` and `MutableDataItem`, and the members of `DataItem` other than `is_null()`, `name()` and `LockAndGetStringValue()`.
 - 20.23.1: `update_metainfo()`, `in_template()` and `is_template()`; `fail_reason()` on an item that has not failed; the exception of `asDataItem()` and `asUnitItem()` for an item of another kind or a null item; and `set_values_from_float_list()` and `set_values_from_int_list()` on a domain of more than one tile.
+- [20.26.0](https://pypi.org/project/geodms/20.26.0/): the wheels on PyPI, `pip install geodms`. In the wheels of 20.26.0, `import geodms` stops with an error when a `gdal.dll` from another folder, such as that of a GeoDMS setup, is already loaded; import geodms first.
+- 20.29.0: a wheel shares the process with a `gdal.dll` that was loaded before it.
