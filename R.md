@@ -88,9 +88,9 @@ container suitability_model
 
    // step 2: apply the saved model
    parameter<uint32> exitcode := EXEC_EC(RScript
-      ,  dquote(Dir + '/predict.R') + ' ' + dquote(Dir + '/temp/X.parquet')
-                                    + ' ' + dquote(Dir + '/model.rds')
-                                    + ' ' + dquote(Dir + '/temp/y.parquet')
+      ,  'Rscript ' + dquote(Dir + '/predict.R') + ' ' + dquote(Dir + '/temp/X.parquet')
+                    + ' ' + dquote(Dir + '/model.rds')
+                    + ' ' + dquote(Dir + '/temp/y.parquet')
       ,  Dir);
 
    // step 3: read the predictions back. The ExitCode in the StorageName orders the read
@@ -144,7 +144,10 @@ saveRDS(randomForest::randomForest(y ~ ., df), args[2])
 
 - The GeoDMS does not install or manage R; the modeller installs it and configures the path
   to `Rscript.exe`. Keeping that path in one [[parameter]], as above, keeps the
-  configuration portable.
+  configuration portable. When the `bin` folder of R is on the PATH, `'Rscript'` alone also
+  names the program.
+- The first word of the command line is the program's own name, here `Rscript`; the script
+  and its arguments follow it (see [[exec_ec]]).
 - R start-up plus package loading costs on the order of a second per call, so call the
   script **once for the whole matrix**, never per row or per region.
 - `exec_ec` occupies the main thread while R runs; the user interface does not repaint in

@@ -8,18 +8,21 @@
 
 ## definition
 
-**executes** the *command line* [[argument]] and returns its [ExitCode](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-).
+**executes** a program as a child process with the *command line* [[argument]], waits until it ends, and returns its [ExitCode](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-).
 
-It does so by calling CreateProcessA(application name, command line, NULL, NULL, TRUE, 0, NULL, NULL, zeroes, zeroes) where application name is NULL when not specified, in which case the application to start is derived from the command line. Once started, command line is what the child process will see when calling GetCommandLine(). See also: Environment.cpp.
+- *application name* is the program to run. A name with an absolute path is used as it is. A relative name is looked for in the *current folder path*, and a name without a folder part, such as `python`, then also in each folder of the PATH; on Windows a name without extension gets `.exe` added, as Windows does with the first word of a command line, so `python` finds `python.exe`. A name that is found nowhere is passed on unchanged, and the error that follows names it.
+- *command line* is the command line that the program gets, and its first word is the program's own name, as when the program is started from a console: `EXEC_EC('python', 'python script.py input.csv', Dir)`. On Windows the program splits its command line into arguments itself. On Linux the GeoDMS splits it by the rules that CommandLineToArgvW applies on Windows: spaces and tabs separate the words, double quotes group a word that contains spaces and are dropped, `\"` is a literal double quote, and a backslash elsewhere is literal. Write `\"` for a double quote inside a quoted word, since CommandLineToArgvW and the C runtime of most Windows programs read `""` there differently. In a string literal of a configuration, a backslash itself is written `\\`.
+- Without *application name*, the first word of the command line names the program. On Windows it is first looked for in the *current folder path*, when one is given, with `.exe` added to a name without extension; when it is not there, Windows looks for it in its own places: the folder of the GeoDMS executable, the current folder, the system folders and the PATH. On Linux the command line goes to `/bin/sh -c`.
+- *current folder path* is the folder that the program runs in, and it must exist: a folder that does not exist is an error, which names the folder and the reason. When *current folder path* is empty or not given, the program runs in the current folder of the GeoDMS process, which usually is the project folder of the last loaded configuration. The current folder of the GeoDMS process itself does not change.
 
-When no current folder path is specified, the current folder is inherited from the GeoDms process, which usually is set to the project folder of the last loaded configuration.
+On Linux a program whose file name is `cmd` or `cmd.exe`, or contains `ComSpec`, stands for the Windows command shell: its command line goes to `/bin/sh -c`, without a leading `/c ` or `-c `. So `EXEC_EC(expand(., '%env:ComSpec%'), '/c ' + command, Dir)` runs on both platforms when *command* is valid for both shells. A program named `sh`, `bash` or `dash` gets its command line with `-c` in the same way. Any other program, also one in a folder such as `/opt/cmdstan/`, is started itself.
 
 
 You can use such a result in the construction of a storage name of a data source which guarantees that it will only be known after completion of that process.
 
 ## applies to
 
-- *command* with string [[value type]]
+- *application name*, *command line* and *current folder path* with string [[value type]]
 
 ## example
 
@@ -47,8 +50,9 @@ container folderinfo
 container wait_for_exec_ec
 {
     parameter<uint32> exitcode := EXEC_EC(
-        "python",
-        "C:/path/to/script.py --output C:/path/to/output.csv"
+        'python',
+        'python C:/path/to/script.py --output C:/path/to/output.csv',
+        ''
     );
     unit<uint32> output
         StorageName   = = "C:/path/to/output" + string(exitcode - exitcode) + ".csv"
@@ -153,8 +157,8 @@ container input : StorageName = "= Dir + '/input.parquet'", StorageType = "gdalw
 // step 2: the script; the write happens first because input is its explicit supplier
 container run
 {
-   parameter<uint32> exitcode := EXEC_EC("python"
-      ,  '"%LocalDataProjDir%/Python/script.py" "' + Dir + '/input.parquet"'
+   parameter<uint32> exitcode := EXEC_EC('python'
+      ,  'python ' + dquote(expand(., '%LocalDataProjDir%/Python/script.py')) + ' ' + dquote(Dir + '/input.parquet')
       ,  Dir), ExplicitSuppliers = "../input";
 }
 
@@ -245,8 +249,8 @@ container run_model
    }
 
    // step 2: run the script on it
-   parameter<uint32> exitcode := EXEC_EC("python"
-      ,  '"%LocalDataProjDir%/Python/script.py" "' + Dir + '/input.parquet"'
+   parameter<uint32> exitcode := EXEC_EC('python'
+      ,  'python ' + dquote(expand(., '%LocalDataProjDir%/Python/script.py')) + ' ' + dquote(Dir + '/input.parquet')
       ,  Dir);
 
    // step 3: read the output; the ExitCode in the StorageName makes the read wait for step 2
