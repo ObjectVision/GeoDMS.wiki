@@ -84,7 +84,10 @@ grid from `library/basedata_nl/grids.dms`, runs `grid2poly` over that with a 50 
 factor, and results in `resulting_polygons`. The CBS Gebiedsindelingen geopackage is downloaded on
 first use, with `curl`, into the folder `RegionalUnits/cbs` of the [[SourceDataDir]], so the example
 needs an internet connection once. Current versions of Windows 10 and 11 and the common Linux
-distributions include `curl`.
+distributions include `curl`. When the download breaks off, `curl` removes the partial file, so the
+next run downloads the geopackage again. A partial file that stays behind anyway, because the run was
+stopped during the download or because `curl` is older than version 7.83.0, makes every later run
+fail to open the geopackage; delete it and run the example again.
 
 It carries its own checks, so it can be run headless:
 
