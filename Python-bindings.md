@@ -8,10 +8,10 @@ pip install geodms
 import geodms
 
 engine = geodms.Engine()                         # one per process
-with engine.load_config("model.dms") as config:  # closes the configuration at the end of the block
-    item = config.const_root().find("/results/total").asDataItem()
-    item.update()                                # calculates the item and what it depends on
-    print(item.get_value_as_float(0))
+config = engine.load_config("model.dms")
+item = config.const_root().find("/results/total").asDataItem()
+item.update()                                    # calculates the item and what it depends on
+print(item.get_value_as_float(0))
 ```
 
 A process has one `Engine` and one loaded configuration at a time; [closing a configuration](#closing-a-configuration) gives the rules. The item path is relative to the root of the configuration, so for a `model.dms` that holds `container model { container results { parameter<float64> total := 1.5 + 2.0; } }` the script prints 3.5.
