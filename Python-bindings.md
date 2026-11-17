@@ -8,13 +8,13 @@ pip install geodms
 import geodms
 
 engine = geodms.Engine()                         # one per process
-config = engine.load_config("model.dms")         # keep this object: the items live as long as it does
-item = config.const_root().find("/results/total").asDataItem()
-item.update()                                    # calculates the item and what it depends on
-print(item.get_value_as_float(0))
+with engine.load_config("model.dms") as config:  # closes the configuration at the end of the block
+    item = config.const_root().find("/results/total").asDataItem()
+    item.update()                                # calculates the item and what it depends on
+    print(item.get_value_as_float(0))
 ```
 
-A process has one `Engine` and one loaded configuration at a time. The item path is relative to the root of the configuration, so for a `model.dms` that holds `container model { container results { parameter<float64> total := 1.5 + 2.0; } }` the script prints 3.5.
+A process has one `Engine` and one loaded configuration at a time; [closing a configuration](#closing-a-configuration) gives the rules. The item path is relative to the root of the configuration, so for a `model.dms` that holds `container model { container results { parameter<float64> total := 1.5 + 2.0; } }` the script prints 3.5.
 
 > The geodms module runs the engine inside the Python process. Exchanging data files between a GeoDMS configuration and a separate Python script is another way to combine the two: write and read tabular data as [[parquet]] (or [[csv]]) and, if needed, let GeoDMS run the script on demand with [[exec_ec]]. [[GeoDMS through Python|GeoDMS-through-Python]] compares the three ways.
 
@@ -165,6 +165,32 @@ if target_item.is_null():
 target_item.update()
 ```
 
+## Closing a configuration
+
+A process has one loaded configuration at a time. A configuration stays loaded for as long as the script holds its `Config` or any item that came from it, so an item can also be used without a variable for the `Config`:
+
+```python
+total = dms_engine.load_config('./prj/config.dms').const_root().find('/results/total').asDataItem()
+total.update()
+print(total.get_value_as_float(0))
+```
+
+`close()` closes a configuration and releases its items. In a `with` block the configuration is closed at the end of the block, also when the block ends with an exception:
+
+```python
+with dms_engine.load_config('./prj/config.dms') as dms_config:
+    total = dms_config.const_root().find('/results/total').asDataItem()
+    total.update()
+    print(total.get_value_as_float(0))
+# here the configuration is closed
+```
+
+Every method of an item of a closed configuration, `is_null()` included, raises a `RuntimeError` that says that the configuration has been closed, and so do `root()` and `const_root()` of a closed `Config`. To use the items again, load the configuration again.
+
+`load_config()` and `create_config_root()` refuse to load a configuration while the `Config` of the loaded one still exists, with a message that names `close()`. When only items of the loaded configuration are left, they close it and load the new one, and those items raise from then on. When the interpreter exits, a configuration that is still loaded is closed before Python releases the remaining objects. That happens in an `atexit` handler that `import geodms` registers, so a handler that the script registers after the import still finds its items usable, and one that it registers before the import finds them closed.
+
+A `Config` and its items keep the `Engine` alive. A process has one `Engine` at a time; a new one can be made once the previous `Engine`, its configurations and their items are all gone.
+
 ## Building a configuration in memory
 
 Instead of loading a `.dms` model script, a configuration can be built from scratch in Python. Start from an empty configuration root:
@@ -281,18 +307,20 @@ print(di.values_unit().value_type_id().name)  # 'Float64'
 - `ValueTypeId`, an enum of value types: `Float64`, `Float32`, `UInt32`, `Int32`, `UInt16`, `Int16`, `UInt8`, `Int8`, `UInt64`, `Int64`, `Bool`, `UInt4`, `SPoint`, `WPoint`, `IPoint`, `UPoint`, `FPoint`, `DPoint`, `String`, `Void`, `Unknown`
 
 ### class Engine
-The single engine instance for the process. Constructing it also
+The engine of the process. Constructing it also
 registers a message callback that prints GeoDMS diagnostics (warnings, calculation errors)
 to `stderr`, so failures are visible rather than silently yielding undefined values.
-- `Engine()`: construct (only once per process)
-- `load_config(config_file_name)` → `Config`: load a `.dms` configuration
-- `create_config_root(name)` → `Config`: create an empty in-memory configuration
+- `Engine()`: construct; a process has one `Engine` at a time
+- `load_config(config_file_name)` → `Config`: load a `.dms` configuration, one at a time, as [closing a configuration](#closing-a-configuration) describes
+- `create_config_root(name)` → `Config`: create an empty in-memory configuration, under the same rule
 - `default_unit(value_type)` → `UnitItem`: the shared default unit of a basic value type
 - `void_unit()` → `UnitItem`: the `Void` unit (domain of parameters)
 
 ### class Config
 - `root()` → `MutableTreeItem`: the (mutable) root item
 - `const_root()` → `ConstTreeItem`: a read-only root item
+- `close()`: close the configuration, after which every method of its items raises; closing a closed configuration does nothing
+- `with engine.load_config(path) as config:` closes the configuration at the end of the block
 
 ### class ConstTreeItem and MutableTreeItem
 An item in the tree.
@@ -368,4 +396,4 @@ results back) is available in `python/tst/InMemoryConfig.py`.
 - 20.5.0: building a configuration in memory, setting parameter values and Primary Data Access, with `ValueTypeId`, `create_config_root()`, `default_unit()`, `void_unit()`, `const_root()`, `full_name()`, `descr()`, `sub_items()`, `parent()`, `fail_reason()`, the building methods of `MutableTreeItem`, the classes `UnitItem`, `MutableUnitItem` and `MutableDataItem`, and the members of `DataItem` other than `is_null()`, `name()` and `LockAndGetStringValue()`.
 - 20.23.1: `update_metainfo()`, `in_template()` and `is_template()`; `fail_reason()` on an item that has not failed; the exception of `asDataItem()` and `asUnitItem()` for an item of another kind or a null item; and `set_values_from_float_list()` and `set_values_from_int_list()` on a domain of more than one tile.
 - [20.26.0](https://pypi.org/project/geodms/20.26.0/): the wheels on PyPI, `pip install geodms`. In the wheels of 20.26.0, `import geodms` stops with an error when a `gdal.dll` from another folder, such as that of a GeoDMS setup, is already loaded; import geodms first.
-- 20.29.0: a wheel shares the process with a `gdal.dll` that was loaded before it.
+- 20.29.0: a wheel shares the process with a `gdal.dll` that was loaded before it; `close()` and the `with` block of `Config`, and an item that keeps its configuration loaded without a variable for the `Config`.
