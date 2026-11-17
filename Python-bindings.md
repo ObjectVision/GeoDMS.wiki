@@ -349,7 +349,7 @@ An item in the tree.
 ### class UnitItem and MutableUnitItem
 - `is_null()`, `name()`, `full_name()`, `value_type_id()` → `ValueTypeId`
 - `count()` → `int`, `get_range()` → `(begin, end)`
-- `MutableUnitItem`: `set_expr(str)` (e.g. `'range(uint32, 0, n)'` to size a domain), `set_count(n)`, `set_range(begin, end)`, `asConst()`
+- `MutableUnitItem`: `set_expr(str)` (e.g. `'range(uint32, 0, n)'` to size a domain), `set_count(n)`, `set_range(begin, end)`, `asConst()`. The range that `set_count` or `set_range` gives a unit is lost when the unit is first used, which leaves a uint32 unit with 4294967294 elements ([#1373](https://github.com/ObjectVision/GeoDMS/issues/1373)); size a domain with `set_expr` instead.
 
 ### class DataItem
 - `is_null()` → `bool`
