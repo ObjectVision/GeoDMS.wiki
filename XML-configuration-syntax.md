@@ -105,6 +105,8 @@ That output can be read back. What survives the round trip is the tree: the same
 
 The notation has no declaration grammar for the `function` keyword, so a function item is written as a container with an extra `FunctionSpec` element that carries what makes it a function: the parameter count, the designated result, the type variables, the signature references and the variant flags. A [[template]] needs no such element: `IsTemplate` is an ordinary property.
 
+A `DomainUnit` or `ValuesUnit` attribute names the unit as the source did when the source used a bare name, and otherwise by its path from the item, with a dot for every container up from the item ([[Parent item]]), such as `.../geometries/rdc`. The items of a function signature are the exception: a parameter, a member in the block of a parameter, and the result keep the spelling of the source, path or not, as a dump in [[configuration file]] syntax writes the signature. A unit in a signature is looked up from the function, never from where it is called, so both spellings name the same unit.
+
 A configured value array is written in a `DataBlock` element. The same element carries an item that holds its values without having a rule for them, which is what the [[GeoDMS GUI]] writes when it saves a desktop. Such an item is written as a value array, so it reads back as one: that is the conversion that the [[configuration file]] syntax makes on a dump as well.
 
 ## errors
