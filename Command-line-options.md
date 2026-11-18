@@ -19,10 +19,10 @@ The parser processes the arguments strictly from left to right, and it expects t
 | `/T<TestScript>` | Replay a [[GUI script\|Gui scripting]] and exit with its result. Must come after `/L` and before the status flags. Used by the [[Release Testing System]]. |
 | `/S<X>` / `/C<X>` | **S**et or **C**lear status flag `<X>`. Any number of them, in any order, but they must come **before** the configuration file name. See [status flags](#status-flags). |
 | `/noconfig` | Start with no configuration loaded, even when *Reopen last configuration at startup* is switched on. |
-| `<ConfigFile.dms>` | The configuration to open at startup. When it is omitted, the GUI starts empty — unless *Reopen last configuration at startup* is on, in which case the last configuration is reopened. |
+| `<ConfigFile.dms>` | The configuration to open at startup. A relative name, with or without a folder part, is relative to the folder the GUI was started in. When it is omitted, the GUI starts empty — unless *Reopen last configuration at startup* is on, in which case the last configuration is reopened. |
 | `<Item>` | The [[tree item\|tree item]] to select as current item once the configuration is loaded. |
 
-Any other argument that starts with `/` (on Linux: with `-`) before the configuration file name is rejected with *"Unknown command-line option …"*. The message appears in an error dialog and on standard output, and the GUI exits with code 9.
+Any other argument that starts with `/` (on Linux: with `-`) before the configuration file name is rejected with *"Unknown command-line option …"*. On Linux, where an absolute path also starts with `/`, a `/L` or `/T` in the place of the configuration file name is rejected in the same way, unless a file of that name exists. The message appears in an error dialog and on standard output, and the GUI exits with code 9.
 
 `/F<message>` is reserved for internal use. The crash reporter starts the executable again with it to show a fatal-error box. Do not use it interactively.
 
