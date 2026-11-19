@@ -20,7 +20,9 @@ A process has one `Engine` and one loaded configuration at a time; [closing a co
 
 ## Installation
 
-The package `geodms` on PyPI has wheels for 64-bit Windows and CPython 3.12, 3.13 and 3.14, and pip picks the one that matches the Python that runs it. A wheel holds the engine and the libraries it uses, such as GDAL, PROJ, GEOS and Arrow, together with the GDAL and PROJ data and the GeoDMS library folder, so `import geodms` needs no GeoDMS setup and no change to `sys.path` or `PATH`. The libraries carry names of their own, so that the module can share a process with the GDAL, PROJ and SQLite of QGIS, of another Python package or of a GeoDMS setup, whichever was loaded first. The licence texts of the bundled libraries are in the `.dist-info/licenses` folder of the wheel.
+The package `geodms` on PyPI has wheels for CPython 3.12, 3.13 and 3.14 on 64-bit Windows and on 64-bit Linux with glibc 2.39 or newer, such as Ubuntu 24.04, Debian 13, Fedora 40 and RHEL 10, and pip picks the one that matches the Python that runs it. A wheel holds the engine and the libraries it uses, such as GDAL, PROJ, GEOS and Arrow, together with the GDAL and PROJ data and the GeoDMS library folder, so `import geodms` needs no GeoDMS setup and no change to `sys.path` or `PATH`. The licence texts of the bundled libraries are in the `.dist-info/licenses` folder of the wheel.
+
+On Windows the libraries in the wheel carry names of their own, so that the module can share a process with the GDAL, PROJ and SQLite of QGIS, of another Python package or of a GeoDMS setup, whichever was loaded first. On Linux GDAL, PROJ and GEOS are linked into the engine libraries themselves. There the module shares a process with an osgeo that Python imports in the usual way, before or after geodms, but not with a GDAL that is already in the global symbol scope of the process when geodms is imported, as in a program that links GDAL itself, such as QGIS, or after a library was loaded with `RTLD_GLOBAL`: the engine then calls that GDAL, and the process crashes.
 
 The version of the package is the GeoDMS version, and PyPI has the full releases only. To use the engine of a particular release, for a configuration written for it, pin the version:
 
@@ -28,11 +30,19 @@ The version of the package is the GeoDMS version, and PyPI has the full releases
 pip install geodms==20.26.0
 ```
 
-There are no wheels for Linux.
+### In the GLOBIO environment
+
+The GLOBIO 4 model runs in a conda environment with GDAL 3.1.4 and CPython 3.9, `globio4env`. For that environment the package `geodms-globio` holds the GLOBIO build of GeoDMS, made with the GDAL, PROJ and GEOS of that environment, for CPython 3.9 on 64-bit Windows. It is imported as `geodms` as well:
+
+```
+pip install geodms-globio
+```
+
+The wheel carries its own copies of those libraries under names of their own, so a script can import osgeo and geodms in either order, and each uses its own copy of the same GDAL version. Do not install `geodms` and `geodms-globio` in one environment: both install the package `geodms`.
 
 ### From a GeoDMS setup
 
-The Windows setups also contain the module, for 64-bit CPython 3.12, 3.13 and 3.14; 3.9 is provided only by the GLOBIO (`.g`) setup. A setup holds one ABI-tagged `geodms` extension per CPython minor, and Python selects the matching file. To import it, add the installation folder to `sys.path`, so that Python finds the module, and put it at the front of `PATH`, so that the engine finds GDAL, which it loads only at its first use:
+The setups also contain the module, for 64-bit CPython 3.12, 3.13 and 3.14; 3.9 is provided only by the GLOBIO (`.g`) setup. A setup holds one ABI-tagged `geodms` extension per CPython minor, and Python selects the matching file. In the Linux setup it is in the installation folder `/opt/ObjectVision/GeoDms<version>.l`, and adding that folder to `sys.path` is enough. In a Windows setup, add the installation folder to `sys.path`, so that Python finds the module, and put it at the front of `PATH`, so that the engine finds GDAL, which it loads only at its first use:
 
 ```python
 import os
@@ -45,7 +55,7 @@ from geodms import *
 
 Imported this way, the engine uses the `gdal.dll` of the setup, and `import geodms` stops with an error when a `gdal.dll` from another folder is already loaded in the process, because the engine would bind to that copy. Import geodms before anything that loads another GDAL, or use the wheel.
 
-The setup does not bundle Python itself. Release builders supply the development installations through `PYTHON312_ROOT`, `PYTHON313_ROOT` and `PYTHON314_ROOT` (and `PYTHON39_ROOT` for the GLOBIO flavour), or the corresponding ABI-specific `*_INCLUDE_DIR` and `*_LIBRARIES` pairs.
+The setup does not bundle Python itself. Release builders supply the development installations through `PYTHON312_ROOT`, `PYTHON313_ROOT` and `PYTHON314_ROOT` (and `PYTHON39_ROOT` for the GLOBIO flavour), or the corresponding ABI-specific `*_INCLUDE_DIR` and `*_LIBRARIES` pairs. The Linux build takes the headers of each version from the `python3.XY-dev` package.
 
 ## Getting started
 
@@ -397,3 +407,4 @@ results back) is available in `python/tst/InMemoryConfig.py`.
 - 20.23.1: `update_metainfo()`, `in_template()` and `is_template()`; `fail_reason()` on an item that has not failed; the exception of `asDataItem()` and `asUnitItem()` for an item of another kind or a null item; and `set_values_from_float_list()` and `set_values_from_int_list()` on a domain of more than one tile.
 - [20.26.0](https://pypi.org/project/geodms/20.26.0/): the wheels on PyPI, `pip install geodms`. In the wheels of 20.26.0, `import geodms` stops with an error when a `gdal.dll` from another folder, such as that of a GeoDMS setup, is already loaded; import geodms first.
 - 20.29.0: a wheel shares the process with a `gdal.dll` that was loaded before it; `close()` and the `with` block of `Config`, and an item that keeps its configuration loaded without a variable for the `Config`.
+- 20.30.0: the wheels for Linux, the module in the Linux setup, and the package `geodms-globio` for the GLOBIO environment.
