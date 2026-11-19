@@ -55,10 +55,11 @@ Token matching is case-sensitive. Where two names appear, both are accepted.
 
 ## errors in a script
 
-An error in a script is written to the session log (`/L`) and to the event log, as an error under
-the `commands` category, and the run goes on. When the script has run, `GeoDmsGuiQt` exits with
-code 1 instead of 0 if at least one script error was reported, so a test runner notices without
-reading the log; the log says which line.
+An error in a script is written to the session log (`/L`), to the event log and to standard error,
+and the run goes on. When the script has run, `GeoDmsGuiQt` exits with code 1 instead of 0 if at
+least one script error was reported, so a test runner notices without reading the log. A runner
+that starts the GUI without `/L`, and so has no session log, still finds the error texts on
+standard error.
 
 * An unrecognised token is reported as `TestScript: Unrecognized keyword: <token>` and skipped; the
   script continues with the next token on the line.
@@ -118,8 +119,8 @@ The `SEND` keyword takes a numeric command code matching the `CommandCode` enum 
 | 0 | SendApp | Send a Windows message without an explicit `HWND`. Payload: `{message, wParam, lParam}`. |
 | 1 | SendMain | Send to the main window. Payload: `{message, wParam, lParam}`. |
 | 2 | SendFocus | Send to the currently focused window. Payload: `{message, wParam, lParam}`. |
-| 3 | SendActiveDmsControl | Send to the active DMS view-area HWND. Payload: `{message, wParam, lParam}`. |
-| 4 | WmCopyActiveDmsControl | Send a `WM_COPYDATA` to the active DMS view. Payload: `{cmd, data...}`. |
+| 3 | SendActiveDmsControl | Send to the view-area HWND of the current DMS view. Payload: `{message, wParam, lParam}`. |
+| 4 | WmCopyActiveDmsControl | Send a `WM_COPYDATA` to the current DMS view. Payload: `{cmd, data...}`. |
 | 5 | DefaultView | Equivalent to the `DefaultView` keyword. |
 | 6 | ActivateItem | Equivalent to `ActivateItem`. |
 | 7 | miExportViewPorts | Export viewports menu action (currently a stub on Qt). |
@@ -134,6 +135,10 @@ The `SEND` keyword takes a numeric command code matching the `CommandCode` enum 
 | 16 | ExpandRecursive | |
 | 17 | SaveValueInfo | Payload: zero-terminated path. |
 | 18 | ExportPrimaryData | No payload. Equivalent to the `ExportPrimaryData` keyword. |
+
+The current DMS view of codes 3 and 4 is the active view while `GeoDmsGuiQt` is the active
+application, and otherwise the view that was activated or opened last. So these two codes still
+reach a view when another program has the desktop focus during the run.
 
 ## linux
 
