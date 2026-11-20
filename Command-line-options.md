@@ -24,6 +24,8 @@ The parser processes the arguments strictly from left to right, and it expects t
 
 Any other argument that starts with `/` (on Linux: with `-`) before the configuration file name is rejected with *"Unknown command-line option …"*. On Linux, where an absolute path also starts with `/`, a `/L` or `/T` in the place of the configuration file name is rejected in the same way, unless a file of that name exists. The message appears in an error dialog and on standard output, and the GUI exits with code 9.
 
+When the configuration cannot be loaded, for instance because the file does not exist or its folder cannot be entered, the GUI shows the reason in an error dialog and also writes it as an error to the [[EventLog|Eventlog]], and with `/L` to the session log. A run with `/T` and `/L` thus keeps the reason in its log.
+
 `/F<message>` is reserved for internal use. The crash reporter starts the executable again with it to show a fatal-error box. Do not use it interactively.
 
 ### item paths are resolved from the configuration root
