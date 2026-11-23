@@ -1,6 +1,6 @@
 This page lists the other GeoDMS wikis, of the Academy, the methods, the models, the tools and the tests, with their key pages.
 
-Much of the documentation that shows what GeoDMS is used for is in those wikis, not in this one. The wikis of the GeoDMS Academy, RSopen, NetworkModel PBL and CRISP are also published on [geodms.nl](https://www.geodms.nl), and on that site the links to them lead to those copies.
+Much of the documentation that shows what GeoDMS is used for is in those wikis, not in this one. The wikis of the GeoDMS Academy, RSopen and CRISP are also published on [geodms.nl](https://www.geodms.nl), and on that site the links to them lead to those copies.
 
 The clients and projects behind these models are listed on [objectvision.nl/projects](https://www.objectvision.nl/projects/).
 
@@ -45,10 +45,6 @@ The clients and projects behind these models are listed on [objectvision.nl/proj
   * [Built-up allocation](https://github.com/ObjectVision/CRISP/wiki/Built-up-allocation)
   * [Population allocation](https://github.com/ObjectVision/CRISP/wiki/Population-allocation)
   * [Tutorial](https://github.com/ObjectVision/CRISP/wiki/Tutorial)
-* [NetworkModel PBL](https://github.com/ObjectVision/NetworkModel_PBL/wiki) is the network model of PBL for the Netherlands, which computes journeys by public transport, by car, by bicycle and on foot.
-  * [How to run the model](https://github.com/ObjectVision/NetworkModel_PBL/wiki/How-to-run-the-model)
-  * [Public transport network in a time window](https://github.com/ObjectVision/NetworkModel_PBL/wiki/Public-transport-network-in-a-time-window)
-  * [Validating the Pareto front](https://github.com/ObjectVision/NetworkModel_PBL/wiki/Validating-the-Pareto-front)
 * [NetworkModel EU](https://github.com/ObjectVision/NetworkModel_EU/wiki) is the accessibility and network model for Europe of the Joint Research Centre.
   * [The pipeline in plain words](https://github.com/ObjectVision/NetworkModel_EU/wiki/The-pipeline-in-plain-words)
   * [GeoDMS OD matrix and choice set](https://github.com/ObjectVision/NetworkModel_EU/wiki/GeoDMS-OD-matrix-and-choice-set)

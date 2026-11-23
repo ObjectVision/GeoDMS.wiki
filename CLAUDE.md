@@ -9,9 +9,8 @@ which runs nightly and whenever a wiki page changes. So a change here is a chang
 website, and it is the only place to make that change: geodms.nl itself is generated and
 cannot be edited.
 
-Four sibling wikis are published the same way, as subsites: GeoDMS_Academy at
-geodms.nl/academy/, RSopen at /rsopen/, NetworkModel_PBL at /networkmodel_pbl/ and CRISP at
-/crisp/.
+Three sibling wikis are published the same way, as subsites: GeoDMS_Academy at
+geodms.nl/academy/, RSopen at /rsopen/ and CRISP at /crisp/.
 
 ## What belongs here, and what does not
 
