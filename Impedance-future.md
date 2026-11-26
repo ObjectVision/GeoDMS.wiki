@@ -1,8 +1,6 @@
 *[[Network functions]] Impedance future*
 
-## possible extensions
-
-1. Log-logistic distance decay: **d -> 1/(1+e<sup>a+blnd</sup>) = 1 / (1+e<sup>a</sup>d<sup>b</sup>)**.
+This page collects ideas for speedups of the [[impedance functions|Impedance functions]].
 
 ## possible speedup optimizations
 

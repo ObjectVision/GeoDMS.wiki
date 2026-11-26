@@ -20,9 +20,9 @@ The *cgal_* prefix of the function name indicates that the implementation of the
 * [data item](Data-item) *size* with a [Float64](Float64) value type
 * [data item](Data-item) *nr_angles* with a [UInt8](UInt8) value type
 
-## changed restriction
+## arc or polygon geometry as first argument
 
-Since version 20.2.0 the first argument is expected to have **multipoint** [composition type](Composition). Passing an **arc** or **polygon** attribute is deprecated: it still works but produces a deprecation warning, and from GeoDMS 21 it is an error. Construct genuine multipoint geometry with [points2multi_point](Points2sequence). Before 20.2.0 this operator accepted arc or polygon geometry (their coordinates were treated as a set of points).
+The first argument has multipoint [composition type](Composition). An arc or polygon attribute as first argument is deprecated: it works, with a deprecation warning, and GeoDMS 21 will refuse it. Make multipoint geometry with [[points2multi_point]].
 
 ## conditions
 

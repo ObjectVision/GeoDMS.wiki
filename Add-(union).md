@@ -11,7 +11,7 @@ add(*polygon_data_itemA*, *polygon_data_itemB*) or *polygon_data_itemA* + *polyg
 
 ## applies to
 
-data items *polygon_data_itemA* and *polygon_data_itemB* with an ipoint or spoint [[value type]].
+data items *polygon_data_itemA* and *polygon_data_itemB* with an ipoint or spoint [[value type]], for which [[bp_union]] is applied, or an fpoint or dpoint value type, for which [[geos_union]] is applied. For other point types, or for the reading of the [[dms polygon operators]], call a union operator by its name; see [[polygon operators]].
 
 ## conditions
 

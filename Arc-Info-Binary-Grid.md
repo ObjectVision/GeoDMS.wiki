@@ -8,7 +8,7 @@ unit<wpoint> aig
 , DialogData  = "Geography/WorldBaseUnit"
 {
    unit<wpoint> World1kmGrid := TiledUnit(
-         point(uint16(1024), uint16(1024), aig)
+         point_xy(uint16(1024), uint16(1024), aig)
       );
    attribute<uint8> ReadData (World1kmGrid);
 }

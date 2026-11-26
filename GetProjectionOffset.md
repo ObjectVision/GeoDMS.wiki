@@ -10,9 +10,7 @@ GetProjectionOffset(*gridunit*) results in a [[parameter]] with a dpoint [[value
 
 ## description
 
-The GetProjectionOffset function, in combination with [[GetProjectionFactor]] was used to calculate [[grid]] [[relations|relation]] for a point [[vector|vector data]] domain.
-
-Since GeoDMS version 7.015 this is done with the [[value]] function, see [[Configuration examples]] Grid.
+The GetProjectionOffset function can be combined with [[GetProjectionFactor]] to calculate [[grid]] [[relations|relation]] for a point [[vector|vector data]] domain, but the [[value]] function does that directly, see [[Configuration examples]] Grid.
 
 ## applies to
 
@@ -30,18 +28,18 @@ unit<spoint> rdc_100 :=
    range(
       gridset(
           rdc_meter
-         ,point(  -100f,   100f, rdc_meter)
-         ,point(625000f, 10000f, rdc_meter)
+         ,point_yx(  -100f,   100f, rdc_meter)
+         ,point_yx(625000f, 10000f, rdc_meter)
          ,spoint
       )
-      ,point(   0s,    0s)
-      ,point(3250s, 2700s)
+      ,point_yx(   0s,    0s)
+      ,point_yx(3250s, 2700s)
    );
 
 parameter<dpoint> projOffset := GetProjectionOffset(rdc_100);
 ```
 
-*result: projOffset = [(625000.0, 10000.0)]*.
+*result: projOffset = xy(10000; 625000)*.
 
 ## see also
 

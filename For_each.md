@@ -4,7 +4,7 @@
 
 - for_each_n[e][i][t][d[n]v[n]|x[n]][l][d][a[t]][s][c][u]
 
-_Starting from 7.163 the for_each function is in a process of being substituted by the [[for_each_ind]] function, more variants of the for_each function group will become obsolete with the new GeoDMS versions._
+_The [[for_each_ind]] function is gradually taking the place of the for_each functions, and more variants of the for_each group will become obsolete._
 
 ## definition
 
@@ -35,8 +35,8 @@ They represent:
 - **d**: **description** property for each new item;
 - **a**: **[[storagename]]** for each new item, with an optional t for the storage type;
 - **s**: **[[sqlstring]]** for each new item.
-- **c**: **[[cdf]]** for each new item (this property can since version 7.163 only be configured using the [[for_each_ind]] function)
-- **u**: **url** property for each new item (this property can since version 7.163 only be configured using the for_each_ind function)
+- *c*: [[cdf]] for each new item (this property can only be configured with the [[for_each_ind]] function)
+- *u*: url property for each new item (this property can only be configured with the for_each_ind function)
 
 ## registered combinations (empirical notes)
 
@@ -69,6 +69,8 @@ The [[attribute]] used for naming the new items should contain values that are a
 ## be aware
 
 The evaluation of a for_each is executed when the meta/scheme information is generated in the [[GeoDMS GUI]]. If for this evaluation (large) primary files are read, this becomes time consuming. Expanding tree items in the treeview becomes slow. Therefore we advise to use the contents of large primary data files (or complex calculations) as little as possible in the arguments of a for_each function.
+
+A for_each cannot be part of the body of a [[function|Function-definition]]. To apply a function step a number of times, there or anywhere else, use [[fold]], or [[fold_c]] to repeat it until a condition fails.
 
 ## examples
 

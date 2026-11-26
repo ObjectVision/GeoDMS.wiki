@@ -1,5 +1,7 @@
 *[[Geometric functions]] split_polygon*
 
+The unprefixed name split_polygon is not an operator: an expression that uses it fails with an unknown-operator error. The [[boost polygon]] implementation is [[bp_split_polygon]], with the same argument, so adding the `bp_` prefix repairs such an expression. The other implementations are [[geos_split_polygon]], [[bg_split_polygon]], [[cgal_split_polygon]] and [[dms_split_polygon]]; see [[polygon operators]] for the choice between them.
+
 ## syntax
 
 - split_polygon(*polygon_data_item*)
@@ -38,7 +40,7 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 
 ## since version
 
-7.042
+7.042; removed in 20.7.0
 
 ## performance
 
@@ -47,7 +49,7 @@ O(n) where n = total number of vertices across all polygons. Single pass identif
 ## example
 
 ```
-unit<uint32> split_polygons := split_polygon(geometry);
+unit<uint32> split_polygons := bp_split_polygon(geometry);
 ```
 
 The number of resulting entries is based on the number of null coordinates plus 1.

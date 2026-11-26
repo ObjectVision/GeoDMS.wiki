@@ -1,5 +1,3 @@
-> **Note:** the syntax described on this page is available from GeoDMS version 20.9.0 and later.
-
 A [[function|Function-definition]] normally binds a fixed number of [[arguments|Argument]]: the call must supply exactly one argument per declared parameter. A *variadic* function relaxes that rule for its **last** parameter, so that one name captures a variable-length tail of trailing arguments.
 
 *A rest parameter is a trailing parameter, written `...name`, that binds one or more trailing arguments of a call.*

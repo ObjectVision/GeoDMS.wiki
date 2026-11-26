@@ -31,7 +31,7 @@ See [[potential with kernel]] for more information on how to configure different
 
 The domain unit of *grid_data_item* must be a Point value type of the group CanBeDomainUnit.
 
-**Since GeoDMS 20.23.1** a [[null]] in the kernel counts as 0, as a null in the *grid_data_item* already did. A kernel of 1/distance has a null centre; before, that null made every cell of the result null (and the potentialSlow sums with it).
+A [[null]] in the kernel counts as 0, as a null in the *grid_data_item* does. This matters for a kernel of 1/distance, which has a null centre.
 
 ## performance
 

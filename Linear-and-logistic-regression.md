@@ -1,6 +1,6 @@
 Regression models can be estimated inside a GeoDMS configuration with the [[matrix functions]]: [[matr_var]] for the cross-product matrix $X'X$, [[matr_inv]] for its inverse and [[matr_mul]] for the remaining products. This page shows how, with three worked examples that run as given: a linear regression with several regressors (ordinary least squares), a binomial logistic regression and a multinomial logit model. The two logit models are estimated by Newton-Raphson steps in an [[iterate]] loop. The last section says how other discrete choice concepts, the nested logit in particular, fit the same building blocks. The theory behind the logit models is on [[Logit regression|Logit-regression]].
 
-The examples were run with GeoDMS 20.19. The numbers in the tables are what the configurations produce; they agree with a numpy reference implementation to all printed digits.
+The numbers in the tables are what the configurations produce; they agree with a numpy reference implementation to all printed digits.
 
 ## matrices in the GeoDMS
 

@@ -3,7 +3,7 @@
 ## examples
 The following examples show how to configure the Dutch coordinate system ([Rijksdriehoekmeting](https://nl.wikipedia.org/wiki/Rijksdriehoekscoördinaten)):
 
-_Until 8.7.0 the format property was used instead of SpatialReference._
+_The unit property Format is not recognised: a configuration that uses it stops with Unknown property 'Format'. Write SpatialReference instead._
 
 1) default order of Y, X in point functions, see [[XY order]]: 
 ```
@@ -12,7 +12,7 @@ unit<fpoint> point_rd_base
  :  DialogData       = "ngr_layer"
  ,  SpatialReference = "EPSG:28992"; 
 
-unit<fpoint> point_rd := range(point_rd_base, point(300000[m],0[m]), point(625000[m],280000[m]));
+unit<fpoint> point_rd := range(point_rd_base, point_yx(300000[m],0[m]), point_yx(625000[m],280000[m]));
 ```
 
 
@@ -23,7 +23,7 @@ unit<fpoint> point_rd_base
  :  DialogData       = "ngr_layer"
  ,  SpatialReference = "EPSG:28992"; 
 
-unit<fpoint> point_rd := range(point_rd_base, point(0[m],300000[m]), point(280000[m],625000[m]));
+unit<fpoint> point_rd := range(point_rd_base, point_xy(0[m],300000[m]), point_xy(280000[m],625000[m]));
 ```
 
 ### explanation

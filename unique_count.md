@@ -14,7 +14,7 @@
 
 ## description
 
-Values outside the range of the values unit of *a* are counted like any other value, as for [[modus]] (*since 20.23.1* also with *relation* where the counts are kept in a table; before, that case left them out).
+Values outside the range of the values unit of *a* are counted like any other value, as for [[modus]], also with *relation* where the counts are kept in a table.
 
 ## applies to
 
@@ -25,6 +25,10 @@ Values outside the range of the values unit of *a* are counted like any other va
 
 1. The values unit of the resulting [[data item]] is the cardinal type of the values unit of *a* unless specified by the operator suffix.
 2. The domain of [[argument]] *a* and *relation* must match.
+
+## since version
+
+Values outside the range of the values unit of *a* also counted with *relation* since 20.23.1.
 
 ## performance
 

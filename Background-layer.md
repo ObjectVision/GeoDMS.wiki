@@ -1,6 +1,6 @@
 ## WMTS
 
-Since version 7.163 the GeoDMS supports web mapping services ([WMTS](https://en.wikipedia.org/wiki/Web_Map_Tile_Service)) as a background layer. See [[WMTS background layer]] for examples on how to configure such a WMTS webservice.
+The GeoDMS supports web mapping services ([WMTS](https://en.wikipedia.org/wiki/Web_Map_Tile_Service)) as a background layer. See [[WMTS background layer]] for examples on how to configure such a WMTS webservice.
 
 Using a WMTS background layer is advised for most projects, as it is scale dependent and limits the amount of data that needs to be shipped for a project. Images in [png](https://en.wikipedia.org/wiki/Portable_Network_Graphics) and [jpeg](https://en.wikipedia.org/wiki/JPEG) format are supported.
 

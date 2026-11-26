@@ -9,7 +9,7 @@
 
 cgal_polygon_connectivity finds the pairs of polygons that overlap and returns them as a new [[domain unit]] with a [[relation]] towards each polygon of a pair. It answers the same question as [[cgal_overlay_polygon]] without computing the intersection geometry: use it when only the pairing is needed, and the overlay when the geometry or the [[area]] of each overlap is needed too.
 
-With one argument, cgal_polygon_connectivity(*polygon_data_item*) finds the pairs within one polygon set. Each pair occurs once, with first_rel < second_rel, and a polygon is never paired with itself. **Since GeoDMS 15.7.0.**
+With one argument, cgal_polygon_connectivity(*polygon_data_item*) finds the pairs within one polygon set. Each pair occurs once, with first_rel < second_rel, and a polygon is never paired with itself.
 
 With two arguments, cgal_polygon_connectivity(*first_polygon_data_item*, *second_polygon_data_item*) finds the pairs between two polygon sets: each polygon of the first set with each polygon of the second set that it overlaps.
 

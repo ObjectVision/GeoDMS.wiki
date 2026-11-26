@@ -11,16 +11,16 @@ Deterministic says nothing about another version of GeoDMS. Nor does it say anyt
 
 ## Specified and unspecified
 
-A result is **specified** when the page of the operator says exactly which value it is. For instance, [[point_in_ranked_polygon]] gives, of the polygons that contain a point, the one with the highest rank, and of polygons of equal rank the one with the lowest index. A specified result changes between versions only as a documented correction, marked on the page with "Since GeoDMS x.y.z".
+A result is *specified* when the page of the operator says exactly which value it is. For instance, [[point_in_ranked_polygon]] gives, of the polygons that contain a point, the one with the highest rank, and of polygons of equal rank the one with the lowest index. A specified result changes between versions only as a documented correction, which the release notes describe.
 
 A result is **unspecified** where the page names the values it may take but not which one of them it is. For instance, for a point in several overlapping polygons, [[point_in_polygon]] gives one of those polygons. An unspecified result is still deterministic. But which of the allowed values it is:
 
-- can differ between versions of GeoDMS. In 20.23.1 it did, for a point in several identical polygons, when the spatial index that point_in_polygon uses started to split its nodes at another size (#1289), and in 20.25.0 it does again, when that index started to keep each polygon at a depth that follows from its size (#1292);
+- can differ between versions of GeoDMS, for instance when the spatial index that point_in_polygon uses is built in another way;
 - can differ within one version when other parts of the input change (see above).
 
 So a configuration, a test, or a comparison between the results of two versions must accept each of the allowed values. Where the choice matters, make it explicit: use [[point_in_ranked_polygon]] instead of [[point_in_polygon]], make the candidates differ, select them before the operator, or use the filter of [[connect_eq]] or [[connect_ne]].
 
-A choice is left unspecified where a rule would cost time for every user of the operator. point_in_polygon stops at the first polygon it finds that contains the point; to give the polygon with the lowest index, it would have to look at all the others as well, which made it about 7 times slower on polygons that do not overlap, and costs much less with the spatial index of 20.25.0. It also leaves room to make a search faster in a later version, as 20.25.0 did.
+A choice is left unspecified where a rule would cost time for every user of the operator. point_in_polygon stops at the first polygon it finds that contains the point; to give the polygon with the lowest index, it would have to look at all the others as well. Leaving the choice open also leaves room to make a search faster in a later version.
 
 ## Unspecified results
 

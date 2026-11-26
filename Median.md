@@ -50,4 +50,4 @@ attribute<uint32> medianABC (ADomain) := median(A, B, C);
 
 *ADomain, nr of rows = 10*
 
-*In earlier versions (before 7.202) a [[null]] value in one of the arguments could result in a null value of the resulting data item. This now only occurs if all arguments have null values.* *This is a result of the implementation of [[min_elem]] and [[max_elem]] as functions that since then return the minimum or maximum defined value of each row.*
+The result is [[null]] only when all arguments are null. This follows from the implementation of [[min_elem]] and [[max_elem]], which return the minimum or maximum defined value of each row.

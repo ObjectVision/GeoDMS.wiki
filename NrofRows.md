@@ -7,11 +7,11 @@
 
 The first part of this page describes the NrofRows() function, the last paragraph describes the NrofRows property
 
-Names are case insensitive, so `nrofrows`, `NrofRows` and `NrOfRows` all work. **Since GeoDMS
-20.19.0 the engine registers this name as `nrofrows`**, so that is the spelling it reports back
-(in `DocData()`, in error messages) and the one that does not raise a
-[[case mix-up warning|Tree-item-name]]. Configurations that write `NrOfRows` keep working but now
-see that warning once.
+Names are case insensitive, so `nrofrows`, `NrofRows` and `NrOfRows` all work. The engine
+registers this name as `nrofrows`, so that is the spelling it reports back (in `DocData()`, in
+error messages) and the one that does not raise a [[case mix-up warning|Tree-item-name]]. A
+configuration that writes the name with other capitals, such as `NrOfRows`, works and gets that
+warning once.
 
 ## syntax
 
@@ -58,7 +58,7 @@ The [[range]] function can be used as an alternative for the NrOfRows property a
 
 ## configuration
 
-The NrofRows [[property]], due to historical reasons, has a slightly different syntax (no double quotes) than a normal property, see the example
+The NrofRows [[property]] has a slightly different syntax (no double quotes) than a normal property, see the example
 
 ```
 unit<uint8> WeekDays: nrofrows = 7

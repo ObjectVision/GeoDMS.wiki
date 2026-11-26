@@ -9,9 +9,8 @@ which runs nightly and whenever a wiki page changes. So a change here is a chang
 website, and it is the only place to make that change: geodms.nl itself is generated and
 cannot be edited.
 
-Four sibling wikis are published the same way, as subsites: GeoDMS_Academy at
-geodms.nl/academy/, RSopen at /rsopen/, NetworkModel_PBL at /networkmodel_pbl/ and CRISP at
-/crisp/.
+Three sibling wikis are published the same way, as subsites: GeoDMS_Academy at
+geodms.nl/academy/, RSopen at /rsopen/ and CRISP at /crisp/.
 
 ## What belongs here, and what does not
 
@@ -25,6 +24,22 @@ to them. That was a deliberate decision: the same list used to exist in three pl
 them on geodms.nl, and two pages on two domains competing for one search do both of them harm.
 A record of who commissioned what is evidence about the company, not documentation of the
 software. If you are asked to add such a list here, link instead.
+
+## How a page is written
+
+A page is reference, not a log. It describes how GeoDMS works now, in the present tense, as if
+it had always worked that way. It does not say when something changed ("Since GeoDMS 20.19.2
+...", "before 20.14 ...", "no longer ..."), what the old behaviour was, what was wrong with it or
+how it was found: that history is in the GitHub issues and the release notes. A change rewrites
+the paragraph it affects instead of adding a dated paragraph beside it.
+
+A version appears in one place: the `## since version` section of an operator or property page,
+which names the release in which the operator, or a form of it, first appears, for instance
+"15.6.0; the partitioned form since 20.24.0".
+
+The language is English at C1 level: full sentences, plain words, and the names of operators,
+properties and GUI elements exactly as GeoDMS spells them. No bold inside running text, also not
+as a label at the start of a list item, and no em or en dashes as punctuation.
 
 ## How page names work
 
@@ -62,8 +77,13 @@ url and it is in the search index, but to put it in the left column someone has 
   The converter inserts the missing blank line, so both work.
 - Inline math between single dollars is rendered by MathJax.
 - The first real paragraph of a page becomes its meta description, the snippet in search
-  results. A page that opens with a table or an image falls back to the site description, so
-  opening with a sentence is worth it.
+  results; a breadcrumb line above it, such as `*[[Relational functions]] union_data*`, and
+  lists are skipped. A page without a paragraph, with only tables, images, lists or code,
+  falls back to the site description, so opening with a sentence is worth it. A page with a
+  `## syntax` section and no paragraph above its first heading gets the first sentence of
+  `## definition` instead, or of `## description` when there is no definition. The entry of
+  such a page in www.geodms.nl/llms.txt is its syntax followed by that sentence, or by the
+  first sentence of the paragraph above the first heading when the page has one.
 
 ## Git
 

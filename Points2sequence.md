@@ -69,15 +69,15 @@ They all have the following [[arguments|argument]]:
 
 The domain units of all arguments must match.
 
-**Since GeoDMS 20.23.1** an *ordinal* that occurs twice within one sequence is an error, *orderNr ... occurs more than once in sequence ...*. Before, it left another point of that sequence uninitialised, without a warning.
+An *ordinal* that occurs twice within one sequence is an error, *orderNr ... occurs more than once in sequence ...*.
 
-**Since GeoDMS 20.23.1** the points are also placed in the right sequence when the values unit of *Sequence_rel* does not start at 0, such as `range(uint32, 1, 11)`. Before, the points of sequence v were written to sequence v+1, so the result held uninitialised points, or the operator failed with the misleading error *unexpected orderNr*.
+The values unit of *Sequence_rel* need not start at 0: with a values unit such as `range(uint32, 1, 11)`, too, each point is placed in the sequence that *Sequence_rel* gives.
 
 ## since version
 
 5.15; variants available since 7.033
 
-points2arc and points2multi_point (and their `_p` / `_ps` / `_po` / `_pso` variants) are available since 20.2.0.
+points2arc and points2multi_point (and their `_p` / `_ps` / `_po` / `_pso` variants) are available since 20.2.0. A values unit of *Sequence_rel* that does not start at 0 since 20.23.1.
 
 ## performance
 

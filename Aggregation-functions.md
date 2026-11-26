@@ -22,18 +22,17 @@ Aggregation [[functions|operators and functions]] are used to aggregate [[data i
 - [[mean]]
 - [[minimum|min]]
 - [[maximum|max]]
-- [[min_ifdefined]] - *(20.10.0 and later) minimum of the defined values, null for groups without any defined value*
-- [[max_ifdefined]] - *(20.10.0 and later) maximum of the defined values, null for groups without any defined value*
-- [[min_alldefined]] - *(20.10.0 and later) minimum, null for groups with any null value (or without values)*
-- [[max_alldefined]] - *(20.10.0 and later) maximum, null for groups with any null value (or without values)*
+- [[min_ifdefined]] - *minimum of the defined values, null for groups without any defined value*
+- [[max_ifdefined]] - *maximum of the defined values, null for groups without any defined value*
+- [[min_alldefined]] - *minimum, null for groups with any null value (or without values)*
+- [[max_alldefined]] - *maximum, null for groups with any null value (or without values)*
 - [[first]]
 - [[last]]
 - [[modus]]
 - [[modus_weighted]]
 - [[modus_count]]
 - modus_count_uint8 - *is the [[modus_count]] variant resulting in a uint8 data item*
-- modus_count_uint16 - *is the [[modus_count]] variant resulting in a uint16 data item; up to GeoDMS 20.13 registered as modus_count_uint17 (typo, see GeoDMS issue 1173)*
-- modus_count_uint17 - *(sic) the misspelled registration name of the uint16 variant up to GeoDMS 20.13*
+- modus_count_uint16 - *is the [[modus_count]] variant resulting in a uint16 data item*
 - modus_count_uint32 - *is the [[modus_count]] variant resulting in a uint32 data item*
 - modus_count_uint64 - *is the [[modus_count]] variant resulting in a uint64 data item*
 - [[unique_count]]

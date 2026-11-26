@@ -8,18 +8,21 @@
 
 ## definition
 
-**executes** the *command line* [[argument]] and returns its [ExitCode](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-).
+**executes** a program as a child process with the *command line* [[argument]], waits until it ends, and returns its [ExitCode](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-).
 
-It does so by calling CreateProcessA(application name, command line, NULL, NULL, TRUE, 0, NULL, NULL, zeroes, zeroes) where application name is NULL when not specified, in which case the application to start is derived from the command line. Once started, command line is what the child process will see when calling GetCommandLine(). See also: Environment.cpp.
+- *application name* is the program to run. A name with an absolute path is used as it is. A relative name is looked for in the *current folder path*, and a name without a folder part, such as `python`, then also in each folder of the PATH; on Windows a name without extension gets `.exe` added, as Windows does with the first word of a command line, so `python` finds `python.exe`. A name that is found nowhere is passed on unchanged, and the error that follows names it.
+- *command line* is the command line that the program gets, and its first word is the program's own name, as when the program is started from a console: `EXEC_EC('python', 'python script.py input.csv', Dir)`. On Windows the program splits its command line into arguments itself. On Linux the GeoDMS splits it by the rules that CommandLineToArgvW applies on Windows: spaces and tabs separate the words, double quotes group a word that contains spaces and are dropped, `\"` is a literal double quote, and a backslash elsewhere is literal. Write `\"` for a double quote inside a quoted word, since CommandLineToArgvW and the C runtime of most Windows programs read `""` there differently. In a string literal of a configuration, a backslash itself is written `\\`.
+- Without *application name*, the first word of the command line names the program. On Windows it is first looked for in the *current folder path*, when one is given, with `.exe` added to a name without extension; when it is not there, Windows looks for it in its own places: the folder of the GeoDMS executable, the current folder, the system folders and the PATH. On Linux the command line goes to `/bin/sh -c`.
+- *current folder path* is the folder that the program runs in, and it must exist: a folder that does not exist is an error, which names the folder and the reason. When *current folder path* is empty or not given, the program runs in the current folder of the GeoDMS process, which usually is the project folder of the last loaded configuration. The current folder of the GeoDMS process itself does not change.
 
-When no current folder path is specified, the current folder is inherited from the GeoDms process, which usually is set to the project folder of the last loaded configuration.
+On Linux a program whose file name is `cmd` or `cmd.exe`, or contains `ComSpec`, stands for the Windows command shell: its command line goes to `/bin/sh -c`, without a leading `/c ` or `-c `. So `EXEC_EC(expand(., '%env:ComSpec%'), '/c ' + command, Dir)` runs on both platforms when *command* is valid for both shells. A program named `sh`, `bash` or `dash` gets its command line with `-c` in the same way. Any other program, also one in a folder such as `/opt/cmdstan/`, is started itself.
 
 
 You can use such a result in the construction of a storage name of a data source which guarantees that it will only be known after completion of that process.
 
 ## applies to
 
-- *command* with string [[value type]]
+- *application name*, *command line* and *current folder path* with string [[value type]]
 
 ## example
 
@@ -47,8 +50,9 @@ container folderinfo
 container wait_for_exec_ec
 {
     parameter<uint32> exitcode := EXEC_EC(
-        "python",
-        "C:/path/to/script.py --output C:/path/to/output.csv"
+        'python',
+        'python C:/path/to/script.py --output C:/path/to/output.csv',
+        ''
     );
     unit<uint32> output
         StorageName   = = "C:/path/to/output" + string(exitcode - exitcode) + ".csv"
@@ -64,27 +68,25 @@ The term `string(exitcode - exitcode)` always evaluates to the string `"0"`, so 
 
 ### what the child process writes to stdout and stderr
 
-**Since GeoDMS 20.16.0** the GeoDMS gives the child one pipe for both its *stdout* and
-its *stderr* and copies what arrives into the message log, line by line, as
-`exec: <line>` under the *commands* message category. Before that release the child
-simply inherited the GeoDms std handles: under [[GeoDMS GUI]], which has no console,
-a failing *Rscript* or *python* left nothing behind but its ExitCode, which made a
-broken script very hard to diagnose.
+The GeoDMS gives the child one pipe for both its *stdout* and its *stderr* and copies
+what arrives into the message log, line by line, as `exec: <line>` under the *commands*
+message category. So a failing *Rscript* or *python* leaves its messages behind, also
+under the [[GeoDMS GUI]], which has no console.
 
 Two details worth knowing:
 
-- A redirection inside the command itself still wins, as it always did. In
+- A redirection inside the command itself wins. In
   `cmd /c dir *.shp > dirinfo.str` the listing goes to the file and only what is *not*
   redirected reaches the message log.
 - At most 1 MB of child output is copied into the log. Beyond that the output is still
-  read - not reading it would block the child once the pipe buffer fills - but no longer
-  reported, and a warning says so once.
+  read, since not reading it would block the child once the pipe buffer fills, but it is
+  not reported, and a warning says so once.
 
-**Also since GeoDMS 20.16.0**, a child that runs for a long time reports
+A child that runs for a long time reports
 `exec: still waiting for <program> after <n> seconds` every ten seconds, so that a
-multi-minute model run is not a silent black box. Note that *exec_ec* still occupies the
+multi-minute model run is not a silent black box. Note that *exec_ec* occupies the
 main thread for the duration of the child: the operator has external effects, which keeps
-it off the worker pool, so the GeoDms user interface does not repaint while a child runs.
+it off the worker pool, so the GeoDMS user interface does not repaint while a child runs.
 
 ## when does *exec_ec* run?
 
@@ -97,8 +99,8 @@ moment**:
   is known, so the child runs first and the file is read afterwards.
 - Consumed as an **ordinary supplier** - via [[ExplicitSuppliers]] on the item that must
   wait for it - the child runs at calculation time, when the demand reaches it through
-  the supplier chain. **Since GeoDMS 20.16.0** this is a fully supported ordering for
-  *reading* storages too; see the next sections.
+  the supplier chain. This is a fully supported ordering for *reading* storages too; see
+  the next sections.
 
 In both cases the operator's *calc_requires_metainfo* policy keeps the child on the main
 thread for the duration of the run.
@@ -110,14 +112,13 @@ The meta-scripting form sets a hard limit in the other direction.
 **When *exec_ec* runs at meta-information time** - that is, when its result is consumed by
 meta-scripting such as an indirect StorageName - **a storage that the GeoDMS itself writes
 cannot be forced to happen before it within a single run**, because writing happens when
-data is calculated, which is *after* meta-information. Each of the following was tried and
-does **not** force the write first:
+data is calculated, which is *after* meta-information. None of the following forces the
+write first:
 
 - `PropValue(input, 'StorageName')`. PropValue only reads the property text; its first
   argument carries the *calc_never* argument policy, so the named item is never
-  calculated. An earlier version of this page claimed that this construction forces the
-  input to be written first - **that was wrong**, and a configuration relying on it runs
-  the child against a missing or stale input file.
+  calculated, and a configuration that relies on this construction runs the child against
+  a missing or stale input file.
 - [[ExplicitSuppliers]] on the *exec_ec* parameter, naming either the write unit or one
   of its attributes.
 - A data dependency such as `sum(input/id)` woven into the command line.
@@ -138,9 +139,9 @@ parameter<string> RevisionInfo
 ,  ExplicitSuppliers = "SvnImpl/Writer";
 ```
 
-## since GeoDMS 20.16.0: the whole round trip as ordinary suppliers, in one run
+## the whole round trip as ordinary suppliers, in one run
 
-**Since GeoDMS 20.16.0** a full **write &rarr; run &rarr; read** round trip can run inside
+A full write &rarr; run &rarr; read round trip can run inside
 a single GeoDmsRun call, with every step an ordinary supplier of the next. The reader
 declares its layout, defers all file access past meta-information, and names the *exec_ec*
 result as its explicit supplier:
@@ -156,8 +157,8 @@ container input : StorageName = "= Dir + '/input.parquet'", StorageType = "gdalw
 // step 2: the script; the write happens first because input is its explicit supplier
 container run
 {
-   parameter<uint32> exitcode := EXEC_EC("python"
-      ,  '"%LocalDataProjDir%/Python/script.py" "' + Dir + '/input.parquet"'
+   parameter<uint32> exitcode := EXEC_EC('python'
+      ,  'python ' + dquote(expand(., '%LocalDataProjDir%/Python/script.py')) + ' ' + dquote(Dir + '/input.parquet')
       ,  Dir), ExplicitSuppliers = "../input";
 }
 
@@ -186,16 +187,11 @@ The elements that make this work, each indispensable:
 - **`ExplicitSuppliers` on the reader unit and on each declared attribute**, naming the
   *exec_ec* result. Each attribute read then waits for the child to complete. No
   [[PhaseContainer]] fence is needed for this: the ExplicitSuppliers become prerequisites of
-  the read itself, which holds with the parallel scheduler on - the very case in which an
-  unfenced read used to run ahead of the child.
+  the read itself, which holds also with the parallel scheduler on, where a read without
+  them could run ahead of the child.
 - The *exec_ec* item's own `ExplicitSuppliers` naming the written input: at calculation
   time this DOES order the GeoDMS write before the child - the limitation of the previous
   section applies to the meta-time form only.
-
-**On releases before 20.16.0 this construction silently fails**: the read of a stored
-item was scheduled without honouring its ExplicitSuppliers, so the read races ahead of the
-still-running child and finds a missing or half-written file. On those releases, use the
-meta-scripting patterns above or the batch-file round trip below.
 
 Why go through this trouble: in a model that steps through years (or other chained
 periods) with one external call per step, the meta-scripting form runs each call in its
@@ -209,9 +205,9 @@ linear. Measured on a 13-step national model: constant 13-16 s per step instead 
 
 ## writing, running and reading: drive the steps from a batch file
 
-On releases before 20.16.0 - or when the extra robustness of process isolation is worth
-two extra process starts - a full round trip **write &rarr; run &rarr; read** can be driven
-from outside the GeoDMS, with one [[GeoDmsRun|User-Guide-GeoDMS-Run]] call per step. Each call is a separate
+When the extra robustness of process isolation is worth two extra process starts, a full
+round trip write &rarr; run &rarr; read can be driven from outside the GeoDMS, with one
+[[GeoDmsRun|User-Guide-GeoDMS-Run]] call per step. Each call is a separate
 process, so step *n+1* starts only after step *n* has finished and closed its files -
 which settles the synchronisation question completely, and is a good deal easier to debug
 than one long dependency chain.
@@ -253,8 +249,8 @@ container run_model
    }
 
    // step 2: run the script on it
-   parameter<uint32> exitcode := EXEC_EC("python"
-      ,  '"%LocalDataProjDir%/Python/script.py" "' + Dir + '/input.parquet"'
+   parameter<uint32> exitcode := EXEC_EC('python'
+      ,  'python ' + dquote(expand(., '%LocalDataProjDir%/Python/script.py')) + ' ' + dquote(Dir + '/input.parquet')
       ,  Dir);
 
    // step 3: read the output; the ExitCode in the StorageName makes the read wait for step 2
@@ -286,3 +282,7 @@ production pipeline that does exactly this across many study areas.
 - [[parquet]]
 - [[R]]
 - [[Julia]]
+
+## since version
+
+7.314; the round trip as ordinary suppliers, in one run, since 20.16.0

@@ -24,7 +24,7 @@ container vbo
       {
          attribute<uint32> ReadPos (vbo);
       }
-      attribute<rdc_mm> geometry_mm := point(Round(y * 1000.0), Round(x * 1000.0), rdc_mm);
+      attribute<rdc_mm> geometry_mm := point_yx(Round(y * 1000.0), Round(x * 1000.0), rdc_mm);
 
       template scheme
       {

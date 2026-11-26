@@ -20,7 +20,7 @@ This means the result of the centroid_or_mid is always located within the polygo
 
 In the image above the centroid is not located within the polygon. The centroid_or_mid function will still result in a point within the polygon.
 
-**Since GeoDMS 20.25.0** a polygon with a null vertex results in a null point, as it does for [[area]], [[centroid]] and [[mid]]. Such vertices arise, for instance, when a dpoint polygon with a coordinate outside the int32 range is converted to an ipoint unit in millimetres. Before, centroid_or_mid ended the process with an access violation (0xC0000005) when every vertex of a polygon was null, and resulted in the first vertex of the polygon when only some were.
+A polygon with a null vertex results in a null point, as it does for [[area]], [[centroid]] and [[mid]]. Such vertices arise, for instance, when a dpoint polygon with a coordinate outside the int32 range is converted to an ipoint unit in millimetres.
 
 ## applies to
 

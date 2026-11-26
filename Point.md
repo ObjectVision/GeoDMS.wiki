@@ -1,7 +1,7 @@
 - point [[data items|data item]] are data items with a two-dimensional [[value type]] (PointGroup) and a **single coordinate** for each entry.
-- [[point function]] is a function creating point data items.
+- [[point_xy]] and [[point_yx]] are functions creating point data items. They replace the obsolete [[point function]].
 
-The next topics on this page describe the point data item. The point function is described on the [[point function]] page.
+The next topics on this page describe the point data item. The functions are described on the [[point_xy]] and [[point_yx]] pages.
 
 In the GeoDMS point data items are used for:
 
@@ -11,7 +11,7 @@ In the GeoDMS point data items are used for:
 
 The [[feature attribute]] of point [[vector data]] always refers to **one** coordinate for each element in the [[domain unit]].
 
-Vector point data is often read from an [[ESRI Shapefile]] or [[Geopackage]]. X and Y [[attributes|attribute]] can also easily be read as numeric attributes from a [[data source]] and combined with a [[point function]] to a [[feature attribute]], as in the next example.
+Vector point data is often read from an [[ESRI Shapefile]] or [[Geopackage]]. X and Y [[attributes|attribute]] can also easily be read as numeric attributes from a [[data source]] and combined with [[point_xy]] to a [[feature attribute]], as in the next example.
 
 ```
 unit<uint32> residence
@@ -20,12 +20,12 @@ unit<uint32> residence
 {
    attribute<coord_rd> x;
    attribute<coord_rd> y;
-   attribute<point_rd> geometry := point(x, y, point_rd);
+   attribute<point_rd> geometry := point_xy(x, y, point_rd);
 }
 ```
 
 The x and y attributes are read from the data source with as values unit coord_rd. The [[geometry]] [[data item]] combines both x and y
-coordinate with the point function to create a two dimensional data item of coordinates. The [[values unit]] of this [[geometry]] attribute is
+coordinate with point_xy to create a two dimensional data item of coordinates. The [[values unit]] of this [[geometry]] attribute is
 point_rd, defining the coordinate system.
 
 Subitems of the location item can be configured to define multiple [[visualisation styles|Visualisation Style]].

@@ -66,15 +66,15 @@ attribute<Classifications/GebouwOptie> GebouwOptie_rel (results) := py_rel -> Ge
 
 ### GeoParquet written by geopandas or pyarrow
 
-**Since GeoDMS 20.29.0** a GeoParquet file whose geometry column carries the `geoarrow.wkb` extension type, as files written by geopandas with pyarrow do, is read as fast as one written by GDAL. For such a column the Parquet driver of GDAL determines the geometry type of the layer by reading every geometry when the file is opened, and the GeoDMS opens a file more than once during a read, so these files took about twice as long. The GeoDMS now sets the [[GDAL configuration option|GDAL-Options]] `OGR_PARQUET_COMPUTE_GEOMETRY_TYPE=NO` on every read with [[gdal.vect]], and GDAL then reports the geometry type of such a layer as unknown. Files written by GDAL, such as those of [[gdalwrite.vect]] and ogr2ogr, are not affected: GDAL takes their type from the GeoParquet metadata.
+A GeoParquet file whose geometry column carries the `geoarrow.wkb` extension type, as files written by geopandas with pyarrow do, is read as fast as one written by GDAL. For such a column the Parquet driver of GDAL would determine the geometry type of the layer by reading every geometry when the file is opened, and the GeoDMS opens a file more than once during a read, which would make such a read take about twice as long. The GeoDMS therefore sets the [[GDAL configuration option|GDAL-Options]] `OGR_PARQUET_COMPUTE_GEOMETRY_TYPE=NO` on every read with [[gdal.vect]], and GDAL then reports the geometry type of such a layer as unknown. Files written by GDAL, such as those of [[gdalwrite.vect]] and ogr2ogr, are not affected: GDAL takes their type from the GeoParquet metadata.
 
 For a file with the `geoarrow.wkb` column this means:
 
 - a geometry that is not configured gets its [[composition]] from the first feature that has a geometry;
-- a configured geometry is no longer compared with the geometry type in the file, so a configured composition that does not match the file is not reported when the file is opened;
-- the attributes _geometry_z_ and _geometry_m_ are no longer added for coordinates with Z or M values.
+- a configured geometry is not compared with the geometry type in the file, so a configured composition that does not match the file is not reported when the file is opened;
+- the attributes _geometry_z_ and _geometry_m_ are not added for coordinates with Z or M values.
 
-Setting the option yourself brings back the earlier behaviour, at the earlier cost:
+Set the option to `YES` yourself to have GDAL determine the geometry type by reading every geometry when the file is opened, at the cost of the slower read:
 
 ```
 container Percelen
@@ -107,7 +107,9 @@ unit<uint32> input_export := src/woningen
 }
 ```
 
-Attributes of all value types, except for value types of the point group, are written. The value types are stored in the file, so a reading process gets correctly typed columns without an accompanying `.csvt`.
+Attributes of all value types are written. The value types are stored in the file, so a reading process gets correctly typed columns without an accompanying `.csvt`.
+
+One attribute with a value type of the point group, a point, arc or polygon geometry, becomes the geometry column of the file, which GDAL writes as GeoParquet: the geometries as WKB, the coordinate system in the metadata of the file, and an extra column *geometry_bbox* with the bounding box of each row. A unit with a second such attribute is not written; gdalwrite.vect then fails with *multiple geometry fields are unsupported in GeoDMS*.
 
 A Parquet file holds one table. A container with several [[domain units|domain unit]] under one
 _gdalwrite.vect_ storage writes the first and fails on the second, with

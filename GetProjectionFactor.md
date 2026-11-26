@@ -12,9 +12,7 @@ The grid size is expressed in the [[unit]] of the [[coordinate system|Grid Domai
 
 ## description
 
-The GetProjectionFactor function in combination with the [[GetProjectionOffset]] function was used to calculate [[grid]] [[relations|relation]] for a set of points.
-
-Since GeoDMS version 7.015 this is done with the [[value]] function, see [[Configuration examples]] Grid.
+To calculate [[grid]] [[relations|relation]] for a set of points, use the [[value]] function rather than GetProjectionFactor in combination with the [[GetProjectionOffset]] function; see [[Configuration examples]] Grid.
 
 ## applies to
 
@@ -32,18 +30,18 @@ unit<spoint> rdc_100 :=
    range(
       gridset(
           rdc_meter
-         ,point(  -100f,   100f, rdc_meter)
-         ,point(625000f, 10000f, rdc_meter)
+         ,point_yx(  -100f,   100f, rdc_meter)
+         ,point_yx(625000f, 10000f, rdc_meter)
          ,spoint
       )
-      ,point(   0s,    0s)
-      ,point(3250s, 2700s)
+      ,point_yx(   0s,    0s)
+      ,point_yx(3250s, 2700s)
    );
 
 parameter<dpoint> projFactor := GetProjectionFactor(rdc_100);
 ```
 
-*result: projFactor = [(-100.0, 100.0)]*.
+*result: projFactor = xy(100; -100)*.
 
 ## see also
 

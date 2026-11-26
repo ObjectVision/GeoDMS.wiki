@@ -9,20 +9,20 @@ The resulting attribute will contain the [[index numbers]] of the related grid d
 ## example
 ```
 // coordinate system 
-unit<fpoint> rdc_base : format = "EPSG:28992";
-unit<fpoint> rdc      := range(rdc_base, point(300000f,0f), point(625000f,280000f));
+unit<fpoint> rdc_base : SpatialReference = "EPSG:28992";
+unit<fpoint> rdc      := range(rdc_base, point_yx(300000f,0f), point_yx(625000f,280000f));
 
 // configuration of grid domain, related to the rdc
 unit<spoint> griddomain := range(
-      gridset(rdc, point(-100f, 100f, rdc), point(625000f, 10000f, rdc) ,'spoint')
-     ,point(   0s,    0s)
-     ,point(3250s, 2700s)
+      gridset(rdc, point_yx(-100f, 100f, rdc), point_yx(625000f, 10000f, rdc) ,spoint)
+     ,point_yx(   0s,    0s)
+     ,point_yx(3250s, 2700s)
 );
 
  // configuration of vector domain, with a point attribute in rdc coordinates
 unit<uint32> vectordomain: nrofrows = 4
 {
-   attribute<rdc>  point: [yx(20427,69272), yx(17502,95885), yx(3188,80531), yx(12620,112190)];
+   attribute<rdc>  point: [yx(487250, 121350), yx(437450, 92550), yx(455950, 136050), yx(582150, 233950)];
    attribute<bool> Ispoint := const(true,.);
 
 }
@@ -32,19 +32,19 @@ attribute<griddomain> grid_7015_and_later_rel (vectordomain) := vectordomain/poi
 attribute<uint32> count_per_griddomain (griddomain) := sum_uint32(vectordomain/Ispoint, grid_7015_and_later_rel);
 ```
 
-A grid and vector domain unit are configured, both with rdc as coordinate unit. In the last line the actual relation is configured. The [[value]] function works as the coordinates used are expressed in the same coordinates (in this case rdc).
+The example configures a grid domain and a vector domain, both with rdc as their coordinate unit. grid_7015_and_later_rel relates each point to its grid cell, and count_per_griddomain counts the points per cell. The [[value]] conversion works here because both domains express their coordinates in the same unit, rdc.
 
-The value function can also be applied to calculate coordinate transformations, if the format strings of the coordinate systems are known. These strings need to be configured in the format [[property]] of these base units for the [[coordinate systems|How to configure a coordinate system]].
+Between coordinate systems, coordinates are transformed with [[convert]], with each coordinate system declared in the [[SpatialReference]] property of its base unit; see [[How to configure a coordinate system]] and [[Coordinate conversions]].
 
-## backward incompatibility
+## an expression per GeoDMS version
 
-To make your configuration work both in versions before and after 7.015, you need to configure an expression in which the [[GeoDMSVersion]] function is used to determine the running GeoDMS version.
+A configuration that must also work in GeoDMS versions without this conversion can choose its expression with the [[GeoDMSVersion]] function, which gives the version of the running GeoDMS.
 
 ### example
 ```
 attribute<griddomain> grid_rel (vectordomain) := = GeoDmsVersion() > 7.015
-   ? 'vectordomain/point[rdc]'
+   ? 'vectordomain/point[griddomain]'
    : 'value((vectordomain/point - projOffset) / projFactor, griddomain)';
 ```
 
-The expression in the example with the double == is an [[indirect expression]]. Based on the GeoDMSVersion the grid_rel is calculated in a different way.
+The `=` after `:=` makes the expression in the example an [[indirect expression]]: depending on the result of GeoDmsVersion, grid_rel is calculated in a different way.

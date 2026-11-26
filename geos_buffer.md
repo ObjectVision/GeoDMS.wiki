@@ -8,33 +8,33 @@
 
 geos_buffer(*geometry_data_item*, *buffer_distance*, *nrPointsInCircle*) creates a buffer polygon for each entry of the *geometry_data_item*, choosing the appropriate buffering at run-time from the [composition](Composition) of the first argument:
 
-* **polygon** composition - behaves as [geos_buffer_multi_polygon](geos_buffer_multi_polygon)
-* **arc** composition - behaves as [geos_buffer_linestring](geos_buffer_linestring)
-* **multipoint** composition - behaves as [geos_buffer_multi_point](geos_buffer_multi_point)
+* polygon composition: as [geos_buffer_multi_polygon](geos_buffer_multi_polygon)
+* arc composition: as [geos_buffer_linestring](geos_buffer_linestring)
+* multipoint composition: as [geos_buffer_multi_point](geos_buffer_multi_point)
 
 The result is always a polygon data item with the same [domain unit](Domain-unit) as the *geometry_data_item*. Use geos_buffer when you want a single buffering operator that adapts to the geometry it is given; use the specific `geos_buffer_*` operators when you want to fix the interpretation.
 
-**Since GeoDMS 20.23.1** an arc without points, as a null shape record or a selection easily gives, results in an empty polygon, as an empty polygon argument already did. Before, such an arc crashed the application with an access violation.
+An arc without points, as a null shape record or a selection easily gives, results in an empty polygon, as an empty polygon argument does.
 
 The *buffer_distance* is a [Float64](Float64) value that specifies the radius of the buffer in the units of the [coordinate system](Coordinate-system) of the *geometry_data_item*.
 
-The *nrPointsInCircle* is a [UInt8](UInt8) value that specifies the number of points used to approximate the circle. A higher value results in a smoother buffer but increases computation time. The minimum value is 3.
+The *nrPointsInCircle* is a [UInt8](UInt8) value that sets how finely the circle is approximated: for arc and multipoint geometry it is the number of points of a full circle, for polygon geometry the number of segments per quarter circle. A higher value gives a smoother buffer, more points and a longer computation.
 
-For a polygon, *nrPointsInCircle* is given to [geos](https://libgeos.org/) as it is, and geos takes it as the number of segments per quarter circle: each rounded corner of a polygon gets *nrPointsInCircle* segments, so a square buffered with 16 gets about 68 points. This differs from the point and arc buffers, where *nrPointsInCircle* is the number of points of a full circle, and from the `bg_` family. The difference is kept because existing models are calibrated on it; to get a polygon buffer with the corners of a point buffer of *n* points per circle, pass *n* / 4.
+For a polygon, *nrPointsInCircle* is given to [geos](https://libgeos.org/) as it is, and geos takes it as the number of segments per quarter circle, so a square buffered with 16 gets about 68 points, and 0 cuts each corner off straight. In the point and arc buffers, and in the `bg_` family, the same argument is the number of points of a full circle. It stays this way because existing models are calibrated on it; to give a polygon buffer the corners of a point buffer with *n* points per circle, pass *n* / 4.
 
 The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
 ## applies to
 
-* [attribute](Attribute) *geometry_data_item* with a point [value type](Value-type) and **arc**, **polygon** or **multipoint** [composition](Composition)
+* [attribute](Attribute) *geometry_data_item* with a point [value type](Value-type) and arc, polygon or multipoint [composition](Composition)
 * [parameter](Parameter) *buffer_distance* with a [Float64](Float64) value type
 * [parameter](Parameter) *nrPointsInCircle* with a [UInt8](UInt8) value type
 
 ## conditions
 
 1. The [composition](Composition) of the *geometry_data_item* must be arc, polygon or multipoint; any other composition raises an error.
-2. *buffer_distance* must be a positive value.
-3. *nrPointsInCircle* must be at least 3.
+2. For arc and multipoint geometry, *buffer_distance* is positive; for polygon geometry a negative distance shrinks the polygons, as in [geos_buffer_multi_polygon](geos_buffer_multi_polygon).
+3. For arc and multipoint geometry, *nrPointsInCircle* is at least 3.
 
 ## since version
 
@@ -57,7 +57,7 @@ attribute<fpoint> station_buffer (city)  := geos_buffer(city/stations, 100.0, 16
 * [geos_buffer_linestring](geos_buffer_linestring)
 * [geos_buffer_multi_point](geos_buffer_multi_point)
 * [geos_buffer_point](geos_buffer_point)
-* [minkowski_sum](minkowski_sum) - *a buffer is the Minkowski sum with a disc; use minkowski_sum when the kernel is a specific or anisotropic shape rather than a circle*
+* [minkowski_sum](minkowski_sum): a buffer is the Minkowski sum with a disc; use minkowski_sum when the kernel is a specific or anisotropic shape rather than a circle
 * [minkowski_difference](minkowski_difference)
 * [Composition](Composition)
 

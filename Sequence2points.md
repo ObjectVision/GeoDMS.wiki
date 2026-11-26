@@ -17,9 +17,8 @@ The function generates three [[subitems|subitem]]:
 They are the arguments that [[points2sequence]] takes to build the arcs/polygons again:
 `points2sequence(RoadPointSet/point, RoadPointSet/sequence_rel, RoadPointSet/ordinal)` for the example below.
 
-**Since GeoDMS 18.0.2** the relation is only available as `sequence_rel`. Before GeoDMS 8.9.0 it was
-called `SequenceNr`, and up to 18.0.1 that name still worked next to `sequence_rel`. A configuration
-that refers to `.../SequenceNr` now fails with *Unknown identifier*; replace it with `sequence_rel`.
+The relation is named `sequence_rel`. A configuration that refers to `.../SequenceNr` fails with
+*Unknown identifier*; replace it with `sequence_rel`.
 
 Names are case insensitive, so `Point`, `Sequence_rel` and `Ordinal` resolve as well, but the engine
 records these three in lower case, so another spelling is reported as a

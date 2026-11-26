@@ -49,8 +49,6 @@ attribute<uint32> argmaxABC (DomDomain) := argmax(A, B, C);
 
 *DomDomain, nr of rows = 10*
 
-*In earlier versions (before 7.202) a null value in one of the arguments could result in a null value of the resulting data item.*
-
 ## see also
 
 - argmax_uint16, a version of the argmax function resulting in a uint16 data item

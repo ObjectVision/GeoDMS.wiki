@@ -10,7 +10,7 @@ geos_polygon(*polygon_data_item*) results in a data item with the same domain as
 
 The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
-Only [dpoint](Dpoint) (double precision) coordinates are fully supported for GEOS-based polygon operations. For [fpoint](Fpoint) coordinates a deprecation warning is issued; use [bg_polygon](bg_polygon) or convert to dpoint.
+Only [dpoint](Dpoint) (double precision) coordinates are supported for GEOS-based polygon operations. For [fpoint](Fpoint) coordinates the operator fails with *Cannot find operator for these arguments*. Convert the geometry to dpoint first, for example `geos_polygon(geometry[rdc_dpoint])` with a dpoint unit `rdc_dpoint` in the same coordinate system.
 
 ## applies to
 
@@ -19,7 +19,7 @@ Only [dpoint](Dpoint) (double precision) coordinates are fully supported for GEO
 ## conditions
 
 1. The [composition type](Composition) of the *polygon_data_item* needs to be polygon.
-2. The order of points in the *polygon_data_item* needs to be clockwise for exterior bounds and counterclockwise for holes (right-hand-rule). **Since GeoDMS 20.19.0** a feature whose rings are *all* flipped is read correctly anyway and comes back correctly wound; before that its outer ring was silently dropped and a lake was promoted to outer ring. A feature that is only *partly* flipped still needs [fix_winding_order](fix_winding_order). See [Point order in polygons](Point-order-in-polygons#what-the-readers-accept).
+2. The order of points in the *polygon_data_item* needs to be clockwise for exterior bounds and counterclockwise for holes (right-hand-rule). A feature whose rings are *all* reversed is read correctly anyway and comes back correctly wound. A feature that is only *partly* flipped still needs [fix_winding_order](fix_winding_order). See [Point order in polygons](Point-order-in-polygons#what-the-readers-accept).
 
 ## since version
 

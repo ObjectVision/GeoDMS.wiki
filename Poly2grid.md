@@ -17,14 +17,9 @@ The resulting data item has:
 
 ## description
 
-Since 7.020 the poly2grid function is based on a similar function in GDAL. The explicit gdal_poly2grid function with the same signature is a synonym for the poly2grid function since 7.020.
+The poly2grid function is based on a similar function in GDAL.
 
-Between the versions 6.025 and 7.020, the poly2grid function used a GDI function to convert data items of polygon domains to grid domains. This function is still available as gdi_poly2grid, with the same signature as poly2grid. The function is faster than the new function based on GDAL, but can result in invalid results on some graphic devices supporting a limited set of colors.
-
-In versions before 6.025 the point_in_polygon function was used for this purpose. This is still possible, but it is advised to use the poly2grid function instead as it is much faster.
-
-In earlier versions, a third argument was used, the *subPixelFactor*. A higher value meant more accurate results, but also more processing time.
-From version 7.020 on, with the implementation of the GDAL function, a value of one for this *subPixelfactor* already results in accurate results. This third argument has become obsolete.
+The [[point_in_polygon]] function can also relate the cells of a grid to polygons, but poly2grid is much faster.
 
 ## applies to
 

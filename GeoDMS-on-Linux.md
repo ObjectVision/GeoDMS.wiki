@@ -1,68 +1,58 @@
-## install Wine
+GeoDMS runs natively on Linux. Each release has a Linux build, the `.l` flavour, with both the GUI (GeoDmsGuiQt) and the command-line program [[GeoDMSRun]]. It is built and tested on Ubuntu 24.04 (x64). Wine is not needed.
 
-In order to run GeoDMS on Linux we recommend using wine which can be downloaded [here](https://wiki.winehq.org/). Follow the installation instructions for your specific Linux flavor from the wine download [page](https://wiki.winehq.org/Download). After installation open a terminal and confirm that wine works using for instance `wine --version`.
+## download
 
+The [GeoDMS releases](https://github.com/ObjectVision/GeoDMS/releases) page offers two Linux packages per version:
 
-## configure wine for GeoDMS
-Open a terminal and run `winecfg` to open the wine configuration manager. Navigate to the libraries tab and make sure that the following libraries prioritize native- over the built-in implementation:
+- `GeoDms<version>.l-linux-x64.deb`: a Debian package, for Ubuntu and other Debian-based distributions;
+- `GeoDms<version>.l-linux-x64.tar.gz`: a tarball with the same files, for other distributions or for an installation without root rights.
 
-![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/ffd122a5-c47c-4988-b844-d14a329782df)
+Next to the tarball are a `.sha256` checksum and a `.sha256.p7s` signature. The file `VERIFY.md` in the tarball explains how to check them.
 
-## installing GeoDMS
+## installing the Debian package
 
-Download the desired GeoDMS version from
-[GeoDms Releases](https://github.com/ObjectVision/GeoDMS/releases) and execute the following
-command from the directory where you saved the setup program:
+Install the package with apt, so that apt also installs the packages it depends on:
 
-`$ wine GeoDms14.3.2-Setup-x64.exe`
+```
+sudo apt install ./GeoDms20.28.0.l-linux-x64.deb
+```
 
-**Note: the filename of the setup program will vary for different
-versions of GeoDMS**
+The filename differs per version. The package installs GeoDMS in `/opt/ObjectVision/GeoDms<version>.l` and adds _GeoDMS <version>.l_ to the applications menu of the desktop. Every version has the same package name, `geodms`, so installing a newer package replaces the older one. To keep two versions side by side, use the tarball for one of them.
 
-## Running dms configuration using GeoDmsRun.exe
-GeoDmsRun.exe has been experimentally tested. In a terminal navigate to the GeoDMS installation folder and run:
+The package depends on a few X11 libraries for the GUI (`libxcb-*` and `libxkbcommon-x11-0`) and on `python3` with `python3-psutil` for the supplied command-line utilities. Qt itself is part of the package.
 
-`wine ./GeoDmsRun.exe /home/cicada/Documents/dev/wine_geodms/test_config/GeoDMS-Test/Storage_gdal/cfg/regression.dms export_all`
+## installing the tarball
 
-## known issues
-GeoDmsGuiQt.exe does not work at the moment using Wine, see:
-![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/a7f71abf-f1f7-4437-b4ab-1122a9f98830)
+Extract the tarball in any folder:
 
+```
+tar -xzf GeoDms20.28.0.l-linux-x64.tar.gz
+```
 
-When opening .dms configuration files, you will notice errors. These
-errors possibly have to do with incompatibilities in the Multi-threading
-DLL's supplied with Wine.
+This creates a folder `GeoDms<version>.l-linux-x64` with the same tree as the Debian package. The programs are in its subfolder `opt/ObjectVision/GeoDms<version>.l`, and they run from there; you can also move that subfolder elsewhere. The desktop entry under `usr/share/applications` points to `/opt/ObjectVision/...`, so it only works when you copy the tree to `/`. Install the X11 libraries named above if the GUI does not start.
 
-## testing & debugging using Wine
+## running GeoDMS
 
-It's best to primarily test with the GeoDmsRun.exe, to make sure that
-runtime-problems don't stem from GUI-elements. Only when tests using
-GeoDmsRun.exe are running smoothly, should you test using GeoDmsGui.exe.
+Start the GUI from the applications menu, or with the `geodms` launcher in the installation folder:
 
-Wine supports extensive debugging features. These can be activated using
-the following command-line syntax:
+```
+/opt/ObjectVision/GeoDms20.28.0.l/geodms <path>/config.dms
+```
 
-`$ WINEDEBUG=+relay,+seh,+tid,+loaddll wine GeoDmsRun.exe [/LLogFileName] {ConfigFileName} {ItemNames} > {DebugLogFile} 2>&1`
+Run a configuration without the GUI with GeoDmsRun:
 
-Notes:
+```
+/opt/ObjectVision/GeoDms20.28.0.l/GeoDmsRun <path>/config.dms <item>
+```
 
--   `[/LLogFileName]` is optional
--   `{ConfigFileName}` and `{ItemNames}` should be provided as normal
-    when using GeoDmsRun.exe
--   The `>` part is a Linux shell-directive to redirect the output of
-    the process to the file specified after `>`. You could of course
-    leave this (and everything following it on the command-line) out, so
-    that the output will be to the terminal instead, but that will cause
-    a lot of output scrolling by quickly.
-    It is also possible to use `>>` in order to *append* to that file
-    (using `>` will overwrite each time the command-line is executed),
-    but please note that repeated runs of the command-line using the
-    append-directive may quickly result in a very big output file!
--   `{DebugLogFile}` is a path to a file that will be used for the
-    (rather extensive!) Wine debugging output
--   The final `2>&1` is a Linux shell-directive to redirect both STDERR
-    and STDOUT to the same location, being the output file specified as
-    `{DebugLogFile}`
+The arguments are the same as on Windows, see [[Command line options]] and [[User Guide GeoDMS RUN|User-Guide-GeoDMS-Run]]. The only difference is that options start with `-` instead of `/`, for instance `-L<LogFile>`.
 
-You can find more information on the available Debug Channels for Wine
-[here](https://wiki.winehq.org/Debug_Channels)
+## settings and folders
+
+There is no registry on Linux. GeoDMS keeps the settings of the GUI options dialogs in `~/.config/geodms/geodms.ini` (or under `$XDG_CONFIG_HOME/geodms` when that variable is set).
+
+Without a setting, the LocalData folder is `/tmp/geodms/LocalData` and the SourceData folder is `/tmp/geodms/SourceData`. Set your own folders in the [[Local machine Options dialog]]; see [[Folders and Placeholders]] for what they are used for. Use forward slashes in paths in a configuration, as they work on both systems.
+
+## not on Linux
+
+The Linux build does not include the `geodms` Python extension; see [[Installation Instructions|Installation-Instructions]].

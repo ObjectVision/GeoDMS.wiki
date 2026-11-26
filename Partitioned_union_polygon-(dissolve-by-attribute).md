@@ -1,5 +1,7 @@
 *[[Geometric functions]] partitioned_union_polygon (dissolve by attribute)*
 
+The name partitioned_union_polygon is not an operator: an expression that uses it fails with an unknown-operator error. The dissolve by attribute is the dissolve with the relation as second argument: [[bp_union_polygon]](*polygon_data_item*, *relation*) in the [[boost polygon]] implementation, so writing `bp_union_polygon` for `partitioned_union_polygon` repairs such an expression. The other implementations are [[geos_union_polygon]], [[bg_union_polygon]], [[cgal_union_polygon]] and [[dms_union_polygon]]; see [[polygon operators]] for the choice between them.
+
 ![](images/Union_polygon_part_w320.png)
 
 ## syntax
@@ -32,7 +34,7 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 
 ## since version
 
-7.042
+7.042; removed in 20.7.0
 
 ## performance
 
@@ -42,7 +44,7 @@ O(n * m * log m) where n = number of polygons and m = average vertices per polyg
 
 ```
 attribute<ipoint> geometry (polygon, region) := 
-   partitioned_union_polygon(ipolygon(district/geometry), region_rel);
+   bp_union_polygon(ipolygon(district/geometry), region_rel);
 ```
 
 ## see also

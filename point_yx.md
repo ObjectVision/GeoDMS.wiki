@@ -41,9 +41,8 @@ attribute<fpoint> pointYX (ADomain) := point_yx(Ycoord, Xcoord, fpoint);
 
 *ADomain, nr of rows = 5*
 
-_1) since GeoDMS 20.14.0 the table view renders a point as `xy(x; y)`, which states the
-coordinate order rather than leaving it to the reader; before that it showed the untagged
-`{y, x}`. See [[XY-order]]._
+_1) The table view renders a point as `xy(x; y)`, which states the coordinate order rather than
+leaving it to the reader. See [[XY-order]]._
 
 ## see also
 * [[point_xy]]

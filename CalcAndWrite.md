@@ -6,7 +6,7 @@
 
 ## description
 
-**Since GeoDMS 20.16.0.** CalcAndWrite posts the configured _string message_ in the EventLog once _item_ has finished calculating, and results in that same _item_, unchanged.
+CalcAndWrite posts the configured _string message_ in the EventLog once _item_ has finished calculating, and results in that same _item_, unchanged.
 
 It is [[PhaseContainer]]'s message without PhaseContainer's fence. A PhaseContainer also posts a message when it is done, but it exists to *serialise* work: everything scheduled after it waits for it. If all you want is to be told that something is ready, that synchronisation is a price you did not ask to pay. CalcAndWrite schedules nothing extra and copies nothing — its result *is* its first argument — so wrapping an item in it does not change what is calculated, only what is reported.
 
@@ -34,3 +34,7 @@ expensive(x) is ready [[/expensive_result]]
 ## see also
 
 - [[PhaseContainer]] - *the same message, plus a fence that serialises the calculation*
+
+## since version
+
+20.16.0

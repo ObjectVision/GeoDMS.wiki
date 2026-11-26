@@ -1,5 +1,7 @@
 _[[Background layer]]_
 
+This script configures a background layer in Webmercator (EPSG:3857) from the map tiles of OpenStreetMap at tile.openstreetmap.org.
+
 ## script
 
 ```

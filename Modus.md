@@ -14,7 +14,7 @@
 
 An attribute might contain multiple most occurring non null values. In these cases, the modus function results in the lowest most occurring non null value, independent from the sequence of the values in the attribute, see also example 2.
 
-Values of an integer [[value type]] that lie outside the range of the values unit of *a* are counted like any other value, and can be the result. Such values occur, for instance, where a [[switch|Switchcase]] gives a sentinel value beyond the last class in its last case: the result takes the values unit of the first case, whose range does not contain the sentinel. *Since 20.23.1* this also holds for modus(*a*, *relation*) where the counts are kept in a table (see performance); before, that case left such values out, and counted them otherwise.
+Values of an integer [[value type]] that lie outside the range of the values unit of *a* are counted like any other value, and can be the result. Such values occur, for instance, where a [[switch|Switchcase]] gives a sentinel value beyond the last class in its last case: the result takes the values unit of the first case, whose range does not contain the sentinel. This also holds for modus(*a*, *relation*) where the counts are kept in a table (see performance).
 
 ## applies to
 

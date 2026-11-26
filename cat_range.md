@@ -66,13 +66,13 @@ unit<uint32> Province := cat_range(1, 13)
 2. spoint domain unit
 
 ```
-unit<spoint> GridDomain := cat_range(spoint, point(10s, 14s), point(15s, 19s))
+unit<spoint> GridDomain := cat_range(spoint, point_yx(10s, 14s), point_yx(15s, 19s))
 { 
    attribute<.> id := id(.);
 }
 ```
 
-GridDomain/id, as rendered since GeoDMS 20.14.0 (before that: `{10, 14}` for the first cell, see [[XY-order]])
+GridDomain/id, rendered with tagged coordinates (see [[XY-order]])
 
 |            |            |            |            |            |
 |-----------:|-----------:|-----------:|-----------:|-----------:|

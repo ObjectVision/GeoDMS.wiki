@@ -99,11 +99,9 @@ The dbf file is configured as StorageName of the domain unit. The number of elem
 
 The feature attribute with the coordinates is configured as subitem of the domain unit. This attribute is read from the explicitly configured .shp file. The .shx file is not configured, the file needs to be available in the same folder as the .shp file.
 
-**Since GeoDMS 17.0.0 the [[StorageType]] has to be spelled out.** Before that, a StorageName ending in .shp selected this storage manager on its extension; the extension now maps to [[gdal.vect]] instead. Reading mostly still succeeds through GDAL, so a configuration without a StorageType keeps working, but it is then read by a stricter reader: GDAL refuses a [[polygon]] whose rings are not closed, with _Check Failed Error: ring->getY(0) == ring->getY(numPoints-1)_, where this storage manager reads such a ring and closes it itself.
+The [[StorageType]] has to be spelled out: a StorageName ending in .shp without a StorageType selects [[gdal.vect]], not this storage manager. Reading then mostly succeeds as well, but GDAL is the stricter reader: it refuses a [[polygon]] whose rings are not closed, with _Check Failed Error: ring->getY(0) == ring->getY(numPoints-1)_, where this storage manager reads such a ring and closes it itself.
 
-A shapefile the GeoDMS itself wrote **before 20.19.2** can be exactly such a file, because both writers stored the rings of a polygon as the value held them — see _polygon rings are closed on write_ under Write below. Reading such an older file back needs `StorageType = "shp"`, or rewriting it with 20.19.2 or later.
-
-**Since GeoDMS 20.23.1** a point shapefile with a null-shape record (shape type 0, a feature without geometry, as shapelib and GDAL write it) is read, that record as a [[null]] point. Before, such a file could not be read at all: the record was rejected for being shorter than a point. A record that is neither a point nor a null shape is reported as a corrupt file, with its record number.
+A point shapefile with a null-shape record (shape type 0, a feature without geometry, as shapelib and GDAL write it) is read with that record as a [[null]] point. A record that is neither a point nor a null shape is reported as a corrupt file, with its record number.
 
 The difference between the configuration of points, arcs and polygons is the configured [[composition type|composition]].
 </details>
@@ -111,8 +109,7 @@ The difference between the configuration of points, arcs and polygons is the con
 ## Write
 
 A shapefile without its `.dbf` is not a complete shapefile: QGIS opens one, ArcGIS Pro refuses
-it. If an export produced no `.dbf`, see [[Export primary data]] — two defects that caused
-exactly that were fixed in GeoDMS 20.18.0.
+it. If an export produced no `.dbf`, see [[Export primary data]].
 
 The GeoDMS supports two ways of writing ESRI Shapefiles:
 
@@ -125,26 +122,12 @@ The GeoDMS supports two ways of writing ESRI Shapefiles:
 
 ### polygon rings are closed on write
 
-**Since GeoDMS 20.19.2** both writers close the rings of a [[polygon]] as the ESRI specification
+Both writers close the rings of a [[polygon]] as the ESRI specification
 requires: where the value does not repeat a ring's first point at the end, the writer appends it.
 This applies to [[gdalwrite.vect]] and to the shapefile/[[dbf]] storage manager alike, and it is the
 only place where the written coordinates differ from the ones the [[feature attribute]] holds.
-
-**Before 20.19.2** the rings were stored exactly as held, so a value with an unclosed ring produced a
-file that violates the specification and that the GeoDMS's own default reader refuses:
-
-```
-gdal Warning(1): Non closed ring detected. To avoid accepting it, set the
-                 OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
-Check Failed Error: ring->getY(0) == ring->getY(numPoints-1)
-```
-
-Only `StorageType = "shp"` read such a file back, because that reader closes a ring itself, so the
-defect stayed invisible in a configuration that wrote and re-read with the same storage manager and
-surfaced the moment the file went to [[gdal.vect]], QGIS or ArcGIS. Note that a value can only be
-unclosed when the [[polygon]] has a **single** ring: a multi-ring value delimits its rings by a point
-that repeats the ring's own first point, so its rings are closed by construction. Files written by an
-older version stay as they are; rewrite them, or read them with `StorageType = "shp"`.
+A value can only be unclosed when the [[polygon]] has a single ring: a multi-ring value delimits its
+rings by a point that repeats the ring's own first point, so its rings are closed by construction.
 
 Closing at write time does not repair a point sequence that is wrong in other ways. Winding order is
 not touched here — see [[Point order in polygons]] and [[fix_winding_order]].
@@ -253,18 +236,34 @@ The dbf file is configured as StorageName of the domain unit. The attributes (wi
 
 The feature attribute is written to the explicitly configured .shp file. An index file is also written together with it, with the same name but with the .shx extension.
 
-**Since GeoDMS 20.23.1** a write that fails, on a full disk or a share that went away, is an error; it left a truncated .shp, .shx or .prj that was reported as written. A shapefile holds at most 4 GB, since its header counts the length in 16-bit words in 32 bits; a feature attribute that needs more is refused before anything is written, where it was written with a wrapped length. Write such data in parts.
+A write that fails, on a full disk or a share that went away, is an error. A shapefile holds at most 4 GB, since its header counts the length in 16-bit words in 32 bits; a feature attribute that needs more is refused before anything is written. Write such data in parts.
 
-**Since GeoDMS 20.23.1** a feature attribute with [[composition]] multipoint is written as shape type MultiPoint (8), which this storage manager and [[gdal.vect]] read back as such. Before, it was written as a point shapefile without a single record while the write reported success, so the geometry was lost without a warning. A composition that a shapefile cannot hold is now refused instead of being written as points.
+A feature attribute with [[composition]] multipoint is written as shape type MultiPoint (8), which this storage manager and [[gdal.vect]] read back as such. A composition that a shapefile cannot hold is refused.
 
-**Since GeoDMS 17.0.0 the [[StorageType]] = "shp" is required here**; without it the run stops on the feature attribute and no .shp file is written. Before that, a StorageName ending in .shp selected this storage manager on its extension; the extension now maps to [[gdal.vect]], which cannot write, so the run stops on the feature attribute with _Item has both a Calculation Rule and a read-only storage spec_.
+The [[StorageType]] = "shp" is required here: a StorageName ending in .shp without a StorageType selects [[gdal.vect]], which cannot write, so the run stops on the feature attribute with _Item has both a Calculation Rule and a read-only storage spec_, and no .shp file is written.
 
 Do not configure StorageType = "gdalwrite.vect" on the feature attribute instead. That writes a whole layer, .dbf included, over the .dbf that the domain unit writes, and which of the two survives depends on the order in which they run.
 
-The feature attribute above is called _region_, not _geometry_: this storage manager writes the item that carries the .shp StorageName, whatever its name. The name rule of [[gdalwrite.vect]], where the geometry is recognized by its [[composition]] **since GeoDMS 20.19.2**, applies there and not here.
+The feature attribute above is called _region_, not _geometry_: this storage manager writes the item that carries the .shp StorageName, whatever its name. The rule of [[gdalwrite.vect]], which recognizes the geometry by its [[composition]], applies there and not here.
 
 [[GDAL options]] have no effect on this storage manager, which reads none of them: a .qix spatial index and RESIZE are options of the GDAL ESRI Shapefile driver, see the [[gdalwrite.vect]] subparagraph above.
 
 The difference between the configuration of points, arcs and polygons is the configured [[composition type|composition]].
 </details>
+
+## files written by older versions
+
+A shapefile exported from the GUI by a version before 20.18.0 can lack its `.dbf`: when the feature attribute itself was selected, and for any selected item when the checkbox Use native driver was ticked. Export it again; see [[Export primary data]].
+
+A shapefile written by a version before 20.19.2 can hold a polygon with an unclosed ring, which violates the specification. [[gdal.vect]], the default reader, then reports
+
+```
+gdal Warning(1): Non closed ring detected. To avoid accepting it, set the
+                 OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
+Check Failed Error: ring->getY(0) == ring->getY(numPoints-1)
+```
+
+and QGIS and ArcGIS run into the same defect. Read such a file with `StorageType = "shp"`, which closes a ring itself, or write it again.
+
+A write by a version before 20.23.1 that failed, on a full disk or a share that went away, can have left a truncated .shp, .shx or .prj that was reported as written, and a feature attribute of more than 4 GB was written with a wrapped length. A multipoint feature attribute that the shapefile storage manager wrote before 20.23.1 is a point shapefile without records. Write such files again.
 

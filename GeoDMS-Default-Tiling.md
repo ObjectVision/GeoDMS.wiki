@@ -22,15 +22,15 @@ unit<ipoint> ahn
 }
 ```
 
-# Automatic alignment to the source file's native tiling (GeoDMS 20.1.0)
-Since GeoDMS 20.1.0 ([issue #1098](https://github.com/ObjectVision/GeoDMS/issues/1098)) you can read and aggregate large GeoTiff files **fast, regardless of the file's block size**, *without* retiling the source first.
+# Automatic alignment to the source file's native tiling
+Large GeoTiff files can be read and aggregated fast, whatever the block size of the file, without retiling the source first.
 
-The mechanism is: when a grid [[domain unit]] is **left unbound** (no `:=` expression) and is read from a `gdal.grid` or `tif` storage, GeoDMS no longer forces its own 256x256 default tiling onto that domain. Instead it adopts the *native* block/strip layout of the file (subdividing only where a file block exceeds the internal tile-size limits). As a result GeoDMS reads each on-disk block or strip **exactly once**:
+When a grid [[domain unit]] is left unbound (no `:=` expression) and is read from a `gdal.grid` or `tif` storage, GeoDMS does not impose its own 256x256 default tiling on that domain, but adopts the *native* block or strip layout of the file (subdividing only where a file block exceeds the internal tile-size limits). GeoDMS then reads each block or strip on disk exactly once:
 
 - a 256x256 tiled GeoTiff is read as 256x256 internal tiles;
 - a striped GeoTiff (e.g. AHN's `10000x1` strips, or world data with 42000 or 65000 columns per strip) is read strip-by-strip.
 
-Either way the I/O amplification that occurs when 256x256 reads have to be assembled from many full strips disappears. The [tilesize mismatch warning](#recognizing-tilesize-mismatch) is not raised for such storage-determined domains.
+Either way, no 256x256 tile has to be assembled from many full strips, which would multiply the amount of data read. The [tilesize mismatch warning](#recognizing-tilesize-mismatch) is not raised for such storage-determined domains.
 
 ## StorageTileSizeX / StorageTileSizeY
 Two read-only [[properties|property]] expose the native block size that GeoDMS detected for a storage holder, so you can verify the layout of a file from within the GeoDMS:
@@ -156,7 +156,7 @@ E:/SourceData/AHN/AHN2/DTM/n69GN2.tif of item /Kaartblad/n69GN2/ahn/GridData:
 10000,1 and GeoDMS tiling: 256,256
 ```
 
-The first dimensions (`10000,1`) describe the source file tiling, the second (`256,256`) the GeoDMS internal tiling. When the values differ substantially, either let the grid-domain be [determined by the file](#automatic-alignment-to-the-source-files-native-tiling-geodms-201) (GeoDMS 20.1+, no retiling), or retile the source data as described above.
+The first dimensions (`10000,1`) describe the source file tiling, the second (`256,256`) the GeoDMS internal tiling. When the values differ substantially, either let the grid-domain be [determined by the file](#automatic-alignment-to-the-source-files-native-tiling) (no retiling), or retile the source data as described above.
 
 ## Performance example: AHN raster_merge
 A concrete measurement from [issue #1098](https://github.com/ObjectVision/GeoDMS/issues/1098), processing AHN elevation tiles (originally stored as 10000x1 stripes):

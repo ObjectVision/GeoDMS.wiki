@@ -13,9 +13,9 @@ The following kernel is also used in the [[Potential with kernel]] example.
 container kernel
 {
    unit<uint32> Dist2Range;
-   unit<spoint> pot50km := range(spoint, point(-50s, -50s), point(51s, 51s))
+   unit<spoint> pot50km := range(spoint, point_xy(-50s, -50s), point_xy(51s, 51s))
    {
-      attribute<Dist2Range> distMatr  := dist2(point(0s, 0s, .), Dist2Range);
+      attribute<Dist2Range> distMatr  := dist2(point_xy(0s, 0s, .), Dist2Range);
       attribute<float32>    AbsWeight := distMatr <= 2500 ? 1f : 0f;
    }
 }

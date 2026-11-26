@@ -12,7 +12,7 @@ The operator is applied element-by-element. Both domains need to match, or one o
 
 The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
-This operator is also automatically invoked by the `*` and `&` operators when used with [fpoint](Fpoint) or [dpoint](Dpoint) polygon data items.
+The `*` operator applies this operator to [fpoint](Fpoint) and [dpoint](Dpoint) polygon data items.
 
 ## applies to
 

@@ -1,7 +1,6 @@
 This page describes how to compile GeoDms from source on Windows 11 and up. The process is bound to change through an ongoing effort to make the source code more accessible to the open-source community. This document is written as a chronological guide. Are you stuck or encounter incomplete information? Feel free to open an [issue](https://github.com/ObjectVision/GeoDMS/issues)! 
 
-> **Last updated: 2026-07-10 — describes the build settings as they are for GeoDMS 20.7.0.**
-> The pinned compiler toolset, vcpkg baseline and Qt version below are specific to this release; earlier or later versions may differ.
+> The compiler toolset, vcpkg baseline and Qt version below are pinned per release; where they differ from what this page says, the files in the repository that pin them are authoritative.
 
 ## Install Microsoft Visual Studio Community edition
 Our recommended compilation platform is Microsoft Visual Studio 2026 Community edition, which can be downloaded [here](https://visualstudio.microsoft.com/vs/community/). Make sure the "Desktop development with C++" workload is installed:
@@ -94,11 +93,11 @@ So the only thing a developer needs to do is **open `all22.sln` or run a CMake c
 
 * Alternatively, you can build each component individually by right-clicking it in the Solution Explorer and selecting Build, in the order below (each layer builds only on the layers above it):
 
-> **Reduced in 20.7.0:** the former **Sym** (Symbolic) and **Tic** (Tree Item Classes) DLLs were merged into **Rtc**, cutting the DLL count from 8 to 6. Their sources now live under `rtc\dll\src\sym` and `rtc\dll\src\tic`, and the separate `DmSym` / `DmTic` projects are gone — documentation or scripts that still reference them are out of date.
+Rtc includes the symbolic layer (Sym) and the tree item classes (Tic), with their sources under `rtc\dll\src\sym` and `rtc\dll\src\tic`; there are no separate `DmSym` or `DmTic` projects.
 
 | DLL | Name | Responsibility |
 |-----|------|----------------|
-| Rtc | **R**un-**t**ime **C**ore | Foundation library (as of 20.7.0 also subsumes the former **Sym** and **Tic**): value types, pointers, memory management, serialization and geometry primitives; the LISP-style expression trees (`LispRef`), the expression parser and the rewrite rules; and the core data model (`TreeItem`, `AbstrUnit`, `AbstrDataItem` and related unit / data-item / tree services). Depends on nothing else. |
+| Rtc | **R**un-**t**ime **C**ore | Foundation library: value types, pointers, memory management, serialization and geometry primitives; the LISP-style expression trees (`LispRef`), the expression parser and the rewrite rules; and the core data model (`TreeItem`, `AbstrUnit`, `AbstrDataItem` and related unit / data-item / tree services). Depends on nothing else. |
 | Stx | **S**yn**t**a**x** | Configuration syntax parser; reads `.dms` files and produces the internal representation of a model and its calculation rules. |
 | Stg | **St**ora**g**e | Storage Managers: a generic interface to GDAL, Proj and native implementations (`.shp`, `.dbf`, TIFF, ODBC connections). |
 | Clc | **C**a**lc**ulation | Implementation of the common operators and the calculation engine. |
@@ -168,6 +167,13 @@ sudo apt install -y \
     libxcb-xkb-dev libxkbcommon-x11-dev
 ```
 
+The Python binding needs the headers of CPython 3.12, 3.13 and 3.14. Ubuntu 24.04 has 3.12; the other two come from the deadsnakes PPA. The `-venv` packages are used by `tools/make-and-test-wheels.sh`, which tests the wheels:
+
+```bash
+sudo add-apt-repository -y ppa:deadsnakes/ppa
+sudo apt install -y python3.12-dev python3.12-venv python3.13-dev python3.13-venv python3.14-dev python3.14-venv
+```
+
 ### Install vcpkg
 
 vcpkg is used to build the remaining C++ dependencies (Boost, GDAL, GEOS, PROJ, etc.):
@@ -208,13 +214,15 @@ Output goes to `distr/`. Signing requires a hardware token to be present on the 
 
 ---
 
-## Python bindings (Windows only)
+## Python bindings
 
-The Python binding (`geodms.pyd`) allows GeoDMS to be used as a Python module. It is built automatically as part of the CMake build or the Visual Studio solution — no separate configuration is required as long as Python 3.10 or later is installed and `python.exe` is on your `PATH`.
+The Python binding is the module `geodms`, built once for each CPython version in `python/PythonVersions.txt` (3.12, 3.13 and 3.14; the GLOBIO build uses `python/PythonVersionsGlobio.txt`, which holds 3.9). The Visual Studio solution and the CMake presets build it with the rest of the engine, next to the engine libraries: on Windows as `geodms.cp3XY-win_amd64.pyd`, on Linux as `geodms.cpython-3XY-x86_64-linux-gnu.so`.
 
-`pybind11` is declared in `vcpkg.json` and built automatically with the other dependencies — do **not** `vcpkg install` it by hand (see the vcpkg section above).
+On Windows each version needs a CPython installation, named by the environment variable `PYTHON3XY_ROOT` (for example `PYTHON313_ROOT`), that holds `include\Python.h` and `libs\python3XY.lib`; `PYTHON3XY_INCLUDE_DIR` and `PYTHON3XY_LIBRARIES` can name those two folders instead. On Linux the module does not link libpython, so only the headers are needed, from the package `python3.XY-dev`; on Ubuntu 24.04 the versions 3.13 and 3.14 come from the deadsnakes PPA. `PYTHON3XY_INCLUDE_DIR` can name another folder that holds `Python.h`.
 
-Open a terminal in the build folder where `geodms.pyd` is located and start Python in command-line mode by typing `python`. To test the geodms module, import and evaluate the version function:
+`pybind11` is declared in `vcpkg.json` and built automatically with the other dependencies; do not `vcpkg install` it by hand (see the vcpkg section above).
+
+To try the module, open a terminal in the build output folder, start `python` and evaluate the version function:
 
 ```
 python
@@ -222,71 +230,22 @@ from geodms import version
 version()
 ```
 
-This should return a version string depending on the build time and type:
+This returns a version string that depends on the build time and type:
 
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/549fd537-293a-42de-8152-c5f3d6f81067)
 
-Additionally, you can run `LoadConfigFromPython.py`, located in the LoadConfigFromPython project folder.
+`python/tst/UnitTests.py` tests the module in `bin\Release\x64`, or in the folder named by the environment variable `GEODMS_PYDIR`.
 
-# Distribution: steps to produce a wheel file
+### Wheels
 
-The folder structure should look as follows:
-```
-├── geodms/
-│   ├── gdaldata
-│   ├── proj4data
-│   ├── geodms.pyd
-│   ├── geos.dll
-│   ├── ...
-│   ├── zstd.dll
-├── MANIFEST.in
-├── setup.py
-```
+The wheels on PyPI are made by `tools/make-wheels.py` from a build output folder:
 
-With `MANIFEST.in` containing:
-```
-recursive-include . *
-```
+| Flavour | Build output | PyPI project | Platform tag |
+|---|---|---|---|
+| `m` | `bin\Release\x64` | `geodms` | `win_amd64`, CPython 3.12 to 3.14 |
+| `g` | `bin_GLOBIO\Release\x64` | `geodms-globio` | `win_amd64`, CPython 3.9 |
+| `l` | `build/linux-x64-release/bin` | `geodms` | `manylinux_2_39_x86_64`, CPython 3.12 to 3.14 |
 
-And `setup.py` containing:
-```python
-from setuptools import setup, Extension
-import os
-from setuptools.command.install import install
+A wheel holds the module, the engine libraries with the libraries they need, the GDAL and PROJ resource files, and the licence texts. On Windows delvewheel gives the libraries it bundles names of their own. On Linux GDAL, PROJ and GEOS are linked into the engine libraries, and auditwheel adds unixODBC under a name of its own. The versions of these tools are pinned in `python/wheel-tools.txt`. A wheel over 100 MiB, the limit per file that PyPI sets for a project outside an organisation, stops the script.
 
-class CustomInstall(install):
-    def run(self):
-        install.run(self)
-
-setup(
-    name="geodms",
-    version="x.x.x",
-    packages=["geodms"],
-    include_package_data=True,
-    install_requires=[],
-    cmdclass={'install': CustomInstall},
-)
-```
-
-Make sure the setuptools and wheel modules are installed:
-```
-pip install wheel
-pip install setuptools
-```
-
-Build the wheel:
-```
-python setup.py bdist_wheel
-```
-
-Test wheel installation:
-```
-pip install ./dist/geodms-x.x.x-py3-none-any.whl
-```
-
-Test code:
-```python
-from geodms import geodms
-print(geodms.version())
-```
-
+`tools/make-and-test-wheels.ps1` (Windows, `-Flavour m` or `-Flavour g`) and `tools/make-and-test-wheels.sh` (Linux) make the wheels with that script, check them with `twine check --strict`, and install each one in a fresh venv, where `python/tst/UnitTests.py --installed` must pass; for the GLOBIO wheel `python/tst/GlobioCompatibility.py --installed` must pass as well, in both import orders. `batch\BuildSignAndCreateSetup.bat`, `batch\BuildSignAndCreateSetupGlobio.bat` and `batch\BuildSignAndCreateSetupLinux.bat` run them before packaging and leave the wheels in `distr\`. They are attached to the GitHub release with the setups, and the workflow `.github/workflows/pypi-upload.yml` uploads them to PyPI once the release is a full release. [[Python-bindings]] describes how to install and use them.

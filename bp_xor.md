@@ -12,7 +12,7 @@ The operator is applied element-by-element. Both domains need to match, or one o
 
 The *bp_* prefix of the function name indicates that the implementation of the operator uses the [Boost Polygon](boost-polygon) library, which requires integer coordinates.
 
-This operator is also automatically invoked by the `^` operator when used with [ipoint](Ipoint) or [spoint](Spoint) polygon data items.
+The `^` operator and the function bitxor apply this operator to [ipoint](Ipoint) and [spoint](Spoint) polygon data items; on fpoint and dpoint polygons they apply [[geos_xor]].
 
 ## applies to
 
@@ -31,7 +31,7 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 
 ## since version
 
-15.6.0
+15.6.0; the function bitxor on spoint and ipoint polygons since 20.29.0
 
 ## example
 

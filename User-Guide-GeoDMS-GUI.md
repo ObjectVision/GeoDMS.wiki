@@ -1,9 +1,11 @@
 ![](images/GUI/qt.png)
 
 ## introduction
-This guide focuses mainly on the user, who views the primary data, calculates model results, initiates new cases and makes limited extensions and edits to the configuration. A detailed description of the structure of the client application, the different viewers and the composers is, therefore, given. This user guide does not contain sufficient information for modelers to set up a new configuration or a new calculation scheme. For this purpose, we refer to the section [[How To Model]], describing the basics on how to configure a model with the GeoDMS.
+This guide is mainly for the user who views the primary data, calculates model results, starts new cases, and makes limited extensions and edits to the configuration. It therefore gives a detailed description of the structure of the client application, the different viewers, editors and dialogs.
 
-The GeoDMS GUI is a Windows-based application. This user guide does not describe the generic Windows functionality like how to close, maximize or minimize a window. For more information on these topics refer to your Windows user guide. An Internet connection and installed browser are preferred, as the most current help can be found on this wiki. 
+This user guide does not contain enough information for modellers to set up a new configuration or a new calculation scheme. For that, see the section [[How To Model]], which describes the basics of configuring a model with the GeoDMS.
+
+The GeoDMS GUI runs on Windows and on Linux. This user guide does not describe generic functions of the operating system, such as how to close, maximize or minimize a window. An Internet connection and an installed browser are recommended, as the most current help is on this wiki.
 
 ## topics
 - [[Desktop components]]
@@ -26,30 +28,30 @@ The GeoDMS GUI is a Windows-based application. This user guide does not describe
 
 ## starting the GUI from a shortcut or a script
 
-`GeoDmsGuiQt.exe` accepts a configuration to open, an item to select in it, and a set of *status flags*
-that overrule the user's own settings for that one session:
+`GeoDmsGuiQt.exe` accepts a configuration to open, an item to select in it, and a set of *status flags*.
+The status flags overrule the user's own settings for that one session:
 
 ```
 GeoDmsGuiQt.exe [/L<LogFile>] [/T<TestScript>] [/S<X> /C<X> …] [/noconfig] [<ConfigFile.dms> [<Item>]]
 ```
 
-This is how a project shortcut can open one configuration with, say, hidden items visible (`/SA`) or
+In this way a project shortcut can open one configuration with, for example, hidden items visible (`/SA`) or
 state colours off (`/CC`), without changing the setting for every other project. See
-[[Command line options]] for the arguments, the full status-flag table, and the order they must be
-given in.
+[[Command line options]] for the arguments, the full status-flag table, and the order in which they must be
+given.
 
 ## code analysis (clean-up support)
 
-Configurations, especially for continuing projects with multiple contributors, tend to expand to a level that the overview on the whole configuration gets lost. Configuration parts are added, but less attention is given to removing unused parts of the configuration/source data, partly because it is not always clear which items/data are still 'in use'.
+Configurations tend to grow until nobody has an overview of the whole configuration any more. This is especially true for long-running projects with multiple contributors. Parts are added to the configuration, but less attention goes to removing unused parts of the configuration or source data. One reason is that it is not always clear which items or data are still 'in use'.
 
-The GUI helps the user in finding out unused parts of the configuration/source data. From the [[TreeView]] pop-up menu or the main menu (Tools > Code analysis...) items can be set as:
+The GUI helps the user to find unused parts of the configuration or source data. In the [[TreeView]] pop-up menu or the main menu (Tools > Code analysis...), you can set items as:
 
--   **source** (set source, Alt-K): to find out which other items are using this item.
--   **target** (set target, Alt-B): to find out which other items are used to calculate this item. Additional targets can be added with add target (Alt-N); the selection is reset with clear target.
+-   source (set source, Alt-K): to find out which other items use this item.
+-   target (set target, Alt-B): to find out which other items are used to calculate this item. You can add more targets with add target (Alt-N). Clear target resets the selection.
 
-The items involved are indicated in the TreeView. The aim of this tooling is not to be a fully automatic clean-up procedure, as:
+The TreeView marks the items involved. This tool is not meant to be a fully automatic clean-up procedure, because:
 
--   there is no objective manner to find out if configuration parts/data are not useful anymore.
--   cleaning up configuration files automatically would also mean reformatting, which we think can better be done by the modeller.
+-   there is no objective way to find out whether parts of a configuration or data are no longer useful;
+-   cleaning up configuration files automatically would also mean reformatting them, which we think the modeller can do better.
 
-Furthermore, the Source Descr tab of the [[Detail pages]] can be used to find all data sources used for a certain result or container.
+You can also use the Source Descr tab of the [[Detail pages]] to find all data sources used for a certain result or container.

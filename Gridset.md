@@ -13,7 +13,7 @@ The gridset function has the following arguments:
 - the *baseunit* in which the [[coordinates of the coordinatesystem|how to configure a coordinate system]] are expressed;
 - the *size* of the grid cells in both X and Y directions, expressed in the [[base unit]];
 - the *offset*, the coordinates of the top left coordinate, expressed in the base unit;
-- the *[[value type]]* of the resulting [[domain unit]] (in earlier versions the value type was configured as string, this is not supported anymore).
+- the *[[value type]]* of the resulting [[domain unit]]; a value type given as a string is not supported.
 
 ## applies to
 
@@ -34,32 +34,32 @@ If multiple [[geographic grid domains|geographic grid domain]] are needed, use t
 
 ## example
 ```
-unit<fpoint> rdc_m := range(fpoint, point(300000f,0f), point(625000f,280000f))
-,  label = "rijksdriehoekmeting in meters";
+unit<fpoint> rdc_m := range(fpoint, point_yx(300000f,0f), point_yx(625000f,280000f))
+,  Label = "rijksdriehoekmeting in meters";
 
 1. unit<spoint> rdc_100 := range(
       gridset(
           rdc_m
-         ,point(  -100f,   100f, rdc_m)
-         ,point(625000f, 10000f, rdc_m)
+         ,point_yx(  -100f,   100f, rdc_m)
+         ,point_yx(625000f, 10000f, rdc_m)
          ,spoint
       )
-      ,point(   0s,    0s)
-      ,point(3250s, 2700s)
+      ,point_yx(   0s,    0s)
+      ,point_yx(3250s, 2700s)
    );
 
 2. unit<ipoint> ahn_tiles_gridset :=
       gridset(
                point_rd
-              ,point(-0.5[m], 0.5[m], point_rd)
-              ,point(0f, 0f, point_rd)
+              ,point_yx(-0.5[m], 0.5[m], point_rd)
+              ,point_yx(0f, 0f, point_rd)
               ,ipoint
       );
    unit<ipoint> ahn_tile_I:=
       range(
             ahn_tiles_gridset
-    	   ,point(bbox/y_max, bbox/x_min, point_rd)[ahn_tiles_gridset]
-	   ,point(bbox/y_max, bbox/x_min, point_rd)[ahn_tiles_gridset] 
-            + point(nr_rows_int32, nr_cols_int32, ahn_tiles_gridset)
+    	   ,point_yx(bbox/y_max, bbox/x_min, point_rd)[ahn_tiles_gridset]
+	   ,point_yx(bbox/y_max, bbox/x_min, point_rd)[ahn_tiles_gridset] 
+            + point_yx(nr_rows_int32, nr_cols_int32, ahn_tiles_gridset)
       );
 ```

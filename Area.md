@@ -13,16 +13,11 @@ area(*polygon_data_item*, *valuesunit*) calculates the **surface** of the polygo
 
 The resulting [[values unit]] is configured as second argument.
 
-**Since GeoDMS 20.3.0** that second argument may be left out. area(*polygon_data_item*)
-derives the resulting [[values unit]] from the coordinates themselves: the square of their
-[[metric]], so m2 for a [[coordinate system]] in metres. Use it when you have no values unit
-of your own to name; configure the second argument when you do, since only a configured unit
-can be referred to elsewhere in the model.
-
-**Since GeoDMS 20.19.2** the single-argument form also works on coordinates that have a
-[[metric]], which is the normal case for a projected [[SpatialReference]]. Before 20.19.2 it
-crashed the GeoDMS GUI on exactly those coordinates; only coordinates without a metric, such
-as a plain grid domain, came through. The two-argument form was never affected.
+The second argument may be left out. area(*polygon_data_item*) then derives the resulting
+[[values unit]] from the coordinates themselves: the square of their [[metric]], so m2 for a
+[[coordinate system]] in metres, which is the normal case for a projected [[SpatialReference]].
+Use it when you have no values unit of your own to name; configure the second argument when you
+do, since only a configured unit can be referred to elsewhere in the model.
 
 ## description
 
@@ -42,11 +37,15 @@ rather than negative. Use [[has_correct_winding]] to test the point order, and
 
 ## conditions
 
-The [[metric]] of the [[values unit]] argument must match with the square of the metric of the
-coordinates in the coordinate system. **Since GeoDMS 20.3.0** a matching values unit that is
-not the same size, such as km2 against coordinates in metres, is converted rather than only
-relabelled, and a values unit whose metric does not match at all is reported as a warning and
-still accepted as a label, which is deprecated behaviour.
+The [[metric]] of the [[values unit]] argument must match the square of the metric of the
+coordinates in the coordinate system. A matching values unit that is not the same size, such as
+km2 against coordinates in metres, is converted rather than only relabelled. A values unit whose
+metric does not match at all is deprecated: it is reported as a warning and still accepted as a
+label.
+
+## since version
+
+The one-argument form since 20.3.0; on coordinates with a metric since 20.19.2.
 
 ## example
 

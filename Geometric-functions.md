@@ -1,16 +1,15 @@
-Geometric [[functions|Operators and functions]] calculate with geometries (coordinates) of [[points|point]], [[arcs|arc]] or [[polygons|polygon]]
+Geometric [[functions|Operators and functions]] calculate with the geometries (coordinates) of [[points|point]], [[arcs|arc]] and [[polygons|polygon]].
 
-GeoDMS supports four geometry libraries with different trade-offs. [geos](https://libgeos.org/) is the recommended default for most tasks: it is fast, numerically robust, and supports float64 (dpoint) coordinates. [[boost geometry|boost-polygon]] (prefix `bg_`) also supports float64 and can be used as a fallback. [[boost polygon]] (prefix `bp_`) is an older library that only handles integer coordinates (ipoint, spoint) but is still available. [cgal](cgal) (prefix `cgal_`) is an alternative that may be better suited for specific geometric operations as it is precise, but also much slower.
+Many geometric operations exist in several implementations, and the prefix of the operator name says which. Four come from geometry libraries. `geos_` operators use [[GEOS|Geos]], the recommended default for most tasks: fast and numerically robust. `bg_` operators use boost geometry ([[boost geometry|boost-polygon]]) and are largely superseded by the `geos_` ones. `bp_` operators use [[boost polygon]], which only handles the integer coordinates of spoint and ipoint. `cgal_` operators use [[cgal]], which computes exactly and is much slower.
 
-For most polygon and arc operations, a `geos_` variant should be the first choice. For buffering of points, arcs and polygons, all four libraries provide equivalent operators; the `geos_` variants are recommended unless there is a specific reason to use another.
+The fifth family, `dms_`, is implemented by GeoDMS itself. It works on input that is not valid, with rings that cross, touch or overlap themselves or each other or do not close, which it reads under the even-odd rule, and it takes an optional grid size as the tolerance at which near-coincident vertices and slivers merge. See [[dms polygon operators]] for that family and [[Cleaning invalid polygons]] for a worked example.
 
-**Since GeoDMS 20.20.0** there is a fifth family, prefix `dms_`, implemented by GeoDMS itself as a snap-rounding sweep: [[dms_intersect]], [[dms_union]], [[dms_xor]] and [[dms_difference]]. It is the one to use on input that is not valid, rings that self-intersect, touch, overlap or do not close, which it reads under the even-odd rule, and it takes an optional grid size as the tolerance at which near-coincident vertices and slivers merge. It works on all six point types. See [[dms polygon operators]] for the family and [[Cleaning invalid polygons]] for a worked example.
+[[polygon operators]] shows per operation which of these implementations exist, and compares the libraries. The sub-pages list the operators by the geometry they take:
 
-See the sub-pages below for detailed operator lists:
 - [[point operators]]
 - [[polygon operators]]
+- [[dms polygon operators]]
 - [[point-arc operators]]
 - [[point-polygon operators]]
 - [[arc-polygon operators]]
 - [[coordinate conversion operators]]
-

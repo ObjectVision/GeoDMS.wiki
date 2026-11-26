@@ -1,5 +1,3 @@
-> **Note:** the syntax described on this page is available from GeoDMS version 20.9.0 and later.
-
 An *anonymous function* (also called a function literal or lambda) is a [[function|Function-definition]] written without a name, directly in the place where it is used. It carries the same typed header as a named function — a parameter telescope, an optional type-variable clause, a result type and a body — but no identifier of its own. Anonymous functions are a parse-time convenience: the engine turns each literal into an ordinary function item behind the scenes, so nothing new happens at calculation time.
 
 Use an anonymous function when a small piece of logic is needed exactly once — typically as an [[argument|Argument]] to a [[higher-order function|Generic-function]] such as `compose`, where naming it separately would only add clutter.
@@ -24,14 +22,14 @@ ratio := function(attribute<float64> flw (Road); attribute<float64> cap (Road)) 
 
 ## result-position literal
 
-A function's own result may itself be an anonymous function, written after the `->`. This replaces the older nested `function result(…)` idiom:
+A function's own result may itself be an anonymous function, written after the `->`, instead of a nested `function result(…)`:
 
 ```
 function compose3<V: numerics, D: domains>(f: nuf<V, D>; g: nuf<V, D>) -> nuf<V, D>
     := function(attribute<V> x (D)) -> attribute<V> (D) := f(g(x));
 ```
 
-A result-position literal requires a [[signature-typed|Function-signature]] result; it is rejected under a plain data result type. **Since GeoDMS 20.20.0** that signature is the only spelling: the older `-> function` is not a type and is rejected there too.
+A result-position literal requires a [[signature-typed|Function-signature]] result; it is rejected under a plain data result type. That signature is the only spelling: `-> function` is not a type and is rejected there too.
 
 ## literals in expression positions
 
@@ -68,9 +66,9 @@ A direct consequence: a bare, unparenthesised literal is *not* a valid expressio
 attribute<float64> bad (Road) := function(attribute<float64> x (Road)) -> attribute<float64> (Road) := x + x;
 ```
 
-## v1 limits
+## limits
 
-In this first version an anonymous function literal:
+An anonymous function literal:
 
 -   carries no `using` clause, and
 -   has no named result of its own (the result is given by `:= expr`, or designated by name from a body block).

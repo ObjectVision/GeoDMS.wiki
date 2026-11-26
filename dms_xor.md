@@ -11,7 +11,7 @@ dms_xor(*polygon_data_itemA*, *polygon_data_itemB*) results in a data item with 
 
 The operator is applied element by element. Both domains need to match, or one of the arguments needs to be a [[parameter]] (void domain). An element with an undefined operand is undefined; an element whose symmetric difference is empty is an empty sequence, so dms_xor(A, A) is empty, and the [[area]] of dms_xor(A, B) is the measure of how much two polygons differ.
 
-The *dms_* prefix of the function name indicates that the implementation is GeoDMS's own, a snap-rounding sweep, next to the four geometry libraries behind the bp_, bg_, cgal_ and geos_ prefixes. Unlike those it does not require valid input. Its meaning of a polygon is the **even-odd rule**: a point lies inside the polygon when a ray from that point to infinity crosses the boundary an odd number of times. Rings may self-intersect, self-touch, overlap or touch each other, or fail to close (the last point is connected back to the first), and the orientation of the rings plays no role on input. The result is written in the usual layout, clockwise shells and counter-clockwise holes, without collinear vertices and with the shells and holes ordered by their first vertex, so that A ^ B and B ^ A are the same sequence.
+The *dms_* prefix of the function name indicates that the implementation is GeoDMS's own, a snap-rounding sweep, next to the four geometry libraries behind the bp_, bg_, cgal_ and geos_ prefixes. Unlike those it does not require valid input. Its meaning of a polygon is the even-odd rule: a point lies inside the polygon when a ray from that point to infinity crosses the boundary an odd number of times. Rings may self-intersect, self-touch, overlap or touch each other, or fail to close (the last point is connected back to the first), and the orientation of the rings plays no role on input. The result is written in the usual layout, clockwise shells and counter-clockwise holes, without collinear vertices and with the shells and holes ordered by their first vertex, so that A ^ B and B ^ A are the same sequence.
 
 ### the grid
 
@@ -50,8 +50,8 @@ See [[Cleaning invalid polygons]] for a worked example, including the use of a z
 
 ## see also
 
-* [[dms polygon operators]] - *the family: the even-odd rule, the grid, and what the result looks like*
-* [[Cleaning invalid polygons]] - *the worked example*
-* [[dms_intersect]], [[dms_union]], [[dms_difference]] - *the other three operations of the family*
-* [[geos_xor]], [[bp_xor]], [[bg_xor]], [[cgal_xor]] - *the same operation on the geometry libraries, for valid input; the `^` operator keeps its bp_ (integer) and geos_ (float) binding*
-* [[polygon operators]] - *the operator families side by side*
+* [[dms polygon operators]], the family: the even-odd rule, the grid, and what the result looks like
+* [[Cleaning invalid polygons]], the worked example
+* [[dms_intersect]], [[dms_union]] and [[dms_difference]], the other three operations of the family
+* [[geos_xor]], [[bp_xor]], [[bg_xor]] and [[cgal_xor]], the same operation in the geometry libraries, for valid input; the `^` operator applies bp_xor to spoint and ipoint polygons and geos_xor to fpoint and dpoint polygons
+* [[polygon operators]], the operator families side by side

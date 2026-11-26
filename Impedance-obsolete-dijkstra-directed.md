@@ -18,4 +18,4 @@ Undirected links in a directed graph should be added twice to the linkset, in bo
 
 The [[connect]] function to add new nodes to the network is at the moment not supported for directed graphs. 
 
-Previous users have partially surpassed this problem by first connecting to an undirected version of the graph before directing the graph for the dijkstra_directed function.
+A partial workaround is to connect the new nodes to an undirected version of the graph first, and to direct the graph afterwards for the dijkstra_directed function.

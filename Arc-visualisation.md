@@ -17,6 +17,6 @@ parameter<int16>  PenStyle      := 0s          , DialogType = "PenStyle";
 
 ![](images/Arc_visualisation.png)
 
-**Since GeoDMS 20.23.1** a dashed or dotted PenStyle (1 to 4) is drawn dashed or dotted at any PenWidth in the Windows GUI as well. From 20.0.0 on, and before 20.23.1, the Windows GUI drew such a pen as a solid line once it was wider than one pixel; the GUI on Linux was not affected.
+A dashed or dotted PenStyle (1 to 4) is drawn dashed or dotted at any PenWidth.
 
 Style 5 does not show the arc at all (which can be useful in a classification scheme where some arcs need to be hidden).

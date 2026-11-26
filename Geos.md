@@ -1,15 +1,15 @@
 [GEOS (Geometry Engine, Open Source)](https://libgeos.org/) is a C/C++ geometry library, developed as a port of the Java [JTS Topology Suite](https://locationtech.github.io/jts/). It implements the OGC Simple Features geometry model and is also used by, among others, QGIS, PostGIS and Shapely. In the GeoDMS, GEOS is used alongside the [[cgal]], [[boost geometry|boost-polygon]] and [[boost polygon]] libraries for geometric functions (functions with the *geos_* prefix).
 
-GEOS-based operators in the GeoDMS perform their calculations on double precision (float64) coordinates. Unlike the [[boost polygon]] operators, coordinates do not need to be cast to integer values first. For most polygon operations, the *geos_* operators are the recommended choice, as they combine good performance with reliable results.
+GEOS-based operators in the GeoDMS perform their calculations on double precision (float64) coordinates. The element-by-element set operations, the buffers and the simplify operators take every point type; the clean, dissolve, split, overlay, connectivity and Minkowski operators take dpoint only. Unlike the [[boost polygon]] operators, coordinates do not need to be cast to integer values first. For most polygon operations, the *geos_* operators are the recommended choice, as they combine good performance with reliable results.
 
 ## operators
 
 Element-by-element set operations on two polygon data items:
 
-- [[geos_intersect]] - *element-wise intersection of two polygon arrays; also invoked by the `*` and `&` operators for fpoint/dpoint polygon data items*
-- [[geos_union]] - *element-wise union of two polygon arrays; also invoked by the `+` and `|` operators for fpoint/dpoint polygon data items*
-- [[geos_difference]] - *element-wise difference of two polygon arrays (A minus B); also invoked by the `-` operator for fpoint/dpoint polygon data items*
-- [[geos_xor]] - *element-wise symmetric difference of two polygon arrays; also invoked by the `^` operator for fpoint/dpoint polygon data items*
+- [[geos_intersect]] - *element-wise intersection of two polygon arrays; also applied by the `*` operator to fpoint and dpoint polygons*
+- [[geos_union]] - *element-wise union of two polygon arrays; also applied by the `+` operator to fpoint and dpoint polygons*
+- [[geos_difference]] - *element-wise difference of two polygon arrays (A minus B); also applied by the `-` operator to fpoint and dpoint polygons*
+- [[geos_xor]] - *element-wise symmetric difference of two polygon arrays; also applied by the `^` operator to fpoint and dpoint polygons*
 
 Cleaning, dissolving and splitting:
 
@@ -38,18 +38,19 @@ Simplification:
 
 ## relation to the bg_, bp_ and cgal_ families
 
-The GeoDMS offers geometric operations based on four libraries, recognizable by the prefix of the function name:
+The GeoDMS offers geometric operations in five families, recognizable by the prefix of the function name:
 
 - *geos_*: GEOS, double precision coordinates, recommended for most use cases
 - *bg_*: [[boost geometry|boost-polygon]], floating point coordinates
 - *bp_*: [[boost polygon]], integer coordinates only
 - *cgal_*: [[cgal]], exact predicates and constructions, for cases where maximum numerical precision is required
+- *dms_*: implemented by GeoDMS itself, for input that is not valid, see [[dms polygon operators]]
 
-Several *bg_* operators were succeeded by their *geos_* equivalents; for new model configurations the *geos_* variants are advised. See [[polygon operators]] for the full overview per library.
+For new model configurations the *geos_* operators are advised over their *bg_* equivalents. See [[polygon operators]] for the operators of all families side by side.
 
 ## since version
 
-Most *geos_* operators are available since GeoDMS version 14.0. The family has been extended in later versions, for instance with [[geos_buffer_multi_polygon]] (version 18) and the generic [[geos_buffer]] (version 20.2.0).
+Most *geos_* operators since 14.0; [[geos_buffer_multi_polygon]] since 18, [[geos_buffer]] since 20.2.0, and the `^` operator on fpoint and dpoint polygons since 20.29.0.
 
 ## see also
 

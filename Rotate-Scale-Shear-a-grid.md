@@ -31,9 +31,9 @@ container parameters
 
 unit<fpoint> domain; 
 unit<spoint> rotated_grid_domain := 
-   range(domain, point(0s, 0s), point(parameters/aantalkolommen[int16], parameters/aantalrijen[int16]));
+   range(domain, point_yx(0s, 0s), point_yx(parameters/aantalkolommen[int16], parameters/aantalrijen[int16]));
 
-unit<spoint> conversion_matrix := range(spoint, point(0s,0s), point(2s,2s))
+unit<spoint> conversion_matrix := range(spoint, point_yx(0s,0s), point_yx(2s,2s))
 ,  Using = "parameters"
 {
     attribute<float32> A_stretch  := union_data(., Y_stretch_factor, 0f, 0f, X_stretch_factor);
@@ -45,10 +45,11 @@ unit<spoint> conversion_matrix := range(spoint, point(0s,0s), point(2s,2s))
     attribute<float32> Result     := AxBxC;
 }
 
-unit<upoint> grid_coords := range(upoint, point(0,0), point(2, #rotated_grid_domain))
+unit<upoint> grid_coords := range(upoint, point_yx(0,0), point_yx(2, #rotated_grid_domain))
 {
+   attribute<rotated_grid_domain> cell := grid_domain/cell[pointcol(id(.))[grid_domain]];
    attribute<float32> rotated_grid := 
-      union_data(., pointcol(id(rotated_grid_domain))[float32], pointrow(id(rotated_grid_domain))[float32]);
+      pointrow(id(.)) == 0 ? pointcol(cell)[float32] : pointrow(cell)[float32];
    attribute<float32> rd           := matr_mul(conversion_matrix/Result, rotated_grid, .);
 }
 
@@ -57,9 +58,14 @@ unit<uint32> grid_domain := range(uint32, 0, #rotated_grid_domain)
 ,  DialogData = "rotated_grid_rd"
 ,  DialogType = "map"
 { 
+   attribute<rotated_grid_domain> cell := union_data(., id(rotated_grid_domain));
    attribute<Geography/rdc_meter> rotated_grid_rd  := 
-     point( first(grid_coords/rd, pointcol(id(grid_coords))[.]) + Y_org
+     point_yx( first(grid_coords/rd, pointcol(id(grid_coords))[.]) + Y_org
 	   , last(grid_coords/rd, pointcol(id(grid_coords))[.]) + X_org
      , geography/rdc_meter);
 }
 ```
+
+Each column of the matrix domain `grid_coords` stands for one cell of `rotated_grid_domain`: the cell that `grid_domain/cell` gives for the element of `grid_domain` with the same number. Row 0 of `rotated_grid` holds the column number of that cell and row 1 its row number. After the multiplication by `conversion_matrix/Result`, row 0 of `rd` holds the Y and row 1 the X of the point, relative to `Y_org` and `X_org`.
+
+`rotated_grid` looks up the cell of each element by its column, instead of filling the two rows with [[union_data]]: union_data fills a domain in the order of its elements, and in a grid domain that is larger than one tile, such as `grid_coords`, that order runs tile by tile (see [[GeoDMS Default Tiling]]) and not row by row. The column numbers would then not end up in row 0 and the row numbers in row 1, where [[matr_mul]] takes them.

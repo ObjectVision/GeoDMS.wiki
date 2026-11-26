@@ -7,11 +7,11 @@
 
 ## definition
 
-The dist_info(*arcs*, *points*) function is used to get the distance between the point from the *points* and the CutPoint on the arc/polygon outline from the *arcs*. This is the same as the dist attribute from the [[connect_info]] function. **Since GeoDMS 20.23.1** the distance to the nearest arc is also found for integer coordinates (ipoint, spoint) where, before, a farther arc found first could hide a nearer one, and its distance was reported (#1289; see [[connect]]).
+The dist_info(*arcs*, *points*) function is used to get the distance between the point from the *points* and the CutPoint on the arc/polygon outline from the *arcs*. This is the same as the dist attribute from the [[connect_info]] function.
 
-**Since GeoDMS 20.19.2** the two geometry arguments may be given in the other order: dist_info(*points*, *arcs*) results in an [[attribute]] of the domain unit of the *arcs*, holding for each arc the distance to the nearest of the *points*. This is the same as the dist attribute of the reversed [[connect_info]]; see that page for what the reversed order means and for the domain unit of the optional *maxSqrDist*. An arc for which no point qualifies gets the maximum float value.
+The two geometry arguments may also be given in the other order: dist_info(*points*, *arcs*) results in an [[attribute]] of the domain unit of the *arcs*, holding for each arc the distance to the nearest of the *points*. This is the same as the dist attribute of the reversed [[connect_info]]; see that page for what the reversed order means and for the domain unit of the optional *maxSqrDist*. An arc for which no point qualifies gets the maximum float value.
 
-**Since GeoDMS 20.29.0** dist_info(*arcs*, *points*) finds the nearest segment of a long arc or polygon without reading all its segments (#1334): on one machine, 1 million points to 400 rings of 10 001 vertices take 0.7 s instead of 16 s. See the performance section of [[connect]]. The results are the same.
+dist_info(*arcs*, *points*) finds the nearest segment of a long arc or polygon without reading all its segments: on one machine, 1 million points to 400 rings of 10 001 vertices take 0.7 s. See the performance section of [[connect]] for how; the result is the same as that of a search through every segment.
 
 **Since GeoDMS 20.29.0** it also takes the candidate arcs nearest first (#1334), which matters among many short arcs: on a laptop, 1 million points to the same rings cut into 4 million arcs of two points take 7 to 9 s instead of 118 to 240 s. The results are the same.
 
@@ -27,6 +27,10 @@ The *arcs* should contain unique geometries. Use the [[unique]] function to make
 ## conditions
 
 The values type of *arcs* and *points* must match.
+
+## since version
+
+The reversed argument order, dist_info(*points*, *arcs*), since 20.19.2.
 
 ## example
 ```

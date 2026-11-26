@@ -4,28 +4,27 @@ By default, the order and interpretation of the two-point coordinates in the Geo
 
 ## setting
 
-Later on, when the GeoDMS was used more and more for projects using also (and mainly) [[vector data]], a setting was introduced in the config.ini to set the coordinate order to (X, Y) to overrule the default (Y, X) order.
+The order of the two coordinates is stated in the name of the operator: [[point_xy]](first, second, optional coordinate unit) takes the X coordinate first, the traditional GIS order, and [[point_yx]](first, second, optional coordinate unit) takes the Y coordinate first.
 
-**YX**: For projects with mainly [[grid data]], we did advise to keep the default orientation Y, X. No settings have to be added to the config.ini, or the following setting can be added:
+The obsolete [[point function]] point(first, second, optional coordinate unit) does not state the order in its name; the setting `ConfigPointColRow` in the config.ini of the project states it. A call to point is an error, _'point': unknown operator and no template or function was found with this name_, and GeoDMS ignores the setting. In a config.ini, the setting
 
 ```
 ConfigPointColRow=0
 ```
 
-**XY**: For projects with mainly [[vector data]], we did advise to overrule the order to X, Y by the following setting in the config.ini file:
+or no setting at all stands for the default order Y, X, the usual choice for projects with mainly [[grid data]], and
 
 ```
 ConfigPointColRow=1
 ```
 
-Starting from GeoDMS 14.9.0, the point function and point literal syntax are marked as deprecated as part of a step-by-step plan to phase out the use of the (sometimes unexpected) configuration of the coordinate order with this setting. 
-* Starting from GeoDMS 14.9.0, the advice is to use point_xy(first, second, optional coordinate unit) to specifically provide coordinates in traditional GIS-order. Using functions that depend on the ConfigPointColRow setting now produces a deprecation warning. For the PROJ functions, all coordinates are converted from DMS-order to projection-specific order and, after conversion back, depending on the destination CRS.
-* We've planned to internally revert the (first=row, second=col) order to (first=x, second=y) order to guarantee that DMS-order == traditional-GIS-order in GeoDMS 15.0.0; we expect the [[area]] function and boost::polygon clipping functions to be unaffected (as its implementation takes the definition of the DMS-order into account). Still, conversions to string, CSV output, and table-column representation will be affected.
-* in a later version, the old functions that depend on the ConfigPointColRow setting will become obsolete.
+for the order X, Y, the usual choice for projects with mainly [[vector data]]. To convert a configuration that calls point, replace each call by point_yx where the setting is 0 or absent, and by point_xy where it is 1.
+
+For the PROJ functions, all coordinates are converted from the DMS order to the order of the projection and, after the conversion, back, depending on the destination CRS.
 
 ## textual representation
 
-**Since GeoDMS 20.14.0**, every textual rendering of a point states which coordinate comes first, in the same `xy(..)` / `yx(..)` spelling that point literals in [[data blocks|data block]] have used since 18.1.0. Output is always **`xy(x; y)`**:
+Every textual rendering of a point states which coordinate comes first, in the `xy(..)` / `yx(..)` spelling of the point literals in [[data blocks|data block]]. Output is always `xy(x; y)`:
 
 | where | example |
 |---|---|
@@ -35,13 +34,13 @@ Starting from GeoDMS 14.9.0, the point function and point literal syntax are mar
 | `string(..)` of an [[arc]] or [[polygon]] | `{5: xy(10; 10) xy(20; 10) xy(20; 20) xy(10; 20) xy(10; 10)}` |
 | the Range row of the [[detail pages]] | `From xy(0; 300,000) to xy(280,000; 625,000)` |
 
-Reading is lenient, so nothing that was configured earlier stops working:
+Reading is lenient:
 
 * `xy(x; y)` states the x coordinate first, `yx(y; x)` the y coordinate first;
-* a bare `{first, second}` is the **legacy untagged form** and always meant `{row, col}`, that is `{y, x}` — the same reading as before 20.14.0;
+* a bare `{first, second}` is the legacy untagged form and means `{row, col}`, that is `{y, x}`;
 * `,` and `;` are interchangeable, both between the two coordinates of a point and between the two bounds of a range.
 
-Reading a [[range]] written in the untagged form now reports a **deprecation warning**, naming the `xy(..)` spelling to replace it with. The reading itself is unchanged, so a configuration that triggers the warning still produces the same rectangle; the warning marks a spelling whose meaning is not visible in the text, and which a future major version is intended to stop accepting.
+Reading a [[range]] written in the untagged form reports a deprecation warning that names the `xy(..)` spelling to replace it with. The warning does not change the reading, so the configuration still produces the same rectangle; it marks a spelling whose meaning is not visible in the text, and which a future major version is intended to stop accepting.
 
 So the following four all denote the same rectangle, x in [0, 280000) and y in [300000, 625000):
 
@@ -52,20 +51,18 @@ unit<fpoint> rdc_meter: range = "[yx(300000, 0), yx(625000, 280000))";
 unit<fpoint> rdc_meter: range = "[{300000, 0}, {625000, 280000})";     // legacy, still accepted
 ```
 
-Before 20.14.0 the untagged form was not only ambiguous but inconsistent: the range property rendered a point as `{row, col}` while the detail pages rendered the very same rectangle as `{col, row}`.
-
-The same release also stopped GeoDMS from rendering whole numbers in scientific notation — a coordinate of 300000 used to come out as `3e+05`, and with thousand separators switched on as the corrupted `3e,+05`. Plain notation is now used whenever the value permits it, and a value that does still need scientific notation never gets thousand separators.
+Whole numbers are written in plain notation whenever the value permits it, and a value that does need scientific notation never gets thousand separators.
 
 ## examples
 
-The following two examples show how to configure a geographic [[Grid Domain]] based on the setting for the X, Y order:
+The following two examples configure the same geographic [[Grid Domain]], example I with point_yx and example II with point_xy. The two examples pass the same coordinates, each call in the order that the name of its function states.
 
-**I** (default order of **Y, X**):
+I (point_yx, order Y, X):
 
 ```
-unit<fpoint> rdc_meter: range = "[{300000, 0}, {625000, 280000})";
+unit<fpoint> rdc_meter := range(fpoint, point_yx(300000f, 0f), point_yx(625000f, 280000f));
 
-parameter<rdc_meter> TopLeftCoord := point(float32(625000), float32(10000), rdc_meter);
+parameter<rdc_meter> TopLeftCoord := point_yx(float32(625000), float32(10000), rdc_meter);
 
 parameter<int16> nrofrows := int16(3250);
 parameter<int16> nrofcols := int16(2700);
@@ -74,44 +71,20 @@ unit<spoint> rdc_100m
 :=  range(
       gridset(
          rdc_meter
-        ,point(float32(-100), float32(100), rdc_meter)
+        ,point_yx(float32(-100), float32(100), rdc_meter)
         ,TopLeftCoord
         ,spoint
       )
-      ,point(int16(0), int16(0))
-      ,point(nrofrows, nrofcols)
+      ,point_yx(int16(0), int16(0))
+      ,point_yx(nrofrows, nrofcols)
    )
 ,  Descr = "rdCoords/100m van NW naar SE (3250 rows, 2700 cols)";
 ```
 
-**II** (order overruled to **X, Y**):
+II (point_xy, order X, Y):
 
 ```
-unit<point> rdc_meter: range = "[{0, 300000}, {280000, 625000})";
-
-parameter<rdc_meter> TopLeftCoord := point(float32(10000), float32(625000), rdc_meter);
-
-parameter<int16> nrofrows := int16(3250);
-parameter<int16> nrofcols := int16(2700);
-
-unit<spoint> rdc_100m
- :=  range(
-       gridset(
-          rdc_meter
-         ,point(float32(100), float32(-100), rdc_meter)
-         ,TopLeftCoord
-         ,spoint
-       )
-       ,point(int16(0), int16(0))
-       ,point(nrofcols, nrofrows)
-   )
-,  Descr = "rdCoords/100m van NW naar SE (3250 rows, 2700 cols)";
-```
-
-**III** (advised from GeoDMS 14.9.0):
-
-```
-unit<fpoint> rdc_meter := range(fpoint, point_xy(0, 300000), point_xy(280000, 625000));
+unit<fpoint> rdc_meter := range(fpoint, point_xy(0f, 300000f), point_xy(280000f, 625000f));
 
 parameter<rdc_meter> TopLeftCoord := point_xy(float32(10000), float32(625000), rdc_meter);
 

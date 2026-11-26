@@ -10,7 +10,7 @@ The connected_parts function is used to find out **how many connected (sub)netwo
 
 connected_parts(*F1*, *F2*) results in a new [[domain unit]] with as [[subitem]] the [[attribute]]: part_rel.
 
-The same attribute is also generated under its old name **PartNr**, which is depreciated and will be removed in GeoDMS 21.x; use part_rel.
+The same attribute is also generated as PartNr, which is deprecated: GeoDMS 21 will not generate it, so use part_rel.
 
 The arguments *F1* and *F2* are the [[relations|relation]] towards the first and last node of a link set.
 
@@ -26,7 +26,7 @@ Each value indicates a group of connected nodes. If all Partnr values are zero, 
 
 The domain units of [[arguments|argument]] *F1* and *F2* must match.
 
-**Since GeoDMS 20.23.1** the [[values unit]] of *F1* and *F2*, the node unit, must have a range that starts at 0, as its values are used as indices: the operator stops with *the node unit, the values unit of the node relations, must have a range that starts at 0*. Before, on a node unit of imported ids such as range(uint32, 1, N+1), the part of node v was written for node v+1, and the part of the last node beyond the result.
+The [[values unit]] of *F1* and *F2*, the node unit, must have a range that starts at 0, as its values are used as indices; otherwise the operator stops with *the node unit, the values unit of the node relations, must have a range that starts at 0*.
 
 ## example
 

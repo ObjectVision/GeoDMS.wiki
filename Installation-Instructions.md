@@ -9,7 +9,7 @@ Installing a GeoDMS application is performed in two steps:
 
 To install the GeoDMS (GUI and dll's) see the [releases page](https://github.com/ObjectVision/GeoDMS/releases).
 
-The recent versions of the GeoDMS are 64 bits applications, built for Windows 10 and later and are no longer available for the 32 bits process model. For running the GeoDMS on Linux, see [[GeoDMS on Linux|GeoDMS-on-Linux]].
+The GeoDMS is a 64-bit application, built for Windows 10 and later; there is no version for the 32-bit process model. For running the GeoDMS on Linux, see [[GeoDMS on Linux|GeoDMS-on-Linux]].
 
 After downloading, activate the setup program and follow the instructions. The software will be installed by default in a %ProgramFiles%/ObjectVision/GeoDMS\<*versionnr*\> directory. The setups are code-signed to keep virus scanners from blocking the download/installation, see [[Certificate]].
 
@@ -19,7 +19,7 @@ The Windows setups are standard [NSIS](https://nsis.sourceforge.io/) installers,
 
 ### Python binding
 
-**Since GeoDMS 20.18.0**, the regular Windows `.m` and `.c` build flavours provide ABI-tagged Python extensions for 64-bit **CPython 3.12, 3.13, and 3.14**:
+The regular Windows `.m` and `.c` build flavours provide ABI-tagged Python extensions for 64-bit CPython 3.12, 3.13 and 3.14:
 
 - `geodms.cp312-win_amd64.pyd`
 - `geodms.cp313-win_amd64.pyd`

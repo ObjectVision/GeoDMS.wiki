@@ -1,95 +1,94 @@
-The following script can be used for a simple convex hull with only one ring. With iterations the number of points can be simplified.
+The following script computes the convex hull of polygons with one ring each, by repeatedly dropping the corners where a ring turns inward. GeoDMS ships it as `examples\convex_hull.dms`, with three test shapes and checks of the result; there `Shapes` is a domain with a polygon attribute `geometry_rd` in the coordinate unit `geometries/rdc`.
+
+## the script
 
 ```
-container Simplified := Simplify(iter_domain, 50);  // domain and number of iterations 
- 
-template Simplify
+container lib
 {
-   // begin case parameters
-   unit<uint32> iter_domain;
-   parameter<uint32> nrIterations;
-   // end case parameters
-   
-   unit<uint32> iter := range(uint32, 0, nrIterations)
-   {
-      attribute<string> name     := 'I' + string(id(.));
-      attribute<string> PrevName := MakeDefined(name[sub_or_null(id(.), 1)], 'StartingState');
-   }
+	// One step: the points of the rings in seq, without the points where a ring turns left.
+	// seq holds the points of each ring in order, the first point of a ring once; crd is the
+	// unit of their coordinates and domain the unit of the rings. iteration is the number of
+	// the step, which fold_c passes to every step; this step does not use it. The functions read
+	// only their arguments, so they work for any coordinate unit.
+	function DropReflexCorners(
+		unit<fpoint> crd;
+		unit<uint32> domain;
+		parameter<uint32> iteration;
+		unit<uint32> seq { attribute<crd> point; attribute<domain> sequence_rel; }
+	)
+	-> unit<uint32> := hull_points
+	{
+		attribute<uint32> first_id (domain) := min_index(id(seq), seq/sequence_rel);
+		attribute<uint32> last_id  (domain) := max_index(id(seq), seq/sequence_rel);
 
-   container StartingState 
-   {
-      unit<uint32> NextValue := sequence2points(iter_domain/geometry_rd);
-   }
+		// the predecessor and the successor of each point within its ring, which is closed
+		attribute<uint32> prev_id (seq) := id(seq) == first_id[seq/sequence_rel] ? last_id[seq/sequence_rel]  : sub_or_null(id(seq), 1);
+		attribute<uint32> next_id (seq) := id(seq) == last_id[seq/sequence_rel]  ? first_id[seq/sequence_rel] : id(seq) + 1;
 
-   container Iters     := for_each_ne(iter/name, 'IterT('+iter/PrevName+', iter_domain)');
-   container LastIter  := =last('Iters/'+iter/name);
-           
-  template IterT 
-  {
-       //  begin case parameters
-       container PrevIterator;
-       unit<uint32> domain;
-       //  end case parameters
+		attribute<crd>     p   (seq) := seq/point - seq/point[prev_id];
+		attribute<crd>     q   (seq) := seq/point[next_id] - seq/point;
+		attribute<float32> det (seq) := pointcol(p) * pointrow(q) - pointrow(p) * pointcol(q);
 
-       unit<uint32>  PrevValue   := PrevIterator/NextValue;
-       container     ConvexHullT := MakeConvexHullT(domain, PrevValue);
-       unit<uint32>  NextValue   := ConvexHullT/sequence/Convex_hull_points;
-  }
+		// keep the right turns and the straight parts, and drop a point that repeats its predecessor
+		unit<uint32> hull_points := select_with_org_rel(det <= 0f && seq/point != seq/point[prev_id])
+		{
+			attribute<crd>    point        := seq/point[hull_points/org_rel];
+			attribute<domain> sequence_rel := seq/sequence_rel[hull_points/org_rel];
+		}
+	}
 
-  container MakeFinal 
-   {
-      unit <uint32> domain_with_endpoints := union_unit(LastIter/NextValue, iter_domain)
-      {
-         attribute<geometries/rdc> point := 
-           union_data(., LastIter/NextValue/point, first(LastIter/NextValue/point, LastIter/NextValue/sequence_rel));
-         attribute<uint32>         sequence_rel := union_data(., LastIter/NextValue/sequence_rel, id(iter_domain));
-      }
-      attribute<geometries/rdc> convex_hull (iter_domain, poly) := 
-         points2polygon(domain_with_endpoints/point, domain_with_endpoints/sequence_rel);
-    }
-   
-  template MakeConvexHullT
-   {
-       //  begin case parameters
-        unit<uint32> domain;
-        unit<uint32> seq;
-       //  end case parameters
+	// The rings of the points in pts, each closed by repeating its first point.
+	function ClosedRings(
+		unit<fpoint> crd;
+		unit<uint32> domain;
+		unit<uint32> pts { attribute<crd> point; attribute<domain> sequence_rel; }
+	)
+	-> attribute<crd> (domain, poly) := rings
+	{
+		unit<uint32> with_endpoints := union_unit(pts, domain)
+		{
+			attribute<crd>    point        := union_data(with_endpoints, pts/point, first(pts/point, pts/sequence_rel));
+			attribute<domain> sequence_rel := union_data(with_endpoints, pts/sequence_rel, id(domain));
+		}
+		attribute<crd> rings (domain, poly) := points2polygon(with_endpoints/point, with_endpoints/sequence_rel);
+	}
 
-        unit<uint32> sequence := seq
-        {
-           attribute<geometries/rdc>  point              := seq/point;
-           attribute<uint32>          sequence_rel       := seq/sequence_rel;
+	// Whether DropReflexCorners drops a point of seq. The step does not use its number, so this
+	// application is the same calculation as the next step of fold_c in ConvexHull.
+	function DropsAPoint(
+		unit<fpoint> crd;
+		unit<uint32> domain;
+		unit<uint32> seq { attribute<crd> point; attribute<domain> sequence_rel; }
+	)
+	-> parameter<bool> := #DropReflexCorners(crd, domain, 0u, seq) < #seq;
 
-           attribute<uint32>          min_index (domain) := min_index(id(.), sequence_rel);
-           attribute<uint32>          max_index (domain) := max_index(id(.), sequence_rel);
+	// The convex hulls of the rings in seq: DropReflexCorners applied as long as it drops a
+	// point, each time to the points the step before it kept, and the rings closed again. The
+	// number of points in seq is a ceiling that a correct run cannot reach.
+	function ConvexHull(
+		unit<fpoint> crd;
+		unit<uint32> domain;
+		unit<uint32> seq { attribute<crd> point; attribute<domain> sequence_rel; }
+	)
+	-> attribute<crd> (domain, poly) := ClosedRings(crd, domain, fold_c(DropReflexCorners(crd, domain, _, _), DropsAPoint(crd, domain, _), #seq, seq));
+}
 
-           attribute<bool>            IsFirst  := id(.) == min_index[sequence_rel];
-           attribute<bool>            IsLast   := id(.) == max_index[sequence_rel];
-           attribute<uint32>          prev_id  := IsFirst ? rjoin(sequence_rel, id(domain), max_index) : sub_or_null(id(.), 1);
-           attribute<uint32>          next_id  := IsLast  ? rjoin(sequence_rel, id(domain), min_index) : id(.)+1;
-           attribute<geometries/rdc>  A        := point[prev_id];
-           attribute<geometries/rdc>  B        := point;
-           attribute<geometries/rdc>  C        := point[next_id];
-           attribute<geometries/rdc>  p        := B - A;
-           attribute<geometries/rdc>  q        := C - B;
+container Simplified
+{
+	// the first step starts from the points of the rings themselves
+	unit<uint32> StartingState := sequence2points(Shapes/geometry_rd);
 
-           attribute<float32>         Px       := pointcol(p);
-           attribute<float32>         Py       := pointrow(p);
-           attribute<float32>         Qx       := pointcol(q);
-           attribute<float32>         Qy       := pointrow(q);
-           
-           attribute<float32>         det      := Px*Qy - Py*Qx;
-           
-           unit<uint32> Convex_hull_points := 
-              select_with_org_rel(det <= 0f && (point != rjoin(prev_id, id(.), point)))
-           {
-              attribute<geometries/rdc> point        := ../point[org_rel];
-              attribute<uint32>         sequence_rel := ../sequence_rel[org_rel];
-           }
-      }
-   }
+	attribute<geometries/rdc> convex_hull (Shapes, poly) := lib/ConvexHull(geometries/rdc, Shapes, StartingState);
 }
 ```
+
+## how it works
+
+DropReflexCorners computes, for every point of a ring, the sign of the cross product det of the edge into the point and the edge out of it: negative where the ring turns right, zero where it goes straight on, positive where it turns left. In a clockwise ring, the GeoDMS order for an exterior ring, a left turn is a reflex corner, a dent in the shape, and the step drops those points, which fills the dent. Dropping a point can turn a neighbour into a reflex corner, so the step is repeated until it finds no reflex corner and keeps every point. The points that remain form the convex hull, including points that lie on a straight part of it. ClosedRings then closes every ring by repeating its first point.
+
+DropReflexCorners, DropsAPoint, ClosedRings and ConvexHull are [[functions|Function-definition]]. ConvexHull repeats the step with [[fold_c]]: starting from seq, it applies DropReflexCorners for as long as DropsAPoint is true, that is, as long as the step still drops a point, each time to the points that the application before it kept, and closes the rings of what the last application kept. Each step that is taken drops at least one point, so a correct run takes fewer steps than seq has points; `#seq` is therefore the ceiling, and reaching it would be an error. fold_c passes the number of the step to the step as its first open argument, which is why DropReflexCorners has the parameter iteration although it does not use it. Because it does not use it, `DropReflexCorners(crd, domain, 0u, seq)` in DropsAPoint is the same calculation as the next step, so testing the condition costs no extra step. The partial application `DropReflexCorners(crd, domain, _, _)` fixes the coordinate unit and the domain and leaves the number and the state open. Container Simplified, where the hull is needed, only names the points to start from.
+
+The script handles one ring per polygon, without holes, in clockwise order; a counter-clockwise ring loses its convex corners instead. Dropping a corner cuts straight across, so a ring that winds back into the triangle it cuts off, such as a spiral, can end up crossing itself.
 
 ## this script versus pareto_optimal
 

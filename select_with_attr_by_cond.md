@@ -19,8 +19,6 @@ The resulting [[value type]] of the domain unit is derived from the domain unit 
 
 The explicit *select_uint8_with_attr_by_cond*, *select_uint16_with_attr_by_cond*, *select_uint32_with_attr_by_cond* and *select_uint64_with_attr_by_cond* functions can be used in the same manner as the select_with_attr_by_cond function, to create a new domain unit with the explicit value type.
 
-Between versions 8.6.0 and 8.7.2 the name [[select_many]] was used for the select_with_attr_by_cond function. 
-
 ## description
 
 The select_with_attr_by_cond function does not generate a relation to the original domain, as the [[select_with_attr_by_org_rel]] function does.
@@ -39,7 +37,7 @@ If you want to also collect attributes from a container with the same domain uni
 
 ## since version
 
-8.8.0
+8.8.0; from 8.6.0 to 8.7.2 under the name [[select_many]]
 
 ## performance
 

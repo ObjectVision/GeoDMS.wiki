@@ -34,13 +34,13 @@ unit<uint32> Province: range = "[1, 13)";
 
 The range function is to be preferred in new configurations: its arguments can be the result of a calculation, whereas the property takes a literal string. The property is what GeoDMS itself writes when it records a calculated unit range, for instance in the `0Dictionary.dms` of an [[MMD]] storage.
 
-For a two-dimensional unit each bound is a point. **Since GeoDMS 20.14.0** those points are tagged, so the coordinate order is stated rather than assumed:
+For a two-dimensional unit each bound is a point, tagged with its coordinate order, so that the order is stated rather than assumed:
 
 ```
 unit<fpoint> rdc_meter: range = "[xy(0; 300000), xy(280000; 625000))";
 ```
 
-`yx(y; x)` is accepted as well, and so is the legacy untagged `{first, second}`, which always meant `{row, col}`. See [[XY-order]] for the full description.
+`yx(y; x)` is accepted as well, and so is the legacy untagged `{first, second}`, which means `{row, col}`. See [[XY-order]] for the full description.
 
 ## applies to
 
@@ -78,13 +78,13 @@ unit<uint32> Province := range(uint32, 1, 13)
 2. spoint domain unit
 
 ```
-unit<spoint> GridDomain := range(spoint, point(10s, 14s), point(15s, 19s))
+unit<spoint> GridDomain := range(spoint, point_yx(10s, 14s), point_yx(15s, 19s))
 { 
    attribute<.> id := id(.);
 }
 ```
 
-GridDomain/id, as rendered since GeoDMS 20.14.0 (before that: `{10, 14}` for the first cell, see [[XY-order]])
+GridDomain/id, in the notation described on [[XY-order]]:
 
 |            |            |            |            |            |
 |-----------:|-----------:|-----------:|-----------:|-----------:|

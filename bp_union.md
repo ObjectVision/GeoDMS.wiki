@@ -12,7 +12,7 @@ The operator is applied element-by-element. Both domains need to match, or one o
 
 The *bp_* prefix of the function name indicates that the implementation of the operator uses the [Boost Polygon](boost-polygon) library, which requires integer coordinates.
 
-This operator is also automatically invoked by the `+` and `|` operators when used with [ipoint](Ipoint) or [spoint](Spoint) polygon data items.
+The `+` operator applies this operator to [ipoint](Ipoint) and [spoint](Spoint) polygon data items.
 
 ## applies to
 

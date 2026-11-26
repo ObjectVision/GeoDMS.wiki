@@ -27,9 +27,9 @@ Parentheses group: `(a + b) * c`. Whitespace, line breaks and comments (`// to t
 
 ## function applications
 
-A function is applied by name, with its [[arguments|Argument]] in parentheses, separated by commas: `sum(City/NrInhabitants, City/Region_rel)`, `pi()`. Applications nest, and a function may be an argument's value as well as the rule's outer element. The names are those of the [[operators and functions]], and, since GeoDMS 20.9.0, of the [[functions|Function-definition]] defined in the configuration itself; names are case insensitive, but the engine registers its own names in lower case and reports a spelling that differs in case as a [[case mix-up|Tree-item-name]].
+A function is applied by name, with its [[arguments|Argument]] in parentheses, separated by commas: `sum(City/NrInhabitants, City/Region_rel)`, `pi()`. Applications nest, and a function may be an argument's value as well as the rule's outer element. The names are those of the [[operators and functions]] and of the [[functions|Function-definition]] defined in the configuration itself; names are case insensitive, but the engine registers its own names in lower case and reports a spelling that differs in case as a [[case mix-up|Tree-item-name]].
 
-The arguments of a function are expressions themselves, so any of the three element kinds may appear there. Since GeoDMS 20.9.0 a function can be an argument as well, see [[Generic function|Generic-function]] and [[map|Map]]; the `apply` and `instantiate` keywords in front of an application are described on [[Function definition|Function-definition]].
+The arguments of a function are expressions themselves, so any of the three element kinds may appear there. A function can be an argument as well, see [[Generic function|Generic-function]] and [[map|Map]]; the `apply` and `instantiate` keywords in front of an application are described on [[Function definition|Function-definition]].
 
 ## item references
 

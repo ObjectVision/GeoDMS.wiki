@@ -49,11 +49,11 @@ The function uses a highly optimized parallel implementation that processes each
 | od_max_imp | OrgZone×DstZone | Float32/Float64 | OD-specific maximum impedance |
 | link_imp2 | Link | Float32/Float64 | Alternative link impedance, `alternative(link_imp)`: accumulated along each route, and with **pareto** the second search criterion |
 | OrgZone_max_imp2 | OrgZone or void | as link_imp2 | Bound on the second criterion, `pareto(OrgZone_max_imp2)` |
-| imp2_epsilon | OrgZone or void | float, dimensionless | Relative tolerance of the second criterion for epsilon-dominance, a fraction from 0 to 1, `pareto(imp2_epsilon)`, since 20.23.1 |
-| link_profile_rel | Link | Profile | Speed profile of each link, null for a fixed impedance, `timedependent(...)`, since 20.24.0 |
-| profile_slot_factor | Profile × TimeSlot | Float32/Float64, dimensionless | Speed relative to free flow per profile and time slot, `timedependent(...)`, since 20.24.0 |
-| slot_duration | void | as link_imp | Duration of a time slot, `timedependent(...)`, since 20.24.0 |
-| departure_time | OrgZone or void | as link_imp | Time of departure, `timedependent(...)`, since 20.24.0 |
+| imp2_epsilon | OrgZone or void | float, dimensionless | Relative tolerance of the second criterion for epsilon-dominance, a fraction from 0 to 1, `pareto(imp2_epsilon)` |
+| link_profile_rel | Link | Profile | Speed profile of each link, null for a fixed impedance, `timedependent(...)` |
+| profile_slot_factor | Profile × TimeSlot | Float32/Float64, dimensionless | Speed relative to free flow per profile and time slot, `timedependent(...)` |
+| slot_duration | void | as link_imp | Duration of a time slot, `timedependent(...)` |
+| departure_time | OrgZone or void | as link_imp | Time of departure, `timedependent(...)` |
 
 ## conditions
 
@@ -75,19 +75,19 @@ The function returns a `unit<uint32>` representing the set of OD pairs, with sub
 | **impedance** | OD→Impedance | Impedance of the route of each OD pair (`od:impedance`) |
 | **StartPoint_rel** | OD→StartPoint | Start point the route departed from (`od:...,StartPoint_rel`) |
 | **EndPoint_rel** | OD→EndPoint | End point the route arrived at (`od:...,EndPoint_rel`) |
-| **LinkSet** | OD→sequence of Link | Links of the route, from the destination back to the origin (`od:...,LinkSet`); with **pareto** since GeoDMS 20.26.0 |
+| **LinkSet** | OD→sequence of Link | Links of the route, from the destination back to the origin (`od:...,LinkSet`); also with **pareto** |
 | **alt_imp** | OD→alternative Impedance | Alternative impedance summed along the route (`alternative(link_imp):alt_imp`) |
 | **LinkAttr** | OD→link attribute | Link attribute summed along the route (`alternative(link_imp,link_attr):alt_imp,link_attr`); not with **pareto** |
 
-With the **pareto** option (GeoDMS 20.18 and later), routes are searched on (impedance, alternative impedance) with Pareto-dominance pruning and the OD-pair set holds one row per Pareto-optimal route, so several rows per (origin zone, destination zone) combination can occur; the subitems then describe each row's route, and StartPoint_rel/EndPoint_rel tell which start and end point that route used. See [Impedance options](Impedance-options) for the specification and its requirements.
+With the pareto option, routes are searched on (impedance, alternative impedance) with Pareto-dominance pruning and the OD-pair set holds one row per Pareto-optimal route, so several rows per (origin zone, destination zone) combination can occur; the subitems then describe each row's route, and StartPoint_rel/EndPoint_rel tell which start and end point that route used. See [Impedance options](Impedance-options) for the specification and its requirements.
 
-**Since GeoDMS 20.26.0** the **LinkSet** can be asked for with **pareto** as well (issue #1325): each row of the front gets the links of its own route, so a map can show every option for an (origin zone, destination zone) combination, the fastest and the cheapest route and those in between. The rows themselves are the same as without **LinkSet**. Up to 20.25.0 the combination stopped with an error. See the pareto section of [Impedance options](Impedance-options).
+With pareto, the LinkSet gives each row of the front the links of its own route, so a map can show every option for an (origin zone, destination zone) combination: the fastest and the cheapest route and those in between. Asking for the LinkSet does not change the rows. See the pareto section of [Impedance options](Impedance-options).
 
-**Since GeoDMS 20.23.1** the pareto section takes an optional **imp2_epsilon** argument, `pareto(imp2_epsilon)` or `pareto(OrgZone_max_imp2,imp2_epsilon)`: a relative tolerance for the second criterion, so that per node, and per (origin zone, destination zone), a slower route is only kept when its alternative impedance is more than that fraction below that of the cheapest route kept before it: with 0.01, more than 1% cheaper. That bounds the number of rows per pair when link costs are finely grained, at the price of an approximated front; the first row per pair remains the fastest route. Since 20.23.1 the tolerance is relative; before it was a bucket width in the unit of the second criterion, which is now refused (see [[Impedance options]]). The rows of several searches or modes are reduced to a front afterwards with [[pareto_optimal]], or to a thinned front with [[pareto_optimal_eps]].
+The pareto section takes an optional imp2_epsilon argument, `pareto(imp2_epsilon)` or `pareto(OrgZone_max_imp2,imp2_epsilon)`: a relative tolerance for the second criterion. Per node, and per (origin zone, destination zone), a slower route is then only kept when its alternative impedance is more than that fraction below that of the cheapest route kept before it: with 0.01, more than 1% cheaper. That bounds the number of rows per pair when link costs are finely grained, at the price of an approximated front; the first row per pair remains the fastest route. The tolerance is a dimensionless fraction: an argument with a [[metric]], or above 1, is refused (see [[Impedance options]]). The rows of several searches or modes are reduced to a front afterwards with [[pareto_optimal]], or to a thinned front with [[pareto_optimal_eps]].
 
-**Since GeoDMS 20.24.0** the **timedependent(link_profile_rel,profile_slot_factor,slot_duration,departure_time)** section makes the impedance of a link depend on the time at which a route enters it, the departure time plus the impedance so far: link_imp is then the impedance at free flow, and a link with a speed profile is ridden at the relative speed of the time slots it is ridden in, such as the 5-minute speed profiles of TomTom. The time on a link is an integral over its time slots, so a route that enters a link later never leaves it earlier, and the search, also with **pareto**, stays exact. **timedependent_alt(...)**, with the same arguments, makes the second criterion of **pareto** time-dependent instead, for a search on distance first with time-dependent travel times. See the timedependent section of [Impedance options](Impedance-options).
+The `timedependent(link_profile_rel,profile_slot_factor,slot_duration,departure_time)` section makes the impedance of a link depend on the time at which a route enters it, the departure time plus the impedance so far: link_imp is then the impedance at free flow, and a link with a speed profile is ridden at the relative speed of the time slots it is ridden in, such as the 5-minute speed profiles of TomTom. The time on a link is an integral over its time slots, so a route that enters a link later never leaves it earlier, and the search, also with pareto, stays exact. `timedependent_alt(...)`, with the same arguments, makes the second criterion of pareto time-dependent instead, for a search on distance first with time-dependent travel times. See the timedependent section of [Impedance options](Impedance-options).
 
-**Since GeoDMS 20.23.1** the products of the **interaction** section (D_i, M_ix, C_j, M_xj, Link_flow and the others) are also correct when a zone has several start points or end points, or when end points and destination zones are numbered differently. See the interaction section of [Impedance options](Impedance-options) for the cases in which results of an older version have to be recalculated.
+The products of the interaction section (D_i, M_ix, C_j, M_xj, Link_flow and the others) support zones with several start points or end points, and end points that are numbered differently from their destination zones; see the interaction section of [Impedance options](Impedance-options).
 
 ## performance
 
@@ -103,6 +103,10 @@ With the **pareto** option (GeoDMS 20.18 and later), routes are searched on (imp
 2. Use sparse result mode for large networks with few connections per origin
 3. Consider using impedance_matrix_od64 for more than 2³² OD pairs
 4. For grid-based problems, consider [[griddist]] instead
+
+## since version
+
+The pareto section since 20.19.0, its imp2_epsilon argument since 20.23.1, and the LinkSet with pareto since 20.26.0. The timedependent and timedependent_alt sections since 20.24.0.
 
 ## example
 

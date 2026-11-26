@@ -1,5 +1,7 @@
 *[[Geometric functions]] union_polygon (dissolve)*
 
+The unprefixed name union_polygon is not an operator: an expression that uses it fails with an unknown-operator error. The [[boost polygon]] implementation of the dissolve is [[bp_union_polygon]], with the same argument, so adding the `bp_` prefix repairs such an expression. The other implementations are [[geos_union_polygon]], [[bg_union_polygon]], [[cgal_union_polygon]] and [[dms_union_polygon]]; see [[polygon operators]] for the choice between them.
+
 ![](images/Union_polygon_w320.png)
 
 ## syntax
@@ -25,7 +27,7 @@ This function results in problems for (integer) coordinates larger than 2^25 (af
 
 ## since version
 
-7.042
+7.042; removed in 20.7.0
 
 ## performance
 
@@ -34,7 +36,7 @@ O(n * m * log m) where n = number of polygons and m = average number of vertices
 ## example
 
 ```
-parameter<ipoint> geometry (polygon) := union_polygon(ipolygon(District/geometry));
+parameter<ipoint> geometry (polygon) := bp_union_polygon(ipolygon(District/geometry));
 ```
 
 ## see also

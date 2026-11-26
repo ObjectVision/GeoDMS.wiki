@@ -22,7 +22,7 @@ unit AtomicRegions with [[value types|value type]]:
 
 The names of the regions ([[subitems|subitem]] of the third argument of the [[overlay]] function) need to match with the values of the [[PartioningName]] argument.
 
-**Since GeoDMS 20.23.1** the range of *AtomicRegions*, and the range of the values unit of each of its partitioning attributes, must start at 0, as their ids are used as indices; the allocation functions stop with *the atomic region unit must have a range that starts at 0* or *the region unit of partitioning ... must have a range that starts at 0*. Before, a unit such as `range(uint16, 1, N+1)` gave a wrong allocation without a message, see [[discrete_alloc|Function-discrete-alloc]].
+The range of *AtomicRegions*, and the range of the values unit of each of its partitioning attributes, must start at 0, as their ids are used as indices; the allocation functions stop with *the atomic region unit must have a range that starts at 0* or *the region unit of partitioning ... must have a range that starts at 0*. A unit such as `range(uint16, 1, N+1)` is therefore refused. See [[discrete_alloc|Function-discrete-alloc]].
 
 ## example
 ````

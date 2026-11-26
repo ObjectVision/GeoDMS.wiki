@@ -11,8 +11,6 @@ dms_convex_polygon_connectivity finds the pairs of convex polygons that overlap,
 
 ## description
 
-**Since GeoDMS 20.24.0.**
-
 The result and the four forms are those of [[dms_polygon_connectivity]]:
 
 * a new uint32 [[domain unit]] with one entry per pair, and the subitems `first_rel` and `second_rel`;
@@ -21,11 +19,11 @@ The result and the four forms are those of [[dms_polygon_connectivity]]:
 
 What differs is how a pair is decided. Two convex polygons overlap with a positive area exactly when no edge of either one has all of the other on its outer side or on it, so each candidate pair is decided by testing those edges, instead of by the sweep of the [[dms polygon operators]]. Polygons that only touch are not a pair, as with [[dms_polygon_connectivity]].
 
-Finding the candidate pairs costs the same in both operators, and it takes most of the time. On the convex parts of building outlines and of CBS buurten, grown with [[dms_minkowski_sum]], this operator took 5 to 20% less time than [[dms_polygon_connectivity]] in the grouped form.
+Finding the candidate pairs costs the same in both operators, and it takes most of the time. On the convex parts of building outlines and of CBS buurten, grown with [[dms_minkowski_sum|minkowski_sum]], this operator took 5 to 20% less time than [[dms_polygon_connectivity]] in the grouped form.
 
 The test is exact: on integer coordinates by exact products, on floating point coordinates by exact predicates. It does not round to the grid of the dms_ family. A pair whose overlap is thinner than a grid cell is therefore a pair here, while [[dms_polygon_connectivity]] can round it away. On 57,290 building outlines, grown by 1 m and split into convex parts, that was the case for 3 of the 32,506 pairs of buildings: slivers of 19 to 41 mm².
 
-The premise is the caller's. The operator does not check that a polygon is one convex ring, and a polygon that is not, gives wrong pairs. The parts of [[dms_split_convex_polygon]] and [[dms_split_convex_polygon_keilsnoeyink]] meet the premise, and so do their [[dms_minkowski_sum]] with a convex kernel.
+The premise is the caller's. The operator does not check that a polygon is one convex ring, and a polygon that is not, gives wrong pairs. The parts of [[dms_split_convex_polygon]] and [[dms_split_convex_polygon_keilsnoeyink]] meet the premise, and so do their [[dms_minkowski_sum|minkowski_sum]] with a convex kernel.
 
 ## applies to
 

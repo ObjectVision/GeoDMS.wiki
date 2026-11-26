@@ -1,4 +1,4 @@
-The Tile by Tile Heuristic is a heuristic for discrete allocation, implemented by the [[discrete_alloc function|Function-discrete-alloc]] for processing allocation problems with a tiled (aka segmented) domain, while keeping only the data of one tile at a time directly accessible.
+The Tile by Tile Heuristic is a heuristic for discrete allocation on a tiled (aka segmented) domain, which keeps only the data of one tile at a time directly accessible. The [[discrete_alloc function|Function-discrete-alloc]] does not apply it: it solves the allocation for the entire domain in one run.
 
 How tiles are processed as scaled versions of the total allocation, with the allocations of earlier tiles frozen, is described in the section *Support for tiled data* of the [[discrete_alloc|Function-discrete-alloc]] page. This page describes the memory management per tile and quantifies the expected error of the heuristic.
 
@@ -49,13 +49,13 @@ Note that this implies that an expected amount of 212 units will be mis-allocate
 # possible improvements
 
 1. One could keep the allocation results of one or several already processed tiles directly accessible and also keep (the upper parts of) the facet-heaps that refer to reallocation options within those tiles. This would require:
-    - a change to the interpretation of the indices that are stored in the facet-heaps, since now they are relative to the beginning of the current tile.
+    - a change to the interpretation of the indices that are stored in the facet-heaps, since in the heuristic they are relative to the beginning of the current tile.
     - inclusion of comparative advantages with these indices for processed tiles to allow the processed suitability map tiles to be released (for the current tile, the priority heaps only contain indices which are prioritized by looking at the corresponding suitability maps from which the comparative         advantages are (re)calculated dynamically
-     - the formulation and testing of a selection criterion for maintaining reallocation options into the heap (now only the absolute threshold works as a gatekeeper for allowing alternatives).
-2.  An alternative improvement would be to first process all tiles separately (as is done now) and then combine the found tile-splitters. Note that the true splitter must be within the convex hull formed by the tile-splitters (TODO: prove this). Then rerun the allocation tile by tile by using the convex hull as a threshold: alternatives that are outside the hull are never useful for the to be found true splitter. This would require:
+     - the formulation and testing of a selection criterion for maintaining reallocation options into the heap (in the heuristic, only the absolute threshold works as a gatekeeper for allowing alternatives).
+2.  An alternative improvement would be to first process all tiles separately (as the heuristic does) and then combine the found tile-splitters. Note that the true splitter must be within the convex hull formed by the tile-splitters (TODO: prove this). Then rerun the allocation tile by tile by using the convex hull as a threshold: alternatives that are outside the hull are never useful for the to be found true splitter. This would require:
     - a fast way to determine if a point is in (or acceptably nearby) a convex hull of T (k-1)-points or its bounding box thereof.
     - some indication that this would sufficiently filter the available alternatives to compensate the extra required memory for storing the selected reallocation alternatives including the comparative disadvantage for all tiles.
-    - An adaptation of the current Solve to deal with this inter-tile-heaps.
+    - An adaptation of Solve to deal with these inter-tile heaps.
 
 See also:
 

@@ -9,7 +9,7 @@
 
 geos_overlay_polygon computes the spatial overlay between polygon sets, resulting in a new domain containing all intersecting polygon pairs with their combined geometry.
 
-With one argument, geos_overlay_polygon(*polygon_data_item*) computes a self-overlay: all pairs of polygons within the dataset that spatially overlap or touch are found and their intersection geometries are computed. Each pair occurs once, with first_rel < second_rel, and a polygon is never paired with itself. **Since GeoDMS 15.7.0.**
+With one argument, geos_overlay_polygon(*polygon_data_item*) computes a self-overlay: all pairs of polygons within the dataset that spatially overlap or touch are found and their intersection geometries are computed. Each pair occurs once, with first_rel < second_rel, and a polygon is never paired with itself.
 
 With two arguments, geos_overlay_polygon(*polygon_data_item1*, *polygon_data_item2*) computes an overlay between two polygon datasets. All pairs of polygons from the two datasets that spatially overlap or touch are found and their intersection geometries are computed.
 
@@ -19,7 +19,7 @@ The *geos_* prefix of the function name indicates that the implementation of the
 
 ## applies to
 
-* [attribute](Attribute) *polygon_data_item1* with a polygon [value type](Value-type) with [[dpoint|Dpoint]] coordinates. **Since GeoDMS 20** the other point types are refused with an error; convert with [[dpolygon|Dpolygon]] first.
+* [attribute](Attribute) *polygon_data_item1* with a polygon [value type](Value-type) with [[dpoint|Dpoint]] coordinates. Other point types are refused with an error; convert with [[dpolygon|Dpolygon]] first.
 * [attribute](Attribute) *polygon_data_item2* (optional) with a polygon [value type](Value-type), compatible with *polygon_data_item1*
 
 ## conditions
@@ -36,11 +36,11 @@ The result is a container (new domain unit of type uint32) with:
 
 ## since version
 
-14.0
+14.0; the one-argument form since 15.7.0
 
 ## performance
 
-The work is spread over the threads by the polygons of the first argument, so put the argument with the most, and the smallest, polygons first; see **Which argument first** under [[polygon operators]].
+The work is spread over the threads by the polygons of the first argument, so put the argument with the most, and the smallest, polygons first; see the section on which argument goes first under [[polygon operators]].
 
 ## example
 
@@ -55,11 +55,11 @@ unit<uint32> overlay := geos_overlay_polygon(land_use/geometry, district/geometr
 
 ## see also
 
-* [[geos_polygon_connectivity]] - *the same pairs as relations only, without the intersection geometry*
-* [[geos_intersect]] - *the intersection of two polygons element by element, for pairs that are already known*
-* [[bg_overlay_polygon]], [[cgal_overlay_polygon]], [[bp_overlay_polygon]] - *the same operator on the other geometry libraries, which leave the touching pairs out*
-* [[polygon_connectivity]] - *the unprefixed pairing within one set of integer coordinates, touching polygons included, with relations F1 and F2*
-* [[polygon operators]] - *the comparison of the operators that find pairs of polygons*
-* [[dms_overlay_polygon]] - *the same operator on the sweep GeoDMS implements itself, which accepts operands that are not valid polygons*
-* [[Spatial joins and allocation]] - *the overlay as a spatial inner join*
+* [[geos_polygon_connectivity]], the same pairs as relations only, without the intersection geometry
+* [[geos_intersect]], the intersection of two polygons element by element, for pairs that are already known
+* [[bg_overlay_polygon]], [[cgal_overlay_polygon]] and [[bp_overlay_polygon]], the same operator in the other geometry libraries, which leave the touching pairs out
+* [[polygon_connectivity]], the unprefixed pairing within one set of integer coordinates, touching polygons included, with relations F1 and F2
+* [[polygon operators]], the comparison of the operators that find pairs of polygons
+* [[dms_overlay_polygon]], the same operator in the family that GeoDMS implements itself, which accepts operands that are not valid polygons
+* [[Spatial joins and allocation]], the overlay as a spatial inner join
 

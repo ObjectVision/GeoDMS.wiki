@@ -20,12 +20,12 @@ library, more specifically, the [buffer](https://www.boost.org/doc/libs/1_80_0/l
 ## applies to
 
 - [[data item]] *point_data_item* with a point [[value type]]
-- [[data item]] *size* with a [[float64]] value type (until version 14.11.2 argument *size* could only be a parameter)
-- [[data item]] *nr_angles* with a [[uint8]] value type (until version 14.11.2 argument *nr_angles* could only be a parameter)
+- [[data item]] *size* with a [[float64]] value type: a parameter, or an attribute with one value per point
+- [[data item]] *nr_angles* with a [[uint8]] value type: a parameter, or an attribute with one value per point
 
 ## since version
 
-8.031
+8.031; *size* and *nr_angles* as attributes since 14.11.2
 
 ## performance
 

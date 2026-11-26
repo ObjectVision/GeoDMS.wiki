@@ -1,3 +1,4 @@
+This table compares five [[selection functions|Selection functions]]: which are recommended, which generate sub-items, and for which share of the domain each works best.
 
 |                                  | [[subset]]  | [[select_with_org_rel]] | [[select]] | [[select_with_attr_by_org_rel]] | [[select_with_attr_by_cond]] | 
 | -------------------------------- | ----------- | ------------------------| -----------|-------------------------------- | ---------------------------- |

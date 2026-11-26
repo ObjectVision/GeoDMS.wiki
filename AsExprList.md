@@ -19,7 +19,7 @@
 
 The domain units of arguments *string_dataitem* and *relation* must match.
 
-**Since GeoDMS 20.23.1** asExprList leaves a [[null]] value out, and **asExprList_with_null** writes it as the expression of the null value of its [[value type]]: `null_i` for int32, `null_str` for a string, and so on, so that the list parses back. The int32 values [3, null, 1] give `3;1` with asExprList and `3;null_i;1` with asExprList_with_null. Before, both forms wrote every value, a null number as `null` and a null string as `''`; a configuration that relied on asExprList listing nulls should use asExprList_with_null.
+asExprList leaves a [[null]] value out, and asExprList_with_null writes it as the expression of the null value of its [[value type]]: `null_i` for int32, `null_str` for a string, and so on, so that the list parses back. The int32 values [3, null, 1] give `3;1` with asExprList and `3;null_i;1` with asExprList_with_null.
 
 ## example
 ```
@@ -56,3 +56,7 @@ result = 'Groningen';'Delfzijl';'Winschoten';'Leeuwarden';'Dokkum';'Bolsward';'E
 - [[AsList]]
 - [[AsItemList]]
 - [[AsDataString]]
+
+## since version
+
+asExprList_with_null since 20.23.1

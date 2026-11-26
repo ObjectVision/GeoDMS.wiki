@@ -1,4 +1,4 @@
-Each [[GDAL]] driver has a set of specific options to modify the behavior of the driver. Since version 7.408 these options can be configured in the GeoDMS.
+Each [[GDAL]] driver has a set of specific options to modify the behavior of the driver. These options can be configured in the GeoDMS.
 
 Consult the [vector drivers](https://gdal.org/drivers/vector) and/or [raster drivers](https://gdal.org/drivers/raster/) specification of the driver to see what options are supported.
 
@@ -39,13 +39,13 @@ For instance setting SQLite journal file to 'OFF':
 1. parameter<string> GDAL_ConfigurationOptions: ['OGR_SQLITE_JOURNAL=OFF'];
 ```
 
-**Since GeoDMS 20.29.0** every read with [[gdal.vect]] sets `OGR_PARQUET_COMPUTE_GEOMETRY_TYPE=NO`, unless _GDAL_ConfigurationOptions_ or an environment variable sets that option; see [[Parquet]] for why and what it changes.
+Every read with [[gdal.vect]] sets `OGR_PARQUET_COMPUTE_GEOMETRY_TYPE=NO`, unless _GDAL_ConfigurationOptions_ or an environment variable sets that option; see [[Parquet]] for why and what it changes.
 
 ## where to configure the options
 
 The GeoDMS looks the option items up by name from the item with the [[StorageName]]: first among its own [[subitems|subitem]], then in the containers around it, as for any other name. So they can be configured in the storage item itself or next to it, as the examples on [[csv]] and [[ESRI Shapefile]] do.
 
-**Since GeoDMS 20.29.0** an option item that is a subitem of a storage being written with [[gdalwrite.vect]] or [[gdalwrite.grid]] is no longer written to that storage itself. Before, the write took it for a column: [[gdalwrite.vect]] ended with *Domain mismatch between Domain of attribute (...) and layerDomain ( : void)*, [[gdalwrite.grid]] with *Failure during Writing*, and a layer [[unit]] that was itself the storage lost its geometry. Configured next to the storage, the options always worked.
+An option item that is a subitem of a storage being written with [[gdalwrite.vect]] or [[gdalwrite.grid]] is not written to that storage itself.
 
 ## combining options
 Options can be combined, for multiple options always use an [[attribute]]. The following example shows the configuration of reading a geoTiff with LZW compression, predictor level 2 and multithreading:
@@ -54,3 +54,7 @@ Options can be combined, for multiple options always use an [[attribute]]. The f
 unit<uint32> optionSet := range(uint32, 0, 3);
 attribute<string> GDAL_Options (optionSet): ['NUM_THREADS=ALL_CPUS', 'COMPRESS=LZW', 'PREDICTOR=2'];
 ```
+
+## files written by older versions
+
+A version before 20.29.0 takes an option item that is a subitem of a storage written with [[gdalwrite.vect]] or [[gdalwrite.grid]] for a column of that storage: gdalwrite.vect ends with *Domain mismatch between Domain of attribute (...) and layerDomain ( : void)*, gdalwrite.grid with *Failure during Writing*, and a layer [[unit]] that is itself the storage loses its geometry. Options configured next to the storage work in every version.

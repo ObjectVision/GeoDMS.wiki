@@ -48,18 +48,18 @@ O(n) where n = total number of cells in target grid. For each cell, determines s
 ```
 attribute<uint16> indexmap (DomainM) :=
   switch(
-     case(pointrow(id(DomainM)) <  2s && pointcol(id(DomainM)) <  2s, 0)
-    ,case(pointrow(id(DomainM)) >= 2s && pointcol(id(DomainM)) <  2s, 1)
-    ,case(pointrow(id(DomainM)) >= 2s && pointcol(id(DomainM)) >= 2s, 2)
-    ,3
+     case(pointrow(id(DomainM)) <  2s && pointcol(id(DomainM)) <  2s, 0w)
+    ,case(pointrow(id(DomainM)) >= 2s && pointcol(id(DomainM)) <  2s, 1w)
+    ,case(pointrow(id(DomainM)) >= 3s && pointcol(id(DomainM)) >= 2s, 2w)
+    ,3w
   );
 
 container SubGrids
 {
-   unit<spoint> DomainA := range(DomainM, point(0s,0s), point(2s,2s));
-   unit<spoint> DomainB := range(DomainM, point(2s,0s), point(5s,2s));
-   unit<spoint> DomainC := range(DomainM, point(3s,2s), point(5s,5s));
-   unit<spoint> DomainD := range(DomainM, point(0s,2s), point(3s,5s));
+   unit<spoint> DomainA := range(DomainM, point_yx(0s,0s), point_yx(2s,2s));
+   unit<spoint> DomainB := range(DomainM, point_yx(2s,0s), point_yx(5s,2s));
+   unit<spoint> DomainC := range(DomainM, point_yx(3s,2s), point_yx(5s,5s));
+   unit<spoint> DomainD := range(DomainM, point_yx(0s,2s), point_yx(3s,5s));
 }
 
 unit<uint8> codes;

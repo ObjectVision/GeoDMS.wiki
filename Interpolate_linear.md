@@ -22,7 +22,7 @@ attributes *new*, *org* and *a* with Numeric [[value type]]
 
 The domain units of attribute *org* and *a* must match.
 
-**Since GeoDMS 20.23.1** a [[null]] value in *org* is left out: a value of *new* is interpolated between the defined values of *org* only. Before, a null in *org* was taken for a value, and a value of *new* below the first defined value of *org* was interpolated against it instead of getting the first value of *a*: *org* [10, 20, null] with *a* [100, 200, 999] gave 0 at 5 instead of 100. Also since that version a negative result of an integral *a* is computed correctly; before, it resulted in null.
+A [[null]] value in *org* is left out: a value of *new* is interpolated between the defined values of *org* only, and a value of *new* below the first defined value of *org* gets the value of *a* at that first defined value. So *org* [10, 20, null] with *a* [100, 200, 999] gives 100 at 5. With an integral *a*, the result may be negative.
 
 ## since version
 

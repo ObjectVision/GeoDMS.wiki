@@ -1,27 +1,27 @@
 _[[User Guide GeoDMS GUI]]_ - export primary data
 
 ## activate export
-Source data and model results can be exported to different formats. Select a [[data item]] in the [[TreeView]] and activate the menu option: _Export Primary Data_ on a data item or a [[container]] with direct data items.  
+Source data and model results can be exported to different formats. Select a [[data item]] in the [[TreeView]] and choose the menu option _Export Primary Data_. The option is available on a data item or on a [[container]] with direct data items.  
 
-After activating the following dialog appears (in this case for a container with neighborhood data).
+The following dialog then appears (here for a container with neighborhood data).
 
 ![](images/GUI/exportprimarydata.png)<br>
 
 ## Vector/Raster
 
-The dialog has two tabs, Vector or Raster. Based on the [[domain unit]] of the data items to be exported, a tab is presented:
+The dialog has two tabs, Vector and Raster. The dialog shows the tab that fits the [[domain unit]] of the data items to export:
 - Vector for [[one dimensional domains|One dimensional domain]]
 - Raster for [[two dimensional domains|Two dimensional domain]] 
 
-both tabs work in a similar way.
+Both tabs work in a similar way.
 
-The following options can be set:
-- **Foldername**: data is exported to one or multiple files, in the foldername set here. With the button a foldername can be selected or can be typed in the text box. By default the folder name is the name of your LocalDataDir [[placeholder|Folders and Placeholders]] and the path of the item exported.
-- **Filename (no extension)**: as for some formats (e.g. [[ESRI Shapefile]]), multiple actual files are written in an export, in this textbox the part of the filename can be set without the file extension. The actual files that will be written are presented in the _Resulting filename(s)_ box in the dialog.     
-- **Format**: From a combobox a selection can be made for the format, based on the characteristics of the data. New formats can be added in the future. **Since GeoDMS 20.29.0** the vector formats start with CSV, [[GeoParquet|Parquet]], [[GeoPackage|Geopackage]] and [[ESRI Shapefile]], in that order, and for an item with geometry the dialog proposes GeoParquet (see _the proposed format_ below). A table without geometry still gets CSV.
-- **Use native driver**: for some formats, a native GeoDMS [[StorageManager]] and a [[GDAL]] driver is available to export data. With this checkbox you can indicate if you want to use the native (checked) or GDAL (unchecked) driver. In some cases only one option is available and the setting can not be changed. **Since GeoDMS 20.18.0** the checkbox starts ticked for every format that has a native driver, and once you tick or untick it for a format it stays that way for the rest of the GUI session. Before, it was ticked only the first time the dialog was opened after starting the GUI and unticked on every later opening, so the same export could take a different route depending on how many times you had opened the dialog.
+You can set the following options:
+- Foldername: the folder to which the data is exported, in one or multiple files. Use the button to select a folder, or type its name in the text box. By default the folder is the LocalData folder of the project (the `%localDataProjDir%` [[placeholder|Folders and Placeholders]]) followed by the path of the exported item.
+- Filename (no extension): the part of the filename without the file extension. Some formats (e.g. [[ESRI Shapefile]]) write multiple actual files in one export, which is why you set the name without extension here. The _Resulting filename(s)_ box in the dialog shows the actual files that will be written.     
+- Format: select the format from a combobox. The vector formats start with CSV, [[GeoParquet|Parquet]], [[GeoPackage|Geopackage]] and [[ESRI Shapefile]], in that order. The dialog proposes GeoParquet for an item with geometry and CSV for a table without geometry.
+- Use native driver: for some formats, both a native GeoDMS [[StorageManager]] and a [[GDAL]] driver can export the data. Check the box to use the native driver, or uncheck it to use the GDAL driver. In some cases only one option is available, and you cannot change the setting. The checkbox starts ticked for every format that has a native driver. Once you tick or untick it for a format, it stays that way for the rest of the GUI session.
 
-With the Export button the actual data is exported. 
+Press the Export button to export the data. 
 
 ## the proposed format
 
@@ -77,35 +77,25 @@ of a GeoPackage were called `DbTable`, `DbTable1`, and so on.
 ## what is exported
 
 An export writes the [[feature attribute]] of the selected table plus all its other
-[[attributes|attribute]] of the same [[domain unit]] — for an [[ESRI Shapefile]] that is the
-`.shp` and the `.dbf`, for a [[geopackage]] the geometry and the attribute columns of the layer.
+[[attributes|attribute]] of the same [[domain unit]]. For an [[ESRI Shapefile]] these are the
+`.shp` and the `.dbf`. For a [[geopackage]] they are the geometry and the attribute columns of the
+layer. This also holds when the item you select *is* the feature attribute.
 
-**Since GeoDMS 20.18.0** that also holds when the item you select *is* the feature attribute.
-Before, selecting the feature attribute exported the geometry alone: a shapefile without its
-`.dbf`, or a GeoPackage layer without any attribute column. QGIS opens such a file, ArcGIS Pro
-refuses it. It was easy to run into without noticing, because the *Resulting filename(s)* box
-lists the `.dbf` either way.
+The feature attribute is the obvious item to select when the domain unit has no map relation. A map
+relation is a `DialogType = "map"` with a `DialogData` naming the feature attribute, or a sub-item
+named literally `geometry`. Without one, the other attributes of the table open as a table, and the
+feature attribute is the only item that opens as a map. The map relation is worth configuring for
+other reasons (see [[DialogData]]), but a complete export does not need it.
 
-You were most likely to hit this when the domain unit had no map relation — no
-`DialogType = "map"` with a `DialogData` naming the feature attribute, and no sub-item named
-literally `geometry`. Without one, the other attributes of the table open as a table and the
-feature attribute is the only item that opens as a map, so it is the obvious thing to select
-before exporting. The map relation is worth configuring for other reasons (see [[DialogData]]),
-but it is no longer needed to get a complete export.
+## a failed export
 
-A second defect had the same effect and is fixed in the same version: an ESRI Shapefile export
-with **Use native driver** ticked wrote no `.dbf` at all, for any selected item, in every GeoDMS
-release since 2023. The attributes reported *Failure during Writing* in the [[eventlog]] while
-the dialog still reported success.
+When an export fails, the dialog shows an error box that names the reason. The dialog stays open,
+so that you can correct a setting and try again. The [[eventlog]] shows which item failed and why.
 
-## a failed export now says so
-
-**Since GeoDMS 20.18.0** the dialog reports an export that failed, in an error box naming the
-reason, and stays open so you can correct a setting and retry. Before, it ended in
-*"Export ready, close dialog"* whether or not anything had been written.
-
-Note what this means when upgrading: an export that has always appeared to succeed can start
-reporting an error on the first run after the upgrade. Nothing became more fragile — the failure
-was there before and was being swallowed. The [[eventlog]] shows which item failed and why.
+This also holds for a CSV export with _Use native driver_ ticked, of a table or a container of
+tables in which an attribute cannot be computed. The file of a table is created only after all
+its attributes have been computed. So a table that fails leaves an earlier export of it unchanged.
+In a container of tables, the tables before the failing one have been written, and the tables
+after it have not.
 
  

@@ -11,8 +11,8 @@ It can be useful, before working with a polygon layer, to first find out if in t
 ```
 container SpatialOverlap
 {
-   unit<fpoint>  point_rd_wms : format = "EPSG:28992";
-   unit<fpoint>  point_rd     := range(point_rd_wms, point(300000f,0f), point(625000f,280000f)); 
+   unit<fpoint>  point_rd_wms : SpatialReference = "EPSG:28992";
+   unit<fpoint>  point_rd     := range(point_rd_wms, point_yx(300000f,0f), point_yx(625000f,280000f)); 
 
  // the polygon set that might contain overlap is configured here
    unit<uint32> src_poly:
@@ -28,12 +28,12 @@ container SpatialOverlap
       unit<spoint> domain :=  range(
          gridset(
              point_rd
-            ,point(-100f, 100f, point_rd)
-            ,point(625000f, 10000f, point_rd)
+            ,point_yx(-100f, 100f, point_rd)
+            ,point_yx(625000f, 10000f, point_rd)
             ,spoint
          )
-            ,point(0s, 0s)
-            ,point(3250s, 2700s)
+            ,point_yx(0s, 0s)
+            ,point_yx(3250s, 2700s)
          )
       ,   DialogType = "point_rd";
 
@@ -41,8 +41,8 @@ container SpatialOverlap
        // only with the geometries in reverse order 
        unit<uint32> reverse_poly := range(uint32, 0, #src_poly)
       {
-         attribute<point_rd> geometry   (poly)  := src_poly/geometry[#reverse_poly - (id(reverse_poly) + 1)];
-         attribute<src_poly> src_poly_rel       := #. - (id(.) + 1);
+         attribute<point_rd> geometry   (poly)  := src_poly/geometry[src_poly_rel];
+         attribute<src_poly> src_poly_rel       := value(#. - (id(.) + 1), src_poly);
       }
 
       // for both the source polygon domain and the reverse domain the poly2grid function is applied,
@@ -62,8 +62,8 @@ container SpatialOverlap
       unit<ipoint>  point_rd_mm :=
          gridset(
              point_rd
-            ,point(0.001f, 0.001f, point_rd)
-            ,point(0f    , 0f    , point_rd)
+            ,point_yx(0.001f, 0.001f, point_rd)
+            ,point_yx(0f    , 0f    , point_rd)
             ,ipoint
          );
 
@@ -85,3 +85,4 @@ container SpatialOverlap
       }
    }
 }
+```

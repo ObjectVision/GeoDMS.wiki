@@ -15,8 +15,6 @@ The resulting [[values unit]] is the [[domain unit]] of the *polygon_data_item*.
 
 If a point is not located in any polygon, the function results in a [[null]] value. If a point is located in multiple polygons (the red point in the image), the function results in the polygon with the highest *rank_data_item* value, and of polygons with equal rank in the one with the lowest index. A polygon whose rank is [[null]] is not considered: a point that lies only in such polygons results in null.
 
-**Since GeoDMS 20.23.1** equal ranks go to the lowest index, and a null rank is skipped for every rank type (#1289). Before, of polygons with equal rank the function took the one its spatial index found first, which followed from how that index was built, and a null integer rank could make the result null for a point that also lay in polygons with a rank. Earlier versions of this page said that the lowest rank wins; the function has always taken the highest.
-
 ## description
 
 The *rank_data_item* argument is used to make an explicit choice for a polygon, if a point is located in multiple polygons. Therefore the rank values need to distinguish the different polygons. If a constant is used as rank value, point_in_ranked_polygon results in the polygon with the lowest index of those that contain the point. For a point in one polygon only, that is the same value as the [[point_in_polygon]] function gives; for a point in several, point_in_polygon gives one of them, unspecified which.
@@ -35,9 +33,9 @@ The *rank_data_item* argument is used to make an explicit choice for a polygon, 
 
 O(n log p + n * k) where n = number of points, p = number of polygons, and k = average polygon complexity. Similar to [[point_in_polygon]], but additionally considers ranking when multiple polygons contain a point.
 
-**Since GeoDMS 20.25.0** this function is much faster on a dense set of small polygons, such as parcels or grid cells (#1292). It looks at every polygon that may contain a point, not only until it finds one, and the spatial index kept each polygon that crossed or touched one of the lines along which it divides its area at the top, where every point's search tested it. The index now keeps each polygon at a depth that follows from its size; see [[point_in_polygon]]. The results are the same.
+To find the polygon with the highest rank, the function looks at every polygon that may contain a point, not only until it finds one. The spatial index keeps each polygon at a depth that follows from its size, so that a dense set of small polygons, such as parcels or grid cells, is searched quickly; see [[point_in_polygon]].
 
-**Since GeoDMS 20.29.0** a point tested against a polygon of many vertices reads only the edges near its own row, through an edge index per polygon of at least 32 vertices, built when there are at least 4 points per such polygon (#1320). With polygons of thousands of vertices, such as municipalities or countries, the function is many times faster; see [[point_in_polygon]] for how it works and what it costs. The results are the same.
+A point tested against a polygon of many vertices reads only the edges near its own row, through an edge index per polygon of at least 32 vertices, which is built when there are at least 4 points per such polygon. This makes the function many times faster on polygons of thousands of vertices, such as municipalities or countries; see [[point_in_polygon]] for how it works and what it costs.
 
 ## example
 

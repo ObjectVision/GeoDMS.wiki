@@ -5,7 +5,7 @@
 ## syntax
 
 - bg_overlay_polygon (*first_polygon_data_item*, *second_polygon_data_item*)
-- bg_overlay_polygon (*polygon_data_item*): the pairs within one polygon set, each pair once (first_rel < second_rel), with their intersection geometry. **Since GeoDMS 15.7.0.**
+- bg_overlay_polygon (*polygon_data_item*): the pairs within one polygon set, each pair once (first_rel < second_rel), with their intersection geometry.
 
 ## description
 

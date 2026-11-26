@@ -48,8 +48,6 @@ attribute<uint32> argminABC (DomDomain) := argmin(A, B, C);
 
 *DomDomain, nr of rows = 10*
 
-*In earlier versions (before 7.202) a null value in one of the arguments could result in a null value of the resulting data item*
-
 ## see also
 
 - argmin_uint16, a version of the argmin function resulting in a uint16 data item

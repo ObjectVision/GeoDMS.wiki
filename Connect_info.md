@@ -25,11 +25,11 @@ Of several equally near arcs, or in the reversed order below of equally near poi
 
 ## reversed arguments: the nearest point for each arc
 
-**Since GeoDMS 20.19.2** the two geometry arguments may be given in the other order:
-connect_info(*points*, *arcs*) — a point data item first, an arc or polygon data item
-second. The *points* are then a **choice set**: for each entry of the domain unit of
-*arcs*, the nearest of the *points* is selected, measured to the nearest location on that
-arc. The result is a [[container]] for the domain unit of the *arcs*, with:
+The two geometry arguments may also be given in the other order: connect_info(*points*,
+*arcs*), a point data item first and an arc or polygon data item second. The *points* are
+then a choice set: for each entry of the domain unit of *arcs*, the nearest of the *points*
+is selected, measured to the nearest location on that arc. The result is a [[container]]
+for the domain unit of the *arcs*, with:
 
 -   dist: the distance between the selected point and the CutPoint on this arc;
 -   **point_rel**: the [[relation]] towards the domain unit of the *points*. This member
@@ -45,13 +45,13 @@ gets a null point_rel and a dist of the maximum float value.
 The optional *maxSqrDist* is the square of the maximum distance each arc is allowed to
 look around, and therefore has the domain unit of the *arcs* (or is a
 [[parameter|parameters]]). In the forward direction it has the domain unit of the
-*points*, as before.
+*points*.
 
 The reversed order is available for [[connect_info_eq]], [[connect_info_ne]],
 [[dist_info]] and [[connect]] in the same way. For the _eq / _ne variants the match data
-items travel with their own geometry, so the argument list stays
-(*points*, *point_match_dataitem*, *arcs*, *arc_match_dataitem*), and it is now the
-**arc** whose null match value waives the comparison — the mirror of the forward rule.
+items travel with their own geometry, so the argument list is
+(*points*, *point_match_dataitem*, *arcs*, *arc_match_dataitem*), and in this order it is
+the arc whose null match value waives the comparison, which mirrors the forward rule.
 
 ## description
 
@@ -66,11 +66,15 @@ The *arcs* should contain unique geometries. Use the [[unique]] function to make
 
 The value type of *arcs* and *points* must match.
 
+## since version
+
+The reversed order, connect_info(*points*, *arcs*), since 20.19.2.
+
 ## performance
 
 O(n * log m + n * c) where n = number of points, m = number of arcs or polygons, and c = the cost of finding the nearest segment of an arc that the search yields for a point. Same complexity as [[connect]] variant 2, but returns detailed connection information instead of new geometry.
 
-**Since GeoDMS 20.29.0** a long arc or polygon no longer costs a point in proportion to its number of vertices, for connect_info, [[connect_info_eq]], [[connect_info_ne]] and [[dist_info]] in the order *arcs*, *points* (#1334): 1 million points to 400 rings of 10 001 vertices take 0.7 s instead of 16 s on one machine. See the performance section of [[connect]] for how. The results are the same.
+For connect_info, [[connect_info_eq]], [[connect_info_ne]] and [[dist_info]] in the order *arcs*, *points*, a long arc or polygon does not cost a point in proportion to its number of vertices: on one machine, 1 million points to 400 rings of 10 001 vertices take 0.7 s. See the performance section of [[connect]] for how.
 
 **Since GeoDMS 20.29.0** these operators also take the candidate arcs nearest first (#1334), so that many short arcs, such as roads cut into segments, cost a point about as much as a few long ones: on a laptop, 1 million points to the same rings cut into 4 million arcs of two points take 8 s instead of 141 to 222 s. See [[connect]]. The dist and the arc that is taken are the same as before. Of equally near segments of one polygon with several rings, or of one arc with several linestrings, the one that gives CutPoint, InArc, InSegm and SegmID can differ from 20.28.0: it no longer depends on the other arcs.
 

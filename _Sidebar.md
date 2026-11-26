@@ -1,6 +1,7 @@
 [[GeoDMS|Home]]
 
 - [[Why GeoDMS?|Why GeoDMS]]
+- [[Project wikis]]
 - [[Software|Software]]
   * [Releases](https://github.com/ObjectVision/GeoDMS/releases)
      * [[Older versions]]
@@ -33,6 +34,8 @@
     * [[Closure]]
     * [[Variadic parameters|Variadic-parameters]]
     * [[map|Map]]
+    * [[fold|Fold]]
+    * [[fold_c|Fold_c]]
   * [[Visualisation Style]]
   * [[Property]]
 - [[Value Type|Value type]]

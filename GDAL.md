@@ -1,6 +1,6 @@
-Since version 6.045 The GeoDMS includes the [GDAL](https://en.wikipedia.org/wiki/GDAL) library as a [[StorageManager]] collection to read multiple (spatial) data formats.
+The GeoDMS includes the [GDAL](https://en.wikipedia.org/wiki/GDAL) library as a [[StorageManager]] collection to read multiple (spatial) data formats.
 
-Since version 7.400, GeoDMS uses GDAL 3 (regular updates, with [Microsoft's vcpkg package manager](https://vcpkg.io/en/packages.html)). Data can now both be read from as well as written to (from version 7.408) data sources with GDAL.   
+GeoDMS uses GDAL 3, kept up to date with [Microsoft's vcpkg package manager](https://vcpkg.io/en/packages.html). Data can be read from as well as written to data sources with GDAL.
 
 ## formats
 
@@ -37,6 +37,6 @@ parameter<string> GDAL_Driver : ['netCDF'];
 There are various driver specific [[options|GDAL Options]] available to modify the behavior of a driver. 
 
 ### development
-As GDAL (especially GDAL3 and writing data with GDAL) is relatively new, there might be some issues. See [[gdal update issues]] for the latest information.      
+For known issues with GDAL, especially with writing data, see [[gdal update issues]].
 
 

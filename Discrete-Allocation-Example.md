@@ -12,15 +12,15 @@ container allocation
   unit<fpoint> TestCoords: range = "[xy(0; 300000), xy(280000; 625000))";
 
   unit<spoint> DomainGrid := range(
-        gridset(TestCoords, point(  -500f, 500f, TestCoords), point(625000f, 10000f, TestCoords), spoint)
-      , point(0s, 0s)
-      , point(6s, 6s)
+        gridset(TestCoords, point_yx(  -500f, 500f, TestCoords), point_yx(625000f, 10000f, TestCoords), spoint)
+      , point_yx(0s, 0s)
+      , point_yx(6s, 6s)
     )
     ,   DialogType = "Map";
   
   container source
   {
-     unit<int32> EurM2:   range    = "[int32, 0, 20)";
+     unit<int32> EurM2:   range    = "[0, 20)";
      unit<uint8> lu_type: nrofrows = 3
      {
         attribute<string>  Name:           ['Living', 'Working', 'Nature'];
@@ -132,11 +132,11 @@ container allocation
  
          container SuitabilityMaps
          {
-            attribute<EurM2> Living  (ADomain) := source/Suitability/Living[ADomain/nr_orgEntity];
-            attribute<EurM2> Working (ADomain) := source/Suitability/Working[ADomain/nr_orgEntity];
-            attribute<EurM2> Nature  (ADomain) := source/Suitability/Nature[ADomain/nr_orgEntity];
+            attribute<EurM2> Living  (ADomain) := source/Suitability/Living[ADomain/org_rel];
+            attribute<EurM2> Working (ADomain) := source/Suitability/Working[ADomain/org_rel];
+            attribute<EurM2> Nature  (ADomain) := source/Suitability/Nature[ADomain/org_rel];
          }
-         attribute<AtomicRegions> AtomicRegionMap (ADomain) := AtomicRegions/UnionData[ADomain/nr_orgEntity];
+         attribute<AtomicRegions> AtomicRegionMap (ADomain) := AtomicRegions/UnionData[ADomain/org_rel];
       }
       parameter<EurM2> treshold := 0[EurM2];
       container FeasibleSolution;

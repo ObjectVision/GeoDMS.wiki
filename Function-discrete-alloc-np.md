@@ -1,3 +1,5 @@
+*[[Allocation functions]] discrete_alloc_np*
+
 This function is the simplest version of the [[allocation functions]].
 
 _np = no partitioning_

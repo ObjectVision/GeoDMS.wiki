@@ -34,12 +34,10 @@ becomes an update dependency. `use_org_rel` changes how all those attributes are
 `ref` and especially `sub` broaden the scan. Use these words only when those extra dependencies are
 intended and cannot create a recursion.
 
-**Since GeoDMS 20.18.0**, the collector excludes a source attribute whose calculation is downstream
-from the item that holds the `select_spec` call. This prevents a generated result from trying to
-collect an attribute that refers back to that result. The same rule applies to the equivalent named
-`select_with_attr` functions below. Earlier versions tried to collect such attributes and could
-report an invalid recursion; using another name or an otherwise meaningless container was a
-workaround, but is no longer necessary. A warning identifies each excluded attribute.
+The collector excludes a source attribute whose calculation is downstream from the item that holds
+the `select_spec` call. This prevents a generated result from trying to collect an attribute that
+refers back to that result. The same rule applies to the equivalent named `select_with_attr`
+functions below. A warning identifies each excluded attribute.
 
 ## equivalences
 
@@ -61,8 +59,8 @@ A [[unit]] configured as a reference to another unit — most importantly a [[ca
 [[template]] — has **no sub-items of its own**. Its attributes live on the unit it is bound to.
 
 References are followed when a name is *looked up*, which is why a condition such as
-`inStops/nTransfers` resolves without trouble. They were **not** followed when sub-items were
-*enumerated*, so collecting found nothing and reported
+`inStops/nTransfers` resolves without trouble. Without `ref` they are not followed when sub-items
+are *enumerated*, so collecting finds nothing and reports
 
 > no sub-items found with a domain that is compatible with the domain of the given condition
 

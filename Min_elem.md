@@ -43,7 +43,7 @@ attribute<uint32> min_elemABC (MDomain) := min_elem(A, B, C);
 
 *MDomain, nr of rows = 9*
 
-*In earlier versions (before 7.202) a null value in one of the arguments could result in a null value of the resulting data item. This now only occurs if all arguments have null values.*
+*The result is null only where all arguments are null.*
 
 ## see also
 

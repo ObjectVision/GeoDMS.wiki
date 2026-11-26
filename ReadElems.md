@@ -23,14 +23,18 @@ The position is after reading the delimiter that ended the scanning of the read 
 - *startpositions* is an attribute with uint32 value type
 - *flagsValue* is an optional uint32 parameter that indicates reading flags, which can be an additive combination of any of the following values:
     - 1: commaAsDecimalSeparator: indicates a comma is interpreted as decimal separator, without this flag, the point is assumed to be the decimal-separator.
-    - 2: noNegatives: indicates that a hyphen will be interpreted as a separate single character punctuation token and not as the start of a numeric value (starting from 7.411)
-    - 4: noScientific: indicates that scientific number representation (with 'e') is not an option when reading a number (starting from version 7.411)
-    - 8: noTabAsValueSeparator (starting from version 7.411)
-    - 16: noSpaceAsStringTerminator (starting from version 7.411)
+    - 2: noNegatives: indicates that a hyphen is read as a separate punctuation token of one character, not as the start of a numeric value
+    - 4: noScientific: indicates that a number is not read in scientific notation (with 'e')
+    - 8: noTabAsValueSeparator
+    - 16: noSpaceAsStringTerminator
 
 ## conditions
 
 - The domain unit of the *sourceLines* and *startpositions* arguments must match.
+
+## since version
+
+The flag values 2, 4, 8 and 16 since 7.411.
 
 ## example
 
