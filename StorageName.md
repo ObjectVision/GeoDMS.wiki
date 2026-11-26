@@ -8,6 +8,8 @@ Use placeholders in path names, like %SourceDataDir%, to make the configurations
 For some StorageManagers, the file extension indicates which StorageManager will be used (.dbf, .shp, .tif). This can be overruled with the
 [[StorageType]] property.
 
+A calculated item is written to the file that its StorageName names. When that file exists and cannot be written, the item stops before it is calculated, with a message that names the file: see [[StorageReadOnly]].
+
 Tip: use the [[PropValue]] operator when decoupling data into a write and a read, especially when a complex storage name is configured. 
 
 ```
