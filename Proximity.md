@@ -6,12 +6,11 @@
 
 ## definition
 
-For each cell in the *grid_data_item*, the values of the cell and its neighbourhood cells are multiplied with the corresponding values in the kernel taking that cell as the focal point in the kernel. The resulting cell value is the **maximum** of these multiplications.
+For each cell in the *grid_data_item*, the values of the cell and its neighbourhood cells are multiplied with the corresponding values in the kernel taking that cell as the focal point in the kernel. The resulting cell value is the **maximum** of these multiplications. The maximum is never below 0: a cell whose multiplications are all negative gets 0.
 
 The resulting [[value type]] is float32 or float64, based on the value type of the *grid_data_item*. The resulting [[domain unit]] is the domain unit of the *grid_data_item* [[attribute]].
 
-Because the proximity function uses a [Fast Fourier Transformation](https://nl.wikipedia.org/wiki/Fast_Fourier_transform),
-[[calculating results is fast|expression]] even with large kernels.
+A [Fast Fourier Transformation](https://nl.wikipedia.org/wiki/Fast_Fourier_transform), which makes [[potential]] fast for large kernels, calculates sums and not maxima. The proximity function therefore multiplies every cell with every kernel value directly, and its calculation time grows with the size of the kernel.
 
 In other GIS software this operation is also known as the [focal statistics](http://webhelp.esri.com/arcgisdesktop/9.3/index.cfm?TopicName=Focal%20Statistics), statistic type: MAXIMUM
 
@@ -27,9 +26,11 @@ See [[potential with kernel]] for more information on how to configure different
 
 The domain unit of *grid_data_item* must be a Point value type of the group CanBeDomainUnit.
 
+A [[null]] in the kernel counts as 0, as a null in the *grid_data_item* does.
+
 ## performance
 
-O(n log n) where n = number of grid cells, due to FFT (Fast Fourier Transform). Performance is largely independent of kernel size, making it efficient even for large kernels. Memory usage is proportional to grid size.
+O(n\*k) operations for a grid of n cells and a kernel of k cells, as every cell is multiplied with every kernel value. A large kernel therefore makes proximity slow. The tiles of the *grid_data_item* are calculated in parallel. Memory usage is proportional to the grid size.
 
 ## example
 ```
@@ -59,3 +60,8 @@ attribute<float32> proxgrid (GridDomain) := proximity(float32(sourcegrid), pot3R
 | **0.12** | **0.18** | **0.26** | **0.35** | **0.53** |
 
 *GridDomain, nr of rows = 5, nr of cols = 5*
+
+## see also
+
+- [[potential]]
+- [[potential with kernel]]
