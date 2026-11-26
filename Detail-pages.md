@@ -56,6 +56,15 @@ This detail page has a toggle state with five options:
 - All: all file/db names.
 - Dataset information: (in development) information on the external data file(s). The page shows a selection of the relevant fields. The current implementation only supports data sources read with [[gdal.vect]].
 
+## statistics
+
+The Statistics page summarises the values of a data item. For a numeric sequence attribute,
+`#Values` counts defined sequences, including empty sequences, and `#Nulls` counts undefined
+sequences. The minimum, maximum, sum, average, variance and standard deviation use the
+defined elements across all sequences. The page also reports the size of the sequence data.
+
+The [[GeoDmsRun guide|User-Guide-GeoDMS-Run]] describes how to print this report with `@statistics`.
+
 ## meta information reference 
 ![](images/GUI/detail_page_meta.png)
 
