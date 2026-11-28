@@ -158,6 +158,8 @@ The GeoDMS supports two ways of writing (Geo)Tiff files:
     - palette based (Geo)Tiff files
 - tiff StorageManager
 
+A (Geo)Tiff needs at least one row and one column, so a grid whose [[domain unit]] has no elements cannot be written, with either StorageManager. Writing it is an error that names the file, and neither the file nor its .tfw is made.
+
 ### gdalwrite.grid
 
 **!!! We noticed some issues with writing GeoTiff files with gdalwrite.grid. We advise to use the tiff StorageManager instead of gdalwrite.grid at the moment.**
@@ -237,4 +239,5 @@ Older versions differ from the description above in these respects:
 - Before 20.24.0, the tiff StorageManager refuses a palette file of 4 bits for a uint8 GridData with "Mismatch in number of bits"; only a uint4 GridData reads such a file.
 - Before 20.23.1, gdal.grid crashes on the PaletteData of a raster without a colour table, and writes past the domain of PaletteData when the colour table has more entries.
 - Before 20.23.1, `BANDS=(1)` fails with an exception that does not say what it read, and a band that the file does not have fails an internal check.
+- Before 20.30.0, a grid whose domain has no elements is written without an error. Both StorageManagers can then write a (Geo)Tiff of 2 by 2 pixels with an infinite origin in its .tfw, and the tiff StorageManager can write one of 0 by 0 pixels.
 
