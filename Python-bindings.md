@@ -272,7 +272,7 @@ print(pi.get_param_float())   # 3.14159
 
 ## Querying results (Primary Data Access)
 
-After updating an item, its values can be read back through the Primary Data Access functions of a `DataItem`. The read-only tree gives one directly: `asDataItem()` on an item of `config.const_root()` returns a `DataItem`.
+After updating an item, its values can be read back through the Primary Data Access functions, which a `DataItem` and a `MutableDataItem` both have. `asDataItem()` gives a `DataItem` on an item of `config.const_root()` and a `MutableDataItem` on an item of `config.root()`; the builders, such as `add_attribute()`, also return a `MutableDataItem`, which writes values as well.
 
 ```python
 result = config.const_root().find('/data/doubled')
@@ -283,12 +283,12 @@ print(di.size())                      # number of values (= domain unit count)
 print(di.get_value_as_float(0))       # a single value, by index
 print(di.get_values_as_float_list())  # all values as a python list
 print(di.get_values_as_int_list())    # all values, converted to int
+print(di.get_value_as_str(0))         # a value as text, for any value type: '2' for the value 2.0
 
-# a value of a string attribute
-print(config.const_root().find('/greeting').asDataItem().get_value_as_str(0))
+# the same readers on the item that a builder returned
+print(doubled.get_values_as_float_list())
+print(greeting.get_value_as_str(0))   # 'hello from python'
 ```
-
-On an item of the mutable tree of `config.root()`, `asDataItem()` returns a `MutableDataItem`, which writes values; its own `asDataItem()` gives the `DataItem` that reads them, as in `root.find('/data/doubled').asDataItem().asDataItem()`. The builders, such as `add_attribute()`, also return a `MutableDataItem`.
 
 Writing primary data into a fresh in-memory attribute is done in bulk; the list length
 should equal the domain element count:
@@ -359,7 +359,7 @@ An item in the tree.
 ### class UnitItem and MutableUnitItem
 - `is_null()`, `name()`, `full_name()`, `value_type_id()` → `ValueTypeId`
 - `count()` → `int`, `get_range()` → `(begin, end)`
-- `MutableUnitItem`: `set_expr(str)` (e.g. `'range(uint32, 0, n)'` to size a domain), `set_count(n)`, `set_range(begin, end)`, `asConst()`. The range that `set_count` or `set_range` gives a unit is lost when the unit is first used, which leaves a uint32 unit with 4294967294 elements ([#1373](https://github.com/ObjectVision/GeoDMS/issues/1373)); size a domain with `set_expr` instead.
+- `MutableUnitItem`: `set_expr(str)` (e.g. `'range(uint32, 0, n)'` to size a domain), `set_count(n)`, `set_range(begin, end)`, `asConst()`. `set_count(n)` gives a domain unit of an unsigned integer type the range [0, n), as the [[NrofRows]] property does in a model script, and `set_range(begin, end)` gives a numeric unit the range [begin, end), as the [[range property|Range]] does. `set_count` raises an exception for a unit of another value type, such as `int32` or `float64`, and `set_range` for a value type that has no range, such as `bool`.
 
 ### class DataItem
 - `is_null()` → `bool`
@@ -368,10 +368,11 @@ An item in the tree.
 - `size()` → `int`, `update()`
 - `get_value_as_float(i)`, `get_value_as_int(i)`: the value at index `i`, converted to `float` or `int`
 - `get_values_as_float_list()`, `get_values_as_int_list()`: all values, converted
-- `get_value_as_str(i)` → `str`: the value at index `i` of a string attribute; it does not convert, and raises for an attribute of another value type. `LockAndGetStringValue(i)` is the same function under its older name.
+- `get_value_as_str(i)` → `str`: the value at index `i` as text, for an attribute of any value type: `'2.5'` for the float64 value 2.5, `'25000'` for the int32 value 25000, without a thousand separator. `LockAndGetStringValue(i)` is the same function under its older name.
 
 ### class MutableDataItem
-- `asDataItem()` → `DataItem`: the read-only view, which reads the values; `domain_unit()`, `values_unit()`, `value_composition()`, `size()`, `name()`, `full_name()`, `update()`, `set_expr(str)`
+- the readers of `DataItem`: `get_value_as_float(i)`, `get_value_as_int(i)`, `get_value_as_str(i)`, `get_values_as_float_list()` and `get_values_as_int_list()`
+- `asDataItem()` → `DataItem`: the read-only view of the same item; `domain_unit()`, `values_unit()`, `value_composition()`, `size()`, `name()`, `full_name()`, `update()`, `set_expr(str)`
 - `set_values_from_float_list(list)`, `set_values_from_int_list(list)`: write primary data (list length = domain element count)
 - `set_param_float(v)`, `set_param_int(v)`, `set_param_str(v)`, `get_param_float()`
 
@@ -407,4 +408,5 @@ results back) is available in `python/tst/InMemoryConfig.py`.
 - 20.23.1: `update_metainfo()`, `in_template()` and `is_template()`; `fail_reason()` on an item that has not failed; the exception of `asDataItem()` and `asUnitItem()` for an item of another kind or a null item; and `set_values_from_float_list()` and `set_values_from_int_list()` on a domain of more than one tile.
 - [20.26.0](https://pypi.org/project/geodms/20.26.0/): the wheels on PyPI, `pip install geodms`. In the wheels of 20.26.0, `import geodms` stops with an error when a `gdal.dll` from another folder, such as that of a GeoDMS setup, is already loaded; import geodms first.
 - 20.29.0: a wheel shares the process with a `gdal.dll` that was loaded before it; `close()` and the `with` block of `Config`, and an item that keeps its configuration loaded without a variable for the `Config`.
+- 20.30.0: the readers of `DataItem` on a `MutableDataItem`, `get_value_as_str()` for every value type, and a range of `set_count()` and `set_range()` that the unit keeps when it is used. In an earlier version, size a domain with `set_expr('range(uint32, 0, n)')`.
 - 20.30.0: the wheels for Linux, the module in the Linux setup, and the package `geodms-globio` for the GLOBIO environment.
