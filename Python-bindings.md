@@ -119,8 +119,11 @@ for child in root.sub_items():
 
 Inspecting an item that failed to calculate:
 ```python
+ok = some_item.update()            # False when the item failed
 reason = some_item.fail_reason()   # empty string when the item is valid
 ```
+
+`update()` does not raise for an item that fails to calculate, which is an outcome of the configuration: it returns `False`, and `fail_reason()` gives the reason. Every kind of item has `update()`, `update_metainfo()` and `fail_reason()`: a tree item, a unit and a data item.
 
 ## Listing the red items of a configuration
 
@@ -338,7 +341,7 @@ An item in the tree.
 - `find(item_path)` → tree item: look up an item by path
 - `name()` → `str`, `full_name()` → `str`, `expr()` → `str`, `descr()` → `str`
 - `sub_items()` → `list`, `parent()` → tree item, `fail_reason()` → `str`
-- `update()`: calculate/update the item (and its storage, if configured)
+- `update()` → `bool`: calculate/update the item (and its storage, if configured); `False` for a failed item, whose reason `fail_reason()` then gives
 - `update_metainfo()` → `bool`: determine the meta info without calculating; `False` for a failed item, whose reason `fail_reason()` then gives
 - `in_template()` → `bool`, `is_template()` → `bool`: `in_template()` is true for a template and for every item inside one
 - `isDataItem()` / `asDataItem()`: test / cast to a data item, a `DataItem` from a `ConstTreeItem` and a `MutableDataItem` from a `MutableTreeItem`
@@ -356,8 +359,11 @@ An item in the tree.
 - `add_param(name, values_value_type)` → `MutableDataItem`
 - `set_storage_manager(storage_name, storage_type, read_only=True)`, `disable_storage()`
 
+A builder that cannot make its item raises a `RuntimeError` with the message of GeoDMS, such as for a name with a character that an item name cannot have, or for a name that the parent already gives to an item of another kind.
+
 ### class UnitItem and MutableUnitItem
 - `is_null()`, `name()`, `full_name()`, `value_type_id()` → `ValueTypeId`
+- `update()` → `bool`, `update_metainfo()` → `bool`, `fail_reason()` → `str`, as on a tree item
 - `count()` → `int`: the number of elements; 0 for a unit of a float value type, which has no countable elements
 - `get_range()` → `(begin, end)`: the range of a unit of an integer, float or bit value type, as two floats, also when nothing has used the unit yet. For a unit of another value type, such as `fpoint` or `void`, it raises a `TypeError`.
 - `MutableUnitItem`: `set_expr(str)` (e.g. `'range(uint32, 0, n)'` to size a domain), `set_count(n)`, `set_range(begin, end)`, `asConst()`. `set_count(n)` gives a domain unit of value type `uint8`, `uint16`, `uint32` or `uint64` the range [0, n), as the [[NrofRows]] property does in a model script, and `set_range(begin, end)` gives a unit of an integer or float value type the range [begin, end), as the [[range property|Range]] does. Either raises a `TypeError` that names the unit and its value type for a unit of another value type, such as `set_count` on an `int32` or `float64` unit and `set_range` on a `bool` unit.
@@ -366,7 +372,8 @@ An item in the tree.
 - `is_null()` → `bool`
 - `name()`, `full_name()`
 - `domain_unit()` / `values_unit()` → `UnitItem`, `value_composition()`
-- `size()` → `int`, `update()`
+- `size()` → `int`
+- `update()` → `bool`, `update_metainfo()` → `bool`, `fail_reason()` → `str`, as on a tree item
 - `get_value_as_float(i)`, `get_value_as_int(i)`: the value at index `i`, converted to `float` or `int`
 - `get_values_as_float_list()`, `get_values_as_int_list()`: all values, converted
 - `get_value_as_str(i)` → `str`: the value at index `i` as text, for an attribute of any value type: `'2.5'` for the float64 value 2.5, `'25000'` for the int32 value 25000, without a thousand separator. `LockAndGetStringValue(i)` is the same function under its older name.
@@ -375,9 +382,9 @@ The index `i` counts from 0 within the domain of the attribute, and a parameter 
 
 ### class MutableDataItem
 - the readers of `DataItem`: `get_value_as_float(i)`, `get_value_as_int(i)`, `get_value_as_str(i)`, `get_values_as_float_list()` and `get_values_as_int_list()`
-- `asDataItem()` → `DataItem`: the read-only view of the same item; `domain_unit()`, `values_unit()`, `value_composition()`, `size()`, `name()`, `full_name()`, `update()`, `set_expr(str)`
+- `asDataItem()` → `DataItem`: the read-only view of the same item; `domain_unit()`, `values_unit()`, `value_composition()`, `size()`, `name()`, `full_name()`, `update()`, `update_metainfo()`, `fail_reason()`, `set_expr(str)`
 - `set_values_from_float_list(list)`, `set_values_from_int_list(list)`: write primary data (list length = domain element count)
-- `set_param_float(v)`, `set_param_int(v)`, `set_param_str(v)`, `get_param_float()`
+- `set_param_float(v)`, `set_param_int(v)`: set the value of a parameter of an integer, float or bit value type; `set_param_str(v)`: set the value of a parameter of value type `string`; `get_param_float()`. On a parameter of another value type, or on an attribute with more than one element, a setter raises a `TypeError` that names the item, and the item keeps the value it had.
 
 ### example usage
 
@@ -413,4 +420,5 @@ results back) is available in `python/tst/InMemoryConfig.py`.
 - 20.29.0: a wheel shares the process with a `gdal.dll` that was loaded before it; `close()` and the `with` block of `Config`, and an item that keeps its configuration loaded without a variable for the `Config`.
 - 20.30.0: the readers of `DataItem` on a `MutableDataItem`, `get_value_as_str()` for every value type, and a range of `set_count()` and `set_range()` that the unit keeps when it is used. In an earlier version, size a domain with `set_expr('range(uint32, 0, n)')`.
 - 20.30.0: `get_range()` of a unit that nothing has used yet, the `TypeError` of `set_count()`, `set_range()` and `get_range()` for a unit of another value type, the `IndexError` of a reader, and the messages of a method before it returns.
+- 20.30.0: the result of `update()`, `update()` on a unit, `update_metainfo()` and `fail_reason()` on a unit and a data item, the `TypeError` of `set_param_float()`, `set_param_int()` and `set_param_str()`, and the `RuntimeError` of a builder that cannot make its item.
 - 20.30.0: the wheels for Linux, the module in the Linux setup, and the package `geodms-globio` for the GLOBIO environment.
