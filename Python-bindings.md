@@ -319,7 +319,7 @@ print(di.values_unit().value_type_id().name)  # 'Float64'
 ### class Engine
 The engine of the process. Constructing it also
 registers a message callback that prints GeoDMS diagnostics (warnings, calculation errors)
-to `stderr`, so failures are visible rather than silently yielding undefined values.
+to `stderr`, so failures are visible rather than silently yielding undefined values. Every method of the module prints the messages that it caused before it returns.
 - `Engine()`: construct; a process has one `Engine` at a time
 - `load_config(config_file_name)` → `Config`: load a `.dms` configuration, one at a time, as [closing a configuration](#closing-a-configuration) describes
 - `create_config_root(name)` → `Config`: create an empty in-memory configuration, under the same rule
@@ -358,8 +358,9 @@ An item in the tree.
 
 ### class UnitItem and MutableUnitItem
 - `is_null()`, `name()`, `full_name()`, `value_type_id()` → `ValueTypeId`
-- `count()` → `int`, `get_range()` → `(begin, end)`
-- `MutableUnitItem`: `set_expr(str)` (e.g. `'range(uint32, 0, n)'` to size a domain), `set_count(n)`, `set_range(begin, end)`, `asConst()`. `set_count(n)` gives a domain unit of an unsigned integer type the range [0, n), as the [[NrofRows]] property does in a model script, and `set_range(begin, end)` gives a numeric unit the range [begin, end), as the [[range property|Range]] does. `set_count` raises an exception for a unit of another value type, such as `int32` or `float64`, and `set_range` for a value type that has no range, such as `bool`.
+- `count()` → `int`: the number of elements; 0 for a unit of a float value type, which has no countable elements
+- `get_range()` → `(begin, end)`: the range of a unit of an integer, float or bit value type, as two floats, also when nothing has used the unit yet. For a unit of another value type, such as `fpoint` or `void`, it raises a `TypeError`.
+- `MutableUnitItem`: `set_expr(str)` (e.g. `'range(uint32, 0, n)'` to size a domain), `set_count(n)`, `set_range(begin, end)`, `asConst()`. `set_count(n)` gives a domain unit of value type `uint8`, `uint16`, `uint32` or `uint64` the range [0, n), as the [[NrofRows]] property does in a model script, and `set_range(begin, end)` gives a unit of an integer or float value type the range [begin, end), as the [[range property|Range]] does. Either raises a `TypeError` that names the unit and its value type for a unit of another value type, such as `set_count` on an `int32` or `float64` unit and `set_range` on a `bool` unit.
 
 ### class DataItem
 - `is_null()` → `bool`
@@ -369,6 +370,8 @@ An item in the tree.
 - `get_value_as_float(i)`, `get_value_as_int(i)`: the value at index `i`, converted to `float` or `int`
 - `get_values_as_float_list()`, `get_values_as_int_list()`: all values, converted
 - `get_value_as_str(i)` → `str`: the value at index `i` as text, for an attribute of any value type: `'2.5'` for the float64 value 2.5, `'25000'` for the int32 value 25000, without a thousand separator. `LockAndGetStringValue(i)` is the same function under its older name.
+
+The index `i` counts from 0 within the domain of the attribute, and a parameter has the single index 0. An index outside the domain raises an `IndexError`, as it does for a Python sequence.
 
 ### class MutableDataItem
 - the readers of `DataItem`: `get_value_as_float(i)`, `get_value_as_int(i)`, `get_value_as_str(i)`, `get_values_as_float_list()` and `get_values_as_int_list()`
@@ -409,4 +412,5 @@ results back) is available in `python/tst/InMemoryConfig.py`.
 - [20.26.0](https://pypi.org/project/geodms/20.26.0/): the wheels on PyPI, `pip install geodms`. In the wheels of 20.26.0, `import geodms` stops with an error when a `gdal.dll` from another folder, such as that of a GeoDMS setup, is already loaded; import geodms first.
 - 20.29.0: a wheel shares the process with a `gdal.dll` that was loaded before it; `close()` and the `with` block of `Config`, and an item that keeps its configuration loaded without a variable for the `Config`.
 - 20.30.0: the readers of `DataItem` on a `MutableDataItem`, `get_value_as_str()` for every value type, and a range of `set_count()` and `set_range()` that the unit keeps when it is used. In an earlier version, size a domain with `set_expr('range(uint32, 0, n)')`.
+- 20.30.0: `get_range()` of a unit that nothing has used yet, the `TypeError` of `set_count()`, `set_range()` and `get_range()` for a unit of another value type, the `IndexError` of a reader, and the messages of a method before it returns.
 - 20.30.0: the wheels for Linux, the module in the Linux setup, and the package `geodms-globio` for the GLOBIO environment.
