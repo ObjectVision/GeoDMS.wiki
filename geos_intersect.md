@@ -12,6 +12,8 @@ The operator is applied element-by-element. Both domains need to match, or one o
 
 The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
+An operand that is not a valid polygon is repaired first, with its outer rings as shells and its holes subtracted; see [invalid polygons](Geos#invalid-polygons).
+
 The `*` operator applies this operator to [fpoint](Fpoint) and [dpoint](Dpoint) polygon data items.
 
 ## applies to

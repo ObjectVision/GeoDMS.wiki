@@ -37,7 +37,7 @@ The operators [[outer_multi_polygon]] and [[outer_single_polygon]], without a pr
 
 | prefix | point types | operands | when to use |
 |---|---|---|---|
-| geos_ | dpoint for clean, dissolve, split, pairs and the kernel operators; every point type for the other operators | valid polygons; an invalid operand is repaired with MakeValid first | the default for data that is valid: fast, robust, and the widest set of operations |
+| geos_ | dpoint for clean, dissolve, split, pairs and the kernel operators; every point type for the other operators | valid polygons; an operator that combines polygons repairs an invalid operand first, its outer rings as shells and its inner rings as holes, see [invalid polygons](Geos#invalid-polygons) | the default for data that is valid: fast, robust, and the widest set of operations |
 | dms_ | every point type | need not be valid: rings are read under the even-odd rule | data that is not valid, or a model that needs a tolerance; see [[dms polygon operators]] |
 | bg_ | every point type | valid polygons, repaired through GEOS | largely superseded by `geos_`; [[bg_union_polygon]] is not reliable on real data |
 | bp_ | spoint and ipoint; the buffers every integer point type | valid polygons, with coordinates below 2^25 | integer data, and the `_filtered`, `_inflated` and `_deflated` variants |
@@ -98,7 +98,7 @@ A valid polygon has its outer rings clockwise and its holes counter-clockwise; s
 - [[reverse_polygon]] reverses the order of every ring, without changing the layout of the sequence.
 - [[fix_winding_order]] puts every ring in that order, deriving whether it is an outer ring or a hole from the nesting of the rings, which also repairs a multi polygon of which only some rings are reversed.
 - [[has_correct_winding]] is true for each element whose ring order is correct. Unlike the test `area(g) < 0` it also finds a multi polygon of which only some rings are reversed.
-- [[fix_polygon]] applies [[fix_winding_order]] and repairs self-intersections and other invalid geometry with GEOS MakeValid.
+- [[fix_polygon]] applies [[fix_winding_order]] and repairs self-intersections and other invalid geometry with the repair of GEOS, which keeps the outer rings as shells and subtracts the holes; see [invalid polygons](Geos#invalid-polygons).
 
 ## measuring, locating and converting
 

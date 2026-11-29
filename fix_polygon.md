@@ -8,13 +8,16 @@
 
 fix_polygon(*polygon_data_item*) is [fix_winding_order](fix_winding_order) followed by geometry
 repair: it derives the ring roles from their nesting, applies the clockwise-outer /
-counter-clockwise-hole convention, and then repairs whatever is still topologically invalid using
-[GEOS](Geos) MakeValid. The result has the same [domain unit](Domain-unit) and
-[values unit](Values-unit) as the argument.
+counter-clockwise-hole convention, and then repairs whatever is still topologically invalid with
+the repair of [GEOS](Geos): each outer ring is repaired as a shell, each hole as a hole, and the
+holes are subtracted from the shells (see [invalid polygons](Geos#invalid-polygons)). The result
+has the same [domain unit](Domain-unit) and [values unit](Values-unit) as the argument.
 
 This is the "fix geometry" of the pair: use it when the input has self-intersecting rings, holes
-that stick out of their shell, or overlapping outer rings — the things ring reordering alone cannot
-settle. A bow-tie, for instance, comes out as the two separate lobes it describes.
+that stick out of their shell, or overlapping outer rings, the things ring reordering alone cannot
+settle. A bow-tie, for instance, comes out as the two separate lobes it describes, a hole that
+sticks out of its shell takes out only the part inside the shell, and overlapping outer rings are
+merged.
 
 Unlike [fix_winding_order](fix_winding_order), fix_polygon **does move coordinates**: repairing a
 self-intersection means introducing the intersection point. That is why the two are separate
@@ -23,7 +26,7 @@ ones you put in. Repairs are reported as warnings, so it is visible which featur
 why.
 
 The repair only runs on the elements that need it. Chaining `geos_polygon(fix_winding_order(g))` in
-configuration would pay for MakeValid on every row; fix_polygon knows from the nesting pass which
+configuration would convert every row to GEOS and back; fix_polygon knows from the nesting pass which
 elements are already valid and passes those straight through.
 
 ## applies to
@@ -34,7 +37,7 @@ elements are already valid and passes those straight through.
 ## conditions
 
 1. The [composition type](Composition) of the *polygon_data_item* needs to be polygon.
-2. Only [dpoint](Dpoint) coordinates are supported. MakeValid introduces intersection points that
+2. Only [dpoint](Dpoint) coordinates are supported. The repair introduces intersection points that
    an integer coordinate grid cannot represent, so integer point types are deliberately not
    accepted; use [fix_winding_order](fix_winding_order), which never introduces a point and works
    for every coordinate type.

@@ -6,7 +6,7 @@
 
 Use [[geos_union_polygon]] instead, the recommended default for polygon set operations, or [[dms_union_polygon]] for polygons that are not valid.
 
-Boost.Geometry documents invalid geometry as undefined behaviour, and unioning real-world polygons, such as BAG building footprints, regularly produces intermediate results that Boost.Geometry itself rejects as invalid. Those are repaired with GEOS `MakeValid`, but the repair does not always yield geometry that Boost.Geometry accepts. The engine then cleans degenerate rings out of the repair result and reports an error rather than continue into undefined behaviour, so on such data bg_union_polygon stops with an error.
+Boost.Geometry documents invalid geometry as undefined behaviour, and unioning real-world polygons, such as BAG building footprints, regularly produces intermediate results that Boost.Geometry itself rejects as invalid. Those are repaired by GEOS (see [invalid polygons](Geos#invalid-polygons)), but the repair does not always yield geometry that Boost.Geometry accepts. The engine then cleans degenerate rings out of the repair result and reports an error rather than continue into undefined behaviour, so on such data bg_union_polygon stops with an error.
 
 ## syntax
 

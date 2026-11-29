@@ -12,6 +12,8 @@ The operator is applied element-by-element. Both domains need to match, or one o
 
 The *geos_* prefix of the function name indicates that the implementation of the operator uses GEOS.
 
+An operand that is not a valid polygon is repaired first, with its outer rings as shells and its holes subtracted; see [invalid polygons](Geos#invalid-polygons).
+
 The `^` operator and the function bitxor apply this operator to fpoint and dpoint polygon data items; on spoint and ipoint polygons they apply [[bp_xor]].
 
 ## applies to

@@ -36,6 +36,22 @@ Simplification:
 - [[geos_simplify_linestring]] - *simplify the geometry of an arc (linestring)*
 - [[geos_simplify_multi_polygon]] - *simplify the geometry of a multi polygon*
 
+## invalid polygons
+
+GEOS computes with polygons that are valid in the sense of the OGC Simple Features standard: no ring crosses or touches itself, every hole lies inside its shell, and shells do not overlap. When a *geos_* operator combines a polygon that is not valid with another polygon, it repairs that polygon first. The repair keeps the structure of the rings: each outer ring is repaired as a shell, each inner ring as a hole, and the holes are subtracted from the shells. An outer ring that crosses itself, such as a bow tie, keeps all its lobes; a hole that sticks out of its shell takes out only the part inside the shell; shells that overlap are merged. So a repaired polygon never covers more than its outer rings, and never what its holes take out. Which rings are outer rings and which are holes follows from their orientation, as [what the readers accept](Point-order-in-polygons#what-the-readers-accept) describes. This is the structure method of GEOS, the one that Shapely calls `make_valid(g, method='structure')` and PostGIS `ST_MakeValid(g, 'method=structure')`.
+
+The operators that repair are the element-by-element operators [[geos_intersect]], [[geos_union]], [[geos_difference]] and [[geos_xor]], with the `*`, `+`, `-` and `^` operators on fpoint and dpoint polygons; [[geos_union_polygon]] and [[geos_split_union_polygon]] wherever they combine two or more polygons; [[geos_overlay_polygon]] and [[geos_polygon_connectivity]]; and [[fix_polygon]]. A result of one of these operators that comes out invalid is repaired in the same way. The *bg_* operators use the same repair for an operand that Boost.Geometry does not accept.
+
+Each repair is reported as a warning that says what GEOS found wrong first, and where, for instance:
+
+```
+GEOS repairs an invalid polygon: "Ring Self-intersection" at (148197.590000, 470487.000000).
+```
+
+The repair gives a valid polygon by construction. Should it not, the operation stops with an error that starts with *GEOS could not repair an invalid polygon* and says what is still wrong, instead of going on with a shape that nothing guarantees.
+
+The [[dms polygon operators]] need no repair: they read the rings of any polygon under the even-odd rule.
+
 ## relation to the bg_, bp_ and cgal_ families
 
 The GeoDMS offers geometric operations in five families, recognizable by the prefix of the function name:

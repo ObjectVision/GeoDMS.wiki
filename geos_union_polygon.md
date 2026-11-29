@@ -15,6 +15,8 @@ This is equivalent to a "dissolve by attribute" operation in GIS terminology.
 
 The *geos_* prefix of the function name indicates that the implementation of the operator uses GEOS.
 
+A polygon that is not valid is repaired before it is combined with another one, with its outer rings as shells and its holes subtracted; see [invalid polygons](Geos#invalid-polygons).
+
 Only [dpoint](Dpoint) (double precision) coordinates are supported for GEOS-based polygon operations. For [fpoint](Fpoint) coordinates the operator fails with *Cannot find operator for these arguments*. Convert the geometry to dpoint first, for example `geos_union_polygon(geometry[rdc_dpoint])` with a dpoint unit `rdc_dpoint` in the same coordinate system.
 
 ## applies to

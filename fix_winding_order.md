@@ -11,8 +11,9 @@ GeoDMS documents — outer rings clockwise, holes counter-clockwise — resultin
 the same [domain unit](Domain-unit) and [values unit](Values-unit) as the argument.
 
 It differs from [reverse_polygon](reverse_polygon) in *how it decides what a ring is*. The ordinary
-geometry readers infer the role of a ring from its orientation: the first ring is the outer ring,
-and a ring turning the other way is a hole. fix_winding_order instead derives the roles from the
+geometry readers infer the role of a ring from its orientation: one ring of the feature is the
+outer ring, and a ring turning the other way is a hole (see
+[what the readers accept](Point-order-in-polygons#what-the-readers-accept)). fix_winding_order instead derives the roles from the
 **nesting** of the rings — which ring lies inside which — and only then applies the convention: a
 ring at even nesting depth is an outer ring, a ring at odd depth is a hole of the ring that
 contains it.

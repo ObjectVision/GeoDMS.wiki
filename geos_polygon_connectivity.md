@@ -17,6 +17,8 @@ Two polygons form a pair when their intersection is not empty: polygons with a c
 
 The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
+An operand that is not a valid polygon is repaired first, with its outer rings as shells and its holes subtracted; see [invalid polygons](Geos#invalid-polygons).
+
 ## applies to
 
 * [attribute](Attribute) *polygon_data_item*, *first_polygon_data_item* and *second_polygon_data_item* with a polygon [value type](Value-type) with [dpoint](Dpoint) coordinates. Other point types are refused with an error; convert with [[dpolygon|Dpolygon]] first.

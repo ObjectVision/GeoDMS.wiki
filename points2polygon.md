@@ -54,7 +54,7 @@ Build the geometry with `points2polygon`, then repair or verify it explicitly:
 |---|---|
 | test whether the point order is right | [[has_correct_winding]] — a per-element `bool`; better than `area(g) < 0`, which misses a feature where only one lake is turned the wrong way |
 | repair the point order | [[fix_winding_order]] — derives shell/hole from ring nesting, so it also repairs a half-flipped multi-polygon |
-| repair order **and** validity | [[fix_polygon]] — `fix_winding_order` plus [[GEOS\|Geos]] MakeValid, which resolves self-intersections |
+| repair order **and** validity | [[fix_polygon]] — `fix_winding_order` plus the repair of [[GEOS\|Geos]], which resolves self-intersections |
 | clean and validate with one backend | [[geos_polygon]], [[bg_polygon]], [[cgal_polygon]], [[bp_polygon]] |
 
 ```
