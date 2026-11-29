@@ -4,4 +4,4 @@ The parent item of an item A is the item one level higher, of which item A is a 
 
 The root item in a configuration has no parent item.
 
-A point (.) in the configuration refers to the direct parent item, two points (..) to the parent of the parent etc.  
+A point (.) in the configuration refers to the direct parent item, two points (..) to the parent of the parent etc. This holds for a path in the [[Using]] property as well, also when other paths come before it.  
