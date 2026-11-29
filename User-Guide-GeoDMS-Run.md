@@ -59,6 +59,12 @@ does not depend on whatever the interactive user last configured.
   quotes either — but see the `@` trap below.
 - If an item is not found, or fails to calculate, the run continues with the next item and the exit
   code becomes 1.
+- An argument that is not an item path is reported in the same way, with the reason on stderr as
+  `Item path '…' is not valid: …`. That includes `/` and an empty argument: they name the root of the
+  configuration, not an item in it, so name the items below it (`@list` does take `/`, to list the
+  top of the tree). A path that starts with
+  a drive letter, such as `C:/Program Files/Git/export` where `/export` was meant, is what Git Bash
+  makes of an argument that starts with `/`; setting `MSYS_NO_PATHCONV=1` prevents that.
 
 ## item-action commands (`@…`)
 
@@ -89,7 +95,7 @@ GeoDmsRun communicates its result through the process exit code — `%ErrorLevel
 | Code | Meaning |
 |---|---|
 | `0` | Success. |
-| `1` | One or more items were not found or failed to update (or a `@checkfunctions` definition failed). The configuration itself loaded fine. This includes the item of a `@statistics` or `@valueinfo` request that fails to compute: its failure is reported on stderr as `Failure: …`, as for a failed `@commit`. |
+| `1` | One or more items were not found, were not valid item paths, or failed to update (or a `@checkfunctions` definition failed). The configuration itself loaded fine. This includes the item of a `@statistics` or `@valueinfo` request that fails to compute: its failure is reported on stderr as `Failure: …`, as for a failed `@commit`. |
 | `2` | The configuration could not be read, no arguments were given, an unknown option was passed, or an exception was caught while updating. |
 | `3` | Unexpected termination: a failed assertion in a Debug build, or a fatal error in a Release build, which is an error that reached a point in the program where it cannot be handled. The log file then ends with a `FATAL:` block; see *the log file and fatal errors* in [[Command line options\|Command-line-options]]. |
 | `-1073741819` | Access violation (`0xC0000005`). Contact Object Vision for support. |
