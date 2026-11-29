@@ -2,12 +2,11 @@ Parameters are [[data items|data item]] referring to one value. No [[domain unit
 
 ## syntax
 
-- Start with the keyword: **parameter**
-- Configure between the less than (\<) and greater than (>) characters, its [[values unit]].
-- Next configure the name of the parameter.
-- The parameter value is often configured as [[expression]] (see first example) but also other [[properties|property]] can be configured (see second
-example).
-- To finalize the definition of an item, configure a [semicolon (;)](https://en.wikipedia.org/wiki/Semicolon) character.
+```
+parameter<values unit> name := expression;
+```
+
+A parameter definition starts with the keyword `parameter`, followed by its [[values unit]] between the less than (\<) and greater than (>) characters and its name. Its value is often configured as an [[expression]], as in the example, but other [[properties|property]] can be configured as well. A [semicolon (;)](https://en.wikipedia.org/wiki/Semicolon) ends the definition.
 
 ## example
 ```

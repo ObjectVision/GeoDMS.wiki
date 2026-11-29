@@ -5,12 +5,11 @@ In the GeoDMS this means that each attribute belongs to such a table, the so-cal
 
 ## syntax
 
-- Start with the keyword: **attribute**
-- Configure between the less than (\<) and greater than (>) characters its [[values unit]].
-- Next configure the [[name|tree item name]] of the attribute.
-- Configure between normal brackets its domain unit.
-- For attributes often [[expressions|expression]] are configured, but also other [[properties|property]] can be configured.
-- To finalize the definition of an item, configure a [semicolon (;)](https://en.wikipedia.org/wiki/Semicolon) character.
+```
+attribute<values unit> name (domain unit) := expression;
+```
+
+An attribute definition starts with the keyword `attribute`, followed by its [[values unit]] between the less than (\<) and greater than (>) characters, its [[name|tree item name]], and its domain unit between normal brackets. An attribute is often given an [[expression]] after `:=`, but other [[properties|property]] can be configured as well. A [semicolon (;)](https://en.wikipedia.org/wiki/Semicolon) ends the definition.
 
 ## example
 
