@@ -1,3 +1,5 @@
+*[[Geometric functions]] points2multi_point*
+
 Constructs a [[point]] [[attribute]] with [[composition type|composition]] multipoint from a point table.
 
 See [[points2sequence]] for the full description, arguments and examples.
