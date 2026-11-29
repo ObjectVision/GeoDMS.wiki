@@ -96,6 +96,22 @@ attribute<int32>   di (D) := describe(D/i);   // picks asInt
 
 The most specific matching variant is selected; overlapping variants that are not strictly ordered by specificity are rejected at definition, and an ambiguous or unmatched call is an error listing the variants. Variant parameters may themselves be generic, so the two mechanisms combine.
 
+A function that holds variants can also be a function value: passed whole for a parameter that takes a function, or partially applied with `_` holes. No variant is chosen then. The variant is chosen where the function value is applied with all its arguments, on the value types of all of them, those that the partial application gives and those that fill its holes, so `AddK(1u, _)` applied to `5u` chooses the variant that `AddK(1u, 5u)` chooses. In this example `UIntToUInt` is a [[signature|Function-signature]], the type of a function that takes and returns a `parameter<uint32>`, and the parameter `f` of `ApplyTwice` has that type:
+
+```
+UIntToUInt = (parameter<uint32> x) -> parameter<uint32>;
+function AddK
+{
+    variant u32(parameter<uint32> k; parameter<uint32> x) -> parameter<uint32> := x + k;
+    variant f64(parameter<float64> k; parameter<float64> x) -> parameter<float64> := x + k;
+}
+function ApplyTwice(f: UIntToUInt; parameter<uint32> x) -> parameter<uint32> := f(f(x));
+
+parameter<uint32> seven := ApplyTwice(AddK(1u, _), 5u); // 5 + 1 + 1, by the variant u32
+```
+
+A partial application is refused where it is written when no variant accepts the arguments that it gives, whatever fills its holes. Passed whole for a parameter whose type is a signature, such as `f: UIntToUInt` above, the function fits when at least one of its variants fits that signature; the error otherwise says for each variant what does not fit. For a parameter whose type is a [[generic signature|Function-signature]] applied to type variables, such as `f: nuf<V, D>` with the signature `nuf` of the example on that page, a function that holds variants does not determine `V` and `D`. They come from the other arguments; where no other argument has them, as when two such functions are composed, the variants are chosen when the composed function is applied. When no variant fits, that is reported where the variant is chosen, as a call that no variant matches. [[fold]] and [[fold_c]] choose the variant of their step once, on the first application, and keep it.
+
 ## see also
 
 - [[Function-definition]]
@@ -107,4 +123,4 @@ The most specific matching variant is selected; overlapping variants that are no
 
 ## since version
 
-20.9.0
+20.9.0; a function that holds variants as a function value, passed whole for a parameter with a signature or partially applied, since 20.30.0

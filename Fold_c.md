@@ -53,7 +53,7 @@ The definition check of a function does not depend on that data. It checks the t
 
 ### a step or condition with variants
 
-The step and the condition may be functions that hold [[variants|Generic-function]], as with [[fold]]. fold_c chooses the variant of the condition on *initial state*, before it tests it the first time, and the variant of the step on the step number 0 and *initial state*, before the first step; every later test and step uses the same variant:
+The step and the condition may be functions that hold [[variants|Generic-function]], or partial applications of such functions, as with [[fold]]. fold_c chooses the variant of the condition on *initial state*, before it tests it the first time, and the variant of the step on the step number 0 and *initial state*, before the first step, each together with the arguments that a partial application gives; every later test and step uses the same variant:
 
 ```
 function AddV
@@ -82,8 +82,8 @@ container trace := instantiate fold_c(DropMax, Longer(2u, _), 10u, Vals5); // st
 
 ## applies to
 
--   *step*: a [[function|Function-definition]] of two parameters, a function whose [[variants|Generic-function]] each take two parameters, or a partial application with two `_` holes of a function without variants.
--   *condition*: a function of one parameter that returns a `parameter<bool>`, a function whose variants each take one parameter and return a `parameter<bool>`, or a partial application with one `_` hole of a function without variants.
+-   *step*: a [[function|Function-definition]] of two parameters, a function whose [[variants|Generic-function]] each take two parameters, or a partial application with two `_` holes of any function, with or without variants.
+-   *condition*: a function of one parameter that returns a `parameter<bool>`, a function whose variants each take one parameter and return a `parameter<bool>`, or a partial application with one `_` hole of any function, with or without variants.
 -   *maxN*: a [[parameter]] with an integer value type, such as `parameter<uint32>`.
 -   *initial state*: a [[parameter]], an [[attribute]] or a [[unit]], not a function.
 
@@ -95,4 +95,4 @@ container trace := instantiate fold_c(DropMax, Longer(2u, _), 10u, Vals5); // st
 
 ## since version
 
-20.29.0
+20.29.0; a partial application of a function that holds variants as the step or the condition since 20.30.0

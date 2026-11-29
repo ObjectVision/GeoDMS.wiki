@@ -51,7 +51,7 @@ function Halve(unit<uint32> dom; parameter<uint32> i; attribute<float64> x (dom)
 function HalveN(unit<uint32> dom; unit<uint32> iterations; attribute<float64> x (dom)) -> attribute<float64> (dom) := fold(iterations, Halve(dom, _, _), x);
 ```
 
-The definition check of a function does not know how many elements *domain* will have. It checks the types of the step twice, first for *initial state* and then for the state that the step returns, so a step whose result does not fit its own input is reported when the function is defined. This holds for a function and for a partial application of one, as in HalveN above. A step that holds [[variants|Generic-function]] is not checked there, because which variant applies depends on the types at the application (see below).
+The definition check of a function does not know how many elements *domain* will have. It checks the types of the step twice, first for *initial state* and then for the state that the step returns, so a step whose result does not fit its own input is reported when the function is defined. This holds for a function and for a partial application of one, as in HalveN above. A step that holds [[variants|Generic-function]], or a partial application of such a function, is not checked there, because which variant applies depends on the types at the application (see below).
 
 ### partial application
 
@@ -63,11 +63,11 @@ function AddScaled(parameter<uint32> factor; parameter<uint32> e; parameter<uint
 parameter<uint32> total2 := fold(D, AddScaled(2u, _, _), 0u); // 2 * (0 + 1 + 2 + 3 + 4) = 20
 ```
 
-A step with another number of open parameters is refused. A partial application of a function that holds variants is refused as well, with *no variant matches the argument types*.
+A step with another number of open parameters is refused. The function that is partially applied may hold variants; the variant is then chosen on the arguments that the partial application gives together with the element and the state (see below).
 
 ### a step with variants
 
-The step may be a function that holds [[variants|Generic-function]]. fold chooses the variant once, for the first application, on the value types of an element of *domain* and of *initial state*, and every application uses that variant:
+The step may be a function that holds [[variants|Generic-function]], or a partial application of one. fold chooses the variant once, for the first application, on the value types of an element of *domain*, of *initial state* and of the arguments that a partial application gives, and every application uses that variant:
 
 ```
 function AddV
@@ -115,7 +115,7 @@ How many steps there are is known only at the meta-information time of the item 
 ## applies to
 
 -   *domain*: a [[unit]] with one dimension and an integer value type, such as `unit<uint32>`. A number is not accepted: write a unit with that number of elements, for instance `range(uint32, 0, n)`.
--   *step*: a [[function|Function-definition]] of two parameters, a function whose [[variants|Generic-function]] each take two parameters, or a partial application with two `_` holes of a function without variants.
+-   *step*: a [[function|Function-definition]] of two parameters, a function whose [[variants|Generic-function]] each take two parameters, or a partial application with two `_` holes of any function, with or without variants.
 -   *initial state*: a [[parameter]], an [[attribute]] or a [[unit]], not a function.
 
 ## example
@@ -144,4 +144,4 @@ DropReflexCorners drops the corners where a ring turns inward; fold applies it o
 
 ## since version
 
-20.29.0
+20.29.0; a partial application of a function that holds variants as the step since 20.30.0
