@@ -29,11 +29,13 @@ Every result also carries `exit_code`, `seconds`, `errors` and `warnings`, from 
 
 ## installing
 
-The server is the wheel `geodms_mcp-<version>-py3-none-any.whl` among the assets of a [GeoDMS release](https://github.com/ObjectVision/GeoDMS/releases), from version 20.30.0 on. It is pure Python, version 3.10 or later, and needs a GeoDMS of the same version, installed by its setup:
+The server is the package [geodms-mcp](https://pypi.org/project/geodms-mcp/) on PyPI, from version 20.30.0 on. It is pure Python, version 3.10 or later, and needs a GeoDMS of the same version, installed by its setup, so pin the version of that GeoDMS:
 
 ```
-pip install geodms_mcp-20.30.0-py3-none-any.whl
+pip install geodms-mcp==20.30.0
 ```
+
+PyPI has the full releases only. The wheel of each release, pre-releases included, is also among the assets of its [GeoDMS release](https://github.com/ObjectVision/GeoDMS/releases), as `geodms_mcp-<version>-py3-none-any.whl`, and `pip install` takes that file as well.
 
 pip installs the [MCP Python SDK](https://pypi.org/project/mcp/) from PyPI with it. The command `geodms-mcp` then starts the server. It finds `GeoDmsRun` on the PATH, or else in the installation folder of the GeoDMS of its own version, such as `C:\Program Files\ObjectVision\GeoDms20.30.0.m`; `--geodmsrun` names another.
 
