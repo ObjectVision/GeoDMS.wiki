@@ -109,12 +109,18 @@ Get the dms expression of a found item:
 item_expr = parameters.expr()
 ```
 
-Iterating over the direct sub-items of a container (the kind of an item follows from
-`isUnitItem()` / `isDataItem()`):
+Get the value of a property of an item, such as `Descr`, `Label`, `StorageName` or `IntegrityCheck`, as text, and the storages that its value is read from or written to, as the Source Description page lists them:
+```python
+storage = parameters.get_property('StorageName')  # '' when it is not set
+print(parameters.source_descr('read_only'))       # or 'configured', 'write_only', 'all' (the default)
+```
+
+`get_property()` raises a `KeyError` for a name that is no property of the item, and `source_descr()` a `ValueError` for another mode.
+
+Iterating over the direct sub-items of a container, with `kind()`, which names what an item is as the `@list` command of GeoDmsRun does: `container`, `unit`, `attribute`, `parameter`, `template` or `function`:
 ```python
 for child in root.sub_items():
-    kind = 'unit' if child.isUnitItem() else ('attr' if child.isDataItem() else 'container')
-    print(child.name(), kind)
+    print(child.name(), child.kind())
 ```
 
 Inspecting an item that failed to calculate:
@@ -310,19 +316,51 @@ dom = di.domain_unit()
 print(dom.value_type_id(), dom.count())   # e.g. ValueTypeId.UInt32 5
 print(di.values_unit().value_type_id())   # e.g. ValueTypeId.Float64
 print(di.values_unit().value_type_id().name)  # 'Float64'
+print(di.values_unit().value_type())          # 'float64', as a configuration writes it
+```
+
+`statistics()` calculates a data item and returns what the Statistics page shows of it, as a dict of names and texts, the numbers with the thousand separator of that page, and `value_info(i)` returns the [[Value Info|ValueInfo]] page of the value with index `i`, as HTML: the expression of the item and the values it was calculated from.
+
+```python
+stats = di.statistics()   # {'ValuesType': 'float64', 'Count': '5', ..., 'Sum': '1,500', ...}
+page = di.value_info(3)
+```
+
+`statistics()` raises a `RuntimeError` with the reason when the item fails, and `value_info()` an `IndexError` for an index outside the domain.
+
+## Extending a loaded configuration
+
+A loaded configuration is extended as a configuration in memory is built: the builders of `MutableTreeItem` add items to `config.root()` or to an item found in it, and `set_expr()` changes the expression of an item, also of one that the `.dms` file defined. An expression is read relative to the container its item is in, as in a model script. What depends on a changed item is calculated again when it is asked for, and nothing is written to the `.dms` file. This is how the [[GeoDMS MCP server|GeoDMS-MCP-server]] lets an AI agent add items from call to call. With `examples/function.dms` of a GeoDMS setup, whose unit `Road` has an attribute `flow` with the values 100, 200, 50 and 400:
+
+```python
+with dms_engine.load_config('C:/Program Files/ObjectVision/GeoDms20.31.0.m/examples/function.dms') as config:
+    root = config.root()
+    total = root.add_param('total_flow', 'float64')
+    total.set_expr('sum(Road/flow)')
+    print(total.statistics()['Sum'])            # '750'
+
+    road = root.find('/Road')
+    doubled = road.add_attribute('doubled', road.asUnitItem().asConst(), 'float64')
+    doubled.set_expr('flow * 2.0')
+    print(doubled.get_values_as_float_list())   # [200.0, 400.0, 100.0, 800.0]
+
+    total.set_expr('sum(Road/doubled)')
+    print(total.statistics()['Sum'])            # '1,500'
+    print(take_messages())                      # the warnings and errors since the previous call
 ```
 
 ## API reference
 
 ### module geodms
 - `version()` → `str`: the GeoDMS version string
+- `take_messages()` → `list` of `(severity, text)`: the warnings and errors that the engine reported since the previous call, oldest first, and forgets them. The severity is `'C'` (a deprecation, such as a mix-up of cases), `'W'` (a warning), `'E'` (an error), `'F'` (a fatal error) or `'D'` (an error that the GUI shows in a dialog); a message of more than one line is one text. The module keeps the last 1000 messages between two calls; when more came, the first entry says how many earlier ones were dropped.
 - `ValueComposition`, an enum: `Single`, `Polygon`, `Sequence`, `MultiPoint`
 - `ValueTypeId`, an enum of value types: `Float64`, `Float32`, `UInt32`, `Int32`, `UInt16`, `Int16`, `UInt8`, `Int8`, `UInt64`, `Int64`, `Bool`, `UInt4`, `SPoint`, `WPoint`, `IPoint`, `UPoint`, `FPoint`, `DPoint`, `String`, `Void`, `Unknown`
 
 ### class Engine
 The engine of the process. Constructing it also
 registers a message callback that prints GeoDMS diagnostics (warnings, calculation errors)
-to `stderr`, so failures are visible rather than silently yielding undefined values. Every method of the module prints the messages that it caused before it returns.
+to `stderr`, so failures are visible rather than silently yielding undefined values. Every method of the module prints the messages that it caused before it returns, and keeps the warnings and errors among them for `take_messages()`.
 - `Engine()`: construct; a process has one `Engine` at a time
 - `load_config(config_file_name)` → `Config`: load a `.dms` configuration, one at a time, as [closing a configuration](#closing-a-configuration) describes
 - `create_config_root(name)` → `Config`: create an empty in-memory configuration, under the same rule
@@ -344,6 +382,9 @@ An item in the tree.
 - `update()` → `bool`: calculate/update the item (and its storage, if configured); `False` for a failed item, whose reason `fail_reason()` then gives
 - `update_metainfo()` → `bool`: determine the meta info without calculating; `False` for a failed item, whose reason `fail_reason()` then gives
 - `in_template()` → `bool`, `is_template()` → `bool`: `in_template()` is true for a template and for every item inside one
+- `kind()` → `str`: what the item is, as the `@list` command of GeoDmsRun names it: `container`, `unit`, `attribute`, `parameter`, `template` or `function`
+- `get_property(name)` → `str`: the value of a property of the item as text, empty when it is not set; a `KeyError` for a name that is no property of the item
+- `source_descr(mode='all')` → `str`: the storages that the value of the item is read from or written to, as the Source Description page lists them; `mode` is `'configured'`, `'read_only'`, `'write_only'` or `'all'`
 - `isDataItem()` / `asDataItem()`: test / cast to a data item, a `DataItem` from a `ConstTreeItem` and a `MutableDataItem` from a `MutableTreeItem`
 - `isUnitItem()` / `asUnitItem()`: test / cast to a unit item
 
@@ -362,7 +403,7 @@ An item in the tree.
 A builder that cannot make its item raises a `RuntimeError` with the message of GeoDMS, such as for a name with a character that an item name cannot have, or for a name that the parent already gives to an item of another kind.
 
 ### class UnitItem and MutableUnitItem
-- `is_null()`, `name()`, `full_name()`, `value_type_id()` → `ValueTypeId`
+- `is_null()`, `name()`, `full_name()`, `value_type_id()` → `ValueTypeId`, `value_type()` → `str`: the value type as a configuration writes it, such as `'uint32'` or `'fpoint'`
 - `update()` → `bool`, `update_metainfo()` → `bool`, `fail_reason()` → `str`, as on a tree item
 - `count()` → `int`: the number of elements; 0 for a unit of a float value type, which has no countable elements
 - `get_range()` → `(begin, end)`: the range of a unit of an integer, float or bit value type, as two floats, also when nothing has used the unit yet. For a unit of another value type, such as `fpoint` or `void`, it raises a `TypeError`.
@@ -378,10 +419,13 @@ A builder that cannot make its item raises a `RuntimeError` with the message of 
 - `get_values_as_float_list()`, `get_values_as_int_list()`: all values, converted
 - `get_value_as_str(i)` → `str`: the value at index `i` as text, for an attribute of any value type: `'2.5'` for the float64 value 2.5, `'25000'` for the int32 value 25000, without a thousand separator. `LockAndGetStringValue(i)` is the same function under its older name.
 
+- `statistics()` → `dict`: calculates the item and returns its statistics, names and values as text, as the Statistics page shows them; a `RuntimeError` with the reason when the item fails
+- `value_info(i)` → `str`: the Value Info page of the value at index `i`, as HTML
+
 The index `i` counts from 0 within the domain of the attribute, and a parameter has the single index 0. An index outside the domain raises an `IndexError`, as it does for a Python sequence.
 
 ### class MutableDataItem
-- the readers of `DataItem`: `get_value_as_float(i)`, `get_value_as_int(i)`, `get_value_as_str(i)`, `get_values_as_float_list()` and `get_values_as_int_list()`
+- the readers of `DataItem`: `get_value_as_float(i)`, `get_value_as_int(i)`, `get_value_as_str(i)`, `get_values_as_float_list()`, `get_values_as_int_list()`, `statistics()` and `value_info(i)`
 - `asDataItem()` → `DataItem`: the read-only view of the same item; `domain_unit()`, `values_unit()`, `value_composition()`, `size()`, `name()`, `full_name()`, `update()`, `update_metainfo()`, `fail_reason()`, `set_expr(str)`
 - `set_values_from_float_list(list)`, `set_values_from_int_list(list)`: write primary data (list length = domain element count)
 - `set_param_float(v)`, `set_param_int(v)`: set the value of a parameter of an integer, float or bit value type; `set_param_str(v)`: set the value of a parameter of value type `string`; `get_param_float()`. On a parameter of another value type, or on an attribute with more than one element, a setter raises a `TypeError` that names the item, and the item keeps the value it had.
@@ -422,3 +466,4 @@ results back) is available in `python/tst/InMemoryConfig.py`.
 - 20.30.0: `get_range()` of a unit that nothing has used yet, the `TypeError` of `set_count()`, `set_range()` and `get_range()` for a unit of another value type, the `IndexError` of a reader, and the messages of a method before it returns.
 - 20.30.0: the result of `update()`, `update()` on a unit, `update_metainfo()` and `fail_reason()` on a unit and a data item, the `TypeError` of `set_param_float()`, `set_param_int()` and `set_param_str()`, and the `RuntimeError` of a builder that cannot make its item.
 - 20.30.0: the wheels for Linux, the module in the Linux setup, and the package `geodms-globio` for the GLOBIO environment.
+- 20.31.0: `take_messages()`, `kind()`, `get_property()` and `source_descr()` on a tree item, `value_type()` on a unit, and `statistics()` and `value_info()` on a data item.
