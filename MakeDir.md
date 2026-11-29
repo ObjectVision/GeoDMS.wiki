@@ -12,6 +12,8 @@ makeDir(*target_foldername*) **creates a new folder** *target_foldername*, if it
 
 In the GeoDMS use forward slashes (/) in path names instead of backward slashes.
 
+In [[restricted mode|Restricted-mode]] *makeDir* makes a folder only inside the LocalData folder or the export folder; elsewhere the item fails.
+
 ## applies to
 
 [[data item]] or [literal](https://en.wikipedia.org/wiki/Literal_(computer_programming)) *target_foldername* with string [[value type]]

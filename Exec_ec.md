@@ -17,6 +17,8 @@
 
 On Linux a program whose file name is `cmd` or `cmd.exe`, or contains `ComSpec`, stands for the Windows command shell: its command line goes to `/bin/sh -c`, without a leading `/c ` or `-c `. So `EXEC_EC(expand(., '%env:ComSpec%'), '/c ' + command, Dir)` runs on both platforms when *command* is valid for both shells. A program named `sh`, `bash` or `dash` gets its command line with `-c` in the same way. Any other program, also one in a folder such as `/opt/cmdstan/`, is started itself.
 
+In [[restricted mode|Restricted-mode]] *exec_ec* starts no program: the item fails with a message that names the command line.
+
 
 You can use such a result in the construction of a storage name of a data source which guarantees that it will only be known after completion of that process.
 
@@ -278,6 +280,7 @@ production pipeline that does exactly this across many study areas.
 
 - [[exec]]
 - [[execDll]]
+- [[Restricted-mode]]
 - [[ExplicitSuppliers]]
 - [[parquet]]
 - [[R]]

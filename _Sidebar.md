@@ -70,6 +70,7 @@
    * [[RUN|User Guide GeoDMS RUN]] 
    * [[Command line options]]
    * [[AI skills|GeoDMS-AI-skills]]
+   * [[MCP server|GeoDMS-MCP-server]]
 - Annex
   * [[Gui scripting]]
   * [[Full test]]

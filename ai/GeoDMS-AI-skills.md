@@ -11,6 +11,8 @@ These skills are instructions for an agent that can read files and run a local G
 - **Discrete land-use allocation:** assign one land-use class to each eligible land unit under regional minimum and maximum claims. Checks include feasibility, exclusions and allocated counts. [Read or download SKILL.md](https://raw.githubusercontent.com/wiki/ObjectVision/GeoDMS/ai/.skills/geodms-discrete-land-use-allocation/SKILL.md).
 - **Travel times, distances and timetables:** calculate road-network OD tables or scheduled public-transport journeys with explicit service dates, access and transfer costs. [Read or download SKILL.md](https://raw.githubusercontent.com/wiki/ObjectVision/GeoDMS/ai/.skills/geodms-travel-times-and-distances/SKILL.md).
 
+An agent that has no shell, or that should not get one, can use GeoDMS through the [[GeoDMS MCP server|GeoDMS-MCP-server]] instead: tools to load a configuration, list its tree, compute an item and explain a value, each run in [[restricted mode|Restricted-mode]].
+
 For example, ask an agent to simplify neighbourhood boundaries and report lost features; allocate a land-use scenario and audit its regional claims; or calculate a travel-time table for a specified mode, date and departure time. Supply the relevant skill and input files with the request. The agent should distinguish work it actually ran from a configuration it only prepared.
 
 ## Use locally
