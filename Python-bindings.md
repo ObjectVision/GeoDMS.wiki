@@ -330,7 +330,7 @@ page = di.value_info(3)
 
 ## Keeping a result between calls
 
-GeoDMS frees a calculated result of more than 128 bytes as soon as nothing holds it any more, unless the configuration marks the item with [[KeepData|Property]], and a reader holds it only while it reads. So each read of such a result calculates it again, and so does each read of an item that is calculated from it: reading two values of a sorted attribute, one after the other, sorts twice. `hold()` calculates an item and holds its result in a `DataHandle`, until `release()` releases it, the `with` block of the handle ends or the configuration is closed. In between, the reads of the item, and the calculation of every item from it, use the held result.
+GeoDMS is sure to keep a calculated result of more than 128 bytes only while something holds it, unless the configuration marks the item with [[KeepData|Property]], and a reader holds it only while it reads. So a read of such a result usually calculates it again, and so does a read of an item that is calculated from it: reading two values of a sorted attribute, one after the other, usually sorts twice. Now and then a result outlives the read that calculated it, so a script can count neither on a second calculation nor on its absence; to be sure that a result stays, hold it. `hold()` calculates an item and holds its result in a `DataHandle`, until `release()` releases it, the `with` block of the handle ends or the configuration is closed. In between, the reads of the item, and the calculation of every item from it, use the held result.
 
 ```python
 with dms_engine.load_config('./prj/config.dms') as config:
