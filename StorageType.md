@@ -9,6 +9,6 @@ The .shp and .tif extensions default to [[gdal.vect]] and [[gdal.grid]], not to 
 List of available types:
 -   for raster data: "gdal.grid", "TIF", "BMP",
 -   for feature layers, tables and layer sets: "gdal.vect", "Shp", "DBF"
--   for direct mapping of GeoDMS data: "fss", "cfs"
+-   for direct mapping of GeoDMS data: "fss"
 -   for value <-> file storage: "str", "strfiles".
 -   to store data using GDAL: "gdalwrite.grid", "gdalwrite.vect"
