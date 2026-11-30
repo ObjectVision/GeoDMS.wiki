@@ -1,4 +1,4 @@
-The GeoDMS MCP server gives an AI agent, such as Claude Code or Claude Desktop, GeoDMS as a set of tools: load a configuration, list its tree, add items and change expressions, compute an item, read its values, explain a value and write results to an export folder, without a shell and in restricted mode.
+The GeoDMS MCP server gives an AI agent, such as Claude Code or Claude Desktop, GeoDMS as a set of tools: load a configuration, list its tree, add items and change expressions, compute an item, hold intermediate results for the calls that follow, read values, explain a value and write results to an export folder, without a shell and in restricted mode.
 
 # GeoDMS MCP server
 
@@ -6,7 +6,7 @@ The GeoDMS MCP server gives an AI agent, such as Claude Code or Claude Desktop, 
 
 ## sessions
 
-The server keeps each configuration that the agent loads loaded, in a worker process of its own: a Python process that imports the [[geodms module|Python-bindings]] of the GeoDMS installation whose [[GeoDmsRun|User-Guide-GeoDMS-Run]] the server found, and loads the configuration once. Every later call on that configuration goes to the same worker, so that the items the agent adds with `add_item` and the expressions it changes with `set_expr` are there in the next call, and what the worker calculated stays calculated until something it depends on changes. A call on a configuration that is not loaded loads it first; `load_config` loads it afresh, without the added items, and `close_config` ends its worker. The changes live in the worker only: they are not written to the `.dms` file.
+The server keeps each configuration that the agent loads loaded, in a worker process of its own: a Python process that imports the [[geodms module|Python-bindings]] of the GeoDMS installation whose [[GeoDmsRun|User-Guide-GeoDMS-Run]] the server found, and loads the configuration once. Every later call on that configuration goes to the same worker, so that the items the agent adds with `add_item`, the expressions it changes with `set_expr` and the results it holds with `hold_result` are there in the next call. A call on a configuration that is not loaded loads it first; `load_config` loads it afresh, without the added items, and `close_config` ends its worker. The changes live in the worker only: they are not written to the `.dms` file.
 
 A server keeps at most two configurations loaded at a time, or the number that `--max-sessions` gives. A call that would load one more is refused with a message that names the loaded configurations; `close_config` makes room.
 
@@ -14,11 +14,26 @@ Every worker
 
 - runs in [[restricted mode|Restricted-mode]]: it runs no command line, so [[exec_ec|Exec_ec]] fails, also in an item that `add_item` added, and it writes only in a LocalData folder of its own and in the export folder that the server was started with. That also holds for the storage of an item that the requested item depends on: such a call fails with a message that names the storage;
 - gets a LocalData folder of its own, which the server makes for the worker and removes after it. The [[LocalDataProjDir|Folders-and-Placeholders]] lies inside it, whatever a `config.ini` beside the configuration names;
-- is held to a memory limit, by default 8 GB, for as long as it lives, so that what it has calculated and still holds counts against it. On Windows the memory limit is the commit of the process, held by a job object; on Linux it is the resident memory. Each call is held to a wall-clock limit, by default 300 s; loading the configuration is one call.
+- is held to a memory limit, by default 8 GB, for as long as it lives, so that the results it holds count against it. On Windows the memory limit is the commit of the process, held by a job object; on Linux it is the resident memory. Each call is held to a wall-clock limit, by default 300 s; loading the configuration is one call.
 
-A call that reaches a limit returns `LIMIT(commit)`, `LIMIT(memory)` on Linux, or `LIMIT(time)`, with the reason in `limit_note`. Its worker is stopped, because the engine cannot be interrupted in the middle of a calculation. The server then starts a new worker, loads the configuration again and makes the changes of the agent again, in the order in which they were made, and says so in `session_note`: the added items are there again, but what was calculated before is calculated again when it is asked for. When the new worker cannot load the configuration or make a change again within the limits, the configuration is closed, and the next call loads it afresh.
+A call that reaches a limit returns `LIMIT(commit)`, `LIMIT(memory)` on Linux, or `LIMIT(time)`, with the reason in `limit_note`. Its worker is stopped, because the engine cannot be interrupted in the middle of a calculation. The server then starts a new worker, loads the configuration again, makes the changes of the agent again, in the order in which they were made, and holds the same items again under the same names, and says so in `session_note`. The added items are there again, but what was calculated before is calculated again when it is asked for, held results included: they come back as `not calculated`, so that the new worker does not reach the same limit before the agent asks for anything. When the new worker cannot load the configuration or make a change again within the limits, the configuration is closed, and the next call loads it afresh.
 
 Only configurations under the folders named with `--config-root` can be loaded. The server talks to its client over stdio and opens no network port.
+
+## held results
+
+GeoDMS keeps a calculated result only for as long as something holds it, unless the configuration marks the item with [[KeepData|Property]]. A call holds what it reads until it returns, so a result of more than a few values (more than 128 bytes) is calculated again by the next call that reads it, also when that call reads it as the input of another item. `hold_result` calculates an item and holds its result in the worker under a name, `h1`, `h2` and so on, until `release_handle` releases it or the configuration is closed. In between, `compute`, `get_values` and `explain_value` of that item, and the calculation of every item from it, use the held result instead of calculating it again. So an agent holds an intermediate result that its later calls build on.
+
+A held result is checked against the configuration at every call. Its state is
+
+- `current` while it is calculated and nothing it depends on changed;
+- `stale` once `set_expr` changed the expression of the item or of an item it depends on; the next call that reads it calculates it again;
+- `not calculated` when it is held but not calculated, as after a limit; the next call that reads it calculates it;
+- `failed` when it cannot be calculated, as after a `set_expr` that gives it an expression with an unknown name; `hold_result` and `list_handles` give the reason in `fail`.
+
+So a read of a held result gives the values of the configuration as it is now. `compute`, `get_values` and `explain_value` of a held item return `held`: per handle of that item its state before the call, and whether the call had to calculate it again. An item can be held more than once; each handle is released on its own, and once no handle holds a result, GeoDMS may free it.
+
+The held results count against the memory limit of their configuration. The `session` record of every call lists them with their state, and gives `memory_gb`, what the worker has in memory, next to `max_memory_gb`. `memory_gb` usually stays up after GeoDMS frees a result, so it says how close the worker is to its limit rather than how much the held results take.
 
 ## tools
 
@@ -26,7 +41,7 @@ Only configurations under the folders named with `--config-root` can be loaded. 
 |---|---|---|
 | `version` | | the GeoDMS version that the server runs, its configuration folders, its export folder, its limits and the configurations it has loaded |
 | `load_config` | `config` | loads the configuration, or loads it afresh, and returns whether it loads, with the errors and warnings of loading it |
-| `close_config` | `config` | closes the configuration: its worker ends, with what it calculated and the items that were added |
+| `close_config` | `config` | closes the configuration: its worker ends, with what it calculated, the held results and the items that were added |
 | `list_items` | `config`, `item` (default `/`), `depth` (default 1) | one record per item below `item`, down to `depth` levels: its path, kind, value type, domain unit, values unit, expression and the reason it failed, if it did |
 | `item_info` | `config`, `item` | the record of one item, with its properties, such as its description and storage, and its [[Source Description\|Detail-pages]]: the storages and items its value comes from |
 | `compute` | `config`, `item` | calculates the item and returns its statistics: count, minimum, maximum, sum, mean, number of nulls and the like, as on the Statistics [[detail page\|Detail-pages]]; a container or unit is only updated |
@@ -34,6 +49,9 @@ Only configurations under the folders named with `--config-root` can be loaded. 
 | `explain_value` | `config`, `item`, `index` | the [[Value Info\|ValueInfo]] page of one value of the item, as text: its expression and the values it was calculated from |
 | `add_item` | `config`, `parent`, `name`, `kind`, `value_type`, `domain`, `values_unit`, `composition`, `expr`, `storage`, `storage_type` | adds an item to the loaded configuration, as if it were written in the `.dms` file, and returns its record |
 | `set_expr` | `config`, `item`, `expr` | changes the expression of an item of the loaded configuration and returns its record |
+| `hold_result` | `config`, `item` | calculates an attribute, parameter or unit and holds its result; returns the handle: its name, item and state, and for an attribute or parameter its number of elements and value type |
+| `list_handles` | `config` | the handles of the held results of the configuration, with their state |
+| `release_handle` | `config`, `handle` | releases the held result with the name `handle`, such as `h1` |
 
 `config` is the path of a `.dms` file, absolute or relative to the first configuration folder. An item path is written from the root of the configuration, which is not part of the path, as for GeoDmsRun: in `container example { unit<uint32> Road { attribute<float64> flow; } }` the attribute is `/Road/flow`.
 
@@ -48,7 +66,7 @@ Only configurations under the folders named with `--config-root` can be loaded. 
 
 `storage` exports the item: it is a file name in the export folder, such as `roads.dbf` or `results/roads.dbf`, which the item is written to when it is calculated, as with [[StorageName]] in a `.dms` file. `storage_type` is its [[StorageType]], such as `gdalwrite.vect` for a table or `gdalwrite.grid` for a raster; left empty, GeoDMS chooses one by the extension of the file. For a table, the unit gets the storage and its attributes become the columns. A storage outside the export folder is refused, and so is a storage on a server without an export folder.
 
-Every result carries `ok`, `seconds`, `errors` and `warnings`, from the call that produced it, and `session` with the number of times the configuration was loaded, the number of changes that the server makes again after a limit, and the process id of the worker. It carries `result` with the limit when a limit stopped it, and `session_note` when the call loaded the configuration or started a new worker.
+Every result carries `ok`, `seconds`, `errors` and `warnings`, from the call that produced it, and `session` with the number of times the configuration was loaded, the number of changes that the server makes again after a limit, the handles of the held results with their state, what the worker has in memory and its memory limit, and the process id of the worker. It carries `result` with the limit when a limit stopped it, and `session_note` when the call loaded the configuration or started a new worker.
 
 ## example
 
@@ -112,9 +130,9 @@ In the configuration file of Claude Desktop, `claude_desktop_config.json`:
 
 ## source
 
-The server is `python/mcp/geodms_mcp` in the [GeoDMS repository](https://github.com/ObjectVision/GeoDMS): `server.py` has the tools, `session.py` keeps a configuration loaded and makes the changes again after a limit, `worker.py` is the worker process and `runner.py` holds a process to its limits. `python/mcp/tests/test_stdio.py` drives the server over stdio, as a client does, and the release test of the setup runs it on the GeoDmsRun and `examples/function.dms` of the build. The `version` tool runs GeoDmsRun; everything else goes through the geodms module, whose `statistics()`, `value_info()`, `source_descr()`, `get_property()`, `kind()` and `take_messages()` give what GeoDmsRun gives with `@statistics`, `@valueinfo`, `@sourcedescr` and `@list`.
+The server is `python/mcp/geodms_mcp` in the [GeoDMS repository](https://github.com/ObjectVision/GeoDMS): `server.py` has the tools, `session.py` keeps a configuration loaded and makes the changes again after a limit, `worker.py` is the worker process and `runner.py` holds a process to its limits. `python/mcp/tests/test_stdio.py` drives the server over stdio, as a client does, and the release test of the setup runs it on the GeoDmsRun and `examples/function.dms` of the build. The `version` tool runs GeoDmsRun; everything else goes through the geodms module, whose `statistics()`, `value_info()`, `source_descr()`, `get_property()`, `kind()` and `take_messages()` give what GeoDmsRun gives with `@statistics`, `@valueinfo`, `@sourcedescr` and `@list`. A held result is a `DataHandle` of the geodms module, which `hold()` gives; the page on the [[geodms module|Python-bindings]] describes it under keeping a result between calls.
 
 ## since version
 
 - 20.30.0: the server, with the tools `version`, `load_config`, `list_items`, `item_info`, `compute` and `explain_value`.
-- 20.31.0: configurations that stay loaded in a worker between calls, the tools `close_config`, `get_values`, `add_item`, with a storage in the export folder, and `set_expr`, the option `--max-sessions`, and the new worker that makes the changes again after a limit.
+- 20.31.0: configurations that stay loaded in a worker between calls, the tools `close_config`, `get_values`, `add_item`, with a storage in the export folder, and `set_expr`, the option `--max-sessions`, and the new worker that makes the changes again after a limit; held results, with the tools `hold_result`, `list_handles` and `release_handle`, and the handles and memory in the `session` record.

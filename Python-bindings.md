@@ -204,7 +204,7 @@ with dms_engine.load_config('./prj/config.dms') as dms_config:
 # here the configuration is closed
 ```
 
-Every method of an item of a closed configuration, `is_null()` included, raises a `RuntimeError` that says that the configuration has been closed, and so do `root()` and `const_root()` of a closed `Config`. To use the items again, load the configuration again.
+Every method of an item of a closed configuration, `is_null()` included, raises a `RuntimeError` that says that the configuration has been closed, and so do `root()` and `const_root()` of a closed `Config`. To use the items again, load the configuration again. Closing a configuration also releases the [held results](#keeping-a-result-between-calls) of its items.
 
 `load_config()` and `create_config_root()` refuse to load a configuration while the `Config` of the loaded one still exists, with a message that names `close()`. When only items of the loaded configuration are left, they close it and load the new one, and those items raise from then on. When the interpreter exits, a configuration that is still loaded is closed before Python releases the remaining objects. That happens in an `atexit` handler that `import geodms` registers, so a handler that the script registers after the import still finds its items usable, and one that it registers before the import finds them closed.
 
@@ -328,6 +328,40 @@ page = di.value_info(3)
 
 `statistics()` raises a `RuntimeError` with the reason when the item fails, and `value_info()` an `IndexError` for an index outside the domain.
 
+## Keeping a result between calls
+
+GeoDMS frees a calculated result of more than 128 bytes as soon as nothing holds it any more, unless the configuration marks the item with [[KeepData|Property]], and a reader holds it only while it reads. So each read of such a result calculates it again, and so does each read of an item that is calculated from it: reading two values of a sorted attribute, one after the other, sorts twice. `hold()` calculates an item and holds its result in a `DataHandle`, until `release()` releases it, the `with` block of the handle ends or the configuration is closed. In between, the reads of the item, and the calculation of every item from it, use the held result.
+
+```python
+with dms_engine.load_config('./prj/config.dms') as config:
+    root = config.root()
+    sorted_flow = root.find('/data/sorted_flow').asDataItem()
+    handle = sorted_flow.hold()                     # sorts once
+    print(sorted_flow.get_value_as_float(0))        # reads the held result
+    print(sorted_flow.get_value_as_float(1))        # and again, without sorting
+    total = root.find('/data/total_sorted_flow').asDataItem()
+    print(total.get_value_as_float(0))              # calculated from the held result
+    handle.release()
+```
+
+`state()` of the handle says whether the held result is the result of the configuration as it is now:
+
+- `'current'`: it is calculated and nothing it depends on changed;
+- `'stale'`: `set_expr()` changed the expression of the item or of an item it depends on; the next read calculates it again, and `refresh()` does so at once;
+- `'not calculated'`: it is held but not calculated, as after `hold(calculate=False)`; the next read calculates it, and from then on it is held;
+- `'failed'`: it cannot be calculated, as after a `set_expr()` that gives it an expression with an unknown name; `fail_reason()` of the item gives the reason;
+- `'released'`: the handle holds nothing any more; `release_reason()` says whether `release()`, the end of its `with` block or the closing of the configuration released it.
+
+A handle in a `with` block is released at the end of the block, also when the block ends with an exception:
+
+```python
+with sorted_flow.hold() as handle:
+    print(sorted_flow.get_value_as_float(0))
+# here the handle is released
+```
+
+An item can be held by more than one handle. Each handle is released on its own, and the result stays for as long as one of them holds it; each handle adds one to `interest_count()`. A handle that Python deletes, because no variable refers to it any more, releases its result as `release()` does, so `sorted_flow.hold()` without keeping the handle holds nothing after the call. A held result takes memory for as long as it is held. `hold()` raises a `TypeError` for a container, an item in a template and a default unit of the engine, and a `RuntimeError` with the reason for an item that cannot be calculated; then it holds nothing. The [[GeoDMS MCP server|GeoDMS-MCP-server]] holds results this way for the calls of an AI agent.
+
 ## Extending a loaded configuration
 
 A loaded configuration is extended as a configuration in memory is built: the builders of `MutableTreeItem` add items to `config.root()` or to an item found in it, and `set_expr()` changes the expression of an item, also of one that the `.dms` file defined. An expression is read relative to the container its item is in, as in a model script. What depends on a changed item is calculated again when it is asked for, and nothing is written to the `.dms` file. This is how the [[GeoDMS MCP server|GeoDMS-MCP-server]] lets an AI agent add items from call to call. With `examples/function.dms` of a GeoDMS setup, whose unit `Road` has an attribute `flow` with the values 100, 200, 50 and 400:
@@ -381,6 +415,7 @@ An item in the tree.
 - `sub_items()` → `list`, `parent()` → tree item, `fail_reason()` → `str`
 - `update()` → `bool`: calculate/update the item (and its storage, if configured); `False` for a failed item, whose reason `fail_reason()` then gives
 - `update_metainfo()` → `bool`: determine the meta info without calculating; `False` for a failed item, whose reason `fail_reason()` then gives
+- `hold(calculate=True)` → `DataHandle`: calculate an attribute, a parameter or a unit and hold its result, as [keeping a result between calls](#keeping-a-result-between-calls) describes; with `calculate=False` it holds the result from the first read on
 - `in_template()` → `bool`, `is_template()` → `bool`: `in_template()` is true for a template and for every item inside one
 - `kind()` → `str`: what the item is, as the `@list` command of GeoDmsRun names it: `container`, `unit`, `attribute`, `parameter`, `template` or `function`
 - `get_property(name)` → `str`: the value of a property of the item as text, empty when it is not set; a `KeyError` for a name that is no property of the item
@@ -404,7 +439,7 @@ A builder that cannot make its item raises a `RuntimeError` with the message of 
 
 ### class UnitItem and MutableUnitItem
 - `is_null()`, `name()`, `full_name()`, `value_type_id()` → `ValueTypeId`, `value_type()` → `str`: the value type as a configuration writes it, such as `'uint32'` or `'fpoint'`
-- `update()` → `bool`, `update_metainfo()` → `bool`, `fail_reason()` → `str`, as on a tree item
+- `update()` → `bool`, `update_metainfo()` → `bool`, `fail_reason()` → `str`, `hold(calculate=True)` → `DataHandle`, as on a tree item
 - `count()` → `int`: the number of elements; 0 for a unit of a float value type, which has no countable elements
 - `get_range()` → `(begin, end)`: the range of a unit of an integer, float or bit value type, as two floats, also when nothing has used the unit yet. For a unit of another value type, such as `fpoint` or `void`, it raises a `TypeError`.
 - `MutableUnitItem`: `set_expr(str)` (e.g. `'range(uint32, 0, n)'` to size a domain), `set_count(n)`, `set_range(begin, end)`, `asConst()`. `set_count(n)` gives a domain unit of value type `uint8`, `uint16`, `uint32` or `uint64` the range [0, n), as the [[NrofRows]] property does in a model script, and `set_range(begin, end)` gives a unit of an integer or float value type the range [begin, end), as the [[range property|Range]] does. Either raises a `TypeError` that names the unit and its value type for a unit of another value type, such as `set_count` on an `int32` or `float64` unit and `set_range` on a `bool` unit.
@@ -414,7 +449,7 @@ A builder that cannot make its item raises a `RuntimeError` with the message of 
 - `name()`, `full_name()`
 - `domain_unit()` / `values_unit()` → `UnitItem`, `value_composition()`
 - `size()` → `int`
-- `update()` → `bool`, `update_metainfo()` → `bool`, `fail_reason()` → `str`, as on a tree item
+- `update()` → `bool`, `update_metainfo()` → `bool`, `fail_reason()` → `str`, `hold(calculate=True)` → `DataHandle`, as on a tree item
 - `get_value_as_float(i)`, `get_value_as_int(i)`: the value at index `i`, converted to `float` or `int`
 - `get_values_as_float_list()`, `get_values_as_int_list()`: all values, converted
 - `get_value_as_str(i)` → `str`: the value at index `i` as text, for an attribute of any value type: `'2.5'` for the float64 value 2.5, `'25000'` for the int32 value 25000, without a thousand separator. `LockAndGetStringValue(i)` is the same function under its older name.
@@ -429,6 +464,19 @@ The index `i` counts from 0 within the domain of the attribute, and a parameter 
 - `asDataItem()` → `DataItem`: the read-only view of the same item; `domain_unit()`, `values_unit()`, `value_composition()`, `size()`, `name()`, `full_name()`, `update()`, `update_metainfo()`, `fail_reason()`, `set_expr(str)`
 - `set_values_from_float_list(list)`, `set_values_from_int_list(list)`: write primary data (list length = domain element count)
 - `set_param_float(v)`, `set_param_int(v)`: set the value of a parameter of an integer, float or bit value type; `set_param_str(v)`: set the value of a parameter of value type `string`; `get_param_float()`. On a parameter of another value type, or on an attribute with more than one element, a setter raises a `TypeError` that names the item, and the item keeps the value it had.
+- `hold(calculate=True)` → `DataHandle`, as on a tree item
+
+### class DataHandle
+A held result, which `hold()` of a tree item, a unit or a data item returns.
+- `item()` → `ConstTreeItem`: the held item; a `RuntimeError` once the handle is released
+- `full_name()` → `str`: the path of the held item
+- `is_held()` → `bool`: `False` once the handle is released
+- `state()` → `str`: `'current'`, `'stale'`, `'not calculated'`, `'failed'` or `'released'`, as [keeping a result between calls](#keeping-a-result-between-calls) describes; `is_current()` → `bool`: whether it is `'current'`
+- `refresh()` → `bool`: calculate the result again when it is not current; `True` when it did
+- `release()`: release the result; releasing a released handle does nothing
+- `release_reason()` → `str`: what released the handle, empty while it holds
+- `interest_count()` → `int`: the interest count of the held item, to which each handle adds one; 0 once released
+- `with item.hold() as handle:` releases the handle at the end of the block
 
 ### example usage
 
@@ -467,3 +515,4 @@ results back) is available in `python/tst/InMemoryConfig.py`.
 - 20.30.0: the result of `update()`, `update()` on a unit, `update_metainfo()` and `fail_reason()` on a unit and a data item, the `TypeError` of `set_param_float()`, `set_param_int()` and `set_param_str()`, and the `RuntimeError` of a builder that cannot make its item.
 - 20.30.0: the wheels for Linux, the module in the Linux setup, and the package `geodms-globio` for the GLOBIO environment.
 - 20.31.0: `take_messages()`, `kind()`, `get_property()` and `source_descr()` on a tree item, `value_type()` on a unit, and `statistics()` and `value_info()` on a data item.
+- 20.31.0: `hold()` on a tree item, a unit and a data item, and the class `DataHandle`.
