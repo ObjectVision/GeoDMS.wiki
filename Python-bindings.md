@@ -362,6 +362,8 @@ with sorted_flow.hold() as handle:
 
 An item can be held by more than one handle. Each handle is released on its own, and the result stays for as long as one of them holds it; each handle adds one to `interest_count()`. A handle that Python deletes, because no variable refers to it any more, releases its result as `release()` does, so `sorted_flow.hold()` without keeping the handle holds nothing after the call. A held result takes memory for as long as it is held. `hold()` raises a `TypeError` for a container, an item in a template and a default unit of the engine, and a `RuntimeError` with the reason for an item that cannot be calculated; then it holds nothing. The [[GeoDMS MCP server|GeoDMS-MCP-server]] holds results this way for the calls of an AI agent.
 
+The memory of a freed result is not handed back to the operating system. The engine keeps every tile buffer from 8 KB to 1 MB that a calculation frees, for the next calculation, until the process ends; only on Windows, and only during a calculation while the RAM of the machine runs short, does it give part of it back. So a process that keeps a configuration loaded holds, between calls, about the memory of the tiles of its largest calculation so far, also when it holds no result. `release_free_memory()` hands that memory back and returns how many bytes that was; held results stay. The next calculation then takes the memory it needs from the operating system again, which costs it some time.
+
 ## Extending a loaded configuration
 
 A loaded configuration is extended as a configuration in memory is built: the builders of `MutableTreeItem` add items to `config.root()` or to an item found in it, and `set_expr()` changes the expression of an item, also of one that the `.dms` file defined. An expression is read relative to the container its item is in, as in a model script. What depends on a changed item is calculated again when it is asked for, and nothing is written to the `.dms` file. This is how the [[GeoDMS MCP server|GeoDMS-MCP-server]] lets an AI agent add items from call to call. With `examples/function.dms` of a GeoDMS setup, whose unit `Road` has an attribute `flow` with the values 100, 200, 50 and 400:
@@ -388,6 +390,7 @@ with dms_engine.load_config('C:/Program Files/ObjectVision/GeoDms20.31.0.m/examp
 ### module geodms
 - `version()` → `str`: the GeoDMS version string
 - `take_messages()` → `list` of `(severity, text)`: the warnings and errors that the engine reported since the previous call, oldest first, and forgets them. The severity is `'C'` (a deprecation, such as a mix-up of cases), `'W'` (a warning), `'E'` (an error), `'F'` (a fatal error) or `'D'` (an error that the GUI shows in a dialog); a message of more than one line is one text. The module keeps the last 1000 messages between two calls; when more came, the first entry says how many earlier ones were dropped.
+- `release_free_memory()` → `int`: hand back to the operating system the memory of the tile buffers that the engine freed and keeps for the next calculation, and return how many bytes that was; results that a `DataHandle` holds stay (see [keeping a result between calls](#keeping-a-result-between-calls))
 - `ValueComposition`, an enum: `Single`, `Polygon`, `Sequence`, `MultiPoint`
 - `ValueTypeId`, an enum of value types: `Float64`, `Float32`, `UInt32`, `Int32`, `UInt16`, `Int16`, `UInt8`, `Int8`, `UInt64`, `Int64`, `Bool`, `UInt4`, `SPoint`, `WPoint`, `IPoint`, `UPoint`, `FPoint`, `DPoint`, `String`, `Void`, `Unknown`
 
@@ -515,4 +518,4 @@ results back) is available in `python/tst/InMemoryConfig.py`.
 - 20.30.0: the result of `update()`, `update()` on a unit, `update_metainfo()` and `fail_reason()` on a unit and a data item, the `TypeError` of `set_param_float()`, `set_param_int()` and `set_param_str()`, and the `RuntimeError` of a builder that cannot make its item.
 - 20.30.0: the wheels for Linux, the module in the Linux setup, and the package `geodms-globio` for the GLOBIO environment.
 - 20.31.0: `take_messages()`, `kind()`, `get_property()` and `source_descr()` on a tree item, `value_type()` on a unit, and `statistics()` and `value_info()` on a data item.
-- 20.31.0: `hold()` on a tree item, a unit and a data item, and the class `DataHandle`.
+- 20.31.0: `hold()` on a tree item, a unit and a data item, the class `DataHandle`, and `release_free_memory()`.
