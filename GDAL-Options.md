@@ -41,6 +41,8 @@ For instance setting SQLite journal file to 'OFF':
 
 Every read with [[gdal.vect]] sets `OGR_PARQUET_COMPUTE_GEOMETRY_TYPE=NO`, unless _GDAL_ConfigurationOptions_ or an environment variable sets that option; see [[Parquet]] for why and what it changes.
 
+GDAL keeps the raster blocks it has read in its block cache. GeoDMS limits that cache to 256 MB, unless the environment variable `GDAL_CACHEMAX` sets another limit, for instance `GDAL_CACHEMAX=512` for 512 MB. With GDAL's own limit of 5% of physical memory, the cache can grow to gigabytes on a machine with a lot of memory, and on Windows freeing its blocks when GeoDMS closes a raster read with [[gdal.grid]] can then take minutes. GDAL reads `GDAL_CACHEMAX` once per process, when it first uses its block cache, so set it in the environment before GeoDMS starts, which for a Python script means before Python starts.
+
 ## where to configure the options
 
 The GeoDMS looks the option items up by name from the item with the [[StorageName]]: first among its own [[subitems|subitem]], then in the containers around it, as for any other name. So they can be configured in the storage item itself or next to it, as the examples on [[csv]] and [[ESRI Shapefile]] do.
