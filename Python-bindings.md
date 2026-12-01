@@ -129,7 +129,9 @@ ok = some_item.update()            # False when the item failed
 reason = some_item.fail_reason()   # empty string when the item is valid
 ```
 
-`update()` does not raise for an item that fails to calculate, which is an outcome of the configuration: it returns `False`, and `fail_reason()` gives the reason. Every kind of item has `update()`, `update_metainfo()` and `fail_reason()`: a tree item, a unit and a data item.
+`update()` of an attribute, a parameter or a unit calculates its data, and that of the suppliers it needs, as a request for the item on the command line of GeoDmsRun with `@statistics` does; it also evaluates the integrity checks and writes what has a storage. For a container, `update()` does only the latter two and calculates nothing else. `update()` does not raise for an item that fails to calculate, which is an outcome of the configuration: it returns `False`, and `fail_reason()` gives the reason, also when the error only shows in the calculation of the data, such as a count that does not match its domain. Every kind of item has `update()`, `update_metainfo()` and `fail_reason()`: a tree item, a unit and a data item.
+
+When `update()` returns, the engine frees a result of more than 128 bytes again, unless something keeps it, and the next read calculates it again; a parameter of a number is smaller and stays. To calculate a large result once and read it many times, [hold the result](#keeping-a-result-between-calls) instead of calling `update()` before the reads.
 
 ## Listing the red items of a configuration
 
@@ -144,7 +146,7 @@ if not ok:
 
 `update_metainfo()` resolves the calculation rule, the domain and values units, the storage and
 the sub-items the rule implies, which is everything a configuration error shows up in, and reads no
-primary data. `update()` does read primary data, of the item and of all of its suppliers, which
+primary data. `update()` calculates the data of the item and of the suppliers it needs, which
 for a raster attribute is a full calculation; that is why a configuration-wide check must use
 `update_metainfo()` and not `update()`.
 
@@ -281,11 +283,10 @@ print(pi.get_param_float())   # 3.14159
 
 ## Querying results (Primary Data Access)
 
-After updating an item, its values can be read back through the Primary Data Access functions, which a `DataItem` and a `MutableDataItem` both have. `asDataItem()` gives a `DataItem` on an item of `config.const_root()` and a `MutableDataItem` on an item of `config.root()`; the builders, such as `add_attribute()`, also return a `MutableDataItem`, which writes values as well.
+The values of an item are read through the Primary Data Access functions, which a `DataItem` and a `MutableDataItem` both have. A reader calculates the item when it needs to, and raises a `RuntimeError` when that fails. `asDataItem()` gives a `DataItem` on an item of `config.const_root()` and a `MutableDataItem` on an item of `config.root()`; the builders, such as `add_attribute()`, also return a `MutableDataItem`, which writes values as well.
 
 ```python
 result = config.const_root().find('/data/doubled')
-result.update()                       # (re)calculate first
 
 di = result.asDataItem()
 print(di.size())                      # number of values (= domain unit count)
@@ -416,7 +417,7 @@ An item in the tree.
 - `find(item_path)` → tree item: look up an item by path
 - `name()` → `str`, `full_name()` → `str`, `expr()` → `str`, `descr()` → `str`
 - `sub_items()` → `list`, `parent()` → tree item, `fail_reason()` → `str`
-- `update()` → `bool`: calculate/update the item (and its storage, if configured); `False` for a failed item, whose reason `fail_reason()` then gives
+- `update()` → `bool`: calculate the data of an attribute, a parameter or a unit, evaluate the integrity checks and write what has a storage, for a container only the latter two; `False` for a failed item, whose reason `fail_reason()` then gives
 - `update_metainfo()` → `bool`: determine the meta info without calculating; `False` for a failed item, whose reason `fail_reason()` then gives
 - `hold(calculate=True)` → `DataHandle`: calculate an attribute, a parameter or a unit and hold its result, as [keeping a result between calls](#keeping-a-result-between-calls) describes; with `calculate=False` it holds the result from the first read on
 - `in_template()` → `bool`, `is_template()` → `bool`: `in_template()` is true for a template and for every item inside one
@@ -460,7 +461,7 @@ A builder that cannot make its item raises a `RuntimeError` with the message of 
 - `statistics()` → `dict`: calculates the item and returns its statistics, names and values as text, as the Statistics page shows them; a `RuntimeError` with the reason when the item fails
 - `value_info(i)` → `str`: the Value Info page of the value at index `i`, as HTML
 
-The index `i` counts from 0 within the domain of the attribute, and a parameter has the single index 0. An index outside the domain raises an `IndexError`, as it does for a Python sequence.
+The index `i` counts from 0 within the domain of the attribute, and a parameter has the single index 0. An index outside the domain raises an `IndexError`, as it does for a Python sequence. A reader of an item that failed, such as an item whose [[IntegrityCheck]] is not met or whose calculation fails, raises a `RuntimeError` with the reason that `fail_reason()` gives, as `statistics()` does, instead of returning a value.
 
 ### class MutableDataItem
 - the readers of `DataItem`: `get_value_as_float(i)`, `get_value_as_int(i)`, `get_value_as_str(i)`, `get_values_as_float_list()`, `get_values_as_int_list()`, `statistics()` and `value_info(i)`
@@ -519,3 +520,4 @@ results back) is available in `python/tst/InMemoryConfig.py`.
 - 20.30.0: the wheels for Linux, the module in the Linux setup, and the package `geodms-globio` for the GLOBIO environment.
 - 20.31.0: `take_messages()`, `kind()`, `get_property()` and `source_descr()` on a tree item, `value_type()` on a unit, and `statistics()` and `value_info()` on a data item.
 - 20.31.0: `hold()` on a tree item, a unit and a data item, the class `DataHandle`, and `release_free_memory()`.
+- 20.31.0: the calculation of the data of an attribute, a parameter or a unit by `update()`, and the `RuntimeError` of a reader of an item that failed. In an earlier version, `update()` of such an item calculated nothing but its integrity checks, and returned `True` for an item whose data could not be calculated.
