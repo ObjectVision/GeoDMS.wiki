@@ -25,7 +25,7 @@ container TableComposer
   parameter<string> newline := '\n';
   parameter<string> header  := FieldList;
   attribute<string> body (context) := = asList(
-        'string(context/' + field/name + ')', ' + '+quote(fieldseparator)+' + '
+        'MakeDefined(string(context/' + field/name + '), ' + quote('') + ')', ' + '+quote(fieldseparator)+' + '
      );
  
   parameter<string> result := header + newline + asList(body, newline)
@@ -85,9 +85,25 @@ When the TableComposer is used as a template to write multiple files, these firs
 The field unit has one subitem: the *name* of the field (in this example: *id* and *Dist*). These names are read with the [[ReadArray]] function from the fieldlist string value.
 -   A parameter newline is configured with as [[expression]] : \n. This code indicates a new line character and is used to split the contents of the resulting file over multiple lines.
 -   The *header* parameter refers to the fieldlist parameter.
--   The *body* parameter will contain the actual primary data from the attributes to be exported. The contents of the attributes are concatenated, with the fieldseparator as delimiter (in the example a semicolon is used). 
-With the [[AsList]] function, the concatenated values are combined to one string per element.
+-   The *body* attribute contains the actual primary data from the attributes to be exported, one string per element. The [[AsList]] function generates its expression: the values of the attributes, converted with `string`, and concatenated with the fieldseparator between them (in the example a semicolon). [[MakeDefined]] turns a missing value into an empty field, see Missing values below.
 -   The *result* parameter combines the header, a new line and the body as a string parameter, separated by new lines. The StorageName and the StorageType properties are configured for the *result* parameter.
+
+## Missing values
+
+The [[concatenation]] of strings with + gives null for an element when one of its parts is null, and `string(x)` of a null value is null. [[AsList]] leaves null elements out. A row in which one field is missing therefore disappears from the file, without a message, when *body* is built with + alone. Wrapping each field in `MakeDefined(string(x), '')`, as in the example, writes an empty field instead and keeps the row.
+
+The function `concat(a, b, ...)` follows the same rule: it concatenates any number of strings and treats a null part as an empty string. The generated expression of *body* then reads `concat(string(context/id), ';', string(context/Dist))`.
+
+## concat and concat_table as operators
+
+In GeoDMS 20.32.0, which is still to come, `concat` becomes an operator that writes each row in one pass, instead of a column per + in between. Its arguments may then also be numbers, booleans and points, written as `string(x)` writes them, so a row needs no `string()` per field. A new operator `concat_table(a, b, ..., separator)` gives the text of `asList(concat(a, b, ...), separator)` without the attribute of rows in between, and GeoDMS rewrites `asList(concat(a, b, ...), separator)` into it, also when `asList` reads an attribute whose calculation rule is the `concat`. A configuration that builds *body* with `concat` over strings, as above, therefore works in older versions and gets `concat_table` in 20.32.0. With numbers as arguments, which older versions do not accept, the example reads:
+
+```
+  parameter<string> body := ='concat_table(' + asList('context/' + field/name, ', ' + quote(fieldseparator) + ', ') + ', newline)';
+  parameter<string> result := header + newline + body
+  ,  StorageName = "= filename"
+  ,  StorageType = "str";
+```
 
 ## Optional extra lines
 Other [[properties|property]] can also be exported to the delimited ASCII file. The example shows how to add an extra line between the header and the body with the [[metric]] of the attributes to be exported.
