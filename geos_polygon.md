@@ -6,7 +6,7 @@
 
 ## description
 
-geos_polygon(*polygon_data_item*) results in a data item with the same domain as the *polygon_data_item*, with the geometry cleaned and validated using the [geos](https://libgeos.org/) library. It can be used to repair or normalize polygon geometries.
+geos_polygon(*polygon_data_item*) results in a data item with the same domain as the *polygon_data_item*, with the geometry read and written back by the [geos](https://libgeos.org/) library. It can be used to repair or normalize polygon geometries: each element comes back with its outer rings wound clockwise and its holes counterclockwise, and an element that is not valid is repaired, with its outer rings as shells and its holes subtracted; see [invalid polygons](Geos#invalid-polygons).
 
 The *geos_* prefix of the function name indicates that the implementation of the operator uses [geos](https://libgeos.org/).
 
