@@ -66,6 +66,17 @@ container Export : StorageName = "='%LocalDataDir%/result.csv'", StorageType = "
 
 On those versions, let both attributes refer to the source directly (`RekenstapNaam := org_rel->name;`) instead of to the sibling column.
 
+Versions 20.19.1 up to and including 20.31.0 calculate the other columns of a layer without the [[ExplicitSuppliers]] of the items those columns are calculated from. A column calculated from an item that waits through ExplicitSuppliers for another export or for a command, such as a [[gdal.vect]] read-back of a file that another gdalwrite.vect container writes, then reads that file before it is written. When that file does not exist yet, the column takes no part in the write: the log shows the GDAL error of the read-back, but the run still ends with exit code 0 when the requested item does not use the column. When a file of an earlier run is still there, the column is written from that old file, without an error. Write such a file again, with a later version or with the work-around below. On those versions, give the gdalwrite.vect container itself the ExplicitSuppliers that its columns wait for, and let whatever uses the file wait for the container as a whole rather than for one of its attributes:
+
+```
+container Export : StorageName = "='%LocalDataDir%/result.parquet'", StorageType = "gdalwrite.vect", ExplicitSuppliers = "ReadBack"
+{
+	attribute<uint32> a (Results) := id(Results) * 2;
+	attribute<uint32> b (Results) := ReadBack/v;  // ReadBack waits through ExplicitSuppliers for another export
+}
+parameter<uint32> error_code := exec_ec(command), ExplicitSuppliers = "Export";  // the container, not Export/a
+```
+
 ## since version
 
 7.408
