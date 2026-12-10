@@ -8,7 +8,9 @@ We test and support (options for) the following formats:
 
 ## a layer is written complete
 
-A vector layer is written with all its storable [[attribute|attributes]], also when only one of them is requested: requesting a single attribute of a gdalwrite.vect [[container]] calculates the other columns of the same layer and its [[geometry]], and writes them along, so the file is complete whichever column triggered the write. An attribute that fails to calculate takes no part in the write and gets no field, rather than blocking the file.
+A vector layer is written with all its storable [[attribute|attributes]], also when only one of them is requested: writing one attribute of a gdalwrite.vect [[container]] brings the other columns of the same layer and its [[geometry]] into the write, so the file is complete whichever column triggered it. A column that is also requested elsewhere, such as a column of a container that GeoDmsRun was asked for, or that another requested item is calculated from, is calculated by that request, and the layer is written when the last of its columns is ready; the other columns are calculated along with the first. An attribute that fails to calculate takes no part in the write and gets no field, rather than blocking the file.
+
+An item that names one attribute of a gdalwrite.vect layer in its [[ExplicitSuppliers]] waits for the whole layer, so it finds the file written. No other column of that layer can then be calculated from that item: that is a circular dependency, which is reported as an invalid recursion.
 
 A written attribute may refer to another written attribute of the same layer: the other columns are brought into play when the layer is actually written, not when a column comes under [[interest]].
 
