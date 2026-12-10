@@ -1,6 +1,7 @@
 String [[functions|Operators and functions]] operate on [[data items|data item]] with a string [[value type]] like [[left]] or [[strcount]].
 
 -   [[+(concatenation)|concatenation]] - *combine two or more string values*
+-   [[concat]] - *combine the values of any number of data items into one string per element, with a null value written as nothing*
 -   [[strlen (string length)|strlen]] - *get the amount of characters in a string value*
 -   [[strlen64]] - *same as strlen, but return the value as a uint64 value*
 -   [[substr (sub string)|substr]] - *extract a part of a string value*
@@ -32,6 +33,7 @@ String [[functions|Operators and functions]] operate on [[data items|data item]]
 <!-- -->
 
 -   [[asList]] - *aggregates string values to a new string data item with a configurable character separator*
+-   [[concat_table]] - *gives the text of asList(concat(...), separator) without first building an attribute with the text of every row*
 -   [[asUniqueList]] - *aggregates the unique string values to a new string data item with a configurable character separator*
 -   [[asExprList]] - *aggregates string values to a new string data item, semicolon delimited and single quoted*
 - asExprList_with_null - *is the [[asExprList]] variant that includes null values, written as the null expression of their value type, such as `null_i`*

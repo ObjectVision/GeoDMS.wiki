@@ -13,6 +13,8 @@ add(*string_dataitem_a*,*string_dataitem_b*) or *string_dataitem_a* + *string_da
 
 The [[+ operator|add]] is also in use for numeric additions. String concatenations differ from normal additions, they are not commutative (a + b is not equal to b + a).
 
+The result of + is null for an element when one of its arguments is null, as in the second row of the example. To join several fields into one line of text, such as a row of a csv file, use [[concat]]: it writes a null argument as nothing, accepts numbers, booleans and points next to strings, and writes each element once instead of making an intermediate attribute for every + in a chain.
+
 ## applies to
 
 - [[data items|data item]] with string [[value type]]
@@ -39,3 +41,5 @@ attribute<string> AandB (ADomain) := A + B;
 ## see also
 
 - [[add]]
+- [[concat]]
+- [[concat_table]]

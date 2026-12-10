@@ -2,33 +2,33 @@ A [[function|Function-definition]] normally binds a fixed number of [[arguments|
 
 *A rest parameter is a trailing parameter, written `...name`, that binds one or more trailing arguments of a call.*
 
-This is the mechanism behind the classic N-ary folds — `concat`, `add`, `replace_value` and similar — where the same name accepts any number of arguments.
+This is the mechanism behind the classic N-ary folds, such as `add`, `replace_value` and similar, where the same name accepts any number of arguments.
 
 ## rest parameters
 
 A parameter written `...name` is a **rest parameter**. It must be the last parameter of the function, and there may be at most one. Inside the body the rest name may appear **only as the trailing argument of another function call**, where it splices the captured argument tail into that call. No list value is ever formed; the rest name is purely capture-and-splice.
 
-Combined with an arity-dispatched set of [[variants|Generic-function]], a rest parameter expresses a fold as structural recursion. The following `concat` joins any number of strings:
+Combined with an arity-dispatched set of [[variants|Generic-function]], a rest parameter expresses a fold as structural recursion. The following `str_join` joins any number of strings, with a null string written as nothing:
 
 ```
-function concat
+function str_join
 {
     variant none() -> parameter<string> := '';
     variant one(attribute<string> a) -> attribute<string> := MakeDefined(a, '');
-    variant more(attribute<string> a; ...rest) -> attribute<string> := MakeDefined(a, '') + concat(rest);
+    variant more(attribute<string> a; ...rest) -> attribute<string> := MakeDefined(a, '') + str_join(rest);
 }
 ```
 
-Each call selects a variant by the number of arguments supplied. The `more` variant peels off the first argument `a` and passes the remaining tail on to `concat(rest)`; because every step consumes at least one argument and the base variants have a fixed arity, the recursion terminates:
+Each call selects a variant by the number of arguments supplied. The `more` variant peels off the first argument `a` and passes the remaining tail on to `str_join(rest)`; because every step consumes at least one argument and the base variants have a fixed arity, the recursion terminates:
 
 ```
-parameter<string> c1 := concat(p);
-parameter<string> c2 := concat(p, q);
-parameter<string> c3 := concat(p, q, r);
-attribute<string> ca (D) := concat(D/sa, '-', D/sb);
+parameter<string> c1 := str_join(p);
+parameter<string> c2 := str_join(p, q);
+parameter<string> c3 := str_join(p, q, r);
+attribute<string> ca (D) := str_join(D/sa, '-', D/sb);
 ```
 
-Here `c1` yields `'P'`, `c2` yields `'PQ'`, `c3` yields `'PQR'`, and `ca` joins each row of `sa`, a literal `'-'` and `sb`.
+Here `c1` yields `'P'`, `c2` yields `'PQ'`, `c3` yields `'PQR'`, and `ca` joins each row of `sa`, a literal `'-'` and `sb`. The built-in operator [[concat]] does the same in one pass, without an intermediate attribute for every +, and also accepts numbers, booleans and points.
 
 ## the rest parameter must be last
 

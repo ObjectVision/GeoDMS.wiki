@@ -11,6 +11,12 @@
 - asList(*string_dataitem*, *separator*, *relation*) results in a string [[attribute]] with all values of *string_dataitem*, separated by the *separator*
 argument, grouped by the *[[relation]]* argument. The [[domain unit]] of the resulting attribute is the [[values unit]] of the *relation*.
 
+## description
+
+Null values and empty strings of *string_dataitem* are left out, together with their separator. A row of a table built with [[concatenation]] (+) is null when one of its fields is null, and then disappears from the list; build such rows with [[concat]], which writes a null field as nothing.
+
+GeoDMS calculates `asList(concat(a, b, ..., n), separator)` as [[concat_table]], which writes the text without first building an attribute with the text of every row. This also applies when asList reads an attribute whose calculation rule is a concat. This applies only to the form without *relation*.
+
 ## applies to
 
 - [[data items|data item]] *string_dataitem* and *separator* with string [[value type]]
@@ -52,6 +58,8 @@ result = 'Groningen;Delfzijl;Winschoten;Leeuwarden;Dokkum;Bolsward;Emmen;Assen;H
 
 ## see also
 
+- [[concat]]
+- [[concat_table]]
 - [[AsExprList]]
 - [[AsItemList]]
 - [[AsDataString]]

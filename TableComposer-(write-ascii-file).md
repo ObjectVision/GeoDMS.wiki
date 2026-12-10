@@ -24,9 +24,9 @@ container TableComposer
 
   parameter<string> newline := '\n';
   parameter<string> header  := FieldList;
-  attribute<string> body (context) := = asList(
-        'MakeDefined(string(context/' + field/name + '), ' + quote('') + ')', ' + '+quote(fieldseparator)+' + '
-     );
+  attribute<string> body (context) := = 'concat(' + asList(
+        'string(context/' + field/name + ')', ', ' + quote(fieldseparator) + ', '
+     ) + ')';
  
   parameter<string> result := header + newline + asList(body, newline)
   ,  StorageName = "= filename"
@@ -85,18 +85,16 @@ When the TableComposer is used as a template to write multiple files, these firs
 The field unit has one subitem: the *name* of the field (in this example: *id* and *Dist*). These names are read with the [[ReadArray]] function from the fieldlist string value.
 -   A parameter newline is configured with as [[expression]] : \n. This code indicates a new line character and is used to split the contents of the resulting file over multiple lines.
 -   The *header* parameter refers to the fieldlist parameter.
--   The *body* attribute contains the actual primary data from the attributes to be exported, one string per element. The [[AsList]] function generates its expression: the values of the attributes, converted with `string`, and concatenated with the fieldseparator between them (in the example a semicolon). [[MakeDefined]] turns a missing value into an empty field, see Missing values below.
+-   The *body* attribute contains the actual primary data from the attributes to be exported, one string per element. The [[AsList]] function generates its expression, here `concat(string(context/id), ';', string(context/Dist))`: the values of the attributes, converted with `string`, joined by [[concat]] with the fieldseparator between them (in the example a semicolon). concat writes a missing value as an empty field, see Missing values below.
 -   The *result* parameter combines the header, a new line and the body as a string parameter, separated by new lines. The StorageName and the StorageType properties are configured for the *result* parameter.
 
 ## Missing values
 
-The [[concatenation]] of strings with + gives null for an element when one of its parts is null, and `string(x)` of a null value is null. [[AsList]] leaves null elements out. A row in which one field is missing therefore disappears from the file, without a message, when *body* is built with + alone. Wrapping each field in `MakeDefined(string(x), '')`, as in the example, writes an empty field instead and keeps the row.
+`string(x)` of a null value is null, and the [[concatenation]] of strings with + gives null for an element when one of its parts is null. [[AsList]] leaves null elements out. A row in which one field is missing would therefore disappear from the file, without a message, if *body* were built with + alone. [[concat]] writes a null part as nothing, so the row stays in the file with an empty field. With +, each field has to be wrapped in `MakeDefined(string(x), '')` for the same result.
 
-The function `concat(a, b, ...)` follows the same rule: it concatenates any number of strings and treats a null part as an empty string. The generated expression of *body* then reads `concat(string(context/id), ';', string(context/Dist))`.
+## Writing the body in one step
 
-## concat and concat_table as operators
-
-In GeoDMS 20.32.0, which is still to come, `concat` becomes an operator that writes each row in one pass, instead of a column per + in between. Its arguments may then also be numbers, booleans and points, written as `string(x)` writes them, so a row needs no `string()` per field. A new operator `concat_table(a, b, ..., separator)` gives the text of `asList(concat(a, b, ...), separator)` without the attribute of rows in between, and GeoDMS rewrites `asList(concat(a, b, ...), separator)` into it, also when `asList` reads an attribute whose calculation rule is the `concat`. A configuration that builds *body* with `concat` over strings, as above, therefore works in older versions and gets `concat_table` in 20.32.0. With numbers as arguments, which older versions do not accept, the example reads:
+GeoDMS calculates `asList(body, newline)` as [[concat_table]], because *body* is a concat: the text of the file is written from the attributes without first making the attribute *body* with the text of every row. In a version in which concat also accepts numbers (see the since version on the [[concat]] page), the `string()` per field can be left out, and concat_table can be called directly:
 
 ```
   parameter<string> body := ='concat_table(' + asList('context/' + field/name, ', ' + quote(fieldseparator) + ', ') + ', newline)';
