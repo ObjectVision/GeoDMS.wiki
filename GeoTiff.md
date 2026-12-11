@@ -66,7 +66,7 @@ unit<spoint> AHNTile
 
 The configuration is quite similar to the [[gdal.grid]] variant, only the StorageType does not have to be configured. 
 
-As [[GDAL]] does not support [[Sub Byte Element]] GeoTiff files, we advise to use the Tiff StorageManager to read boolean, uint2 and uint4 data. 
+Both StorageManagers read boolean, uint2 and uint4 data from a GeoTiff with 1, 2 or 4 bits per pixel ([[Sub Byte Element]]s); [[gdal.grid]] reads uint2 since GeoDMS 20.32.0.
 
 An 8-bit (Geo)Tiff, such as a mask, can be read into a boolean attribute with either StorageManager; every value but 0 is true.
 
@@ -197,7 +197,7 @@ unit<spoint> AHNTile
 
 In the same way as with reading, the configuration for writing GeoTiff files is quite similar to the [[gdalwrite.grid]] variant, only the StorageType does not have to be configured.
 
-As [[GDAL]] does not support [[Sub Byte Element]] GeoTiff files, we advise to use the Tiff StorageManager to write boolean, uint2 and uint4 data. 
+Only the Tiff StorageManager writes boolean, uint2 and uint4 data ([[Sub Byte Element]]s). [[gdalwrite.grid]] refuses these value types before it creates or replaces the file, so an existing file at that path stays as it was. A grid without a palette is written as a greyscale image (PhotometricInterpretation BlackIsZero), as GDAL also writes it, so that image readers such as Pillow and the Windows image viewers open it.
 
 ### palette based
 
