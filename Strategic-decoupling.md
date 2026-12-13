@@ -20,7 +20,7 @@ Production models organise this with dedicated write-containers per data layer. 
 
 ## Your responsibility: validity
 
-Decoupling is deliberate, and so is refreshing it. There is no automatic invalidation: when source data or expressions upstream of a decoupled result change, re-running the write-container is a conscious step in the workflow. Two habits keep this manageable:
+Decoupling is deliberate, and so is refreshing it. There is no automatic invalidation: when source data or expressions upstream of a decoupled result change, re-running the write-container is a conscious step in the workflow, unless the configuration names each file after the settings it was made with, as described in [[Storage names with a signature|Storage-names-with-a-signature]]. Two habits keep this manageable:
 
 - Decouple only stable intermediates: data that changes rarely (source data integration, base layers), not the parts under active development.
 - Make the refresh step explicit in the project workflow, for instance one write-container per data layer, updated whenever that layer's inputs change.
