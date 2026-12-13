@@ -12,6 +12,8 @@ A vector layer is written with all its storable [[attribute|attributes]], also w
 
 An item that names one attribute of a gdalwrite.vect layer in its [[ExplicitSuppliers]] waits for the whole layer, so it finds the file written. No other column of that layer can then be calculated from that item: that is a circular dependency, which is reported as an invalid recursion.
 
+A column of the layer itself that names another column of that layer in its ExplicitSuppliers does not wait for the whole layer, since the column is written in the same write as the layer; its ExplicitSuppliers only make that other column be calculated first.
+
 A written attribute may refer to another written attribute of the same layer: the other columns are brought into play when the layer is actually written, not when a column comes under [[interest]].
 
 A written column carries the engine's canonical spelling of its [[attribute]] name, which for a name that case-folds onto one of the engine's own names (`value`, `attr`, `unit`, `item`, `param`, `nrofrows`, a [[value type]]) is lower case: an attribute configured as `Value` produces a column named `value`. See [[case sensitivity|Tree-item-name]] for the rule and for what it means for consumers that read a column by its exact name.
@@ -78,6 +80,8 @@ container Export : StorageName = "='%LocalDataDir%/result.parquet'", StorageType
 }
 parameter<uint32> error_code := exec_ec(command), ExplicitSuppliers = "Export";  // the container, not Export/a
 ```
+
+Version 20.32.0 stops with *"Invalid Recursion in UpdateMetaInfo detected"* when a column of a layer names another column of the same layer in its [[ExplicitSuppliers]] ([issue 1428](https://github.com/ObjectVision/GeoDMS/issues/1428)). On that version, leave out that ExplicitSupplier: the layer is written in one go, so the order of its columns makes no difference to the file.
 
 ## since version
 
