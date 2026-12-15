@@ -100,6 +100,20 @@ So the only thing a developer needs to do is **open `all22.sln` or run a CMake c
 
 ![image](https://github.com/ObjectVision/GeoDMS/assets/96182097/257e5aaf-9d30-4c28-8a3f-07fae0f25be4)
 
+* Run `tools\patch-qtdeploy-targets.ps1` once after installing or updating the extension. The windeployqt of Qt 6.11 prints lines that the QtDeploy step of the extension reads as file names, which stops the build of GeoDmsGuiQt with MSB4023; the script patches `qtdeploy.targets` so that those lines are skipped. The batch scripts run it before every build.
+
+The extension installs only in the Visual Studio versions listed in its manifest. If your Visual Studio is outside that range, the build can still use the part of the extension that it needs, `QtMsBuild`, set up by hand:
+
+* Download the extension (for example `qt-vsaddin-msvc2022-x64-3.5.0.vsix`) from [download.qt.io/official_releases/vsaddin](https://download.qt.io/official_releases/vsaddin/). A `.vsix` file is a zip file: copy its folder `QtMSBuild` to `%LOCALAPPDATA%\QtMsBuild` and name that folder in the user environment variable `QtMsBuild`.
+* Register the Qt installation under the name that the projects use as their Qt Installation, `6.11.1_msvc2022_64`.
+* Run `tools\patch-qtdeploy-targets.ps1`, as above.
+
+```
+setx QtMsBuild "%LOCALAPPDATA%\QtMsBuild"
+reg add HKCU\Software\QtProject\QtVsTools\Versions\6.11.1_msvc2022_64 /v InstallDir /d C:\Qt\6.11.1\msvc2022_64 /f
+reg add HKCU\Software\QtProject\QtVsTools\Versions /v DefaultQtVersion /d 6.11.1_msvc2022_64 /f
+```
+
 
 ## Building GeoDMS
 
@@ -144,7 +158,7 @@ cd bin\Release\x64
 py -3.14 -c "from geodms import version; print(version())"
 ```
 
-The warnings MSB4011 (`GetGlobalProperties.task cannot be imported again`) and MSB8028 (`intermediate directory … PyDms.cp3.1x contains files shared from another project`) are known and harmless.
+The warnings MSB4011 (`GetGlobalProperties.task cannot be imported again`) and MSB8028 (`intermediate directory … PyDms.cp3.1x contains files shared from another project`) are known and harmless, and so is `'pwsh.exe' is not recognized` from the applocal step of vcpkg when PowerShell 7 is not installed: vcpkg then uses Windows PowerShell.
 
 ---
 
@@ -195,8 +209,11 @@ sudo apt install -y \
     qt6-base-dev qt6-tools-dev libqt6svg6-dev \
     libxcb-xinerama0-dev libxcb-icccm4-dev libxcb-image0-dev \
     libxcb-keysyms1-dev libxcb-randr0-dev libxcb-render-util0-dev \
-    libxcb-xkb-dev libxkbcommon-x11-dev
+    libxcb-xkb-dev libxkbcommon-x11-dev \
+    unixodbc-dev
 ```
+
+`unixodbc-dev` holds the headers of unixODBC, which the ODBC storage manager in Stg is built against.
 
 The Python binding needs the headers of CPython 3.12, 3.13 and 3.14. Ubuntu 24.04 has 3.12; the other two come from the deadsnakes PPA. The `-venv` packages are used by `tools/make-and-test-wheels.sh`, which tests the wheels:
 
@@ -253,6 +270,16 @@ The GLOBIO build uses the same `all22.sln` with `/p:GeoDmsGlobio=true` (see `bat
 * the GLOBIO Python 3.9 environment, named by the environment variable `GLOBIO_ENV_ROOT`; `tools\verify-globio-environment.ps1` checks it.
 
 Its output goes to `bin_GLOBIO\Release\x64`.
+
+The MSBuild of Visual Studio 2026 builds it once that component is installed. `batch\BuildGlobio.bat` and `batch\BuildSignAndCreateSetupGlobio.bat` call the MSBuild of Visual Studio 2022 by its full path, so on a machine with only Visual Studio 2026, run MSBuild yourself from a *Developer PowerShell for VS 2026*, with `GLOBIO_ENV_ROOT` set:
+
+```
+msbuild all22.sln -t:build -p:Configuration=Release -p:Platform=x64 -p:GeoDmsGlobio=true -m
+```
+
+Start that build from cmd or Windows PowerShell, not from PowerShell 7. The runtime deployment step, `tools\deploy-globio-runtime.ps1`, runs in Windows PowerShell; started from a process that descends from PowerShell 7, Windows PowerShell inherits the module paths of PowerShell 7, does not find `Get-FileHash`, and the step fails with MSB3073.
+
+The GLOBIO packages come from an older vcpkg baseline than the normal build. Some MSYS2 packages that their ports download, such as `autoconf2.71` for `gmp`, are not on the MSYS2 mirrors, so a first GLOBIO build on a new machine stops at `gmp` with a failed download. Copy the folders `vc_downloads` (the downloaded sources) and `vc_archives` (the binary cache of vcpkg) from a machine that has built the GLOBIO flavour to the root of the repository; `DmsDef.props` points vcpkg at both.
 
 `pybind11` is declared in `vcpkg.json` and built automatically with the other dependencies; do not `vcpkg install` it by hand (see the vcpkg section above).
 
