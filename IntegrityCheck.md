@@ -66,7 +66,7 @@ container ReadOpbrengsten_perOP  :=
 
 ## in a function body
 
-An IntegrityCheck on an item in the body of a [[function|Function definition]] is evaluated whenever the function is applied, both in an expression such as `F(10)` (since 20.32.0) and in a copy made with `instantiate F(10)`. A false check fails the item that applies the function, and the message gives the condition with the arguments of the call written out:
+An IntegrityCheck on an item in the body of a [[function|Function-definition]] is evaluated whenever the function is applied, both in an expression such as `F(10)` and in a copy made with `instantiate F(10)`. A false check fails the item that applies the function, and the message gives the condition with the arguments of the call written out:
 
 ```
 function F(parameter<uint32> x) -> parameter<uint32> := y
