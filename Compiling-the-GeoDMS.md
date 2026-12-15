@@ -23,6 +23,31 @@ The pin to **14.50** is deliberate: MSVC **14.51.x** miscompiles GEOS (it elides
 
 Because the version is pinned, you must have the matching **MSVC v145 (14.50.35717)** toolset installed. In the Visual Studio Installer, under *Individual components*, make sure the **MSVC v145 - VS 2026 C++ x64/x86 build tools (14.50)** component is selected (alongside whatever latest version VS installs by default). Both the VS solution and the CMake presets request this exact version automatically, so there are no per-machine project changes to make — but the toolset has to be present.
 
+If Visual Studio is already installed (possibly without any C++ support), you can add the workload and the pinned toolset from an elevated command prompt in one step:
+
+```
+"C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe" modify ^
+  --installPath "C:\Program Files\Microsoft Visual Studio\18\Community" ^
+  --add Microsoft.VisualStudio.Workload.NativeDesktop --includeRecommended ^
+  --add Microsoft.VisualStudio.Component.VC.14.50.18.0.x86.x64 --passive --norestart
+```
+
+Check the result: `C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC` must contain a folder `14.50.35717`. If it does not, the build fails with an error that the requested toolset version cannot be found.
+
+## Install Python 3.12, 3.13 and 3.14
+
+The solution builds the Python binding (project `PyDms`) for every CPython version in `python/PythonVersions.txt` (currently `3.12;3.13;3.14`), so all of them must be installed **before the first build**, also when you only need the engine. The python.org installers (or `winget install Python.Python.3.12`, `…3.13`, `…3.14`) include the required `include\Python.h` and `libs\python3XY.lib`.
+
+Then tell the build where they are, with one user environment variable per version, e.g. for a per-user install:
+
+```
+setx PYTHON312_ROOT "%LOCALAPPDATA%\Programs\Python\Python312"
+setx PYTHON313_ROOT "%LOCALAPPDATA%\Programs\Python\Python313"
+setx PYTHON314_ROOT "%LOCALAPPDATA%\Programs\Python\Python314"
+```
+
+Restart Visual Studio (or open a new terminal) afterwards, so that it sees the new variables. See [Python bindings](#python-bindings) below for the details.
+
 
 ## Get the GeoDMS source code
 
@@ -32,13 +57,7 @@ Clone GeoDMS from the [GitHub repository](https://github.com/ObjectVision/GeoDMS
 git clone --recurse-submodules https://github.com/ObjectVision/GeoDMS.git
 ```
 
-GeoDMS includes vcpkg as a git submodule (see below); `--recurse-submodules` fetches it during the clone. If you already cloned without it, the build scripts will initialise the submodule for you on first build, or you can run `git submodule update --init vcpkg` yourself.
-
-Then check out the main branch:
-
-```
-git checkout main
-```
+This checks out the `main` branch. GeoDMS includes vcpkg as a git submodule (see below); `--recurse-submodules` fetches it during the clone. If you already cloned without it, the build scripts will initialise the submodule for you on first build, or you can run `git submodule update --init vcpkg` yourself.
 
 ## Setting up external dependencies (vcpkg)
 
@@ -49,7 +68,7 @@ GeoDMS uses **its own in-repo copy of [vcpkg](https://vcpkg.io)**, included as a
 * For **MSBuild / the Visual Studio solution**, `tools/ensure-vcpkg.ps1` (run from the build) checks out and bootstraps the submodule, and `Directory.Build.props` / `Directory.Build.targets` import vcpkg's MSBuild integration directly from `./vcpkg` (via `$(VcpkgRoot)`).
 * For **CMake**, `tools/vcpkg-toolchain.cmake` (referenced by every preset in `CMakePresets.json`) performs the same checkout/bootstrap before chaining to vcpkg's real toolchain.
 
-So the only thing a developer needs to do is **open `all22.sln` or run a CMake configure** — vcpkg then builds all dependencies into the shared `vcpkg_installed/` folder at the repo root on first run (this takes a while the first time).
+So the only thing a developer needs to do is **open `all22.sln` or run a CMake configure**: vcpkg then builds all dependencies into the shared `vcpkg_installed/` folder at the repo root on first run. Expect the first build (dependencies plus engine) to take roughly an hour on a recent 16-core machine; later builds reuse `vcpkg_installed/`.
 
 **Do NOT:**
 
@@ -108,13 +127,24 @@ Finally, build the executables: `GeoDmsRun.exe` (command line) and `GeoDmsGuiQt.
 
 Depending on the chosen build configuration, all build products will be placed in the `bin` folder, for instance `geodms/bin/Release/x64`.
 
-When first compiling, you'll probably get an error about version numbers. If so:
+The version number is not generated: it is kept by hand in `rtc\dll\src\RtcVersionNumbers.h`, and the build creates the missing `buildstamp.h` itself. You do not need to run `GeoDmsVersion.cmd` before building in Visual Studio; it is only used by the batch scripts to read the version back out.
 
-In Visual Studio, go to `View` > `Terminal` and type:
+### Building from the command line (without Qt)
+
+The engine, `GeoDmsRun.exe` and the Python binding do not need Qt. To build only those, e.g. on a fresh machine before Qt is installed, run from a *Developer PowerShell for VS 2026* in the repository root:
 
 ```
-.\GeoDmsVersion.cmd
+msbuild all22.sln /t:GeoDmsRun /t:PyDms /p:Configuration=Release /p:Platform=x64 /m
 ```
+
+Check the result in `bin\Release\x64`:
+
+```
+cd bin\Release\x64
+py -3.14 -c "from geodms import version; print(version())"
+```
+
+The warnings MSB4011 (`GetGlobalProperties.task cannot be imported again`) and MSB8028 (`intermediate directory … PyDms.cp3.1x contains files shared from another project`) are known and harmless.
 
 ---
 
@@ -142,11 +172,12 @@ For a debug build replace `windows-x64-release` with `windows-x64-debug` in both
 **Creating the Windows installer** after a successful release build:
 
 ```bat
-set GeoDmsVersion=20.6.0
+call GeoDmsVersion.cmd
+set GeoDmsVersion=%DMS_VERSION_MAJOR%.%DMS_VERSION_MINOR%.%DMS_VERSION_PATCH%
 "C:\Program Files (x86)\NSIS\makensis.exe" nsi\DmsSetupScriptX64-cmake.nsi
 ```
 
-The unsigned installer is written to `distr\GeoDms<ver>-Setup-x64-cmake.exe`. Sign it with `signtool.exe` as described in `BuildSignAndCreateSetup.bat`.
+The unsigned installer is written to `distr\GeoDms<ver>-Setup-x64-cmake.exe`. Sign it with `signtool.exe` as described in `batch\BuildSignAndCreateSetup.bat`.
 
 ---
 
@@ -174,15 +205,9 @@ sudo add-apt-repository -y ppa:deadsnakes/ppa
 sudo apt install -y python3.12-dev python3.12-venv python3.13-dev python3.13-venv python3.14-dev python3.14-venv
 ```
 
-### Install vcpkg
+### vcpkg
 
-vcpkg is used to build the remaining C++ dependencies (Boost, GDAL, GEOS, PROJ, etc.):
-
-```bash
-git clone https://github.com/microsoft/vcpkg.git ~/vcpkg
-~/vcpkg/bootstrap-vcpkg.sh -disableMetrics
-export VCPKG_ROOT=~/vcpkg          # add to ~/.bashrc to make permanent
-```
+The remaining C++ dependencies (Boost, GDAL, GEOS, PROJ, etc.) come from the same in-repo `./vcpkg` submodule as on Windows. The Linux presets use `tools/vcpkg-toolchain.cmake` as well, which checks out and bootstraps the submodule on the first configure. Do **not** clone a separate vcpkg or set `VCPKG_ROOT` (see the vcpkg section above).
 
 ### Configure and build
 
@@ -206,7 +231,7 @@ Output is placed in `build/linux-x64-release/bin/` (or `linux-x64-debug`).
 Once the release build is complete, use the packaging script to produce a tarball, SHA-256 checksum, CMS signature, and optional `.deb`:
 
 ```bash
-export GeoDmsVersion=20.6.0
+export GeoDmsVersion=$(awk '/#define DMS_VERSION_(MAJOR|MINOR|PATCH) /{v=v (v?".":"") $3} END{print v}' rtc/dll/src/RtcVersionNumbers.h)
 bash nsi/CreateLinuxSetup.sh
 ```
 
@@ -219,6 +244,15 @@ Output goes to `distr/`. Signing requires a hardware token to be present on the 
 The Python binding is the module `geodms`, built once for each CPython version in `python/PythonVersions.txt` (3.12, 3.13 and 3.14; the GLOBIO build uses `python/PythonVersionsGlobio.txt`, which holds 3.9). The Visual Studio solution and the CMake presets build it with the rest of the engine, next to the engine libraries: on Windows as `geodms.cp3XY-win_amd64.pyd`, on Linux as `geodms.cpython-3XY-x86_64-linux-gnu.so`.
 
 On Windows each version needs a CPython installation, named by the environment variable `PYTHON3XY_ROOT` (for example `PYTHON313_ROOT`), that holds `include\Python.h` and `libs\python3XY.lib`; `PYTHON3XY_INCLUDE_DIR` and `PYTHON3XY_LIBRARIES` can name those two folders instead. On Linux the module does not link libpython, so only the headers are needed, from the package `python3.XY-dev`; on Ubuntu 24.04 the versions 3.13 and 3.14 come from the deadsnakes PPA. `PYTHON3XY_INCLUDE_DIR` can name another folder that holds `Python.h`.
+
+### GLOBIO flavour (`g`)
+
+The GLOBIO build uses the same `all22.sln` with `/p:GeoDmsGlobio=true` (see `batch\BuildSignAndCreateSetupGlobio.bat`). It is pinned to a different compiler and Python, so it needs extra components that the normal build does not:
+
+* toolset **v143, MSVC 14.36.32532** (Visual Studio Installer component `Microsoft.VisualStudio.Component.VC.14.36.17.6.x86.x64`), because a v145-built `Rtc.dll` cannot be loaded in the GLOBIO Python process;
+* the GLOBIO Python 3.9 environment, named by the environment variable `GLOBIO_ENV_ROOT`; `tools\verify-globio-environment.ps1` checks it.
+
+Its output goes to `bin_GLOBIO\Release\x64`.
 
 `pybind11` is declared in `vcpkg.json` and built automatically with the other dependencies; do not `vcpkg install` it by hand (see the vcpkg section above).
 
