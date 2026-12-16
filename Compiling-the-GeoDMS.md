@@ -271,13 +271,7 @@ The GLOBIO build uses the same `all22.sln` with `/p:GeoDmsGlobio=true` (see `bat
 
 Its output goes to `bin_GLOBIO\Release\x64`.
 
-The MSBuild of Visual Studio 2026 builds it once that component is installed. `batch\BuildGlobio.bat` and `batch\BuildSignAndCreateSetupGlobio.bat` call the MSBuild of Visual Studio 2022 by its full path, so on a machine with only Visual Studio 2026, run MSBuild yourself from a *Developer PowerShell for VS 2026*, with `GLOBIO_ENV_ROOT` set:
-
-```
-msbuild all22.sln -t:build -p:Configuration=Release -p:Platform=x64 -p:GeoDmsGlobio=true -m
-```
-
-Start that build from cmd or Windows PowerShell, not from PowerShell 7. The runtime deployment step, `tools\deploy-globio-runtime.ps1`, runs in Windows PowerShell; started from a process that descends from PowerShell 7, Windows PowerShell inherits the module paths of PowerShell 7, does not find `Get-FileHash`, and the step fails with MSB3073.
+With `GLOBIO_ENV_ROOT` set, `batch\BuildGlobio.bat Release` builds it. The batch takes the MSBuild of the oldest Visual Studio installation that has this toolset (`tools\find-globio-msbuild.ps1`), so Visual Studio 2022 builds it, and so does Visual Studio 2026 with the component above.
 
 The GLOBIO packages come from an older vcpkg baseline than the normal build. Some MSYS2 packages that their ports download, such as `autoconf2.71` for `gmp`, are not on the MSYS2 mirrors, so a first GLOBIO build on a new machine stops at `gmp` with a failed download. Copy the folders `vc_downloads` (the downloaded sources) and `vc_archives` (the binary cache of vcpkg) from a machine that has built the GLOBIO flavour to the root of the repository; `DmsDef.props` points vcpkg at both.
 
