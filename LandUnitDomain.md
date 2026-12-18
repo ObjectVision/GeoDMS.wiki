@@ -30,5 +30,5 @@ The AtomicRegionMap needs to have the LandUnitDomain as domain unit.
 
 ````
 attribute<boolean> FreeLand (GridDomain) := InRegio;
-unit<uint32>       ADomain               := subset(FreeLand), label = "allocation domain";
+unit<uint32>       ADomain               := select_with_org_rel(FreeLand), label = "allocation domain";
 ````

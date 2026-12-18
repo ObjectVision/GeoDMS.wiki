@@ -1,6 +1,6 @@
 *[[Relational functions]] subset*
 
-> **⚠️ OBSOLETE**: This function is **deprecated** in GeoDMS 19.x and **obsolete** in GeoDMS 20.x. It will be **removed** in GeoDMS 21.x.
+> **⚠️ REMOVED**: GeoDMS 21 and later do not have this function; GeoDMS 20 refused it with an error that named its replacement.
 >
 > **Use instead**: [[select_with_org_rel]] or [[select]], combined with [[collect_by_cond]] for collecting selected attribute values.
 

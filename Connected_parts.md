@@ -10,13 +10,11 @@ The connected_parts function is used to find out **how many connected (sub)netwo
 
 connected_parts(*F1*, *F2*) results in a new [[domain unit]] with as [[subitem]] the [[attribute]]: part_rel.
 
-The same attribute is also generated as PartNr, which is deprecated: GeoDMS 21 will not generate it, so use part_rel.
-
 The arguments *F1* and *F2* are the [[relations|relation]] towards the first and last node of a link set.
 
-The Partnr item contains the relation towards the connected network(s).
+The part_rel item contains the relation towards the connected network(s).
 
-Each value indicates a group of connected nodes. If all Partnr values are zero, the network is fully connected.
+Each value indicates a group of connected nodes. If all part_rel values are zero, the network is fully connected.
 
 ## applies to
 

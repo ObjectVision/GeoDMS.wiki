@@ -21,11 +21,11 @@ All these operations require at least the following four arguments:
 
 Note that Impedance functions can run different OrgZones in parallel, up to the number of cores of the running machine, as their tree growth is independent. This does not affect impedance_table, as that only grows one tree.
 
-## obsolete variants
+## removed variants
 
-The following functions are obsolete: a call to one of them is an error that names the function to use instead, and GeoDMS 21 removes them.
+GeoDMS 21 and later do not have the following functions; GeoDMS 20 refused a call to one of them with an error that named the function to use instead.
 
-| Obsolete function | Use instead |
+| Removed function | Use instead |
 |-------------------|-------------|
 | `dijkstra_s(...)` | [[impedance_table\|impedance_table(...)]] |
 | `dijkstra_m(...)` | [[impedance_matrix]] |

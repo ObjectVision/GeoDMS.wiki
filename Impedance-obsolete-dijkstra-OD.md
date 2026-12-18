@@ -1,6 +1,6 @@
 *[[Network functions]] obsolete: Dijkstra OD*
 
-> **⚠️ OBSOLETE**: The functions `dijkstra_m` and `dijkstra_m64` are **deprecated** in GeoDMS 19.x and **obsolete** in GeoDMS 20.x. They will be **removed** in GeoDMS 21.x.
+> **⚠️ REMOVED**: GeoDMS 21 and later do not have the functions `dijkstra_m` and `dijkstra_m64`; GeoDMS 20 refused them with an error that named their replacement.
 >
 > **Use instead**: 
 > - [[impedance_matrix]] (replacement for `dijkstra_m`)

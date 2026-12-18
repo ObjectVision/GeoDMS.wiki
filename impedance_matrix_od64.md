@@ -34,9 +34,9 @@ The arguments are identical to those of [[impedance_matrix]]:
 
 A `unit<uint64>` reflecting the set of all or all found od-pairs, with optional attributes as sub-items depending on the used options, such as **impedance**, **OrgZone_rel** and **DstZone_rel**.
 
-## obsolete predecessor
+## predecessor
 
-`impedance_matrix_od64` replaces the `dijkstra_m64` function, which is obsolete and is removed in GeoDMS 21.
+`impedance_matrix_od64` replaces the `dijkstra_m64` function, which GeoDMS 21 and later do not have.
 
 ## example
 
