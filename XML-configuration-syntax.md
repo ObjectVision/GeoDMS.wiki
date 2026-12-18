@@ -39,6 +39,8 @@ The text between an opening and a closing tag is read as text, not as markup, so
 
 That text is kept as it stands, apart from the whitespace before its first and after its last non-blank character, which is dropped; line ends are read the way XML prescribes, so a CRLF and a lone CR each count as one line end. A multi-line expression thus keeps its lines, and a value array keeps its alignment.
 
+An element without text sets the property to the empty text, whether it is written with a closing tag, `<Descr></Descr>`, or closes itself, `<Descr/>`.
+
 ## comments
 
 A fragment may carry XML comments, wherever text or an element may stand:
