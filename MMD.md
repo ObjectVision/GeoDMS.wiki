@@ -463,10 +463,10 @@ A store written in parts, over several runs, before 20.25.0 has a dictionary tha
 A store written before 20.29.0 names a data file after its item, without extension: the attribute `dom/w` is the file `dom\w`, and its values, for a string, `dom\w.seq`. Such a store is still read. A reader looks for `dom\w.mmddata` first and takes `dom\w` when that is not there, with this warning, once per store and session:
 
 ```
-Deprecated: MMD storage C:/.../store.mmd was written by GeoDMS 20.28 or earlier, which named a data file after its item without an extension; dom/w is read from C:/.../store.mmd/dom/w instead of C:/.../store.mmd/dom/w.mmddata. Write the storage again to convert it: a write gives each data file the extension .mmddata and removes the file without it. GeoDms 21 will not read data files without the extension. This warning is given once per storage per session.
+Deprecated: MMD storage C:/.../store.mmd was written by GeoDMS 20.28 or earlier, which named a data file after its item without an extension; dom/w is read from C:/.../store.mmd/dom/w instead of C:/.../store.mmd/dom/w.mmddata. Write the storage again to convert it: a write gives each data file the extension .mmddata and removes the file without it. GeoDms 25 will not read data files without the extension. This warning is given once per storage per session.
 ```
 
-GeoDMS 21 will not read data files without extension. Writing the store again converts it attribute by attribute: each attribute that is written gets its file with the extension, and its file without, with its `.seq`, is removed. An attribute that a partial write does not write keeps its old file and is read from there.
+GeoDMS 25 will not read data files without extension. Writing the store again converts it attribute by attribute: each attribute that is written gets its file with the extension, and its file without, with its `.seq`, is removed. An attribute that a partial write does not write keeps its old file and is read from there.
 
 One change cannot be written into such a store. When the attribute `dom/a` has become a container, its old file `dom\a` is in the way of the folder `dom\a` that the items of the container need, and the write fails:
 

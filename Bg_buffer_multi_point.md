@@ -26,7 +26,7 @@ function.
 
 ## arc or polygon geometry as first argument
 
-The first argument has [[composition type|composition]] multipoint. An arc or polygon attribute as first argument is deprecated: it works, with a deprecation warning, and GeoDMS 21 will refuse it. Make multipoint geometry with [[points2multi_point]].
+The first argument has [[composition type|composition]] multipoint. An arc or polygon attribute as first argument is deprecated: it works, with a deprecation warning, and GeoDMS 25 will refuse it. Make multipoint geometry with [[points2multi_point]].
 
 ## since version
 

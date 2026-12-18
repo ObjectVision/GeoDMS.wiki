@@ -22,7 +22,7 @@ The *cgal_* prefix of the function name indicates that the implementation of the
 
 ## arc or polygon geometry as first argument
 
-The first argument has multipoint [composition type](Composition). An arc or polygon attribute as first argument is deprecated: it works, with a deprecation warning, and GeoDMS 21 will refuse it. Make multipoint geometry with [[points2multi_point]].
+The first argument has multipoint [composition type](Composition). An arc or polygon attribute as first argument is deprecated: it works, with a deprecation warning, and GeoDMS 25 will refuse it. Make multipoint geometry with [[points2multi_point]].
 
 ## conditions
 

@@ -19,7 +19,7 @@ The result also keeps the [[composition|Composition]] type of *then* and *else* 
 attribute<crs> geometry (poly) := use_override ? overrides/geometry[overrides_rel] : geometry;
 ```
 
-When *then* and *else* have a different composition type, there is no composition type that describes the result, since it would be part ring and part polyline. Such a choice is deprecated: it works with a warning and results in poly, and GeoDMS 21 refuses it. Make the two branches agree instead, with [[points2sequence]], [[points2polygon]] or [[points2multi_point]].
+When *then* and *else* have a different composition type, there is no composition type that describes the result, since it would be part ring and part polyline. Such a choice is deprecated: it works with a warning and results in poly, and GeoDMS 25 refuses it. Make the two branches agree instead, with [[points2sequence]], [[points2polygon]] or [[points2multi_point]].
 
 iif statements can be nested, but it is advised to use the [[switchcase]] function for nested statements.
 
