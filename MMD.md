@@ -379,6 +379,30 @@ This has further consequences:
 
 The Linux build (`.l`) writes and reads an MMD store as the Windows build does, and the two write the same files, so a store written on Windows reads correctly on Linux.
 
+## a store in a folder that a sync client keeps in the cloud
+
+A sync client such as OneDrive or Nextcloud can keep files in the cloud and leave only a placeholder on the computer, which has the size of the file and is downloaded when a program reads it. GeoDMS reads the files of an MMD store through a memory mapping. Before it maps a file that is such a placeholder, it downloads the file with ordinary reads, and the log says so:
+
+```
+C:/.../store.mmd/d/v.mmddata is a cloud placeholder that is not on this computer yet; downloading its 64000000 bytes before it is mapped
+C:/.../store.mmd/d/v.mmddata downloaded in 0.047 s
+```
+
+The run waits for that download, which for a large store can take minutes. When the sync client fails a read, GeoDMS tries it again up to three times, after 2, 4 and 8 seconds, with a warning each time:
+
+```
+C:/.../store.mmd/d/v.mmddata: the download of this cloud placeholder failed after 0 bytes; retry 1 of 3 in 2 s. ErrorCode 389: The cloud operation was unsuccessful.
+```
+
+Each file that a run needs gets its own retries, so a store whose sync client delivers nothing costs up to 14 seconds per file before the run stops. When the sync client still does not deliver the file, the read stops with a message that names it:
+
+```
+System Error: FileMapHandle('C:/.../store.mmd/d/v.mmddata'): the file is a cloud placeholder, whose content a sync client such as OneDrive or Nextcloud downloads when it is read, and the download failed after 0 bytes and 3 retries. Make the folder available on this computer in the sync client ('Always keep on this device') and run again:
+ErrorCode 389: The cloud operation was unsuccessful.
+```
+
+To have a store on the computer before a run starts, set its folder to "Always keep on this device" in the sync client.
+
 ## how a reader is expected to declare the storage
 
 A reading configuration names the storage and nothing else: the sub-items come from the dictionary. The reading container may be named freely: the dictionary carries the name of the container that *wrote* the store, and in the usual decoupling pattern the two differ, as the writing project may not even be the same project. That difference is reported as a minor trace naming both, not as a warning, so the event log of a normal run stays clean.
