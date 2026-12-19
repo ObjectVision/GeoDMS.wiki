@@ -66,7 +66,7 @@ container ReadOpbrengsten_perOP  :=
 
 ## in a function body
 
-An IntegrityCheck on an item in the body of a [[function|Function-definition]] is evaluated whenever the function is applied, both in an expression such as `F(10)` and in a copy made with `instantiate F(10)`. A false check fails the item that applies the function, and the message gives the condition with the arguments of the call written out:
+An IntegrityCheck on an item in the body of a [[function|Function-definition]] is evaluated whenever the function is applied, both in an expression such as `F(10)` and in a copy made with `instantiate F(10)`. A false check fails the item that applies the function, and the message names the check as written, the item in the body that carries it, and the call:
 
 ```
 function F(parameter<uint32> x) -> parameter<uint32> := y
@@ -74,7 +74,7 @@ function F(parameter<uint32> x) -> parameter<uint32> := y
 	parameter<uint32> y := x + 1, IntegrityCheck = "x < 5";
 }
 parameter<uint32> a := F(3);  // 4
-parameter<uint32> b := F(10); // fails: IntegrityCheck : 'lt(uint32(10u64 ), uint32(5u64 ))' is not true
+parameter<uint32> b := F(10); // fails: IntegrityCheck : 'x < 5' of /F/y in the call F(10) is not true
 ```
 
 As for items of the configuration, a check guards the items below the item that carries it, so a check on a container in the body guards the items in that container. A direct call evaluates only the checks of the body items that its result uses: a check on a body item that the result does not need is not evaluated, just as in a copy made with `instantiate` only the requested items are calculated.
