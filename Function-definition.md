@@ -243,7 +243,7 @@ container cr := instantiate CongestionRatio(Road, Road/flow, Road/cap);
 attribute<float64> congestion (Road) := cr/result;
 ```
 
-An [[IntegrityCheck]] on an item in the body is evaluated in both forms: a false check fails the item that applies the function, with the arguments of the call written out in the message. A direct call `F(args)` evaluates the checks of the body items that its result uses, and of the containers in the body that hold them. An IntegrityCheck on a unit in the body is refused when the function is applied in an expression; check such a unit in a copy made with `instantiate`, or check the arguments at the call. The names in the check of a body item are resolved at the definition, like the rest of the body. See [[IntegrityCheck]] for an example.
+An [[IntegrityCheck]] on an item in the body is evaluated in both forms: a false check fails the item that applies the function, and the message names the check, the item in the body that carries it, and the call. A direct call `F(args)` evaluates the checks of the body items that its result uses, and of the containers in the body that hold them. An IntegrityCheck on a unit in the body is refused when the function is applied in an expression; check such a unit in a copy made with `instantiate`, or check the arguments at the call. The names in the check of a body item are resolved at the definition, like the rest of the body. See [[IntegrityCheck]] for an example.
 
 ## repeating a step
 
@@ -297,4 +297,4 @@ A [[Template]] and a function both package reusable model logic, but differ in w
 
 ## since version
 
-20.9.0; the subitems of a typed result since 20.18.0, and the data block, properties and `nrofrows` for every name of a declaration with several names since 20.24.0, and the IntegrityChecks of the body in a direct call since 20.32.0.
+20.9.0; the subitems of a typed result since 20.18.0, and the data block, properties and `nrofrows` for every name of a declaration with several names since 20.24.0, and the IntegrityChecks of the body in a direct call since 21.0.0.
