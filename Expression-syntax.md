@@ -43,3 +43,6 @@ Expressions consist of one or a combination of the following components:
 3.  [[literals|Literal]], see example 3 and 4
 
 Each of these is described on [[Expression elements|Expression-elements]].
+## nesting depth
+
+Parentheses, operator and function calls and container literals can be nested in an expression, and containers in a configuration, but not without limit: each level of nesting takes stack while the expression or the configuration is read. When only a small part of the stack is left (64 KB), reading stops with the error "nesting too deep: the stack is nearly used up; reduce the nesting of parentheses, calls or containers", instead of ending the process. In a configuration written by hand this limit is not reached; an expression made as text, for instance by an [[indirect expression|Indirect-expression]] that is generated in a loop, can reach it. Split such an expression into items that refer to each other.
