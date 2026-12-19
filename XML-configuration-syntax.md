@@ -89,9 +89,19 @@ Writing one of them as a child element is refused, with `names a property that c
 
 The XML entities `&amp;` `&lt;` `&gt;` `&apos;` `&quot;` are decoded in element text.
 
-They are decoded in attribute values as well, and an attribute value is otherwise taken as it stands: a backslash, for instance, is an ordinary character and not the start of an escape. An unknown entity in an attribute value, such as `&foo;`, is kept as it stands.
+Element text and attribute values also decode a numeric character reference, decimal `&#65;` or hexadecimal `&#x42;`, to the UTF-8 bytes of its character. An attribute value is otherwise taken as it stands: a backslash, for instance, is an ordinary character and not the start of an escape.
 
-Element text also decodes a numeric character reference, decimal `&#65;` or hexadecimal `&#x42;`, to the UTF-8 bytes of its character, and keeps an unknown entity such as `&foo;` as it stands, as an attribute value does.
+Any other entity, such as `&foo;`, is an error when the XML is read, and so is a `&` in an attribute value without a `;` after it. That is nearly always a typo, or a `&` that should have been written `&amp;`. A third line of a fragment that reads
+
+```
+	<Descr>auto &amb; vrachtauto</Descr>
+```
+
+gives
+
+```
+[E] XML Error: .../region.xml(3, 18): unknown entity reference '&amb;'; a '&' in text or in an attribute value is written '&amp;'
+```
 
 ## writing a configuration as XML
 
@@ -115,9 +125,18 @@ A configured value array is written in a `DataBlock` element. The same element c
 
 ## errors
 
-An error inside an included fragment is reported in the [[eventlog]] as an `[E]` line, but it does not fail the load by itself. The run fails later, at the point where something refers to an item the fragment did not create. So when a fragment does not do what you expect, read the eventlog rather than the exit code.
+An error found while the XML is read stops the load, as a syntax error or an unknown property does in [[configuration file]] syntax. That holds for the configuration itself and for an included fragment, and the error names the file, the line and the column.
 
-An error in the markup names the file, the line and the column, and says what was expected:
+The reader reports what that syntax rejects while reading:
+
+- the markup: the version header, a closing tag that does not match its open tag or that has an attribute, the `>` after a `/` or a `?`, a comment that is not closed, and an unknown entity;
+- an element or attribute that names no property of the item, and a property written as an attribute where it must be an element, or the other way round;
+- a missing required attribute (see above);
+- what that syntax writes as part of a declaration: a `FunctionSpec` that cannot be read and a `DataBlock` without a value array.
+
+Everything else is a value, which the reader stores as text and which is checked when an item uses it, so that a configuration can be developed top-down. A `CalcRule` that does not parse and a `DomainUnit` or `ValuesUnit` that names no unit load without an error, and fail only when the item is used, with the error of that item. A `CalcRule` is the same value as the `Expr` property, so `<CalcRule>1+*1</CalcRule>` behaves like `Expr = "1+*1"` in [[configuration file]] syntax, which fails with `term expected after '+'` when the item is used, and not like `:= 1+*1`, which is a syntax error that stops the load there.
+
+An error in the markup says what was expected:
 
 ```
 [E] XML Error: .../region.xml(4, 14): the closing tag '</TreeItemm>' does not match the open tag '<TreeItem>'
@@ -181,5 +200,7 @@ A GeoDMS before 20.20.0 split the markup on whitespace, so a fragment written fo
 That spelling still loads. In the other direction, a GeoDMS before 20.20.0 stops on the compact spelling with `FormattedInpStream Error: expected '='`, and fails on a comment as well. A GeoDMS from 20.20.0 up to, but not including, 20.23.1 hangs while loading a fragment with an entity in an attribute value, such as the `&amp;` and `&quot;` that the XML writer itself produces.
 
 An XML dump written by a GeoDMS before 20.20.0 lacks part of the tree: a function is a plain container with `IsTemplate = "True"`, without its parameters or its result; a configured value array is text inside the item element, which the reader ignores, so that the item reports `No calculation rule or storage manager was specified`; and an item that holds its values without a rule is a `DATA` element, which the reader does not take back either. Write such a configuration out again from its .dms source.
+
+A GeoDMS before 21.0.0 did not stop the load on an error in an XML file: it reported the error, kept the items read up to it, and left out the rest of that file, so the run failed later, where something referred to an item that was left out, or ended without an error. It also kept an unknown entity as it stands.
 
 A GeoDMS before 20.20.0 also dropped the character right after an entity in element text, so `a &amp; b` gave `a &b`. A fragment that compensated for that by doubling the character after an entity has one character too many; remove the extra character.
