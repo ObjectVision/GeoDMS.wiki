@@ -26,7 +26,7 @@ The GeoDMS GUI also reads the following values, each as the [[visualisation styl
 
 -   ***Palette***: SymbolColor on a layer of points or a network, PenColor on a layer of arcs, BrushColor on a layer of polygons or a grid, and LabelColor in the Classification and Palette editor that Default View opens.
 -   ***Labels***: LabelText.
--   ***FontPalette***: SymbolFont on a layer of points or a network, LabelFont on other layers.
+-   ***FontPalette***: SymbolFont on a layer of points or a network, LabelFont on other layers and in the Classification and Palette editor that Default View opens.
 -   ***SizePalette***: both SymbolSize and LabelSize.
 -   ***CharacterIndexPalette***: SymbolIndex.
 
