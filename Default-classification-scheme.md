@@ -12,7 +12,7 @@ unit<uint32> meter := BaseUnit(Meter,float32), cdf  = "m_dist/ClassBreaks";
 
 unit<uint8> m_dist: nrofrows = 3
 {
-   attribute<meter> ClassBreaks: DialogType = "Classification",
+   attribute<meter> ClassBreaks: DialogType = "class_breaks",
       [   0, 1000, 2500];
    attribute<uint32> BrushColor:  DialogType = "BrushColor",
       [rgb(  0,192,  0),rgb( 51,205,  0),rgb(102,217,  0)];

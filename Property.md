@@ -16,9 +16,8 @@ Be aware that not all properties apply to all item types.
 -   **[[DialogData]]**: Used with the DialogType property to configure information on presenting data items. If the DialogType property is configured to Map, the DialogData should refer to the data item to which the geographic data is configured. This is needed to inform the GeoDMS how to visualise the geographic [[domain unit]] of the requested data item. The DialogData property can also be
     configured for a values unit describing the coordinate system used for map views. In that case, the DialogData can be configured with one or multiple [[attributes|attribute]] referring to geographic information. These attributes will then be grouped into a background layer that is, by default, presented in each map view.
 -   **[[DialogType]]**: Together with the DialogData property, this property defines how data is visualised. The following options are available:
-    -   Classification: Defines a ClassBreaks item of a classification scheme. Configure this option for ClassBreaks items to inform the GeoDMS that the attribute is used for class boundaries of classifications and can be viewed/modified with the Classification and Palette editor in the [[GeoDMS GUI]]. See ClassBreaks item in a classification scheme for more information on ClassBreaks items.
+    -   class_breaks: Marks an attribute as the class breaks of a classification scheme. When it cannot be shown in a map, Default View in the [[GeoDMS GUI]] opens the Classification and Palette editor on it. See [[DialogType]].
     -   BrushColor: Defines a style item of a classification scheme. Configure this option for palette items to inform the GeoDMS that the attribute is used to define colours in classifications and can be viewed/modified with the Classification and Palette editor in the GeoDMS GUI. See Visualisation style items in a classification scheme for more information on palette items.
-    -   Labels: Defines a label item of a classification scheme. Configure this option for label items to inform the GeoDMS that the attribute is used for the labels in classifications and can be viewed/modified with the Classification and Palette editor in the GeoDMS GUI. See label items in a classification scheme for more information on label items.
     -   Map: This option is configured for domain units to inform the GeoDMS that all data items with this domain unit can be visualised in a map view. The DialogData property should refer to the [[feature attribute]].
     -   SymbolSize: Defines the size in pixels for [[point]] data in the GeoDMS GUI map view. See [[Visualisation style]] for point data
     -   SymbolWorldSize: Defines the worldsize in the coordinate system unit for point data in the GeoDMS GUI  map view. See [[Visualisation style]] for point data
@@ -161,6 +160,6 @@ unit<uint8> seconden : nrofrows = 3
 	attribute<string>   Label        :  ['treated', 'control', 'other'];
 	attribute<uint32>   PenColor     := Brushcolor, DialogType = "PenColor";
 	attribute<uint32>   BrushColor   :  [rgb(200,0,0),rgb(0,200,0), rgb(128,128,128)], DialogType = "BrushColor";
-	attribute<s>        ClassBreaks  :  [0,1080,3600], DialogType = "Classification";
+	attribute<s>        ClassBreaks  :  [0,1080,3600], DialogType = "class_breaks";
 }
 ```

@@ -131,10 +131,10 @@ These different unit types are configured in various containers, often referred 
 - Use the [[nrofrows|NrofRows]] property or [[cat_range]] to indicate the number of classes.
 - As sub-items of a class unit, the following attributes are often configured:
 
-* A ClassBreaks item, with the class boundaries translated into class numbers. The DialogType property for this attribute needs to be configured with the value Classification. Example:
+* A ClassBreaks item, with the class boundaries translated into class numbers. The DialogType property for this attribute needs to be configured with the value *class_breaks*. Example:
 
 ```
-attribute<km> ClassBreaks : [0,200,400,800], DialogType = "Classification"; 
+attribute<km> ClassBreaks : [0,200,400,800], DialogType = "class_breaks"; 
 ```
 
 The [[values unit]] of this class item (in the example km) should correspond with the values unit of the data to be classified. The first class receives a value of 0, the second class receives a value of 1, and so on.

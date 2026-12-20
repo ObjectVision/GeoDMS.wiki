@@ -31,7 +31,7 @@ For small data items like case [[parameters|parameter]] or class boundaries/labe
 ```
 unit<uint32> ClassUnit : nrofrows = 4 
 {
-   attribute<meter>  ClassBreaks : DialogType = "Classification", [0,200,400,800];
+   attribute<meter>  ClassBreaks : DialogType = "class_breaks", [0,200,400,800];
    attribute<string> Label       : DialogType = "LabelText",      ['0 - 200','200 - 400','400 - 800','> 800'];
 }
 ```

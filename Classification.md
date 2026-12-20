@@ -16,7 +16,7 @@ unit<float32> meter := BaseUnit('m', float32)
 
 unit<uint8> m_4K: nrofrows = 4
 {
-  attribute<meter> ClassBreaks: DialogType = "Classification",
+  attribute<meter> ClassBreaks: DialogType = "class_breaks",
       [0, 200, 400, 800];
   attribute<uint32> SymbolColor: DialogType = "SymbolColor",
       [rgb(128,255,0), rgb(0,128,0), rgb(0,64,128), rgb(255,0,0)];
@@ -29,7 +29,7 @@ unit<uint8> m_4K: nrofrows = 4
 ```
 unit<uint8> Ratio_12K: nrofrows = 12
 {
-   attribute ClassBreaks: DialogType = "Classification", [ 0,.5,.55,.575,.6,.625,.65,.675,.7,.725,.75,.8];
+   attribute ClassBreaks: DialogType = "class_breaks", [ 0,.5,.55,.575,.6,.625,.65,.675,.7,.725,.75,.8];
    attribute<int32> b := max_elem(int32(0),min_elem(int32(255),( ramp(-120,int32(250), .))));
    attribute<int32> r := max_elem(int32(0),min_elem(int32(255),( ramp(int32(250),-120, .))));
    attribute<int32> g := max_elem(int32(0),min_elem(int32(255),( (int32(250) - b - r) *int32(2))));
@@ -68,6 +68,6 @@ In example 2 the class unit is LS_pres (LandScapePressure). This class unit is a
 
 The class units have the following subitems:
 
-1.  **ClassBreaks item**: The first data item is the item with the class breaks (only for example 1), needed if data must be classified. The values unit     of this ClassBreaks item must be the same values unit as the original data item to be classified. In the example this is the values_unit meter. The [[DialogType]] property for this item needs to be set to Classification. For each class, the start value is configured as primary data (or read from an external storage). In the example the first class starts with the value 0. The class continues until the start value of the next class, in this case 200.     The last class is always open ended. The syntax for the data of the ClassBreaks item is: [*start value class 1, .., start value class n* ]
+1.  **ClassBreaks item**: The first data item is the item with the class breaks (only for example 1), needed if data must be classified. The values unit     of this ClassBreaks item must be the same values unit as the original data item to be classified. In the example this is the values_unit meter. The [[DialogType]] property for this item needs to be set to `class_breaks`. For each class, the start value is configured as primary data (or read from an external storage). In the example the first class starts with the value 0. The class continues until the start value of the next class, in this case 200.     The last class is always open ended. The syntax for the data of the ClassBreaks item is: [*start value class 1, .., start value class n* ]
 2.  **Visualisation style items, like SymbolColor and BrushColor** : The second (set of) data items is used for the visualisation of each class. The DialogType needs to be configured to the specific [[visualisation style|Visualisation Style]]. The possible style items are dependent on the type of data. The current Classification and Palette editor in the [[GeoDMS GUI]] only supports adapting colors. Other visualisation style items can at the moment only be configured in the GeoDMS syntax.
 3.  **Labels item**: The last data item is the item with the labels shown in the (map) legend for each class. A labels item need to be configured as an attribute with a string values type. The DialogType property for labels items needs to be set to "LabelText". For each class a label needs to be     configured. The syntax for the data of the label item is: [*label 1, .., label n*]. Labels are also shown in the table to refer the data visualized. The current Classification and Palette editor in the GeoDMS GUI supports editing label items.
