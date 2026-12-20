@@ -16,7 +16,10 @@ You can also edit a color, a label or a class break when the [[data item]] behin
 
 See [[Map View Legend]] for what is copied and what is not. Changing the number of classes resizes the class unit itself, and this copy does not cover that.
 
-You open the editor from the [[Map View Legend]]: choose Edit Palette in the pop-up menu of a layer with a classification.
+You open the editor in two ways:
+
+- From the [[Map View Legend]]: choose Edit Palette in the pop-up menu of a layer with a classification.
+- With _Default View_ (in the [[TreeView]] or the [[Main menu]]) on an attribute with [[DialogType]] `class_breaks` that cannot be shown in a map. The editor then edits the class breaks of that attribute, with a row for each class of its [[domain unit]]. There is no map layer, so there are no elements to count and the Count column is missing. When the class breaks have a [[calculation rule]], the first edit copies them into a view-local item under `/Desktops/<desktop>/ViewData/`, as described above, and the editor goes on with that copy.
 
 ## reusing a classification in another view
 

@@ -23,7 +23,7 @@ The icons are drawn from a font, not from bitmaps, so they stay sharp when Windo
 |----|-----|
 | ![](images/GUI/TV_icon_data_item_map.png) |A [[data item]] that can be viewed in a map. This implies the [[domain unit]] of the data item has a geographic relation (see [[how to model]] for [[How to configure a coordinate system]]). Dependent on the geographic domain, the data is visualized in a [[grid]], [[point]], [[arc]] or [[polygon]] layer|
 |![](images/GUI/TV_icon_data_item.png) | A data item that cannot be visualised on a map (it has no geographic relation), its default viewer is a table. The icon is one column of the table its [[domain unit]] carries, which is the whole table.
-|![](images/GUI/TV_icon_data_item_palette.png) | A data item that contains a palette (a set of colour values, corresponding to a [[classification]]) or a set of class breaks.
+|![](images/GUI/TV_icon_data_item_palette.png) | A data item that contains a palette (a set of colour values, corresponding to a [[classification]]) or a set of class breaks. Unless it can be shown in a map, its default viewer is the [[Classification and Palette editor]] for a set of class breaks, and a table for a palette.
 |![](images/GUI/TV_icon_container.png) | A [[container]], not containing data items as direct [[subitem]]s -- **also when it has no subitems at all**.
 |![](images/GUI/TV_icon_container_table.png) | A container, containing data items as direct subitems, whose default viewer is a table. 
 |![](images/GUI/TV_icon_template.png) | A [[template]] definition.
@@ -145,7 +145,7 @@ Click the right mouse button to open a pop-up menu with actions on the active tr
   - _set target_: set the item as target item for the calculation process 
   - _add target_: add the item as target item for the calculation process
   - _clear target_: clear the item as target item for the calculation process
-- _Default View_: calculates the results and uses the default view to show them. The entry carries the icon of the view that it opens on this item. This is the same icon as that of the _Table View_ or the _Map View_ entry below it.
+- _Default View_: calculates the results and uses the default view to show them. The entry carries the icon of the view that it opens on this item. This is the same icon as that of the _Table View_ or the _Map View_ entry below it, or the palette icon for a set of class breaks that opens in the [[Classification and Palette editor]].
 - Table View: calculates the results and shows them in a table view.
 - Map View: calculates the results and shows them in a map view.
 - Statistics: calculates the results and shows them in a statistics window.
