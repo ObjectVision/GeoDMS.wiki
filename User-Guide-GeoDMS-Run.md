@@ -19,7 +19,7 @@ The arguments are processed strictly left to right.
 |---|---|---|
 | `/L<LogFileName>` | optional | Write a log file. Must be the very first argument. No space between `/L` and the path (`/LC:\tmp\log.txt`). |
 | `/S<X>` / `/C<X>` | optional | **S**et or **C**lear a status flag `<X>`. Any number of them, in any order, but they must come **before** the configuration file name. See [status flags](#status-flags). |
-| `<ConfigFileName>` | **required** | The `.dms` configuration to load. |
+| `<ConfigFileName>` | **required** | The `.dms` configuration to load. A relative name, with or without a folder part, is relative to the current folder. |
 | `<ItemOrCommand>` | zero or more | [[Tree item\|tree item]] paths to calculate, and/or `@…` [action commands](#item-action-commands). Results are written to the storages configured for those items. |
 
 Anything else that starts with `/` (on Linux: with `-`) after the status flags is rejected with

@@ -400,7 +400,7 @@ The engine of the process. Constructing it also
 registers a message callback that prints GeoDMS diagnostics (warnings, calculation errors)
 to `stderr`, so failures are visible rather than silently yielding undefined values. Every method of the module prints the messages that it caused before it returns, and keeps the warnings and errors among them for `take_messages()`.
 - `Engine()`: construct; a process has one `Engine` at a time
-- `load_config(config_file_name)` → `Config`: load a `.dms` configuration, one at a time, as [closing a configuration](#closing-a-configuration) describes
+- `load_config(config_file_name)` → `Config`: load a `.dms` configuration, one at a time, as [closing a configuration](#closing-a-configuration) describes; a relative name, with or without a folder part, is relative to the current folder of the process
 - `create_config_root(name)` → `Config`: create an empty in-memory configuration, under the same rule
 - `default_unit(value_type)` → `UnitItem`: the shared default unit of a basic value type
 - `void_unit()` → `UnitItem`: the `Void` unit (domain of parameters)
