@@ -19,7 +19,14 @@ sudo apt install ./GeoDms20.28.0.l-linux-x64.deb
 
 The filename differs per version. The package installs GeoDMS in `/opt/ObjectVision/GeoDms<version>.l` and adds _GeoDMS <version>.l_ to the applications menu of the desktop. Every version has the same package name, `geodms`, so installing a newer package replaces the older one. To keep two versions side by side, use the tarball for one of them.
 
-The package depends on a few X11 libraries for the GUI (`libxcb-*` and `libxkbcommon-x11-0`) and on `python3` with `python3-psutil` for the supplied command-line utilities. Qt itself is part of the package.
+Qt itself is part of the package. The package depends on the system libraries that its programs and the Qt libraries and plugins link, and apt installs them with it:
+
+- `libodbc2`, which GeoDmsRun, the GUI and the Python modules need to start, and `libgomp1` and `libopengl0`, which the GUI needs;
+- the X11 libraries of the GUI: `libxcb-xinerama0`, `libxcb-icccm4`, `libxcb-image0`, `libxcb-keysyms1`, `libxcb-randr0`, `libxcb-render-util0`, `libxcb-xkb1`, `libxcb-shape0`, `libxkbcommon-x11-0`, `libsm6` and `libice6`;
+- the libraries of other Qt plugins, which the GUI may load depending on the platform: `libproxy1v5`, `libmtdev1t64`, `libts0t64`, `libinput10` and `libjpeg-turbo8`;
+- `python3` with `python3-psutil`, for the supplied command-line utilities.
+
+These are the package names of Ubuntu 24.04 and later.
 
 ## installing the tarball
 
@@ -29,7 +36,11 @@ Extract the tarball in any folder:
 tar -xzf GeoDms20.28.0.l-linux-x64.tar.gz
 ```
 
-This creates a folder `GeoDms<version>.l-linux-x64` with the same tree as the Debian package. The programs are in its subfolder `opt/ObjectVision/GeoDms<version>.l`, and they run from there; you can also move that subfolder elsewhere. The desktop entry under `usr/share/applications` points to `/opt/ObjectVision/...`, so it only works when you copy the tree to `/`. Install the X11 libraries named above if the GUI does not start.
+This creates a folder `GeoDms<version>.l-linux-x64` with the same tree as the Debian package. The programs are in its subfolder `opt/ObjectVision/GeoDms<version>.l`, and they run from there; you can also move that subfolder elsewhere. The desktop entry under `usr/share/applications` points to `/opt/ObjectVision/...`, so it only works when you copy the tree to `/`. The tarball does not install the libraries that the Debian package depends on. Install them yourself, at least `libodbc2`, without which GeoDmsRun does not start; on Ubuntu, for instance:
+
+```
+sudo apt install libodbc2 libgomp1 libopengl0 libxcb-xinerama0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-xkb1 libxcb-shape0 libxkbcommon-x11-0 libsm6 libice6 libproxy1v5 libmtdev1t64 libts0t64 libinput10 libjpeg-turbo8
+```
 
 ## running GeoDMS
 
