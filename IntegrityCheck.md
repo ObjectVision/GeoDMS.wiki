@@ -47,6 +47,8 @@ Two rules to keep in mind when writing such a check:
   ,	IntegrityCheck = "total_adds_up == True";
   ```
 
+  A check that is only the name of the boolean, `IntegrityCheck = "total_adds_up"`, or only `this`, means the same: the item must be true.
+
   The boolean has no sub-items of its own, and referring to the item that carries the check is the supported self-reference, so nothing reaches into a guarded subtree.
 - The condition is calculated once, not once per guarded item, and each guard is enforced once per calculation, no matter how often the guarded items reference each other. When the check fails, the failure is reported on the item(s) directly under the guard; items computed **from** those fail because their source failed, and their failure reason names that source. So when tracking down a "Validation (Integrity Check) Failed" error, follow the named source item to the check that actually fired.
 - The checks travel with the calculation rather than beside it: an ancestor's condition is folded into the calculation of the items below it, so it is scheduled and computed like any other supplier, once, and its verdict reaches every consumer of the guarded item.
