@@ -37,7 +37,7 @@ A held result is checked against the configuration at every call. Its state is
 
 So a read of a held result gives the values of the configuration as it is now. `compute`, `get_values` and `explain_value` of a held item return `held`: per handle of that item its state before the call, and whether the call had to calculate it again. An item can be held more than once; each handle is released on its own, and once no handle holds a result, GeoDMS may free it.
 
-The held results count against the memory limit of their configuration. The `session` record of every call lists them with their state, and gives `memory_gb`, what the worker has in memory, next to `max_memory_gb`. `memory_gb` usually stays up after GeoDMS frees a result, so it says how close the worker is to its limit rather than how much the held results take: GeoDMS keeps freed pieces of memory of 8 KB to 1 MB, such as the tiles of a result, for its next calculations, as the page on the [[geodms module|Python-bindings]] describes under keeping a result between calls. It hands part of them back only on Windows, once the process has allocated 8 GB in pieces of 4 KB or more and the RAM use of the computer passes its [[MemoryFlushThreshold|(Registry) Settings]].
+The held results count against the memory limit of their configuration. The `session` record of every call lists them with their state, and gives `memory_gb`, what the worker has in memory, next to `max_memory_gb`. `memory_gb` usually stays up after GeoDMS frees a result, so it says how close the worker is to its limit rather than how much the held results take: GeoDMS keeps freed pieces of memory of 8 KB to 1 MB, such as the tiles of a result, for its next calculations, as the page on the [[geodms module|Python-bindings]] describes under keeping a result between calls. It hands part of them back only on Windows, once the process has allocated 8 GB in pieces of 4 KB or more and the RAM use of the computer passes its [[MemoryFlushThreshold|(Registry) Settings]]. `release_handle` has GeoDMS hand all of them back to the operating system right after the release, also those of the released result, and says how much under `freed_bytes`, so that `memory_gb` falls with the release.
 
 ## tools
 
@@ -55,7 +55,7 @@ The held results count against the memory limit of their configuration. The `ses
 | `set_expr` | `config`, `item`, `expr` | changes the expression of an item of the loaded configuration and returns its record, with `changed`, and with `ok` whether the item works with it |
 | `hold_result` | `config`, `item` | calculates an attribute, parameter or unit and holds its result; returns the handle: its name, item and state, and for an attribute or parameter its number of elements and value type |
 | `list_handles` | `config` | the handles of the held results of the configuration, with their state |
-| `release_handle` | `config`, `handle` | releases the held result with the name `handle`, such as `h1` |
+| `release_handle` | `config`, `handle` | releases the held result with the name `handle`, such as `h1`, and hands the memory that GeoDMS freed back to the operating system; returns how much under `freed_bytes` |
 
 `config` is the path of a `.dms` file, absolute or relative to the first configuration folder. An item path is written from the root of the configuration, which is not part of the path, as for GeoDmsRun: in `container example { unit<uint32> Road { attribute<float64> flow; } }` the attribute is `/Road/flow`.
 
@@ -142,3 +142,4 @@ The server is `python/mcp/geodms_mcp` in the [GeoDMS repository](https://github.
 
 - 20.30.0: the server, with the tools `version`, `load_config`, `list_items`, `item_info`, `compute` and `explain_value`.
 - 20.31.0: configurations that stay loaded in a worker between calls, the tools `close_config`, `get_values`, `add_item`, with a storage in the export folder, and `set_expr`, the option `--max-sessions`, and the new worker that makes the changes again after a limit; held results, with the tools `hold_result`, `list_handles` and `release_handle`, and the handles and memory in the `session` record, with `lost` and `allocations_refused`; `changed` in the result of `set_expr`.
+- 21.0.0: `release_handle` hands the freed memory back, with `freed_bytes` in its result.
