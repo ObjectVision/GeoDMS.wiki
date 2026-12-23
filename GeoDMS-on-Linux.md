@@ -64,6 +64,6 @@ There is no registry on Linux. GeoDMS keeps the settings of the GUI options dial
 
 Without a setting, the LocalData folder is `/tmp/geodms/LocalData` and the SourceData folder is `/tmp/geodms/SourceData`. Set your own folders in the [[Local machine Options dialog]]; see [[Folders and Placeholders]] for what they are used for. Use forward slashes in paths in a configuration, as they work on both systems.
 
-## not on Linux
+## Python
 
-The Linux build does not include the `geodms` Python extension; see [[Installation Instructions|Installation-Instructions]].
+The installation folder contains the `geodms` Python module, for CPython 3.12, 3.13 and 3.14. The package `geodms` on PyPI has the same module with the engine and needs no installation of GeoDMS. [Python bindings](Python-bindings#installation) describes both.

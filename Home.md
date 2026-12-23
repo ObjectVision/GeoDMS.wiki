@@ -29,7 +29,9 @@ Most modellers who consider GeoDMS already know Python, and the real question is
 3. Explore the [[Configuration examples]] and the [[User Guide|User-Guide]].
 4. Go deeper with [[How To Model|How-To-Model]] and the reference of [[operators and functions|Operators and functions]].
 
-Use the [[AI skills|GeoDMS-AI-skills]] with Codex or Claude Code for polygon simplification and grid2poly, discrete land-use allocation, and travel-time, distance and timetable calculations.
+To use the engine from Python, `pip install geodms` is enough; see [[Python bindings|Python-bindings]].
+
+Use the [[AI skills|GeoDMS-AI-skills]] with Codex or Claude Code for polygon simplification and grid2poly, discrete land-use allocation, and travel-time, distance and timetable calculations. An AI agent, also one without a shell, can use GeoDMS through the [[MCP server|GeoDMS-MCP-server]].
 
 ## Who uses it
 
