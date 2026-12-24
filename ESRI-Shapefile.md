@@ -99,7 +99,7 @@ The dbf file is configured as StorageName of the domain unit. The number of elem
 
 The feature attribute with the coordinates is configured as subitem of the domain unit. This attribute is read from the explicitly configured .shp file. The .shx file is not configured, the file needs to be available in the same folder as the .shp file.
 
-The [[StorageType]] has to be spelled out: a StorageName ending in .shp without a StorageType selects [[gdal.vect]], not this storage manager. Reading then mostly succeeds as well, but GDAL is the stricter reader: it refuses a [[polygon]] whose rings are not closed, with _Check Failed Error: ring->getY(0) == ring->getY(numPoints-1)_, where this storage manager reads such a ring and closes it itself.
+The [[StorageType]] has to be spelled out: a StorageName ending in .shp without a StorageType selects [[gdal.vect]], not this storage manager. Reading then mostly succeeds as well. Both read a [[polygon]] ring that is not closed and close it themselves; GDAL gives a warning on such a ring.
 
 A point shapefile with a null-shape record (shape type 0, a feature without geometry, as shapelib and GDAL write it) is read with that record as a [[null]] point. A record that is neither a point nor a null shape is reported as a corrupt file, with its record number.
 
@@ -255,15 +255,7 @@ The difference between the configuration of points, arcs and polygons is the con
 
 A shapefile exported from the GUI by a version before 20.18.0 can lack its `.dbf`: when the feature attribute itself was selected, and for any selected item when the checkbox Use native driver was ticked. Export it again; see [[Export primary data]].
 
-A shapefile written by a version before 20.19.2 can hold a polygon with an unclosed ring, which violates the specification. [[gdal.vect]], the default reader, then reports
-
-```
-gdal Warning(1): Non closed ring detected. To avoid accepting it, set the
-                 OGR_GEOMETRY_ACCEPT_UNCLOSED_RING configuration option to NO
-Check Failed Error: ring->getY(0) == ring->getY(numPoints-1)
-```
-
-and QGIS and ArcGIS run into the same defect. Read such a file with `StorageType = "shp"`, which closes a ring itself, or write it again.
+A shapefile written by a version before 20.19.2 can hold a polygon with an unclosed ring, which violates the specification. GeoDMS closes such a ring when it reads the file, with this storage manager as well as with [[gdal.vect]], the default reader, but QGIS and ArcGIS run into the defect. Write such a file again.
 
 A write by a version before 20.23.1 that failed, on a full disk or a share that went away, can have left a truncated .shp, .shx or .prj that was reported as written, and a feature attribute of more than 4 GB was written with a wrapped length. A multipoint feature attribute that the shapefile storage manager wrote before 20.23.1 is a point shapefile without records. Write such files again.
 

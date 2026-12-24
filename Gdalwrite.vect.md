@@ -30,6 +30,10 @@ A geometry [[attribute]] with its own `.shp` [[StorageName]] next to a `.dbf` on
 
 Every ring of a [[polygon]] is written closed: where the value does not repeat a ring's first point at the end, gdalwrite.vect appends it before handing the ring to GDAL. Closure is what the ESRI Shapefile specification and OGC simple features require, and GDAL does not add the point itself.
 
+## unsigned integers
+
+The field types of GDAL are signed. An attribute with [[value type]] uint32 or uint64 is written as a 64-bit integer (Integer64), so each uint32 value fits; a uint64 value from 2^63 on stops the write with an error. A `.gdb` stores such a field as a float64, with a warning of GDAL, unless the layer creation option `TARGET_ARCGIS_VERSION=ARCGIS_PRO_3_2_OR_LATER` is given; a float64 holds integers up to 2^53 exactly.
+
 ## a layer is written in one transaction
 
 A layer is written in one transaction where the driver has them, such as GeoPackage, PostGIS and SQLite: when writing fails, none of the layer is kept. A layer written to a `.gdb` (OpenFileGDB, which emulates a transaction by backing up the layer's files) is backed up once, not once per [[tile]]. A driver without transactions, such as ESRI Shapefile or CSV, writes every feature directly.
@@ -51,7 +55,7 @@ GDAL Error: driver ESRI Shapefile does not support writing of values type fpoint
 
 because these versions measure the column against the creation field types of the driver, and no OGR field type corresponds to `fpoint`, `dpoint` or `spoint`. On these versions, name the geometry column `geometry`, as the examples on this wiki do. A version before 20.23.1 does not take a `multipoint` column for a geometry, whatever its name, and refuses the write as if the column were a field of a type the driver cannot store.
 
-A version before 20.19.2 writes each ring as it is held, so a single-ring polygon that the model left open produces a file that [[gdal.vect]] refuses to read back, with _Check Failed Error: ring->getY(0) == ring->getY(numPoints-1)_. See [[ESRI Shapefile]] for the message in full, for why only single-ring values can be affected, and for what to do with such a file.
+A version before 20.19.2 writes each ring as it is held, so a single-ring polygon that the model left open produces a file with an unclosed ring. See [[ESRI Shapefile]] for why only single-ring values can be affected, and for what to do with such a file.
 
 A version before 20.23.1 commits a transaction per [[tile]], also when writing fails, so a failed export of such a version can leave part of a layer behind, which its next run then updates in place.
 

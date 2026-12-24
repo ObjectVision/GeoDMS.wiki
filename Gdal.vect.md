@@ -18,6 +18,8 @@ A [[feature attribute]] with [[composition type|composition]] multipoint can be 
 
 A layer whose first feature has no geometry (a GeoJSON `"geometry": null`, an empty WKT) is read. When a layer holds more than one geometry type and no geometry [[attribute]] is configured, gdal.vect takes the [[composition type|composition]] of the geometry it creates from the first feature that has a geometry.
 
+A [[polygon]] ring without its last point, as some GeoJSON and WKT sources give it, is closed when it is read, and a ring without points is skipped.
+
 A column that the [[value type]] of its [[attribute]] cannot take, such as a real column read into an int64 or bool attribute, fails only that attribute, not the other attributes or the geometry of the table.
 
 ## see also
