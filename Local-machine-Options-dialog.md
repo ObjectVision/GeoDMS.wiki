@@ -8,16 +8,16 @@ The settings in this dialog concern the interface between the GeoDMS and the loc
 
 ![](images/GUI/local_machine_options.png)
 
-You can set the following options.
+You can set the following options. A path or an editor that you do not change is not stored, so a default stays a default until you choose something else.
 
 Paths:
 
-* Local Data: the base folder for (temporary) results. The default is C:\LocalData, and you can change it here. See [[Folders and Placeholders]] for more information on folders and placeholders in the GeoDMS.
-* Source Data: the base folder for source data, which is often used in more than one project. The default is C:\SourceData, and you can change it here. See [[Folders and Placeholders]] for more information on folders and placeholders in the GeoDMS.
+* Local Data: the base folder for (temporary) results. The default is C:\LocalData on Windows and /tmp/geodms/LocalData on Linux, and you can change it here. See [[Folders and Placeholders]] for more information on folders and placeholders in the GeoDMS.
+* Source Data: the base folder for source data, which is often used in more than one project. The default is C:\SourceData on Windows and /tmp/geodms/SourceData on Linux, and you can change it here. See [[Folders and Placeholders]] for more information on folders and placeholders in the GeoDMS.
 
 Configuration File Editor:
 
-* Application: the path to an external text editor, used to view or edit configuration files. The Edit > Open in Editor menu option opens this [[Configuration File Editor]]. To open the editor with the relevant configuration file on the relevant line, set the Parameters option.
+* Application: the path to an external text editor, used to view or edit configuration files. The Edit > Open in Editor menu option opens this [[Configuration File Editor]]. To open the editor with the relevant configuration file on the relevant line, set the Parameters option. As long as no editor is set, this is Notepad++ on Windows, and on Linux the program that the desktop has chosen for the file type, which does not go to the line.
 * Parameters: these are needed to open the Configuration File Editor with the relevant configuration file on the relevant line. You can set the following parameters (see also the blue button with the i):
    - %F: file; paths with spaces need "" around them
    - %L: the line number in the file; Notepad++, for instance, takes it as -n%L
