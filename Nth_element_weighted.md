@@ -10,6 +10,8 @@
 - nth_element_weighted(*rank*, *targetweight*, *weight*) results in a [[parameter|parameter]] with a **rank value**. To calculate this rank value, first the sort order of the *weight* [[argument]] is determined by sorting the *rank* [[attribute]] ascending. The *weight* values are now cumulated according to this sort order until the value of the parameter with the *targetweight* is reached. The rank value for this element is the result of the nth_element_weighted function. 
 - nth_element_weighted(*rank*, *targetweight*, *weight*, *relation*) results in an [[attribute]] with **rank values**, calculated as described above, grouped by *[[relation]]*. The [[domain unit]] of the resulting attribute is the values unit of the relation.
 
+A null *targetweight* results in null.
+
 ## applies to
 
 - attribute *rank* with Numeric [[value type]] [[data item]] 

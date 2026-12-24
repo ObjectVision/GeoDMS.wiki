@@ -6,7 +6,7 @@
 
 ## definition
 
-PropValue(*item*, *property*) results in a string [[parameter]] with the **value** of the ***[[property]]*** [[argument]] for the *[[item|tree item]]* argument.
+PropValue(*item*, *property*) results in a string [[parameter]] with the **value** of the ***[[property]]*** [[argument]] for the *[[item|tree item]]* argument. When *property* is an [[attribute]] with several property names, the result is an attribute with the value of each of them, on the domain of *property*.
 
 ## applies to
 

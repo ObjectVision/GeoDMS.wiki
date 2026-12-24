@@ -9,6 +9,8 @@
 
 mod(*a*, *b*) or *a* % *b* is defined as *a* [**modulo**](https://en.wikipedia.org/wiki/Modulo_operation) *b*. The function results in the element-by-element remainder of division of the values of [[data item]] *a* by the corresponding values of data item *b*.
 
+The result has the sign of *a*. For floating point values the quotient *a* / *b* is rounded to the value type before its fraction is dropped, so that `1.0 % 0.1` is 0, although a float64 holds a value for 0.1 that is slightly larger. A quotient of 2^53 or more (float64), or 2^24 or more (float32), says nothing about the remainder; the remainder of *a* and *b* as they are held is then calculated exactly.
+
 ## applies to
 
 Data items with Numeric [[value type]]

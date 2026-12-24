@@ -38,7 +38,7 @@ The zone boundary check adds minimal overhead as it only compares adjacent cell 
 ## conditions
 
 - impedanceGrid values must be non-negative
-- zoneBarrier must be non-negative
+- zoneBarrier must be defined and non-negative
 - Value types of impedanceGrid, zoneBarrier, and startvalues must be compatible Float types
 
 ## use cases

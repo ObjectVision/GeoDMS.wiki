@@ -21,6 +21,8 @@ This is the value-count table that every [[Classify functions|classify]] functio
 
 Each of the classify functions has a three argument form that takes such a table instead of the data item, see [[ClassifyJenksFisher]] and its siblings on [[Classify functions]].
 
+Such a table can also come from another source than weeded_counts. Its values must then be defined and in ascending order, and its counts defined and positive; a classify function refuses any other table.
+
 Below 4096 distinct values the two forms of a classify function give the same class breaks. Above it they can differ, because weeded_counts has merged values that the two argument form counts separately.
 
 ## applies to

@@ -26,6 +26,8 @@ GeoDMS calculates `asList(concat(a, b, ..., n), separator)` as [[concat_table]],
 
 The domain units of arguments *string_dataitem* and *relation* must match.
 
+The *separator* must have one value: a [[literal]] or a parameter.
+
 ## example
 ```
 1. parameter<string> CityListParam := asList(City/Name, ';');  

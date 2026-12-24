@@ -15,7 +15,7 @@ Expansion means placeholders are replaced by (sub)folders on the local machine. 
 ## applies to
 
 - [[tree item]]
-- string [[parameter]] *placeholderString*
+- string [[parameter]] *placeholderString*; an attribute is accepted only when it has one value
 
 ## since version
 
