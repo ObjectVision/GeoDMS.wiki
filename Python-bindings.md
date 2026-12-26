@@ -123,6 +123,51 @@ for child in root.sub_items():
     print(child.name(), child.kind())
 ```
 
+Get the direct suppliers of an item, each with the kind of the relation, to draw a flow chart for example:
+```python
+for supplier, kind in root.find("/Analysis/Total").suppliers():
+    print(kind, supplier.full_name())
+```
+
+For this item:
+```
+attribute<Units/Hectare> Total (Geography/Region) := Forest * Settings/Factor
+,	ExplicitSuppliers = "Export"
+,	IntegrityCheck    = "Total <= Limit";
+```
+
+the loop prints:
+```
+domain /Geography/Region
+values /Units/Hectare
+calculation /Analysis/Forest
+calculation /Settings/Factor
+explicit /Analysis/Export
+integrity_check /Analysis/Limit
+```
+
+`suppliers()` determines the meta info of the item and does not calculate the item itself. It gives items of the configuration only, no intermediate results of a calculation rule and nothing that comes with GeoDMS, such as the default unit `float64` and the functions of `prelude.dms`. The kinds are:
+- `domain` and `values`: the [[domain unit]] and the [[values unit]] of an attribute or a parameter
+- `calculation`: an item that the [[calculation rule|Expression]] names, also to the right of an arrow (`region_rel -> name`, see [[lookup]]), in `scope(container, expression)`, and in the arguments of a [[template|Template]] or of a [[for_each]] operator; the template or function that the rule applies is given as well, and so is an item that the body of that function reads from outside its arguments
+- `explicit`: an item in [[ExplicitSuppliers]]
+- `integrity_check`: an item that the [[IntegrityCheck]] of the item itself names
+
+An item that has more than one kind of relation is given once for each. For an [[indirect expression|Indirect-expression]], a rule that starts with `=`, `suppliers()` gives the items that the rule reads and the items that its result names. An item inside a template has no suppliers; the items of an instance of the template do. An item that the rule of its container makes, such as `org_rel` below a unit with the rule `select_with_org_rel(...)`, has no rule of its own, so it has no suppliers of the kind `calculation`; those of the container are what it is made from. When the meta info of the item failed, `suppliers()` raises an exception with the reason.
+
+An optional argument limits the search to the relations that you need, which saves the work for the others:
+```python
+item.suppliers(SupplierVisitFlag.DomainValues | SupplierVisitFlag.NamedSuppliers)
+```
+
+The members of `SupplierVisitFlag` are:
+- `Domain` and `Values`, or `DomainValues` for both: the kinds `domain` and `values`
+- `NamedSuppliers`: the kind `calculation`; for a rule that starts with `=`, only the items that its result names
+- `ImplSuppliers`: the items that a rule that starts with `=` reads, also with the kind `calculation`. To find them, `suppliers()` evaluates the indirect expression again after the meta info has been determined; leave this member out when you do not need them. Combined with `Checker`, it does the same for an IntegrityCheck that starts with `=`
+- `ExplicitSuppliers`: the kind `explicit`
+- `Checker`: the kind `integrity_check`
+
+Without the argument, `suppliers()` looks up all of them.
+
 Inspecting an item that failed to calculate:
 ```python
 ok = some_item.update()            # False when the item failed
@@ -393,6 +438,7 @@ with dms_engine.load_config('C:/Program Files/ObjectVision/GeoDms20.31.0.m/examp
 - `take_messages()` → `list` of `(severity, text)`: the warnings and errors that the engine reported since the previous call, oldest first, and forgets them. The severity is `'C'` (a deprecation, such as a mix-up of cases), `'W'` (a warning), `'E'` (an error), `'F'` (a fatal error) or `'D'` (an error that the GUI shows in a dialog); a message of more than one line is one text. The module keeps the last 1000 messages between two calls; when more came, the first entry says how many earlier ones were dropped.
 - `release_free_memory()` → `int`: hand back to the operating system the memory of the tile buffers that the engine freed and keeps for the next calculation, and return how many bytes that was; results that a `DataHandle` holds stay (see [keeping a result between calls](#keeping-a-result-between-calls))
 - `ValueComposition`, an enum: `Single`, `Polygon`, `Sequence`, `MultiPoint`
+- `SupplierVisitFlag`, an enum of the relations that `suppliers()` looks up, which `|` combines: `Domain`, `Values`, `DomainValues`, `NamedSuppliers`, `ImplSuppliers`, `ExplicitSuppliers`, `Checker`
 - `ValueTypeId`, an enum of value types: `Float64`, `Float32`, `UInt32`, `Int32`, `UInt16`, `Int16`, `UInt8`, `Int8`, `UInt64`, `Int64`, `Bool`, `UInt4`, `SPoint`, `WPoint`, `IPoint`, `UPoint`, `FPoint`, `DPoint`, `String`, `Void`, `Unknown`
 
 ### class Engine
@@ -424,6 +470,7 @@ An item in the tree.
 - `kind()` → `str`: what the item is, as the `@list` command of GeoDmsRun names it: `container`, `unit`, `attribute`, `parameter`, `template` or `function`
 - `get_property(name)` → `str`: the value of a property of the item as text, empty when it is not set; a `KeyError` for a name that is no property of the item
 - `source_descr(mode='all')` → `str`: the storages that the value of the item is read from or written to, as the Source Description page lists them; `mode` is `'configured'`, `'read_only'`, `'write_only'` or `'all'`
+- `suppliers(relations=None)` → `list`: the items that the item refers to directly, as tuples `(item, kind)`, where `kind` is `'domain'`, `'values'`, `'calculation'`, `'explicit'` or `'integrity_check'`; `relations`, a member of `SupplierVisitFlag` or a combination with `|`, limits the search, as [loading and querying a configuration](#loading-and-querying-a-configuration) describes; a `ConstTreeItem` gives read-only items and a `MutableTreeItem` mutable ones
 - `isDataItem()` / `asDataItem()`: test / cast to a data item, a `DataItem` from a `ConstTreeItem` and a `MutableDataItem` from a `MutableTreeItem`
 - `isUnitItem()` / `asUnitItem()`: test / cast to a unit item
 
@@ -521,3 +568,4 @@ results back) is available in `python/tst/InMemoryConfig.py`.
 - 20.31.0: `take_messages()`, `kind()`, `get_property()` and `source_descr()` on a tree item, `value_type()` on a unit, and `statistics()` and `value_info()` on a data item.
 - 20.31.0: `hold()` on a tree item, a unit and a data item, the class `DataHandle`, and `release_free_memory()`.
 - 20.31.0: the calculation of the data of an attribute, a parameter or a unit by `update()`, and the `RuntimeError` of a reader of an item that failed. In an earlier version, `update()` of such an item calculated nothing but its integrity checks, and returned `True` for an item whose data could not be calculated.
+- 21.1.0: `suppliers()` on a tree item, and `SupplierVisitFlag`.
